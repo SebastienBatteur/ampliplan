@@ -195,9 +195,8 @@ Vérifications : 8 tests (marques, libellés, unifilaire, liste des circuits, sy
 dans la synthèse) ; 6 mutants (6 / 6 tués) ; vérification visuelle dans l'application (unifilaire, contrôle en
 thème sombre, aperçu d'impression : cartouche sans débordement).
 
-Constat en passant, non lié à cette étape : dans l'aperçu, la page des constats « Contrôle RGIE » de l'essai
-(11 constats aux textes longs) dépasse la hauteur de la page ; le découpage (22 lignes par page en A4) n'a pas été
-modifié.
+Correction (29/11) : une première mesure avait laissé croire que la page des constats « Contrôle RGIE » dépassait la
+hauteur de la page ; c'était un artefact de mesure (`scrollHeight`), le contenu s'arrête bien avant le bas de la page.
 
 Limites : la liste de matériel n'est pas marquée ; les propriétés d'un élément ne montrent pas de « ? » champ par
 champ (l'encart « à confirmer » de l'étape 4 les nomme) ; le dessin du tableau (étiquettes) n'est pas marqué.
@@ -267,6 +266,12 @@ validation humaine. Défauts relevés et corrigés, chacun avec un test et un mu
 | Valeurs d'isolement de circuits supprimés gardées et non signalées | retirées avec les autres références, signalées par la vérification d'intégrité |
 | Historique des travaux : valeur « avant » prise à la proposition | valeur de l'arbre au moment de la confirmation |
 | Mesure d'isolement générale demandée alors que chaque circuit a la sienne | plus demandée |
+
+Vérification dans l'application (navigateur intégré, serveur de développement) : les six vues, l'onglet Projet
+(isolement par circuit saisi au clavier → constat sur le circuit), le contrôle, l'aperçu d'impression et la création
+d'un relevé par l'assistant, sans erreur dans la console. Elle a révélé un défaut, corrigé : un relevé créé par
+« Créer maintenant » recevait le réseau « 2 x 230V » et 40 A sans que l'utilisateur les ait choisis (décision 8) ;
+désormais inconnus, avec une option « Inconnu (à relever sur place) ». Test et mutant ajoutés.
 
 Point non retenu : la synthèse imprimée affiche « aucun constat » quand il n'y en a pas ; le texte dit justement que
 ce n'est pas une attestation de conformité. Points ouverts : une copie d'un élément confirmé reste confirmée
