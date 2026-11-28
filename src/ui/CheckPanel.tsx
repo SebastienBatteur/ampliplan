@@ -6,6 +6,7 @@ import {
   findRulePack,
   isDocumentary,
   isPhysicalNonCompliance,
+  isSurveyNode,
   needsVerification,
   projectContext,
   type Finding,
@@ -13,7 +14,9 @@ import {
   type SurveyFact,
 } from '../rules';
 import { ancestors } from '../model/tree';
-import { fixesFor, PROJECT_FIELDS } from '../rules/fixes';
+import { fixesFor, PROJECT_FIELDS, type Fix } from '../rules/fixes';
+import { completeCorrection, correctionsFor, proposeCorrection, proposedCorrections, withdrawCorrection } from '../assist/corrections';
+import type { Correction } from '../assist/evidence';
 import { calcProject, roundTo } from '../calc/electrical';
 import { balanceProject, PHASES } from '../calc/balance';
 import { fmtNum } from './labels';
@@ -134,6 +137,50 @@ function Board2023Buttons({ boardId }: { boardId: string }) {
   );
 }
 
+/**
+ * Correction proposée sur une partie relevée (ADR-0010, décision 3) : le relevé n'est pas modifié tant que
+ * l'utilisateur ne confirme pas que les travaux sont réalisés.
+ */
+function CorrectionItem({ c, label }: { c: Correction; label?: string }) {
+  const t = useStore((s) => s.t);
+  const applyProject = useStore((s) => s.applyProject);
+  return (
+    <div className="correction-proposed" onClick={(e) => e.stopPropagation()}>
+      <div>
+        <strong>{t('correction.proposed', { fix: t(c.text.key, c.text.params) })}</strong>
+        {label && <span className="muted"> · {label}</span>}
+      </div>
+      <div className="muted small">{t('correction.note')}</div>
+      <div className="finding-actions">
+        <button className="primary" title={t('correction.doneHelp')} onClick={() => applyProject((p) => completeCorrection(p, c.id))}>
+          ✓ {t('correction.done')}
+        </button>
+        <button onClick={() => applyProject((p) => withdrawCorrection(p, c.id))}>{t('correction.withdraw')}</button>
+      </div>
+    </div>
+  );
+}
+
+/** Corrections proposées du projet (liste des travaux), y compris celles dont le constat a changé. */
+function CorrectionsList() {
+  const t = useStore((s) => s.t);
+  const project = useStore((s) => s.project);
+  const { numbering, find, labelFn } = useDerived();
+  const list = proposedCorrections(project);
+  if (!list.length) return null;
+  return (
+    <section className="corrections-list">
+      <h3>{t('correction.listTitle', { n: list.length })}</h3>
+      <p className="muted small">{t('correction.listHelp')}</p>
+      {list.map((c) => {
+        const node = find(c.nodeId);
+        const label = node ? [numbering.get(node.id), node.kind === 'protection' ? node.props.circuitName : labelFn.title(node)].filter(Boolean).join(' · ') : undefined;
+        return <CorrectionItem key={c.id} c={c} label={label} />;
+      })}
+    </section>
+  );
+}
+
 export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
   const t = useStore((s) => s.t);
   const select = useStore((s) => s.select);
@@ -144,7 +191,10 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
   const [derog, setDerog] = useState<{ reason: string; reference: string } | null>(null);
   const node = f.nodeId ? find(f.nodeId) : undefined;
   // Correction en un clic (annulable) quand elle découle du constat sans ambiguïté
-  const fixes = f.derogation ? [] : fixesFor(f, project);
+  // Sur une partie relevée : jamais appliquée à l'état relevé, seulement proposée (ADR-0010, décision 3)
+  const proposed = f.derogation ? [] : correctionsFor(project, f.ruleId, f.nodeId);
+  const fixes = (f.derogation ? [] : fixesFor(f, project)).filter((x) => !proposed.some((c) => c.text.key === x.label));
+  const onSurvey = (x: Fix) => x.changes.some((c) => isSurveyNode(project, c.nodeId));
   const toProject = !f.derogation && PROJECT_FIELDS.has(f.ruleId);
   // Pour une canalisation, on nomme le circuit qui l'alimente.
   const circuit = node?.kind === 'cable' ? [...ancestors(project.roots, node.id)].reverse().find((a) => a.kind === 'protection') : undefined;
@@ -218,13 +268,20 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
           </div>
         )
       )}
+      {!compact && proposed.map((c) => <CorrectionItem key={c.id} c={c} />)}
       {(fixes.length > 0 || toProject) && (
         <div className="finding-actions finding-fixes" onClick={(e) => e.stopPropagation()}>
-          {fixes.map((x) => (
-            <button key={x.label} className="primary" title={t('fix.help')} onClick={() => useStore.getState().applyProject(x.apply)}>
-              ✓ {t(x.label, x.params)}
-            </button>
-          ))}
+          {fixes.map((x) =>
+            onSurvey(x) ? (
+              <button key={x.label} title={t('fix.proposeHelp')} onClick={() => useStore.getState().applyProject((p) => proposeCorrection(p, f, x))}>
+                {t('fix.propose', { fix: t(x.label, x.params) })}
+              </button>
+            ) : (
+              <button key={x.label} className="primary" title={t('fix.help')} onClick={() => useStore.getState().applyProject(x.apply)}>
+                ✓ {t(x.label, x.params)}
+              </button>
+            ),
+          )}
           {toProject && <button onClick={() => setView('project')}>{t('fix.openProject')}</button>}
         </div>
       )}
@@ -310,6 +367,7 @@ export function CheckPanel() {
           ))}
         </section>
       ))}
+      <CorrectionsList />
       <p className="muted small">{t('check.liability')}</p>
       {derogations.length > 0 && (
         <>

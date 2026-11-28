@@ -755,6 +755,14 @@ main {
 .hazard.low {
   color: var(--muted);
 }
+/* Correction proposée sur une partie relevée (ADR-0010) : le relevé n'est pas modifié */
+.correction-proposed {
+  margin-top: 6px;
+  padding: 6px 8px;
+  border-left: 3px dashed var(--accent);
+  background: var(--accent-bg);
+  border-radius: 4px;
+}
 .finding-actions {
   display: flex;
   gap: 6px;
