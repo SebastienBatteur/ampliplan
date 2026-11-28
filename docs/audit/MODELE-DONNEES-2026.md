@@ -161,3 +161,24 @@ marquées ; les valeurs importées ne reçoivent pas encore d'entrée `imported`
 
 Retour arrière : `git revert` des commits ; les fichiers enregistrés gardent `meta.provenanceSince` et
 `evidence.historic`, ignorés par les versions qui ne les connaissent pas.
+
+### Étape 5 — relevé et travaux séparés (28/11)
+
+| Changement | Impact sur les projets | Compatibilité |
+|---|---|---|
+| Corrections en un clic décrites par des modifications (`changes`) appliquées par une seule fonction (`applyChanges`) | Conception : inchangée (correction directe, annulable) | — |
+| Partie relevée : le bouton devient « Proposer : … » ; la correction est enregistrée (`evidence.corrections`, valeur relevée gardée) ; **l'arbre n'est pas modifié** ; le constat reste | Un relevé n'efface plus une non-conformité sans travaux (anomalie de criticité 3, décision 8) | Liste à part : la version précédente l'ignore, la garde au réenregistrement et ne modifie pas le relevé (vérifié par l'essai) |
+| « Travaux réalisés » : modifications appliquées, valeurs confirmées (origine `proposed`, auteur, date), retirées des valeurs historiques, historique avant / après ; « Retirer la proposition » | Le constat disparaît seulement à la confirmation des travaux | — |
+| Liste « Corrections proposées (n) » en fin de contrôle ; état projeté calculé (`projectedProject`) | Prépare le rapport avant / après | — |
+
+Vérifications : 9 tests de modèle (proposition, travaux, valeur historique, retrait, remplacement, élément supprimé,
+30 mA ajouté avant la terre, conception, aller-retour `.voltaplan`), 3 tests d'interface du panneau Contrôle ;
+8 mutants (8 / 8 tués) ; essai de compatibilité contre `main` 002b23a.
+
+Limites : une version précédente n'affiche pas la proposition et son bouton modifie encore le relevé ; la correction
+« nouveau 30 mA » crée un différentiel 40 A type A (valeurs de conception, confirmées par les travaux : à revoir
+dans les propriétés si l'appareil posé diffère) ; pas encore de liste de travaux ni de rapport avant / après
+imprimés ; pas de vérification à la main dans l'application.
+
+Retour arrière : `git revert` des commits ; les fichiers enregistrés gardent `evidence.corrections`, ignoré par les
+versions qui ne le connaissent pas.

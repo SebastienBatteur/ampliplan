@@ -91,6 +91,21 @@ schéma et l'intégrité ; deux systèmes de provenance en parallèle.
    confirmée*. Une correction en un clic sur un relevé ne modifie jamais l'état relevé : elle crée une correction
    proposée ; le constat reste sur l'état relevé jusqu'à la confirmation de l'exécution. Ce découpage prépare un
    rapport avant / après et une liste de travaux de mise en conformité (étape ultérieure).
+   *Réalisé (étape 5)*, sans nouvel état affiché inutilement :
+   - état relevé : l'arbre, jamais modifié par une proposition ;
+   - correction proposée (et retenue) : `evidence.corrections`, statut `proposed`, avec les modifications et la
+     valeur relevée de chaque propriété (`previous`). Elle est rangée à part de `proposals` (propositions de
+     l'assistant), pour qu'une version précédente ne puisse pas l'appliquer comme une lecture de photo ;
+   - état projeté : relevé + corrections proposées, calculé (`projectedProject`), jamais enregistré ;
+   - travaux réalisés et exécution confirmée : **une seule action** de l'utilisateur (« Travaux réalisés »),
+     datée et signée du nom de l'installateur s'il est renseigné. L'arbre est alors modifié, chaque valeur devient
+     `confirmed` (origine `proposed`) et quitte les valeurs historiques ; l'historique garde la valeur relevée et
+     la valeur après travaux. Séparer « réalisés » et « confirmés » ajouterait un état sans effet sur le contrôle ;
+   - retirée (`withdrawn`) ou remplacée (`superseded` : élément supprimé, ou nouvelle proposition pour le même
+     constat).
+   Le bouton de correction propose sur une partie relevée et corrige directement en conception (un choix de
+   conception). Les corrections proposées sont listées en fin de contrôle (« Corrections proposées »). Le rapport
+   avant / après et la liste des travaux imprimée restent à faire.
 4. **Compatibilité des fichiers vérifiée, pas supposée.** Avant publication, un fichier écrit par la nouvelle version
    est ouvert par la version précédente (test automatisé sur un commit antérieur, pas une hypothèse sur zod). On
    distingue la compatibilité **technique** (le fichier s'ouvre sans erreur) de la compatibilité **sémantique** (la
@@ -142,7 +157,10 @@ schéma et l'intégrité ; deux systèmes de provenance en parallèle.
   précédente ; compatibilité sémantique : décision 4.
 - **Annulation, sauvegarde automatique** : la provenance fait partie du projet (instantanés complets) ; à tester.
 - **Duplication** : les entrées de provenance et les valeurs historiques sont copiées avec les nouveaux
-  identifiants (fait, étape 4).
+  identifiants (fait, étape 4). Les corrections proposées ne sont pas copiées : elles portent sur l'élément relevé.
+- **Corrections proposées** (étape 5) : liste à part (`evidence.corrections`), ignorée des versions précédentes,
+  conservée quand elles réenregistrent le fichier (vérifié par l'essai). Limite connue : une version précédente
+  n'affiche pas la proposition et son bouton de correction modifie encore le relevé directement.
 - **Rapports PDF, unifilaire, liste de matériel** : une valeur non confirmée d'un relevé porte une marque (« ? »)
   expliquée en légende, dans les quatre langues. Le résumé distingue non-conformités établies, recommandations,
   données manquantes et exigences non évaluées ; l'absence de constat n'est jamais présentée comme une preuve de
