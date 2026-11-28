@@ -175,6 +175,7 @@ export const de: Partial<Dict> = {
   "wizard.qualityHint": "z. B. Elektroinstallateur",
   "wizard.remember": "Diese Angaben für meine nächsten Projekte übernehmen (auf diesem Gerät)",
   "wizard.supplyHelp": "Spannung und Stromart, angegeben im einpoligen Plan. Im Zweifel prüfen Sie den Zähler oder den Hausanschlusskasten; alles bleibt änderbar.",
+  "wizard.supplyUnknown": "Unbekannt (vor Ort aufzunehmen)",
   "wizard.mainCurrent": "Nennstrom des Hausanschluss-Leitungsschutzschalters (A)",
   "wizard.back": "Zurück",
   "wizard.cancel": "Abbrechen",

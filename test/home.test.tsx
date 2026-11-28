@@ -106,7 +106,8 @@ describe('assistant de nouveau projet', () => {
       site: { postalCode: '7500', city: 'Tournai' },
       installer: { name: 'Élec SRL', quality: 'Installateur électricien' },
       supply: '3N x 400V ~ 50Hz',
-      mainCurrent: 40,
+      // Relevé : courant du branchement laissé vide par l'utilisateur → inconnu, jamais 40 A supposés
+      mainCurrent: undefined,
     });
     expect(p.meta.docNumber).toMatch(/^\d{4}-\d{2}-\d{2}-/);
     expect(loadInstallerProfile()).toMatchObject({ name: 'Élec SRL' });

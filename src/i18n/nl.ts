@@ -103,6 +103,7 @@ export const nl: Partial<Dict> = {
   'wizard.qualityHint': "bv. elektrotechnisch installateur",
   'wizard.remember': "Deze gegevens hergebruiken in mijn volgende projecten (op dit toestel)",
   'wizard.supplyHelp': "Spanning en aard van de stroom, vermeld op het eendraadschema. Bij twijfel: kijk op de meter of de aansluitkast; alles blijft aanpasbaar.",
+  'wizard.supplyUnknown': "Onbekend (ter plaatse op te nemen)",
   'wizard.mainCurrent': "Kaliber van de aansluitautomaat (A)",
   'wizard.back': "Terug",
   'wizard.cancel': "Annuleren",

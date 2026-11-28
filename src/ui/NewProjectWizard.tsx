@@ -26,9 +26,13 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
   const profile = loadInstallerProfile();
   const [inst, setInst] = useState({ name: profile.name ?? '', quality: profile.quality ?? '', vat: profile.vat ?? '' });
   const [remember, setRemember] = useState(true);
-  const [supply, setSupply] = useState(SUPPLIES[0]);
+  // Relevé : réseau et courant du branchement inconnus tant que l'utilisateur ne les choisit pas (ADR-0010, décision 8 :
+  // jamais un « 2 × 230 V » ni un 40 A supposés) ; conception : valeurs proposées, modifiables.
+  const [supplyChoice, setSupply] = useState<string | null>(null);
+  const supply = supplyChoice ?? (kind === 'existing' ? '' : SUPPLIES[0]);
   const [earthing, setEarthing] = useState<'TT' | 'TN' | 'IT'>('TT');
-  const [mainCurrent, setMainCurrent] = useState('40');
+  const [mainCurrentChoice, setMainCurrent] = useState<string | null>(null);
+  const mainCurrent = mainCurrentChoice ?? (kind === 'existing' ? '' : '40');
   const [start, setStart] = useState<'empty' | 'house'>('empty');
 
   const STEPS = ['kind', 'site', 'installer', 'supply'] as const;
@@ -133,6 +137,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
             <label className="field">
               <span>{t('project.supply')}</span>
               <select value={supply} onChange={(e) => setSupply(e.target.value)}>
+                {kind === 'existing' && <option value="">{t('wizard.supplyUnknown')}</option>}
                 {SUPPLIES.map((s) => (
                   <option key={s}>{s}</option>
                 ))}

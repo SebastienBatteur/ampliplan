@@ -103,6 +103,7 @@ export const en: Partial<Dict> = {
   'wizard.qualityHint': "e.g. electrical installer",
   'wizard.remember': "Reuse these details in my next projects (on this device)",
   'wizard.supplyHelp': "Voltage and type of current, stated on the single-line diagram. If unsure, check the meter or the service box; everything stays editable.",
+  'wizard.supplyUnknown': "Unknown (to check on site)",
   'wizard.mainCurrent': "Rating of the main breaker (A)",
   'wizard.back': "Back",
   'wizard.cancel': "Cancel",

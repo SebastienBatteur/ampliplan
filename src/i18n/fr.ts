@@ -102,6 +102,7 @@ export const fr = {
   'wizard.qualityHint': "ex. installateur électricien",
   'wizard.remember': "Reprendre ces coordonnées dans mes prochains projets (sur cet appareil)",
   'wizard.supplyHelp': "Tension et nature du courant, indiquées sur le schéma unifilaire. Dans le doute, regardez le compteur ou le coffret de branchement ; tout reste modifiable.",
+  'wizard.supplyUnknown': "Inconnu (à relever sur place)",
   'wizard.mainCurrent': "Calibre du disjoncteur de branchement (A)",
   'wizard.back': "Retour",
   'wizard.cancel': "Annuler",
