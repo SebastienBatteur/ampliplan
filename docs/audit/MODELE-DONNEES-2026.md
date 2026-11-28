@@ -252,3 +252,22 @@ vérifié) ; l'effet d'un champ vide dans Eendraadschema même n'est pas vérifi
 les fichiers Trikker réels restent hors du dépôt (tests sautés sans eux).
 
 Retour arrière : `git revert` des commits.
+
+### Relecture indépendante de la branche (29/11)
+
+Relecture par un agent IA distinct (lecture seule du contenu commité, sans exécution) : ce n'est **pas** une
+validation humaine. Défauts relevés et corrigés, chacun avec un test et un mutant :
+
+| Défaut | Correction |
+|---|---|
+| Une correction en un clic était proposée pour une prise de relevé dont la terre ou les obturateurs étaient seulement **inconnus** ; « Travaux réalisés » aurait confirmé une valeur que personne n'a vérifiée | aucune correction pour une donnée inconnue, contradictoire ou une mesure à faire : elle se renseigne |
+| Deux circuits proposés sous le même 30 mA à 7 circuits : 9 circuits après les travaux | les places promises par des corrections proposées comptent ; à l'exécution, un 30 mA plein (ou qui n'en est plus un) est remplacé par un nouveau |
+| Travaux confirmés sur une proposition périmée (circuit déplacé à la main entre-temps) : retour à l'ancienne place | la proposition est remplacée (`superseded`), rien n'est appliqué |
+| Même défaut d'isolement saisi par circuit et en valeur saisie : deux constats | un seul constat |
+| Valeurs d'isolement de circuits supprimés gardées et non signalées | retirées avec les autres références, signalées par la vérification d'intégrité |
+| Historique des travaux : valeur « avant » prise à la proposition | valeur de l'arbre au moment de la confirmation |
+| Mesure d'isolement générale demandée alors que chaque circuit a la sienne | plus demandée |
+
+Point non retenu : la synthèse imprimée affiche « aucun constat » quand il n'y en a pas ; le texte dit justement que
+ce n'est pas une attestation de conformité. Points ouverts : une copie d'un élément confirmé reste confirmée
+(décision de l'ADR, à réexaminer) ; un tableau de corrections proposées très long n'est pas découpé en pages.
