@@ -37,6 +37,8 @@ export const DEDICATED_POWER = p(2600, 'W', 'RGIE 5.2.1.2, p. 129');
 export const EARTH_MAX = p(100, 'Ω', 'RGIE 4.2.3.2, p. 84');
 /** Au-delà : mesures complémentaires (deux différentiels haute sensibilité, 16 socles chacun, 100 mA) (4.2.4.3 b, p. 101). */
 export const EARTH_EXTRA_MEASURES_ABOVE = p(30, 'Ω', 'RGIE 4.2.4.3 b, p. 101');
+/** Prise de terre commune : « inférieure ou égale à 30 Ohms » (30 Ω pile est conforme). */
+export const COMMON_EARTH_MAX = p(30, 'Ω', 'RGIE 5.4.2.1 c.2 1°, p. 176');
 
 /** Au-delà de 30 Ω : 16 socles au plus par différentiel haute sensibilité, et 100 mA au plus pour les autres circuits. */
 export const EARTH_EXTRA_SOCKETS_PER_RCD = p(16, 'socles', 'RGIE 4.2.4.3 b, 10e alinéa, p. 101');

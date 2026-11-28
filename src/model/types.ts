@@ -91,6 +91,12 @@ export interface ProjectMeta {
   mainCurrent?: number;
   /** Emplacement du sectionneur de terre. */
   earthSwitchLocation?: string;
+  /**
+   * Installation raccordée à une prise de terre commune à plusieurs installations domestiques (RGIE 5.4.2.1 c :
+   * immeuble à appartements construit depuis le 1/6/2020, ou fondations communes) : seuil de 30 Ω (c.2 1°), prise de
+   * terre et sectionneur communs hors de l'installation (`earthSwitchLocation` : localisation du sectionneur commun).
+   */
+  commonEarth?: boolean;
   /** Organisme agréé (nom), pour le cartouche. */
   inspectionBodyName?: string;
   installationKind: InstallationKind;
@@ -137,9 +143,21 @@ export interface ProjectMeta {
 export interface Measurements {
   earthResistanceOhm?: number;
   insulationMOhm?: number;
+  /**
+   * `insulationMOhm` est une valeur générale (tous les circuits mesurés ensemble) et non la plus faible valeur par
+   * circuit : sous le seuil, elle ne désigne aucun circuit (RGIE 6.4.5.1 : « pour chaque circuit »).
+   */
+  insulationGeneral?: boolean;
+  /** Résistance d'isolement par circuit (MΩ), par id de la protection du circuit. */
+  insulationByCircuit?: Record<string, number>;
   /** Test des différentiels, par id de nœud. */
   rcdTests?: Record<string, { tripMs?: number; ok?: boolean }>;
   bondingOk?: boolean; // liaisons équipotentielles
+  /**
+   * Liaison équipotentielle supplémentaire du lieu contenant une baignoire ou une douche (RGIE 7.1.4.4) : complète,
+   * incomplète (dérogation 6.5.8.1, 3.4 pour une exécution entamée avant le 1/3/2025), absente. Non renseignée : rien.
+   */
+  supplementaryBonding?: 'complete' | 'partial' | 'absent';
   /** Date des mesures (ISO) et appareil de mesure utilisé. */
   measuredOn?: string;
   instrument?: string;

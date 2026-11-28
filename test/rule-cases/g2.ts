@@ -58,6 +58,29 @@ function socketsOutside30(date?: string): Built {
 }
 
 const ev = () => node('appliance', { applianceType: 'evCharger' });
+
+/** Installation sur prise de terre commune (5.4.2.1 c) mesurée à `re` Ω. */
+function commonEarth(re: number): Built {
+  const b = project(sockets(2));
+  b.p.meta.commonEarth = true;
+  b.p.meta.earthSwitchLocation = 'Cave, local compteurs';
+  b.p.measurements.earthResistanceOhm = re;
+  return b;
+}
+
+/** Circuits (protections qui alimentent un câble) du projet. */
+const circuitsOf = (b: Built) => {
+  const out: ElNode[] = [];
+  const visit = (ns: ElNode[]) => ns.forEach((x) => (x.kind === 'protection' && x.children.some((c) => c.kind === 'cable') ? out.push(x) : visit(x.children)));
+  visit(b.p.roots);
+  return out;
+};
+
+/** Liaison supplémentaire de la salle de bain dans l'état donné. */
+function supp(b: Built, state: 'complete' | 'partial' | 'absent'): Built {
+  b.p.measurements.supplementaryBonding = state;
+  return b;
+}
 const evProject = () => project(circuit('mcb', 32, 6, [ev()], 'Borne'));
 
 export const CASES: RuleCase[] = [
@@ -102,10 +125,14 @@ export const CASES: RuleCase[] = [
   {
     rule: 'R-EARTH-MISSING',
     kind: 'exception',
-    title: 'appartement sur prise de terre commune (5.4.2.1 c) : liaison au sectionneur commun acceptée',
-    build: () => noEarth(project()).p,
+    title: 'appartement sur prise de terre commune (5.4.2.1 c) : prise de terre hors de l’installation, pas de constat',
+    build: () => {
+      const b = noEarth(project());
+      b.p.meta.commonEarth = true;
+      b.p.meta.earthSwitchLocation = 'Cave, local compteurs';
+      return b.p;
+    },
     expect: 'silent',
-    notModelled: 'pas de notion de prise de terre commune ni de sectionneur de terre dans le modèle',
   },
   {
     rule: 'R-EARTH-MISSING',
@@ -194,10 +221,36 @@ export const CASES: RuleCase[] = [
   {
     rule: 'R-EARTH-VALUE',
     kind: 'exception',
-    title: 'prise de terre commune à 45 Ω : seuil de 30 Ω (5.4.2.1 c.2 1°) → non conforme',
-    build: () => project().p,
-    expect: { status: 'nonCompliant' },
-    notModelled: 'pas de propriété « prise de terre commune » : le seuil de 30 Ω ne peut pas être choisi',
+    title: 'prise de terre commune à 150 Ω : le seuil de 100 Ω ne s’applique pas, constat R-EARTH-COMMON (pas de double constat)',
+    build: () => commonEarth(150).p,
+    expect: 'silent',
+  },
+  // ===================== R-EARTH-COMMON (5.4.2.1 c.2 1° : ≤ 30 Ω) =====================
+  { rule: 'R-EARTH-COMMON', kind: 'compliant', title: 'prise de terre commune à 12 Ω', build: () => commonEarth(12).p, expect: 'silent' },
+  { rule: 'R-EARTH-COMMON', kind: 'boundary', title: '30 Ω pile : « inférieure ou égale à 30 Ohms » → conforme', build: () => commonEarth(30).p, expect: 'silent' },
+  { rule: 'R-EARTH-COMMON', kind: 'boundary', title: '30,1 Ω → non conforme, bloquant', build: () => commonEarth(30.1).p, expect: { status: 'nonCompliant', blocking: true } },
+  { rule: 'R-EARTH-COMMON', kind: 'nonCompliant', title: 'prise de terre commune à 45 Ω (5.4.2.1 c.2 1°) → non conforme', build: () => commonEarth(45).p, expect: { status: 'nonCompliant', blocking: true } },
+  {
+    rule: 'R-EARTH-COMMON',
+    kind: 'missingData',
+    title: 'terre commune non mesurée : pas de conclusion (mesure demandée par R-MEAS-MISSING)',
+    build: () => {
+      const b = commonEarth(20);
+      delete b.p.measurements.earthResistanceOhm;
+      return b.p;
+    },
+    expect: 'silent',
+  },
+  {
+    rule: 'R-EARTH-COMMON',
+    kind: 'notApplicable',
+    title: 'prise de terre propre à 45 Ω : seuil de 100 Ω (R-EARTH-VALUE), pas celui de la terre commune',
+    build: () => {
+      const b = project();
+      b.p.measurements.earthResistanceOhm = 45;
+      return b.p;
+    },
+    expect: 'silent',
   },
   {
     rule: 'R-EARTH-VALUE',
@@ -376,10 +429,13 @@ export const CASES: RuleCase[] = [
   {
     rule: 'R-EARTH-30',
     kind: 'transitional',
-    title: 'prise de terre commune (immeubles depuis le 1/6/2020) à 31 Ω → non conforme (5.4.2.1 c.2 1°)',
-    build: () => earth30(31).p,
-    expect: { status: 'nonCompliant' },
-    notModelled: 'pas de propriété « prise de terre commune »',
+    title: 'prise de terre commune à 31 Ω : les mesures complémentaires ne remplacent pas le seuil de 30 Ω → constat R-EARTH-COMMON, pas R-EARTH-30',
+    build: () => {
+      const b = earth30(31);
+      b.p.meta.commonEarth = true;
+      return b.p;
+    },
+    expect: 'silent',
   },
 
   // ===================== R-INSULATION (6.4.5.1, tableau 6.1 : ≥ 0,5 MΩ sous 500 V) =====================
@@ -440,9 +496,48 @@ export const CASES: RuleCase[] = [
     rule: 'R-INSULATION',
     kind: 'missingData',
     title: 'valeur générale (circuits en parallèle) < 0,5 MΩ : mesure par circuit nécessaire plutôt que non-conformité',
-    build: () => project().p,
-    expect: { status: 'manualCheck' },
-    notModelled: 'le modèle ne distingue pas la valeur générale d’une valeur par circuit',
+    build: () => {
+      const b = project(sockets(2));
+      b.p.measurements.insulationMOhm = 0.3;
+      b.p.measurements.insulationGeneral = true;
+      return b.p;
+    },
+    expect: { status: 'manualCheck', blocking: false },
+  },
+  {
+    rule: 'R-INSULATION',
+    kind: 'compliant',
+    title: 'valeur générale 0,3 MΩ, mais chaque circuit mesuré ≥ 0,5 MΩ → pas de constat',
+    build: () => {
+      const b = project(sockets(2));
+      b.p.measurements.insulationMOhm = 0.3;
+      b.p.measurements.insulationGeneral = true;
+      b.p.measurements.insulationByCircuit = Object.fromEntries(circuitsOf(b).map((c) => [c.id, 2]));
+      return b.p;
+    },
+    expect: 'silent',
+  },
+  {
+    rule: 'R-INSULATION',
+    kind: 'nonCompliant',
+    title: 'un circuit mesuré à 0,4 MΩ → non conforme, bloquant, sur ce circuit',
+    build: () => {
+      const b = project(sockets(2));
+      b.p.measurements.insulationByCircuit = { [circuitsOf(b)[0].id]: 0.4 };
+      return b.p;
+    },
+    expect: { status: 'nonCompliant', blocking: true, params: { value: 0.4 } },
+  },
+  {
+    rule: 'R-INSULATION',
+    kind: 'boundary',
+    title: 'un circuit à 0,5 MΩ pile (≥ 1000 × 500 V) → conforme',
+    build: () => {
+      const b = project(sockets(2));
+      b.p.measurements.insulationByCircuit = { [circuitsOf(b)[0].id]: 0.5 };
+      return b.p;
+    },
+    expect: 'silent',
   },
   {
     rule: 'R-INSULATION',
@@ -535,13 +630,44 @@ export const CASES: RuleCase[] = [
     },
     expect: { status: 'nonCompliant', blocking: true },
   },
+  // ===================== R-BONDING-SUPP (7.1.4.4 ; 6.5.8.1, 3.4 ; 8.2.1, 15.2) =====================
+  { rule: 'R-BONDING-SUPP', kind: 'compliant', title: 'liaison supplémentaire complète', build: () => supp(project(), 'complete').p, expect: 'silent' },
+  { rule: 'R-BONDING-SUPP', kind: 'missingData', title: 'non renseignée : pas de constat (R-BONDING demande la vérification)', build: () => project().p, expect: 'silent' },
+  { rule: 'R-BONDING-SUPP', kind: 'nonCompliant', title: 'neuf, incomplète → non conforme, bloquant', build: () => supp(project(), 'partial').p, expect: { status: 'nonCompliant', blocking: true } },
   {
-    rule: 'R-BONDING',
+    rule: 'R-BONDING-SUPP',
     kind: 'transitional',
     title: 'salle de bain d’avant le 1/3/2025, liaison supplémentaire incomplète (6.5.8.1, 3.4) → à vérifier',
-    build: () => existing(project(), '2024-01-01').p,
+    build: () => supp(existing(project(), '2024-01-01'), 'partial').p,
     expect: { status: 'manualCheck' },
-    notModelled: 'un seul booléen pour la liaison principale, les supplémentaires et la continuité',
+  },
+  {
+    rule: 'R-BONDING-SUPP',
+    kind: 'transitional',
+    title: 'exécution de 2025-06 (après le 1/3/2025), incomplète → non conforme',
+    build: () => supp(existing(project(), '2025-06-01'), 'partial').p,
+    expect: { status: 'nonCompliant', blocking: true },
+  },
+  {
+    rule: 'R-BONDING-SUPP',
+    kind: 'exception',
+    title: 'partie d’avant 1981, absente : 8.2.1, 15.2 (volume 2 porté à 1 m) → à vérifier',
+    build: () => supp(existing(project(), '1975-01-01'), 'absent').p,
+    expect: { status: 'manualCheck' },
+  },
+  {
+    rule: 'R-BONDING-SUPP',
+    kind: 'exception',
+    title: 'partie de 2010, absente : aucune dérogation (3.4 ne vise qu’une liaison incomplète) → non conforme',
+    build: () => supp(existing(project(), '2010-01-01'), 'absent').p,
+    expect: { status: 'nonCompliant' },
+  },
+  {
+    rule: 'R-BONDING-SUPP',
+    kind: 'missingData',
+    title: 'existante sans date, incomplète : avant ou après le 1/3/2025 inconnu → à vérifier',
+    build: () => supp(existing(project()), 'partial').p,
+    expect: { status: 'manualCheck' },
   },
 
   // ===================== R-RCD-TEST (6.5.7.2 b.4 d-e ; 7.112.3) =====================

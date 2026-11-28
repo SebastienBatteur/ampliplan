@@ -35,7 +35,7 @@ export const CHECKS: Record<string, ApplicabilityCheck> = {
     applies: (p) => (p.measurements.earthResistanceOhm === undefined ? 'unknown' : yes(p.measurements.earthResistanceOhm > 30)),
     hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)),
   },
-  'BE-INSULATION': { applies: () => 'yes', hasData: (p) => p.measurements.insulationMOhm !== undefined },
+  'BE-INSULATION': { applies: () => 'yes', hasData: (p) => p.measurements.insulationMOhm !== undefined || Object.keys(p.measurements.insulationByCircuit ?? {}).length > 0 },
   'BE-BONDING': { applies: () => 'yes', hasData: (p) => p.measurements.bondingOk !== undefined },
   'BE-RCD-TESTS': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id] !== undefined) },
   'BE-RCD-TRIP-TIME': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id]?.tripMs !== undefined) },

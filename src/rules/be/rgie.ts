@@ -28,6 +28,7 @@ import {
   CIRCUITS_PER_RCD30_MAX,
   DATES,
   DEDICATED_POWER,
+  COMMON_EARTH_MAX,
   EARTH_EXTRA_MEASURES_ABOVE,
   EARTH_MAX,
   INSULATION_MIN,
@@ -285,10 +286,17 @@ function checkRgie(project: Project): Finding[] {
   // Installation existante (relevé) : non dessinée = inconnue, sauf absence confirmée (meta.survey.earth).
   const earthDrawn = infos.some((i) => i.node.kind === 'earth');
   const earthStated = surveyStatement(project, 'earth');
-  addPresence('R-EARTH-MISSING', presence(earthDrawn, earthStated, projCtx.isNew), 'earth');
+  // Prise de terre commune (5.4.2.1 c) : prise de terre et sectionneur communs, hors de l'installation de l'unité ;
+  // elle n'a pas à être dessinée dans l'installation (7° : le schéma mentionne sa présence et le sectionneur commun).
+  const commonEarth = meta.commonEarth === true;
+  if (!commonEarth) addPresence('R-EARTH-MISSING', presence(earthDrawn, earthStated, projCtx.isNew), 'earth');
   if (!earthDrawn && earthStated === 'present') notDrawn.add('earth');
   const re = project.measurements.earthResistanceOhm;
-  if (re !== undefined) {
+  // 5.4.2.1 c.2 1° : « inférieure ou égale à 30 Ohms » ; les mesures complémentaires de 4.2.4.3 b (au-delà de 30 Ω)
+  // ne remplacent pas ce seuil.
+  if (re !== undefined && commonEarth) {
+    if (re > COMMON_EARTH_MAX.value) add('R-EARTH-COMMON', nc, undefined, { value: re });
+  } else if (re !== undefined) {
     // RGIE 4.2.3.2 : résistance de dispersion « inférieure à 100 Ω » (installations domestiques) → 100 Ω pile n'est pas conforme
     if (re >= EARTH_MAX.value) add('R-EARTH-VALUE', nc, undefined, { value: re });
     else if (re > EARTH_EXTRA_MEASURES_ABOVE.value) {
@@ -321,11 +329,38 @@ function checkRgie(project: Project): Finding[] {
       }
     }
   }
+  // Isolement (6.4.5.1) : « pour chaque circuit ». Valeur par circuit sous le seuil : non-conformité de ce circuit.
+  // Valeur générale (circuits mesurés ensemble, en parallèle) : au-dessus du seuil, chaque circuit l'est aussi ;
+  // en dessous, elle ne désigne aucun circuit → mesure par circuit à faire, sauf si tous les circuits ont la leur.
+  const byCircuit = project.measurements.insulationByCircuit ?? {};
+  const circuits = infos.filter((i) => isCircuit(i.node));
+  for (const c of circuits) {
+    const v = n(byCircuit[c.node.id]);
+    if (v !== undefined && v < INSULATION_MIN.value) add('R-INSULATION', nc, c.node.id, { value: v });
+  }
+  const allCircuitsMeasured = circuits.length > 0 && circuits.every((c) => n(byCircuit[c.node.id]) !== undefined);
   const iso = project.measurements.insulationMOhm;
-  if (iso !== undefined && iso < INSULATION_MIN.value) add('R-INSULATION', nc, undefined, { value: iso });
+  if (iso !== undefined && iso < INSULATION_MIN.value) {
+    if (!project.measurements.insulationGeneral) add('R-INSULATION', nc, undefined, { value: iso });
+    else if (!allCircuitsMeasured) add('R-INSULATION', nc, undefined, { value: iso }, { status: 'manualCheck', knowledge: 'measureNeeded' });
+  }
   // Liaisons équipotentielles : « non » saisi = violation constatée ; non saisi = vérification sur place nécessaire.
   if (project.measurements.bondingOk === false) add('R-BONDING', nc, undefined, undefined, derogationExtra('R-BONDING', regimeOf(project, []), undefined));
   else if (project.measurements.bondingOk === undefined) add('R-BONDING', nc, undefined, undefined, { knowledge: 'measureNeeded' });
+  // Liaison supplémentaire de la salle de bain (7.1.4.4). Exécution entamée avant le 1/3/2025 (6.5.8.1, 3 ; repris par
+  // 8.2.1, 15.1) : incomplète admise (3.4) ; partie d'avant le 1/10/1981 : absente admise si le volume 2 est porté à
+  // 1 m (8.2.1, 15.2). Ces dérogations valent si les modifications sont non importantes : à vérifier, jamais acquises.
+  const supp = project.measurements.supplementaryBonding;
+  if (supp === 'partial' || supp === 'absent') {
+    const regime = regimeOf(project, []);
+    const before2025 = regime === 'new' ? 'no' : sinceDate(project, [], RGIE_2025) === 'yes' ? 'no' : sinceDate(project, [], RGIE_2025) === 'no' ? 'yes' : 'unknown';
+    const params = { state: supp };
+    if (regime === 'new' || before2025 === 'no') add('R-BONDING-SUPP', nc, undefined, params);
+    else if (before2025 === 'unknown') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', knowledge: 'unknown' });
+    else if (supp === 'partial') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '6.5.8.1, 3.4 ; 8.2.1, 15.1' } });
+    else if (regime === 'pre1981') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '8.2.1, 15.2' } });
+    else add('R-BONDING-SUPP', nc, undefined, params);
+  }
   // Essais des différentiels : déclenchement au courant nominal différentiel en 300 ms maximum
   // (500 ms pour un différentiel sélectif « S »), ou résultat « non conforme » noté par l'installateur.
   for (const [id, test] of Object.entries(project.measurements.rcdTests ?? {})) {

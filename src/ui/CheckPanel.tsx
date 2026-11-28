@@ -34,6 +34,7 @@ export function paramsText(f: Finding, t: (k: string) => string): Record<string,
       .map((k) => (k === '@parent' ? t('assist.prop.parent') : k === '@node' ? t('knowledge.node') : t('prop.' + k)))
       .join(', ');
   if (typeof p.appliance === 'string') p.appliance = t('enum.applianceType.' + p.appliance);
+  if (f.ruleId === 'R-BONDING-SUPP' && typeof p.state === 'string') p.state = t('bonding.supp.' + p.state);
   if (typeof p.reason === 'string') {
     const k = ['wetRoom', 'sockets', 'lighting'].includes(p.reason) ? 'reason.' + p.reason : 'enum.applianceType.' + p.reason;
     p.reason = t(k);

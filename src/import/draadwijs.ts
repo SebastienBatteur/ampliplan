@@ -164,7 +164,8 @@ export function importDraadwijs(text: string, fileName = 'Projet Draadwijs'): Dr
   project.measurements = {
     ...project.measurements,
     ...(num(rp.aarding) !== undefined ? { earthResistanceOhm: num(rp.aarding) } : {}),
-    ...(num(met.isolatieAlgemeen) !== undefined ? { insulationMOhm: num(met.isolatieAlgemeen) } : {}),
+    // « isolatie algemeen » : valeur générale (circuits ensemble), pas une valeur par circuit (6.4.5.1)
+    ...(num(met.isolatieAlgemeen) !== undefined ? { insulationMOhm: num(met.isolatieAlgemeen), insulationGeneral: true } : {}),
     ...(typeof met.equipotentiaal === 'boolean' ? { bondingOk: met.equipotentiaal } : {}),
   };
 
