@@ -37,6 +37,7 @@ function describe(p: Project) {
     confirmedBy: [...new Set(e.filter((x) => x.by).map((x) => x.by))],
     emptyProtProps: emptyProt ? Object.keys(emptyProt.props).sort() : null,
     proposedCorrections: correctionList(p).length,
+    step7: JSON.stringify([(p.meta as { commonEarth?: boolean }).commonEarth ?? null, (p.measurements as { insulationGeneral?: boolean }).insulationGeneral ?? null, Object.keys((p.measurements as { insulationByCircuit?: object }).insulationByCircuit ?? {}).length, (p.measurements as { supplementaryBonding?: string }).supplementaryBonding ?? null]),
     socketNoEarthEarth: findNode(p.roots, ids.socketNoEarth)?.props.earth ?? null,
     findings: {
       unconfirmed: f.filter((x) => x.ruleId === 'R-UNCONFIRMED').length,

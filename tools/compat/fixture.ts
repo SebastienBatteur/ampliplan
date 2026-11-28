@@ -45,6 +45,12 @@ async function main() {
   emptyProt.children.push({ ...createNode('cable', {}, { survey: true }), children: [unsetSocket] });
   project.roots[0].children[0].children[0].children[0].children.push(emptyProt);
   project = { ...project, meta: { ...project.meta, supply: '' } };
+  // Champs de l'étape 7 (facultatifs) : terre commune, isolement général et par circuit, liaison supplémentaire
+  project = {
+    ...project,
+    meta: { ...project.meta, commonEarth: true, earthSwitchLocation: 'Cave' },
+    measurements: { ...project.measurements, insulationMOhm: 0.3, insulationGeneral: true, insulationByCircuit: { [emptyProt.id]: 2 }, supplementaryBonding: 'partial' },
+  };
   // Correction proposée pour la prise sans terre : le relevé (terre absente) n'est pas modifié
   const nc = checkProject(project).find((f) => f.ruleId === 'R-SOCKET-EARTH' && f.nodeId === socketNoEarth.id);
   if (!nc) throw new Error('constat R-SOCKET-EARTH attendu');
