@@ -13,7 +13,7 @@ const R = 'src/rules/be/rgie.ts';
 export const MUTANTS: Mutant[] = [
   { id: 'terre-100-vers-101', file: V, find: 'p(100, \'Ω\'', replace: 'p(101, \'Ω\'', why: 'seuil de 100 Ω (4.2.3.2)' },
   { id: 'terre-operateur', file: R, find: 're >= EARTH_MAX.value', replace: 're > EARTH_MAX.value', why: '100 Ω pile non conforme' },
-  { id: 'terre-30-vers-35', file: V, find: 'p(30, \'Ω\'', replace: 'p(35, \'Ω\'', why: 'seuil de 30 Ω (4.2.4.3 b)' },
+  { id: 'terre-30-vers-35', file: V, find: 'EARTH_EXTRA_MEASURES_ABOVE = p(30, \'Ω\'', replace: 'EARTH_EXTRA_MEASURES_ABOVE = p(35, \'Ω\'', why: 'seuil de 30 Ω (4.2.4.3 b)' },
   { id: 'isolement-0,5-vers-0,4', file: V, find: 'p(0.5, \'MΩ\'', replace: 'p(0.4, \'MΩ\'', why: 'résistance d\'isolement minimale' },
   { id: 'tableau-4.11-2,5-fusible', file: V, find: '[2.5, 16, 20]', replace: '[2.5, 20, 20]', why: 'fusible 16 A sur 2,5 mm²' },
   { id: 'tableau-4.11-1,5-disjoncteur', file: V, find: '[1.5, 10, 16]', replace: '[1.5, 10, 20]', why: 'disjoncteur 16 A sur 1,5 mm²' },
@@ -83,4 +83,12 @@ export const MUTANTS: Mutant[] = [
   { id: 'marque-prise', file: 'src/ui/labels.ts', find: "flag: (n) => (n.kind !== 'protection' && n.kind !== 'cable' && marks.get(n.id)?.size ? MARK : ''),", replace: "flag: () => '',", why: 'prise (terre, obturateurs) non confirmée marquée' },
   { id: 'synthese-toujours', file: 'src/print/PrintDocument.tsx', find: 'if (sec.checks) {\n    // Synthèse', replace: 'if (sec.checks && ctx.findings.length) {\n    // Synthèse', why: 'synthèse imprimée même sans constat (≠ conformité)' },
   { id: 'legende-circuits', file: 'src/print/PrintDocument.tsx', find: "{labelFn.marked && <p className=\"legend-note\">{t('marks.legend')}</p>}\n          </>", replace: '</>', why: 'légende de la marque sur la liste des circuits' },
+  { id: 'terre-commune-seuil', file: 'src/rules/be/rgie.ts', find: 'if (re > COMMON_EARTH_MAX.value)', replace: 'if (re >= COMMON_EARTH_MAX.value)', why: 'terre commune : 30 Ω pile conforme (≤ 30 Ω)' },
+  { id: 'terre-commune-presence', file: 'src/rules/be/rgie.ts', find: "if (!commonEarth) addPresence('R-EARTH-MISSING'", replace: "addPresence('R-EARTH-MISSING'", why: 'terre commune : pas de prise de terre à dessiner' },
+  { id: 'terre-commune-30', file: 'src/rules/be/rgie.ts', find: '} else if (re !== undefined) {', replace: '}\n  if (re !== undefined) {', why: 'terre commune : pas de double constat (100 Ω, mesures complémentaires)' },
+  { id: 'isolement-general', file: 'src/rules/be/rgie.ts', find: "if (!project.measurements.insulationGeneral) add('R-INSULATION'", replace: "if (project.measurements.insulationGeneral !== false) add('R-INSULATION'", why: 'valeur générale sous le seuil : mesure par circuit, pas une non-conformité' },
+  { id: 'isolement-tous-circuits', file: 'src/rules/be/rgie.ts', find: 'else if (!allCircuitsMeasured)', replace: 'else if (!allCircuitsMeasured || circuits.length > 0)', why: 'tous les circuits mesurés : la valeur générale ne compte plus' },
+  { id: 'isolement-par-circuit', file: 'src/rules/be/rgie.ts', find: "if (v !== undefined && v < INSULATION_MIN.value) add('R-INSULATION', nc, c.node.id", replace: "if (v !== undefined && v <= INSULATION_MIN.value) add('R-INSULATION', nc, c.node.id", why: 'circuit à 0,5 MΩ pile conforme' },
+  { id: 'liaison-supp-2025', file: 'src/rules/be/rgie.ts', find: "if (regime === 'new' || before2025 === 'no') add('R-BONDING-SUPP'", replace: "if (regime === 'new') add('R-BONDING-SUPP'", why: 'exécution après le 1/3/2025 : pas de dérogation 3.4' },
+  { id: 'liaison-supp-absente', file: 'src/rules/be/rgie.ts', find: "else if (regime === 'pre1981') add('R-BONDING-SUPP'", replace: "else if (regime !== 'new') add('R-BONDING-SUPP'", why: 'absente admise seulement avant 1981 (8.2.1, 15.2)' },
 ];
