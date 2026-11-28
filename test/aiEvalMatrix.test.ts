@@ -367,7 +367,9 @@ describe('ligne de commande : jamais d’appel sans autorisation explicite', () 
     writeFileSync(join(corpus, 'p1.truth.json'), JSON.stringify(truth([tdev({ ratedCurrentA: 16, label: 'Prises' })])));
     writeFileSync(join(corpus, 'lectures', 'p1.prediction.json'), JSON.stringify(reading(dev({ ratedCurrentA: 16, label: 'Prises' }))));
   });
-  afterAll(() => rmSync(root, { recursive: true, force: true }));
+  // Windows : un fichier encore ouvert par l'antivirus ou l'indexeur fait échouer la suppression (ENOTEMPTY) ; nouvelles
+  // tentatives, comme le fait Node pour rm -rf
+  afterAll(() => rmSync(root, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 }));
 
   it('sans --live : plan affiché, aucun appel, rien d’écrit', async () => {
     const reader = vi.fn<Reader>();
