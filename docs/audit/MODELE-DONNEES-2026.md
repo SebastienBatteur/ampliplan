@@ -100,7 +100,7 @@ cette source.
 | 4 | Dossier de preuves : base `default` / `imported` / `measured`, écrite par tous les chemins ; duplication ; migration des anciens relevés (« proposée (héritée) ») | **oui** |
 | 5 | Corrections en un clic sur un relevé : proposition de travaux au lieu de réécrire le fait | **oui** (comportement à valider) |
 | 6 | Interface et PDF : état « proposé » lisible, 4 langues ; le résumé du contrôle dit « aucun constat ≠ conformité » | non |
-| 7 | Terre commune, isolement par circuit, liaison supplémentaire (priorités 1 à 3 du §3) | **oui** |
+| 7 | Terre commune, isolement par circuit, liaison supplémentaire (priorités 1 à 3 du §3) — fait, voir §8 | **oui** |
 | 8 | Tests : migration d'anciens fichiers, provenance par chemin de création, photo, non-régression, mutation | — |
 
 ## 6. Risques résiduels de cette analyse
@@ -203,3 +203,27 @@ Limites : la liste de matériel n'est pas marquée ; les propriétés d'un élé
 champ (l'encart « à confirmer » de l'étape 4 les nomme) ; le dessin du tableau (étiquettes) n'est pas marqué.
 
 Retour arrière : `git revert` des commits ; aucun fichier n'est modifié.
+
+### Étape 7 — terre commune, isolement par circuit, liaison supplémentaire (28-29/11)
+
+Textes relus dans le PDF officiel (Livre 1, 2026) : 5.4.2.1 c (p. 176-177), 6.4.5.1 et tableau 6.1 (p. 201),
+6.5.8.1, 3 et 3.4 (p. 208-209), 8.2.1, 15 (p. 276).
+
+| Changement | Impact sur les projets | Compatibilité |
+|---|---|---|
+| `meta.commonEarth` (case dans l'onglet Projet, mention dans le cartouche avec le sectionneur commun, 7°) : seuil de 30 Ω, constat R-EARTH-COMMON ; R-EARTH-VALUE (100 Ω) et R-EARTH-30 ne s'appliquent pas ; la prise de terre n'a pas à être dessinée | Appartements : seuil juste (30 Ω au lieu de 100 Ω) ; plus de « terre manquante » sur l'unité | Version précédente : ignore le champ, applique 100 Ω et demande la terre (plus sévère, pas plus laxiste) |
+| `measurements.insulationGeneral` (valeur générale, circuits ensemble) et `insulationByCircuit` (tableau par circuit) : un circuit < 0,5 MΩ → non conforme sur ce circuit ; valeur générale < 0,5 MΩ → mesure par circuit (vérification), sauf si chaque circuit a sa valeur. Import Draadwijs : « isolatie algemeen » marqué valeur générale | Anciens projets : inchangés (une valeur sans indication garde son sens) | Version précédente : traite la valeur générale comme une non-conformité (plus sévère) et ignore les valeurs par circuit |
+| `measurements.supplementaryBonding` (complète / incomplète / absente) : constat R-BONDING-SUPP ; dérogations 6.5.8.1, 3.4 et 8.2.1, 15.2 en vérification, jamais acquises | Rien tant que non renseigné | Version précédente : ignore le champ (silence ; `bondingOk` reste lu) |
+
+Cas fonctionnels : 5 cas « non modélisés » deviennent exécutés (terre commune ×3, valeur générale, liaison
+supplémentaire) et 16 cas ajoutés ; le cas « terre commune à 31 Ω » de R-EARTH-30 attend désormais le silence (le
+constat est porté par R-EARTH-COMMON : pas de double constat). Restent non modélisés : obligation de la terre commune
+pour les immeubles depuis le 1/6/2020 (type de bâtiment), seuil TBTS de 0,25 MΩ (tension du circuit).
+Vérifications : 3 tests d'interface de l'onglet Projet ; 8 mutants (8 / 8 tués) ; un mutant existant
+(`terre-30-vers-35`) rendu non ambigu.
+
+Limites : la localisation du sectionneur commun n'est pas exigée par une règle (7°) ; la présence d'une salle de bain
+n'est pas déduite pour demander l'état de la liaison supplémentaire ; une valeur par circuit d'un circuit supprimé
+reste dans les mesures (ignorée).
+
+Retour arrière : `git revert` des commits ; les champs ajoutés sont facultatifs et ignorés des versions précédentes.

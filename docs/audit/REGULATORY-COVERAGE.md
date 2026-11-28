@@ -58,9 +58,11 @@ manque, est déduite ou contradictoire.
 | R-DOC-NOT-DRAWN | Équipement confirmé présent mais non dessiné | D | — | info insuffisante | n'existe que sur déclaration « présent » |
 | R-EARTH-MISSING | Prise de terre | P | élevée | non conforme (absence confirmée) | relevé non dessiné → inconnu (+ question) ; dessinée et déclarée absente → contradictoire ; conception non dessinée → non conforme |
 | R-EARTH-VALUE / R-EARTH-30 | Résistance de terre ≥ 100 Ω (RGIE 4.2.3.2 : « inférieure à 100 Ω ») / > 30 Ω | P | élevée / modérée | non conforme / avertissement | non mesurée → R-MEAS-MISSING (mesure nécessaire) |
-| R-INSULATION | Isolement < 0,5 MΩ | P | élevée | non conforme | non mesuré → R-MEAS-MISSING |
+| R-EARTH-COMMON | Prise de terre commune > 30 Ω (5.4.2.1 c.2 1° : « inférieure ou égale à 30 Ohms ») ; remplace R-EARTH-VALUE et R-EARTH-30 quand `meta.commonEarth` | P | élevée | non conforme | non mesurée → R-MEAS-MISSING |
+| R-INSULATION | Isolement < 0,5 MΩ, par circuit (`insulationByCircuit`) ou valeur saisie ; valeur générale (`insulationGeneral`) sous le seuil → mesure par circuit (vérification), sauf si tous les circuits ont leur valeur | P | élevée | non conforme / vérification | non mesuré → R-MEAS-MISSING |
 | R-MEAS-MISSING | Résistance de terre ou isolement non notés | P | — | vérification (mesure nécessaire) | — |
 | R-BONDING | Liaisons équipotentielles | P | élevée | non conforme (« non » saisi) | non saisi → vérification (mesure nécessaire) |
+| R-BONDING-SUPP | Liaison supplémentaire de la salle de bain incomplète ou absente (7.1.4.4) | P | élevée | non conforme ; avant le 1/3/2025 : incomplète → vérification (6.5.8.1, 3.4 ; 8.2.1, 15.1), absente avant 1981 → vérification (8.2.1, 15.2) | non saisie → rien (R-BONDING demande la vérification) |
 | R-RCD-TEST / R-RCD-TRIP | Essai des différentiels, temps ≤ 300 ms (500 ms type S) | P | élevée | non conforme | essai non noté → vérification (mesure nécessaire) |
 | R-PROT-RATING-MISSING | Calibre non renseigné | D | modérée | info insuffisante | la coordination est signalée à part (R-CABLE-PROT en relevé) |
 | R-PROT-KA-MISSING | Pouvoir de coupure non renseigné | D | faible | info insuffisante, jamais bloquant | — |
