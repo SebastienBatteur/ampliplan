@@ -8,6 +8,8 @@ import { ancestors, isCircuit, walk } from '../model/tree';
 export interface CircuitLabels {
   protection: (n: ElNode) => string[];
   cable: (n: ElNode) => string;
+  /** Différentiel en amont (« 30 mA type A », marqué s'il n'est pas confirmé). */
+  rcd?: (n: ElNode) => string;
 }
 
 type T = (k: string, p?: Record<string, string | number>) => string;
@@ -42,7 +44,7 @@ export function circuitRows(project: Project, numbering: Map<string, string>, la
       letter,
       name: String(c.props.circuitName ?? ''),
       protection: labels.protection(c).slice(1).join(' · '),
-      rcd: rcd ? `${rcd.props.residualCurrent} mA${rcd.props.rcdType ? ' type ' + rcd.props.rcdType : ''}` : '',
+      rcd: rcd ? (labels.rcd?.(rcd) ?? `${rcd.props.residualCurrent} mA${rcd.props.rcdType ? ' type ' + rcd.props.rcdType : ''}`) : '',
       cable: cable ? labels.cable(cable) : '',
       points: items.length,
       rooms: rooms.join(', '),

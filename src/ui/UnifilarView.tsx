@@ -51,7 +51,11 @@ export function UnifilarView() {
   return (
     <div className="canvas-wrap">
       {adding && <AddMenu node={adding.node} at={adding.at} onClose={() => setAdding(null)} />}
-      <div className="canvas-hint">{t(coarse ? 'add.hintTouch' : 'add.hint')}</div>
+      <div className="canvas-hint">
+        {t(coarse ? 'add.hintTouch' : 'add.hint')}
+        {/* Valeurs non confirmées marquées « ? » (ADR-0010) */}
+        {labelFn.marked && <span className="marks-legend"> · {t('marks.legend')}</span>}
+      </div>
       <div className="canvas-tools">
         <button onClick={pz.fit}>{t('action.zoomFit')}</button>
         <button onClick={() => setMeta({ unifilarDirection: up ? 'down' : 'up' })} title={t(up ? 'unifilar.dirDown' : 'unifilar.dirUp')}>

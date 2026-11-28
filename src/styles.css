@@ -1384,6 +1384,14 @@ button.link {
   flex-direction: column;
   overflow: hidden;
 }
+/* Légende de la marque « ? » (valeurs non confirmées, ADR-0010) */
+.cartouche .c-mark {
+  font-size: 2mm;
+  font-weight: 700;
+}
+.marks-legend {
+  color: var(--text);
+}
 .cartouche .c-col:first-child {
   border-left: none;
 }

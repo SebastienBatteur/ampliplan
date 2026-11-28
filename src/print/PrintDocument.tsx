@@ -16,7 +16,9 @@ import { walk } from '../model/tree';
 import { Walls, PlanSymbol, S, planBounds } from '../ui/PlanView';
 import { DeviceFace, DEV_H, LABEL_H, MARGIN, MOD, ROW_PITCH, rowTop } from '../ui/BoardView';
 import { boardSize, enclosures, placed } from '../board/model';
-import { DRAFT_KEYS, isDocumentary, type DraftLevel, type Finding } from '../rules';
+import { DRAFT_KEYS, isDocumentary, isPhysicalNonCompliance, needsVerification, type DraftLevel, type Finding } from '../rules';
+import { evaluateProject, summarize } from '../regulations';
+import { proposedCorrections } from '../assist/corrections';
 import { blockingText, findingRank, knowledgeText, ruleText } from '../ui/CheckPanel';
 import { APP_NAME } from '../brand';
 import type { Lang } from '../i18n';
@@ -204,6 +206,7 @@ function Cartouche({ ctx, title, page, pages }: { ctx: Ctx; title: string; page:
           {m.mainCurrent ? ` — ${m.mainCurrent} A` : ''} — {t('project.earthing')} {m.earthing}
         </div>
         {m.ean && <div>EAN {m.ean}</div>}
+        {ctx.labelFn.marked && <div className="c-mark">{t('marks.short')}</div>}
         {m.earthSwitchLocation && (
           <div>
             {t('project.earthSwitch')} : {m.earthSwitchLocation}
@@ -341,30 +344,33 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       pages.push({
         kind: t('print.circuits'),
         body: (
-          <table className="print-table">
-            <thead>
-              <tr>
-                <th>{t('print.col.circuit')}</th>
-                <th>{t('print.col.name')}</th>
-                <th>{t('print.col.protection')}</th>
-                <th>{t('print.col.rcd')}</th>
-                <th>{t('print.col.cable')}</th>
-                <th>{t('print.col.points')}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.slice(i * perPage, (i + 1) * perPage).map((r) => (
-                <tr key={r.id}>
-                  <td className="b">{r.letter}</td>
-                  <td>{r.name}</td>
-                  <td>{r.protection}</td>
-                  <td>{r.rcd || '—'}</td>
-                  <td>{r.cable || '—'}</td>
-                  <td>{r.points}</td>
+          <>
+            <table className="print-table">
+              <thead>
+                <tr>
+                  <th>{t('print.col.circuit')}</th>
+                  <th>{t('print.col.name')}</th>
+                  <th>{t('print.col.protection')}</th>
+                  <th>{t('print.col.rcd')}</th>
+                  <th>{t('print.col.cable')}</th>
+                  <th>{t('print.col.points')}</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.slice(i * perPage, (i + 1) * perPage).map((r) => (
+                  <tr key={r.id}>
+                    <td className="b">{r.letter}</td>
+                    <td>{r.name}</td>
+                    <td>{r.protection}</td>
+                    <td>{r.rcd || '—'}</td>
+                    <td>{r.cable || '—'}</td>
+                    <td>{r.points}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            {labelFn.marked && <p className="legend-note">{t('marks.legend')}</p>}
+          </>
         ),
       });
     }
@@ -392,6 +398,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
             );
           })}
           <p className="legend-note">{t('print.legendNote')}</p>
+          {labelFn.marked && <p className="legend-note">{t('marks.legend')}</p>}
         </div>
       ),
     });
@@ -537,6 +544,46 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
           </div>
         ),
       });
+  }
+
+  if (sec.checks) {
+    // Synthèse, toujours imprimée : l'absence de constat n'est jamais présentée comme une conformité (ADR-0010) ;
+    // exigences satisfaites / non satisfaites / sans données distinguées ; corrections proposées non exécutées.
+    const counts = summarize(evaluateProject(project, ctx.findings));
+    const corrections = proposedCorrections(project);
+    pages.push({
+      kind: t('print.summary'),
+      body: (
+        <div className="print-summary">
+          <p className="print-note">
+            {t('check.disclaimer')} {t('check.liability')}
+          </p>
+          <p>
+            {t('check.requirements', { ok: counts.satisfied, nok: counts.notSatisfied, na: counts.notApplicable, pending: counts.insufficientData + counts.toVerify, rec: counts.recommendation })}
+          </p>
+          <p>{t('check.counts', { nc: ctx.findings.filter(isPhysicalNonCompliance).length, verify: ctx.findings.filter(needsVerification).length, doc: ctx.findings.filter(isDocumentary).length })}</p>
+          {!ctx.findings.length && <p className="b">{t('check.ok')}</p>}
+          {labelFn.marked && <p className="legend-note">{t('marks.legend')}</p>}
+          {corrections.length > 0 && (
+            <>
+              <p className="b">{t('print.corrections', { n: corrections.length })}</p>
+              <table className="print-table">
+                <tbody>
+                  {corrections.map((c) => (
+                    <tr key={c.id}>
+                      <td className="b">{numbering.get(c.nodeId) ?? ''}</td>
+                      <td>{t(c.text.key, c.text.params)}</td>
+                      <td className="small">{c.ruleId}</td>
+                      <td className="small">{c.at.slice(0, 10)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </>
+          )}
+        </div>
+      ),
+    });
   }
 
   if (sec.checks && ctx.findings.length) {

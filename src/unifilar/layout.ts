@@ -33,6 +33,12 @@ export interface LabelFn {
   protection: (n: ElNode) => string[];
   cable: (n: ElNode) => string;
   title: (n: ElNode) => string;
+  /** Marque « ? » d'un élément dont une valeur n'est pas confirmée (hors protections et câbles, marqués valeur par valeur). */
+  flag?: (n: ElNode) => string;
+  /** Différentiel (« 30 mA type A »), marqué s'il n'est pas confirmé (liste des circuits). */
+  rcd?: (n: ElNode) => string;
+  /** Au moins une valeur marquée : la légende de la marque est affichée. */
+  marked?: boolean;
 }
 
 const GAP = 28;
@@ -199,7 +205,7 @@ export function layoutUnifilar(
     const labels: string[] = [];
     if (node.kind === 'protection') labels.push(...L.protection(node));
     else if (node.kind === 'cable') labels.push(L.cable(node));
-    else labels.push(L.title(node));
+    else labels.push(L.title(node) + (L.flag?.(node) ?? ''));
     if (node.location && node.kind !== 'protection') labels.push(truncate(node.location, 26));
     const labelW = Math.max(0, ...labels.map((s, i) => textWidth(s, i === 0 && node.kind === 'protection' ? FONT + 1 : FONT)));
 
@@ -277,7 +283,7 @@ export function layoutUnifilar(
       return { w: b.w + 10, h: b.h, entry: ey, prims: [{ t: 'line', x1: 0, y1: ey, x2: 10 + b.entry, y2: ey, n: node.id }, ...shift(b.prims, 10, 0)] };
     }
     const prims: Prim[] = [];
-    const ref = L.ref(node.id);
+    const ref = (L.ref(node.id) ?? '') + (L.flag?.(node) ?? '') || undefined;
     let { w: SW } = symbolSize(node, 'h');
     const cy = 16; // y de l'axe dans la ligne
     if (node.kind === 'cable') SW = Math.max(44, textWidth(L.cable(node), 9) + 8);
