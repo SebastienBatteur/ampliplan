@@ -17,6 +17,7 @@
  */
 import type { ElNode, Project } from '../model/types';
 import { computeNumbering } from '../model/tree';
+import { surveyNodeIds } from '../rules';
 
 type Props = Record<string, string | boolean>;
 interface Item {
@@ -78,10 +79,12 @@ function breakerProps(p: ElNode['props']): Props {
   const withKa = bescherming === 'automatisch' || bescherming === 'differentieel' || bescherming === 'differentieelautomaat';
   return {
     bescherming,
-    aantal_polen: POLEN[str(p.poles)] ?? '2',
+    // Donnée inconnue exportée vide, comme le calibre (ADR-0010, décision 7) : jamais un nombre de pôles ni une
+    // sensibilité supposés
+    aantal_polen: POLEN[str(p.poles)] ?? '',
     amperage: str(p.ratedCurrent),
     curve_automaat: bescherming === 'automatisch' || bescherming === 'differentieelautomaat' ? str(p.curve) : '',
-    differentieel_delta_amperage: str(p.residualCurrent || '300'),
+    differentieel_delta_amperage: str(p.residualCurrent),
     type_differentieel: rcdType === 'A' || rcdType === 'B' ? rcdType : '',
     differentieel_is_selectief: rcdType.includes('S'),
     kortsluitvermogen: withKa ? str(p.breakingCapacity) : '',
@@ -107,6 +110,7 @@ export function exportEendraadschema(project: Project, fileName = 'voltaplan.eds
   const items: Item[] = [];
   let next = 1;
   const num = computeNumbering(project.roots);
+  const survey = surveyNodeIds(project);
   const add = (parent: number, indent: number, props: Props, adres?: string): number => {
     const id = next++;
     items.push({ id, parent, indent, collapsed: false, sourcelist: null, props: { ...BASE, ...props, adres: adres ?? '' } });
@@ -131,8 +135,10 @@ export function exportEendraadschema(project: Project, fileName = 'voltaplan.eds
         case 'socket':
           props = {
             type: 'Contactdoos',
-            is_geaard: p.earth !== false,
-            is_kinderveilig: p.childSafety !== false,
+            // Conception : valeur absente = symbole par défaut (avec terre et obturateurs). Relevé : absente = inconnue ;
+            // le format n'a pas d'« inconnu », la case reste décochée (jamais une présence supposée).
+            is_geaard: p.earth === true || (p.earth === undefined && !survey.has(n.id)),
+            is_kinderveilig: p.childSafety === true || (p.childSafety === undefined && !survey.has(n.id)),
             aantal: String(Math.min(6, Math.max(1, Number(p.count) || 1))),
             is_halfwaterdicht: p.splashProof === true,
             is_meerfasig: p.threePhase === true,
