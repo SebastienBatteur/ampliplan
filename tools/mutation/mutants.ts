@@ -91,4 +91,10 @@ export const MUTANTS: Mutant[] = [
   { id: 'isolement-par-circuit', file: 'src/rules/be/rgie.ts', find: "if (v !== undefined && v < INSULATION_MIN.value) add('R-INSULATION', nc, c.node.id", replace: "if (v !== undefined && v <= INSULATION_MIN.value) add('R-INSULATION', nc, c.node.id", why: 'circuit à 0,5 MΩ pile conforme' },
   { id: 'liaison-supp-2025', file: 'src/rules/be/rgie.ts', find: "if (regime === 'new' || before2025 === 'no') add('R-BONDING-SUPP'", replace: "if (regime === 'new') add('R-BONDING-SUPP'", why: 'exécution après le 1/3/2025 : pas de dérogation 3.4' },
   { id: 'liaison-supp-absente', file: 'src/rules/be/rgie.ts', find: "else if (regime === 'pre1981') add('R-BONDING-SUPP'", replace: "else if (regime !== 'new') add('R-BONDING-SUPP'", why: 'absente admise seulement avant 1981 (8.2.1, 15.2)' },
+  { id: 'import-draadwijs-defaut', file: 'src/import/draadwijs.ts', find: 'ratedCurrent: num(p.In),', replace: 'ratedCurrent: num(p.In) ?? 16,', why: 'import Draadwijs : pas de calibre inventé' },
+  { id: 'import-planelec-defaut', file: 'src/import/planelec.ts', find: 'section: num(p.crossSection),', replace: 'section: num(p.crossSection) ?? 2.5,', why: 'import PlanElec : pas de section inventée' },
+  { id: 'import-volter-defaut', file: 'src/import/volter.ts', find: 'curve: str(m.breakerCurve),', replace: "curve: str(m.breakerCurve) ?? 'C',", why: 'import Volter : pas de courbe inventée' },
+  { id: 'import-condui-defaut', file: 'src/import/condui.ts', find: "poles: POLES[String(p.polesConfig ?? '')],", replace: "poles: POLES[String(p.polesConfig ?? '')] ?? '1P+N',", why: 'import Condui : pas de pôles inventés' },
+  { id: 'export-eds-poles', file: 'src/export/eendraadschema.ts', find: "aantal_polen: POLEN[str(p.poles)] ?? '',", replace: "aantal_polen: POLEN[str(p.poles)] ?? '2',", why: 'export Eendraadschema : pôles inconnus vides' },
+  { id: 'export-eds-terre', file: 'src/export/eendraadschema.ts', find: 'is_geaard: p.earth === true || (p.earth === undefined && !survey.has(n.id)),', replace: 'is_geaard: p.earth !== false,', why: 'export Eendraadschema : terre de relevé jamais supposée' },
 ];
