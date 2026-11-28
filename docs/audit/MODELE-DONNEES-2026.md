@@ -182,3 +182,24 @@ imprimés ; pas de vérification à la main dans l'application.
 
 Retour arrière : `git revert` des commits ; les fichiers enregistrés gardent `evidence.corrections`, ignoré par les
 versions qui ne le connaissent pas.
+
+### Étape 6 — interface et dossier imprimé (28/11)
+
+| Changement | Impact sur les projets | Compatibilité |
+|---|---|---|
+| Marque « ? » sur chaque valeur non confirmée (assistant, import, valeur historique d'une partie existante) : unifilaire à l'écran et imprimé, liste des circuits, export CSV ; repère marqué pour une prise ou un autre point | Un ancien relevé ouvert montre ses valeurs « ? » jusqu'à la confirmation sur place ; une conception sans assistant ne change pas | aucun changement de format |
+| Légende de la marque (4 langues) : sous l'unifilaire, dans le cartouche, page des symboles, liste des circuits, synthèse | — | — |
+| Synthèse du contrôle imprimée même sans constat ; corrections proposées listées (date, règle) ; « aucun constat » ≠ attestation de conformité (écran et dossier) | Le dossier d'un projet sans constat porte désormais une page de synthèse | — |
+
+Vérifications : 8 tests (marques, libellés, unifilaire, liste des circuits, synthèse sans constat, corrections
+dans la synthèse) ; 6 mutants (6 / 6 tués) ; vérification visuelle dans l'application (unifilaire, contrôle en
+thème sombre, aperçu d'impression : cartouche sans débordement).
+
+Constat en passant, non lié à cette étape : dans l'aperçu, la page des constats « Contrôle RGIE » de l'essai
+(11 constats aux textes longs) dépasse la hauteur de la page ; le découpage (22 lignes par page en A4) n'a pas été
+modifié.
+
+Limites : la liste de matériel n'est pas marquée ; les propriétés d'un élément ne montrent pas de « ? » champ par
+champ (l'encart « à confirmer » de l'étape 4 les nomme) ; le dessin du tableau (étiquettes) n'est pas marqué.
+
+Retour arrière : `git revert` des commits ; aucun fichier n'est modifié.

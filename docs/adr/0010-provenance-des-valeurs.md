@@ -165,6 +165,15 @@ schéma et l'intégrité ; deux systèmes de provenance en parallèle.
   expliquée en légende, dans les quatre langues. Le résumé distingue non-conformités établies, recommandations,
   données manquantes et exigences non évaluées ; l'absence de constat n'est jamais présentée comme une preuve de
   conformité globale.
+  *Réalisé (étape 6)* : marque « ? » valeur par valeur (calibre et courbe, pôles, sensibilité et type, pouvoir de
+  coupure, type et section du câble ; repère de l'élément pour une prise ou un autre point) dans l'unifilaire à
+  l'écran et imprimé, la liste des circuits et son export CSV. Sont marquées les valeurs non confirmées de
+  l'assistant ou d'un import et les valeurs historiques des parties existantes (`src/assist/marks.ts`). Légende :
+  sous l'unifilaire à l'écran, dans le cartouche de chaque page imprimée, sur la page des symboles, la liste des
+  circuits et la synthèse. Synthèse du contrôle **toujours** imprimée, même sans constat : exigences satisfaites /
+  non satisfaites / non applicables / à compléter, non-conformités, vérifications, exigences documentaires,
+  corrections proposées non exécutées ; « aucun constat » dit explicitement que ce n'est pas une attestation de
+  conformité (écran et dossier). La liste de matériel n'est pas marquée (étape ultérieure).
 - **Photo** : une lecture reste `aiInferred` non confirmée jusqu'à confirmation ; elle n'est plus comparée à une
   valeur par défaut.
 
