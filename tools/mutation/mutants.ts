@@ -102,4 +102,5 @@ export const MUTANTS: Mutant[] = [
   { id: 'rcd30-plein-execution', file: 'src/rules/fixes.ts', find: '    if (rcd && (!isRcd30(rcd) || circuitsUnder(rcd) >= CIRCUITS_PER_RCD30_MAX.value)) rcd = undefined;\n', replace: '', why: '30 mA plein à l’exécution : nouveau 30 mA' },
   { id: 'correction-perimee', file: 'src/assist/corrections.ts', find: 'if (!stillApplies(project, c)) {', replace: 'if (!stillApplies(project, c) && c.changes.length < 0) {', why: 'proposition périmée : remplacée, rien appliqué' },
   { id: 'isolement-double', file: 'src/rules/be/rgie.ts', find: "      if (!reported) add('R-INSULATION', nc, undefined, { value: iso });", replace: "      add('R-INSULATION', nc, undefined, { value: iso });", why: 'pas de double constat d’isolement' },
+  { id: 'assistant-releve-reseau', file: 'src/ui/NewProjectWizard.tsx', find: "const supply = supplyChoice ?? (kind === 'existing' ? '' : SUPPLIES[0]);", replace: 'const supply = supplyChoice ?? SUPPLIES[0];', why: 'relevé créé tout de suite : réseau inconnu' },
 ];
