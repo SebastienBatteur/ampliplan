@@ -5,6 +5,7 @@ import { ALLOWED_CHILDREN } from '../src/model/schema';
 import { walk } from '../src/model/tree';
 import type { ElNode, Project } from '../src/model/types';
 import { frWarnings } from './warnText';
+import { expectNothingInvented, stripKeys } from './importSurvey';
 
 const node = (id: string, type: string, props: Record<string, unknown>, children: unknown[] = []) => ({ id, type, props, children });
 const mcb = (id: string, name: string, amps: string, section: string, children: unknown[]) =>
@@ -145,5 +146,14 @@ describe('import Draadwijs (.draadwijs)', () => {
       console.log(p, { nodes, symbols, pages: project.plan.pages.length, furniture: project.plan.pages[0].furniture?.length }, warnings);
       expect(frWarnings(warnings).join('\n')).not.toMatch(/non reconnu/);
     }
+  });
+});
+
+describe('Relevé importé sans caractéristiques : rien d’inventé (ADR-0010, décision 9)', () => {
+  it('installation existante ; protections et câbles sans calibre, courbe, pôles, pouvoir de coupure ni section', () => {
+    const { project } = importDraadwijs(JSON.stringify(stripKeys(sample(), ['In', 'polen', 'curve', 'Icn', 'mA', 'diffMA', 'sectie', 'aders', 'kabeltype', 'kabelAnders', 'aarding', 'kinderveiligheid'])));
+    const n = expectNothingInvented(project, { sockets: true });
+    expect(n.protections).toBeGreaterThan(0);
+    expect(n.cables).toBeGreaterThan(0);
   });
 });

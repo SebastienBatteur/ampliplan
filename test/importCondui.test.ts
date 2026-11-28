@@ -7,6 +7,7 @@ import { ALLOWED_CHILDREN } from '../src/model/schema';
 import { computeNumbering, walk } from '../src/model/tree';
 import type { ElNode } from '../src/model/types';
 import { frWarnings } from './warnText';
+import { expectNothingInvented, stripKeys } from './importSurvey';
 
 const place = (id: string, x: number, y: number, floorId = 'F0') => ({
   id,
@@ -524,5 +525,15 @@ describe('import Condui', () => {
     expect(slots['rcd']).toEqual({ row: 1, col: 0 });
     expect(slots['d']).toEqual({ row: 1, col: 2 });
     expect(Object.keys(slots)).toHaveLength(4);
+  });
+});
+
+describe('Relevé importé sans caractéristiques : rien d’inventé (ADR-0010, décision 9)', () => {
+  // Prises : terre et obturateurs viennent du symbole choisi dans le fichier (déclaration explicite), pas d’un défaut
+  it('installation existante ; protections et câbles sans calibre, courbe, pôles, pouvoir de coupure ni section', () => {
+    const { project } = importCondui(JSON.stringify(stripKeys(sample(), ['ratingA', 'polesConfig', 'curve', 'breakingCapacityKa', 'sensitivityMa', 'kind', 'sectionMm2', 'conductors', 'sectionWireOverrides'])));
+    const n = expectNothingInvented(project, { sockets: false });
+    expect(n.protections).toBeGreaterThan(0);
+    expect(n.cables).toBeGreaterThan(0);
   });
 });

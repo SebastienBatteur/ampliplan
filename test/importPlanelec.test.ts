@@ -5,6 +5,7 @@ import { ALLOWED_CHILDREN } from '../src/model/schema';
 import { walk } from '../src/model/tree';
 import type { ElNode, Project } from '../src/model/types';
 import { frWarnings } from './warnText';
+import { expectNothingInvented, stripKeys } from './importSurvey';
 
 const n = (id: string, family: string, props: Record<string, unknown>, children: unknown[] = [], extra: Record<string, unknown> = {}) => ({ id, family, props, children, ...extra });
 const breaker = (id: string, kind: string, amps: number, children: unknown[], name?: string, residual = 30) =>
@@ -146,5 +147,14 @@ describe('import PlanElec Sketch (.planelec.json)', () => {
       console.log(p, { nodes, symbols, pages: project.plan.pages.length, loose: project.loose.length }, warnings);
       expect(frWarnings(warnings).join('\n')).not.toMatch(/non reconnu/);
     }
+  });
+});
+
+describe('Relevé importé sans caractéristiques : rien d’inventé (ADR-0010, décision 9)', () => {
+  it('installation existante ; protections et câbles sans calibre, courbe, pôles, pouvoir de coupure ni section', () => {
+    const { project } = importPlanelec(JSON.stringify(stripKeys(sample(), ['ratedCurrent', 'poles', 'curve', 'breakingCapacity', 'residualCurrent', 'crossSection', 'cores', 'type', 'pe', 'childProtection'])));
+    const n = expectNothingInvented(project, { sockets: true });
+    expect(n.protections).toBeGreaterThan(0);
+    expect(n.cables).toBeGreaterThan(0);
   });
 });

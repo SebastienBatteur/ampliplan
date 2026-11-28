@@ -6,6 +6,7 @@ import { walk } from '../src/model/tree';
 import { ALLOWED_CHILDREN } from '../src/model/schema';
 import type { ElNode, Project } from '../src/model/types';
 import { frWarnings } from './warnText';
+import { expectNothingInvented, stripKeys } from './importSurvey';
 
 /** Sauvegarde Volter fabriquée pour le test (même forme que les fichiers d'essai, données inventées). */
 function sample() {
@@ -264,5 +265,15 @@ describe('import Volter (.vschema)', () => {
     expect(slots['r30']).toEqual({ row: 1, col: 0 });
     expect(slots['c-light']).toEqual({ row: 1, col: w('r30') });
     expect(slots['c-sock']).toEqual({ row: 1, col: w('r30') + w('c-light') });
+  });
+});
+
+describe('Relevé importé sans caractéristiques : rien d’inventé (ADR-0010, décision 9)', () => {
+  // Prises : terre et obturateurs viennent du symbole choisi dans le fichier (déclaration explicite), pas d’un défaut
+  it('installation existante ; protections et câbles sans calibre, courbe, pôles, pouvoir de coupure ni section', () => {
+    const { project } = importVolter(JSON.stringify(stripKeys(sample(), ['ampere', 'foutstroom', 'polen', 'kortsluitstroom', 'breakerCurve', 'kabelType', 'draaddikte', 'aantalAders'])));
+    const n = expectNothingInvented(project, { sockets: false });
+    expect(n.protections).toBeGreaterThan(0);
+    expect(n.cables).toBeGreaterThan(0);
   });
 });
