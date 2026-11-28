@@ -65,6 +65,9 @@ export function pruneReferences(project: Project, alsoDerogations = true): Proje
   }
   const rcdTests = filterKeys(project.measurements.rcdTests, has);
   if (rcdTests && Object.keys(rcdTests).length !== Object.keys(project.measurements.rcdTests ?? {}).length) changed = true;
+  const insulationByCircuit = filterKeys(project.measurements.insulationByCircuit, has);
+  const insulationChanged = !!insulationByCircuit && Object.keys(insulationByCircuit).length !== Object.keys(project.measurements.insulationByCircuit ?? {}).length;
+  if (insulationChanged) changed = true;
   const syncedIds = project.meta.syncedIds?.filter(has);
   if (syncedIds && syncedIds.length !== project.meta.syncedIds!.length) changed = true;
   const derogations = alsoDerogations ? project.meta.derogations?.filter((d) => !d.nodeId || has(d.nodeId)) : project.meta.derogations;
@@ -79,7 +82,11 @@ export function pruneReferences(project: Project, alsoDerogations = true): Proje
     ...(evidence ? { evidence } : {}),
     plan: { ...project.plan, pages },
     boards,
-    measurements: rcdTests ? { ...project.measurements, rcdTests } : project.measurements,
+    measurements: {
+      ...project.measurements,
+      ...(rcdTests ? { rcdTests } : {}),
+      ...(insulationChanged ? { insulationByCircuit: Object.keys(insulationByCircuit!).length ? insulationByCircuit : undefined } : {}),
+    },
     meta: { ...project.meta, ...(syncedIds ? { syncedIds } : {}), ...(derogations ? { derogations } : {}) },
   };
 }
@@ -130,6 +137,7 @@ export function validateProject(project: Project): Issue[] {
     for (const id of Object.keys(layout.checks ?? {})) ref(id, 'boards.checks');
   }
   for (const id of Object.keys(project.measurements.rcdTests ?? {})) ref(id, 'rcdTests');
+  for (const id of Object.keys(project.measurements.insulationByCircuit ?? {})) ref(id, 'insulationByCircuit');
   for (const id of project.meta.syncedIds ?? []) ref(id, 'syncedIds');
   for (const d of project.meta.derogations ?? []) if (d.nodeId) ref(d.nodeId, 'derogations');
   return issues;

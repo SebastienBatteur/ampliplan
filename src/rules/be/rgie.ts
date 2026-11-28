@@ -341,7 +341,11 @@ function checkRgie(project: Project): Finding[] {
   const allCircuitsMeasured = circuits.length > 0 && circuits.every((c) => n(byCircuit[c.node.id]) !== undefined);
   const iso = project.measurements.insulationMOhm;
   if (iso !== undefined && iso < INSULATION_MIN.value) {
-    if (!project.measurements.insulationGeneral) add('R-INSULATION', nc, undefined, { value: iso });
+    // Valeur saisie = plus faible valeur par circuit : déjà signalée si ce circuit a sa propre valeur (pas de double constat)
+    const reported = circuits.some((c) => (n(byCircuit[c.node.id]) ?? Infinity) <= iso);
+    if (!project.measurements.insulationGeneral) {
+      if (!reported) add('R-INSULATION', nc, undefined, { value: iso });
+    }
     else if (!allCircuitsMeasured) add('R-INSULATION', nc, undefined, { value: iso }, { status: 'manualCheck', knowledge: 'measureNeeded' });
   }
   // Liaisons équipotentielles : « non » saisi = violation constatée ; non saisi = vérification sur place nécessaire.
@@ -375,7 +379,7 @@ function checkRgie(project: Project): Finding[] {
   // Différentiel dessiné sans essai noté : l'essai reste à faire (vérification, jamais bloquant).
   const tests = project.measurements.rcdTests ?? {};
   for (const { node } of infos) if (isRcd(node) && !tests[node.id]) add('R-RCD-TEST', nc, node.id, undefined, { knowledge: 'measureNeeded' });
-  if (re === undefined || iso === undefined) add('R-MEAS-MISSING', 'info', undefined, undefined, { knowledge: 'measureNeeded' });
+  if (re === undefined || (iso === undefined && !allCircuitsMeasured)) add('R-MEAS-MISSING', 'info', undefined, undefined, { knowledge: 'measureNeeded' });
 
   for (const { node, ancestors } of infos) {
     // --- Protections ---
