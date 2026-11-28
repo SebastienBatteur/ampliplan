@@ -188,11 +188,44 @@ export interface HistoricValue {
   prop: string;
 }
 
+/**
+ * Modification d'une correction (ADR-0010, décision 3) : valeur d'une propriété (`previous` : valeur relevée au
+ * moment de la proposition), ou circuit rangé sous un différentiel 30 mA du tableau (`rcdId` absent : un nouveau).
+ */
+export type CorrectionChange =
+  | { op: 'set'; nodeId: string; prop: string; value: PropValue; previous?: PropValue | null }
+  | { op: 'moveUnder30'; nodeId: string; boardId: string; rcdId?: string };
+
+/**
+ * Correction d'un constat sur une partie relevée (ADR-0010, décision 3). L'état relevé (l'arbre) n'est PAS modifié
+ * tant que l'exécution des travaux n'est pas confirmée : le constat reste sur l'état relevé. États :
+ *  - `proposed` : correction proposée et retenue (liste des travaux ; l'état projeté = relevé + corrections proposées) ;
+ *  - `done` : travaux réalisés, exécution confirmée par l'utilisateur (date, auteur) ; l'arbre est alors modifié ;
+ *  - `withdrawn` : proposition retirée par l'utilisateur ; `superseded` : un élément visé n'existe plus.
+ * Rangée à part de `proposals` (propositions de l'assistant) : une version précédente l'ignore et ne peut donc pas
+ * l'appliquer comme une lecture de photo.
+ */
+export interface Correction {
+  id: string; // cor_…
+  ruleId: string;
+  /** Élément du constat corrigé. */
+  nodeId: string;
+  changes: CorrectionChange[];
+  /** Libellé (clé de traduction « fix.… » et paramètres). */
+  text: { key: string; params?: Record<string, string | number> };
+  status: 'proposed' | 'done' | 'withdrawn' | 'superseded';
+  /** Date de la proposition. */
+  at: string;
+  decidedAt?: string;
+  /** Auteur de la confirmation d'exécution (nom de l'installateur du projet), si connu. */
+  by?: string;
+}
+
 export interface HistoryEntry {
   at: string;
   actor: 'user' | 'assistant';
-  action: 'accept' | 'reject' | 'answer' | 'dismiss' | 'edit' | 'snapshot' | 'purge';
-  refs: { proposal?: string; question?: string; nodeId?: string; prop?: string; batch?: string };
+  action: 'accept' | 'reject' | 'answer' | 'dismiss' | 'edit' | 'snapshot' | 'purge' | 'propose' | 'works';
+  refs: { proposal?: string; question?: string; nodeId?: string; prop?: string; batch?: string; correction?: string };
   before?: PropValue | null;
   after?: PropValue | null;
   note?: string;
@@ -207,6 +240,8 @@ export interface Evidence {
   provenance: Provenance[];
   /** Valeurs historiques non confirmées (facultatif ; absent dans les fichiers antérieurs). */
   historic?: HistoricValue[];
+  /** Corrections des constats d'une partie relevée (facultatif ; absent dans les fichiers antérieurs). */
+  corrections?: Correction[];
   history: HistoryEntry[];
 }
 
@@ -220,7 +255,7 @@ export function emptyEvidence(): Evidence {
 
 let counter = 0;
 /** Identifiant stable et unique (préfixe lisible + horodatage + aléa). */
-export function evidenceId(prefix: 'src' | 'obs' | 'prp' | 'q' | 'tmp'): string {
+export function evidenceId(prefix: 'src' | 'obs' | 'prp' | 'q' | 'tmp' | 'cor'): string {
   counter = (counter + 1) % 1_000_000;
   return `${prefix}_${Date.now().toString(36)}${counter.toString(36)}${Math.random().toString(36).slice(2, 8)}`;
 }
@@ -240,6 +275,7 @@ export const evidenceSchema = loose({
   questions: z.array(loose({ id: z.string(), kind: z.string(), status: z.string() })),
   provenance: z.array(loose({ nodeId: z.string(), prop: z.string(), basis: z.string() })),
   historic: z.array(loose({ nodeId: z.string(), prop: z.string() })).optional(),
+  corrections: z.array(loose({ id: z.string(), ruleId: z.string(), nodeId: z.string(), status: z.string(), changes: z.array(loose({ op: z.string(), nodeId: z.string() })) })).optional(),
   history: z.array(loose({ at: z.string(), actor: z.string(), action: z.string() })),
 });
 
@@ -279,7 +315,14 @@ export function pruneEvidence(ev: Evidence, alive: Set<string>): Evidence {
     changed = true;
     return { ...q, status: 'dismissed' as const };
   });
-  return changed ? { ...ev, provenance, ...(historic ? { historic } : {}), proposals, questions } : ev;
+  // Correction proposée dont un élément visé (constat, cible, tableau, différentiel choisi) a disparu : remplacée
+  const correctionIds = (c: Correction) => [c.nodeId, ...c.changes.flatMap((x) => (x.op === 'set' ? [x.nodeId] : [x.nodeId, x.boardId, ...(x.rcdId ? [x.rcdId] : [])]))];
+  const corrections = ev.corrections?.map((c) => {
+    if (c.status !== 'proposed' || correctionIds(c).every((id) => alive.has(id))) return c;
+    changed = true;
+    return { ...c, status: 'superseded' as const };
+  });
+  return changed ? { ...ev, provenance, ...(historic ? { historic } : {}), proposals, questions, ...(corrections ? { corrections } : {}) } : ev;
 }
 
 // ---------------------------------------------------------------------------

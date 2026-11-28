@@ -1,11 +1,16 @@
 /**
  * Corrections en un clic des constats du contrôle (bouton « corriger ») : seulement quand la correction est sans
  * ambiguïté et découle du constat lui-même (valeur maximale admise, propriété manquante, regroupement sous un 30 mA
- * existant). Chaque correction est une fonction pure du projet, appliquée par `applyProject` : elle s'annule par
- * « Annuler » comme toute autre modification, et le contrôle se relance tout seul.
+ * existant). Chaque correction est décrite par des modifications (`changes`, données) et appliquée par
+ * `applyChanges`, fonction pure du projet.
+ *
+ * En conception, la correction est appliquée directement par `applyProject` (« Annuler » la défait). Sur une partie
+ * relevée, elle ne modifie jamais l'état relevé : elle devient une correction proposée (ADR-0010, décision 3 ;
+ * src/assist/corrections.ts), appliquée seulement quand l'exécution des travaux est confirmée.
  */
 import { CIRCUITS_PER_RCD30_MAX, RCD_HIGH_SENSITIVITY } from '../regulations/be/values';
-import type { ElNode, Project } from '../model/types';
+import type { ElNode, Project, PropValue } from '../model/types';
+import type { CorrectionChange } from '../assist/evidence';
 import { createNode, walk } from '../model/tree';
 import type { Finding } from './types';
 
@@ -13,10 +18,10 @@ export interface Fix {
   /** Clé de traduction du libellé du bouton (« fix.… »). */
   label: string;
   params?: Record<string, string | number>;
+  /** Modifications de l'arbre (enregistrées telles quelles dans une correction proposée). */
+  changes: CorrectionChange[];
   apply: (p: Project) => Project;
 }
-
-const clone = (p: Project): Project => structuredClone(p);
 
 /** Nœud et ses ancêtres (du plus haut au parent), dans un projet. */
 function locate(p: Project, id: string): { node: ElNode; chain: ElNode[] } | undefined {
@@ -31,14 +36,6 @@ function locate(p: Project, id: string): { node: ElNode; chain: ElNode[] } | und
   return rec(p.roots, []);
 }
 
-/** Modification d'un nœud d'une copie du projet. */
-const patchNode = (id: string, fn: (n: ElNode, chain: ElNode[]) => void) => (p: Project) => {
-  const q = clone(p);
-  const hit = locate(q, id);
-  if (hit) fn(hit.node, hit.chain);
-  return q;
-};
-
 const isRcd30 = (n: ElNode) => n.kind === 'protection' && Number(n.props.residualCurrent) > 0 && Number(n.props.residualCurrent) <= RCD_HIGH_SENSITIVITY.value;
 const OVERCURRENT = new Set(['mcb', 'rcbo', 'fuse']);
 const isCircuitProt = (n: ElNode) => n.kind === 'protection' && OVERCURRENT.has(String(n.props.device ?? 'mcb'));
@@ -49,72 +46,81 @@ const circuitsUnder = (rcd: ElNode) => [...walk(rcd.children)].filter(({ node })
 /** Endroit où ranger un circuit sous ce différentiel : son groupe (tableau « 30 mA ») s'il en a un, sinon lui-même. */
 const groupOf = (rcd: ElNode) => rcd.children.find((c) => c.kind === 'board') ?? rcd;
 
+/**
+ * Applique des modifications à une copie du projet (élément disparu : modification ignorée). Un circuit à ranger
+ * sous un différentiel qui n'existe plus est rangé sous un nouveau 30 mA du tableau.
+ */
+export function applyChanges(p: Project, changes: CorrectionChange[]): Project {
+  const q = structuredClone(p);
+  for (const c of changes) {
+    if (c.op === 'set') {
+      const hit = locate(q, c.nodeId);
+      if (hit) hit.node.props[c.prop] = c.value;
+      continue;
+    }
+    const me = locate(q, c.nodeId);
+    const b = locate(q, c.boardId)?.node;
+    const parent = me?.chain.at(-1);
+    if (!me || !b || !parent) continue;
+    parent.children = parent.children.filter((x) => x.id !== c.nodeId);
+    let rcd = c.rcdId ? locate(q, c.rcdId)?.node : undefined;
+    if (!rcd) {
+      rcd = createNode('protection', { device: 'rcd', residualCurrent: 30, ratedCurrent: 40, poles: '2P', rcdType: 'A' });
+      rcd.children.push(createNode('board', { name: '30 mA' }));
+      // Avant la terre (barrette), qui reste en fin de tableau
+      const earthAt = b.children.findIndex((x) => x.kind === 'earthBar');
+      b.children.splice(earthAt < 0 ? b.children.length : earthAt, 0, rcd);
+    }
+    groupOf(rcd).children.push(me.node);
+  }
+  return q;
+}
+
+const fix = (label: string, changes: CorrectionChange[], params?: Fix['params']): Fix => ({ label, ...(params ? { params } : {}), changes, apply: (p) => applyChanges(p, changes) });
+const set = (nodeId: string, prop: string, value: PropValue): CorrectionChange => ({ op: 'set', nodeId, prop, value });
+
 export function fixesFor(f: Finding, project: Project): Fix[] {
   const id = f.nodeId;
   if (!id) return [];
   const hit = locate(project, id);
   if (!hit) return [];
-  const { chain } = hit;
+  const { node, chain } = hit;
   switch (f.ruleId) {
     case 'R-CABLE-PROT': {
       // Calibre trop grand pour la section : choisir le calibre maximal admis pour ce câble
       const max = Number(f.params?.max);
       const prot = [...chain].reverse().find(isCircuitProt);
       if (!prot || !Number.isFinite(max)) return [];
-      return [{ label: 'fix.rating', params: { value: max }, apply: patchNode(prot.id, (n) => void (n.props.ratedCurrent = max)) }];
+      return [fix('fix.rating', [set(prot.id, 'ratedCurrent', max)], { value: max })];
     }
     case 'R-CABLE-MIN':
-      return [{ label: 'fix.section', params: { value: '1,5' }, apply: patchNode(id, (n) => void (n.props.section = 1.5)) }];
-    case 'R-SOCKET-SECTION':
-      return [
-        {
-          label: 'fix.section',
-          params: { value: '2,5' },
-          apply: patchNode(id, (n) => {
-            for (const { node: c } of walk(n.children)) if (c.kind === 'cable' && Number(c.props.section) < 2.5) c.props.section = 2.5;
-          }),
-        },
-      ];
+      return [fix('fix.section', [set(id, 'section', 1.5)], { value: '1,5' })];
+    case 'R-SOCKET-SECTION': {
+      const cables = [...walk(node.children)].filter(({ node: c }) => c.kind === 'cable' && Number(c.props.section) < 2.5);
+      if (!cables.length) return [];
+      return [fix('fix.section', cables.map(({ node: c }) => set(c.id, 'section', 2.5)), { value: '2,5' })];
+    }
     case 'R-SOCKET-CHILD':
     case 'R-SOCKET-IPXXD':
-      return [{ label: 'fix.childSafety', apply: patchNode(id, (n) => void (n.props.childSafety = true)) }];
+      return [fix('fix.childSafety', [set(id, 'childSafety', true)])];
     case 'R-SOCKET-EARTH':
-      return [{ label: 'fix.earth', apply: patchNode(id, (n) => void (n.props.earth = true)) }];
+      return [fix('fix.earth', [set(id, 'earth', true)])];
     case 'R-POLES-NO-NEUTRAL':
-      return [{ label: 'fix.poles2P', apply: patchNode(id, (n) => void (n.props.poles = '2P')) }];
+      return [fix('fix.poles2P', [set(id, 'poles', '2P')])];
     case 'R-RCD-TYPE-A':
-      return [{ label: 'fix.rcdTypeA', apply: patchNode(id, (n) => void (n.props.rcdType = 'A')) }];
+      return [fix('fix.rcdTypeA', [set(id, 'rcdType', 'A')])];
     case 'R-RCD30': {
       // Circuit qui doit être derrière un 30 mA : le ranger sous un 30 mA du même tableau qui a encore de la place
       // (8 circuits au plus, RGIE 4.2.4.3 b), sinon en créer un nouveau dans ce tableau.
-      if (f.knowledge === 'unknown' || chain.some(isRcd30)) return [];
+      if (f.knowledge === 'unknown' || chain.some(isRcd30) || !chain.length) return [];
       const board = [...chain].reverse().find((a) => a.kind === 'board');
       if (!board) return [];
       const candidates = board.children.filter((c) => isRcd30(c) && circuitsUnder(c) < CIRCUITS_PER_RCD30_MAX.value);
-      const move = (target: ElNode | null) => (p: Project) => {
-        const q = clone(p);
-        const me = locate(q, id);
-        const b = locate(q, board.id)?.node;
-        if (!me || !b) return q;
-        const parent = me.chain.at(-1);
-        if (!parent) return q;
-        parent.children = parent.children.filter((c) => c.id !== id);
-        let rcd = target ? locate(q, target.id)?.node : undefined;
-        if (!rcd) {
-          rcd = createNode('protection', { device: 'rcd', residualCurrent: 30, ratedCurrent: 40, poles: '2P', rcdType: 'A' });
-          rcd.children.push(createNode('board', { name: '30 mA' }));
-          // Avant la terre (barrette), qui reste en fin de tableau
-          const earthAt = b.children.findIndex((c) => c.kind === 'earthBar');
-          b.children.splice(earthAt < 0 ? b.children.length : earthAt, 0, rcd);
-        }
-        groupOf(rcd).children.push(me.node);
-        return q;
-      };
       if (candidates.length) {
         const best = candidates[0];
-        return [{ label: 'fix.moveUnder30', params: { count: circuitsUnder(best) + 1 }, apply: move(best) }];
+        return [fix('fix.moveUnder30', [{ op: 'moveUnder30', nodeId: id, boardId: board.id, rcdId: best.id }], { count: circuitsUnder(best) + 1 })];
       }
-      return [{ label: 'fix.new30', apply: move(null) }];
+      return [fix('fix.new30', [{ op: 'moveUnder30', nodeId: id, boardId: board.id }])];
     }
     default:
       return [];

@@ -3,7 +3,7 @@
  * puis l'ajouter ici. Rien d'autre à modifier.
  */
 import type { ElNode, Project } from '../model/types';
-import { walk } from '../model/tree';
+import { findNode, walk } from '../model/tree';
 import { addMessages, type Lang } from '../i18n';
 import { belgium } from './be/rgie';
 import type { Finding, RulePack, Severity } from './types';
@@ -109,4 +109,13 @@ export function summarize(findings: Finding[]): Record<Severity, number> {
  */
 export function isSurveyPart(project: Project, chain: ElNode[]): boolean {
   return !partContext(project, belgium, chain).isNew;
+}
+
+/**
+ * Un élément de l'arbre appartient-il au relevé d'une partie existante ? Une correction d'un constat sur cet élément
+ * est alors proposée, jamais appliquée à l'état relevé (ADR-0010, décision 3).
+ */
+export function isSurveyNode(project: Project, id: string): boolean {
+  const node = findNode(project.roots, id);
+  return !!node && isSurveyPart(project, [...ancestors(project.roots, id), node]);
 }
