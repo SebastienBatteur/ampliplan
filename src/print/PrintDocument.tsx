@@ -207,6 +207,8 @@ function Cartouche({ ctx, title, page, pages }: { ctx: Ctx; title: string; page:
         </div>
         {m.ean && <div>EAN {m.ean}</div>}
         {ctx.labelFn.marked && <div className="c-mark">{t('marks.short')}</div>}
+        {/* 5.4.2.1 c.2 7° : le schéma mentionne la prise de terre commune et la localisation du sectionneur commun */}
+        {m.commonEarth && <div>{t('print.commonEarth')}</div>}
         {m.earthSwitchLocation && (
           <div>
             {t('project.earthSwitch')} : {m.earthSwitchLocation}

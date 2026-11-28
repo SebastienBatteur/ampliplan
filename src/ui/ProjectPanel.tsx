@@ -1,5 +1,5 @@
 import { useDerived } from './derived';
-import { walk } from '../model/tree';
+import { isCircuit, walk } from '../model/tree';
 import type { ElNode } from '../model/types';
 import type { Revision } from '../model/types';
 import { RULE_PACKS, findRulePack, getRulePack, packLabel, projectContext } from '../rules';
@@ -40,6 +40,8 @@ export function ProjectPanel() {
     return letters.length > 3 ? `${letters[0]}–${letters[letters.length - 1]}` : letters.join(', ');
   };
   const rcds = [...walk(project.roots)].map((w) => w.node).filter((n) => n.kind === 'protection' && Number(n.props.residualCurrent) > 0);
+  // Circuits (protection qui alimente un câble) : isolement par circuit (RGIE 6.4.5.1)
+  const circuits = [...walk(project.roots)].map((w) => w.node).filter((n) => isCircuit(n));
   const setRev = (i: number, patch: Partial<Revision>) => setMeta({ revisions: revisions.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
   const m = useStore((s) => s.project.measurements);
   const setMeta = useStore((s) => s.setMeta);
@@ -157,6 +159,11 @@ export function ProjectPanel() {
           <span>{t('project.earthSwitch')}</span>
           <input value={meta.earthSwitchLocation ?? ''} onChange={(e) => setMeta({ earthSwitchLocation: e.target.value })} />
         </label>
+        <label className="field bool" title={t('project.commonEarthHelp')}>
+          <input type="checkbox" checked={meta.commonEarth === true} onChange={(e) => setMeta({ commonEarth: e.target.checked || undefined })} />
+          <span>{t('project.commonEarth')}</span>
+        </label>
+        {meta.commonEarth && <p className="muted small">{t('project.commonEarthHelp')}</p>}
         <label className="field">
           <span>{t('project.inspectionBody')}</span>
           <input value={meta.inspectionBodyName ?? ''} placeholder="Vinçotte, BTV, ACA…" onChange={(e) => setMeta({ inspectionBodyName: e.target.value })} />
@@ -178,6 +185,10 @@ export function ProjectPanel() {
           <input type="number" step="any" value={m.insulationMOhm ?? ''} onChange={(e) => setMeasurements({ insulationMOhm: num(e.target.value) })} />
         </label>
         <label className="field bool">
+          <input type="checkbox" checked={m.insulationGeneral === true} onChange={(e) => setMeasurements({ insulationGeneral: e.target.checked || undefined })} />
+          <span>{t('project.insulationGeneral')}</span>
+        </label>
+        <label className="field bool">
           <span>{t('project.bonding')}</span>
           <select
             value={m.bondingOk === undefined ? '' : m.bondingOk ? 'ok' : 'ko'}
@@ -186,6 +197,20 @@ export function ProjectPanel() {
             <option value="">—</option>
             <option value="ok">{t('meas.ok')}</option>
             <option value="ko">{t('meas.ko')}</option>
+          </select>
+        </label>
+        <label className="field bool">
+          <span>{t('project.suppBonding')}</span>
+          <select
+            value={m.supplementaryBonding ?? ''}
+            onChange={(e) => setMeasurements({ supplementaryBonding: (e.target.value || undefined) as 'complete' | 'partial' | 'absent' | undefined })}
+          >
+            <option value="">—</option>
+            {(['complete', 'partial', 'absent'] as const).map((v) => (
+              <option key={v} value={v}>
+                {t('bonding.supp.' + v)}
+              </option>
+            ))}
           </select>
         </label>
         <label className="field">
@@ -231,6 +256,38 @@ export function ProjectPanel() {
                   </tr>
                 );
               })}
+            </tbody>
+          </table>
+        )}
+        {circuits.length > 0 && (
+          <table className="rcd-tests insulation-by-circuit">
+            <thead>
+              <tr>
+                <th>{t('meas.circuit')}</th>
+                <th>{t('meas.insulationByCircuit')}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {circuits.map((c) => (
+                <tr key={c.id}>
+                  <td>{[numbering.get(c.id), c.props.circuitName].filter(Boolean).join(' · ')}</td>
+                  <td>
+                    <input
+                      type="number"
+                      min={0}
+                      step="any"
+                      value={m.insulationByCircuit?.[c.id] ?? ''}
+                      onChange={(e) => {
+                        const next = { ...(m.insulationByCircuit ?? {}) };
+                        const v = num(e.target.value);
+                        if (v === undefined || !Number.isFinite(v)) delete next[c.id];
+                        else next[c.id] = v;
+                        setMeasurements({ insulationByCircuit: Object.keys(next).length ? next : undefined });
+                      }}
+                    />
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         )}
