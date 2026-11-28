@@ -12,7 +12,7 @@
  */
 import type { Finding } from '../rules/types';
 import { applyChanges, type Fix } from '../rules/fixes';
-import { findNode, walk } from '../model/tree';
+import { ancestors, findNode, walk } from '../model/tree';
 import type { Project, PropValue } from '../model/types';
 import { emptyEvidence, evidenceId, type Correction, type Evidence, type HistoryEntry, type Provenance } from './evidence';
 
@@ -72,6 +72,18 @@ export function completeCorrection(project: Project, id: string, now = new Date(
   const e0 = ev(project);
   const c = e0.corrections?.find((x) => x.id === id);
   if (!c || c.status !== 'proposed') return project;
+  // Situation changée depuis la proposition (élément disparu, circuit déplacé ailleurs) : la correction est remplacée,
+  // rien n'est appliqué ; l'utilisateur en propose une nouvelle à partir du constat actuel.
+  if (!stillApplies(project, c)) {
+    return {
+      ...project,
+      evidence: {
+        ...e0,
+        corrections: e0.corrections!.map((x) => (x.id === id ? { ...x, status: 'superseded' as const, decidedAt: now } : x)),
+        history: [...e0.history, { at: now, actor: 'user', action: 'dismiss', refs: { correction: id, nodeId: c.nodeId }, note: 'situation changée' }],
+      },
+    };
+  }
   const by = project.meta.installer?.name?.trim() || undefined;
   const before = new Set([...walk(project.roots)].map(({ node }) => node.id));
   const next = applyChanges(project, c.changes);
@@ -89,7 +101,9 @@ export function completeCorrection(project: Project, id: string, now = new Date(
     if (x.op === 'set') {
       confirm(x.nodeId, x.prop);
       touched.add(x.nodeId + '\u0000' + x.prop);
-      history.push({ at: now, actor: 'user', action: 'works', refs: { correction: id, nodeId: x.nodeId, prop: x.prop }, before: x.previous ?? null, after: x.value });
+      // Valeur avant travaux : celle de l'arbre au moment de la confirmation (elle a pu être modifiée à la main)
+      const current = findNode(project.roots, x.nodeId)?.props[x.prop];
+      history.push({ at: now, actor: 'user', action: 'works', refs: { correction: id, nodeId: x.nodeId, prop: x.prop }, before: current ?? null, after: x.value });
     } else {
       confirm(x.nodeId, '@parent');
       history.push({ at: now, actor: 'user', action: 'works', refs: { correction: id, nodeId: x.nodeId, prop: '@parent' } });
@@ -104,6 +118,17 @@ export function completeCorrection(project: Project, id: string, now = new Date(
   const historic = e0.historic?.filter((h) => !touched.has(h.nodeId + '\u0000' + h.prop));
   const corrections = e0.corrections!.map((x) => (x.id === id ? { ...x, status: 'done' as const, decidedAt: now, ...(by ? { by } : {}) } : x));
   return { ...next, evidence: { ...e0, provenance, ...(historic ? { historic } : {}), corrections, history } };
+}
+
+/** Une correction proposée s'applique-t-elle encore à l'arbre tel qu'il est ? */
+function stillApplies(project: Project, c: Correction): boolean {
+  return c.changes.every((x) => {
+    if (!findNode(project.roots, x.nodeId)) return false;
+    if (x.op === 'set') return true;
+    // Circuit toujours dans le même tableau, et pas déjà rangé sous un 30 mA
+    const up = ancestors(project.roots, x.nodeId);
+    return up.some((a) => a.id === x.boardId) && !up.some((a) => a.kind === 'protection' && Number(a.props.residualCurrent) > 0 && Number(a.props.residualCurrent) <= 30);
+  });
 }
 
 /**

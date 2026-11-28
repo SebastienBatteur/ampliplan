@@ -178,3 +178,79 @@ describe('Aller-retour .voltaplan : corrections proposées conservées', () => {
     expect(finding(back, 'R-SOCKET-EARTH', socket.id)).toBeDefined();
   });
 });
+
+describe('Relecture du 29/11 : corrections et mesures', () => {
+  it('prise de relevé dont la terre est inconnue : aucune correction en un clic (la donnée se renseigne)', () => {
+    const { p, socket } = installation('existing');
+    delete socket.props.earth;
+    const f = finding(p, 'R-SOCKET-EARTH', socket.id)!;
+    expect(f.knowledge).toBe('unknown');
+    expect(fixesFor(f, p)).toEqual([]);
+  });
+
+  it('30 mA à 7 circuits et deux circuits à y ranger : la seconde proposition ne promet pas une 9e place', () => {
+    const { p, board, rcd30 } = installation('existing');
+    const group = rcd30.children[0];
+    group.children = [];
+    for (let i = 0; i < 7; i++) group.children.push(createNode('protection', { device: 'mcb', ratedCurrent: 16, curve: 'C', poles: '1P+N', circuitName: 'C' + i }, [createNode('cable', { section: 1.5 }, [createNode('light')])]));
+    const out = [0, 1].map((i) => {
+      const c = createNode('protection', { device: 'mcb', ratedCurrent: 20, curve: 'C', poles: '1P+N', circuitName: 'Bain ' + i, wetRoom: 'yes' }, [createNode('cable', { section: 2.5 }, [createNode('socket', { earth: true, childSafety: true })])]);
+      board.children.splice(board.children.length - 1, 0, c);
+      return c;
+    });
+    p.meta.survey = { rcd30: 'absent' };
+    let q = p;
+    const f0 = finding(q, 'R-RCD30', out[0].id)!;
+    expect(fixesFor(f0, q)[0]).toMatchObject({ label: 'fix.moveUnder30', params: { count: 8 } });
+    q = proposeCorrection(q, f0, fixesFor(f0, q)[0], NOW);
+    const f1 = finding(q, 'R-RCD30', out[1].id)!;
+    expect(fixesFor(f1, q)[0]).toMatchObject({ label: 'fix.new30' });
+    q = proposeCorrection(q, f1, fixesFor(f1, q)[0], NOW);
+    for (const c of proposedCorrections(q)) q = completeCorrection(q, c.id, LATER);
+    expect(checkProject(q).some((x) => x.ruleId === 'R-RCD30-MAX')).toBe(false);
+  });
+
+  it('applyChanges : différentiel choisi plein entre-temps → un nouveau 30 mA', () => {
+    const { p, board, rcd30, sockets } = installation('existing');
+    rcd30.children[0].children = [];
+    board.children.splice(board.children.length - 1, 0, sockets);
+    sockets.props.wetRoom = 'yes';
+    p.meta.survey = { rcd30: 'absent' };
+    const f = finding(p, 'R-RCD30', sockets.id)!;
+    let q = proposeCorrection(p, f, fixesFor(f, p)[0], NOW);
+    // Le 30 mA se remplit à la main (8 circuits) avant la confirmation des travaux
+    const g = [...walk(q.roots)].find((x) => x.node.id === rcd30.id)!.node.children[0];
+    for (let i = 0; i < 8; i++) g.children.push(createNode('protection', { device: 'mcb', ratedCurrent: 16, curve: 'C', poles: '1P+N', circuitName: 'X' + i }, [createNode('cable', { section: 1.5 }, [createNode('light')])]));
+    q = completeCorrection(q, proposedCorrections(q)[0].id, LATER);
+    const rcds = [...walk(q.roots)].map((x) => x.node).filter((n) => n.kind === 'protection' && n.props.residualCurrent === 30);
+    expect(rcds).toHaveLength(2);
+    expect(checkProject(q).some((x) => x.ruleId === 'R-RCD30-MAX')).toBe(false);
+  });
+
+  it('circuit déplacé à la main sous un 30 mA avant la confirmation : la proposition est remplacée, rien n’est appliqué', () => {
+    const { p, board, rcd30, sockets } = installation('existing');
+    rcd30.children[0].children = [];
+    board.children.splice(board.children.length - 1, 0, sockets);
+    sockets.props.wetRoom = 'yes';
+    p.meta.survey = { rcd30: 'absent' };
+    const f = finding(p, 'R-RCD30', sockets.id)!;
+    let q = proposeCorrection(p, f, fixesFor(f, p)[0], NOW);
+    const b = q.roots[0].children[0].children[0].children[0];
+    const moved = b.children.find((c) => c.id === sockets.id)!;
+    b.children = b.children.filter((c) => c.id !== sockets.id);
+    b.children.find((c) => c.id === rcd30.id)!.children[0].children.push(moved);
+    const before = JSON.stringify(q.roots);
+    q = completeCorrection(q, proposedCorrections(q)[0].id, LATER);
+    expect(JSON.stringify(q.roots)).toBe(before);
+    expect(q.evidence!.corrections![0].status).toBe('superseded');
+  });
+
+  it('travaux : l’historique garde la valeur au moment de la confirmation', () => {
+    const { p, socket } = installation('existing');
+    const f = finding(p, 'R-SOCKET-EARTH', socket.id)!;
+    let q = proposeCorrection(p, f, fixesFor(f, p)[0], NOW);
+    [...walk(q.roots)].find((x) => x.node.id === socket.id)!.node.props.earth = 'unknown' as unknown as boolean;
+    q = completeCorrection(q, proposedCorrections(q)[0].id, LATER);
+    expect(q.evidence!.history.at(-1)).toMatchObject({ before: 'unknown', after: true });
+  });
+});

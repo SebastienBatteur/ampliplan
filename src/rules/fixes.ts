@@ -63,7 +63,9 @@ export function applyChanges(p: Project, changes: CorrectionChange[]): Project {
     const parent = me?.chain.at(-1);
     if (!me || !b || !parent) continue;
     parent.children = parent.children.filter((x) => x.id !== c.nodeId);
+    // Différentiel choisi disparu, plein ou qui n'est plus un 30 mA : un nouveau 30 mA du tableau
     let rcd = c.rcdId ? locate(q, c.rcdId)?.node : undefined;
+    if (rcd && (!isRcd30(rcd) || circuitsUnder(rcd) >= CIRCUITS_PER_RCD30_MAX.value)) rcd = undefined;
     if (!rcd) {
       rcd = createNode('protection', { device: 'rcd', residualCurrent: 30, ratedCurrent: 40, poles: '2P', rcdType: 'A' });
       rcd.children.push(createNode('board', { name: '30 mA' }));
@@ -82,6 +84,9 @@ const set = (nodeId: string, prop: string, value: PropValue): CorrectionChange =
 export function fixesFor(f: Finding, project: Project): Fix[] {
   const id = f.nodeId;
   if (!id) return [];
+  // Une correction ne règle qu'un défaut établi : une donnée inconnue, contradictoire ou une mesure à faire se
+  // renseigne (sinon « Travaux réalisés » confirmerait une valeur que personne n'a vérifiée).
+  if (f.knowledge === 'unknown' || f.knowledge === 'contradictory' || f.knowledge === 'measureNeeded') return [];
   const hit = locate(project, id);
   if (!hit) return [];
   const { node, chain } = hit;
@@ -112,13 +117,17 @@ export function fixesFor(f: Finding, project: Project): Fix[] {
     case 'R-RCD30': {
       // Circuit qui doit être derrière un 30 mA : le ranger sous un 30 mA du même tableau qui a encore de la place
       // (8 circuits au plus, RGIE 4.2.4.3 b), sinon en créer un nouveau dans ce tableau.
-      if (f.knowledge === 'unknown' || chain.some(isRcd30) || !chain.length) return [];
+      if (chain.some(isRcd30) || !chain.length) return [];
       const board = [...chain].reverse().find((a) => a.kind === 'board');
       if (!board) return [];
-      const candidates = board.children.filter((c) => isRcd30(c) && circuitsUnder(c) < CIRCUITS_PER_RCD30_MAX.value);
+      // Places déjà promises par des corrections proposées (relevé : le déplacement n'est pas encore fait)
+      const promised = (rcd: ElNode) =>
+        (project.evidence?.corrections ?? []).filter((c) => c.status === 'proposed' && c.nodeId !== id && c.changes.some((x) => x.op === 'moveUnder30' && x.rcdId === rcd.id)).length;
+      const used = (rcd: ElNode) => circuitsUnder(rcd) + promised(rcd);
+      const candidates = board.children.filter((c) => isRcd30(c) && used(c) < CIRCUITS_PER_RCD30_MAX.value);
       if (candidates.length) {
         const best = candidates[0];
-        return [fix('fix.moveUnder30', [{ op: 'moveUnder30', nodeId: id, boardId: board.id, rcdId: best.id }], { count: circuitsUnder(best) + 1 })];
+        return [fix('fix.moveUnder30', [{ op: 'moveUnder30', nodeId: id, boardId: board.id, rcdId: best.id }], { count: used(best) + 1 })];
       }
       return [fix('fix.new30', [{ op: 'moveUnder30', nodeId: id, boardId: board.id }])];
     }
