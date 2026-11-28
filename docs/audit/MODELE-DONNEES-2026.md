@@ -101,7 +101,7 @@ cette source.
 | 5 | Corrections en un clic sur un relevé : proposition de travaux au lieu de réécrire le fait | **oui** (comportement à valider) |
 | 6 | Interface et PDF : état « proposé » lisible, 4 langues ; le résumé du contrôle dit « aucun constat ≠ conformité » | non |
 | 7 | Terre commune, isolement par circuit, liaison supplémentaire (priorités 1 à 3 du §3) — fait, voir §8 | **oui** |
-| 8 | Tests : migration d'anciens fichiers, provenance par chemin de création, photo, non-régression, mutation | — |
+| 8 | Tests : migration d'anciens fichiers, provenance par chemin de création, photo, non-régression, mutation — fait, voir §8 | — |
 
 ## 6. Risques résiduels de cette analyse
 
@@ -227,3 +227,28 @@ n'est pas déduite pour demander l'état de la liaison supplémentaire ; une val
 reste dans les mesures (ignorée).
 
 Retour arrière : `git revert` des commits ; les champs ajoutés sont facultatifs et ignorés des versions précédentes.
+
+### Étape 8 — tests par chemin, non-régression (29/11)
+
+Inventaire préalable des tests existants par chemin (création, série, sauvegarde et relecture, import PDF et
+Eendraadschema déjà couverts), puis ajout de ce qui manquait :
+
+| Chemin | Test ajouté | Constat |
+|---|---|---|
+| Imports Condui, Draadwijs, PlanElec, Volter | fichier sans caractéristiques → installation existante, aucune valeur réglementaire sur les protections et câbles (prises aussi pour Draadwijs et PlanElec) ; aide commune `test/importSurvey.ts` | conformes |
+| Duplication (magasin) | la copie d'un relevé incomplet n'a pas plus de valeurs que l'original | conforme |
+| Travaux réalisés | seule la propriété corrigée est écrite | conforme |
+| Migration d'un ancien relevé incomplet | rien n'est ajouté | conforme |
+| Lecture de photo acceptée | seules les valeurs lues sont écrites | conforme |
+| Liste des circuits et CSV | protection et câble inconnus restent vides | conforme |
+| Export Eendraadschema | pôles et sensibilité inconnus vides ; prise de relevé jamais « avec terre » supposée | **corrigé** : l'export écrivait 2 pôles, 300 mA et « avec terre / obturateurs » pour une donnée inconnue (décision 7). Le format n'a pas d'« inconnu » : la case reste décochée pour un relevé ; en conception, inchangé |
+
+Mutation : 6 mutants (un défaut inventé par importeur, deux dans l'export), 6 / 6 tués ; les tests d'import, de
+chemins et de l'onglet Projet sont ajoutés à la suite de mutation. Essai de compatibilité étendu aux champs de
+l'étape 7 (gardés par la version précédente au réenregistrement).
+
+Limites : l'export Trikker omet une donnée inconnue (le comportement de Trikker devant un attribut absent n'est pas
+vérifié) ; l'effet d'un champ vide dans Eendraadschema même n'est pas vérifié (seul l'import de VoltaPlan l'a été) ;
+les fichiers Trikker réels restent hors du dépôt (tests sautés sans eux).
+
+Retour arrière : `git revert` des commits.
