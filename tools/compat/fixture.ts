@@ -1,7 +1,8 @@
 /**
  * Fichier d'essai de l'essai de compatibilité, écrit par la version COURANTE : ancien relevé migré (valeurs
  * historiques), une prise confirmée (origine et auteur), une prise sans terre (non-conformité sur une valeur
- * historique), une protection de relevé sans valeurs, réseau inconnu. Aucune donnée réelle.
+ * historique) avec une correction proposée (relevé non modifié, ADR-0010 décision 3), une protection de relevé sans
+ * valeurs, réseau inconnu. Aucune donnée réelle.
  *
  *   vite-node tools/compat/fixture.ts <fichier.voltaplan> <ids.json>
  */
@@ -12,6 +13,9 @@ import { serializeProject } from '../../src/io/projectData';
 import { createNode, emptyProject } from '../../src/model/tree';
 import { parseProjectText } from '../../src/model/migrate';
 import { confirmHistoric } from '../../src/assist/apply';
+import { proposeCorrection } from '../../src/assist/corrections';
+import { checkProject } from '../../src/rules';
+import { fixesFor } from '../../src/rules/fixes';
 
 const [file, idsFile] = process.argv.slice(2).filter((x) => x !== '--');
 
@@ -41,6 +45,10 @@ async function main() {
   emptyProt.children.push({ ...createNode('cable', {}, { survey: true }), children: [unsetSocket] });
   project.roots[0].children[0].children[0].children[0].children.push(emptyProt);
   project = { ...project, meta: { ...project.meta, supply: '' } };
+  // Correction proposée pour la prise sans terre : le relevé (terre absente) n'est pas modifié
+  const nc = checkProject(project).find((f) => f.ruleId === 'R-SOCKET-EARTH' && f.nodeId === socketNoEarth.id);
+  if (!nc) throw new Error('constat R-SOCKET-EARTH attendu');
+  project = proposeCorrection(project, nc, fixesFor(nc, project)[0]);
   const session = new AssetSession(() => new AssetStore(new MemoryAssetBackend()));
   const blob = (await serializeProject(project, undefined, session))!;
   writeFileSync(file, Buffer.from(await blob.arrayBuffer()));

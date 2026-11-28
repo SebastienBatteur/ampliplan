@@ -19,6 +19,7 @@ const session = () => new AssetSession(() => new AssetStore(new MemoryAssetBacke
 
 type Entry = { nodeId: string; prop: string; basis: string; origin?: string; by?: string };
 const prov = (p: Project) => ((p as { evidence?: { provenance: Entry[] } }).evidence?.provenance ?? []) as Entry[];
+const correctionList = (p: Project) => ((p as { evidence?: { corrections?: { status: string }[] } }).evidence?.corrections ?? []).filter((c) => c.status === 'proposed');
 const historicList = (p: Project) => ((p as { evidence?: { historic?: unknown[] } }).evidence?.historic ?? []) as unknown[];
 const meta = (p: Project) => p.meta as Project['meta'] & { provenanceSince?: string };
 
@@ -35,6 +36,8 @@ function describe(p: Project) {
     confirmedWithOrigin: e.filter((x) => x.basis === 'confirmed' && x.origin === 'historicUnknown').length,
     confirmedBy: [...new Set(e.filter((x) => x.by).map((x) => x.by))],
     emptyProtProps: emptyProt ? Object.keys(emptyProt.props).sort() : null,
+    proposedCorrections: correctionList(p).length,
+    socketNoEarthEarth: findNode(p.roots, ids.socketNoEarth)?.props.earth ?? null,
     findings: {
       unconfirmed: f.filter((x) => x.ruleId === 'R-UNCONFIRMED').length,
       historic: f.filter((x) => x.ruleId === 'R-HISTORIC').length,

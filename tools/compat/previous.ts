@@ -67,6 +67,9 @@ try {
     check(r.provenanceSince === c.provenanceSince, 'marqueur de suivi gardé après enregistrement par la version précédente');
     check(r.historicUnknown === c.historicUnknown, `valeurs historiques gardées (${String(r.historicUnknown)} / ${String(c.historicUnknown)})`);
     check(r.confirmedWithOrigin === c.confirmedWithOrigin && JSON.stringify(r.confirmedBy) === JSON.stringify(c.confirmedBy), 'origine et auteur des confirmations gardés');
+    check(o.socketNoEarthEarth === false && c.socketNoEarthEarth === false, 'correction proposée : relevé non modifié (terre absente) à la lecture');
+    check(r.proposedCorrections === c.proposedCorrections && Number(c.proposedCorrections) > 0, `corrections proposées gardées (${String(r.proposedCorrections)} / ${String(c.proposedCorrections)})`);
+    check((r.socketNoEarthEarth ?? null) === false, 'correction proposée : relevé non modifié après enregistrement par la version précédente');
     check(back.opened && back.warnings !== undefined && !back.warnings.includes('file.historicValues'), 'retour dans la version courante sans nouveau marquage');
     console.log('\n— Compatibilité sémantique (constat, à juger)');
     const of = o.findings as Record<string, unknown>;
