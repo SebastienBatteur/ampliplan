@@ -38,7 +38,7 @@ export const MUTANTS: Mutant[] = [
   { id: 'isolement-operateur', file: R, find: 'iso < INSULATION_MIN.value', replace: 'iso <= INSULATION_MIN.value', why: '0,5 MΩ pile conforme' },
   { id: 'differentiel-tete-operateur', file: R, find: 'rating < RCD_HEAD_MIN_RATING.value', replace: 'rating <= RCD_HEAD_MIN_RATING.value', why: '40 A pile conforme' },
   { id: 'socles-operateur', file: R, find: 'count > SOCKETS_PER_CIRCUIT_MAX.value', replace: 'count >= SOCKETS_PER_CIRCUIT_MAX.value', why: '8 socles pile conforme' },
-  { id: 'circuits-30mA-operateur', file: R, find: 'count <= CIRCUITS_PER_RCD30_MAX.value', replace: 'count < CIRCUITS_PER_RCD30_MAX.value', why: '8 circuits pile conforme' },
+  { id: 'circuits-30mA-operateur', file: R, find: 'counted.length <= CIRCUITS_PER_RCD30_MAX.value', replace: 'counted.length < CIRCUITS_PER_RCD30_MAX.value', why: '8 circuits pile conforme' },
   { id: 'puissance-dediee-operateur', file: R, find: 'w >= DEDICATED_POWER_W', replace: 'w > DEDICATED_POWER_W', why: '2 600 W pile : circuit dédié' },
   { id: 'section-min-commande', file: R, find: 'section < SECTION_MIN_NO_SOCKET.value', replace: 'section < 1', why: '1,5 mm² minimum sans prise' },
   { id: 'selectivite-operateur', file: R, find: 'rc >= up', replace: 'rc > up', why: 'sensibilités égales : pas de sélectivité' },
