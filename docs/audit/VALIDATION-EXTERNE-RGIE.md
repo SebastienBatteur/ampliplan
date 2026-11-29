@@ -1,4 +1,4 @@
-# Dossier de validation externe : 15 questions d'interprétation du RGIE
+# Dossier de validation externe : 20 questions d'interprétation du RGIE
 
 Dossier destiné à un spécialiste belge du RGIE ou à un organisme agréé. Établi le 27/11/2026 à partir de l'audit de la rubrique « Apprendre » de Voltaplan (`docs/audit/APPRENDRE-RGIE-AUDIT-2026.md`).
 
@@ -1427,6 +1427,193 @@ A, B ou C.
 
 ---
 
+## Question 16 — Nom et qualité du responsable sur le schéma d'une partie d'avant 1981
+
+### Question
+
+Pour une partie d'installation domestique réalisée avant le 1/10/1981, le schéma unifilaire simplifié doit-il porter le nom et la qualité du responsable de l'exécution des travaux (3.1.2.1 a) ?
+
+### Texte réglementaire
+
+RGIE, Livre 1, 3.1.2.1 a, p. 61 :
+
+> Les nom, qualité, numéro de T.V.A. (si d'application) du responsable de l'exécution des travaux sont mentionnés sur les schémas unifilaires et les plans de position.
+
+RGIE, Livre 1, 8.2.1 point 7, p. 275 (parties d'avant le 1/10/1981) :
+
+> Il est autorisé, en dérogation au point a. des sous-sections 3.1.2.2. et 3.1.2.3. de disposer de schémas unifilaires et de plans de position simplifiés.
+>
+> Le(s) schéma(s) unifilaire(s) comprend (comprennent) au minimum: [adresse, tension nominale, section du câble d'entrée, type et section des départs, différentiels et protections avec leurs caractéristiques]
+
+RGIE, Livre 1, 8.2.2 point 7, p. 278 (parties « ancien RGIE ») :
+
+> Il est autorisé, en dérogation aux prescriptions du point a. des sous-sections 3.1.2.1. et 3.1.2.2., de tolérer l'absence des informations suivantes sur les schémas unifilaires et les plans de position: [signature et date, numéro de TVA, type des dispositifs de protection]
+
+### Interprétations possibles
+
+**A. Le nom et la qualité restent exigés.** 8.2.1 point 7 ne déroge qu'à 3.1.2.2 a et 3.1.2.3 a ; 3.1.2.1 a s'applique donc. (8.2.2 point 7, lui, vise 3.1.2.1 mais ne dispense pas du nom ni de la qualité.)
+
+**B. Le contenu minimal de 8.2.1 point 7 est exhaustif.** Le schéma simplifié n'a besoin que de la liste qui suit « au minimum » ; le nom et la qualité n'en font pas partie.
+
+### Conséquences sur le moteur
+
+- Aujourd'hui (lecture B) : R-DOC-INSTALLER et R-DOC-QUALITY ne sont pas émis pour une partie d'avant 1981. Lecture A : ils le seraient, comme pour toute autre partie.
+
+### Décision attendue
+
+A ou B.
+
+### Réponse du spécialiste
+
+- [ ] A  [ ] B  [ ] Autre : …
+- Commentaire :
+
+&nbsp;
+
+---
+
+## Question 17 — Photovoltaïque : le seuil de 10 kVA
+
+### Question
+
+Le chapitre 7.112 vise les « installations photovoltaïques domestiques à basse tension (≤ 10 kVA) ». Les 10 kVA s'entendent-ils pour toute l'installation (somme des onduleurs) ou par onduleur ? Et une installation de plus de 10 kVA relève-t-elle d'autres prescriptions ?
+
+### Texte réglementaire
+
+RGIE, Livre 1, 7.112.1, p. 270 :
+
+> Les prescriptions du présent chapitre s'appliquent aux installations photovoltaïques domestiques à basse tension (≤ 10 kVA).
+
+### Interprétations possibles
+
+**A. Somme de l'installation.** Deux onduleurs de 6 kVA (12 kVA) sortent du chapitre 7.112.
+
+**B. Par onduleur.** Chaque onduleur de 6 kVA reste dans le chapitre 7.112.
+
+### Conséquences sur le moteur
+
+- Aujourd'hui (lecture B) : le rappel R-PV-MANUAL compare le seuil à la plus grande puissance d'onduleur. Au-delà de 10 kVA, l'exigence est donnée « satisfaite » ; en lecture A comme en B, elle devrait être « non applicable » (ou relever d'une autre exigence).
+
+### Décision attendue
+
+A ou B, et ce qui s'applique au-delà de 10 kVA.
+
+### Réponse du spécialiste
+
+- [ ] A  [ ] B  [ ] Autre : …
+- Commentaire :
+
+&nbsp;
+
+---
+
+## Question 18 — Dérogations datées : faut-il connaître l'examen ou le contrôle de conformité ?
+
+### Question
+
+Les dérogations de 6.5.8.1 (parties du Livre 1) et de 8.2.2 (parties « ancien RGIE ») valent pour des parties « qui ont fait l'objet » d'un contrôle ou d'un examen de conformité. Quand seule la date est connue, Voltaplan peut-il appliquer la dérogation (constat muet), ou doit-il la présenter « à vérifier » tant que le contrôle n'est pas attesté ?
+
+### Texte réglementaire
+
+RGIE, Livre 1, 6.5.8.1, p. 207 :
+
+> Les dispositions dérogatoires suivantes sont d'application sur les parties existantes d'installations domestiques dont l'exécution sur place a été entamée à partir du 1er juin 2020 et qui ont fait l'objet d'un contrôle de conformité avant la mise en usage conformément au chapitre 6.4.
+
+RGIE, Livre 1, 8.2.2, p. 276 :
+
+> Les dispositions dérogatoires suivantes sont applicables aux parties existantes des installations électriques domestiques ancien RGIE dont l'exécution sur place a été réalisée à partir du 1 er octobre 1981 et qui ont fait l'objet d'un examen de conformité conformément à l'ancien RGIE.
+
+### Interprétations possibles
+
+**A. La date suffit.** Le contrôle ou l'examen est le cas normal d'une installation en service ; la dérogation s'applique sans le vérifier.
+
+**B. « À vérifier ».** Sans preuve du contrôle ou de l'examen (rapport), la dérogation est présentée « à vérifier ».
+
+### Conséquences sur le moteur
+
+- Aujourd'hui, le moteur est incohérent : certaines règles présentent la dérogation « ancien RGIE » « à vérifier » (examen inconnu), d'autres (R-RCD30 prises et éclairage, R-RCD30-MAX, R-RCD-HEAD-RATING) se taisent sur la seule date. Lecture A : aligner sur le silence. Lecture B : aligner sur « à vérifier ».
+
+### Décision attendue
+
+A ou B.
+
+### Réponse du spécialiste
+
+- [ ] A  [ ] B  [ ] Autre : …
+- Commentaire :
+
+&nbsp;
+
+---
+
+## Question 19 — Isolement d'un circuit TBTS
+
+### Question
+
+Pour un circuit en très basse tension alimenté par un transformateur de sécurité (sonnette, éclairage 12 V…), quelle valeur d'isolement Voltaplan doit-il exiger quand une mesure est saisie, et la mesure est-elle exigée ?
+
+### Texte réglementaire
+
+RGIE, Livre 1, 6.4.5.1, p. 201 :
+
+> Il est permis de ne pas effectuer les mesures: − sur les installations de mesure et de contrôle; − sur les installations à très basse tension.
+
+Tableau 6.1 (même page, remis en forme) : très basse tension alimentée par un transformateur de sécurité → tension d'essai 250 V, résistance d'isolement 250 kΩ ; tension ≤ 500 V (autres cas) → 500 V, 500 kΩ.
+
+### Interprétations possibles
+
+**A. 250 kΩ pour ces circuits**, et mesure facultative.
+
+**B. Pas de seuil appliqué** à ces circuits (mesure facultative, valeur informative).
+
+### Conséquences sur le moteur
+
+- Aujourd'hui : toute valeur par circuit est comparée à 0,5 MΩ ; une valeur de 0,3 MΩ saisie pour un circuit TBTS serait non conforme. Lecture A : seuil de 0,25 MΩ en aval d'un transformateur de sécurité. Lecture B : constat « à vérifier » au plus.
+
+### Décision attendue
+
+A ou B.
+
+### Réponse du spécialiste
+
+- [ ] A  [ ] B  [ ] Autre : …
+- Commentaire :
+
+&nbsp;
+
+---
+
+## Question 20 — Numéro des alinéas de 4.2.4.3 b
+
+### Question
+
+Le RGIE appelle lui-même « 5ème alinéa du point b. de la sous-section 4.2.4.3. » le paragraphe des différentiels à haute sensibilité (6.5.8.1, 1, p. 207 ; 8.2.1, point 16, p. 276). Dans cette numérotation, quels numéros portent la dérogation « classe II » (emplacement du différentiel d'origine) et la « modification importante » ? Voltaplan les cite comme 2e et 3e alinéas ; la relecture du 29/11/2026 pense qu'il s'agit des 3e et 4e (la phrase sur le sectionnement comptant comme 2e).
+
+### Texte réglementaire
+
+RGIE, Livre 1, 6.5.8.1, p. 207 :
+
+> Il est autorisé, en dérogation aux prescriptions du 5ème alinéa du point b. de la sous-section 4.2.4.3.
+
+La mise en page de 4.2.4.3 b (p. 100-101) n'a pas pu être relue dans le texte extrait : les retours à la ligne n'y sont pas visibles.
+
+### Conséquences sur le moteur
+
+- Aucune sur les constats : seules les références du registre (fiche BE-RCD-ORIGIN) changeraient.
+
+### Décision attendue
+
+Numéros des alinéas concernés.
+
+### Réponse du spécialiste
+
+- Classe II : … alinéa ; modification importante : … alinéa
+- Commentaire :
+
+&nbsp;
+
+---
+
 ## Synthèse des réponses
 
 À remplir par le spécialiste.
@@ -1448,6 +1635,11 @@ A, B ou C.
 | 13 | Normes non consultées (voir tableau 13) | | | |
 | 14 | Obturateurs avant le 01/03/2025 | | | |
 | 15 | Bouton de sonnette extérieur (BB1 / BB2) | | | |
+| 16 | Nom et qualité, partie d'avant 1981 | | | |
+| 17 | Photovoltaïque : seuil de 10 kVA | | | |
+| 18 | Dérogations datées : examen ou contrôle connu ? | | | |
+| 19 | Isolement d'un circuit TBTS | | | |
+| 20 | Numéro des alinéas de 4.2.4.3 b | | | |
 
 Nom, qualité et organisme du spécialiste : …
 

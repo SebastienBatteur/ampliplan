@@ -42,6 +42,31 @@
 Total : **15 écarts** — **10 sûrs**, **5 à confirmer**. Plus 7 points **déjà relevés par les audits et toujours présents**
 (section 3.16).
 
+## Suivi (30/11/2026, branche `rgie-ecarts`)
+
+Choix de l'utilisateur : corriger les 10 écarts sûrs, chacun reproduit d'abord par un test
+(`test/rgieEcarts.test.ts`) ; porter les 5 écarts « à confirmer » au dossier de validation externe.
+
+| # | Suite | Commit |
+|---|---|---|
+| E1 | Corrigé : différentiel d'origine absent en conception (bloquant), inconnu dans un relevé ; surintensité « à vérifier » | fdb4e45 |
+| E2 | Corrigé : BE-SOCKET-SHUTTERS en données insuffisantes tant que la date ne tranche pas | fdb4e45 |
+| E3 | Corrigé : salle de bain, liaison supplémentaire non renseignée → R-BONDING-SUPP « à vérifier sur place » | fdb4e45 |
+| E4 | Corrigé : date ou sensibilité inconnue → données insuffisantes | fdb4e45 |
+| E5 | Corrigé : une valeur générale ou une valeur pour chaque circuit | fdb4e45 |
+| E6 | Corrigé : 0,75 mm² admis pour un socle simple intégré au tableau | 11ef0ec |
+| E7 | Question 16 du dossier de validation externe ; comportement inchangé | — |
+| E8 | Corrigé : référence selon l'époque (8.2.2, point 11 vérifié dans le texte) | 6485f03 |
+| E9 | Question 17 ; comportement inchangé | — |
+| E10 | Corrigé : bornes d'avant le 1/11/2022 → non applicable | 6485f03 |
+| E11 | Question 18 ; comportement inchangé | — |
+| E12 | Question 19 ; comportement inchangé | — |
+| E13 | Corrigé : texte propre au circuit de commande (0,5 mm², à confirmer), 4 langues | 11ef0ec |
+| E14 | Corrigé : citations de 3.1.2.1 a ajoutées au registre | 6485f03 |
+| E15 | Question 20 ; registre inchangé | — |
+
+Les 7 points de la section 3.16 (déjà connus des audits) ne sont pas traités ici.
+
 ## 3. Détail des écarts
 
 ### E1 — Charge alimentée sans aucune protection : rien n'est signalé, l'exigence est « satisfaite »

@@ -221,7 +221,7 @@ Traitement : les valeurs par défaut (calibre de 20 A) demandent de distinguer d
 
 ## 9. Questions externes
 
-Le dossier `VALIDATION-EXTERNE-RGIE.md` (15 questions) reste à soumettre à un organisme agréé ou au SPF Économie.
+Le dossier `VALIDATION-EXTERNE-RGIE.md` (20 questions, dont 16 à 20 issues de la relecture du 29/11/2026) reste à soumettre à un organisme agréé ou au SPF Économie.
 Questions ajoutées par cet audit (à y reporter lors de l'envoi) :
 
 1. Partie de 1981-2020 jamais soumise à un examen de conformité : 8.2.2 s'applique-t-il ? (le moteur répond « à
