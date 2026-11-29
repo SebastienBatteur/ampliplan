@@ -116,4 +116,6 @@ export const MUTANTS: Mutant[] = [
   { id: "migration-tt-supposee", file: "src/model/migrate.ts", find: "earthing: z.enum(['TT', 'TN', 'IT']).optional(),", replace: "earthing: z.enum(['TT', 'TN', 'IT']).default('TT'),", why: "ancien fichier : régime de terre jamais supposé" },
   { id: "import-draadwijs-tt", file: "src/import/draadwijs.ts", find: "rp.netsysteem : undefined,", replace: "rp.netsysteem : 'TT',", why: "import Draadwijs : régime non reconnu → inconnu" },
   { id: "regime-inconnu-muet", file: "src/rules/be/rgie.ts", find: "  if (!meta.earthing) add('R-EARTHING-UNKNOWN', nc);", replace: "  if (!meta.earthing && false) add('R-EARTHING-UNKNOWN', nc);", why: "régime inconnu : constat qui demande de le préciser" },
+  { id: "travaux-tout-confirme", file: "src/assist/corrections.ts", find: "      if (required.has(k)) confirm(node.id, k);", replace: "      if (k) confirm(node.id, k);", why: "travaux réalisés : seules les valeurs exigées sont confirmées" },
+  { id: "copie-confirmee", file: "src/assist/apply.ts", find: "      if (!survey.has(nodeId) || !OWN_BASES.has(p.basis)) return { ...p, nodeId };", replace: "      if (nodeId) return { ...p, nodeId };", why: "copie relevée : la confirmation ne passe pas à la copie" },
 ];

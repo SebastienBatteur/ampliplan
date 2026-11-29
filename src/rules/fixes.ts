@@ -48,6 +48,15 @@ const circuitsUnder = (rcd: ElNode) => [...walk(rcd.children)].filter(({ node })
 const groupOf = (rcd: ElNode) => rcd.children.find((c) => c.kind === 'board') ?? rcd;
 
 /**
+ * Valeurs d'un élément ajouté par une correction que la correction exige (revue du 29/11/2026, point 3) : pour le
+ * nouveau différentiel, être un différentiel de 30 mA. Le reste (calibre, type, pôles, nom du groupe) est un choix de
+ * l'outil, à vérifier sur le matériel posé.
+ */
+export function requiredOnNew(node: ElNode): string[] {
+  return isRcd30(node) ? ['device', 'residualCurrent'] : [];
+}
+
+/**
  * Applique des modifications à une copie du projet (élément disparu : modification ignorée). Un circuit à ranger
  * sous un différentiel qui n'existe plus est rangé sous un nouveau 30 mA du tableau.
  */

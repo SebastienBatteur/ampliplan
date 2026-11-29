@@ -176,7 +176,7 @@ export const useStore = create<State>((set, get) => {
       const ids = new Map<string, string>();
       const copy = cloneWithNewIds(n, ids);
       const idx = parent.children.findIndex((c) => c.id === id);
-      // La copie garde l'origine des valeurs copiées (une valeur non confirmée le reste)
+      // La copie garde l'origine des valeurs copiées ; dans une partie relevée, une valeur confirmée devient déduite (copie)
       commit((p) => copyProvenance({ ...p, roots: insertChild(p.roots, parent.id, copy, idx + 1) }, ids));
       set({ selectedId: copy.id });
     },

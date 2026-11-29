@@ -14,7 +14,7 @@ import { join } from 'node:path';
 import { MUTANTS } from './mutants';
 
 const root = join(__dirname, '..', '..');
-const TESTS = ['test/rules.cases.test.ts', 'test/rules.rgie2026.test.ts', 'test/rules.matrix.test.ts', 'test/regulatory-consistency.test.ts', 'test/regulations.test.ts', 'test/valueProvenance.test.ts', 'test/surveyCorrections.test.ts', 'test/checkCorrections.test.tsx', 'test/unconfirmedMarks.test.tsx', 'test/surveyPaths.test.ts', 'test/importDraadwijs.test.ts', 'test/importPlanelec.test.ts', 'test/importVolter.test.ts', 'test/importCondui.test.ts', 'test/projectMeasures.test.tsx', 'test/insulationReview.test.ts', 'test/newProjectWizard.test.tsx', 'test/findingDependencies.test.ts', 'test/ruleDependencies.test.ts', 'test/correctionPreconditions.test.ts', 'test/unknownContext.test.ts'];
+const TESTS = ['test/rules.cases.test.ts', 'test/rules.rgie2026.test.ts', 'test/rules.matrix.test.ts', 'test/regulatory-consistency.test.ts', 'test/regulations.test.ts', 'test/valueProvenance.test.ts', 'test/surveyCorrections.test.ts', 'test/checkCorrections.test.tsx', 'test/unconfirmedMarks.test.tsx', 'test/surveyPaths.test.ts', 'test/importDraadwijs.test.ts', 'test/importPlanelec.test.ts', 'test/importVolter.test.ts', 'test/importCondui.test.ts', 'test/projectMeasures.test.tsx', 'test/insulationReview.test.ts', 'test/newProjectWizard.test.tsx', 'test/findingDependencies.test.ts', 'test/ruleDependencies.test.ts', 'test/correctionPreconditions.test.ts', 'test/worksAndCopies.test.ts', 'test/unknownContext.test.ts'];
 
 let killed = 0;
 const survivors: string[] = [];

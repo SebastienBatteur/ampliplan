@@ -11,7 +11,7 @@
  * nouveau projet : une étape d'annulation.
  */
 import type { Finding } from '../rules/types';
-import { applyChanges, fixesFor, type Fix } from '../rules/fixes';
+import { applyChanges, fixesFor, type Fix, requiredOnNew } from '../rules/fixes';
 import { checkProject } from '../rules';
 import { findNode, walk } from '../model/tree';
 import type { Project, PropValue } from '../model/types';
@@ -111,11 +111,17 @@ export function completeCorrection(project: Project, id: string, now = new Date(
       history.push({ at: now, actor: 'user', action: 'works', refs: { correction: id, nodeId: x.nodeId, prop: '@parent' } });
     }
   }
-  // Éléments ajoutés par les travaux (nouveau différentiel 30 mA et son groupe) : existence et valeurs confirmées
+  // Éléments ajoutés par les travaux (nouveau différentiel 30 mA et son groupe) : existence confirmée, et seulement
+  // les valeurs que la correction exigeait ; les autres, choisies par l'outil, restent à vérifier sur le matériel posé
+  // (revue du 29/11/2026, point 3).
   for (const { node } of walk(next.roots)) {
     if (before.has(node.id)) continue;
     confirm(node.id, '@node');
-    for (const k of Object.keys(node.props)) confirm(node.id, k);
+    const required = new Set(requiredOnNew(node));
+    for (const k of Object.keys(node.props)) {
+      if (required.has(k)) confirm(node.id, k);
+      else provenance.push({ nodeId: node.id, prop: k, basis: 'proposed', observations: ['correction:' + id], confidence: 0.5, at: now });
+    }
   }
   const historic = e0.historic?.filter((h) => !touched.has(h.nodeId + '\u0000' + h.prop));
   const corrections = e0.corrections!.map((x) => (x.id === id ? { ...x, status: 'done' as const, decidedAt: now, ...(by ? { by } : {}) } : x));

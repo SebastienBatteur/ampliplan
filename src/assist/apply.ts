@@ -8,6 +8,7 @@
 import type { BoardLayout, ElNode, Project, PropValue } from '../model/types';
 import { ALLOWED_CHILDREN } from '../model/schema';
 import { ancestors, findNode, insertChild, mapTree, removeNode, uid } from '../model/tree';
+import { surveyNodeIds } from '../rules';
 import { emptyEvidence, evidenceId, UNCONFIRMED_BASES, type Basis, type Evidence, type HistoryEntry, type Proposal, type Provenance, type Question } from './evidence';
 
 const ev = (p: Project): Evidence => p.evidence ?? emptyEvidence();
@@ -339,14 +340,27 @@ export function noteManualEdit(project: Project, nodeId: string, patch: Record<s
   return { ...project, evidence: { ...e0, provenance, ...(historic ? { historic } : {}), history } };
 }
 
+/** Origines qui disent quelque chose de l'objet réel lui-même : elles ne passent pas à une copie relevée. */
+const OWN_BASES: ReadonlySet<Basis> = new Set<Basis>(['confirmed', 'manual', 'measured', 'historicUnknown']);
+
 /**
- * Copie d'éléments (duplication) : chaque entrée de provenance d'un élément copié est reprise pour sa copie, avec la
- * même origine et le même état de confirmation (ADR-0010). `ids` : ancien identifiant → nouveau.
+ * Copie d'éléments (duplication) : chaque entrée de provenance d'un élément copié est reprise pour sa copie
+ * (ADR-0010). `ids` : ancien identifiant → nouveau. Conception : même origine et même état de confirmation. Partie
+ * relevée (revue du 29/11/2026, point 7) : l'objet réel copié n'a pas été vérifié ; une valeur confirmée, saisie ou
+ * mesurée sur l'original devient « déduite (copie) » sur la copie, dont l'existence est une saisie de l'utilisateur.
  */
-export function copyProvenance(project: Project, ids: Map<string, string>): Project {
+export function copyProvenance(project: Project, ids: Map<string, string>, now = new Date().toISOString()): Project {
   const e0 = project.evidence;
   if (!e0) return project;
-  const copies = e0.provenance.filter((p) => ids.has(p.nodeId)).map((p) => ({ ...p, nodeId: ids.get(p.nodeId)! }));
+  const survey = surveyNodeIds(project);
+  const copies = e0.provenance
+    .filter((p) => ids.has(p.nodeId))
+    .map((p): Provenance => {
+      const nodeId = ids.get(p.nodeId)!;
+      if (!survey.has(nodeId) || !OWN_BASES.has(p.basis)) return { ...p, nodeId };
+      if (p.prop.startsWith('@')) return { nodeId, prop: p.prop, basis: 'manual', observations: [], confidence: 1, at: now };
+      return { nodeId, prop: p.prop, basis: 'deduced', observations: ['copy:' + p.nodeId], confidence: 0.5, at: now };
+    });
   const hist = (e0.historic ?? []).filter((h) => ids.has(h.nodeId)).map((h) => ({ ...h, nodeId: ids.get(h.nodeId)! }));
   if (!copies.length && !hist.length) return project;
   return { ...project, evidence: { ...e0, provenance: [...e0.provenance, ...copies], ...(hist.length ? { historic: [...(e0.historic ?? []), ...hist] } : {}) } };
