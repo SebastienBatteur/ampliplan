@@ -276,3 +276,15 @@ désormais inconnus, avec une option « Inconnu (à relever sur place) ». Test 
 Point non retenu : la synthèse imprimée affiche « aucun constat » quand il n'y en a pas ; le texte dit justement que
 ce n'est pas une attestation de conformité. Points ouverts : une copie d'un élément confirmé reste confirmée
 (décision de l'ADR, à réexaminer) ; un tableau de corrections proposées très long n'est pas découpé en pages.
+
+### Revue du 29/11 (ChatGPT), points 4, 1 et 2 — branche `regulatory-reliability`
+
+Détail, preuves et points restants : `docs/audit/VERIFICATION-FINALE-2026.md`. En résumé :
+- point 4 : les propriétés réglementaires sont déduites des dépendances déclarées de chaque règle
+  (`src/regulations/be/dependencies.ts`), contrôlées en CI par lecture du code et par un essai sur les 461 cas
+  fonctionnels ;
+- point 1 : un constat n'est reclassé « anomalie potentielle » que si la valeur incertaine porte sur sa conclusion
+  (élément, amont, aval, même circuit, tout l'arbre pour un constat du projet) ;
+- point 2 : une correction proposée n'est appliquée que si la situation est celle de la proposition ; sinon elle est
+  « à revoir » avec la raison. Cela remplace la ligne « Historique des travaux » du tableau ci-dessus : une valeur
+  modifiée à la main depuis la proposition n'est plus écrasée à la confirmation.
