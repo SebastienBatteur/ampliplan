@@ -25,6 +25,7 @@ import { BE_EDITIONS, BE_RULES } from './catalog';
 import { calcProject, roundTo } from '../../calc/electrical';
 import { derogationsFor, DEROGATIONS } from '../../regulations/be/derogations';
 import { BE_DEPENDENCIES } from '../../regulations/be/dependencies';
+import { isSelectiveRcd } from '../../model/rcd';
 import {
   CIRCUITS_PER_RCD30_MAX,
   DATES,
@@ -374,7 +375,7 @@ function checkRgie(project: Project): Finding[] {
   for (const [id, test] of Object.entries(project.measurements.rcdTests ?? {})) {
     const node = infos.find((i) => i.node.id === id)?.node;
     if (!node) continue;
-    const max = String(node.props.rcdType ?? '').toUpperCase().includes('S') ? RCD_TRIP_MAX.value.selective : RCD_TRIP_MAX.value.general;
+    const max = isSelectiveRcd(node.props) ? RCD_TRIP_MAX.value.selective : RCD_TRIP_MAX.value.general;
     if (test.ok === false) add('R-RCD-TEST', nc, id);
     // 300 / 500 ms : valeurs des normes de produit (EN 61008 / 61009, non consultées), pas du RGIE → avertissement non
     // bloquant tant qu'un spécialiste ne l'a pas confirmé (dossier de validation, question 13).

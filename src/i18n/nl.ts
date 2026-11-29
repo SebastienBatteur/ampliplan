@@ -1106,6 +1106,7 @@ export const nl: Partial<Dict> = {
   'prop.breakingCapacity': 'Kortsluitvermogen',
   'prop.residualCurrent': 'Verschilstroom',
   'prop.rcdType': 'Type differentieel',
+  'prop.rcdSelective': "Selectief (S)",
   'prop.phase': 'Fase',
   'prop.modules': 'Breedte (modules)',
   'prop.name': 'Naam',

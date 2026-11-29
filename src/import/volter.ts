@@ -11,6 +11,7 @@ import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, PropValue } fr
 import { Warnings } from './warnings';
 import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
+import { splitRcdType } from '../model/rcd';
 
 /** Unité Volter : 1 = 1 cm ; Voltaplan : mm. */
 const CM = 10;
@@ -374,7 +375,7 @@ export function importVolter(text: string, fileName = 'Projet Volter'): VolterIm
         ratedCurrent: num(m.ampere),
         residualCurrent: num(m.foutstroom),
         poles: poles(m.polen),
-        rcdType: str(m.rcdType),
+        ...splitRcdType(str(m.rcdType)),
         breakingCapacity: num(m.kortsluitstroom),
         circuitName: str(m.naam),
       });

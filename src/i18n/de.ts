@@ -1003,6 +1003,7 @@ export const de: Partial<Dict> = {
   "prop.curve": "Charakteristik",
   "prop.breakingCapacity": "Schaltvermögen",
   "prop.rcdType": "FI-Typ",
+  "prop.rcdSelective": "Selektiv (S)",
   "prop.phase": "Phase",
   "prop.modules": "Breite (Module)",
   "prop.name": "Name",

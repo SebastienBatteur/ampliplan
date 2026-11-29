@@ -1106,6 +1106,7 @@ export const en: Partial<Dict> = {
   'prop.breakingCapacity': 'Breaking capacity',
   'prop.residualCurrent': 'Residual current',
   'prop.rcdType': 'RCD type',
+  'prop.rcdSelective': "Selective (S)",
   'prop.phase': 'Phase',
   'prop.modules': 'Width (modules)',
   'prop.name': 'Name',

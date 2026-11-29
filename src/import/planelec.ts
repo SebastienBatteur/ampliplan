@@ -13,6 +13,7 @@ import { parseAddress } from './draadwijs';
 import { Warnings } from './warnings';
 import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
+import { splitRcdType } from '../model/rcd';
 
 type Obj = Record<string, unknown>;
 type Props = Record<string, PropValue>;
@@ -186,7 +187,7 @@ export function importPlanelec(text: string, fileName = 'Projet PlanElec'): Plan
           breakingCapacity: num(p.breakingCapacity) !== undefined ? (num(p.breakingCapacity)! >= 100 ? num(p.breakingCapacity)! / 1000 : num(p.breakingCapacity)) : undefined,
           // Disjoncteur simple : PlanElec y recopie la sensibilité du différentiel en amont, sans signification
           residualCurrent: residual ? num(p.residualCurrent) : undefined,
-          rcdType: residual ? str(p.rcdType) : undefined,
+          ...splitRcdType(residual ? str(p.rcdType) : undefined),
           phase: ['L1', 'L2', 'L3'].includes(String(p.phase)) ? String(p.phase) : undefined,
         });
         if (kind && !['rcd', 'rcbo', 'fuse', 'mcb', 'switch', 'isolator'].includes(kind)) warnings.add('imp.planelec.protection', { kind });

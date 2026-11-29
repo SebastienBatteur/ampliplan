@@ -109,6 +109,8 @@ export const PROP_SCHEMAS: Partial<Record<NodeKind, PropDef[]>> = {
     { key: 'breakingCapacity', type: 'number', unit: 'kA', default: 3 },
     { key: 'residualCurrent', type: 'number', unit: 'mA' },
     { key: 'rcdType', type: 'enum', options: ['AC', 'A', 'F', 'B'] },
+    // Caractéristique « S » (sélectif), séparée du type (revue du 29/11/2026, point 9)
+    { key: 'rcdSelective', type: 'bool' },
     { key: 'phase', type: 'enum', options: ['', 'L1', 'L2', 'L3'] },
     { key: 'modules', type: 'number', unit: 'mod' },
     { key: 'oldPart', type: 'bool' },

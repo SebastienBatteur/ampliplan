@@ -750,6 +750,30 @@ export const CASES: RuleCase[] = [
   },
   {
     rule: 'R-RCD-TRIP',
+    kind: 'exception',
+    title: 'différentiel sélectif (S, propriété séparée) : 400 ms → rien (500 ms admis)',
+    build: () => {
+      const b = project();
+      b.rcd30.props.rcdSelective = true;
+      b.p.measurements.rcdTests![b.rcd30.id] = { tripMs: 400, ok: true };
+      return b.p;
+    },
+    expect: 'silent',
+  },
+  {
+    rule: 'R-RCD-TRIP',
+    kind: 'boundary',
+    title: 'différentiel sélectif (S) : 501 ms → avertissement, maximum 500 ms',
+    build: () => {
+      const b = project();
+      b.rcd30.props.rcdSelective = true;
+      b.p.measurements.rcdTests![b.rcd30.id] = { tripMs: 501, ok: true };
+      return b.p;
+    },
+    expect: { status: 'warning', blocking: false, params: { value: 501, max: 500 } },
+  },
+  {
+    rule: 'R-RCD-TRIP',
     kind: 'notApplicable',
     title: 'essai déjà noté non conforme avec un temps long : seul R-RCD-TEST',
     build: () => {

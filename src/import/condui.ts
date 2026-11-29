@@ -12,6 +12,7 @@ import type { ElNode, NodeKind, PlanPage, Project, Pt, PropValue } from '../mode
 import { Warnings } from './warnings';
 import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
+import { splitRcdType } from '../model/rcd';
 
 type Obj = Record<string, unknown>;
 type Props = Record<string, PropValue>;
@@ -363,7 +364,7 @@ export function importCondui(text: string, fileName = 'Projet Condui'): ConduiIm
         curve: device === 'mcb' || device === 'rcbo' ? str(p.curve) : undefined,
         breakingCapacity: num(p.breakingCapacityKa),
         residualCurrent: device === 'rcd' || device === 'rcbo' ? num(p.sensitivityMa) : undefined,
-        rcdType: device === 'rcd' || device === 'rcbo' ? str(p.residualCurrentType) : undefined,
+        ...splitRcdType(device === 'rcd' || device === 'rcbo' ? str(p.residualCurrentType) : undefined),
         installedOn: num(c0?.rulesetDateOverride) ? String(num(c0?.rulesetDateOverride)) : undefined,
       },
       type,

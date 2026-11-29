@@ -11,6 +11,7 @@ import type { Address, ElNode, Furniture, NodeKind, PlanPage, Project, Pt, PropV
 import { Warnings } from './warnings';
 import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
+import { splitRcdType } from '../model/rcd';
 
 /** Unité Draadwijs : 1 = 1 cm ; Voltaplan : mm. */
 const CM = 10;
@@ -216,7 +217,7 @@ export function importDraadwijs(text: string, fileName = 'Projet Draadwijs'): Dr
           curve: type === 'automaat' ? str(p.curve) : undefined,
           breakingCapacity: num(p.Icn) !== undefined ? num(p.Icn)! / 1000 : undefined,
           residualCurrent: type === 'differentieel' ? num(p.mA) : device === 'rcbo' ? num(p.diffMA) : undefined,
-          rcdType: type === 'differentieel' ? str(p.type) : device === 'rcbo' ? str(p.diffType) : undefined,
+          ...splitRcdType(type === 'differentieel' ? str(p.type) : device === 'rcbo' ? str(p.diffType) : undefined),
           phase: ['L1', 'L2', 'L3'].includes(String(p.fase)) ? String(p.fase) : undefined,
           oldPart: p.oud === true ? true : undefined,
         });

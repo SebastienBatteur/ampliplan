@@ -58,7 +58,7 @@ export const BE_DEPENDENCIES: Record<string, RuleDependencies> = {
   'R-BONDING': d({ measurements: ['bondingOk'] }),
   'R-BONDING-SUPP': d({ measurements: ['supplementaryBonding'] }),
   'R-RCD-TEST': d({ node: RCD, measurements: ['rcdTests'] }),
-  'R-RCD-TRIP': d({ node: [...RCD, 'rcdType'], measurements: ['rcdTests'] }),
+  'R-RCD-TRIP': d({ node: [...RCD, 'rcdType', 'rcdSelective'], measurements: ['rcdTests'] }),
   'R-MEAS-MISSING': d({ downstream: CIRCUIT, measurements: ['earthResistanceOhm', 'insulationMOhm', 'insulationByCircuit'] }),
   'R-PROT-RATING-MISSING': d({ node: ['ratedCurrent'] }),
   'R-POLES-NO-NEUTRAL': d({ node: ['device', 'poles'], meta: ['supply'] }),

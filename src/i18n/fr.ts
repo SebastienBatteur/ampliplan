@@ -1109,6 +1109,7 @@ export const fr = {
   'prop.breakingCapacity': 'Pouvoir de coupure',
   'prop.residualCurrent': 'Sensibilité différentielle',
   'prop.rcdType': 'Type de différentiel',
+  'prop.rcdSelective': "Sélectif (S)",
   'prop.phase': 'Phase',
   'prop.modules': 'Largeur (modules)',
   'prop.name': 'Nom',
