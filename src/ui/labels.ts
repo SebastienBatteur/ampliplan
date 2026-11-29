@@ -72,6 +72,7 @@ export function makeLabelFn(project: Project, numbering: Map<string, string>, la
     // Autres éléments (prise : terre, obturateurs…) : marque à côté du repère
     flag: (n) => (n.kind !== 'protection' && n.kind !== 'cable' && marks.get(n.id)?.size ? MARK : ''),
     marked: marks.size > 0,
+    marks: (id) => marks.get(id),
   };
 }
 

@@ -7,6 +7,7 @@ import { getRulePack } from '../rules';
 import { download } from '../io/files';
 import { safeName } from '../io/storage';
 import { fmtNum } from './labels';
+import { MARK } from '../assist/marks';
 import { circuitCsv, circuitRows } from '../print/circuitList';
 
 /** Hook : liste du matériel du projet (mémorisée). */
@@ -63,6 +64,15 @@ export function BomTable({ lines, compact }: { lines: BomLine[]; compact?: boole
           ];
         })}
       </tbody>
+      {lines.some((l) => l.desc.endsWith(MARK)) && (
+        <tfoot>
+          <tr>
+            <td colSpan={5} className="legend-note">
+              {t('marks.legend')}
+            </td>
+          </tr>
+        </tfoot>
+      )}
     </table>
   );
 }

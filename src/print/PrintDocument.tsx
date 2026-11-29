@@ -330,7 +330,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
               <g key={d.node.id}>
                 <StripLabel x={MARGIN + d.col * MOD} y={rowTop(d.row) - LABEL_H - 4} w={d.width * MOD} text={labelText(d.node, numbering, t)} />
                 <g transform={`translate(${MARGIN + d.col * MOD},${rowTop(d.row)})`}>
-                  <DeviceFace n={d.node} width={d.width} ref_={numbering.get(d.node.id)} />
+                  <DeviceFace n={d.node} width={d.width} ref_={numbering.get(d.node.id)} marks={labelFn.marks?.(d.node.id)} />
                 </g>
               </g>
             ))}
@@ -553,6 +553,36 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     // exigences satisfaites / non satisfaites / sans données distinguées ; corrections proposées non exécutées.
     const counts = summarize(evaluateProject(project, ctx.findings));
     const corrections = proposedCorrections(project);
+    // Liste des travaux sur plusieurs pages (revue du 29/11/2026, point 10) : quelques lignes sous la synthèse, la suite
+    // sur des pages « Synthèse » de même format.
+    const first = format === 'A3' ? 14 : 8;
+    const next = format === 'A3' ? 34 : 22;
+    const chunks: (typeof corrections)[] = [corrections.slice(0, first)];
+    for (let i = first; i < corrections.length; i += next) chunks.push(corrections.slice(i, i + next));
+    const correctionTable = (list: typeof corrections, k: number) =>
+      list.length > 0 && (
+        <>
+          <p className="b">{k === 0 ? t('print.corrections', { n: corrections.length }) : t('print.correctionsMore', { n: corrections.length })}</p>
+          <table className="print-table">
+            <tbody>
+              {list.map((c) => {
+                const state = correctionState(project, c, ctx.findings);
+                return (
+                  <tr key={c.id} className="print-correction">
+                    <td className="b">{numbering.get(c.nodeId) ?? ''}</td>
+                    <td>
+                      {t(c.text.key, c.text.params)}
+                      {!state.ok && <div className="small">{t('correction.stale', { reason: t('correction.stale.' + state.reason) })}</div>}
+                    </td>
+                    <td className="small">{c.ruleId}</td>
+                    <td className="small">{c.at.slice(0, 10)}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </>
+      );
     pages.push({
       kind: t('print.summary'),
       body: (
@@ -566,32 +596,11 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
           <p>{t('check.counts', { nc: ctx.findings.filter(isPhysicalNonCompliance).length, verify: ctx.findings.filter(needsVerification).length, doc: ctx.findings.filter(isDocumentary).length })}</p>
           {!ctx.findings.length && <p className="b">{t('check.ok')}</p>}
           {labelFn.marked && <p className="legend-note">{t('marks.legend')}</p>}
-          {corrections.length > 0 && (
-            <>
-              <p className="b">{t('print.corrections', { n: corrections.length })}</p>
-              <table className="print-table">
-                <tbody>
-                  {corrections.map((c) => {
-                    const state = correctionState(project, c, ctx.findings);
-                    return (
-                    <tr key={c.id}>
-                      <td className="b">{numbering.get(c.nodeId) ?? ''}</td>
-                      <td>
-                        {t(c.text.key, c.text.params)}
-                        {!state.ok && <div className="small">{t('correction.stale', { reason: t('correction.stale.' + state.reason) })}</div>}
-                      </td>
-                      <td className="small">{c.ruleId}</td>
-                      <td className="small">{c.at.slice(0, 10)}</td>
-                    </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </>
-          )}
+          {correctionTable(chunks[0], 0)}
         </div>
       ),
     });
+    for (let k = 1; k < chunks.length; k++) pages.push({ kind: t('print.summary'), body: <div className="print-summary">{correctionTable(chunks[k], k)}</div> });
   }
 
   if (sec.checks && ctx.findings.length) {

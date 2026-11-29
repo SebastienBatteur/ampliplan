@@ -825,6 +825,7 @@ export const nl: Partial<Dict> = {
   'marks.short': "« ? »: niet bevestigde waarde",
   'print.summary': "Samenvatting van de controle",
   'print.corrections': "Voorgestelde correcties ({n}): uit te voeren werken, uitvoering niet bevestigd",
+  'print.correctionsMore': "Voorgestelde correcties (vervolg, {n} in totaal)",
   'check.blocking': '{n} blokkerende vaststelling(en) voor het keuringsdossier (het werkdocument blijft exporteerbaar).',
   'check.disclaimer': 'Hulpmiddel: vervangt de tekst van het AREI en het oordeel van het erkend organisme niet.',
   'check.advice': 'Advies',

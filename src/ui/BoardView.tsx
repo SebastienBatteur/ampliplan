@@ -51,6 +51,7 @@ import {
   type Proposal,
 } from '../ai/boardPhoto';
 import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
+import { MARK } from '../assist/marks';
 
 /** Différence de la comparaison qu'une proposition règle. */
 const ISSUE_OF: Record<Proposal['prop'], string> = {
@@ -80,13 +81,14 @@ export function rowTop(row: number) {
   return ROW0 + row * ROW_PITCH + LABEL_H + 6;
 }
 
-/** Texte court d'un appareil : calibre et sensibilité. */
-export function deviceText(n: ElNode): string[] {
+/** Texte court d'un appareil : calibre et sensibilité ; « ? » sur une valeur non confirmée (revue du 29/11/2026, point 10). */
+export function deviceText(n: ElNode, marks?: ReadonlySet<string>): string[] {
   // Relais, transformateur, compteur… : nom, sinon référence (abrégée)
   if (n.kind !== 'protection') return [String(n.props.name ?? n.props.reference ?? '').slice(0, 14)].filter(Boolean);
   const device = String(n.props.device ?? 'mcb');
-  const a = n.props.ratedCurrent ? `${n.props.curve && device !== 'rcd' ? n.props.curve : ''}${n.props.ratedCurrent}A` : '';
-  const b = n.props.residualCurrent ? `${n.props.residualCurrent}mA` : '';
+  const q = (s: string, ...props: string[]) => (s && props.some((k) => marks?.has(k)) ? s + MARK : s);
+  const a = q(n.props.ratedCurrent ? `${n.props.curve && device !== 'rcd' ? n.props.curve : ''}${n.props.ratedCurrent}A` : '', 'ratedCurrent', 'curve');
+  const b = q(n.props.residualCurrent ? `${n.props.residualCurrent}mA` : '', 'residualCurrent');
   return [a, b].filter(Boolean);
 }
 
@@ -98,8 +100,10 @@ export function DeviceFace({
   selected,
   check,
   chain,
+  marks,
 }: {
   n: ElNode;
+  marks?: ReadonlySet<string>;
   width: number;
   ref_?: string;
   selected?: boolean;
@@ -109,7 +113,7 @@ export function DeviceFace({
   const w = width * MOD;
   const device = String(n.props.device ?? 'mcb');
   const rcd = device === 'rcd' || device === 'rcbo' || Number(n.props.residualCurrent) > 0;
-  const txt = deviceText(n);
+  const txt = deviceText(n, marks);
   const fs = Math.min(9, w / 3.2);
   return (
     <g className={'device' + (rcd ? ' rcd' : '') + (selected ? ' selected' : chain ? ' chain' : '')}>
@@ -1067,6 +1071,7 @@ export function BoardView() {
                   selected={d.node.id === selectedId}
                   chain={chain.has(d.node.id)}
                   check={checkOf(d.node.id)}
+                  marks={labelFn.marks?.(d.node.id)}
                 />
               </g>
               {(layout.photo || layout.checks?.[d.node.id]) && (
@@ -1108,7 +1113,7 @@ export function BoardView() {
                 pz.armLongPress(e, () => setDrag(null));
               }}
             >
-              <DeviceFace n={n} width={moduleWidth(n)} ref_={numbering.get(n.id)} selected={n.id === selectedId} chain={chain.has(n.id)} />
+              <DeviceFace n={n} width={moduleWidth(n)} ref_={numbering.get(n.id)} selected={n.id === selectedId} chain={chain.has(n.id)} marks={labelFn.marks?.(n.id)} />
             </g>
           );
         })}

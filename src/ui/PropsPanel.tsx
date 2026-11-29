@@ -10,8 +10,9 @@ import { ancestors } from '../model/tree';
 import { confirmHistoric, historicProps } from '../assist/apply';
 import { isModularInBoard } from '../board/model';
 import { PV_STUDY_URL } from '../brand';
+import { MARK } from '../assist/marks';
 
-function Field({ def, node }: { def: PropDef; node: ElNode }) {
+function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain?: boolean }) {
   const t = useStore((s) => s.t);
   const setProps = useStore((s) => s.setProps);
   const ruleset = useStore((s) => s.project.meta.ruleset);
@@ -59,8 +60,11 @@ function Field({ def, node }: { def: PropDef; node: ElNode }) {
       input = <input type="text" value={value === undefined ? '' : String(value)} onChange={(e) => set(e.target.value)} />;
   }
   return (
-    <label className={'field' + (def.type === 'bool' ? ' bool' : '')}>
-      <span>{label}</span>
+    <label className={'field' + (def.type === 'bool' ? ' bool' : '') + (uncertain ? ' uncertain' : '')} title={uncertain ? t('marks.legend') : undefined}>
+      <span>
+        {label}
+        {uncertain && <span className="mark">{MARK}</span>}
+      </span>
       {input}
     </label>
   );
@@ -123,7 +127,7 @@ export function PropsPanel() {
       )}
 
       {(PROP_SCHEMAS[node.kind] ?? []).map((d) => (
-        <Field key={d.key} def={d} node={node} />
+        <Field key={d.key} def={d} node={node} uncertain={labelFn.marks?.(node.id)?.has(d.key)} />
       ))}
       {(node.kind === 'solarPanel' || node.kind === 'inverter' || node.kind === 'battery') && (
         <p className="hint pv-study">

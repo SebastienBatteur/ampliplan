@@ -15,6 +15,7 @@ import { ancestors, walk } from '../model/tree';
 import { enclosures } from '../board/model';
 import { fmtNum } from '../ui/labels';
 import type { Lang } from '../i18n';
+import { MARK, unconfirmedMarks } from '../assist/marks';
 
 export type BomCategory = 'board' | 'protection' | 'cable' | 'socket' | 'switch' | 'light' | 'control' | 'earth' | 'energy' | 'other';
 export const BOM_CATEGORIES: BomCategory[] = ['board', 'protection', 'cable', 'socket', 'switch', 'light', 'control', 'earth', 'energy', 'other'];
@@ -156,13 +157,16 @@ export function billOfMaterials(
   const map = new Map<string, BomLine>();
   // Un tableau qui ne fait que grouper des circuits sous un différentiel est dans la même enveloppe : on ne compte que les enveloppes
   const physical = new Set(enclosures(project.roots).map((e) => e.board.id));
+  // Valeurs non confirmées : ligne à part, marquée « ? » (revue du 29/11/2026, point 10)
+  const marks = unconfirmedMarks(project);
   for (const { node } of walk(project.roots)) {
     const cat = KIND_CAT[node.kind];
     if (!cat) continue;
     if (only && !only(node)) continue;
     if (node.kind === 'board' && !physical.has(node.id)) continue;
-    const d = describe(node, lang, t, equivalents);
-    if (!d) continue;
+    const d0 = describe(node, lang, t, equivalents);
+    if (!d0) continue;
+    const d = marks.get(node.id)?.size ? { ...d0, desc: d0.desc + MARK } : d0;
     const reference = String(node.props.reference ?? '').trim();
     const key = `${cat}|${d.desc}|${reference}`;
     let line = map.get(key);

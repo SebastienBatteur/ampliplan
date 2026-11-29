@@ -824,6 +824,7 @@ export const fr = {
   'marks.short': "« ? » : valeur non confirmée",
   'print.summary': "Synthèse du contrôle",
   'print.corrections': "Corrections proposées ({n}) : travaux à réaliser, exécution non confirmée",
+  'print.correctionsMore': "Corrections proposées (suite, {n} au total)",
   'check.blocking': '{n} constat(s) bloquant(s) pour le dossier de réception (le document de travail reste exportable).',
   'check.disclaimer': "Aide à la vérification : ne remplace ni le texte du RGIE ni l'avis de l'organisme agréé.",
   'check.advice': 'Conseil',

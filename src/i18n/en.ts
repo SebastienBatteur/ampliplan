@@ -825,6 +825,7 @@ export const en: Partial<Dict> = {
   'marks.short': "« ? »: unconfirmed value",
   'print.summary': "Check summary",
   'print.corrections': "Proposed corrections ({n}): works to carry out, execution not confirmed",
+  'print.correctionsMore': "Proposed corrections (continued, {n} in total)",
   'check.blocking': '{n} blocking finding(s) for the inspection file (the working document can still be exported).',
   'check.disclaimer': 'Checking aid: does not replace the RGIE text or the opinion of the approved inspection body.',
   'check.advice': 'Advice',

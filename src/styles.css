@@ -3014,3 +3014,9 @@ body.resizing-h * {
   stroke-dasharray: 60 60;
   opacity: 0.4;
 }
+
+/* Valeur non confirmée dans le panneau de propriétés (revue du 29/11/2026, point 10) */
+.field.uncertain .mark {
+  color: var(--warning);
+  font-weight: 600;
+}

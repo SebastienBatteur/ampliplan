@@ -116,3 +116,22 @@ describe('Dossier imprimé : légende et synthèse', () => {
     expect(html).toContain('2026-11-28');
   });
 });
+
+/** Point 10 de la revue du 29/11/2026 : la liste des travaux du dossier imprimé se coupe sur plusieurs pages. */
+describe('dossier imprimé : travaux sur plusieurs pages', () => {
+  it('30 corrections proposées : toutes imprimées, sans page surchargée, suite sur des pages « Synthèse »', () => {
+    let { p } = project({ kind: 'existing', old: false });
+    const group = p.roots[0].children[0].children[0].children[0].children.find((c) => c.kind === 'protection')!.children[0];
+    for (let i = 0; i < 29; i++) {
+      const socket = createNode('socket', { earth: false, childSafety: true });
+      group.children.push({ ...createNode('protection', { device: 'mcb', ratedCurrent: 20, curve: 'C', poles: '1P+N', circuitName: 'P' + i }), children: [{ ...createNode('cable', { cableType: 'VOB', section: 2.5, conductors: 3 }), children: [socket] }] });
+    }
+    for (const f of checkProject(p).filter((x) => x.ruleId === 'R-SOCKET-EARTH')) p = proposeCorrection(p, f, fixesFor(f, p)[0], '2026-11-29T10:00:00.000Z');
+    const pages = printed(p).filter((x) => x.kind === t('print.summary'));
+    const per = pages.map((x) => (x.html.match(/class="print-correction"/g) ?? []).length);
+    expect(per.reduce((a, b) => a + b, 0)).toBe(30);
+    expect(pages.length).toBeGreaterThan(1);
+    expect(Math.max(...per)).toBeLessThanOrEqual(22);
+  });
+});
+

@@ -67,6 +67,7 @@ export const de: Partial<Dict> = {
   'marks.short': "„?“: nicht bestätigter Wert",
   'print.summary': "Zusammenfassung der Prüfung",
   'print.corrections': "Vorgeschlagene Korrekturen ({n}): auszuführende Arbeiten, Ausführung nicht bestätigt",
+  'print.correctionsMore': "Vorgeschlagene Korrekturen (Fortsetzung, insgesamt {n})",
   'check.disclaimer': 'Prüfhilfe: ersetzt weder den RGIE-Text noch die anerkannte Prüfstelle.',
   'check.advice': 'Hinweis',
   'severity.error': 'Nicht konform',

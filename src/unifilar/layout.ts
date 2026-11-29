@@ -39,6 +39,8 @@ export interface LabelFn {
   rcd?: (n: ElNode) => string;
   /** Au moins une valeur marquée : la légende de la marque est affichée. */
   marked?: boolean;
+  /** Propriétés non confirmées d'un élément (tableau, propriétés). */
+  marks?: (id: string) => ReadonlySet<string> | undefined;
 }
 
 const GAP = 28;
