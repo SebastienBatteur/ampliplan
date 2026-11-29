@@ -493,12 +493,17 @@ function checkRgie(project: Project): Finding[] {
       }
       if (section !== undefined && !dcSide) {
         const rating = prot ? n(prot.props.ratedCurrent) : undefined;
-        if (section < SECTION_MIN_NO_SOCKET.value) {
+        // Tableau 5.1 : 0,75 mm² admis pour un circuit intégré dans un tableau qui alimente un socle simple (même
+        // exception que R-SOCKET-SECTION ; relecture RGIE, E6).
+        const fed = [...new Set([...circuitContent(node), ...node.children])];
+        const fedSockets = fed.filter((c) => c.kind === 'socket');
+        const boardSocket = fedSockets.length === 1 && fedSockets[0].props.inBoard === true && n(fedSockets[0].props.count) !== 2 && section >= 0.75;
+        if (section < SECTION_MIN_NO_SOCKET.value && !boardSocket) {
           const chain = [...ancestors, node];
-          const powerLoads = [...circuitContent(node), ...node.children].some((c) => POWER_LOADS.has(c.kind));
+          const powerLoads = fed.some((c) => POWER_LOADS.has(c.kind));
           // Tableau 5.1 : 0,5 mm² admis pour les circuits de commande, contrôle, signalisation et mesure ; sans charge de
           // puissance, le câble peut en être un : vérification (le modèle ne sait pas le dire).
-          if (!powerLoads && section >= 0.5) add('R-CABLE-MIN', nc, node.id, { section }, { status: 'manualCheck' });
+          if (!powerLoads && section >= 0.5) add('R-CABLE-MIN', nc, node.id, { section, variant: 'control' }, { status: 'manualCheck' });
           else {
             // 8.2.1 point 5 : au moins 1 mm² ; 1 mm² protégé par un fusible de 6 A ou un disjoncteur de 10 A au plus.
             const dev = String(prot?.props.device ?? '');

@@ -1302,6 +1302,8 @@ export const en: Partial<Dict> = {
   'advice.R-CABLE-SECTION-MISSING': 'Enter the cross-section (mm²).',
   'rule.R-CABLE-MIN': '{section} mm² is below the 1.5 mm² minimum.',
   'advice.R-CABLE-MIN': 'Use at least 1.5 mm² (2.5 mm² for sockets).',
+  'rule.R-CABLE-MIN.control': "{section} mm² cross-section without power load: 0.5 mm² is allowed for a command, control, signalling or measurement circuit (table 5.1), to be confirmed.",
+  'advice.R-CABLE-MIN.control': "If this cable only serves command, control, signalling or measurement, 0.5 mm² is enough; otherwise at least 1.5 mm².",
   'rule.R-CABLE-PROT': '{section} mm² cable protected by {rating} A: above the maximum of {max} A (RGIE 4.4.1.4, table 4.11).',
   'advice.R-CABLE-PROT': 'Lower the protection rating or increase the cable section. Table 4.11 gives a maximum: the installation method may require less.',
   'rule.R-CABLE-CURRENT-UNKNOWN': "Type of current (AC or DC) not stated for this cable downstream of a panel, inverter or battery: its cross-section could not be checked.",

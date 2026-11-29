@@ -1193,6 +1193,8 @@ export const de: Partial<Dict> = {
   "advice.R-CABLE-SECTION-MISSING": "Geben Sie den Querschnitt (mm²) an.",
   "rule.R-CABLE-MIN": "Querschnitt von {section} mm² unterschreitet das Minimum von 1,5 mm².",
   "advice.R-CABLE-MIN": "Durch ein Kabel mit mindestens 1,5 mm² ersetzen (2,5 mm² für Steckdosen).",
+  "rule.R-CABLE-MIN.control": "Querschnitt von {section} mm² ohne Leistungslast: 0,5 mm² ist für einen Steuer-, Kontroll-, Signal- oder Messstromkreis zulässig (Tabelle 5.1), zu bestätigen.",
+  "advice.R-CABLE-MIN.control": "Dient dieses Kabel nur der Steuerung, Kontrolle, Signalisierung oder Messung, genügen 0,5 mm²; sonst mindestens 1,5 mm².",
   "rule.R-CABLE-PROT": "Kabel mit {section} mm² durch {rating} A geschützt: über dem Maximum von {max} A (AREI 4.4.1.4, Tabelle 4.11).",
   "advice.R-CABLE-PROT": "Nennstrom der Schutzeinrichtung verringern oder Kabelquerschnitt erhöhen. Tabelle 4.11 nennt ein Maximum: die Verlegeart kann weniger verlangen.",
   "rule.R-CABLE-CURRENT-UNKNOWN": "Stromart (Wechsel- oder Gleichstrom) für dieses Kabel nach einem Modul, Wechselrichter oder einer Batterie nicht angegeben: der Querschnitt konnte nicht geprüft werden.",

@@ -48,6 +48,12 @@ export function paramsText(f: Finding, t: (k: string) => string): Record<string,
  */
 export function ruleText(f: Finding, t: T): string {
   const p = paramsText(f, t);
+  // Variante propre au cas (ex. circuit de commande pour R-CABLE-MIN) : « rule.<id>.<variant> »
+  if (typeof f.params?.variant === 'string') {
+    const k = 'rule.' + f.ruleId + '.' + f.params.variant;
+    const s = t(k, p);
+    if (s !== k) return s;
+  }
   if (f.knowledge) {
     const k = 'rule.' + f.ruleId + '.' + f.knowledge;
     const s = t(k, p);
@@ -58,7 +64,8 @@ export function ruleText(f: Finding, t: T): string {
 
 /** Conseil d'un constat (variante selon l'état de connaissance), ou undefined. */
 export function adviceText(f: Finding, t: T): string | undefined {
-  for (const k of [f.knowledge ? 'advice.' + f.ruleId + '.' + f.knowledge : '', 'advice.' + f.ruleId]) {
+  const variant = typeof f.params?.variant === 'string' ? 'advice.' + f.ruleId + '.' + f.params.variant : '';
+  for (const k of [variant, f.knowledge ? 'advice.' + f.ruleId + '.' + f.knowledge : '', 'advice.' + f.ruleId]) {
     if (!k) continue;
     const s = t(k);
     if (s !== k) return s;

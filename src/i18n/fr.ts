@@ -1308,6 +1308,8 @@ export const fr = {
   'advice.R-CABLE-SECTION-MISSING': 'Indiquez la section (mm²).',
   'rule.R-CABLE-MIN': 'Section de {section} mm² inférieure au minimum de 1,5 mm².',
   'advice.R-CABLE-MIN': 'Remplacer par un câble de 1,5 mm² minimum (2,5 mm² pour les prises).',
+  'rule.R-CABLE-MIN.control': "Section de {section} mm² sans charge de puissance : 0,5 mm² est admis pour un circuit de commande, de contrôle, de signalisation ou de mesure (tableau 5.1), à confirmer.",
+  'advice.R-CABLE-MIN.control': "Si ce câble ne sert qu'à la commande, au contrôle, à la signalisation ou à la mesure, 0,5 mm² suffit ; sinon, 1,5 mm² au moins.",
   'rule.R-CABLE-PROT': 'Câble de {section} mm² protégé par {rating} A : au-delà du maximum de {max} A (RGIE 4.4.1.4, tableau 4.11).',
   'advice.R-CABLE-PROT': 'Réduire le calibre de la protection ou augmenter la section du câble. Le tableau 4.11 donne un maximum : le mode de pose peut imposer moins.',
   'rule.R-CABLE-CURRENT-UNKNOWN': "Nature du courant (alternatif ou continu) non indiquée pour ce câble en aval d'un panneau, d'un onduleur ou d'une batterie : la section n'a pas pu être contrôlée.",

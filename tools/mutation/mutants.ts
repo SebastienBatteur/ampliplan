@@ -130,4 +130,6 @@ export const MUTANTS: Mutant[] = [
   { id: "e3-liaison-supp-muette", file: "src/rules/be/rgie.ts", find: "  } else if (supp === undefined && infos.some((i) => i.node.props.wetRoom === 'yes')) {", replace: "  } else if (supp === undefined && infos.some((i) => i.node.props.wetRoom === 'jamais')) {", why: "salle de bain : liaison supplémentaire à vérifier" },
   { id: "e4-30ma-date", file: "src/regulations/be/applicability.ts", find: "    hasData: (p) => !undatedRcd30Overflow(p),", replace: "    hasData: (p) => !!p,", why: "plus de 8 circuits sous un 30 mA, date inconnue" },
   { id: "e5-isolement-partiel", file: "src/regulations/be/applicability.ts", find: "circuits(p).every((c) => p.measurements.insulationByCircuit?.[c.id] !== undefined)", replace: "circuits(p).some((c) => p.measurements.insulationByCircuit?.[c.id] !== undefined)", why: "isolement : une valeur pour chaque circuit" },
+  { id: "e6-socle-tableau", file: "src/rules/be/rgie.ts", find: "        if (section < SECTION_MIN_NO_SOCKET.value && !boardSocket) {", replace: "        if (section < SECTION_MIN_NO_SOCKET.value) {", why: "socle simple intégré au tableau : 0,75 mm² admis" },
+  { id: "e13-message-commande", file: "src/rules/be/rgie.ts", find: "{ section, variant: 'control' }", replace: "{ section }", why: "circuit de commande : 0,5 mm² admis, texte propre" },
 ];

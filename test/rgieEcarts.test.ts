@@ -7,6 +7,8 @@ import { checkProject } from '../src/rules';
 import { evaluateProject } from '../src/regulations';
 import { circuit, existing, node, project } from './rule-cases/fixtures';
 import type { Project } from '../src/model/types';
+import { ruleText } from '../src/ui/CheckPanel';
+import { translate } from '../src/i18n';
 
 const outcome = (p: Project, id: string) => evaluateProject(p).find((r) => r.id === id)?.outcome;
 const finding = (p: Project, ruleId: string, nodeId?: string) => checkProject(p).find((f) => f.ruleId === ruleId && (!nodeId || f.nodeId === nodeId));
@@ -85,5 +87,28 @@ describe('E5 : isolement mesuré sur une partie des circuits', () => {
     delete b.p.measurements.insulationMOhm;
     b.p.measurements.insulationByCircuit = { [b.sub.children.at(-2)!.id]: 50 };
     expect(outcome(b.p, 'BE-INSULATION')).toBe('insufficientData');
+  });
+});
+
+describe('E6 : socle simple intégré au tableau en 0,75 mm² (tableau 5.1)', () => {
+  it('admis : pas de R-CABLE-MIN', () => {
+    const c = circuit('mcb', 6, 0.75, [node('socket', { earth: true, childSafety: true, inBoard: true })], 'Prise tableau');
+    const p = project(c).p;
+    expect(finding(p, 'R-CABLE-MIN', c.children[0].id)).toBeUndefined();
+  });
+  it('prise ordinaire en 0,75 mm² : toujours non conforme', () => {
+    const c = circuit('mcb', 6, 0.75, [node('socket', { earth: true, childSafety: true })], 'Prise');
+    expect(finding(project(c).p, 'R-CABLE-MIN', c.children[0].id)?.status).toBe('nonCompliant');
+  });
+});
+
+describe('E13 : message de R-CABLE-MIN pour un circuit de commande', () => {
+  it('0,5 mm² sans charge de puissance : le texte dit que 0,5 mm² est admis pour un circuit de commande, à confirmer', () => {
+    const c = circuit('mcb', 6, 0.5, [node('pushButton')], 'Commande');
+    const f = finding(project(c).p, 'R-CABLE-MIN', c.children[0].id)!;
+    const txt = ruleText(f, (k, p) => translate('fr', k, p));
+    expect(txt).toMatch(/0,5 mm²/);
+    expect(txt).toMatch(/commande/);
+    expect(txt).not.toMatch(/minimum de 1,5/);
   });
 });
