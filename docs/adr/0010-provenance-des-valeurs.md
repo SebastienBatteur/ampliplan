@@ -158,6 +158,9 @@ schéma et l'intégrité ; deux systèmes de provenance en parallèle.
 - **Annulation, sauvegarde automatique** : la provenance fait partie du projet (instantanés complets) ; à tester.
 - **Duplication** : les entrées de provenance et les valeurs historiques sont copiées avec les nouveaux
   identifiants (fait, étape 4). Les corrections proposées ne sont pas copiées : elles portent sur l'élément relevé.
+  Révisé le 29/11/2026 (revue, point 7, choix de l'utilisateur) : dans une partie relevée, une valeur confirmée,
+  saisie ou mesurée sur l'original devient « déduite » sur la copie (observation `copy:<id>`) ; l'objet réel copié
+  n'a pas été vérifié. Une copie dans un projet de conception garde l'état de l'original.
 - **Corrections proposées** (étape 5) : liste à part (`evidence.corrections`), ignorée des versions précédentes,
   conservée quand elles réenregistrent le fichier (vérifié par l'essai). Limite connue : une version précédente
   n'affiche pas la proposition et son bouton de correction modifie encore le relevé directement.

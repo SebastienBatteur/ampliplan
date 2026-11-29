@@ -1,4 +1,4 @@
-# Vérification finale 2026 — fiabilité réglementaire (en cours)
+# Vérification finale 2026 — fiabilité réglementaire
 
 Branche `regulatory-reliability`, partie de `main` 9da158c, **non fusionnée**. Elle répond à une revue de code
 indépendante du 29/11/2026, faite par une IA (ChatGPT) sur 9da158c, en 12 points. Cette revue n'est pas une
@@ -7,8 +7,9 @@ validation humaine. Ce rapport-ci non plus : VoltaPlan n'est pas certifié confo
 Méthode, pour chaque anomalie : vérifier dans le code ; écrire d'abord un test qui reproduit le problème ; vérifier
 qu'il échoue pour la bonne raison ; corriger ; ajouter les cas limites et des mutants ciblés.
 
-État : points 4, 1 et 2 traités. Les autres sont vérifiés dans le code, mais pas encore corrigés. Plusieurs touchent
-au modèle de données et attendent un accord avant d'être modifiés.
+État : points 1 à 7, 9 et 10 traités. Les points 3, 5, 6, 7 et 9 changent le modèle de données : ils ont été faits
+après l'accord de l'utilisateur du 29/11, qui a choisi chaque comportement. Point 8 : décision gardée. Point 11 :
+relecture faite, rapport d'écarts sans correction (choix de l'utilisateur).
 
 ## Synthèse par point
 
@@ -16,16 +17,16 @@ au modèle de données et attendent un accord avant d'être modifiés.
 |---|---|---|---|
 | 1 | Reclassement des constats par élément, sans regarder les données dont dépend le constat | Reproduit par 6 tests en échec | **Confirmé, corrigé** (e837d20) |
 | 2 | Proposition de travaux appliquée dès que l'élément existe | Reproduit (script et 10 tests en échec) | **Confirmé, corrigé** (c4089df) |
-| 3 | « Travaux réalisés » confirme toutes les valeurs du matériel ajouté | Lu dans `completeCorrection` (valeurs du nouveau 30 mA confirmées) | Confirmé, **non corrigé** (modèle de données) |
+| 3 | « Travaux réalisés » confirme toutes les valeurs du matériel ajouté | Reproduit (2 tests en échec) | **Confirmé, corrigé** (35c8586) |
 | 4 | `REGULATORY_PROPS` incomplète | Reproduit par 8 tests en échec | **Confirmé, corrigé** (4b5b6fb) |
-| 5 | Nature AC/DC devinée d'après les ancêtres | Lu dans `rgie.ts` : câble de nature inconnue sous un onduleur, un panneau ou une batterie → contrôles de section désactivés | Confirmé, **non corrigé** (modèle de données) |
-| 6 | TT et « installation neuve » par défaut | Lu dans `migrate.ts` (fichier sans régime ni nature) et l'import Draadwijs (régime non reconnu → TT) | Confirmé, **non corrigé** (modèle de données) |
-| 7 | Copie d'un élément confirmé encore confirmée | Choix de l'ADR-0010, déjà noté comme ouvert | Décision à prendre |
-| 8 | `minReaderVersion` non relevé | Décision du 28/11, à revoir avant une version de bureau | Analyse et décision à proposer |
-| 9 | Caractéristique S et transformateurs | S lu dans `rcdType` : confirmé. Transformateur pris pour une preuve de TBTS : **réfuté**, en aval d'un transformateur la protection est déjà « à vérifier » (`R-CABLE-NO-OVERCURRENT`) | Partiellement confirmé, non corrigé |
-| 10 | Marques « ? » ailleurs (matériel, tableau, propriétés), pagination des travaux, rapport relevé / projeté | Absents | Confirmé, non corrigé |
-| 11 | Relecture complète du RGIE | — | Non commencé |
-| 12 | Méthode d'assurance qualité | Appliquée aux points 1, 2 et 4 | En cours |
+| 5 | Nature AC/DC devinée d'après les ancêtres | Reproduit (test en échec) : câble de nature inconnue sous un onduleur → contrôles de section coupés sans constat | **Confirmé, corrigé** (d4fb31e) |
+| 6 | TT et « installation neuve » par défaut | Reproduit (6 tests en échec) : ancien fichier, imports Draadwijs, PlanElec, Trikker | **Confirmé, corrigé** (9860edf) |
+| 7 | Copie d'un élément confirmé encore confirmée | Reproduit (test en échec) | **Confirmé, corrigé** (35c8586), ADR-0010 révisé |
+| 8 | `minReaderVersion` non relevé | Écart mesuré par `npm run test:compat` | **Décision gardée** (29/11) : à revoir avant une version de bureau |
+| 9 | Caractéristique S et transformateurs | S cherché dans `rcdType`, qui ne peut pas le contenir : reproduit (2 cas en échec). Transformateur pris pour une preuve de TBTS : **réfuté** (`R-CABLE-NO-OVERCURRENT` « à vérifier » en aval) | **S corrigé** (9165985) ; transformateur : rien à corriger |
+| 10 | Marques « ? » ailleurs, pagination des travaux, rapport relevé / projeté | Reproduit (4 tests en échec) | **Marques et pagination corrigées** (5590239) ; rapport côte à côte non demandé |
+| 11 | Relecture complète du RGIE | Relecture par IA des 52 règles contre le PDF officiel | **Rapport d'écarts** (`RELECTURE-RGIE-2026.md`) : 15 écarts, 10 sûrs, 5 à confirmer, **non corrigés** |
+| 12 | Méthode d'assurance qualité | Appliquée à chaque point corrigé : test d'abord, échec vérifié, correction, mutants | Fait |
 
 ## Point 4 — propriétés réglementaires
 
@@ -106,9 +107,59 @@ disjoncteur de 20 A, et l'appliquer créait R-CABLE-PROT.
 Changement de comportement voulu : le relevé du 29/11 notait la valeur « avant » au moment de la confirmation. Une
 valeur modifiée depuis la proposition n'est désormais plus écrasée : la proposition passe « à revoir ».
 
+## Point 6 — régime de terre et nature des travaux inconnus
+
+Problème reproduit : un fichier sans régime ni nature recevait « TT » et « neuve » (`migrate.ts`) ; les imports
+Draadwijs et PlanElec mettaient « TT » pour tout régime non reconnu, les autres gardaient le « TT » du modèle vide.
+
+Correction : les deux champs sont facultatifs, absent = inconnu. Constats R-EARTHING-UNKNOWN et R-KIND-UNKNOWN
+(exigence de l'outil, fiche BE-TOOL-CONTEXT, pas une exigence du RGIE : 3.1.2.1 ne demande pas le régime sur le
+schéma). Nature inconnue : contrôle le plus strict (neuve), donc les données manquantes sont bloquantes. Onglet
+Projet : choix « à préciser » ; dossier imprimé : « à préciser ». Le régime n'est utilisé par aucune règle à ce jour ;
+il était imprimé dans le cartouche, c'est là que la valeur supposée faisait du tort.
+
+## Point 3 — matériel posé par les travaux
+
+Correction : pour le nouveau différentiel ajouté par une correction, seules son existence et les valeurs exigées
+(différentiel de 30 mA) sont confirmées. Calibre, type et pôles, choisis par l'outil, gardent l'origine « proposée »
+(non confirmée) : R-UNCONFIRMED et les marques les signalent jusqu'à vérification sur le matériel posé.
+
+## Point 7 — copies
+
+Correction : dans une partie relevée, une valeur confirmée, saisie ou mesurée sur l'original devient « déduite » sur
+la copie (observation `copy:<id>`) ; l'existence de la copie est une saisie de l'utilisateur. Projet de conception :
+inchangé.
+
+## Point 5 — nature du courant
+
+Correction : nature non saisie en aval d'un onduleur, d'un panneau ou d'une batterie → constat
+R-CABLE-CURRENT-UNKNOWN (informations insuffisantes, bloquant en conception), rattaché à BE-SECTION-RATING, qui ne
+peut donc plus être « satisfaite » en silence. Saisie « AC » : la section et la protection sont contrôlées.
+
+## Point 9 — différentiel sélectif
+
+Correction : propriété `rcdSelective` (« Sélectif (S) »). Les imports Draadwijs, Volter, PlanElec et Condui séparent
+« A S », « A-S », « AS ». Une valeur ancienne qui portait S dans le type reste reconnue. Les seuils de 300 et 500 ms
+restent ceux des normes de produit (non consultées), en avertissement non bloquant, comme avant.
+
+## Point 10 — marques et pagination
+
+Correction : marque « ? » dans le panneau de propriétés (champ et légende au survol), sur le dessin du tableau (calibre,
+sensibilité) et dans la liste du matériel et son CSV (ligne à part, légende). Le dossier imprimé coupe la liste des
+corrections proposées : 8 lignes sous la synthèse en A4 (14 en A3), puis des pages de 22 (34).
+
+## Point 11 — relecture des règles contre le RGIE
+
+`docs/audit/RELECTURE-RGIE-2026.md` : relecture par IA, pas une validation. 52 règles relues, 15 écarts (10 sûrs, 5 à
+confirmer), plus 7 points déjà relevés par les audits et toujours présents. Les plus graves masquent un danger, avec
+une exigence donnée « satisfaite » à tort : charge sans aucune protection (E1), prise sans obturateurs de date
+inconnue (E2), liaison supplémentaire non renseignée (E3), plus de 8 circuits sous un 30 mA de date inconnue (E4),
+isolement mesuré sur une partie des circuits (E5). Chaque écart cite le passage du RGIE et le code. Aucun n'est
+corrigé : chacun doit d'abord être reproduit par un test, et l'utilisateur décide de l'ordre.
+
 ## Résultats des vérifications
 
-Résultats observés après les points 4, 1 et 2 (commit 6598800) :
+Résultats observés après les points 4, 1 et 2 (commit 6598800) ; CI et CI multi-OS réussies sur c4895f8 :
 
 - typage et lint : sans erreur ;
 - tests : 119 fichiers, 1 853 réussis et 19 sautés (fichiers réels absents du dépôt, cas non modélisés) ;
@@ -117,10 +168,27 @@ Résultats observés après les points 4, 1 et 2 (commit 6598800) :
 - mutation : 101 mutants sur 101 tués, dont 9 nouveaux ;
 - compatibilité réelle avec `main` 9da158c, exécutée dans un arbre temporaire : 11 vérifications réussies, sans
   écart sémantique ;
-- CI et CI multi-OS : voir le commit de ce rapport sur la branche.
 
 Pas d'essai manuel dans l'application à cette étape. L'affichage « À revoir » est vérifié par un test de
 composant (`test/checkCorrections.test.tsx`).
+
+Résultats observés après les points 6, 3, 7, 5, 9 et 10 (commit 5590239 et suivants) :
+
+- typage et lint : sans erreur ;
+- tests : 123 fichiers, 1 883 réussis et 19 sautés ;
+- build de production : réussi ;
+- `npm audit --omit=dev` (niveau élevé) : 0 vulnérabilité ;
+- mutation : 114 mutants sur 114 tués, dont 13 nouveaux pour ces points ;
+- compatibilité réelle avec `main` 9da158c : 11 vérifications réussies ; les compteurs sémantiques sont identiques
+  pour le projet d'essai. Limite connue (point 8) : une version précédente lit un régime de terre absent comme « TT » ;
+- CI et CI multi-OS : lancées sur le commit de ce rapport (résultat dans GitHub Actions).
+
+Essai dans l'application (serveur de développement, navigateur intégré, projet d'essai chargé par script : ancien
+fichier sans régime ni nature, calibre lu sur une photo) : régime « à préciser » dans l'onglet Projet, aucune nature
+cochée ; contrôle « à préciser (contrôlée comme une nouvelle installation) » avec R-EARTHING-UNKNOWN et R-KIND-UNKNOWN
+bloquants ; « C16 A ? » dans l'unifilaire, « C16A ? » sur le tableau, champ « Calibre (A) ? » dans les propriétés,
+ligne marquée et légende dans la liste du matériel. Le dossier imprimé n'a pas été ouvert dans l'application (vérifié
+par les tests de rendu).
 
 ## Ce qui n'est pas une validation
 

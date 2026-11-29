@@ -288,3 +288,17 @@ Détail, preuves et points restants : `docs/audit/VERIFICATION-FINALE-2026.md`. 
 - point 2 : une correction proposée n'est appliquée que si la situation est celle de la proposition ; sinon elle est
   « à revoir » avec la raison. Cela remplace la ligne « Historique des travaux » du tableau ci-dessus : une valeur
   modifiée à la main depuis la proposition n'est plus écrasée à la confirmation.
+
+### Revue du 29/11, points 3, 5, 6, 7, 9 et 10 — choix de l'utilisateur du 29/11
+
+Modifications du modèle validées par l'utilisateur avant d'être faites :
+- point 6 : `meta.earthing` et `meta.installationKind` deviennent facultatifs ; absents = inconnus (plus de « TT » ni
+  de « neuve » par défaut à la lecture ni à l'import). Constats R-EARTHING-UNKNOWN et R-KIND-UNKNOWN ; nature inconnue
+  contrôlée comme une installation neuve. `minReaderVersion` n'est pas relevé (point 8, décision gardée) : une version
+  précédente lit encore un régime absent comme « TT ».
+- point 3 : après « Travaux réalisés », le matériel ajouté n'a de confirmé que son existence et les valeurs exigées par
+  la correction ; les autres valeurs ont l'origine `proposed`, non confirmée.
+- point 7 : copie d'un élément relevé : valeurs « déduites (copie) » (ADR-0010 révisé).
+- point 5 : nature du courant non saisie sous un onduleur, un panneau ou une batterie : constat
+  R-CABLE-CURRENT-UNKNOWN au lieu d'une déduction silencieuse.
+- point 9 : nouvelle propriété `rcdSelective` (caractéristique « S » du différentiel), séparée de `rcdType`.
