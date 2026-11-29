@@ -65,6 +65,9 @@ export const BE_RULES: Record<string, RuleMeta> = Object.fromEntries(
     r('R-RULESET-UNKNOWN', { kind: 'nonCompliance', hazard: 'none', existing: 'nonCompliant', source: undefined, ...PHY }),
     r('R-OLD-RGIE', { kind: 'info', hazard: 'none', ...DOC }),
     r('R-INSTALL-DATE', { kind: 'manualCheck', hazard: 'none', ...DOC }),
+    // Données du contexte nécessaires au contrôle (exigence de l'outil, pas du RGIE)
+    r('R-EARTHING-UNKNOWN', { kind: 'missingData', hazard: 'none', source: undefined, ...DOC }),
+    r('R-KIND-UNKNOWN', { kind: 'missingData', hazard: 'none', source: undefined, ...DOC }),
     // Documents
     r('R-DOC-INSTALLER', { kind: 'missingData', hazard: 'none', ...DOC }),
     r('R-DOC-ADDRESS', { kind: 'missingData', hazard: 'none', ...DOC }),

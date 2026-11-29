@@ -132,7 +132,8 @@ export function importPlanelec(text: string, fileName = 'Projet PlanElec'): Plan
     supply: supply ?? '',
     // Fichier d'un autre logiciel : installation existante (relevé) tant que le porteur ne dit pas « neuf » (ADR-0010)
     installationKind: 'existing',
-    earthing: rp.earthing === 'TN' ? 'TN' : rp.earthing === 'IT' ? 'IT' : 'TT',
+    // Régime non reconnu : inconnu (jamais « TT » supposé)
+    earthing: rp.earthing === 'TN' || rp.earthing === 'IT' || rp.earthing === 'TT' ? rp.earthing : undefined,
     ean: str(meta.ean),
   };
   const date = str(meta.date);

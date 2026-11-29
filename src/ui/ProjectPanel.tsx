@@ -141,7 +141,8 @@ export function ProjectPanel() {
         <MeterOcr onApply={(supply) => setMeta({ supply })} />
         <label className="field">
           <span>{t('project.earthing')}</span>
-          <select value={meta.earthing} onChange={(e) => setMeta({ earthing: e.target.value as 'TT' })}>
+          <select value={meta.earthing ?? ''} onChange={(e) => setMeta({ earthing: (e.target.value || undefined) as 'TT' | undefined })}>
+            <option value="">{t('project.unknown')}</option>
             <option>TT</option>
             <option>TN</option>
             <option>IT</option>

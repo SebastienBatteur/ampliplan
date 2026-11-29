@@ -84,7 +84,8 @@ export interface ProjectMeta {
   drawnBy?: string;
   date: string; // ISO
   supply: string; // ex. "3 x 230V ~ 50Hz" (sans neutre) ou "3N x 400V ~ 50Hz"
-  earthing: 'TT' | 'TN' | 'IT';
+  /** Schéma de liaison à la terre ; absent = inconnu (jamais « TT » supposé : constat R-EARTHING-UNKNOWN). */
+  earthing?: 'TT' | 'TN' | 'IT';
   /** Code EAN du point de raccordement (demandé par les organismes agréés). */
   ean?: string;
   /** Courant nominal du raccordement (A). */
@@ -99,7 +100,8 @@ export interface ProjectMeta {
   commonEarth?: boolean;
   /** Organisme agréé (nom), pour le cartouche. */
   inspectionBodyName?: string;
-  installationKind: InstallationKind;
+  /** Installation neuve ou existante ; absent = inconnu (contrôle le plus strict, constat R-KIND-UNKNOWN). */
+  installationKind?: InstallationKind;
   /**
    * Versions du dossier (RGIE 3.1.2 : numéro, version et date ; une modification ou extension
    * doit être reportée sur le plan de position, qui montre toujours la situation existante).

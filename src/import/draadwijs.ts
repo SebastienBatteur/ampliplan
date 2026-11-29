@@ -148,7 +148,8 @@ export function importDraadwijs(text: string, fileName = 'Projet Draadwijs'): Dr
     supply: supply ?? '',
     // Fichier d'un autre logiciel : installation existante (relevé) tant que le porteur ne dit pas « neuf » (ADR-0010)
     installationKind: 'existing',
-    earthing: rp.netsysteem === 'TN' ? 'TN' : rp.netsysteem === 'IT' ? 'IT' : 'TT',
+    // Régime non reconnu : inconnu (jamais « TT » supposé)
+    earthing: rp.netsysteem === 'TN' || rp.netsysteem === 'IT' || rp.netsysteem === 'TT' ? rp.netsysteem : undefined,
     mainCurrent: num(rp.In),
     ean: str(dp.ean),
     docNumber: str(dp.nummer) ? `${str(dp.nummer)}${str(dp.versie) ? ' v' + str(dp.versie) : ''}` : project.meta.docNumber,

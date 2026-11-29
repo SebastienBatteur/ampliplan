@@ -278,6 +278,9 @@ function checkRgie(project: Project): Finding[] {
   const site = meta.site ?? {};
   if (!site.street?.trim() || !site.city?.trim()) add('R-DOC-ADDRESS', nc);
   if (!meta.supply?.trim()) add('R-DOC-SUPPLY', nc);
+  // Contexte inconnu (ancien fichier, import) : jamais « TT » ni « neuve » supposés (revue du 29/11/2026, point 6)
+  if (!meta.earthing) add('R-EARTHING-UNKNOWN', nc);
+  if (!meta.installationKind) add('R-KIND-UNKNOWN', nc);
   // RGIE 3.1.2 : « numéro, version et date de la version » ; 3.1.2.1 : « nom, qualité » du responsable
   if (!meta.docNumber?.trim()) add('R-DOC-NUMBER', nc);
   if (!pre1981Docs && meta.installer?.name?.trim() && !meta.installer.quality?.trim()) add('R-DOC-QUALITY', nc);

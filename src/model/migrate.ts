@@ -87,8 +87,9 @@ const projectSchema = z.looseObject({
     installer: z.looseObject({ address: z.looseObject({}).default({}) }).default({ address: {} }),
     date: z.string().default(''),
     supply: z.string().default(''),
-    earthing: z.enum(['TT', 'TN', 'IT']).default('TT'),
-    installationKind: z.enum(['new', 'existing']).default('new'),
+    // Absents = inconnus (revue du 29/11/2026, point 6) : jamais « TT » ni « neuve » supposés.
+    earthing: z.enum(['TT', 'TN', 'IT']).optional(),
+    installationKind: z.enum(['new', 'existing']).optional(),
     rgieVersion: z.enum(['new', 'old']).default('new'),
   }),
   roots: z.array(node),

@@ -117,7 +117,9 @@ export function partContext(project: Project, pack: RulePack, chain: ElNode[]): 
   }
   const current = !cur || edition === cur.id;
   // Une partie réalisée sous une édition antérieure est forcément existante.
-  const isNew = current && (kind ?? meta.installationKind) === 'new';
+  // Nature inconnue (ni la partie ni le projet ne la donnent) : règle la plus stricte, installation neuve ; le constat
+  // R-KIND-UNKNOWN demande de la préciser (revue du 29/11/2026, point 6).
+  const isNew = current && (kind ?? meta.installationKind ?? 'new') === 'new';
   return { edition, isNew, current, dated };
 }
 

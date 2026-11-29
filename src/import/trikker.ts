@@ -315,6 +315,8 @@ export function importTrikker(xml: string, fileName = 'Projet Trikker'): Trikker
     supply: root.getAttribute('Stroomtype') ?? '',
     // Fichier d'un autre logiciel : installation existante (relevé) tant que le porteur ne dit pas « neuf » (ADR-0010)
     installationKind: 'existing',
+    // Le fichier ne donne pas le schéma de liaison à la terre : inconnu (jamais « TT » supposé)
+    earthing: undefined,
     date: (root.getAttribute('Datum') ?? '').slice(0, 10) || project.meta.date,
     client: { name: text(klant, 'Naam'), email: text(klant, 'Email'), address: address(child(klant, 'Adres')) },
     site: address(child(klant, 'Werfadres')),

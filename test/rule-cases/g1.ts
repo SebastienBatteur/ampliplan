@@ -442,6 +442,43 @@ export const CASES: RuleCase[] = [
     expect: DOC_EXISTING,
   },
 
+  // ---------------------------------------------------------------- R-EARTHING-UNKNOWN (revue du 29/11/2026, point 6)
+  {
+    rule: 'R-EARTHING-UNKNOWN',
+    kind: 'compliant',
+    title: 'schéma TT indiqué',
+    build: () => tweak(base(), (x) => (x.meta.earthing = 'TT')),
+    expect: 'silent',
+  },
+  {
+    rule: 'R-EARTHING-UNKNOWN',
+    kind: 'missingData',
+    title: 'neuf, schéma absent (ancien fichier, import) : jamais « TT » supposé, bloquant',
+    build: () => tweak(base(), (x) => delete x.meta.earthing),
+    expect: DOC_NEW,
+  },
+  {
+    rule: 'R-EARTHING-UNKNOWN',
+    kind: 'missingData',
+    title: 'existant (2010), schéma absent : non bloquant',
+    build: () => tweak(existing(base(), '2010'), (x) => delete x.meta.earthing),
+    expect: DOC_EXISTING,
+  },
+  // ---------------------------------------------------------------- R-KIND-UNKNOWN
+  {
+    rule: 'R-KIND-UNKNOWN',
+    kind: 'compliant',
+    title: 'installation existante indiquée',
+    build: () => p(existing(base(), '2010')),
+    expect: 'silent',
+  },
+  {
+    rule: 'R-KIND-UNKNOWN',
+    kind: 'missingData',
+    title: 'nature absente : contrôlée comme neuve (le plus strict), bloquant',
+    build: () => tweak(base(), (x) => delete x.meta.installationKind),
+    expect: DOC_NEW,
+  },
   // ---------------------------------------------------------------- R-DOC-SUPPLY
   {
     rule: 'R-DOC-SUPPLY',

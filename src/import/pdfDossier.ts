@@ -318,7 +318,7 @@ export function importPdfDossier(items: PdfText[], pages: PdfPageSize[], fileNam
   const supply = detectSupply(all);
   // Installation existante (dossier d'une installation) sauf mention contraire dans le PDF (applyPdfInfo) ; réseau
   // inconnu s'il n'est pas écrit (jamais « 2 × 230 V » supposé).
-  project.meta = { ...project.meta, title: fileName.replace(/\.pdf$/i, '').replace(/_+/g, ' ').trim(), supply: supply ?? '', installationKind: 'existing' };
+  project.meta = { ...project.meta, title: fileName.replace(/\.pdf$/i, '').replace(/_+/g, ' ').trim(), supply: supply ?? '', installationKind: 'existing', earthing: undefined };
   const ean = /\b(54\d{16})\b/.exec(all.replace(/\s/g, ' '))?.[1];
   if (ean) project.meta.ean = ean;
   // Cartouche, page de garde, fiche : adresse, client, installateur, date, numéro, calibre du branchement…

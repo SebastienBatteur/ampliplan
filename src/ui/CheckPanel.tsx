@@ -352,7 +352,7 @@ export function CheckPanel() {
     <div className="page-panel">
       <p className="muted small">{t('check.disclaimer')}</p>
       <p>
-        <strong>{t('project.installationKind')} :</strong> {t('project.installationKind.' + project.meta.installationKind)}
+        <strong>{t('project.installationKind')} :</strong> {t('project.installationKind.' + (project.meta.installationKind ?? 'unknown'))}
         {edition && <> — {t('check.edition', { edition: edition.label[lang] ?? edition.label.en ?? edition.id })}</>}
       </p>
       {blocking > 0 && <div className="banner error">{t('check.blocking', { n: blocking })}</div>}

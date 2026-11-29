@@ -22,6 +22,7 @@ const always = { applies: () => 'yes' as const, hasData: () => true };
 
 export const CHECKS: Record<string, ApplicabilityCheck> = {
   'BE-TOOL-RULESET': always,
+  'BE-TOOL-CONTEXT': { applies: () => 'yes', hasData: (p) => !!p.meta.earthing && !!p.meta.installationKind },
   'BE-TOOL-EDITION': { applies: () => 'yes', hasData: (p) => p.meta.installationKind === 'new' || filled(p.meta.installationDate) },
   'BE-DOC-MENTIONS': always,
   'BE-DOC-SCHEMA-CONTENT': { applies: (p) => yes(has(p, 'protection', 'cable')), hasData: () => true },

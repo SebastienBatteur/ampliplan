@@ -145,4 +145,4 @@ export function fixesFor(f: Finding, project: Project): Fix[] {
 }
 
 /** Constats qui se règlent dans l'onglet Projet (mentions du dossier) : bouton qui y mène. */
-export const PROJECT_FIELDS = new Set(['R-DOC-INSTALLER', 'R-DOC-ADDRESS', 'R-DOC-SUPPLY', 'R-DOC-NUMBER', 'R-DOC-QUALITY']);
+export const PROJECT_FIELDS = new Set(['R-DOC-INSTALLER', 'R-DOC-ADDRESS', 'R-DOC-SUPPLY', 'R-DOC-NUMBER', 'R-DOC-QUALITY', 'R-EARTHING-UNKNOWN', 'R-KIND-UNKNOWN']);

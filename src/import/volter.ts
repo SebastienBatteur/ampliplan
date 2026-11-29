@@ -226,6 +226,8 @@ export function importVolter(text: string, fileName = 'Projet Volter'): VolterIm
     supply: supply ?? '',
     // Fichier d'un autre logiciel : installation existante (relevé) tant que le porteur ne dit pas « neuf » (ADR-0010)
     installationKind: 'existing',
+    // Le fichier ne donne pas le schéma de liaison à la terre : inconnu (jamais « TT » supposé)
+    earthing: undefined,
     ean,
   };
   const updated = str(vp.updatedAt);
