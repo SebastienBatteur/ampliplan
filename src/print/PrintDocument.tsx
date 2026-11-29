@@ -18,7 +18,7 @@ import { DeviceFace, DEV_H, LABEL_H, MARGIN, MOD, ROW_PITCH, rowTop } from '../u
 import { boardSize, enclosures, placed } from '../board/model';
 import { DRAFT_KEYS, isDocumentary, isPhysicalNonCompliance, needsVerification, type DraftLevel, type Finding } from '../rules';
 import { evaluateProject, summarize } from '../regulations';
-import { proposedCorrections } from '../assist/corrections';
+import { correctionState, proposedCorrections } from '../assist/corrections';
 import { blockingText, findingRank, knowledgeText, ruleText } from '../ui/CheckPanel';
 import { APP_NAME } from '../brand';
 import type { Lang } from '../i18n';
@@ -571,14 +571,20 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
               <p className="b">{t('print.corrections', { n: corrections.length })}</p>
               <table className="print-table">
                 <tbody>
-                  {corrections.map((c) => (
+                  {corrections.map((c) => {
+                    const state = correctionState(project, c, ctx.findings);
+                    return (
                     <tr key={c.id}>
                       <td className="b">{numbering.get(c.nodeId) ?? ''}</td>
-                      <td>{t(c.text.key, c.text.params)}</td>
+                      <td>
+                        {t(c.text.key, c.text.params)}
+                        {!state.ok && <div className="small">{t('correction.stale', { reason: t('correction.stale.' + state.reason) })}</div>}
+                      </td>
                       <td className="small">{c.ruleId}</td>
                       <td className="small">{c.at.slice(0, 10)}</td>
                     </tr>
-                  ))}
+                    );
+                  })}
                 </tbody>
               </table>
             </>

@@ -12,6 +12,7 @@ import { CIRCUITS_PER_RCD30_MAX, RCD_HIGH_SENSITIVITY } from '../regulations/be/
 import type { ElNode, Project, PropValue } from '../model/types';
 import type { CorrectionChange } from '../assist/evidence';
 import { createNode, walk } from '../model/tree';
+import { maxProtectionFor } from './be/rgie';
 import type { Finding } from './types';
 
 export interface Fix {
@@ -98,8 +99,15 @@ export function fixesFor(f: Finding, project: Project): Fix[] {
       if (!prot || !Number.isFinite(max)) return [];
       return [fix('fix.rating', [set(prot.id, 'ratedCurrent', max)], { value: max })];
     }
-    case 'R-CABLE-MIN':
+    case 'R-CABLE-MIN': {
+      // 1,5 mm² seulement si la protection du circuit l'admet (tableau 4.11) : sinon la correction créerait un défaut
+      // (R-CABLE-PROT) ; pas de correction en un clic (section ou calibre : choix de l'installateur).
+      const prot = [...chain].reverse().find(isCircuitProt);
+      const max = prot ? maxProtectionFor(1.5, String(prot.props.device ?? 'mcb')) : undefined;
+      const rating = prot ? Number(prot.props.ratedCurrent) : NaN;
+      if (prot && (!Number.isFinite(rating) || max === undefined || rating > max)) return [];
       return [fix('fix.section', [set(id, 'section', 1.5)], { value: '1,5' })];
+    }
     case 'R-SOCKET-SECTION': {
       const cables = [...walk(node.children)].filter(({ node: c }) => c.kind === 'cable' && Number(c.props.section) < 2.5);
       if (!cables.length) return [];

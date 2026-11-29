@@ -245,12 +245,13 @@ describe('Relecture du 29/11 : corrections et mesures', () => {
     expect(q.evidence!.corrections![0].status).toBe('superseded');
   });
 
-  it('travaux : l’historique garde la valeur au moment de la confirmation', () => {
+  it('travaux : valeur modifiée à la main depuis la proposition → rien n’est écrasé (revue du 29/11, point 2)', () => {
     const { p, socket } = installation('existing');
     const f = finding(p, 'R-SOCKET-EARTH', socket.id)!;
     let q = proposeCorrection(p, f, fixesFor(f, p)[0], NOW);
     [...walk(q.roots)].find((x) => x.node.id === socket.id)!.node.props.earth = 'unknown' as unknown as boolean;
     q = completeCorrection(q, proposedCorrections(q)[0].id, LATER);
-    expect(q.evidence!.history.at(-1)).toMatchObject({ before: 'unknown', after: true });
+    expect(node(q, socket.id)!.props.earth).toBe('unknown');
+    expect(q.evidence!.history.at(-1)).toMatchObject({ action: 'dismiss', note: 'edited' });
   });
 });

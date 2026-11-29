@@ -763,6 +763,14 @@ main {
   background: var(--accent-bg);
   border-radius: 4px;
 }
+.correction-proposed.stale {
+  border-left-style: solid;
+  border-left-color: var(--warning);
+}
+.correction-stale {
+  font-size: 0.85em;
+  color: var(--warning);
+}
 .finding-actions {
   display: flex;
   gap: 6px;

@@ -11,8 +11,9 @@
  * nouveau projet : une étape d'annulation.
  */
 import type { Finding } from '../rules/types';
-import { applyChanges, type Fix } from '../rules/fixes';
-import { ancestors, findNode, walk } from '../model/tree';
+import { applyChanges, fixesFor, type Fix } from '../rules/fixes';
+import { checkProject } from '../rules';
+import { findNode, walk } from '../model/tree';
 import type { Project, PropValue } from '../model/types';
 import { emptyEvidence, evidenceId, type Correction, type Evidence, type HistoryEntry, type Provenance } from './evidence';
 
@@ -72,15 +73,16 @@ export function completeCorrection(project: Project, id: string, now = new Date(
   const e0 = ev(project);
   const c = e0.corrections?.find((x) => x.id === id);
   if (!c || c.status !== 'proposed') return project;
-  // Situation changée depuis la proposition (élément disparu, circuit déplacé ailleurs) : la correction est remplacée,
-  // rien n'est appliqué ; l'utilisateur en propose une nouvelle à partir du constat actuel.
-  if (!stillApplies(project, c)) {
+  // Situation changée depuis la proposition (voir correctionState) : la correction est remplacée, rien n'est appliqué ;
+  // la liste des travaux l'affichait déjà « à revoir » avec la raison ; l'utilisateur en propose une nouvelle.
+  const state = correctionState(project, c);
+  if (!state.ok) {
     return {
       ...project,
       evidence: {
         ...e0,
         corrections: e0.corrections!.map((x) => (x.id === id ? { ...x, status: 'superseded' as const, decidedAt: now } : x)),
-        history: [...e0.history, { at: now, actor: 'user', action: 'dismiss', refs: { correction: id, nodeId: c.nodeId }, note: 'situation changée' }],
+        history: [...e0.history, { at: now, actor: 'user', action: 'dismiss', refs: { correction: id, nodeId: c.nodeId }, note: state.reason }],
       },
     };
   }
@@ -120,21 +122,65 @@ export function completeCorrection(project: Project, id: string, now = new Date(
   return { ...next, evidence: { ...e0, provenance, ...(historic ? { historic } : {}), corrections, history } };
 }
 
-/** Une correction proposée s'applique-t-elle encore à l'arbre tel qu'il est ? */
-function stillApplies(project: Project, c: Correction): boolean {
-  return c.changes.every((x) => {
-    if (!findNode(project.roots, x.nodeId)) return false;
-    if (x.op === 'set') return true;
-    // Circuit toujours dans le même tableau, et pas déjà rangé sous un 30 mA
-    const up = ancestors(project.roots, x.nodeId);
-    return up.some((a) => a.id === x.boardId) && !up.some((a) => a.kind === 'protection' && Number(a.props.residualCurrent) > 0 && Number(a.props.residualCurrent) <= 30);
-  });
+/**
+ * Raison pour laquelle une correction proposée ne s'applique plus :
+ *  - `missing` : un élément visé n'existe plus ;
+ *  - `edited` : une valeur visée a été modifiée depuis la proposition (jamais écrasée en silence) ;
+ *  - `resolved` : le constat a disparu (correction devenue inutile : autre travail, autre réseau…) ;
+ *  - `unsafe` : l'appliquer créerait un nouveau constat bloquant sur les éléments touchés ou leur aval ;
+ *  - `changed` : le moteur ne proposerait plus cette correction (section, protection amont… ont changé).
+ */
+export type StaleReason = 'missing' | 'edited' | 'resolved' | 'unsafe' | 'changed';
+export type CorrectionState = { ok: true } | { ok: false; reason: StaleReason };
+
+const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+/** Corrections en un clic qui se valent : le 30 mA choisi peut changer (applyChanges le remplace s'il est plein). */
+const labelGroup = (k: string) => (k === 'fix.moveUnder30' || k === 'fix.new30' ? 'rcd30' : k);
+const shape = (c: Correction['changes']) => JSON.stringify(c.map((x) => (x.op === 'set' ? [x.op, x.nodeId, x.prop, x.value] : [x.op, x.nodeId, x.boardId])));
+const blockingKeys = (fs: Finding[]) => new Set(fs.filter((f) => f.blocking && f.nodeId).map((f) => f.ruleId + '|' + f.nodeId));
+
+/**
+ * Préconditions d'une correction proposée, vérifiées sur l'arbre tel qu'il est (revue du 29/11, point 2) : éléments
+ * présents, valeurs inchangées depuis la proposition, constat toujours là, aucun nouveau constat bloquant après
+ * application (éléments touchés et leur aval), et même correction proposée aujourd'hui par le moteur.
+ */
+export function correctionState(project: Project, c: Correction, findings: Finding[] = checkProject(project)): CorrectionState {
+  if (!findNode(project.roots, c.nodeId) || !c.changes.every((x) => findNode(project.roots, x.nodeId))) return { ok: false, reason: 'missing' };
+  for (const x of c.changes) if (x.op === 'set' && 'previous' in x && !same(findNode(project.roots, x.nodeId)!.props[x.prop], x.previous)) return { ok: false, reason: 'edited' };
+  const f = findings.find((x) => x.ruleId === c.ruleId && x.nodeId === c.nodeId);
+  if (!f) return { ok: false, reason: 'resolved' };
+  const next = applyChanges(project, c.changes);
+  const scope = new Set<string>();
+  for (const x of c.changes) {
+    const n = findNode(next.roots, x.nodeId);
+    if (n) for (const { node } of walk([n])) scope.add(node.id);
+  }
+  const before = blockingKeys(findings);
+  const own = c.ruleId + '|' + c.nodeId;
+  for (const k of blockingKeys(checkProject(next))) if (k !== own && !before.has(k) && scope.has(k.split('|')[1])) return { ok: false, reason: 'unsafe' };
+  const again = fixesFor(f, project).find((x) => labelGroup(x.label) === labelGroup(c.text.key));
+  if (!again || shape(again.changes) !== shape(c.changes)) return { ok: false, reason: 'changed' };
+  return { ok: true };
 }
 
 /**
- * État projeté : relevé + corrections proposées, dans l'ordre (aucune provenance, aucun historique). Sert à
- * comparer avant / après ; ce n'est jamais l'état enregistré de l'installation.
+ * État projeté : relevé + corrections proposées encore valables, appliquées dans l'ordre (chacune vérifiée sur l'état
+ * qui résulte des précédentes) ; les autres sont listées avec leur raison, jamais appliquées. Aucune provenance, aucun
+ * historique : sert à comparer avant / après ; ce n'est jamais l'état enregistré de l'installation.
  */
-export function projectedProject(project: Project): Project {
-  return proposedCorrections(project).reduce((p, c) => applyChanges(p, c.changes), project);
+export function projection(project: Project): { project: Project; valid: Correction[]; stale: { correction: Correction; reason: StaleReason }[] } {
+  let p = project;
+  const valid: Correction[] = [];
+  const stale: { correction: Correction; reason: StaleReason }[] = [];
+  for (const c of proposedCorrections(project)) {
+    const s = correctionState(p, c);
+    if (s.ok) {
+      valid.push(c);
+      p = applyChanges(p, c.changes);
+    } else stale.push({ correction: c, reason: s.reason });
+  }
+  return { project: p, valid, stale };
 }
+
+/** État projeté (corrections valables seulement), voir `projection`. */
+export const projectedProject = (project: Project): Project => projection(project).project;

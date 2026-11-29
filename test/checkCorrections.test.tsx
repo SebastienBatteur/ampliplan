@@ -79,6 +79,23 @@ describe('Contrôle : corrections d’un relevé', () => {
     expect(buttons(el, 'Proposer : Prise avec terre')).toHaveLength(1);
   });
 
+  it('relevé : proposition périmée affichée « À revoir » avec la raison, sans « Travaux réalisés » (revue du 29/11)', () => {
+    const { p, socketId } = project('existing');
+    const el = mount(p);
+    act(() => buttons(el, 'Proposer : Prise avec terre')[0].click());
+    // La terre est renseignée à la main entre-temps : la valeur visée a changé depuis la proposition
+    act(() =>
+      useStore.getState().applyProject((q) => {
+        const r = structuredClone(q);
+        findNode(r.roots, socketId)!.props.earth = true;
+        return r;
+      }),
+    );
+    expect(el.querySelector('.correction-proposed.stale')?.textContent).toContain('À revoir : une valeur visée a été modifiée');
+    expect(buttons(el, 'Travaux réalisés')).toHaveLength(0);
+    expect(buttons(el, 'Retirer la proposition')).toHaveLength(1);
+  });
+
   it('conception : la correction reste directe', () => {
     const { p, socketId } = project('new');
     const el = mount(p);

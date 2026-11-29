@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { evaluateProject, summarize } from '../regulations';
 import { useStore } from '../store';
 import { useDerived } from './derived';
@@ -15,7 +15,7 @@ import {
 } from '../rules';
 import { ancestors } from '../model/tree';
 import { fixesFor, PROJECT_FIELDS, type Fix } from '../rules/fixes';
-import { completeCorrection, correctionsFor, proposeCorrection, proposedCorrections, withdrawCorrection } from '../assist/corrections';
+import { completeCorrection, correctionState, correctionsFor, proposeCorrection, proposedCorrections, withdrawCorrection } from '../assist/corrections';
 import type { Correction } from '../assist/evidence';
 import { calcProject, roundTo } from '../calc/electrical';
 import { balanceProject, PHASES } from '../calc/balance';
@@ -145,17 +145,24 @@ function Board2023Buttons({ boardId }: { boardId: string }) {
 function CorrectionItem({ c, label }: { c: Correction; label?: string }) {
   const t = useStore((s) => s.t);
   const applyProject = useStore((s) => s.applyProject);
+  const project = useStore((s) => s.project);
+  const { findings } = useDerived();
+  // Préconditions vérifiées avant le clic (revue du 29/11, point 2) : une proposition périmée est montrée « à revoir »,
+  // avec la raison, et ne peut pas être confirmée.
+  const state = useMemo(() => correctionState(project, c, findings), [project, c, findings]);
   return (
-    <div className="correction-proposed" onClick={(e) => e.stopPropagation()}>
+    <div className={'correction-proposed' + (state.ok ? '' : ' stale')} onClick={(e) => e.stopPropagation()}>
       <div>
         <strong>{t('correction.proposed', { fix: t(c.text.key, c.text.params) })}</strong>
         {label && <span className="muted"> · {label}</span>}
       </div>
-      <div className="muted small">{t('correction.note')}</div>
+      {state.ok ? <div className="muted small">{t('correction.note')}</div> : <div className="correction-stale">{t('correction.stale', { reason: t('correction.stale.' + state.reason) })}</div>}
       <div className="finding-actions">
-        <button className="primary" title={t('correction.doneHelp')} onClick={() => applyProject((p) => completeCorrection(p, c.id))}>
-          ✓ {t('correction.done')}
-        </button>
+        {state.ok && (
+          <button className="primary" title={t('correction.doneHelp')} onClick={() => applyProject((p) => completeCorrection(p, c.id))}>
+            ✓ {t('correction.done')}
+          </button>
+        )}
         <button onClick={() => applyProject((p) => withdrawCorrection(p, c.id))}>{t('correction.withdraw')}</button>
       </div>
     </div>
