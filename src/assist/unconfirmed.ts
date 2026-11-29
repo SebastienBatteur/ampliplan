@@ -21,32 +21,16 @@
 import type { Project } from '../model/types';
 import type { Finding, FindingStatus, SurveyFact } from '../rules/types';
 import { severityOf } from '../rules/context';
+import { BE_DEPENDENCIES, propsOf } from '../regulations/be/dependencies';
 import type { Question } from './evidence';
 import { unconfirmed } from './apply';
 import { historicByNode } from './historic';
 
-/** Propriétés qui influencent le contrôle réglementaire ou les calculs. */
-export const REGULATORY_PROPS = new Set([
-  'device',
-  'ratedCurrent',
-  'curve',
-  'poles',
-  'breakingCapacity',
-  'residualCurrent',
-  'rcdType',
-  'section',
-  'material',
-  'cableType',
-  'conductors',
-  'length',
-  'earth',
-  'childSafety',
-  'threePhase',
-  'wetRoom',
-  'power',
-  'applianceType',
-  '@parent',
-]);
+/**
+ * Propriétés qui influencent le contrôle réglementaire ou les calculs : déduites des dépendances déclarées des règles
+ * (src/regulations/be/dependencies.ts), jamais une liste tenue à part (contrôle en CI : test/ruleDependencies.test.ts).
+ */
+export const REGULATORY_PROPS: ReadonlySet<string> = propsOf(BE_DEPENDENCIES);
 
 /** Propriétés non confirmées par élément (seulement celles qui comptent pour le contrôle). */
 export function unconfirmedByNode(project: Project): Map<string, string[]> {

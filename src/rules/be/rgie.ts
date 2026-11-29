@@ -24,6 +24,7 @@ import { presence, surveyStatement } from '../knowledge';
 import { BE_EDITIONS, BE_RULES } from './catalog';
 import { calcProject, roundTo } from '../../calc/electrical';
 import { derogationsFor, DEROGATIONS } from '../../regulations/be/derogations';
+import { BE_DEPENDENCIES } from '../../regulations/be/dependencies';
 import {
   CIRCUITS_PER_RCD30_MAX,
   DATES,
@@ -709,6 +710,7 @@ export const belgium: RulePack = {
   versions: ['new', 'old'],
   editions: BE_EDITIONS,
   rules: BE_RULES,
+  dependencies: BE_DEPENDENCIES,
   check: checkRgie,
   // Désignations belges des câbles (NBN) → équivalent harmonisé CENELEC quand il existe
   equivalents: {

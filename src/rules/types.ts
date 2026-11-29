@@ -128,6 +128,18 @@ export interface Derogation {
   reference?: string;
 }
 
+/** Propriétés lues par une règle, selon leur place par rapport à l'élément du constat (voir src/regulations/be/dependencies.ts). */
+export interface RuleDependencies {
+  node: string[];
+  upstream: string[];
+  downstream: string[];
+  circuit: string[];
+  tree: string[];
+  meta: string[];
+  measurements: string[];
+  hints: string[];
+}
+
 export interface RulePack {
   /** Identifiant enregistré dans le projet (ex. « BE-RGIE », « FR-NFC15100 », « NL-NEN1010 »). */
   id: string;
@@ -144,6 +156,11 @@ export interface RulePack {
   editions?: Edition[];
   /** Traçabilité des règles, par id. */
   rules?: Record<string, RuleMeta>;
+  /**
+   * Données dont dépend chaque règle (par id) : un constat n'est reclassé par une valeur non confirmée que si elle en
+   * fait partie. Absent (référentiel tiers) : reclassement prudent sur l'élément du constat.
+   */
+  dependencies?: Record<string, RuleDependencies>;
   /** Contrôle du projet (constats avec statut ; la sévérité est complétée par le moteur). */
   check: (project: Project) => Finding[];
   /**
