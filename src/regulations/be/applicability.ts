@@ -7,6 +7,7 @@
 import type { ElNode, Project } from '../../model/types';
 import { circuitContent, isCircuit, isRcd, walk } from '../../model/tree';
 import type { ApplicabilityCheck } from '../evaluate';
+import { undatedRcd30Overflow, undatedSocketsWithoutShutters } from '../../rules/be/rgie';
 
 const nodes = (p: Project): ElNode[] => [...walk(p.roots)].map((w) => w.node);
 const kinds = (p: Project, ...k: string[]) => nodes(p).filter((x) => k.includes(x.kind));
@@ -36,7 +37,8 @@ export const CHECKS: Record<string, ApplicabilityCheck> = {
     applies: (p) => (p.measurements.earthResistanceOhm === undefined ? 'unknown' : yes(p.measurements.earthResistanceOhm > 30)),
     hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)),
   },
-  'BE-INSULATION': { applies: () => 'yes', hasData: (p) => p.measurements.insulationMOhm !== undefined || Object.keys(p.measurements.insulationByCircuit ?? {}).length > 0 },
+  // 6.4.5.1 : « pour chaque circuit » → valeur générale, ou une valeur pour chaque circuit (relecture RGIE, E5)
+  'BE-INSULATION': { applies: () => 'yes', hasData: (p) => p.measurements.insulationMOhm !== undefined || (circuits(p).length > 0 && circuits(p).every((c) => p.measurements.insulationByCircuit?.[c.id] !== undefined)) },
   'BE-BONDING': { applies: () => 'yes', hasData: (p) => p.measurements.bondingOk !== undefined },
   'BE-RCD-TESTS': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id] !== undefined) },
   'BE-RCD-TRIP-TIME': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id]?.tripMs !== undefined) },
@@ -45,7 +47,11 @@ export const CHECKS: Record<string, ApplicabilityCheck> = {
   'BE-PV': { applies: (p) => yes(has(p, 'solarPanel') || kinds(p, 'inverter').some((i) => (i.props.inverterType ?? 'dcAc') === 'dcAc')), hasData: () => true },
   'BE-RCD-ORIGIN': { applies: (p) => yes(circuits(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)) },
   'BE-RCD-HIGH-SENSITIVITY': { applies: (p) => yes(circuits(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)) },
-  'BE-RCD-HIGH-SENS-MAX-CIRCUITS': { applies: (p) => yes(rcds(p).some((r) => Number(r.props.residualCurrent) > 0 && Number(r.props.residualCurrent) <= 30)), hasData: () => true },
+  // Sensibilité inconnue : peut-être un 30 mA ; date inconnue d'un 30 mA de plus de 8 circuits : données insuffisantes (relecture RGIE, E4)
+  'BE-RCD-HIGH-SENS-MAX-CIRCUITS': {
+    applies: (p) => (rcds(p).some((r) => Number(r.props.residualCurrent) > 0 && Number(r.props.residualCurrent) <= 30) ? 'yes' : rcds(p).some((r) => !filled(r.props.residualCurrent)) ? 'unknown' : 'no'),
+    hasData: (p) => !undatedRcd30Overflow(p),
+  },
   'BE-RCD-TYPE-A': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.rcdType)) },
   'BE-RCD-HEAD-RATING': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.ratedCurrent)) },
   'BE-RCD-SELECTIVITY': { applies: (p) => yes(rcds(p).length > 1), hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)) },
@@ -57,7 +63,8 @@ export const CHECKS: Record<string, ApplicabilityCheck> = {
   },
   'BE-SECTION-MIN': { applies: (p) => yes(cables(p).length > 0), hasData: (p) => cables(p).every((x) => filled(x.props.section)) },
   'BE-SOCKET-EARTH': { applies: (p) => yes(has(p, 'socket')), hasData: () => true },
-  'BE-SOCKET-SHUTTERS': { applies: (p) => yes(has(p, 'socket')), hasData: () => true },
+  // Prise sans obturateurs dont la date ne dit pas si 5.3.5.2 a s'applique : données insuffisantes (relecture RGIE, E2)
+  'BE-SOCKET-SHUTTERS': { applies: (p) => yes(has(p, 'socket')), hasData: (p) => !undatedSocketsWithoutShutters(p) },
   'BE-SOCKET-CHILD-OLD': { applies: (p) => yes(has(p, 'socket') && p.meta.installationKind !== 'new'), hasData: () => true },
   'BE-SOCKETS-PER-CIRCUIT': { applies: (p) => yes(has(p, 'socket')), hasData: () => true },
   'BE-DEDICATED-CIRCUITS': { applies: (p) => yes(appliances(p).length > 0), hasData: () => true },

@@ -1,0 +1,89 @@
+/**
+ * Écarts E1 à E5 de la relecture du RGIE (docs/audit/RELECTURE-RGIE-2026.md) : une exigence n'est jamais donnée
+ * « satisfaite » quand le moteur n'a pas pu la vérifier. Chaque test reproduit un écart avant sa correction.
+ */
+import { describe, expect, it } from 'vitest';
+import { checkProject } from '../src/rules';
+import { evaluateProject } from '../src/regulations';
+import { circuit, existing, node, project } from './rule-cases/fixtures';
+import type { Project } from '../src/model/types';
+
+const outcome = (p: Project, id: string) => evaluateProject(p).find((r) => r.id === id)?.outcome;
+const finding = (p: Project, ruleId: string, nodeId?: string) => checkProject(p).find((f) => f.ruleId === ruleId && (!nodeId || f.nodeId === nodeId));
+
+describe('E1 : charge alimentée sans aucune protection', () => {
+  function bare(kind: 'new' | 'existing') {
+    const b = project(circuit('mcb', 16, 2.5));
+    if (kind === 'existing') existing(b, '2010');
+    const cable = node('cable', { section: 2.5, length: 5 }, [node('socket', { earth: true, childSafety: true })]);
+    b.p.roots[0].children[0].children.push(cable); // compteur → câble → prise, aucune protection
+    return { p: b.p, cable };
+  }
+  it('conception : pas de différentiel à l’origine → non conforme, bloquant', () => {
+    const { p, cable } = bare('new');
+    expect(finding(p, 'R-RCD-MAIN', cable.id)).toMatchObject({ status: 'nonCompliant', blocking: true });
+    expect(outcome(p, 'BE-RCD-ORIGIN')).toBe('notSatisfied');
+  });
+  it('surintensité : « à vérifier » (la protection du gestionnaire de réseau peut suffire), jamais satisfaite en silence', () => {
+    const { p, cable } = bare('new');
+    expect(finding(p, 'R-CABLE-NO-OVERCURRENT', cable.id)?.status).toBe('manualCheck');
+    expect(outcome(p, 'BE-OVERCURRENT-PRESENT')).not.toBe('satisfied');
+  });
+  it('relevé : différentiel non dessiné → inconnu (ADR-0007), pas « satisfaite »', () => {
+    const { p, cable } = bare('existing');
+    expect(finding(p, 'R-RCD-MAIN', cable.id)?.status).toBe('insufficientData');
+    expect(outcome(p, 'BE-RCD-ORIGIN')).not.toBe('satisfied');
+  });
+});
+
+describe('E2 : prise sans obturateurs, date inconnue', () => {
+  it('BE-SOCKET-SHUTTERS n’est pas « satisfaite » tant que la date ne dit pas si 5.3.5.2 a s’applique', () => {
+    const p = existing(project(circuit('mcb', 16, 2.5, [node('socket', { earth: true, childSafety: false })])), undefined).p;
+    expect(outcome(p, 'BE-SOCKET-SHUTTERS')).toBe('insufficientData');
+  });
+  it('prise avec obturateurs : satisfaite', () => {
+    const p = existing(project(circuit('mcb', 16, 2.5, [node('socket', { earth: true, childSafety: true })])), undefined).p;
+    expect(outcome(p, 'BE-SOCKET-SHUTTERS')).toBe('satisfied');
+  });
+});
+
+describe('E3 : liaison supplémentaire de la salle de bain non renseignée', () => {
+  const bath = () => project(circuit('mcb', 20, 2.5, [node('socket', { earth: true, childSafety: true })], 'Salle de bain', { wetRoom: 'yes' })).p;
+  it('salle de bain, liaison supplémentaire non renseignée : vérification demandée, exigence non satisfaite', () => {
+    const p = bath();
+    expect(finding(p, 'R-BONDING-SUPP')?.knowledge).toBe('measureNeeded');
+    expect(outcome(p, 'BE-BONDING')).not.toBe('satisfied');
+  });
+  it('liaison supplémentaire notée complète : satisfaite', () => {
+    const p = bath();
+    p.measurements.supplementaryBonding = 'complete';
+    expect(finding(p, 'R-BONDING-SUPP')).toBeUndefined();
+    expect(outcome(p, 'BE-BONDING')).toBe('satisfied');
+  });
+  it('sans salle de bain : rien à demander', () => {
+    const p = project(circuit('mcb', 20, 2.5)).p;
+    expect(finding(p, 'R-BONDING-SUPP')).toBeUndefined();
+  });
+});
+
+describe('E4 : 8 circuits par 30 mA', () => {
+  const nine = () => Array.from({ length: 9 }, (_, i) => circuit('mcb', 16, 1.5, [node('light')], 'L' + i));
+  it('plus de 8 circuits, date inconnue : données insuffisantes, pas « satisfaite »', () => {
+    const p = existing(project(...nine()), undefined).p;
+    expect(outcome(p, 'BE-RCD-HIGH-SENS-MAX-CIRCUITS')).toBe('insufficientData');
+  });
+  it('sensibilité inconnue : on ne sait pas si l’exigence s’applique', () => {
+    const b = existing(project(...nine()), '2024-01-01');
+    delete b.rcd30.props.residualCurrent;
+    expect(outcome(b.p, 'BE-RCD-HIGH-SENS-MAX-CIRCUITS')).toBe('insufficientData');
+  });
+});
+
+describe('E5 : isolement mesuré sur une partie des circuits', () => {
+  it('sans valeur générale, un circuit sur deux mesuré : données insuffisantes', () => {
+    const b = project(circuit('mcb', 16, 2.5, [node('socket')], 'A'), circuit('mcb', 16, 1.5, [node('light')], 'B'));
+    delete b.p.measurements.insulationMOhm;
+    b.p.measurements.insulationByCircuit = { [b.sub.children.at(-2)!.id]: 50 };
+    expect(outcome(b.p, 'BE-INSULATION')).toBe('insufficientData');
+  });
+});

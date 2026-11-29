@@ -56,7 +56,7 @@ export const BE_DEPENDENCIES: Record<string, RuleDependencies> = {
   'R-EARTH-30': d({ downstream: CIRCUIT, meta: ['commonEarth'], measurements: ['earthResistanceOhm'] }),
   'R-INSULATION': d({ node: CIRCUIT, downstream: CIRCUIT, measurements: ['insulationMOhm', 'insulationGeneral', 'insulationByCircuit'] }),
   'R-BONDING': d({ measurements: ['bondingOk'] }),
-  'R-BONDING-SUPP': d({ measurements: ['supplementaryBonding'] }),
+  'R-BONDING-SUPP': d({ tree: ['wetRoom'], measurements: ['supplementaryBonding'] }),
   'R-RCD-TEST': d({ node: RCD, measurements: ['rcdTests'] }),
   'R-RCD-TRIP': d({ node: [...RCD, 'rcdType', 'rcdSelective'], measurements: ['rcdTests'] }),
   'R-MEAS-MISSING': d({ downstream: CIRCUIT, measurements: ['earthResistanceOhm', 'insulationMOhm', 'insulationByCircuit'] }),

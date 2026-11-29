@@ -256,7 +256,7 @@ export const REQUIREMENTS: RegRequirement[] = [
     conditions: ["Domestique et non domestique ; neuf et existant ; tous réseaux."],
     exceptions: ["8.2.1, 13 : principale absente admise avant le 1/10/1981 (le texte renvoie au point a.5, l'obligation est au point a.4)", "8.2.1, 15.2 : supplémentaire de salle de bain absente admise avant 1981 (volume 2 porté à 1 m)", "6.5.8.1, 3.4 (repris par 8.2.1, 15.1 et 8.2.2, 11) : supplémentaire incomplète admise, exécution avant le 1/3/2025"],
     transitional: ["1/10/1981", "1/3/2025"],
-    dataNeeded: ["measurements.bondingOk (principale et continuité)", "measurements.supplementaryBonding (salle de bain)"],
+    dataNeeded: ["measurements.bondingOk (principale et continuité)", "measurements.supplementaryBonding (salle de bain)", "wetRoom (local avec baignoire ou douche : liaison supplémentaire à vérifier si non renseignée)"],
     rules: ["R-BONDING", "R-BONDING-SUPP"],
     articles: ["controle-organisme-agree", "differentiel", "dossier-installation", "liaisons-equipotentielles", "plan-de-position", "prise-de-courant", "simple-allumage"],
     tests: ["test/rules.cases.test.ts", "test/rules.matrix.test.ts", "test/rules.test.ts"],

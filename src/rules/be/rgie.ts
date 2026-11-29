@@ -144,6 +144,38 @@ function sinceDate(project: Project, chain: ElNode[], date: string): 'yes' | 'no
   return ctx.isNew ? 'yes' : 'unknown';
 }
 
+/**
+ * Différentiels 30 mA qui protègent plus de 8 circuits terminaux, et si la règle de 2023 s'applique (« yes »), ne
+ * s'applique pas (« no ») ou dépend d'une date inconnue (« unknown »). Un circuit ajouté à partir du 1/6/2023 suit la
+ * règle, même sous un différentiel plus ancien (6.5.8.1, 1).
+ */
+function overflowingRcd30(project: Project, infos: ReturnType<typeof collect> = collect(project.roots)) {
+  const byId = new Map(infos.map((i) => [i.node.id, i]));
+  const out: { rcd: ElNode; ancestors: ElNode[]; count: number; when: 'yes' | 'no' | 'unknown' }[] = [];
+  for (const { node: rcd, ancestors } of infos) {
+    if (!isRcd(rcd) || !((n(rcd.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value)) continue;
+    const counted = collect(rcd.children).filter((i) => isCircuit(i.node));
+    if (counted.length <= CIRCUITS_PER_RCD30_MAX.value) continue;
+    const circuitDates = counted.map((i) => {
+      const full = byId.get(i.node.id);
+      return since2023(project, full ? [...full.ancestors, full.node] : [...ancestors, rcd, i.node]);
+    });
+    const when = circuitDates.includes('yes') ? 'yes' : since2023(project, [...ancestors, rcd]);
+    out.push({ rcd, ancestors, count: counted.length, when });
+  }
+  return out;
+}
+
+/** Un 30 mA de plus de 8 circuits dont la date ne dit pas si la règle de 2023 s'applique (relecture RGIE, E4). */
+export const undatedRcd30Overflow = (project: Project) => overflowingRcd30(project).some((o) => o.when === 'unknown');
+
+/** Une prise sans obturateurs (ou non renseignés) dont la date ne dit pas si 5.3.5.2 a s'applique (relecture RGIE, E2). */
+export function undatedSocketsWithoutShutters(project: Project): boolean {
+  return collect(project.roots).some(
+    ({ node, ancestors }) => node.kind === 'socket' && node.props.childSafety !== true && !node.props.threePhase && sinceDate(project, [...ancestors, node], RGIE_2025) === 'unknown',
+  );
+}
+
 /** Tableau le plus proche dans la chaîne (celui à qui demander s'il a été fait ou refait avant ou après le 1/6/2023). */
 const boardOf = (chain: ElNode[]) => [...chain].reverse().find((x) => x.kind === 'board');
 
@@ -369,6 +401,9 @@ function checkRgie(project: Project): Finding[] {
     else if (supp === 'partial') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '6.5.8.1, 3.4 ; 8.2.1, 15.1' } });
     else if (regime === 'pre1981') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '8.2.1, 15.2' } });
     else add('R-BONDING-SUPP', nc, undefined, params);
+  } else if (supp === undefined && infos.some((i) => i.node.props.wetRoom === 'yes')) {
+    // Local avec baignoire ou douche, liaison supplémentaire non renseignée : vérification sur place (relecture RGIE, E3).
+    add('R-BONDING-SUPP', nc, undefined, undefined, { knowledge: 'measureNeeded' });
   }
   // Essais des différentiels : déclenchement au courant nominal différentiel en 300 ms maximum
   // (500 ms pour un différentiel sélectif « S »), ou résultat « non conforme » noté par l'installateur.
@@ -497,6 +532,14 @@ function checkRgie(project: Project): Finding[] {
       if (!prot && anyProtection && feedsLoads && !dcSide) {
         const unknownDevice = ancestors.some((a) => a.kind === 'protection' && (a.props.device === undefined || a.props.device === ''));
         add('R-CABLE-NO-OVERCURRENT', nc, node.id, undefined, unknownDevice ? { knowledge: 'unknown' } : undefined);
+      }
+      // Charge alimentée sans aucune protection en amont (origine ou compteur → câble → charge) : hors de tout circuit,
+      // aucune autre règle ne la voit (relecture RGIE, E1). Surintensité : la protection du gestionnaire de réseau peut
+      // suffire (4.4.2.2 a, 2e alinéa) → à vérifier. Différentiel d'origine (4.2.4.3 b) : pas d'exception → absent en
+      // conception, inconnu dans un relevé (ADR-0007), sauf déclaration.
+      if (!anyProtection && isStart && feedsLoads && !dcSide) {
+        add('R-CABLE-NO-OVERCURRENT', nc, node.id, undefined, { status: 'manualCheck' });
+        addPresence('R-RCD-MAIN', presence(false, surveyStatement(project, 'rcd'), partContext(project, belgium, [...ancestors, node]).isNew), 'rcd', node.id);
       }
     }
 
@@ -645,17 +688,7 @@ function checkRgie(project: Project): Finding[] {
   }
 
   // Au maximum 8 circuits terminaux par différentiel 30 mA (RGIE 4.2.4.3 b, 6e al., depuis le 1/6/2023)
-  for (const { node: rcd, ancestors } of infos) {
-    if (!isRcd(rcd) || !((n(rcd.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value)) continue;
-    const counted = collect(rcd.children).filter((i) => isCircuit(i.node));
-    const count = counted.length;
-    if (count <= CIRCUITS_PER_RCD30_MAX.value) continue;
-    // Un circuit ajouté à partir du 1/6/2023 suit la règle, même sous un différentiel plus ancien (6.5.8.1, 1).
-    const circuitDates = counted.map((i) => {
-      const full = byId.get(i.node.id);
-      return since2023(project, full ? [...full.ancestors, full.node] : [...ancestors, rcd, i.node]);
-    });
-    const when = circuitDates.includes('yes') ? 'yes' : since2023(project, [...ancestors, rcd]);
+  for (const { rcd, ancestors, count, when } of overflowingRcd30(project, infos)) {
     if (when === 'yes') add('R-RCD30-MAX', nc, rcd.id, { count });
     else if (when === 'unknown') askDate([...ancestors, rcd]);
   }
