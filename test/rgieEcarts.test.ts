@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { checkProject } from '../src/rules';
-import { evaluateProject } from '../src/regulations';
+import { evaluateProject, REQUIREMENTS } from '../src/regulations';
 import { circuit, existing, node, project } from './rule-cases/fixtures';
 import type { Project } from '../src/model/types';
 import { ruleText } from '../src/ui/CheckPanel';
@@ -110,5 +110,39 @@ describe('E13 : message de R-CABLE-MIN pour un circuit de commande', () => {
     expect(txt).toMatch(/0,5 mm²/);
     expect(txt).toMatch(/commande/);
     expect(txt).not.toMatch(/minimum de 1,5/);
+  });
+});
+
+describe('E8 : référence de la dérogation de la liaison supplémentaire', () => {
+  const bath = (date: string) => {
+    const b = existing(project(circuit('mcb', 20, 2.5, [node('socket', { earth: true, childSafety: true })], 'Salle de bain', { wetRoom: 'yes' })), date);
+    b.p.measurements.supplementaryBonding = 'partial';
+    return b.p;
+  };
+  it('ancien RGIE (1990) : 8.2.2 point 11, pas 8.2.1', () => {
+    const ref = finding(bath('1990-01-01'), 'R-BONDING-SUPP')?.derogation?.reference ?? '';
+    expect(ref).toContain('8.2.2, 11');
+    expect(ref).not.toContain('8.2.1');
+  });
+  it('avant 1981 : 8.2.1 point 15.1', () => {
+    expect(finding(bath('1975-01-01'), 'R-BONDING-SUPP')?.derogation?.reference).toContain('8.2.1, 15.1');
+  });
+  it('Livre 1, avant le 1/3/2025 : 6.5.8.1, 3.4 seulement', () => {
+    expect(finding(bath('2022-01-01'), 'R-BONDING-SUPP')?.derogation?.reference).toBe('6.5.8.1, 3.4');
+  });
+});
+
+describe('E10 : borne de recharge d’avant le 1/11/2022', () => {
+  it('chapitre 7.22 non applicable (et non « satisfait »)', () => {
+    const p = existing(project(circuit('mcb', 32, 6, [node('appliance', { applianceType: 'evCharger' })], 'Borne')), '2021-01-01').p;
+    expect(outcome(p, 'BE-EV-CHARGER')).toBe('notApplicable');
+  });
+});
+
+describe('E14 : références de la tension et de l’adresse (3.1.2.1 a)', () => {
+  it('le registre cite 3.1.2.1 a pour la tension et pour l’adresse', () => {
+    const refs = REQUIREMENTS.find((r) => r.id === 'BE-DOC-MENTIONS')!.references.filter((r) => r.ref === '3.1.2.1 a').map((r) => r.quote);
+    expect(refs.some((q) => !!q?.includes('La tension et la nature du courant'))).toBe(true);
+    expect(refs.some((q) => !!q?.includes('adresse du lieu'))).toBe(true);
   });
 });

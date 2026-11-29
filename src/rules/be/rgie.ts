@@ -176,6 +176,15 @@ export function undatedSocketsWithoutShutters(project: Project): boolean {
   );
 }
 
+/** Bornes de recharge : chapitre 7.22 applicable (« yes » si au moins une), non applicable (« no » : toutes d'avant le 1/11/2022) ou inconnu. */
+export function evChargerScope(project: Project): 'yes' | 'no' | 'unknown' {
+  const whens = collect(project.roots)
+    .filter(({ node }) => node.kind === 'appliance' && node.props.applianceType === 'evCharger')
+    .map(({ node, ancestors }) => sinceDate(project, [...ancestors, node], DATES.value.evCharger722));
+  if (!whens.length || whens.every((w) => w === 'no')) return 'no';
+  return whens.includes('yes') ? 'yes' : 'unknown';
+}
+
 /** Tableau le plus proche dans la chaîne (celui à qui demander s'il a été fait ou refait avant ou après le 1/6/2023). */
 const boardOf = (chain: ElNode[]) => [...chain].reverse().find((x) => x.kind === 'board');
 
@@ -398,7 +407,12 @@ function checkRgie(project: Project): Finding[] {
     const params = { state: supp };
     if (regime === 'new' || before2025 === 'no') add('R-BONDING-SUPP', nc, undefined, params);
     else if (before2025 === 'unknown') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', knowledge: 'unknown' });
-    else if (supp === 'partial') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '6.5.8.1, 3.4 ; 8.2.1, 15.1' } });
+    // Référence selon l'époque (relecture RGIE, E8) : Livre 1 → 6.5.8.1, 3.4 ; ancien RGIE → repris par 8.2.2, point 11 ;
+    // avant le 1/10/1981 → repris par 8.2.1, point 15.1.
+    else if (supp === 'partial') {
+      const reference = regime === 'old' ? '6.5.8.1, 3.4 ; 8.2.2, 11' : regime === 'pre1981' ? '6.5.8.1, 3.4 ; 8.2.1, 15.1' : '6.5.8.1, 3.4';
+      add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference } });
+    }
     else if (regime === 'pre1981') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '8.2.1, 15.2' } });
     else add('R-BONDING-SUPP', nc, undefined, params);
   } else if (supp === undefined && infos.some((i) => i.node.props.wetRoom === 'yes')) {

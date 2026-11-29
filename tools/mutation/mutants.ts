@@ -132,4 +132,6 @@ export const MUTANTS: Mutant[] = [
   { id: "e5-isolement-partiel", file: "src/regulations/be/applicability.ts", find: "circuits(p).every((c) => p.measurements.insulationByCircuit?.[c.id] !== undefined)", replace: "circuits(p).some((c) => p.measurements.insulationByCircuit?.[c.id] !== undefined)", why: "isolement : une valeur pour chaque circuit" },
   { id: "e6-socle-tableau", file: "src/rules/be/rgie.ts", find: "        if (section < SECTION_MIN_NO_SOCKET.value && !boardSocket) {", replace: "        if (section < SECTION_MIN_NO_SOCKET.value) {", why: "socle simple intégré au tableau : 0,75 mm² admis" },
   { id: "e13-message-commande", file: "src/rules/be/rgie.ts", find: "{ section, variant: 'control' }", replace: "{ section }", why: "circuit de commande : 0,5 mm² admis, texte propre" },
+  { id: "e8-reference-ancien-rgie", file: "src/rules/be/rgie.ts", find: "regime === 'old' ? '6.5.8.1, 3.4 ; 8.2.2, 11'", replace: "regime === 'old' ? '6.5.8.1, 3.4 ; 8.2.1, 15.1'", why: "ancien RGIE : dérogation reprise par 8.2.2, point 11" },
+  { id: "e10-borne-avant-2022", file: "src/rules/be/rgie.ts", find: "  if (!whens.length || whens.every((w) => w === 'no')) return 'no';", replace: "  if (!whens.length) return 'no';", why: "borne d'avant le 1/11/2022 : 7.22 non applicable" },
 ];

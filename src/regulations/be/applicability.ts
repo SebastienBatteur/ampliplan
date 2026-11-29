@@ -7,7 +7,7 @@
 import type { ElNode, Project } from '../../model/types';
 import { circuitContent, isCircuit, isRcd, walk } from '../../model/tree';
 import type { ApplicabilityCheck } from '../evaluate';
-import { undatedRcd30Overflow, undatedSocketsWithoutShutters } from '../../rules/be/rgie';
+import { evChargerScope, undatedRcd30Overflow, undatedSocketsWithoutShutters } from '../../rules/be/rgie';
 
 const nodes = (p: Project): ElNode[] => [...walk(p.roots)].map((w) => w.node);
 const kinds = (p: Project, ...k: string[]) => nodes(p).filter((x) => k.includes(x.kind));
@@ -43,7 +43,8 @@ export const CHECKS: Record<string, ApplicabilityCheck> = {
   'BE-RCD-TESTS': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id] !== undefined) },
   'BE-RCD-TRIP-TIME': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id]?.tripMs !== undefined) },
   'BE-WETROOM-HINT': { applies: (p) => yes(circuits(p).length > 0), hasData: () => true },
-  'BE-EV-CHARGER': { applies: (p) => yes(appliances(p).some((a) => a.props.applianceType === 'evCharger')), hasData: () => true },
+  // Bornes toutes d'avant le 1/11/2022 : chapitre 7.22 non applicable (7.22.1 ; relecture RGIE, E10)
+  'BE-EV-CHARGER': { applies: (p) => evChargerScope(p), hasData: () => true },
   'BE-PV': { applies: (p) => yes(has(p, 'solarPanel') || kinds(p, 'inverter').some((i) => (i.props.inverterType ?? 'dcAc') === 'dcAc')), hasData: () => true },
   'BE-RCD-ORIGIN': { applies: (p) => yes(circuits(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)) },
   'BE-RCD-HIGH-SENSITIVITY': { applies: (p) => yes(circuits(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)) },
