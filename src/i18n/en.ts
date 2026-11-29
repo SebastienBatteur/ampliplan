@@ -1302,6 +1302,8 @@ export const en: Partial<Dict> = {
   'advice.R-CABLE-MIN': 'Use at least 1.5 mm² (2.5 mm² for sockets).',
   'rule.R-CABLE-PROT': '{section} mm² cable protected by {rating} A: above the maximum of {max} A (RGIE 4.4.1.4, table 4.11).',
   'advice.R-CABLE-PROT': 'Lower the protection rating or increase the cable section. Table 4.11 gives a maximum: the installation method may require less.',
+  'rule.R-CABLE-CURRENT-UNKNOWN': "Type of current (AC or DC) not stated for this cable downstream of a panel, inverter or battery: its cross-section could not be checked.",
+  'advice.R-CABLE-CURRENT-UNKNOWN': "State in its properties whether the cable carries alternating (AC) or direct (DC) current. For AC, the cross-section and protection are checked.",
   'rule.R-CABLE-NO-OVERCURRENT': 'No overcurrent protection upstream of this circuit (an RCD does not protect against overload).',
   'advice.R-CABLE-NO-OVERCURRENT': 'Add a circuit breaker (or RCBO) at the head of the circuit.',
   'rule.R-SOCKET-EARTH': 'Socket without earth contact.',

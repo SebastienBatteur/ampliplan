@@ -1193,6 +1193,8 @@ export const de: Partial<Dict> = {
   "advice.R-CABLE-MIN": "Durch ein Kabel mit mindestens 1,5 mm² ersetzen (2,5 mm² für Steckdosen).",
   "rule.R-CABLE-PROT": "Kabel mit {section} mm² durch {rating} A geschützt: über dem Maximum von {max} A (AREI 4.4.1.4, Tabelle 4.11).",
   "advice.R-CABLE-PROT": "Nennstrom der Schutzeinrichtung verringern oder Kabelquerschnitt erhöhen. Tabelle 4.11 nennt ein Maximum: die Verlegeart kann weniger verlangen.",
+  "rule.R-CABLE-CURRENT-UNKNOWN": "Stromart (Wechsel- oder Gleichstrom) für dieses Kabel nach einem Modul, Wechselrichter oder einer Batterie nicht angegeben: der Querschnitt konnte nicht geprüft werden.",
+  "advice.R-CABLE-CURRENT-UNKNOWN": "Geben Sie in den Eigenschaften an, ob das Kabel Wechselstrom (AC) oder Gleichstrom (DC) führt. Bei AC werden Querschnitt und Schutz geprüft.",
   "rule.R-CABLE-NO-OVERCURRENT": "Kein Überstromschutz vor diesem Stromkreis (ein Fehlerstromschutzschalter schützt nicht vor Überlast).",
   "advice.R-CABLE-NO-OVERCURRENT": "Fügen Sie am Anfang des Stromkreises einen Leitungsschutzschalter (oder einen FI/LS-Schalter) hinzu.",
   "rule.R-SOCKET-EARTH": "Steckdose ohne Schutzkontakt.",

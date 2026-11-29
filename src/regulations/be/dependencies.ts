@@ -71,6 +71,7 @@ export const BE_DEPENDENCIES: Record<string, RuleDependencies> = {
   'R-CABLE-DATA-MISSING': d({ node: ['section', 'cableType', 'conductors', 'current'] }),
   'R-CABLE-MIN': d({ node: ['section', 'current'], upstream: ['device', 'ratedCurrent', ...DATED], downstream: [] }),
   'R-CABLE-PROT': d({ node: ['section', 'current'], upstream: ['device', 'ratedCurrent'] }),
+  'R-CABLE-CURRENT-UNKNOWN': d({ node: ['current'] }),
   'R-CABLE-IZ': d({ node: ['section', 'current'], upstream: ['device', 'ratedCurrent'] }),
   'R-CABLE-NO-OVERCURRENT': d({ node: ['section', 'current'], upstream: ['device'] }),
   'R-SOCKET-EARTH': d({ node: ['earth', 'socketKind'], upstream: RCD }),

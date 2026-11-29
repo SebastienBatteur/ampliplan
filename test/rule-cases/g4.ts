@@ -1264,4 +1264,26 @@ export const CASES: RuleCase[] = [
     },
     expect: { status: 'manualCheck', blocking: false },
   },
+  // ---------------------------------------------------------------- R-CABLE-CURRENT-UNKNOWN (revue du 29/11/2026, point 5)
+  {
+    rule: 'R-CABLE-CURRENT-UNKNOWN',
+    kind: 'missingData',
+    title: 'câble sous un onduleur, nature non saisie : à préciser, bloquant en conception',
+    build: () => prj(circuit('mcb', 16, 2.5, [node('inverter', {}, [node('cable', { section: 1 }, [node('solarPanel')])])])),
+    expect: { status: 'insufficientData', blocking: true },
+  },
+  {
+    rule: 'R-CABLE-CURRENT-UNKNOWN',
+    kind: 'compliant',
+    title: 'câble sous un onduleur, nature saisie DC : pas de constat',
+    build: () => prj(circuit('mcb', 16, 2.5, [node('inverter', {}, [node('cable', { section: 1, current: 'dc' }, [node('solarPanel')])])])),
+    expect: 'silent',
+  },
+  {
+    rule: 'R-CABLE-CURRENT-UNKNOWN',
+    kind: 'compliant',
+    title: 'câble ordinaire (pas de source continue en amont) : pas de constat',
+    build: () => prj(circuit('mcb', 16, 2.5, [node('socket')])),
+    expect: 'silent',
+  },
 ];

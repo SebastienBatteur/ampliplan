@@ -1302,6 +1302,8 @@ export const nl: Partial<Dict> = {
   'advice.R-CABLE-MIN': 'Vervangen door minstens 1,5 mm² (2,5 mm² voor contactdozen).',
   'rule.R-CABLE-PROT': 'Kabel {section} mm² beveiligd met {rating} A: boven het maximum van {max} A (AREI 4.4.1.4, tabel 4.11).',
   'advice.R-CABLE-PROT': 'Verlaag de nominale stroom of vergroot de doorsnede. Tabel 4.11 geeft een maximum: de plaatsingswijze kan minder opleggen.',
+  'rule.R-CABLE-CURRENT-UNKNOWN': "Stroomsoort (wissel- of gelijkstroom) niet vermeld voor deze kabel na een paneel, omvormer of batterij: de doorsnede kon niet gecontroleerd worden.",
+  'advice.R-CABLE-CURRENT-UNKNOWN': "Vermeld in de eigenschappen of de kabel wisselstroom (AC) of gelijkstroom (DC) voert. Bij AC worden doorsnede en beveiliging gecontroleerd.",
   'rule.R-CABLE-NO-OVERCURRENT': 'Geen overstroombeveiliging stroomopwaarts van deze kring (een verliesstroomschakelaar beveiligt niet tegen overbelasting).',
   'advice.R-CABLE-NO-OVERCURRENT': 'Voeg een automaat (of differentiële automaat) toe vooraan de kring.',
   'rule.R-SOCKET-EARTH': 'Contactdoos zonder aardingscontact.',

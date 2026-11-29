@@ -107,6 +107,7 @@ export const BE_RULES: Record<string, RuleMeta> = Object.fromEntries(
     r('R-CABLE-DATA-MISSING', { kind: 'missingData', hazard: 'medium', ...DOC }),
     r('R-CABLE-MIN', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
     r('R-CABLE-PROT', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
+    r('R-CABLE-CURRENT-UNKNOWN', { kind: 'missingData', hazard: 'high', ...PHY }),
     r('R-CABLE-NO-OVERCURRENT', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
     // Prises et circuits
     r('R-SOCKET-EARTH', { kind: 'nonCompliance', hazard: 'high', ...PHY }),

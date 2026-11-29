@@ -434,9 +434,14 @@ function checkRgie(project: Project): Finding[] {
     // --- Canalisations : section ↔ protection ---
     if (node.kind === 'cable') {
       const parent = ancestors.at(-1);
-      // Courant continu : hors périmètre de ces règles AC. Nature saisie (`current`), sinon déduite : en aval d'un panneau,
-      // d'un onduleur ou d'une batterie (heuristique, documentée comme limite du modèle).
-      const dcSide = node.props.current === 'dc' || (node.props.current !== 'ac' && ancestors.some((a) => a.kind === 'inverter' || a.kind === 'solarPanel' || a.kind === 'battery'));
+      // Courant continu : hors périmètre de ces règles AC. Nature saisie (`current`). Non saisie en aval d'un panneau,
+      // d'un onduleur ou d'une batterie : elle n'est plus devinée en silence (revue du 29/11/2026, point 5) ; un constat
+      // demande de la préciser et, en attendant, les contrôles de section ne sont pas faits (ils le sont dès qu'elle est
+      // « AC »).
+      const nearDcSource = ancestors.some((a) => a.kind === 'inverter' || a.kind === 'solarPanel' || a.kind === 'battery');
+      const currentUnknown = node.props.current !== 'ac' && node.props.current !== 'dc' && nearDcSource;
+      if (currentUnknown) add('R-CABLE-CURRENT-UNKNOWN', nc, node.id, undefined, { knowledge: 'unknown' });
+      const dcSide = node.props.current === 'dc' || currentUnknown;
       // Un câble dans le prolongement d'un autre câble/élément sans données hérite de celui du départ.
       const isStart = !parent || parent.kind === 'protection' || parent.kind === 'board' || parent.kind === 'meter' || parent.kind === 'origin';
       const section = n(node.props.section);

@@ -5,7 +5,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { migrateProject } from '../src/model/migrate';
-import { emptyProject } from '../src/model/tree';
+import { createNode, emptyProject } from '../src/model/tree';
 import { checkProject } from '../src/rules';
 import { importDraadwijs } from '../src/import/draadwijs';
 import { importPlanelec } from '../src/import/planelec';
@@ -72,3 +72,36 @@ describe('régime de terre et nature des travaux inconnus', () => {
     expect(project.meta.installationKind).toBe('existing');
   });
 });
+
+/** Point 5 : câble sous un onduleur, un panneau ou une batterie, nature du courant non renseignée. */
+describe('nature du courant (AC/DC) inconnue', () => {
+  function pv(current?: 'ac' | 'dc') {
+    const p = emptyProject();
+    const board = p.roots[0].children[0].children[0].children[0];
+    const group = board.children.find((c) => c.kind === 'protection')!.children[0];
+    const dcCable = createNode('cable', current ? { section: 1, current } : { section: 1 });
+    dcCable.children.push(createNode('solarPanel'));
+    const inverter = createNode('inverter');
+    inverter.children.push(dcCable);
+    const prot = createNode('protection', { device: 'mcb', ratedCurrent: 16, curve: 'C', poles: '1P+N', circuitName: 'PV' });
+    const acCable = createNode('cable', { section: 2.5, current: 'ac' });
+    acCable.children.push(inverter);
+    prot.children.push(acCable);
+    group.children.push(prot);
+    return { p, dcCable };
+  }
+  it('nature non renseignée : constat « à préciser », bloquant en conception, plus de silence', () => {
+    const { p, dcCable } = pv();
+    const f = checkProject(p).find((x) => x.ruleId === 'R-CABLE-CURRENT-UNKNOWN' && x.nodeId === dcCable.id);
+    expect(f?.status).toBe('insufficientData');
+    expect(f?.blocking).toBe(true);
+  });
+  it('nature saisie (DC ou AC) : pas de constat de nature', () => {
+    for (const c of ['dc', 'ac'] as const) expect(checkProject(pv(c).p).some((x) => x.ruleId === 'R-CABLE-CURRENT-UNKNOWN'), c).toBe(false);
+  });
+  it('nature saisie AC : les contrôles de section s’appliquent (1 mm² en circuit de puissance)', () => {
+    const { p, dcCable } = pv('ac');
+    expect(checkProject(p).some((x) => x.ruleId === 'R-CABLE-MIN' && x.nodeId === dcCable.id)).toBe(true);
+  });
+});
+
