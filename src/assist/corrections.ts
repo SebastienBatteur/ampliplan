@@ -149,15 +149,15 @@ export function correctionState(project: Project, c: Correction, findings: Findi
   for (const x of c.changes) if (x.op === 'set' && 'previous' in x && !same(findNode(project.roots, x.nodeId)!.props[x.prop], x.previous)) return { ok: false, reason: 'edited' };
   const f = findings.find((x) => x.ruleId === c.ruleId && x.nodeId === c.nodeId);
   if (!f) return { ok: false, reason: 'resolved' };
-  const next = applyChanges(project, c.changes);
+  const after = applyChanges(project, c.changes);
   const scope = new Set<string>();
   for (const x of c.changes) {
-    const n = findNode(next.roots, x.nodeId);
+    const n = findNode(after.roots, x.nodeId);
     if (n) for (const { node } of walk([n])) scope.add(node.id);
   }
   const before = blockingKeys(findings);
   const own = c.ruleId + '|' + c.nodeId;
-  for (const k of blockingKeys(checkProject(next))) if (k !== own && !before.has(k) && scope.has(k.split('|')[1])) return { ok: false, reason: 'unsafe' };
+  for (const k of blockingKeys(checkProject(after))) if (k !== own && !before.has(k) && scope.has(k.split('|')[1])) return { ok: false, reason: 'unsafe' };
   const again = fixesFor(f, project).find((x) => labelGroup(x.label) === labelGroup(c.text.key));
   if (!again || shape(again.changes) !== shape(c.changes)) return { ok: false, reason: 'changed' };
   return { ok: true };
