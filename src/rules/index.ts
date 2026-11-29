@@ -48,7 +48,7 @@ export function checkProject(project: Project): Finding[] {
   const own = pack.check(project).map((f) => (f.status ? f : { ...f, status: f.severity === 'error' ? 'nonCompliant' : f.severity === 'warning' ? 'warning' : 'recommendation', blocking: f.severity === 'error' } as Finding));
   // Valeurs reprises par l'assistant et non confirmées : signalées, et constats concernés marqués « déduits » (A6) ;
   // valeurs historiques des parties existantes : à confirmer (ADR-0010)
-  return withUnconfirmed(project, [...own, ...countryOptionFindings(project, pack)], hasHistoric(project) ? surveyNodeIds(project) : undefined);
+  return withUnconfirmed(project, [...own, ...countryOptionFindings(project, pack)], hasHistoric(project) ? surveyNodeIds(project) : undefined, pack.dependencies);
 }
 
 /** Éléments des parties existantes (relevé) du projet. */

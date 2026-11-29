@@ -18,10 +18,11 @@
  * Ces signalements apparaissent dans le contrôle et dans le dossier, même si la partie « Sources et hypothèses »
  * détaillée n'est pas imprimée.
  */
-import type { Project } from '../model/types';
-import type { Finding, FindingStatus, SurveyFact } from '../rules/types';
+import type { ElNode, Project } from '../model/types';
+import type { Finding, FindingStatus, RuleDependencies, SurveyFact } from '../rules/types';
 import { severityOf } from '../rules/context';
-import { BE_DEPENDENCIES, propsOf } from '../regulations/be/dependencies';
+import { isSeries } from '../model/tree';
+import { BE_DEPENDENCIES, PART, propsOf } from '../regulations/be/dependencies';
 import type { Question } from './evidence';
 import { unconfirmed } from './apply';
 import { historicByNode } from './historic';
@@ -63,20 +64,85 @@ function reclassify(f: Finding, status: FindingStatus, knowledge: 'deduced' | 'c
   return g;
 }
 
+/** Place d'un élément par rapport à l'élément d'un constat (clé de RuleDependencies). */
+type Relation = 'node' | 'upstream' | 'downstream' | 'circuit' | 'tree';
+
+/** Parents de chaque élément de l'arbre (id → parent), pour situer une valeur incertaine par rapport à un constat. */
+function parents(project: Project): Map<string, ElNode | undefined> {
+  const out = new Map<string, ElNode | undefined>();
+  const rec = (list: ElNode[], parent: ElNode | undefined) => {
+    for (const n of list) {
+      out.set(n.id, parent);
+      rec(n.children, n);
+    }
+  };
+  rec(project.roots, undefined);
+  return out;
+}
+
+/** Circuit (protection non en série) le plus proche au-dessus d'un élément, lui compris. */
+function circuitOf(id: string, parentOf: Map<string, ElNode | undefined>, byId: Map<string, ElNode>): string | undefined {
+  for (let n: ElNode | undefined = byId.get(id); n; n = parentOf.get(n.id)) if (n.kind === 'protection' && !isSeries(n)) return n.id;
+  return undefined;
+}
+
+/**
+ * Une valeur incertaine (élément `at`, propriétés `props`) porte-t-elle sur la conclusion du constat `f` ? D'après les
+ * dépendances déclarées de la règle ; le contexte de la partie (édition, neuf / existant) et la position dans l'arbre
+ * (`@parent`) comptent sur l'élément et ses ancêtres pour toute règle. Règle sans dépendances déclarées (référentiel
+ * tiers) : toute valeur de l'élément du constat (comportement prudent d'origine).
+ */
+function concerns(f: Finding, at: string, props: string[], deps: RuleDependencies | undefined, rel: (a: string, b: string | undefined) => Relation): boolean {
+  if (!deps) return at === f.nodeId;
+  const r = rel(at, f.nodeId);
+  const want = new Set<string>(deps.tree);
+  if (r === 'node' || r === 'upstream') for (const k of [...deps[r], ...PART, '@parent']) want.add(k);
+  else if (r === 'downstream' || r === 'circuit') {
+    for (const k of deps[r]) want.add(k);
+    if (deps[r].length) want.add('@parent');
+  }
+  // Contradiction sur l'élément sans propriété précisée : elle porte sur l'élément lui-même
+  return props.some((k) => want.has(k) || (k === '@node' && r === 'node'));
+}
+
 /**
  * Ajoute les signalements et reclasse les constats concernés. Sans dossier de preuves : inchangé.
  * @param surveyIds éléments des parties existantes (relevé) : seuls leurs valeurs historiques sont signalées.
+ * @param dependencies données dont dépend chaque règle : un constat n'est reclassé que par une valeur incertaine qui en
+ *   fait partie (élément, amont, aval, même circuit) ; un constat du projet (sans élément) l'est par tout l'arbre.
  */
-export function withUnconfirmed(project: Project, findings: Finding[], surveyIds: Set<string> = new Set()): Finding[] {
+export function withUnconfirmed(project: Project, findings: Finding[], surveyIds: Set<string> = new Set(), dependencies?: Record<string, RuleDependencies>): Finding[] {
   if (!project.evidence) return findings;
   const deduced = unconfirmedByNode(project);
   const contra = contradictionsByNode(project);
   const historic = historicByNode(project, surveyIds);
   if (!deduced.size && !contra.size && !historic.size) return findings;
+  const parentOf = parents(project);
+  const byId = new Map<string, ElNode>();
+  const index = (list: ElNode[]): void => list.forEach((n) => (byId.set(n.id, n), index(n.children)));
+  index(project.roots);
+  const isAncestor = (a: string, of: string) => {
+    for (let p = parentOf.get(of); p; p = parentOf.get(p.id)) if (p.id === a) return true;
+    return false;
+  };
+  const rel = (at: string, nodeId: string | undefined): Relation => {
+    if (!nodeId) return byId.has(at) ? 'downstream' : 'tree';
+    if (at === nodeId) return 'node';
+    if (isAncestor(at, nodeId)) return 'upstream';
+    if (isAncestor(nodeId, at)) return 'downstream';
+    const c = circuitOf(nodeId, parentOf, byId);
+    return c && isAncestor(c, at) ? 'circuit' : 'tree';
+  };
+  const hits = (f: Finding, m: Map<string, string[]>) => {
+    const deps = dependencies?.[f.ruleId];
+    if (!deps && !f.nodeId) return false;
+    for (const [at, props] of m) if (concerns(f, at, props, deps, rel)) return true;
+    return false;
+  };
   const marked = findings.map((f) => {
-    if (!f.nodeId || f.status === 'derogation' || f.requirement === 'documentary') return f;
-    if (contra.has(f.nodeId) && UNSETTLED.includes(f.status ?? 'warning')) return reclassify(f, 'contradictory', 'contradictory');
-    if (deduced.has(f.nodeId)) {
+    if (f.status === 'derogation' || f.requirement === 'documentary') return f;
+    if (UNSETTLED.includes(f.status ?? 'warning') && hits(f, contra)) return reclassify(f, 'contradictory', 'contradictory');
+    if (hits(f, deduced)) {
       // Une non-conformité (ou un avertissement) qui repose sur une valeur non confirmée devient une anomalie potentielle.
       if (f.status === 'nonCompliant' || f.status === 'warning') return reclassify(f, 'potential', 'deduced');
       return f.inferred ? f : { ...f, inferred: true };
