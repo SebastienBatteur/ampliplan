@@ -98,13 +98,15 @@ Défauts trouvés et corrigés (chacun reproduit d'abord par un test) :
 | E3 : le constat affichait « {state} » non remplacé (liaison supplémentaire non renseignée) | Texte et conseil propres au cas, 4 langues ; test de garde sur tous les cas de règles et les 4 langues (`test/findingTexts.test.ts`) |
 | Affichette avant 1981 : rappel invisible (conseil masqué sous une dérogation, dossier imprimé sans conseil) | Texte du constat qui la mentionne (panneau et dossier) et conseil propre au cas affiché sous la dérogation (`test/affichetteDisplay.test.tsx`) |
 
-Remarques non corrigées (antérieures à ces branches) :
+Remarques antérieures à ces branches, corrigées ensuite à la demande de l'utilisateur (branche `langues`,
+`test/langues.test.tsx`, vérifié dans l'application et le dossier imprimé) :
 
-- Les nombres des constats gardent le point décimal (« 0.5 mm² ») au lieu de la virgule en français, néerlandais et
-  allemand.
-- La ligne « Dérogation » reste en français dans les autres langues (« RGIE … point 5 » en néerlandais).
-- E1 : le texte de R-CABLE-NO-OVERCURRENT (« à vérifier ») ne dit pas que la protection du gestionnaire de réseau peut
-  suffire.
+- Nombres des constats : virgule décimale en français, néerlandais et allemand, point en anglais.
+- Ligne « Dérogation » traduite : « AREI » en néerlandais, « punt » / « Punkt » / « point », ponctuation de la langue
+  (pas d'espace avant « : » ni « ; » hors du français) ; même chose pour « Conseil » et le type d'installation.
+- E1 : le texte « à vérifier » de R-CABLE-NO-OVERCURRENT dit quand la protection du gestionnaire de réseau suffit
+  (première canalisation après le coffret, jusqu'au premier point de connexion, nature, composition et section
+  inchangées : 5.3.5.5 j, p. 185 PDF).
 
 ## 3. Détail des écarts
 
