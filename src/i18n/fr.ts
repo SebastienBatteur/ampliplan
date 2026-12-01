@@ -808,6 +808,8 @@ export const fr = {
   'advice.R-EARTH-COMMON': "Faites améliorer la prise de terre commune par le gestionnaire de l'immeuble avant le contrôle.",
   'rule.R-BONDING-SUPP': "Liaison équipotentielle supplémentaire de la salle de bain {state} (7.1.4.4).",
   'advice.R-BONDING-SUPP': "Reliez localement toutes les masses et tous les éléments conducteurs des volumes 0 à 3 (7.1.4.4). Une dérogation n'existe que pour une exécution entamée avant le 1/3/2025, si les modifications sont non importantes.",
+  'rule.R-BONDING-SUPP.measureNeeded': "Salle de bain : liaison équipotentielle supplémentaire non renseignée (7.1.4.4).",
+  'advice.R-BONDING-SUPP.measureNeeded': "Vérifiez sur place que les masses et les éléments conducteurs des volumes 0 à 3 sont reliés localement (7.1.4.4), puis notez le résultat dans les mesures.",
   'rule.R-INSULATION.measureNeeded': "Valeur générale d'isolement de {value} MΩ (circuits mesurés ensemble) : elle ne désigne aucun circuit, mesurez circuit par circuit (6.4.5.1).",
   'advice.R-INSULATION.measureNeeded': "Mesurez chaque circuit, appareils déconnectés, et notez les valeurs par circuit dans les mesures.",
   'bonding.supp.complete': "complète",

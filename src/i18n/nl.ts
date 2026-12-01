@@ -809,6 +809,8 @@ export const nl: Partial<Dict> = {
   'advice.R-EARTH-COMMON': "Laat de gemeenschappelijke aardverbinding door de beheerder van het gebouw verbeteren vóór de keuring.",
   'rule.R-BONDING-SUPP': "Bijkomende equipotentiale verbinding van de badkamer {state} (7.1.4.4).",
   'advice.R-BONDING-SUPP': "Verbind plaatselijk alle massa's en vreemde geleidende delen van de volumes 0 tot 3 (7.1.4.4). Een afwijking bestaat alleen voor een uitvoering begonnen vóór 1/3/2025, bij niet-belangrijke wijzigingen.",
+  'rule.R-BONDING-SUPP.measureNeeded': "Badkamer: bijkomende equipotentiale verbinding niet ingevuld (7.1.4.4).",
+  'advice.R-BONDING-SUPP.measureNeeded': "Controleer ter plaatse dat de massa's en de geleidende delen van volumes 0 tot 3 plaatselijk verbonden zijn (7.1.4.4) en noteer het resultaat bij de metingen.",
   'rule.R-INSULATION.measureNeeded': "Algemene isolatiewaarde van {value} MΩ (kringen samen gemeten): ze wijst geen kring aan, meet kring per kring (6.4.5.1).",
   'advice.R-INSULATION.measureNeeded': "Meet elke kring, toestellen losgekoppeld, en noteer de waarden per kring bij de metingen.",
   'bonding.supp.complete': "volledig",

@@ -51,6 +51,8 @@ export const de: Partial<Dict> = {
   'advice.R-EARTH-COMMON': "Lassen Sie den gemeinsamen Erder vor der Prüfung von der Gebäudeverwaltung verbessern.",
   'rule.R-BONDING-SUPP': "Zusätzlicher Potentialausgleich des Badezimmers {state} (7.1.4.4).",
   'advice.R-BONDING-SUPP': "Verbinden Sie örtlich alle Körper und fremden leitfähigen Teile der Bereiche 0 bis 3 (7.1.4.4). Eine Abweichung gibt es nur für vor dem 1.3.2025 begonnene Ausführungen bei nicht wesentlichen Änderungen.",
+  'rule.R-BONDING-SUPP.measureNeeded': "Badezimmer: Zusätzlicher Potentialausgleich nicht angegeben (7.1.4.4).",
+  'advice.R-BONDING-SUPP.measureNeeded': "Prüfen Sie vor Ort, ob die Körper und leitfähigen Teile der Bereiche 0 bis 3 örtlich verbunden sind (7.1.4.4), und tragen Sie das Ergebnis bei den Messungen ein.",
   'rule.R-INSULATION.measureNeeded': "Allgemeiner Isolationswert von {value} MΩ (Stromkreise zusammen gemessen): Er bezeichnet keinen Stromkreis, messen Sie Stromkreis für Stromkreis (6.4.5.1).",
   'advice.R-INSULATION.measureNeeded': "Messen Sie jeden Stromkreis bei getrennten Geräten und tragen Sie die Werte je Stromkreis in die Messungen ein.",
   'bonding.supp.complete': "vollständig",
