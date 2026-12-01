@@ -19,7 +19,7 @@ import { boardSize, enclosures, placed } from '../board/model';
 import { DRAFT_KEYS, isDocumentary, isPhysicalNonCompliance, needsVerification, type DraftLevel, type Finding } from '../rules';
 import { evaluateProject, summarize } from '../regulations';
 import { correctionState, proposedCorrections } from '../assist/corrections';
-import { blockingText, findingRank, knowledgeText, ruleText } from '../ui/CheckPanel';
+import { blockingText, derogationText, findingRank, knowledgeText, ruleText } from '../ui/CheckPanel';
 import { APP_NAME } from '../brand';
 import type { Lang } from '../i18n';
 import { billOfMaterials } from '../bom/bom';
@@ -637,7 +637,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
                       <td>{r.f.nodeId ? numbering.get(r.f.nodeId) ?? '' : ''}</td>
                       <td>
                         {ruleText(r.f, t)}
-                        {r.f.derogation ? ' — ' + t('status.derogation') + ' : ' + r.f.derogation.reason + (r.f.derogation.reference ? ' (' + r.f.derogation.reference + ')' : '') : ''}
+                        {r.f.derogation ? ' — ' + t('status.derogation') + t('punct.colon') + ' ' + derogationText(r.f.derogation, t) : ''}
                       </td>
                       <td className="small">{r.f.ruleId}</td>
                     </tr>

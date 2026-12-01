@@ -65,6 +65,16 @@ export function ruleText(f: Finding, t: T): string {
   return t('rule.' + f.ruleId, p);
 }
 
+/**
+ * Ligne « Dérogation » d'un constat dans la langue : nom du règlement (« AREI » en néerlandais), « point » et
+ * ponctuation des références du moteur. Une dérogation saisie par l'utilisateur garde son texte.
+ */
+export function derogationText(d: { reason: string; reference?: string }, t: (k: string) => string): string {
+  if (d.reason !== 'RGIE') return d.reason + (d.reference ? ' (' + d.reference + ')' : '');
+  const ref = d.reference?.replace(/\bpoint\b/g, t('ref.point')).replace(/ ;/g, t('punct.semicolon'));
+  return t('derogation.regulation') + (ref ? ' (' + ref + ')' : '');
+}
+
 /** Conseil d'un constat (variante selon l'état de connaissance), ou undefined. */
 export function adviceText(f: Finding, t: T): string | undefined {
   const variant = typeof f.params?.variant === 'string' ? 'advice.' + f.ruleId + '.' + f.params.variant : '';
@@ -278,19 +288,30 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
       </div>
       {f.derogation ? (
         <div className="advice">
-          <strong>{t('status.derogation')} :</strong> {f.derogation.reason}
-          {f.derogation.reference ? ' (' + f.derogation.reference + ')' : ''}
+          <strong>
+            {t('status.derogation')}
+            {t('punct.colon')}
+          </strong>{' '}
+          {derogationText(f.derogation, t)}
           {/* Conseil propre au cas (ex. affichette d'avant 1981) : le conseil général, contraire à la dérogation, reste masqué */}
           {derogationAdvice && (
             <div>
-              <strong>{t('check.advice')} :</strong> {derogationAdvice}
+              <strong>
+                {t('check.advice')}
+                {t('punct.colon')}
+              </strong>{' '}
+              {derogationAdvice}
             </div>
           )}
         </div>
       ) : (
         (advice || (knowledgeHelp && knowledgeHelp !== 'knowledge.help.' + f.knowledge)) && (
           <div className="advice">
-            <strong>{t('check.advice')} :</strong> {advice ?? knowledgeHelp}
+            <strong>
+              {t('check.advice')}
+              {t('punct.colon')}
+            </strong>{' '}
+            {advice ?? knowledgeHelp}
           </div>
         )
       )}
@@ -370,7 +391,10 @@ export function CheckPanel() {
     <div className="page-panel">
       <p className="muted small">{t('check.disclaimer')}</p>
       <p>
-        <strong>{t('project.installationKind')} :</strong> {t('project.installationKind.' + (project.meta.installationKind ?? 'unknown'))}
+        <strong>
+          {t('project.installationKind')}
+          {t('punct.colon')}
+        </strong> {t('project.installationKind.' + (project.meta.installationKind ?? 'unknown'))}
         {edition && <> — {t('check.edition', { edition: edition.label[lang] ?? edition.label.en ?? edition.id })}</>}
       </p>
       {blocking > 0 && <div className="banner error">{t('check.blocking', { n: blocking })}</div>}
