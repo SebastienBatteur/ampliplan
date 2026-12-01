@@ -139,4 +139,5 @@ export const MUTANTS: Mutant[] = [
   { id: "affichette-conseil-masque", file: "src/ui/CheckPanel.tsx", find: "{derogationAdvice && (", replace: "{false && (", why: "le conseil propre au cas (affichette) doit rester visible sous une dérogation" },
   { id: "liaison-supp-texte-inconnu", file: "src/i18n/fr.ts", find: "'rule.R-BONDING-SUPP.measureNeeded'", replace: "'rule.R-BONDING-SUPP.measureNeededX'", why: "sans texte propre, le constat affiche « {state} » non remplacé" },
   { id: "e1-texte-gestionnaire", file: "src/rules/be/rgie.ts", find: "add('R-CABLE-NO-OVERCURRENT', nc, node.id, { variant: 'grid' }, { status: 'manualCheck' });", replace: "add('R-CABLE-NO-OVERCURRENT', nc, node.id, undefined, { status: 'manualCheck' });", why: "E1 : le texte dit quand la protection du gestionnaire de réseau suffit (5.3.5.5 j)" },
+  { id: "constat-separateur-decimal", file: "src/ui/CheckPanel.tsx", find: "p[k] = String(v).replace('.', dec);", replace: "p[k] = String(v);", why: "les nombres des constats suivent le séparateur décimal de la langue" },
 ];

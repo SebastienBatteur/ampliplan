@@ -35,6 +35,9 @@ export function paramsText(f: Finding, t: (k: string) => string): Record<string,
       .join(', ');
   if (typeof p.appliance === 'string') p.appliance = t('enum.applianceType.' + p.appliance);
   if (f.ruleId === 'R-BONDING-SUPP' && typeof p.state === 'string') p.state = t('bonding.supp.' + p.state);
+  // Séparateur décimal de la langue (« 0,5 mm² » en français, néerlandais, allemand ; « 0.5 » en anglais)
+  const dec = t('num.decimal');
+  for (const [k, v] of Object.entries(p)) if (typeof v === 'number' && !Number.isInteger(v) && dec.length === 1) p[k] = String(v).replace('.', dec);
   if (typeof p.reason === 'string') {
     const k = ['wetRoom', 'sockets', 'lighting'].includes(p.reason) ? 'reason.' + p.reason : 'enum.applianceType.' + p.reason;
     p.reason = t(k);

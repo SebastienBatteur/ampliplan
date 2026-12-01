@@ -867,6 +867,7 @@ export const nl: Partial<Dict> = {
   'status.warning': 'Waarschuwing',
   'status.recommendation': 'Aanbeveling',
   'status.derogation': 'Afwijking',
+  'num.decimal': ",",
   'rule.R-CABLE-NO-OVERCURRENT.grid': "Geen beveiliging tegen overstroom tussen de meter en deze leiding. De beveiliging van de netbeheerder beschermt ze enkel als het de eerste leiding na de kast is, tot het eerste aansluitpunt, met ongewijzigde aard, samenstelling en doorsnede (5.3.5.5 j): te controleren.",
   'advice.R-CABLE-NO-OVERCURRENT.grid': "Voldoet deze leiding niet aan die voorwaarden, plaats dan een automaat aan het begin van de kring.",
   'status.notApplicable': 'Niet van toepassing',

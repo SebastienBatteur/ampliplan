@@ -887,6 +887,7 @@ export const de: Partial<Dict> = {
   "status.warning": "Warnung",
   "status.recommendation": "Empfehlung",
   "status.derogation": "Abweichung",
+  "num.decimal": ",",
   "rule.R-CABLE-NO-OVERCURRENT.grid": "Kein Überstromschutz zwischen Zähler und dieser Leitung. Der Schutz des Netzbetreibers deckt sie nur, wenn es die erste Leitung nach dem Anschlusskasten ist, bis zum ersten Anschlusspunkt, mit unveränderter Art, Zusammensetzung und Querschnitt (5.3.5.5 j): zu prüfen.",
   "advice.R-CABLE-NO-OVERCURRENT.grid": "Erfüllt diese Leitung diese Bedingungen nicht, setzen Sie einen Leitungsschutzschalter an den Anfang des Stromkreises.",
   "status.notApplicable": "Nicht anwendbar",

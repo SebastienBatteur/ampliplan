@@ -867,6 +867,7 @@ export const en: Partial<Dict> = {
   'status.warning': 'Warning',
   'status.recommendation': 'Recommendation',
   'status.derogation': 'Derogation',
+  'num.decimal': ".",
   'rule.R-CABLE-NO-OVERCURRENT.grid': "No overcurrent protection between the meter and this wiring. The grid operator's protection covers it only if it is the first wiring after the cut-out box, up to the first connection point, with unchanged nature, composition and cross-section (5.3.5.5 j): to be checked.",
   'advice.R-CABLE-NO-OVERCURRENT.grid': "If this wiring does not meet these conditions, fit a circuit breaker at the head of the circuit.",
   'status.notApplicable': 'Not applicable',

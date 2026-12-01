@@ -12,6 +12,16 @@ import { circuit, node, project } from './rule-cases/fixtures';
 
 const t = (l: Lang) => (k: string, p?: Record<string, string | number>) => translate(l, k, p);
 
+describe('nombres des constats selon la langue', () => {
+  const f = () => checkProject(project(circuit('mcb', 6, 0.5, [node('pushButton')], 'Commande')).p).find((x) => x.ruleId === 'R-CABLE-MIN')!;
+  it('virgule en français, néerlandais et allemand ; point en anglais', () => {
+    for (const l of ['fr', 'nl', 'de'] as const) {
+      expect(ruleText(f(), t(l))).toMatch(/0,5 mm²/);
+      expect(ruleText(f(), t(l))).not.toMatch(/0\.5/);
+    }
+    expect(ruleText(f(), t('en'))).toMatch(/0\.5 mm²/);
+  });
+});
 
 
 describe('E1 : protection du gestionnaire de réseau (5.3.5.5 j)', () => {
