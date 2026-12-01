@@ -82,6 +82,30 @@ Chaque point est reproduit d'abord par un test (`test/rgie316.test.ts`). Textes 
 | Affichette de 8.2.1 point 3 | Corrigé (comportement) : partie d'avant 1981 de moins de 1,5 mm² admise par 8.2.1 point 5 → dérogation « à vérifier », affichette rappelée ; à 1,5 mm² et plus, inchangé |
 | R-RCD-TYPE-A, R-POLES-NO-NEUTRAL | Rien à changer : traitements liés aux questions 2 et 1 du dossier de validation externe |
 
+## Essai dans l'application (01/12/2026, branche `essai-app`)
+
+Essai réel dans le navigateur (serveur de développement, commit 17431cb), projets de test chargés dans l'application,
+textes relus dans le panneau Contrôle (français et néerlandais) et dans l'aperçu du dossier imprimé.
+
+Conformes à l'attendu : E1 (conception bloquante, relevé « informations insuffisantes », « Confirmer absent » →
+bloquant), E2, E4, E5 (exigence « à compléter »), E6, E8, E10, E13, et les textes 3.16 (prises, sensibilité, temps de
+déclenchement, borne, photovoltaïque).
+
+Défauts trouvés et corrigés (chacun reproduit d'abord par un test) :
+
+| Défaut | Correction |
+|---|---|
+| E3 : le constat affichait « {state} » non remplacé (liaison supplémentaire non renseignée) | Texte et conseil propres au cas, 4 langues ; test de garde sur tous les cas de règles et les 4 langues (`test/findingTexts.test.ts`) |
+| Affichette avant 1981 : rappel invisible (conseil masqué sous une dérogation, dossier imprimé sans conseil) | Texte du constat qui la mentionne (panneau et dossier) et conseil propre au cas affiché sous la dérogation (`test/affichetteDisplay.test.tsx`) |
+
+Remarques non corrigées (antérieures à ces branches) :
+
+- Les nombres des constats gardent le point décimal (« 0.5 mm² ») au lieu de la virgule en français, néerlandais et
+  allemand.
+- La ligne « Dérogation » reste en français dans les autres langues (« RGIE … point 5 » en néerlandais).
+- E1 : le texte de R-CABLE-NO-OVERCURRENT (« à vérifier ») ne dit pas que la protection du gestionnaire de réseau peut
+  suffire.
+
 ## 3. Détail des écarts
 
 ### E1 — Charge alimentée sans aucune protection : rien n'est signalé, l'exigence est « satisfaite »
