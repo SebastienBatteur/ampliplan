@@ -65,7 +65,22 @@ Choix de l'utilisateur : corriger les 10 écarts sûrs, chacun reproduit d'abord
 | E14 | Corrigé : citations de 3.1.2.1 a ajoutées au registre | 6485f03 |
 | E15 | Question 20 ; registre inchangé | — |
 
-Les 7 points de la section 3.16 (déjà connus des audits) ne sont pas traités ici.
+Les 7 points de la section 3.16 sont traités à part : voir « Suivi de la section 3.16 » ci-dessous.
+
+## Suivi de la section 3.16 (01/12/2026, branche `rgie-316`)
+
+Chaque point est reproduit d'abord par un test (`test/rgie316.test.ts`). Textes relus contre le Livre 1, dans les
+4 langues ; les citations entre guillemets ne sont reprises qu'en français.
+
+| Point | Suite |
+|---|---|
+| R-SOCKET-SECTION (conseil) | Corrigé : disjoncteur de 20 A ou fusible de 16 A au plus (tableau 4.11, p. 129 PDF) |
+| R-RCD-SENS-MISSING (conseil) | Corrigé : 300 mA au plus à l'origine ; 30 mA au plus pour prises, éclairage, salles de bain et douches, lave-linge, sèche-linge, lave-vaisselle (4.2.4.3 b, 5e alinéa) |
+| R-RCD-TRIP (texte) | Corrigé : « valeur de référence » des normes de produit, à confirmer, sans ordre de remplacer ; le constat restait déjà un avertissement non bloquant (question 13) |
+| R-EV-MANUAL (conseil) | Corrigé : différentiel individuel de 30 mA au plus par circuit dédié, et protection contre la composante continue selon les deux voies de 7.22.4.1 |
+| R-PV-MANUAL (texte et conseil) | Corrigé : mesures de 7.112.2 (documents de 9.1.2, repérage, panneaux d'avertissement, mise à la terre des cadres) ; déclaration au gestionnaire retirée (hors RGIE) |
+| Affichette de 8.2.1 point 3 | Corrigé (comportement) : partie d'avant 1981 de moins de 1,5 mm² admise par 8.2.1 point 5 → dérogation « à vérifier », affichette rappelée ; à 1,5 mm² et plus, inchangé |
+| R-RCD-TYPE-A, R-POLES-NO-NEUTRAL | Rien à changer : traitements liés aux questions 2 et 1 du dossier de validation externe |
 
 ## 3. Détail des écarts
 
