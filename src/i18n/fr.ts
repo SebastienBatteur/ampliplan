@@ -866,6 +866,8 @@ export const fr = {
   'status.warning': 'Avertissement',
   'status.recommendation': 'Recommandation',
   'status.derogation': 'Dérogation',
+  'rule.R-CABLE-NO-OVERCURRENT.grid': "Aucune protection contre les surintensités entre le compteur et cette canalisation. La protection du gestionnaire de réseau la protège seulement si c'est la première canalisation après le coffret, jusqu'au premier point de connexion, de nature, composition et section inchangées (5.3.5.5 j) : à vérifier.",
+  'advice.R-CABLE-NO-OVERCURRENT.grid': "Si cette canalisation ne remplit pas ces conditions, placez un disjoncteur en tête du circuit.",
   'status.notApplicable': 'Non applicable',
   'status.insufficientData': 'Informations insuffisantes',
   'status.manualCheck': 'Vérification manuelle nécessaire',

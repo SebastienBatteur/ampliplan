@@ -570,7 +570,7 @@ function checkRgie(project: Project): Finding[] {
       // suffire (4.4.2.2 a, 2e alinéa) → à vérifier. Différentiel d'origine (4.2.4.3 b) : pas d'exception → absent en
       // conception, inconnu dans un relevé (ADR-0007), sauf déclaration.
       if (!anyProtection && isStart && feedsLoads && !dcSide) {
-        add('R-CABLE-NO-OVERCURRENT', nc, node.id, undefined, { status: 'manualCheck' });
+        add('R-CABLE-NO-OVERCURRENT', nc, node.id, { variant: 'grid' }, { status: 'manualCheck' });
         addPresence('R-RCD-MAIN', presence(false, surveyStatement(project, 'rcd'), partContext(project, belgium, [...ancestors, node]).isNew), 'rcd', node.id);
       }
     }
