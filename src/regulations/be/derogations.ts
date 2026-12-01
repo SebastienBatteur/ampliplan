@@ -52,7 +52,7 @@ export const DEROGATIONS: Derogation[] = [
     page: '274',
     rules: ['R-CABLE-MIN', 'R-SOCKET-SECTION'],
     regimes: ['pre1981'],
-    condition: 'section d’au moins 1 mm² ; 1 mm² protégé par un fusible de 6 A au plus ou un disjoncteur de 10 A au plus',
+    condition: 'section d’au moins 1 mm² ; 1 mm² protégé par un fusible de 6 A au plus ou un disjoncteur de 10 A au plus ; circuit de moins de 1,5 mm² signalé par une affichette sur la porte du tableau (8.2.1, point 3)',
   },
   {
     id: 'D-8.2.2-5-section',

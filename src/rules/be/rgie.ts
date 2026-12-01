@@ -283,6 +283,18 @@ function derogationExtra(ruleId: string, regime: Regime, met: boolean | undefine
   return { status: 'derogation', derogation };
 }
 
+/**
+ * Partie d'avant 1981, section de moins de 1,5 mm² admise par 8.2.1 point 5 : le circuit est signalé par une affichette
+ * sur la porte du tableau (8.2.1 point 3). Le modèle ne la connaît pas → dérogation « à vérifier », affichette rappelée.
+ */
+function withSign1981(extra: Extra | undefined, regime: Regime, section: number, params: Record<string, string | number>) {
+  if (regime !== 'pre1981' || !extra?.derogation || section >= SECTION_MIN_NO_SOCKET.value) return { extra, params };
+  return {
+    extra: { ...extra, status: 'manualCheck' as const, derogation: { ...extra.derogation, reference: extra.derogation.reference + ' ; 8.2.1, point 3' } },
+    params: { ...params, variant: 'sign1981' },
+  };
+}
+
 /** Charges de puissance (hors commande, signalisation) : un circuit qui n'en a pas peut être un circuit de commande. */
 const POWER_LOADS = new Set(['socket', 'light', 'appliance', 'motor', 'solarPanel', 'inverter', 'battery', 'domotic']);
 
@@ -527,7 +539,8 @@ function checkRgie(project: Project): Finding[] {
             const before1986 = sinceDate(project, chain, DATES.value.oldSection1986);
             const noSocket = !circuitContent(node).some((c) => c.kind === 'socket') && !node.children.some((c) => c.kind === 'socket');
             const metOld = section < 0.75 || !noSocket || before1986 === 'yes' ? false : undefined;
-            add('R-CABLE-MIN', nc, node.id, { section }, derogationExtra('R-CABLE-MIN', regime, regime === 'old' ? metOld : met));
+            const s = withSign1981(derogationExtra('R-CABLE-MIN', regime, regime === 'old' ? metOld : met), regime, section, { section });
+            add('R-CABLE-MIN', nc, node.id, s.params, s.extra);
           }
         }
         const max = prot ? maxProtectionFor(section, String(prot.props.device)) : undefined;
@@ -641,7 +654,9 @@ function checkRgie(project: Project): Finding[] {
         const r0 = n(circuit.props.ratedCurrent);
         const dev = String(circuit.props.device ?? '');
         const met = minSection >= 1.5 ? true : minSection >= 1 ? (r0 === undefined ? undefined : r0 <= (dev === 'fuse' ? 6 : 10)) : false;
-        add('R-SOCKET-SECTION', nc, circuit.id, { section: minSection }, derogationExtra('R-SOCKET-SECTION', regimeOf(project, [...ancestors, circuit]), met));
+        const regime = regimeOf(project, [...ancestors, circuit]);
+        const s = withSign1981(derogationExtra('R-SOCKET-SECTION', regime, met), regime, minSection, { section: minSection });
+        add('R-SOCKET-SECTION', nc, circuit.id, s.params, s.extra);
       }
     }
 

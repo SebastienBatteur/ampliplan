@@ -343,11 +343,11 @@ describe('Audit des 47 règles (2026) : dérogations réelles, terre > 30 Ω, c�
     expect(findings(p, 'R-DEDICATED-CIRCUIT')[0]).toMatchObject({ status: 'derogation', blocking: false });
   });
 
-  it('section de 1 mm² d’avant 1981 : dérogation si protégée par 10 A au plus ; non conforme à 16 A ; 0,75 mm² non conforme', () => {
+  it('section de 1 mm² d’avant 1981 : dérogation (affichette à vérifier, 8.2.1 point 3) si protégée par 10 A au plus ; non conforme à 16 A ; 0,75 mm² non conforme', () => {
     const light = () => [createNode('switch', { switchType: 'single' }, [createNode('light')])];
     const a = project(circuit('mcb', 10, 1, light()));
     old(a.p);
-    expect(findings(a.p, 'R-CABLE-MIN')[0]).toMatchObject({ status: 'derogation' });
+    expect(findings(a.p, 'R-CABLE-MIN')[0]).toMatchObject({ status: 'manualCheck', derogation: { reference: '8.2.1, point 5 ; 8.2.1, point 3' } });
     const b = project(circuit('mcb', 16, 1, light()));
     old(b.p);
     expect(findings(b.p, 'R-CABLE-MIN')[0]).toMatchObject({ status: 'nonCompliant' });

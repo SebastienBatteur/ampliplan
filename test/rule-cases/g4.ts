@@ -213,16 +213,16 @@ export const CASES: RuleCase[] = [
   {
     rule: 'R-CABLE-MIN',
     kind: 'exception',
-    title: 'partie d’avant 1981 : 1 mm² sous disjoncteur 10 A → dérogation 8.2.1 point 5',
+    title: 'partie d’avant 1981 : 1 mm² sous disjoncteur 10 A → dérogation 8.2.1 point 5, affichette de 8.2.1 point 3 à vérifier',
     build: () => old('1975', circuit('mcb', 10, 1, [light()])),
-    expect: { status: 'derogation', blocking: false },
+    expect: { status: 'manualCheck', blocking: false },
   },
   {
     rule: 'R-CABLE-MIN',
     kind: 'exception',
-    title: 'partie d’avant 1981 : 1 mm² sous fusible 6 A → dérogation 8.2.1 point 5',
+    title: 'partie d’avant 1981 : 1 mm² sous fusible 6 A → dérogation 8.2.1 point 5, affichette de 8.2.1 point 3 à vérifier',
     build: () => old('1975', circuit('fuse', 6, 1, [light()])),
-    expect: { status: 'derogation', blocking: false },
+    expect: { status: 'manualCheck', blocking: false },
   },
   {
     rule: 'R-CABLE-MIN',
@@ -896,9 +896,9 @@ export const CASES: RuleCase[] = [
   {
     rule: 'R-SOCKET-SECTION',
     kind: 'exception',
-    title: 'partie d’avant 1981 : prises en 1 mm² sous 10 A → dérogation 8.2.1 point 5',
+    title: 'partie d’avant 1981 : prises en 1 mm² sous 10 A → dérogation 8.2.1 point 5, affichette de 8.2.1 point 3 à vérifier',
     build: () => old('1975', circuit('mcb', 10, 1)),
-    expect: { status: 'derogation', blocking: false },
+    expect: { status: 'manualCheck', blocking: false },
   },
   {
     rule: 'R-SOCKET-SECTION',
