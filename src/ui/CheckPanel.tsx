@@ -214,6 +214,8 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
   // Pour une canalisation, on nomme le circuit qui l'alimente.
   const circuit = node?.kind === 'cable' ? [...ancestors(project.roots, node.id)].reverse().find((a) => a.kind === 'protection') : undefined;
   const advice = adviceText(f, t);
+  const variantKey = typeof f.params?.variant === 'string' ? 'advice.' + f.ruleId + '.' + f.params.variant : '';
+  const derogationAdvice = variantKey && t(variantKey) !== variantKey ? t(variantKey) : undefined;
   const knowledge = knowledgeText(f, t);
   const knowledgeHelp = f.knowledge ? t('knowledge.help.' + f.knowledge) : '';
   const pageOf = node ? project.plan.pages.findIndex((pg) => pg.symbols.some((s) => s.nodeId === node.id)) : -1;
@@ -275,6 +277,12 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
         <div className="advice">
           <strong>{t('status.derogation')} :</strong> {f.derogation.reason}
           {f.derogation.reference ? ' (' + f.derogation.reference + ')' : ''}
+          {/* Conseil propre au cas (ex. affichette d'avant 1981) : le conseil général, contraire à la dérogation, reste masqué */}
+          {derogationAdvice && (
+            <div>
+              <strong>{t('check.advice')} :</strong> {derogationAdvice}
+            </div>
+          )}
         </div>
       ) : (
         (advice || (knowledgeHelp && knowledgeHelp !== 'knowledge.help.' + f.knowledge)) && (

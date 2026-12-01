@@ -136,5 +136,6 @@ export const MUTANTS: Mutant[] = [
   { id: "e10-borne-avant-2022", file: "src/rules/be/rgie.ts", find: "  if (!whens.length || whens.every((w) => w === 'no')) return 'no';", replace: "  if (!whens.length) return 'no';", why: "borne d'avant le 1/11/2022 : 7.22 non applicable" },
   { id: "affichette-1981-seuil", file: "src/rules/be/rgie.ts", find: "section >= SECTION_MIN_NO_SOCKET.value) return { extra, params };", replace: "section > SECTION_MIN_NO_SOCKET.value) return { extra, params };", why: "8.2.1 point 3 : l'affichette vise un circuit de moins de 1,5 mm², pas un circuit de 1,5 mm²" },
   { id: "affichette-1981-statut", file: "src/rules/be/rgie.ts", find: "extra: { ...extra, status: 'manualCheck' as const,", replace: "extra: { ...extra, status: 'derogation' as const,", why: "affichette non modélisée : la dérogation reste à vérifier" },
+  { id: "affichette-conseil-masque", file: "src/ui/CheckPanel.tsx", find: "{derogationAdvice && (", replace: "{false && (", why: "le conseil propre au cas (affichette) doit rester visible sous une dérogation" },
   { id: "liaison-supp-texte-inconnu", file: "src/i18n/fr.ts", find: "'rule.R-BONDING-SUPP.measureNeeded'", replace: "'rule.R-BONDING-SUPP.measureNeededX'", why: "sans texte propre, le constat affiche « {state} » non remplacé" },
 ];
