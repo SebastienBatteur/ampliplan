@@ -224,3 +224,16 @@ describe('H — partie neuve dans une installation ancienne (trouvé par les sc�
     expect(checkProject(b.p).find((f) => f.ruleId === 'R-RCD30' && f.nodeId === c.id)?.blocking ?? false).toBe(false);
   });
 });
+
+describe('B — texte du cas « nombre de socles inconnu »', () => {
+  it('le constat dit que le nombre de socles manque, dans les 4 langues', async () => {
+    const { ruleText, adviceText } = await import('../src/ui/CheckPanel');
+    const { translate } = await import('../src/i18n');
+    const props: ElNode['props'] = { earth: true, childSafety: true, inBoard: true };
+    const c = circuit('mcb', 6, 0.75, [node('socket', props)], 'Prise tableau');
+    delete c.children[0].children[0].props.count;
+    const f = findings(project(c).p, 'R-CABLE-MIN').find((x) => x.nodeId === c.children[0].id)!;
+    expect(ruleText(f, (k, p) => translate('fr', k, p))).toMatch(/nombre de socles non renseigné/);
+    for (const l of ['nl', 'en', 'de'] as const) expect(adviceText(f, (k) => translate(l, k))).toMatch(/0[,.]75 mm²/);
+  });
+});
