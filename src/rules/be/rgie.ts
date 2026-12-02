@@ -134,6 +134,9 @@ function sinceDate(project: Project, chain: ElNode[], date: string): 'yes' | 'no
     if (v) return v;
     if (x.props.rgie2023 === 'before' && date >= RCD30_2023) return 'no';
     if (x.props.rgie2023 === 'after' && date <= RCD30_2023) return 'yes';
+    // Partie déclarée neuve sans date propre : travaux d'aujourd'hui, après toutes les dates du Livre 1 (audit de
+    // clôture RGIE, H) — jamais la date du projet ancien qui l'entoure.
+    if (x.props.installationKind === 'new') return 'yes';
   }
   const v = onOrAfter(project.meta.installationDate, date);
   if (v) return v;
@@ -164,6 +167,42 @@ function overflowingRcd30(project: Project, infos: ReturnType<typeof collect> = 
     out.push({ rcd, ancestors, count: counted.length, when });
   }
   return out;
+}
+
+/**
+ * Photovoltaïque hors du chapitre 7.112 (« ≤ 10 kVA », 7.112.1) : seulement si CHAQUE onduleur photovoltaïque (DC → AC ;
+ * le chargeur AC → DC d'une batterie et le convertisseur DC → DC ne comptent pas) a une puissance AC connue au-delà
+ * de 10 kVA — hors champ dans les deux lectures du seuil (somme ou par onduleur, dossier de validation, question 17).
+ * Puissance inconnue, ou somme > 10 kVA d'onduleurs ≤ 10 kVA : le rappel reste (lecture prudente). La puissance
+ * crête DC des panneaux n'est jamais comparée au seuil. Le modèle saisit des W : à cos φ = 1, W = VA (limite documentée).
+ */
+export function pvOutOfScope(project: Project): boolean {
+  const inverters = collect(project.roots).filter((i) => i.node.kind === 'inverter' && (i.node.props.inverterType ?? 'dcAc') === 'dcAc');
+  return inverters.length > 0 && inverters.every((i) => (n(i.node.props.power) ?? 0) > PV_7112_MAX.value);
+}
+
+/**
+ * Tableau 5.1 : canalisation d'un circuit intégré au tableau qui alimente UN socle simple, et rien d'autre. `yes` :
+ * établi (un seul socle, « intégré au tableau », nombre = 1, aucune autre charge) ; `unknown` : nombre de socles non
+ * renseigné ou invalide ; `no` : sinon (socle double ou plus, autre charge, section < 0,75 mm²).
+ */
+function boardSocketException(fed: ElNode[], section: number): 'yes' | 'unknown' | 'no' {
+  const sockets = fed.filter((c) => c.kind === 'socket');
+  if (section < 0.75 || sockets.length !== 1 || sockets[0].props.inBoard !== true) return 'no';
+  if (fed.some((c) => c !== sockets[0] && POWER_LOADS.has(c.kind))) return 'no';
+  const count = n(sockets[0].props.count);
+  if (count === undefined || !Number.isInteger(count) || count < 1) return 'unknown';
+  return count === 1 ? 'yes' : 'no';
+}
+
+/**
+ * Différentiel de sensibilité inconnue (ou illisible) qui protège plus de 8 circuits : il peut être un 30 mA soumis
+ * à la limite de 4.2.4.3 b (audit de clôture, G).
+ */
+export function unknownSensitivityOverflow(project: Project): boolean {
+  return collect(project.roots).some(
+    ({ node }) => isRcd(node) && n(node.props.residualCurrent) === undefined && collect(node.children).filter((i) => isCircuit(i.node)).length > CIRCUITS_PER_RCD30_MAX.value,
+  );
 }
 
 /** Un 30 mA de plus de 8 circuits dont la date ne dit pas si la règle de 2023 s'applique (relecture RGIE, E4). */
@@ -198,6 +237,11 @@ export const DEDICATED_POWER_W = DEDICATED_POWER.value;
  * `ifPowerKnown` : autre appareil fixe de puissance inconnue (à vérifier) ; `no` : puissance connue < 2 600 W.
  */
 function dedicatedNeed(ap: ElNode): 'yes' | 'ifPowerKnown' | 'no' {
+  // Moteur (machine à poste fixe) : circuit dédié au-delà de 2 600 W ; puissance inconnue → à vérifier (audit de clôture, G)
+  if (ap.kind === 'motor') {
+    const w = n(ap.props.power);
+    return w === undefined ? 'ifPowerKnown' : w >= DEDICATED_POWER_W ? 'yes' : 'no';
+  }
   const type = String(ap.props.applianceType);
   if (DEDICATED_CIRCUIT_APPLIANCES.has(type) || FIXED_HEATING.has(type)) return 'yes';
   const w = n(ap.props.power);
@@ -522,9 +566,10 @@ function checkRgie(project: Project): Finding[] {
         // Tableau 5.1 : 0,75 mm² admis pour un circuit intégré dans un tableau qui alimente un socle simple (même
         // exception que R-SOCKET-SECTION ; relecture RGIE, E6).
         const fed = [...new Set([...circuitContent(node), ...node.children])];
-        const fedSockets = fed.filter((c) => c.kind === 'socket');
-        const boardSocket = fedSockets.length === 1 && fedSockets[0].props.inBoard === true && n(fedSockets[0].props.count) !== 2 && section >= 0.75;
-        if (section < SECTION_MIN_NO_SOCKET.value && !boardSocket) {
+        const boardSocket = boardSocketException(fed, section);
+        // Exception possible mais non établie (nombre de socles inconnu) : à vérifier, jamais accordée en silence.
+        if (section < SECTION_MIN_NO_SOCKET.value && boardSocket === 'unknown') add('R-CABLE-MIN', nc, node.id, { section, variant: 'boardSocket' }, { status: 'manualCheck', knowledge: 'unknown' });
+        else if (section < SECTION_MIN_NO_SOCKET.value && boardSocket === 'no') {
           const chain = [...ancestors, node];
           const powerLoads = fed.some((c) => POWER_LOADS.has(c.kind));
           // Tableau 5.1 : 0,5 mm² admis pour les circuits de commande, contrôle, signalisation et mesure ; sans charge de
@@ -648,8 +693,10 @@ function checkRgie(project: Project): Finding[] {
     if (sockets.length) {
       const minSection = Math.min(...cables.map((c) => n(c.props.section) ?? Infinity));
       // Tableau 5.1 : 0,75 mm² admis pour un circuit intégré dans un tableau qui alimente un socle simple.
-      const boardSocket = sockets.length === 1 && sockets[0].props.inBoard === true && n(sockets[0].props.count) !== 2 && minSection >= 0.75;
-      if (Number.isFinite(minSection) && minSection < SECTION_MIN_GENERAL.value && !boardSocket) {
+      const boardSocket = Number.isFinite(minSection) ? boardSocketException(content, minSection) : 'no';
+      if (Number.isFinite(minSection) && minSection < SECTION_MIN_GENERAL.value && boardSocket === 'unknown')
+        add('R-SOCKET-SECTION', nc, circuit.id, { section: minSection, variant: 'boardSocket' }, { status: 'manualCheck', knowledge: 'unknown' });
+      else if (Number.isFinite(minSection) && minSection < SECTION_MIN_GENERAL.value && boardSocket === 'no') {
         // 8.2.1 point 5 : au moins 1 mm² (1 mm² : fusible ≤ 6 A ou disjoncteur ≤ 10 A).
         const r0 = n(circuit.props.ratedCurrent);
         const dev = String(circuit.props.device ?? '');
@@ -662,9 +709,9 @@ function checkRgie(project: Project): Finding[] {
 
     // Appareils devant avoir un circuit spécialisé
     // 5.2.1.2 : « chaque appareil ou machine […] à poste fixe » ≥ 2 600 W : les moteurs de puissance connue aussi.
-    const appliances = content.filter((c) => c.kind === 'appliance' || (c.kind === 'motor' && (n(c.props.power) ?? 0) >= DEDICATED_POWER_W));
+    const appliances = content.filter((c) => c.kind === 'appliance' || c.kind === 'motor');
     for (const ap of appliances) {
-      const type = String(ap.props.applianceType);
+      const type = ap.kind === 'motor' ? 'motor' : String(ap.props.applianceType);
       const need = dedicatedNeed(ap);
       if (need === 'no') continue;
       // L'appareil et la prise qui l'alimente comptent pour un seul point ; les appareils d'un chauffage électrique
@@ -730,8 +777,7 @@ function checkRgie(project: Project): Finding[] {
 
   // Photovoltaïque : panneaux ou onduleur DC → AC (un redresseur/onduleur AC ↔ DC seul est celui d'une batterie)
   const pv = infos.find((i) => i.node.kind === 'solarPanel' || (i.node.kind === 'inverter' && (i.node.props.inverterType ?? 'dcAc') === 'dcAc'));
-  const pvPower = Math.max(0, ...infos.filter((i) => i.node.kind === 'inverter').map((i) => n(i.node.props.power) ?? 0));
-  if (pv && !(pvPower > PV_7112_MAX.value)) add('R-PV-MANUAL', 'info', pv.node.id);
+  if (pv && !pvOutOfScope(project)) add('R-PV-MANUAL', 'info', pv.node.id);
 
   // Équipements confirmés présents mais non dessinés : le schéma est incomplet (exigence documentaire).
   for (const fact of notDrawn) add('R-DOC-NOT-DRAWN', nc, undefined, { fact }, { fact });

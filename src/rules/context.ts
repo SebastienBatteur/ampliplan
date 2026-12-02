@@ -106,6 +106,9 @@ export function partContext(project: Project, pack: RulePack, chain: ElNode[]): 
     }
     if (kind === undefined && (n.props.installationKind === 'new' || n.props.installationKind === 'existing')) kind = n.props.installationKind;
   }
+  // Partie déclarée neuve sans date propre : travaux d'aujourd'hui, édition en vigueur — jamais l'édition déduite de la
+  // date du projet (extension neuve d'une maison ancienne ; audit de clôture RGIE, H).
+  if (edition === undefined && kind === 'new' && cur) edition = cur.id;
   if (edition === undefined) {
     edition = editionOf(editions, meta.installationDate)?.id;
     if (edition !== undefined) dated = true;

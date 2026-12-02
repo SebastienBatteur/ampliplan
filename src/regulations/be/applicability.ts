@@ -7,13 +7,18 @@
 import type { ElNode, Project } from '../../model/types';
 import { circuitContent, isCircuit, isRcd, walk } from '../../model/tree';
 import type { ApplicabilityCheck } from '../evaluate';
-import { evChargerScope, undatedRcd30Overflow, undatedSocketsWithoutShutters } from '../../rules/be/rgie';
+import { evChargerScope, pvOutOfScope, undatedRcd30Overflow, undatedSocketsWithoutShutters, unknownSensitivityOverflow } from '../../rules/be/rgie';
 
 const nodes = (p: Project): ElNode[] => [...walk(p.roots)].map((w) => w.node);
 const kinds = (p: Project, ...k: string[]) => nodes(p).filter((x) => k.includes(x.kind));
 const has = (p: Project, ...k: string[]) => kinds(p, ...k).length > 0;
 const filled = (v: unknown) => v !== undefined && v !== null && String(v).trim() !== '';
 const yes = (b: boolean): 'yes' | 'no' => (b ? 'yes' : 'no');
+/** Valeur numérique lisible (une sensibilité « abc » n'est pas connue). */
+const num = (v: unknown): number | undefined => {
+  const x = typeof v === 'number' ? v : parseFloat(String(v ?? ''));
+  return Number.isFinite(x) ? x : undefined;
+};
 const circuits = (p: Project) => nodes(p).filter(isCircuit);
 const rcds = (p: Project) => nodes(p).filter(isRcd);
 const protections = (p: Project) => kinds(p, 'protection');
@@ -45,13 +50,15 @@ export const CHECKS: Record<string, ApplicabilityCheck> = {
   'BE-WETROOM-HINT': { applies: (p) => yes(circuits(p).length > 0), hasData: () => true },
   // Bornes toutes d'avant le 1/11/2022 : chapitre 7.22 non applicable (7.22.1 ; relecture RGIE, E10)
   'BE-EV-CHARGER': { applies: (p) => evChargerScope(p), hasData: () => true },
-  'BE-PV': { applies: (p) => yes(has(p, 'solarPanel') || kinds(p, 'inverter').some((i) => (i.props.inverterType ?? 'dcAc') === 'dcAc')), hasData: () => true },
+  // Hors champ (7.112.1, ≤ 10 kVA) seulement si chaque onduleur photovoltaïque dépasse 10 kVA (audit de clôture, A)
+  'BE-PV': { applies: (p) => yes((has(p, 'solarPanel') || kinds(p, 'inverter').some((i) => (i.props.inverterType ?? 'dcAc') === 'dcAc')) && !pvOutOfScope(p)), hasData: () => true },
   'BE-RCD-ORIGIN': { applies: (p) => yes(circuits(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)) },
   'BE-RCD-HIGH-SENSITIVITY': { applies: (p) => yes(circuits(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.residualCurrent)) },
   // Sensibilité inconnue : peut-être un 30 mA ; date inconnue d'un 30 mA de plus de 8 circuits : données insuffisantes (relecture RGIE, E4)
   'BE-RCD-HIGH-SENS-MAX-CIRCUITS': {
-    applies: (p) => (rcds(p).some((r) => Number(r.props.residualCurrent) > 0 && Number(r.props.residualCurrent) <= 30) ? 'yes' : rcds(p).some((r) => !filled(r.props.residualCurrent)) ? 'unknown' : 'no'),
-    hasData: (p) => !undatedRcd30Overflow(p),
+    applies: (p) => (rcds(p).some((r) => (num(r.props.residualCurrent) ?? 0) > 0 && (num(r.props.residualCurrent) ?? Infinity) <= 30) ? 'yes' : rcds(p).some((r) => num(r.props.residualCurrent) === undefined) ? 'unknown' : 'no'),
+    // Différentiel de sensibilité inconnue à plus de 8 circuits, à côté d'un 30 mA connu : données insuffisantes (audit de clôture, G)
+    hasData: (p) => !undatedRcd30Overflow(p) && !unknownSensitivityOverflow(p),
   },
   'BE-RCD-TYPE-A': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.rcdType)) },
   'BE-RCD-HEAD-RATING': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => filled(r.props.ratedCurrent)) },
