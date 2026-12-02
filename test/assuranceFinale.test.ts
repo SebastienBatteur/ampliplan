@@ -237,3 +237,13 @@ describe('B — texte du cas « nombre de socles inconnu »', () => {
     for (const l of ['nl', 'en', 'de'] as const) expect(adviceText(f, (k) => translate(l, k))).toMatch(/0[,.]75 mm²/);
   });
 });
+
+describe('Liaison supplémentaire : tout le lieu (7.1.4.4), pas seulement les volumes', () => {
+  it('le conseil vise le lieu contenant une baignoire ou une douche ; les volumes 0 à 3 ne servent qu’à la dérogation', async () => {
+    const { translate } = await import('../src/i18n');
+    const s = translate('fr', 'advice.R-BONDING-SUPP');
+    expect(s).toMatch(/du lieu contenant une baignoire ou une douche \(7\.1\.4\.4\)/);
+    expect(s.indexOf('volumes 0 à 3')).toBeGreaterThan(s.indexOf('dérogation'));
+    expect(translate('fr', 'advice.R-BONDING-SUPP.measureNeeded')).not.toMatch(/volumes/);
+  });
+});
