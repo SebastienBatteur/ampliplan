@@ -2,6 +2,16 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : pièces, équipement type et raccordement dans l'unifilaire (2026-12-02)
+
+- Outil « Pièce » : clic dans une zone fermée par des murs (contour intérieur trouvé automatiquement), ou contour
+  tracé point par point pour un espace ouvert ; nom, type, local avec baignoire ou douche, surface. Nouveau champ
+  facultatif `rooms` des pages du plan (anciens fichiers inchangés).
+- « Équiper la pièce » suit le vrai contour (pièce en L) ; prises doubles selon le périmètre.
+- Raccordement proposé pour chaque élément, à relire avant d'ajouter : circuits dédiés (5.2.1.2), 8 socles au plus par
+  circuit (5.3.5.2 b), 30 mA et 8 circuits par 30 mA (4.2.4.3 b). Nouveau circuit : section minimale et calibre du
+  tableau 4.11 seulement ; le reste est à compléter. Installation existante : rien de raccordé par défaut.
+
 ### Moteur réglementaire : corrections issues de l'audit, contre-audit et validation externe (2026-11-27)
 
 - Contre-audit indépendant des articles : 213 affirmations citant le RGIE relues contre la section citée (167
