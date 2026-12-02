@@ -10,27 +10,15 @@
  */
 import { interpretLabel } from '../assist/labels';
 import { createNode, uid } from '../model/tree';
-import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt } from '../model/types';
+import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, RoomType } from '../model/types';
 import { FURNITURE, type FurnitureKind } from './furniture';
 import { orientSymbols } from './geometry';
+import { centroid, clockwise, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
 
-/** Types de pièce reconnus (noms affichés de src/assist/labels.ts). */
-export type RoomType =
-  | 'bedroom'
-  | 'living'
-  | 'dining'
-  | 'kitchen'
-  | 'bathroom'
-  | 'wc'
-  | 'hall'
-  | 'stairs'
-  | 'laundry'
-  | 'office'
-  | 'garage'
-  | 'storage'
-  | 'workshop'
-  | 'veranda'
-  | 'outdoor';
+export type { RoomType } from '../model/types';
+
+/** Types de pièce, dans l'ordre des listes de choix. */
+export const ROOM_TYPE_LIST: RoomType[] = ['living', 'dining', 'kitchen', 'bedroom', 'bathroom', 'wc', 'hall', 'stairs', 'laundry', 'office', 'garage', 'storage', 'workshop', 'veranda', 'outdoor'];
 
 const ROOM_TYPES: Record<string, RoomType> = {
   Chambre: 'bedroom',
@@ -184,75 +172,138 @@ export function roomBounds(page: PlanPage, p: Pt): Bounds {
   return { x0: p.x - r(-1, 0), x1: p.x + r(1, 0), y0: p.y - r(0, -1), y1: p.y + r(0, 1) };
 }
 
-const inside = (b: Bounds, p: Pt, m = 0) => p.x >= b.x0 - m && p.x <= b.x1 + m && p.y >= b.y0 - m && p.y <= b.y1 + m;
-const clampIn = (b: Bounds, p: Pt, m: number): Pt => ({
-  x: Math.min(Math.max(p.x, b.x0 + m), b.x1 - m),
-  y: Math.min(Math.max(p.y, b.y0 + m), b.y1 - m),
-});
 const mid = (a: Pt, b: Pt): Pt => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
 
-type Side = 'top' | 'bottom' | 'left' | 'right';
-const SIDES: Side[] = ['top', 'right', 'bottom', 'left'];
-
-/** Côté du rectangle le plus proche d'un point. */
-function sideOf(b: Bounds, p: Pt): Side {
-  const d: [Side, number][] = [
-    ['top', Math.abs(p.y - b.y0)],
-    ['bottom', Math.abs(p.y - b.y1)],
-    ['left', Math.abs(p.x - b.x0)],
-    ['right', Math.abs(p.x - b.x1)],
-  ];
-  return d.sort((a, c) => a[1] - c[1])[0][0];
+/**
+ * Contour de la pièce (polygone dans le sens horaire à l'écran) et ses côtés : un côté = un bord du polygone, avec
+ * sa direction et sa normale vers l'intérieur. Pour un rectangle : haut, droite, bas, gauche.
+ */
+class Shape {
+  readonly poly: Pt[];
+  readonly n: number;
+  readonly center: Pt;
+  constructor(poly: Pt[]) {
+    this.poly = clockwise(poly);
+    this.n = this.poly.length;
+    const c = centroid(this.poly);
+    // Pièce en L : le centre de gravité peut tomber dehors
+    this.center = this.contains(c, 300) ? c : this.clampIn(c, 600);
+  }
+  edge(i: number) {
+    const a = this.poly[((i % this.n) + this.n) % this.n];
+    const b = this.poly[(((i + 1) % this.n) + this.n) % this.n];
+    const len = dist(a, b) || 1;
+    const u = { x: (b.x - a.x) / len, y: (b.y - a.y) / len };
+    return { a, b, len, u, nIn: { x: -u.y, y: u.x } };
+  }
+  len(i: number) {
+    return this.edge(i).len;
+  }
+  /** Point du côté `i`, à la position relative `f` (0..1), décalé de `m` vers l'intérieur. */
+  onSide(i: number, f: number, m: number): Pt {
+    const e = this.edge(i);
+    return { x: e.a.x + e.u.x * e.len * f + e.nIn.x * m, y: e.a.y + e.u.y * e.len * f + e.nIn.y * m };
+  }
+  /** Dans la pièce, ou à moins de `m` de son contour. */
+  inside(p: Pt, m = 0) {
+    return pointInPolygon(p, this.poly) || nearestEdge(p, this.poly).d <= m;
+  }
+  /** Dans la pièce et à au moins `m` du contour. */
+  contains(p: Pt, m: number) {
+    return pointInPolygon(p, this.poly) && nearestEdge(p, this.poly).d >= m - 0.5;
+  }
+  /** Point ramené dans la pièce, à au moins `m` du contour. */
+  clampIn(p: Pt, m: number): Pt {
+    let q = p;
+    for (let k = 0; k < 4 && !this.contains(q, m); k++) {
+      const e = nearestEdge(q, this.poly);
+      const nIn = this.edge(e.index).nIn;
+      q = { x: e.q.x + nIn.x * m, y: e.q.y + nIn.y * m };
+    }
+    return q;
+  }
+  /** Côté le plus proche d'un point. */
+  sideOf(p: Pt) {
+    return nearestEdge(p, this.poly).index;
+  }
+  /** Distance d'un côté au côté qui lui fait face (vers l'intérieur, depuis son milieu). */
+  depth(i: number) {
+    const e = this.edge(i);
+    const o = { x: (e.a.x + e.b.x) / 2 + e.nIn.x, y: (e.a.y + e.b.y) / 2 + e.nIn.y };
+    let best = Infinity;
+    for (let j = 0; j < this.n; j++) {
+      if (j === i) continue;
+      const f = this.edge(j);
+      const ex = f.b.x - f.a.x;
+      const ey = f.b.y - f.a.y;
+      const den = e.nIn.x * ey - e.nIn.y * ex;
+      if (Math.abs(den) < 1e-9) continue;
+      const t = ((f.a.x - o.x) * ey - (f.a.y - o.y) * ex) / den;
+      const s = ((f.a.x - o.x) * e.nIn.y - (f.a.y - o.y) * e.nIn.x) / den;
+      if (t > 0 && s >= -0.001 && s <= 1.001) best = Math.min(best, t + 1);
+    }
+    return Number.isFinite(best) ? best : 0;
+  }
+  /** Côté qui fait face au côté `i` (normale opposée, le plus long). */
+  opposite(i: number) {
+    const ni = this.edge(i).nIn;
+    let best = -1;
+    for (let j = 0; j < this.n; j++) {
+      const nj = this.edge(j).nIn;
+      if (j !== i && ni.x * nj.x + ni.y * nj.y < -0.7 && (best < 0 || this.len(j) > this.len(best))) best = j;
+    }
+    return best >= 0 ? best : (i + Math.floor(this.n / 2)) % this.n;
+  }
+  /** Côté du haut (le plus haut à l'écran) : mur principal par défaut, sans porte. */
+  top() {
+    let best = 0;
+    for (let i = 1; i < this.n; i++) if (mid(this.edge(i).a, this.edge(i).b).y < mid(this.edge(best).a, this.edge(best).b).y - 0.5) best = i;
+    return best;
+  }
+  /** Rotation d'un meuble dont le dos (−y local) est contre le côté `i`. */
+  backAngle(i: number) {
+    const nIn = this.edge(i).nIn;
+    const a = Math.round((Math.atan2(-nIn.x, nIn.y) * 180) / Math.PI);
+    return ((a % 360) + 360) % 360;
+  }
+  /** Angle du côté `i` (0 ou 90 pour un rectangle). */
+  alongAngle(i: number) {
+    const u = this.edge(i).u;
+    const a = Math.round((Math.atan2(u.y, u.x) * 180) / Math.PI);
+    return ((a % 180) + 180) % 180;
+  }
 }
-const opposite: Record<Side, Side> = { top: 'bottom', bottom: 'top', left: 'right', right: 'left' };
 
-/** Portes de la pièce, la plus proche du nom d'abord. */
-function roomDoors(page: PlanPage, b: Bounds, p: Pt) {
+/** Portes de la pièce, la plus proche du point donné d'abord. */
+function roomDoors(page: PlanPage, sh: Shape, p: Pt) {
   return page.openings
-    .filter((o) => DOORS.has(o.kind) && inside(b, mid(o.a, o.b), (o.width ?? 300) + 150))
+    .filter((o) => DOORS.has(o.kind) && sh.inside(mid(o.a, o.b), (o.width ?? 300) + 150))
     .sort((o, q) => dist(mid(o.a, o.b), p) - dist(mid(q.a, q.b), p));
 }
 
 /** Interrupteur près d'une porte, côté poignée (opposé à la charnière), à l'intérieur de la pièce. */
-function besideDoor(b: Bounds, o: PlanPage['openings'][number]): Pt {
+function besideDoor(sh: Shape, o: PlanPage['openings'][number]): Pt {
   const hinge = o.mirrored ? o.b : o.a;
   const latch = o.mirrored ? o.a : o.b;
   const len = dist(hinge, latch) || 1;
   const u = { x: (latch.x - hinge.x) / len, y: (latch.y - hinge.y) / len };
-  return clampIn(b, { x: latch.x + u.x * 250, y: latch.y + u.y * 250 }, 150);
+  return sh.clampIn({ x: latch.x + u.x * 250, y: latch.y + u.y * 250 }, 150);
 }
-
-/** Point du côté `s`, à la position relative `f` (0..1), décalé de `m` vers l'intérieur. */
-function onSide(b: Bounds, s: Side, f: number, m: number): Pt {
-  switch (s) {
-    case 'top':
-      return { x: b.x0 + (b.x1 - b.x0) * f, y: b.y0 + m };
-    case 'bottom':
-      return { x: b.x1 - (b.x1 - b.x0) * f, y: b.y1 - m };
-    case 'left':
-      return { x: b.x0 + m, y: b.y1 - (b.y1 - b.y0) * f };
-    default:
-      return { x: b.x1 - m, y: b.y0 + (b.y1 - b.y0) * f };
-  }
-}
-const sideLen = (b: Bounds, s: Side) => (s === 'top' || s === 'bottom' ? b.x1 - b.x0 : b.y1 - b.y0);
-/** Rotation d'un meuble dont le dos (−y local) est contre le côté `s`. */
-const backAngle: Record<Side, number> = { top: 0, right: 90, bottom: 180, left: 270 };
 
 // ————— Mobilier —————
 
-function placeFurniture(type: RoomType, b: Bounds, main: Side): Furniture[] {
+function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
   const kinds = ROOM_FURNITURE[type] ?? [];
   const out: Furniture[] = [];
-  const L = sideLen(b, main);
-  const depth = sideLen(b, main === 'top' || main === 'bottom' ? 'left' : 'top');
-  const put = (k: FurnitureKind, s: Side, f: number, extra = 0) => {
+  const L = sh.len(main);
+  const depth = sh.depth(main);
+  const put = (k: FurnitureKind, s: number, f: number, extra = 0) => {
     const { w, h } = FURNITURE[k];
-    const p = onSide(b, s, f, h / 2 + 20 + extra);
-    out.push({ id: uid(), kind: k, center: { x: Math.round(p.x), y: Math.round(p.y) }, w, h, angle: backAngle[s] });
+    const p = sh.onSide(s, f, h / 2 + 20 + extra);
+    out.push({ id: uid(), kind: k, center: { x: Math.round(p.x), y: Math.round(p.y) }, w, h, angle: sh.backAngle(s) });
   };
-  const fits = (k: FurnitureKind, s: Side) => FURNITURE[k].w + 200 <= sideLen(b, s) && FURNITURE[k].h + 400 <= sideLen(b, s === 'top' || s === 'bottom' ? 'left' : 'top');
+  const fits = (k: FurnitureKind, s: number) => FURNITURE[k].w + 200 <= sh.len(s) && FURNITURE[k].h + 400 <= sh.depth(s);
   if (type === 'kitchen' || type === 'bathroom' || type === 'laundry') {
     // Rangée contre le mur principal, depuis un angle
     let x = 40;
@@ -270,20 +321,21 @@ function placeFurniture(type: RoomType, b: Bounds, main: Side): Furniture[] {
       continue;
     }
     if (k === 'tvUnit') {
-      if (fits(k, opposite[main])) put(k, opposite[main], 0.5);
+      const o = sh.opposite(main);
+      if (fits(k, o)) put(k, o, 0.5);
       continue;
     }
     if (k === 'diningTable') {
       if (FURNITURE[k].w + 1200 <= L && FURNITURE[k].h + 1200 <= depth) {
-        const c = { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 };
-        out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w: FURNITURE[k].w, h: FURNITURE[k].h, angle: main === 'top' || main === 'bottom' ? 0 : 90 });
+        const c = sh.center;
+        out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w: FURNITURE[k].w, h: FURNITURE[k].h, angle: sh.alongAngle(main) });
       }
       continue;
     }
     if (k === 'wardrobe') {
       // Armoire sur un mur latéral, côté du mur principal
-      const side = SIDES[(SIDES.indexOf(main) + 1) % 4];
-      if (fits(k, side)) put(k, side, 0.12 + FURNITURE[k].w / 2 / sideLen(b, side));
+      const side = (main + 1) % sh.n;
+      if (fits(k, side)) put(k, side, 0.12 + FURNITURE[k].w / 2 / sh.len(side));
       continue;
     }
     if (fits(k, main)) put(k, main, 0.5);
@@ -298,6 +350,8 @@ export interface EquipOptions {
   items?: string[];
   /** Ajouter le mobilier type. */
   furniture?: boolean;
+  /** Éléments créés comme parties relevées (installation existante). */
+  survey?: boolean;
 }
 
 export interface EquipResult {
@@ -305,6 +359,18 @@ export interface EquipResult {
   /** Nombre de points ajoutés et de meubles posés. */
   points: number;
   furniture: number;
+  /** Éléments ajoutés (non raccordés), par élément du kit. */
+  added: { key: string; nodes: ElNode[] }[];
+}
+
+/** Pièce à équiper : nom (emplacement des éléments), type, contour. */
+export interface RoomInput {
+  name: string;
+  type: RoomType;
+  polygon: Pt[];
+  /** Point de repère (nom de la pièce) : la porte la plus proche est la porte principale. */
+  anchor?: Pt;
+  wetRoom?: 'yes' | 'no';
 }
 
 /** Éléments du kit d'un nom de pièce (vide si la pièce n'est pas reconnue). */
@@ -313,22 +379,51 @@ export function kitFor(text: string): KitItem[] {
   return type ? ROOM_KITS[type] : [];
 }
 
+/** Prises doubles le long des murs : une par 3 m de mur environ, au moins le nombre du kit, au plus 8. */
+const WALL_SOCKET_EVERY = 3000;
+
+/** Kit d'une pièce de contour connu : nombre de prises doubles le long des murs selon le périmètre. */
+export function kitForRoom(type: RoomType, polygon: Pt[]): KitItem[] {
+  const per = polygon.length >= 3 ? perimeter(polygon) : 0;
+  return ROOM_KITS[type].map((it) =>
+    it.key === 'socketDouble' ? { ...it, qty: Math.min(8, Math.max(it.qty, Math.round(per / WALL_SOCKET_EVERY))) } : it,
+  );
+}
+
+/** Pièce désignée par le texte `labelIndex` : rectangle intérieur autour du texte (ancien mode, sans contour). */
+export function labelRoom(page: PlanPage, labelIndex: number): RoomInput | null {
+  const label = page.labels[labelIndex];
+  const type = label ? roomTypeOf(label.text) : null;
+  if (!label || !type) return null;
+  return { name: label.text.trim(), type, polygon: rectPolygon(roomBounds(page, label.pos)), anchor: label.pos };
+}
+
 /** Ajoute à la page l'équipement type de la pièce nommée par le texte `labelIndex`. */
 export function equipRoom(project: Project, pageIndex: number, labelIndex: number, opts: EquipOptions = {}): EquipResult {
   const page = project.plan.pages[pageIndex];
-  const label = page?.labels[labelIndex];
-  const type = label ? roomTypeOf(label.text) : null;
-  if (!page || !label || !type) return { project, points: 0, furniture: 0 };
-  const room = label.text.trim();
-  const b = roomBounds(page, label.pos);
-  const center = { x: (b.x0 + b.x1) / 2, y: (b.y0 + b.y1) / 2 };
-  const doors = roomDoors(page, b, label.pos);
-  const doorSide = doors.length ? sideOf(b, mid(doors[0].a, doors[0].b)) : null;
-  const main = doorSide ? opposite[doorSide] : 'top';
+  const room = page ? labelRoom(page, labelIndex) : null;
+  if (!room) return { project, points: 0, furniture: 0, added: [] };
+  return equipRoomShape(project, pageIndex, room, opts);
+}
+
+const WET_KINDS = new Set<NodeKind>(['socket', 'switch', 'light', 'appliance']);
+
+/** Ajoute à la page l'équipement type d'une pièce de contour connu. Les éléments ajoutés sont non raccordés. */
+export function equipRoomShape(project: Project, pageIndex: number, room: RoomInput, opts: EquipOptions = {}): EquipResult {
+  const page = project.plan.pages[pageIndex];
+  if (!page || room.polygon.length < 3) return { project, points: 0, furniture: 0, added: [] };
+  const type = room.type;
+  const name = room.name.trim();
+  const sh = new Shape(room.polygon);
+  const center = sh.center;
+  const anchor = room.anchor ?? center;
+  const doors = roomDoors(page, sh, anchor);
+  const doorSide = doors.length ? sh.sideOf(mid(doors[0].a, doors[0].b)) : null;
+  const main = doorSide !== null ? sh.opposite(doorSide) : sh.top();
 
   // Mobilier : nouveau, ou déjà présent dans la pièce (lit, plan de travail, lavabo servent de repères)
-  const newFurniture = opts.furniture ? placeFurniture(type, b, main) : [];
-  const allFurniture = [...(page.furniture ?? []).filter((f) => inside(b, f.center)), ...newFurniture];
+  const newFurniture = opts.furniture ? placeFurniture(type, sh, main) : [];
+  const allFurniture = [...(page.furniture ?? []).filter((f) => sh.inside(f.center)), ...newFurniture];
   const find = (...kinds: string[]) => allFurniture.find((f) => kinds.includes(f.kind));
 
   // Positions déjà prises (points existants de la page + ceux qu'on ajoute)
@@ -345,17 +440,17 @@ export function equipRoom(project: Project, pageIndex: number, labelIndex: numbe
   const wallQueue: Pt[] = [];
   const wallSlot = (n: number): Pt => {
     if (!wallQueue.length) {
-      const per = SIDES.map((s) => sideLen(b, s));
+      const per = Array.from({ length: sh.n }, (_, i) => sh.len(i));
       const total = per.reduce((a, c) => a + c, 0);
-      const start = doorSide ? SIDES.indexOf(doorSide) : 0;
+      const start = doorSide ?? 0;
       const steps = Math.max(8, n * 3);
       for (let i = 0; i < steps; i++) {
         let d = ((i + 0.5) / steps) * total;
-        for (let k = 0; k < 4; k++) {
-          const s = SIDES[(start + k) % 4];
-          const len = per[(start + k) % 4];
+        for (let k = 0; k < sh.n; k++) {
+          const s = (start + k) % sh.n;
+          const len = per[s];
           if (d <= len) {
-            wallQueue.push(onSide(b, s, d / len, 120));
+            wallQueue.push(sh.clampIn(sh.onSide(s, d / len, 120), 120));
             break;
           }
           d -= len;
@@ -366,7 +461,7 @@ export function equipRoom(project: Project, pageIndex: number, labelIndex: numbe
       wallQueue.splice(0, wallQueue.length, ...spread);
     }
     const i = wallQueue.findIndex((p) => free(p) && avoidDoors(p));
-    return i >= 0 ? wallQueue.splice(i, 1)[0] : clampIn(b, { x: center.x + taken.length * 100, y: b.y0 + 120 }, 120);
+    return i >= 0 ? wallQueue.splice(i, 1)[0] : sh.clampIn({ x: center.x + taken.length * 100, y: center.y }, 120);
   };
 
   const bed = find('bedDouble', 'bedSingle');
@@ -380,14 +475,14 @@ export function equipRoom(project: Project, pageIndex: number, labelIndex: numbe
         x: bed.center.x + back.x * (bed.h / 2 - 100) + ux.x * sgn * (bed.w / 2 + 250),
         y: bed.center.y + back.y * (bed.h / 2 - 100) + ux.y * sgn * (bed.w / 2 + 250),
       };
-      bedsides.push(clampIn(b, p, 120));
+      bedsides.push(sh.clampIn(p, 120));
     }
   }
   const counterRow = allFurniture.filter((f) => ['counter', 'sink', 'hob'].includes(f.kind));
   const counterSlots: Pt[] = counterRow.map((f) => {
     const rad = (f.angle * Math.PI) / 180;
     const back = { x: Math.sin(rad), y: -Math.cos(rad) };
-    return clampIn(b, { x: f.center.x + back.x * (f.h / 2 - 80), y: f.center.y + back.y * (f.h / 2 - 80) }, 100);
+    return sh.clampIn({ x: f.center.x + back.x * (f.h / 2 - 80), y: f.center.y + back.y * (f.h / 2 - 80) }, 100);
   });
   // Cuisinière et hotte : de part et d'autre de la taque
   const hob = find('hob');
@@ -397,7 +492,7 @@ export function equipRoom(project: Project, pageIndex: number, labelIndex: numbe
     const ux = { x: Math.cos(rad), y: Math.sin(rad) };
     const back = { x: Math.sin(rad), y: -Math.cos(rad) };
     for (const sgn of [-1, 1])
-      hobSlots.push(clampIn(b, { x: hob.center.x + back.x * (hob.h / 2 - 80) + ux.x * sgn * (hob.w / 2), y: hob.center.y + back.y * (hob.h / 2 - 80) + ux.y * sgn * (hob.w / 2) }, 100));
+      hobSlots.push(sh.clampIn({ x: hob.center.x + back.x * (hob.h / 2 - 80) + ux.x * sgn * (hob.w / 2), y: hob.center.y + back.y * (hob.h / 2 - 80) + ux.y * sgn * (hob.w / 2) }, 100));
   }
   const basin = find('washbasin', 'doubleWashbasin');
   const mirrorSlots: Pt[] = [];
@@ -406,27 +501,27 @@ export function equipRoom(project: Project, pageIndex: number, labelIndex: numbe
     const ux = { x: Math.cos(rad), y: Math.sin(rad) };
     const back = { x: Math.sin(rad), y: -Math.cos(rad) };
     const base = { x: basin.center.x + back.x * (basin.h / 2 - 60), y: basin.center.y + back.y * (basin.h / 2 - 60) };
-    mirrorSlots.push(clampIn(b, base, 100), clampIn(b, { x: base.x + ux.x * (basin.w / 2 + 200), y: base.y + ux.y * (basin.w / 2 + 200) }, 100));
+    mirrorSlots.push(sh.clampIn(base, 100), sh.clampIn({ x: base.x + ux.x * (basin.w / 2 + 200), y: base.y + ux.y * (basin.w / 2 + 200) }, 100));
   }
   let lights = 0;
   let firstSwitch: Pt | null = null;
   const slotPos = (slot: Slot): Pt => {
     switch (slot) {
       case 'center': {
-        const p = { x: center.x + lights * 600, y: center.y };
+        const p = sh.clampIn({ x: center.x + lights * 600, y: center.y }, 300);
         lights++;
         return p;
       }
       case 'door': {
-        const p = doors.length ? besideDoor(b, doors[0]) : onSide(b, main === 'top' ? 'bottom' : opposite[main], 0.1, 120);
+        const p = doors.length ? besideDoor(sh, doors[0]) : sh.clampIn(sh.onSide(sh.opposite(main), 0.1, 120), 120);
         firstSwitch = p;
         return free(p) ? p : wallSlot(1);
       }
       case 'door2': {
-        if (doors[1]) return besideDoor(b, doors[1]);
-        const f: Pt = firstSwitch ?? { x: b.x0, y: b.y0 };
+        if (doors[1]) return besideDoor(sh, doors[1]);
+        const f: Pt = firstSwitch ?? sh.poly[0];
         // Mur opposé, à la même hauteur relative
-        return clampIn(b, { x: b.x0 + b.x1 - f.x, y: b.y0 + b.y1 - f.y }, 150);
+        return sh.clampIn({ x: 2 * center.x - f.x, y: 2 * center.y - f.y }, 150);
       }
       case 'bedside':
         return bedsides.find(free) ?? wallSlot(1);
@@ -441,19 +536,26 @@ export function equipRoom(project: Project, pageIndex: number, labelIndex: numbe
     }
   };
 
-  const chosen = ROOM_KITS[type].filter((it) => !opts.items || opts.items.includes(it.key));
-  const roots: ElNode[] = [];
+  const chosen = kitForRoom(type, room.polygon).filter((it) => !opts.items || opts.items.includes(it.key));
+  const added: EquipResult['added'] = [];
   const symbols: PlanPage['symbols'] = [];
   const build = (s: Spec): ElNode => {
-    const n = createNode(s.kind, s.props ?? {});
-    n.location = room;
+    const props = { ...(s.props ?? {}) };
+    if (room.wetRoom && WET_KINDS.has(s.kind)) props.wetRoom = room.wetRoom;
+    const n = createNode(s.kind, props, { survey: opts.survey });
+    n.location = name;
     const pos = take(slotPos(s.slot));
     // Luminaire au plafond : pas tourné vers un mur ; le reste (prises, interrupteurs, appliques) l'est
     symbols.push({ nodeId: n.id, pos, rotation: 0, autoRotate: s.slot !== 'center' });
     n.children = (s.children ?? []).map(build);
     return n;
   };
-  for (const it of chosen) for (let i = 0; i < it.qty; i++) roots.push(build(it.spec));
+  for (const it of chosen) {
+    const nodes: ElNode[] = [];
+    for (let i = 0; i < it.qty; i++) nodes.push(build(it.spec));
+    added.push({ key: it.key, nodes });
+  }
+  const roots = added.flatMap((a) => a.nodes);
 
   const pages = project.plan.pages.map((pg, i) =>
     i !== pageIndex ? pg : orientSymbols({ ...pg, symbols: [...pg.symbols, ...symbols], furniture: [...(pg.furniture ?? []), ...newFurniture] }),
@@ -462,6 +564,7 @@ export function equipRoom(project: Project, pageIndex: number, labelIndex: numbe
     project: { ...project, loose: [...project.loose, ...roots], plan: { ...project.plan, pages } },
     points: symbols.length,
     furniture: newFurniture.length,
+    added,
   };
 }
 

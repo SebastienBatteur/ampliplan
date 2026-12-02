@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProject } from '../src/model/tree';
 import type { ElNode, PlanPage, Project } from '../src/model/types';
-import { equipRoom, kitFor, pointsInRoom, roomBounds, roomTypeOf } from '../src/plan/roomKit';
+import { equipRoom, equipRoomShape, kitFor, kitForRoom, pointsInRoom, roomBounds, roomTypeOf } from '../src/plan/roomKit';
+import { detectRoom, pointInPolygon, rectPolygon } from '../src/plan/roomZone';
 
 /** Pièce de 4 × 3 m (murs de 200 mm), porte en bas à gauche, nom au centre. */
 function room(name: string): Project {
@@ -125,5 +126,40 @@ describe('équiper la pièce', () => {
     expect(pointsInRoom(p, 'Chambre')).toBe(0);
     // Pièce non reconnue : rien ne change
     expect(equipRoom(room('Toto'), 0, 0).points).toBe(0);
+  });
+
+  it('pièce en L détectée : tous les points et meubles dans le contour, salon équipé selon le périmètre', () => {
+    const p = emptyProject();
+    const T = 200;
+    const pts = [{ x: 0, y: 0 }, { x: 7000, y: 0 }, { x: 7000, y: 3000 }, { x: 3500, y: 3000 }, { x: 3500, y: 6000 }, { x: 0, y: 6000 }];
+    const page: PlanPage = {
+      ...p.plan.pages[0],
+      walls: pts.map((a, i) => ({ a, b: pts[(i + 1) % pts.length], thickness: T })),
+      openings: [{ kind: 'door', a: { x: 800, y: 6000 }, b: { x: 1700, y: 6000 }, width: T }],
+    };
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [page] } };
+    const poly = detectRoom(page, { x: 1500, y: 1500 })!;
+    expect(poly).toHaveLength(6);
+    const kit = kitForRoom('living', poly);
+    expect(kit.find((k) => k.key === 'socketDouble')!.qty).toBe(8); // 25 m de murs : 8 (plafond)
+    expect(kitForRoom('living', rectPolygon({ x0: 0, y0: 0, x1: 3000, y1: 3000 })).find((k) => k.key === 'socketDouble')!.qty).toBe(4);
+    const r = equipRoomShape(proj, 0, { name: 'Séjour', type: 'living', polygon: poly }, { furniture: true });
+    const pg = r.project.plan.pages[0];
+    for (const s of pg.symbols) expect(pointInPolygon(s.pos, poly), JSON.stringify(s.pos)).toBe(true);
+    for (const f of pg.furniture ?? []) expect(pointInPolygon(f.center, poly), f.kind).toBe(true);
+    // Le luminaire n'est pas dans le coin rentrant (centre de gravité ramené dans la pièce)
+    const light = all(r.project.loose).find((n) => n.kind === 'light')!;
+    expect(pointInPolygon(pg.symbols.find((s) => s.nodeId === light.id)!.pos, poly)).toBe(true);
+    expect(r.added.map((a) => a.key)).toEqual(['lightSwitch', 'socketDouble', 'other.tvOutlet', 'other.dataOutlet']);
+    expect(r.added[1].nodes).toHaveLength(8);
+  });
+
+  it('local humide déclaré sur la pièce : repris sur les éléments ajoutés', () => {
+    const p = room('Buanderie');
+    const poly = rectPolygon({ x0: 100, y0: 100, x1: 3900, y1: 2900 });
+    const r = equipRoomShape(p, 0, { name: 'Buanderie', type: 'laundry', polygon: poly, wetRoom: 'yes' });
+    expect(all(r.project.loose).every((n) => n.props.wetRoom === 'yes')).toBe(true);
+    const sdb = equipRoomShape(p, 0, { name: 'SDB', type: 'bathroom', polygon: poly, wetRoom: 'no' });
+    expect(all(sdb.project.loose).some((n) => n.props.wetRoom === 'yes')).toBe(false);
   });
 });
