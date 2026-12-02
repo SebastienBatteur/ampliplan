@@ -160,4 +160,7 @@ export const MUTANTS: Mutant[] = [
   { id: "af-partie-neuve-edition", file: "src/rules/context.ts", find: "if (edition === undefined && kind === 'new' && cur) edition = cur.id;", replace: "", why: "H : partie neuve sans date propre → édition en vigueur" },
   { id: "af-partie-neuve-date", file: "src/rules/be/rgie.ts", find: "if (x.props.installationKind === 'new') return 'yes';", replace: "", why: "H : partie neuve sans date propre → après le 1/6/2023" },
   { id: "af-correction-applicabilite", file: "src/assist/corrections.ts", find: "return after.some((r) => r.outcome === 'notSatisfied' && was.get(r.id) !== 'notSatisfied');", replace: "return false;", why: "F : exigence qui devient non satisfaite après correction" },
+  { id: "texte-officiel-langue", file: "src/regulations/be/source.ts", find: "const tr = lang === 'nl' || lang === 'de' ? RGIE_L1_V07.translations?.[lang] : undefined;", replace: "const tr = undefined;", why: "lien vers le texte officiel de la langue choisie" },
+  { id: "texte-officiel-ancien", file: "src/regulations/be/source.ts", find: "older: t.version !== RGIE_L1_V07.version", replace: "older: false", why: "traduction plus ancienne signalée" },
+  { id: "liaison-supp-lieu", file: "src/i18n/fr.ts", find: "du lieu contenant une baignoire ou une douche (7.1.4.4). Une dérogation", replace: "des volumes 0 à 3 (7.1.4.4). Une dérogation", why: "7.1.4.4 vise tout le lieu" },
 ];
