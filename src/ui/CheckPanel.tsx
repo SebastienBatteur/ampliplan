@@ -33,7 +33,8 @@ export function paramsText(f: Finding, t: (k: string) => string): Record<string,
       .split(', ')
       .map((k) => (k === '@parent' ? t('assist.prop.parent') : k === '@node' ? t('knowledge.node') : t('prop.' + k)))
       .join(', ');
-  if (typeof p.appliance === 'string') p.appliance = t('enum.applianceType.' + p.appliance);
+  // Un moteur n'est pas un type d'appareil (élément à part) : son nom vient de « kind.motor »
+  if (typeof p.appliance === 'string') p.appliance = t(p.appliance === 'motor' ? 'kind.motor' : 'enum.applianceType.' + p.appliance);
   if (f.ruleId === 'R-BONDING-SUPP' && typeof p.state === 'string') p.state = t('bonding.supp.' + p.state);
   // Séparateur décimal de la langue (« 0,5 mm² » en français, néerlandais, allemand ; « 0.5 » en anglais)
   const dec = t('num.decimal');
