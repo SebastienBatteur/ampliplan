@@ -1,0 +1,81 @@
+import { describe, expect, it } from 'vitest';
+import { emptyProject } from '../src/model/tree';
+import type { PlanPage, Pt } from '../src/model/types';
+import { centroid, clockwise, detectRoom, nearestEdge, pointInPolygon, polygonArea, rectPolygon } from '../src/plan/roomZone';
+
+const T = 200;
+const wall = (a: Pt, b: Pt) => ({ a, b, thickness: T });
+const pageWith = (walls: PlanPage['walls'], openings: PlanPage['openings'] = []): PlanPage => ({ ...emptyProject().plan.pages[0], walls, openings });
+/** Murs fermés suivant les sommets donnés (axes des murs). */
+const loop = (pts: Pt[]) => pts.map((p, i) => wall(p, pts[(i + 1) % pts.length]));
+const near = (poly: Pt[], p: Pt, tol = 60) => poly.some((q) => Math.abs(q.x - p.x) <= tol && Math.abs(q.y - p.y) <= tol);
+
+describe('détection d’une pièce fermée par des murs', () => {
+  it('rectangle : contour à la face intérieure des murs, porte comprise', () => {
+    const page = pageWith(
+      loop([{ x: 0, y: 0 }, { x: 4000, y: 0 }, { x: 4000, y: 3000 }, { x: 0, y: 3000 }]),
+      [{ kind: 'door', a: { x: 300, y: 3000 }, b: { x: 1200, y: 3000 }, width: T }],
+    );
+    const poly = detectRoom(page, { x: 2000, y: 1500 })!;
+    expect(poly).not.toBeNull();
+    expect(poly).toHaveLength(4);
+    for (const c of [{ x: 100, y: 100 }, { x: 3900, y: 100 }, { x: 3900, y: 2900 }, { x: 100, y: 2900 }]) expect(near(poly, c)).toBe(true);
+    expect(polygonArea(poly)).toBeGreaterThan(0); // sens horaire à l'écran
+    expect(polygonArea(poly) / 1e6).toBeCloseTo(3.8 * 2.8, 0);
+  });
+
+  it('pièce en L : six sommets', () => {
+    const page = pageWith(loop([{ x: 0, y: 0 }, { x: 6000, y: 0 }, { x: 6000, y: 2000 }, { x: 3000, y: 2000 }, { x: 3000, y: 5000 }, { x: 0, y: 5000 }]));
+    const poly = detectRoom(page, { x: 1000, y: 4000 })!;
+    expect(poly).toHaveLength(6);
+    expect(near(poly, { x: 2900, y: 1900 }) || near(poly, { x: 2900, y: 2100 })).toBe(true);
+    expect(pointInPolygon({ x: 5000, y: 1000 }, poly)).toBe(true);
+    expect(pointInPolygon({ x: 5000, y: 4000 }, poly)).toBe(false);
+  });
+
+  it('deux pièces séparées par une cloison : seule celle du clic', () => {
+    const page = pageWith([...loop([{ x: 0, y: 0 }, { x: 8000, y: 0 }, { x: 8000, y: 4000 }, { x: 0, y: 4000 }]), wall({ x: 4000, y: 0 }, { x: 4000, y: 4000 })]);
+    const right = detectRoom(page, { x: 6000, y: 2000 })!;
+    expect(near(right, { x: 4100, y: 100 })).toBe(true);
+    expect(pointInPolygon({ x: 2000, y: 2000 }, right)).toBe(false);
+  });
+
+  it('petit jour à une jonction (80 mm) : pièce quand même fermée', () => {
+    const page = pageWith([
+      wall({ x: 0, y: 0 }, { x: 4000, y: 0 }),
+      wall({ x: 4000, y: 0 }, { x: 4000, y: 3000 }),
+      wall({ x: 4000, y: 3000 }, { x: 0, y: 3000 }),
+      wall({ x: 0, y: 3000 }, { x: 0, y: 280 + T / 2 }), // 80 mm de jour avec le mur du haut
+    ]);
+    expect(detectRoom(page, { x: 2000, y: 1500 })).not.toBeNull();
+  });
+
+  it('zone ouverte, clic dans un mur, hors du dessin ou page sans mur : rien', () => {
+    const open = pageWith([wall({ x: 0, y: 0 }, { x: 4000, y: 0 }), wall({ x: 4000, y: 0 }, { x: 4000, y: 3000 }), wall({ x: 0, y: 0 }, { x: 0, y: 3000 })]);
+    expect(detectRoom(open, { x: 2000, y: 1500 })).toBeNull();
+    const closed = pageWith(loop([{ x: 0, y: 0 }, { x: 4000, y: 0 }, { x: 4000, y: 3000 }, { x: 0, y: 3000 }]));
+    expect(detectRoom(closed, { x: 0, y: 1500 })).toBeNull();
+    expect(detectRoom(closed, { x: 9000, y: 9000 })).toBeNull();
+    expect(detectRoom(pageWith([]), { x: 0, y: 0 })).toBeNull();
+  });
+
+  it('escalier : n’arrête pas le remplissage', () => {
+    const page = pageWith(loop([{ x: 0, y: 0 }, { x: 4000, y: 0 }, { x: 4000, y: 3000 }, { x: 0, y: 3000 }]), [
+      { kind: 'stairs', a: { x: 2000, y: 100 }, b: { x: 2000, y: 2900 }, width: 900 },
+    ]);
+    const poly = detectRoom(page, { x: 500, y: 1500 })!;
+    expect(pointInPolygon({ x: 3500, y: 1500 }, poly)).toBe(true);
+  });
+});
+
+describe('polygones', () => {
+  it('surface, centre, sens, bord le plus proche', () => {
+    const r = rectPolygon({ x0: 0, y0: 0, x1: 4000, y1: 2000 });
+    expect(polygonArea(r)).toBe(8e6);
+    expect(centroid(r)).toEqual({ x: 2000, y: 1000 });
+    expect(clockwise([...r].reverse())).toEqual(r);
+    const e = nearestEdge({ x: 3900, y: 1000 }, r);
+    expect(e.index).toBe(1);
+    expect(e.d).toBeCloseTo(100);
+  });
+});
