@@ -483,7 +483,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     const okKo = (ok: boolean | undefined) => (ok === undefined ? '—' : ok ? t('meas.ok') : t('meas.ko'));
     const rows: [string, string, string, string][] = [
       [t('project.earthResistance'), m.earthResistanceOhm !== undefined ? `${m.earthResistanceOhm} Ω` : '—', t('meas.earthRequirement', { max: EARTH_MAX.value, extra: EARTH_EXTRA_MEASURES_ABOVE.value }), m.earthResistanceOhm === undefined ? '—' : okKo(m.earthResistanceOhm < EARTH_MAX.value)],
-      [t('project.insulation'), m.insulationMOhm !== undefined ? `${m.insulationMOhm} MΩ` : '—', `≥ ${String(INSULATION_MIN.value).replace('.', ',')} MΩ`, m.insulationMOhm === undefined ? '—' : okKo(m.insulationMOhm >= INSULATION_MIN.value)],
+      [t('project.insulation'), m.insulationMOhm !== undefined ? `${m.insulationMOhm} MΩ` : '—', `≥ ${String(INSULATION_MIN.value).replace('.', t('num.decimal'))} MΩ`, m.insulationMOhm === undefined ? '—' : okKo(m.insulationMOhm >= INSULATION_MIN.value)],
       [t('project.bonding'), '', '', okKo(m.bondingOk)],
     ];
     const covered = (r: ElNode) => {

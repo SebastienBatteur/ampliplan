@@ -68,7 +68,7 @@ export const DEROGATIONS: Derogation[] = [
     page: '276',
     rules: ['R-BONDING'],
     regimes: ['pre1981'],
-    condition: 'absence de liaison équipotentielle principale dans une partie d’avant le 1/10/1981, aux conditions du point 13',
+    condition: 'absence de liaison équipotentielle principale admise dans une partie d’avant le 1/10/1981 (8.2.1, point 13 : aucune autre condition)',
   },
 ];
 

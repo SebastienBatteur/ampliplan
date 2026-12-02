@@ -79,9 +79,9 @@
 <table>
   <thead><tr><th>Valeur mesurée</th><th>Ce qu’affiche Voltaplan</th></tr></thead>
   <tbody>
-    <tr><td>30 Ω ou moins</td><td>Conforme (exigence affichée sur la page « Mesures et essais » : ≤ 30 Ω).</td></tr>
-    <tr><td>Plus de 30 Ω, jusqu’à 100 Ω</td><td>Avertissement : mesures complémentaires exigées. Au moins <strong>deux</strong> différentiels 30 mA pour les circuits qui doivent en avoir un, chacun avec <strong>16 prises au plus</strong> (un appareil fixe, ou un groupe d’appareils fixes sous une même commande, compte comme une prise) ; et, pour les circuits raccordés directement derrière le différentiel général (appareils fixes…), un différentiel de <strong>100 mA au plus</strong> par circuit ou groupe de circuits (RGIE, 4.2.4.3 b).</td></tr>
-    <tr><td>Plus de 100 Ω</td><td>Non-conformité : pour une installation domestique, le RGIE exige une résistance de dispersion inférieure à 100 Ω. Il faut améliorer la prise de terre avant le contrôle.</td></tr>
+    <tr><td>30 Ω ou moins</td><td>Conforme, sans mesure complémentaire (la page « Mesures et essais » affiche l’exigence « &lt; 100 Ω, au-delà de 30 Ω : mesures complémentaires »).</td></tr>
+    <tr><td>Plus de 30 Ω, moins de 100 Ω</td><td>Mesures complémentaires exigées ; Voltaplan vérifie celles qui sont dessinées et signale ce qui manque (non-conformité pour une installation commencée depuis le 1<sup>er</sup> juin 2023, point à vérifier avant). Au moins <strong>deux</strong> différentiels 30 mA pour les circuits qui doivent en avoir un, chacun avec <strong>16 prises au plus</strong> (un appareil fixe, ou un groupe d’appareils fixes sous une même commande, compte comme une prise) ; et, pour les circuits raccordés directement derrière le différentiel général (appareils fixes…), un différentiel de <strong>100 mA au plus</strong> par circuit ou groupe de circuits (RGIE, 4.2.4.3 b).</td></tr>
+    <tr><td>100 Ω ou plus</td><td>Non-conformité : pour une installation domestique, le RGIE exige une résistance de dispersion inférieure à 100 Ω. Il faut améliorer la prise de terre avant le contrôle.</td></tr>
   </tbody>
 </table>
 <figure class="illu">
@@ -97,7 +97,7 @@
     <text class="m" x="40" y="110" text-anchor="middle">0 Ω</text>
     <text class="m" x="220" y="110" text-anchor="middle">30 Ω</text>
     <text class="m" x="410" y="110" text-anchor="middle">100 Ω</text>
-    <text class="m" x="130" y="134" text-anchor="middle">exigence : ≤ 30 Ω</text>
+    <text class="m" x="130" y="134" text-anchor="middle">sans mesure complémentaire</text>
     <text class="m" x="315" y="134" text-anchor="middle">mesures complémentaires</text>
     <text class="s" x="315" y="152" text-anchor="middle">(différentiels 30 mA)</text>
     <text class="m" x="505" y="134" text-anchor="middle">améliorer la prise de terre</text>
@@ -131,7 +131,7 @@
 <p>Dans <a href="../app/">Voltaplan</a>, une installation neuve sans prise de terre dessinée est signalée comme non conforme ; pour une installation existante, l’application demande de constater sa présence sur place et de mesurer sa résistance. Voir aussi <a href="controle-organisme-agree.html">Le contrôle par un organisme agréé</a>.</p>
   <section class="retenir"><h2 id="a-retenir">À retenir</h2><ul><li>La résistance de dispersion indique la facilité avec laquelle le courant de défaut passe de la prise de terre au sol.</li><li>Plus elle est <strong>faible</strong>, plus la tension qui apparaît sur une masse en défaut reste basse.</li><li>Le RGIE exige moins de <strong>100 Ω</strong> dans une installation domestique ; au-delà de <strong>30 Ω</strong>, des différentiels supplémentaires sont exigés. Voltaplan applique ces deux seuils.</li><li>La prise de terre est une boucle à fond de fouille (obligatoire dans un nouveau bâtiment aux fondations assez profondes) ou des piquets ; la valeur varie avec l’humidité du sol.</li><li>La mesure se fait avec un appareil dédié, par l’installateur ou l’organisme agréé.</li></ul></section>
   <section class="learn-faq"><h2 id="questions">Questions fréquentes</h2>
-    <details><summary>Ma terre fait 45 Ω : est-ce grave ?</summary><div>Une valeur entre 30 et 100 Ω reste admise par le RGIE à condition d’avoir les différentiels supplémentaires prévus pour ce cas (RGIE, 4.2.4.3 b) ; sans eux, l’installation n’est pas conforme. Voltaplan affiche un avertissement. Vérifiez les conditions du RGIE avec votre installateur ou l’organisme agréé, et voyez s’il est possible d’améliorer la prise de terre.</div></details>
+    <details><summary>Ma terre fait 45 Ω : est-ce grave ?</summary><div>Une valeur entre 30 et 100 Ω reste admise par le RGIE à condition d’avoir les différentiels supplémentaires prévus pour ce cas (RGIE, 4.2.4.3 b) ; sans eux, l’installation n’est pas conforme. Voltaplan vérifie ces différentiels sur le schéma et signale ce qui manque. Vérifiez les conditions du RGIE avec votre installateur ou l’organisme agréé, et voyez s’il est possible d’améliorer la prise de terre.</div></details>
     <details><summary>Comment améliorer une terre trop élevée ?</summary><div>Le plus souvent en ajoutant un ou plusieurs piquets de terre reliés entre eux, en vérifiant les connexions du conducteur de terre, ou en reprenant une prise de terre corrodée. C’est un travail d’électricien, suivi d’une nouvelle mesure.</div></details>
     <details><summary>Peut-on relier la terre à une conduite d’eau ?</summary><div>Non, une canalisation n’est pas une prise de terre : dans une installation domestique, le RGIE n’admet que les prises de terre qu’il décrit (boucle de terre, conducteur enfoui horizontalement, barres, piquets ou conducteur enfoncé verticalement) (RGIE, 5.4.2.1). Les canalisations métalliques sont reliées à la barrette de terre par les liaisons équipotentielles.</div></details>
   </section>

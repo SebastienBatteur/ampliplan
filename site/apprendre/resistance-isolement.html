@@ -81,12 +81,12 @@
     <tr><td>De 500 V à 1 000 V</td><td>1 000 V</td><td>1 000 kΩ (1 MΩ)</td></tr>
   </tbody>
 </table>
-<p>Dans Voltaplan, la résistance d’isolement s’encode dans l’onglet Projet, en MΩ, et l’application applique le seuil des circuits 230 V et 400 V :</p>
+<p>Dans Voltaplan, la résistance d’isolement s’encode dans l’onglet Projet, en MΩ, circuit par circuit ou en une valeur générale (circuits mesurés ensemble), et l’application applique le seuil des circuits 230 V et 400 V :</p>
 <table>
   <thead><tr><th>Valeur encodée</th><th>Ce qu’affiche Voltaplan</th></tr></thead>
   <tbody>
     <tr><td>0,5 MΩ ou plus</td><td>Conforme sur la page « Mesures et essais » (exigence : ≥ 0,5 MΩ).</td></tr>
-    <tr><td>Moins de 0,5 MΩ</td><td>Non-conformité : « Résistance d’isolement insuffisante », avec le conseil de rechercher le défaut circuit par circuit avant le contrôle.</td></tr>
+    <tr><td>Moins de 0,5 MΩ</td><td>Non-conformité du circuit mesuré : « Résistance d’isolement insuffisante ». Pour une valeur générale, Voltaplan demande de mesurer circuit par circuit pour trouver celui qui est en défaut.</td></tr>
     <tr><td>Non encodée</td><td>Information : mesure à faire et à encoder.</td></tr>
   </tbody>
 </table>

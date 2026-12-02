@@ -47,7 +47,7 @@
   </tbody>
 </table>
 <p>Ces valeurs sont des <strong>maxima</strong>, pas des valeurs à atteindre. Le RGIE demande aussi que le courant admissible du câble suffise pour le circuit, et ce courant admissible dépend de l’isolant, de la construction du câble, du mode de pose et de la température ambiante (RGIE, 4.4.1.4). Un câble posé dans un isolant thermique, groupé avec beaucoup d’autres ou dans un local chaud évacue moins bien sa chaleur : il peut demander un calibre plus faible ou une section plus grande. Les tableaux de courant admissible et la notice du fabricant font alors foi.</p>
-<p>Les contrôles de Voltaplan sont, pour l’instant, plus prudents que ce tableau pour les grosses sections (32 A au plus sur du 6 mm², 50 A sur du 10 mm², 63 A sur du 16 mm²) : un calibre admis par le RGIE peut donc y être signalé.</p>
+<p>Voltaplan applique ces maxima du tableau 4.11, colonne des disjoncteurs ou colonne des fusibles selon la protection dessinée. Au-delà de 35 mm², le tableau ne donne plus de valeur : il faut vérifier le courant admissible du câble selon son mode de pose.</p>
 <figure class="illu">
   <svg viewBox="0 0 640 240" role="img" aria-label="Six sections de cuivre dessinées avec une surface proportionnelle : 1,5 mm² pour 16 A, 2,5 mm² pour 20 A, 4 mm² pour 25 A, 6 mm² pour 40 A, 10 mm² pour 63 A et 16 mm² pour 80 A (calibre maximal du disjoncteur selon le RGIE, installations domestiques), avec leur usage typique.">
     <text class="m" x="15" y="30">Surface de cuivre d’un conducteur (à l’échelle)</text>
@@ -84,9 +84,9 @@
 
 <h2 id="minimum">Les minimums à connaître</h2>
 <ul>
-  <li>En principe, le RGIE interdit les conducteurs isolés de moins de <strong>2,5 mm²</strong> dans une installation fixe. Il admet <strong>1,5 mm²</strong> pour un circuit qui ne comporte aucune prise de courant, comme un circuit d’éclairage seul, et des sections plus faibles pour les circuits de commande, de signalisation et de mesure (RGIE, 5.2.1.2, tableau 5.1).</li>
+  <li>En principe, le RGIE interdit les conducteurs isolés de moins de <strong>2,5 mm²</strong> dans une installation fixe. Il admet <strong>1,5 mm²</strong> pour un circuit qui ne comporte aucune prise de courant, comme un circuit d’éclairage seul, et des sections plus faibles dans deux cas : <strong>0,75 mm²</strong> pour un circuit intégré dans un tableau qui alimente un seul socle de prise simple, avec une protection adaptée, et <strong>0,5 mm²</strong> pour les circuits de commande, de contrôle, de signalisation et de mesure (RGIE, 5.2.1.2, tableau 5.1).</li>
   <li>Tout circuit qui comporte une prise se fait donc en <strong>2,5 mm²</strong> au moins (RGIE, 5.2.1.2), protégé en 2,5 mm² par 20 A au plus (RGIE, 4.4.1.4, tableau 4.11). Dans une habitation, il compte <strong>8 socles de prise au plus</strong>, simples ou multiples : une prise double compte pour un (RGIE, 5.3.5.2 b). Un circuit qui mélange prises et éclairage suit les règles des prises.</li>
-  <li>Certains appareils exigent un <strong>circuit dédié</strong> : dans une habitation, le RGIE cite le lave-linge, le lave-vaisselle, le sèche-linge, la cuisinière, la taque de cuisson, le four, le chauffage électrique fixe, et tout appareil à poste fixe de 2 600 W ou plus, ce qui concerne souvent un chauffe-eau, une pompe à chaleur ou une borne de recharge (RGIE, 5.2.1.2). La section dépend alors de leur puissance et de leur notice.</li>
+  <li>Certains appareils exigent un <strong>circuit dédié</strong> : dans une habitation, le RGIE cite le lave-linge, le lave-vaisselle, le sèche-linge, la cuisinière, la taque de cuisson, le four, le chauffage électrique fixe, et tout appareil à poste fixe de 2 600 W ou plus, ce qui concerne souvent un chauffe-eau ou une pompe à chaleur (RGIE, 5.2.1.2) ; une borne de recharge a, elle, un circuit dédié par point de connexion, quelle que soit sa puissance (RGIE, 7.22.3). La section dépend alors de leur puissance et de leur notice.</li>
 </ul>
 
 <h2 id="exemple">Exemple chiffré</h2>
@@ -99,7 +99,7 @@
 <h2 id="voltaplan">Ce que vérifie Voltaplan</h2>
 <p>Dans <a href="../app/">Voltaplan</a>, chaque canalisation porte sa section, et chaque disjoncteur son calibre. Le contrôle signale :</p>
 <ul>
-  <li>un câble protégé par un calibre trop élevé pour sa section (par exemple 1,5 mm² sous 20 A), avec les valeurs plus prudentes indiquées plus haut pour les grosses sections ;</li>
+  <li>un câble protégé par un calibre trop élevé pour sa section selon le tableau 4.11 (par exemple 1,5 mm² sous 20 A, ou sous un fusible de 16 A) ;</li>
   <li>une section inférieure à 1,5 mm² sur un circuit d’utilisation ;</li>
   <li>un circuit de prises en dessous de 2,5 mm², ou avec plus de 8 points ;</li>
   <li>un appareil qui devrait avoir son propre circuit mais partage le sien ;</li>

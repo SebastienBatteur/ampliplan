@@ -292,7 +292,7 @@ export const REQUIREMENTS: RegRequirement[] = [
     source: 'RGIE-L1-v07',
     references: [],
     conditions: ["Tous différentiels avec un temps saisi."],
-    exceptions: ["Sélectif (S) non représentable (rcdType = AC/A/F/B) : branche 500 ms morte"],
+    exceptions: ["Différentiel sélectif (propriété rcdSelective ou type suffixé S) : 500 ms"],
     transitional: [],
     parameters: { RCD_TRIP_MAX: V.RCD_TRIP_MAX },
     dataNeeded: ["measurements.rcdTests[id].tripMs", "rcdType"],
