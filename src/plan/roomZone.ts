@@ -103,7 +103,10 @@ export function detectRoom(page: PlanPage, p: Pt): Pt[] | null {
     const next: number[] = [];
     for (const k of front) {
       const i = k % nx;
-      for (const n of [i > 0 ? k - 1 : -1, i < nx - 1 ? k + 1 : -1, k - nx, k + nx])
+      // 8 voisins : les angles de la pièce sont atteints aussi vite que ses côtés
+      const l = i > 0;
+      const r = i < nx - 1;
+      for (const n of [l ? k - 1 : -1, r ? k + 1 : -1, k - nx, k + nx, l ? k - nx - 1 : -1, r ? k - nx + 1 : -1, l ? k + nx - 1 : -1, r ? k + nx + 1 : -1])
         if (n >= 0 && n < nx * ny && !filled[n] && solid[n] === 2) {
           filled[n] = 1;
           next.push(n);
@@ -113,8 +116,24 @@ export function detectRoom(page: PlanPage, p: Pt): Pt[] | null {
   }
   const ring = outline(filled, nx, ny);
   if (!ring) return null;
-  const poly = simplify(ring, 1.2).map((q) => ({ x: Math.round(ox + q.x * cell), y: Math.round(oy + q.y * cell) }));
+  const poly = square(simplify(ring, 1.2)).map((q) => ({ x: Math.round(ox + q.x * cell), y: Math.round(oy + q.y * cell) }));
   return poly.length >= 3 && polygonArea(poly) >= MIN_AREA ? poly : null;
+}
+
+/** Côtés presque horizontaux ou verticaux (moins de 3°, marches de la grille) rendus droits. */
+function square(poly: Pt[]): Pt[] {
+  const out = poly.map((p) => ({ ...p }));
+  const k = Math.tan((3 * Math.PI) / 180);
+  for (let i = 0; i < poly.length; i++) {
+    const a = poly[i];
+    const j = (i + 1) % poly.length;
+    const b = poly[j];
+    const dx = Math.abs(b.x - a.x);
+    const dy = Math.abs(b.y - a.y);
+    if (dy <= k * dx) out[i].y = out[j].y = (a.y + b.y) / 2;
+    else if (dx <= k * dy) out[i].x = out[j].x = (a.x + b.x) / 2;
+  }
+  return out;
 }
 
 /** Contour extérieur des cases remplies (coordonnées de grille), sens horaire à l'écran. */

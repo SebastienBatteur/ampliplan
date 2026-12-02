@@ -8,7 +8,7 @@ const wall = (a: Pt, b: Pt) => ({ a, b, thickness: T });
 const pageWith = (walls: PlanPage['walls'], openings: PlanPage['openings'] = []): PlanPage => ({ ...emptyProject().plan.pages[0], walls, openings });
 /** Murs fermés suivant les sommets donnés (axes des murs). */
 const loop = (pts: Pt[]) => pts.map((p, i) => wall(p, pts[(i + 1) % pts.length]));
-const near = (poly: Pt[], p: Pt, tol = 60) => poly.some((q) => Math.abs(q.x - p.x) <= tol && Math.abs(q.y - p.y) <= tol);
+const near = (poly: Pt[], p: Pt, tol = 30) => poly.some((q) => Math.abs(q.x - p.x) <= tol && Math.abs(q.y - p.y) <= tol);
 
 describe('détection d’une pièce fermée par des murs', () => {
   it('rectangle : contour à la face intérieure des murs, porte comprise', () => {
@@ -93,5 +93,18 @@ describe('pièces dans le fichier', () => {
     expect(migrateProject(JSON.parse(JSON.stringify(emptyProject()))).project.plan.pages[0].rooms).toBeUndefined();
     const scaled = scalePage(p.plan.pages[0], { x: 0, y: 0 }, { x: 1000, y: 0 }, 2000);
     expect(scaled.rooms![0].polygon[2]).toEqual({ x: 8000, y: 6000 });
+  });
+});
+
+describe('contour redressé', () => {
+  it('pièce en L : côtés parfaitement horizontaux ou verticaux', () => {
+    const pts = [{ x: 0, y: 0 }, { x: 7000, y: 0 }, { x: 7000, y: 3000 }, { x: 3500, y: 3000 }, { x: 3500, y: 6000 }, { x: 0, y: 6000 }];
+    const page = pageWith(pts.map((a, i) => ({ a, b: pts[(i + 1) % pts.length], thickness: T })));
+    const poly = detectRoom(page, { x: 1500, y: 1500 })!;
+    for (let i = 0; i < poly.length; i++) {
+      const a = poly[i];
+      const b = poly[(i + 1) % poly.length];
+      expect(a.x === b.x || a.y === b.y, JSON.stringify([a, b])).toBe(true);
+    }
   });
 });
