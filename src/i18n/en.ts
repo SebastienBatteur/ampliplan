@@ -34,6 +34,7 @@ export const en: Partial<Dict> = {
   'correction.stale.edited': "a value it targets was changed since the proposal.",
   'correction.stale.resolved': "the finding is gone, the correction is no longer needed.",
   'correction.stale.unsafe': "applying it would create a new blocking defect.",
+  'correction.stale.unconfirmed': "the value behind this finding is not confirmed (photo, deduction or import): confirm it first",
   'correction.stale.changed': "the correction needed is no longer the same; withdraw it and propose a new one.",
   'correction.listTitle': "Proposed corrections ({n})",
   'correction.listHelp': "Works to carry out on the surveyed parts. The check covers the surveyed state until the works are confirmed.",

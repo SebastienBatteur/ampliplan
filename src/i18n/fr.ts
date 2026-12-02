@@ -33,6 +33,7 @@ export const fr = {
   'correction.stale.edited': "une valeur visée a été modifiée depuis la proposition.",
   'correction.stale.resolved': "le constat a disparu, la correction n'est plus utile.",
   'correction.stale.unsafe': "l'appliquer créerait un nouveau défaut bloquant.",
+  'correction.stale.unconfirmed': "la valeur du constat n'est pas confirmée (photo, déduction ou import) : confirmez-la d'abord",
   'correction.stale.changed': "la correction à faire n'est plus la même ; retirez-la et proposez-en une nouvelle.",
   'correction.listTitle': "Corrections proposées ({n})",
   'correction.listHelp': "Travaux à réaliser sur les parties relevées. Le contrôle porte sur l'état relevé tant que les travaux ne sont pas confirmés.",

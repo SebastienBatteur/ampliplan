@@ -34,6 +34,7 @@ export const nl: Partial<Dict> = {
   'correction.stale.edited': "een betrokken waarde is gewijzigd sinds het voorstel.",
   'correction.stale.resolved': "de vaststelling is verdwenen, de correctie is niet meer nodig.",
   'correction.stale.unsafe': "toepassen zou een nieuw blokkerend gebrek veroorzaken.",
+  'correction.stale.unconfirmed': "de waarde achter deze vaststelling is niet bevestigd (foto, afleiding of import): bevestig ze eerst",
   'correction.stale.changed': "de nodige correctie is niet meer dezelfde; trek ze in en stel een nieuwe voor.",
   'correction.listTitle': "Voorgestelde correcties ({n})",
   'correction.listHelp': "Uit te voeren werken aan de opgenomen delen. De controle gaat over de opgenomen toestand zolang de werken niet bevestigd zijn.",

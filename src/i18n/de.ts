@@ -117,6 +117,7 @@ export const de: Partial<Dict> = {
   "correction.stale.edited": "ein betroffener Wert wurde seit dem Vorschlag geändert.",
   "correction.stale.resolved": "der Befund ist verschwunden, die Korrektur ist nicht mehr nötig.",
   "correction.stale.unsafe": "die Anwendung würde einen neuen blockierenden Mangel verursachen.",
+  "correction.stale.unconfirmed": "der Wert hinter diesem Befund ist nicht bestätigt (Foto, Ableitung oder Import): bestätigen Sie ihn zuerst",
   "correction.stale.changed": "die nötige Korrektur ist nicht mehr dieselbe; ziehen Sie sie zurück und schlagen Sie eine neue vor.",
   "correction.listTitle": "Vorgeschlagene Korrekturen ({n})",
   "correction.listHelp": "Auszuführende Arbeiten an den aufgenommenen Teilen. Die Prüfung bezieht sich auf den aufgenommenen Zustand, bis die Arbeiten bestätigt sind.",

@@ -8,6 +8,9 @@ import { describe, expect, it } from 'vitest';
 import { checkProject } from '../src/rules';
 import { evaluateProject } from '../src/regulations';
 import { emptyEvidence, type Basis } from '../src/assist/evidence';
+import { correctionState, newlyUnsatisfied, projection, proposeCorrection, proposedCorrections, unsafeChange } from '../src/assist/corrections';
+import { fixesFor } from '../src/rules/fixes';
+import type { Finding } from '../src/rules/types';
 import { circuit, existing, node, project } from './rule-cases/fixtures';
 import type { ElNode, Project } from '../src/model/types';
 
@@ -155,6 +158,55 @@ describe('G — applicabilité avec données mixtes', () => {
     delete c.children[0].children[0].props.earth;
     const p = existing(project(c), '2010-01-01').p;
     expect(findings(p, 'R-SOCKET-EARTH')[0]?.knowledge).toBe('unknown');
+  });
+});
+
+describe('F — corrections proposées : effets de bord', () => {
+  const f = (ruleId: string, nodeId: string | undefined, blocking = true, status: Finding['status'] = 'nonCompliant'): Finding => ({ ruleId, nodeId, blocking, status, severity: 'error' });
+  it('reproduction : nouveau constat bloquant global (sans élément) → dangereux', () => {
+    expect(unsafeChange([f('R-CABLE-PROT', 'c1')], [f('R-EARTH-30', undefined)], 'R-CABLE-PROT|c1')).toBe(true);
+  });
+  it('reproduction : nouveau constat bloquant sur un autre circuit → dangereux', () => {
+    expect(unsafeChange([f('R-CABLE-PROT', 'c1')], [f('R-RCD30-MAX', 'autre-differentiel')], 'R-CABLE-PROT|c1')).toBe(true);
+  });
+  it('reproduction : aggravation (constat existant devenu bloquant) → dangereux', () => {
+    expect(unsafeChange([f('R-CABLE-PROT', 'c1'), f('R-VDROP', 'c2', false, 'warning')], [f('R-VDROP', 'c2')], 'R-CABLE-PROT|c1')).toBe(true);
+  });
+  it('reproduction : applicabilité — exigence qui devient « non satisfaite » → dangereux ; déjà non satisfaite ou améliorée → sans danger', () => {
+    const r = (id: string, outcome: 'satisfied' | 'notSatisfied' | 'notApplicable') => ({ id, outcome, findings: [], reason: 'none' as const });
+    expect(newlyUnsatisfied([r('BE-PV', 'notApplicable')], [r('BE-PV', 'notSatisfied')])).toBe(true);
+    expect(newlyUnsatisfied([r('BE-X', 'satisfied')], [r('BE-X', 'notSatisfied')])).toBe(true);
+    expect(newlyUnsatisfied([r('BE-X', 'notSatisfied')], [r('BE-X', 'notSatisfied')])).toBe(false);
+    expect(newlyUnsatisfied([r('BE-X', 'notSatisfied')], [r('BE-X', 'satisfied')])).toBe(false);
+  });
+  it('le constat corrigé qui disparaît, ou un constat inchangé : sans danger', () => {
+    expect(unsafeChange([f('R-CABLE-PROT', 'c1'), f('R-X', 'c2')], [f('R-X', 'c2')], 'R-CABLE-PROT|c1')).toBe(false);
+  });
+  it('reproduction : correction fondée sur une valeur non confirmée (calibre lu sur une photo) → à revoir', () => {
+    const b = existing(project(circuit('mcb', 20, 1.5, [node('socket', { earth: true, childSafety: true })], 'Prises')), '1998-01-01');
+    const prot = b.sub.children.at(-1)!;
+    const cable = prot.children[0];
+    prov(b.p, prot.id, 'ratedCurrent', 'observed');
+    const finding = checkProject(b.p).find((x) => x.ruleId === 'R-CABLE-PROT' && x.nodeId === cable.id)!;
+    expect(finding.status).toBe('potential');
+    const fix = fixesFor(finding, b.p)[0];
+    const q = proposeCorrection(b.p, finding, fix, '2026-12-02T10:00:00.000Z');
+    expect(correctionState(q, proposedCorrections(q)[0])).toMatchObject({ ok: false, reason: 'unconfirmed' });
+  });
+  it('réfutation : deux corrections valables seules mais incompatibles → la seconde est « à revoir » dans l’état projeté', () => {
+    const b = existing(project(circuit('mcb', 20, 1.5, [node('socket', { earth: true, childSafety: true })], 'Prises')), '1998-01-01');
+    const prot = b.sub.children.at(-1)!;
+    const c1 = prot.children[0];
+    const c2 = node('cable', { section: 1, length: 5 }, [node('light')]);
+    prot.children.push(c2);
+    let q = b.p;
+    for (const cab of [c1, c2]) {
+      const finding = checkProject(q).find((x) => x.ruleId === 'R-CABLE-PROT' && x.nodeId === cab.id)!;
+      q = proposeCorrection(q, finding, fixesFor(finding, q)[0], '2026-12-02T10:00:00.000Z');
+    }
+    const r = projection(q);
+    expect(r.valid.length + r.stale.length).toBe(2);
+    expect(r.stale.length).toBeGreaterThan(0);
   });
 });
 

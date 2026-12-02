@@ -13,6 +13,7 @@
 import type { Finding } from '../rules/types';
 import { applyChanges, fixesFor, type Fix, requiredOnNew } from '../rules/fixes';
 import { checkProject } from '../rules';
+import { evaluateProject, type RequirementResult } from '../regulations';
 import { findNode, walk } from '../model/tree';
 import type { Project, PropValue } from '../model/types';
 import { emptyEvidence, evidenceId, type Correction, type Evidence, type HistoryEntry, type Provenance } from './evidence';
@@ -133,17 +134,39 @@ export function completeCorrection(project: Project, id: string, now = new Date(
  *  - `missing` : un élément visé n'existe plus ;
  *  - `edited` : une valeur visée a été modifiée depuis la proposition (jamais écrasée en silence) ;
  *  - `resolved` : le constat a disparu (correction devenue inutile : autre travail, autre réseau…) ;
- *  - `unsafe` : l'appliquer créerait un nouveau constat bloquant sur les éléments touchés ou leur aval ;
+ *  - `unconfirmed` : le constat repose sur une valeur non confirmée ou contradictoire (photo, déduction, import) : la
+ *    confirmer d'abord ;
+ *  - `unsafe` : l'appliquer créerait un nouveau constat bloquant (global, sur un autre circuit, ou un constat existant
+ *    qui devient bloquant), ou une exigence jusque-là non « non satisfaite » le deviendrait ;
  *  - `changed` : le moteur ne proposerait plus cette correction (section, protection amont… ont changé).
  */
-export type StaleReason = 'missing' | 'edited' | 'resolved' | 'unsafe' | 'changed';
+export type StaleReason = 'missing' | 'edited' | 'resolved' | 'unconfirmed' | 'unsafe' | 'changed';
 export type CorrectionState = { ok: true } | { ok: false; reason: StaleReason };
 
 const same = (a: unknown, b: unknown) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
 /** Corrections en un clic qui se valent : le 30 mA choisi peut changer (applyChanges le remplace s'il est plein). */
 const labelGroup = (k: string) => (k === 'fix.moveUnder30' || k === 'fix.new30' ? 'rcd30' : k);
 const shape = (c: Correction['changes']) => JSON.stringify(c.map((x) => (x.op === 'set' ? [x.op, x.nodeId, x.prop, x.value] : [x.op, x.nodeId, x.boardId])));
-const blockingKeys = (fs: Finding[]) => new Set(fs.filter((f) => f.blocking && f.nodeId).map((f) => f.ruleId + '|' + f.nodeId));
+const findingKey = (f: Finding) => f.ruleId + '|' + (f.nodeId ?? '') + '|' + (f.fact ?? '');
+
+/**
+ * La correction aggrave-t-elle la situation ? Un constat bloquant après application qui n'était pas bloquant avant
+ * (nouveau constat, y compris global sans élément ou sur un autre circuit, ou constat existant aggravé), hors le
+ * constat corrigé lui-même (`own` = « règle|élément »). Audit de clôture, F.
+ */
+export function unsafeChange(before: Finding[], after: Finding[], own: string): boolean {
+  const was = new Map(before.map((f) => [findingKey(f), f]));
+  return after.some((f) => f.blocking && f.ruleId + '|' + (f.nodeId ?? '') !== own && !was.get(findingKey(f))?.blocking);
+}
+
+/**
+ * Applicabilité (audit de clôture, F) : une exigence qui n'était pas « non satisfaite » le devient après la correction
+ * (nouveau champ d'application, nouveau constat…).
+ */
+export function newlyUnsatisfied(before: RequirementResult[], after: RequirementResult[]): boolean {
+  const was = new Map(before.map((r) => [r.id, r.outcome]));
+  return after.some((r) => r.outcome === 'notSatisfied' && was.get(r.id) !== 'notSatisfied');
+}
 
 /**
  * Préconditions d'une correction proposée, vérifiées sur l'arbre tel qu'il est (revue du 29/11, point 2) : éléments
@@ -155,15 +178,12 @@ export function correctionState(project: Project, c: Correction, findings: Findi
   for (const x of c.changes) if (x.op === 'set' && 'previous' in x && !same(findNode(project.roots, x.nodeId)!.props[x.prop], x.previous)) return { ok: false, reason: 'edited' };
   const f = findings.find((x) => x.ruleId === c.ruleId && x.nodeId === c.nodeId);
   if (!f) return { ok: false, reason: 'resolved' };
+  // Constat établi sur une valeur non confirmée (anomalie potentielle) ou contradictoire : confirmer avant de corriger.
+  if (f.status === 'potential' || f.status === 'contradictory' || f.knowledge === 'deduced' || f.knowledge === 'contradictory') return { ok: false, reason: 'unconfirmed' };
   const after = applyChanges(project, c.changes);
-  const scope = new Set<string>();
-  for (const x of c.changes) {
-    const n = findNode(after.roots, x.nodeId);
-    if (n) for (const { node } of walk([n])) scope.add(node.id);
-  }
-  const before = blockingKeys(findings);
-  const own = c.ruleId + '|' + c.nodeId;
-  for (const k of blockingKeys(checkProject(after))) if (k !== own && !before.has(k) && scope.has(k.split('|')[1])) return { ok: false, reason: 'unsafe' };
+  const afterFindings = checkProject(after);
+  if (unsafeChange(findings, afterFindings, c.ruleId + '|' + c.nodeId)) return { ok: false, reason: 'unsafe' };
+  if (newlyUnsatisfied(evaluateProject(project, findings), evaluateProject(after, afterFindings))) return { ok: false, reason: 'unsafe' };
   const again = fixesFor(f, project).find((x) => labelGroup(x.label) === labelGroup(c.text.key));
   if (!again || shape(again.changes) !== shape(c.changes)) return { ok: false, reason: 'changed' };
   return { ok: true };
