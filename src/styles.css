@@ -637,6 +637,22 @@ main {
   fill: var(--muted);
   font-weight: 600;
 }
+/* Pièces définies : surface légère sous le mobilier ; ne gênent pas les clics sur les symboles */
+.canvas.plan .plan-room polygon {
+  fill: var(--accent-bg);
+  fill-opacity: 0.35;
+  stroke: var(--accent);
+  stroke-width: 20;
+  stroke-dasharray: 120 80;
+}
+.canvas.plan .plan-room.sel polygon {
+  fill-opacity: 0.7;
+  stroke-width: 40;
+  stroke-dasharray: none;
+}
+.canvas.plan .room-area {
+  fill: var(--muted);
+}
 .canvas.plan .plan-ref {
   font-weight: 700;
 }
@@ -1077,7 +1093,11 @@ main {
   left: 8px;
   bottom: 8px;
   z-index: 3;
-  width: 240px;
+  width: 260px;
+  /* Panneau long (pièce et son raccordement) : il défile au lieu de sortir de la vue */
+  max-height: calc(100% - 16px);
+  overflow-y: auto;
+  box-sizing: border-box;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 8px;
@@ -1627,6 +1647,21 @@ button.link {
 .room-equip button {
   align-self: flex-start;
   margin-top: 4px;
+}
+.room-wiring {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px dashed var(--border);
+}
+.room-wiring .field select {
+  max-width: 100%;
+}
+.wire-loads {
+  margin: 4px 0;
+  padding-left: 18px;
 }
 
 .warn-text {

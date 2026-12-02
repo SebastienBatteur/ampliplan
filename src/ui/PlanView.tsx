@@ -5,7 +5,7 @@ import { useChain, useDerived } from './derived';
 import { usePanZoom } from './usePanZoom';
 import { useCoarsePointer } from './touch';
 import { isWallMounted, Symbol, symbolSize } from '../unifilar/symbols';
-import type { ElNode, PlanPage, Pt } from '../model/types';
+import type { ElNode, PlanPage, Pt, Room } from '../model/types';
 import { createNode, uid } from '../model/tree';
 import { isSurveyPart } from '../rules';
 import { photoAdviceText } from './PhotoAdvice';
@@ -39,6 +39,8 @@ import { AssetImage } from '../format/AssetImage';
 import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
+import { centroid, clockwise, detectRoom, pointInPolygon, polygonArea } from '../plan/roomZone';
+import { roomTypeOf } from '../plan/roomKit';
 
 /** Échelle des symboles sur le plan (unités symbole → mm). */
 export const S = 12;
@@ -46,7 +48,7 @@ export const S = 12;
 const BG_DEFAULT_W = 12000;
 
 type Tool = PlanTool;
-export type PlanSel = { type: 'wall' | 'opening' | 'label' | 'image' | 'furniture'; index: number } | null;
+export type PlanSel = { type: 'wall' | 'opening' | 'label' | 'image' | 'furniture' | 'room'; index: number } | null;
 /** Glisser d'un élément du plan : la page d'origine est gardée pour annuler en une étape. */
 type ItemDrag = { sel: NonNullable<PlanSel>; handle?: 'a' | 'b'; start: Pt; orig: PlanPage; moved: boolean };
 
@@ -91,6 +93,28 @@ export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
           className={sel?.type === 'image' && sel.index === i ? 'sel-image' : undefined}
         />
       ))}
+      <g className="rooms">
+        {(page.rooms ?? []).map((r, i) => {
+          if (r.polygon.length < 3) return null;
+          const c = centroid(r.polygon);
+          const fs = 220;
+          // Nom déjà écrit sur le plan (texte de pièce dans le contour) : pas répété
+          const named = page.labels.some((l) => l.text.trim().toLowerCase() === r.name.trim().toLowerCase() && pointInPolygon(l.pos, r.polygon));
+          return (
+            <g key={r.id} className={'plan-room' + (sel?.type === 'room' && sel.index === i ? ' sel' : '')}>
+              <polygon points={r.polygon.map((p) => `${p.x},${p.y}`).join(' ')} />
+              {!named && r.name && (
+                <text x={c.x} y={c.y} fontSize={fs} textAnchor="middle" className="room-label">
+                  {r.name}
+                </text>
+              )}
+              <text x={c.x} y={c.y + fs * (named ? 0.4 : 1.2)} fontSize={fs * 0.7} textAnchor="middle" className="room-area">
+                {(polygonArea(r.polygon) / 1e6).toFixed(1).replace('.', ',')} m²
+              </text>
+            </g>
+          );
+        })}
+      </g>
       <g className="furniture">
         {(page.furniture ?? []).map((f, i) => (
           <g
@@ -230,6 +254,8 @@ export function hitTest(page: PlanPage, p: Pt, tol: number): PlanSel {
     const im = page.images[i];
     if (!im.background && inRotatedRect(p, im.center, im.w, im.h, im.angle, tol / 2)) return { type: 'image', index: i };
   }
+  const rooms = page.rooms ?? [];
+  for (let i = rooms.length - 1; i >= 0; i--) if (rooms[i].polygon.length >= 3 && pointInPolygon(p, rooms[i].polygon)) return { type: 'room', index: i };
   for (let i = page.images.length - 1; i >= 0; i--) {
     const im = page.images[i];
     if (im.background && Math.abs(p.x - im.center.x) < im.w / 2 && Math.abs(p.y - im.center.y) < im.h / 2) return { type: 'image', index: i };
@@ -272,6 +298,8 @@ export function PlanView() {
   const [chain, setChain] = useState<Pt | null>(null);
   const [cursor, setCursor] = useState<Pt | null>(null);
   const [scalePts, setScalePts] = useState<Pt[]>([]);
+  /** Outil « Pièce » : contour tracé point par point (zone non fermée par des murs), null hors tracé. */
+  const [roomPoly, setRoomPoly] = useState<Pt[] | null>(null);
   const [sel, setSel] = useState<PlanSel>(null);
   const [thickness, setThickness] = useState(200);
   const [busy, setBusy] = useState(false);
@@ -307,6 +335,7 @@ export function PlanView() {
     setTool(tl);
     setChain(null);
     setScalePts([]);
+    setRoomPoly(null);
     setSel(null);
     if (placingId) startPlacing(null);
   };
@@ -326,6 +355,7 @@ export function PlanView() {
   useEffect(() => {
     setChain(null);
     setScalePts([]);
+    setRoomPoly(null);
     if (tool !== 'select') {
       setSel(null);
       if (useStore.getState().placingId) startPlacing(null);
@@ -342,7 +372,7 @@ export function PlanView() {
 
   const deleteSel = () => {
     if (!sel) return;
-    const key = ({ wall: 'walls', opening: 'openings', label: 'labels', image: 'images', furniture: 'furniture' } as const)[sel.type];
+    const key = ({ wall: 'walls', opening: 'openings', label: 'labels', image: 'images', furniture: 'furniture', room: 'rooms' } as const)[sel.type];
     editPage((pg) => ({ ...pg, [key]: ((pg[key] ?? []) as unknown[]).filter((_, i) => i !== sel.index) }));
     setSel(null);
   };
@@ -352,9 +382,10 @@ export function PlanView() {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
-      if (e.key === 'Escape' && (chain || scalePts.length || tool !== 'select')) {
+      if (e.key === 'Escape' && (chain || scalePts.length || roomPoly || tool !== 'select')) {
         e.stopImmediatePropagation();
         if (chain) setChain(null);
+        else if (roomPoly?.length) setRoomPoly([]);
         else if (scalePts.length) setScalePts([]);
         else setTool('select');
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) {
@@ -387,8 +418,41 @@ export function PlanView() {
     }
   };
 
+  /** Nouvelle pièce : nom (proposé d'après un texte de pièce dans le contour), type reconnu dans le nom. */
+  const addRoom = (pts: Pt[]) => {
+    // Double-clic de fin de tracé : points répétés retirés
+    const polygon = clockwise(pts.filter((q, i, a) => i === 0 || dist(q, a[i - 1]) > 1));
+    if (polygon.length < 3) return;
+    const label = page.labels.find((l) => pointInPolygon(l.pos, polygon) && roomTypeOf(l.text)) ?? page.labels.find((l) => pointInPolygon(l.pos, polygon));
+    const name = prompt(t('room.namePrompt'), label?.text.trim() ?? '');
+    if (name === null) return;
+    const type = roomTypeOf(name) ?? undefined;
+    const room: Room = { id: uid(), name: name.trim(), polygon, ...(type ? { type } : {}), ...(type === 'bathroom' ? { wetRoom: 'yes' as const } : {}) };
+    const index = (page.rooms ?? []).length;
+    editPage((pg) => ({ ...pg, rooms: [...(pg.rooms ?? []), room] }));
+    setRoomPoly(null);
+    setTool('select');
+    setSel({ type: 'room', index });
+  };
+
   const onClick = (p: Pt) => {
     switch (tool) {
+      case 'room': {
+        if (roomPoly) {
+          const q = snapPoint(p, page, tol(), roomPoly[roomPoly.length - 1] ?? null);
+          if (roomPoly.length >= 3 && dist(q, roomPoly[0]) < tol() * 1.5) addRoom(roomPoly);
+          else setRoomPoly([...roomPoly, q]);
+          return;
+        }
+        const poly = detectRoom(page, p);
+        if (poly) addRoom(poly);
+        else {
+          // Zone non fermée (pièce ouverte, plan sans murs) : on trace le contour point par point
+          alert(t('room.notClosed'));
+          setRoomPoly([]);
+        }
+        return;
+      }
       case 'wall': {
         const q = snapPoint(p, page, tol(), chain);
         if (chain && dist(chain, q) > 1) editPage((pg) => ({ ...pg, walls: [...pg.walls, { a: chain, b: q, thickness }] }));
@@ -508,6 +572,8 @@ export function PlanView() {
       ? t('plan.hint.furniture', { name: furnKind ? t('furniture.' + furnKind) : '' })
       : tool === 'element'
       ? t(coarse ? 'plan.hint.elementTouch' : 'plan.hint.element', { name: elementKind ? t('kind.' + elementKind) : '' })
+      : tool === 'room' && roomPoly
+      ? t(roomPoly.length >= 3 ? 'plan.hint.roomClose' : 'plan.hint.roomTrace')
       : tool === 'align'
       ? t('plan.hint.align' + scalePts.length)
       : tool === 'rectify'
@@ -527,7 +593,7 @@ export function PlanView() {
         <span className="twisty">{toolsOpen ? '▾' : '▸'}</span> {t('plan.tools')}
       </button>
       <div className={'plan-toolbar' + (toolsOpen ? '' : ' folded')}>
-        {(['select', 'wall', 'door', 'window', 'label'] as Tool[]).map((tl) => (
+        {(['select', 'wall', 'door', 'window', 'label', 'room'] as Tool[]).map((tl) => (
           <button key={tl} className={tool === tl ? 'active' : ''} onClick={() => chooseTool(tl)} title={t('plan.hint.' + tl)}>
             {t('plan.tool.' + tl)}
           </button>
@@ -768,6 +834,13 @@ export function PlanView() {
                 }
             }
             const hit = hitTest(page, p, tol());
+            if (hit?.type === 'room') {
+              // Intérieur d'une pièce : sélection de la pièce, et glisser déplace la vue (comme une zone vide)
+              setSel(hit);
+              select(null);
+              pz.onPointerDown(e, true);
+              return;
+            }
             if (hit && !(hit.type === 'image' && page.images[hit.index]?.background)) {
               setSel(hit);
               select(null);
@@ -848,7 +921,10 @@ export function PlanView() {
           if (placingId) placeSymbol(placingId, { x: Math.round(p.x), y: Math.round(p.y) });
           else onClick(p);
         }}
-        onDoubleClick={() => setChain(null)}
+        onDoubleClick={() => {
+          setChain(null);
+          if (roomPoly && roomPoly.length >= 3) addRoom(roomPoly);
+        }}
         onContextMenu={(e) => {
           // Clic droit : ajouter un élément de l'unifilaire à cet endroit
           e.preventDefault();
@@ -934,6 +1010,14 @@ export function PlanView() {
           </g>
         )}
         {snapped && <circle cx={snapped.x} cy={snapped.y} r={tol() * 0.5} className="snap" />}
+        {tool === 'room' && roomPoly && roomPoly.length > 0 && (
+          <g className="draft">
+            <polyline points={[...roomPoly, ...(cursor ? [cursor] : [])].map((q) => `${q.x},${q.y}`).join(' ')} className="measure" style={{ strokeWidth: tol() * 0.2, fill: 'none' }} />
+            {roomPoly.map((q, i) => (
+              <circle key={'rp' + i} cx={q.x} cy={q.y} r={tol() * (i === 0 && roomPoly.length >= 3 ? 0.8 : 0.5)} className="snap" />
+            ))}
+          </g>
+        )}
         {/* Mise à l'échelle : points cliqués */}
         {tool === 'rectify' && scalePts.length > 0 && (
           <polyline

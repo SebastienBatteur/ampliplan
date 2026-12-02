@@ -3,7 +3,7 @@ import type { NodeKind } from '../model/types';
 import type { FurnitureKind } from '../plan/furniture';
 
 /** Outils du plan. */
-export type PlanTool = 'select' | 'wall' | 'door' | 'window' | 'label' | 'scale' | 'align' | 'rectify' | 'furniture' | 'element';
+export type PlanTool = 'select' | 'wall' | 'door' | 'window' | 'label' | 'room' | 'scale' | 'align' | 'rectify' | 'furniture' | 'element';
 
 /**
  * État de l'outil du plan, partagé entre la barre du plan et la palette « Éléments » de la colonne de gauche

@@ -5,6 +5,9 @@ import { dist, setOpeningWidth, setWallLength } from '../plan/geometry';
 import type { PlanSel } from './PlanView';
 import { FURNITURE, type FurnitureKind } from '../plan/furniture';
 import { RoomEquip } from './RoomEquip';
+import { labelRoom, ROOM_TYPE_LIST } from '../plan/roomKit';
+import { centroid, detectRoom, polygonArea } from '../plan/roomZone';
+import type { Room, RoomType } from '../model/types';
 
 const OPENING_KINDS = ['door', 'doubleDoor', 'frenchDoor', 'slidingDoor', 'window', 'garageDoor', 'stairs'] as const;
 
@@ -109,7 +112,63 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
           <span>{t('plan.item.size')}</span>
           <NumberField min={1} max={10} step={0.5} value={l.size ?? 3} onCommit={(n) => setL({ size: n })} />
         </label>
-        <RoomEquip key={l.id + l.text} text={l.text} labelIndex={sel.index} />
+        <RoomEquip key={l.id + l.text} room={labelRoom(page, sel.index)} />
+      </>
+    );
+  } else if (sel.type === 'room') {
+    const r = (page.rooms ?? [])[sel.index];
+    if (!r) return null;
+    const setR = (patch: Partial<Room>) => editPage((pg) => ({ ...pg, rooms: (pg.rooms ?? []).map((x, i) => (i === sel.index ? { ...x, ...patch } : x)) }));
+    // Murs déplacés depuis : le contour est recherché à nouveau depuis le centre de la pièce
+    const redetect = () => {
+      const poly = detectRoom(page, centroid(r.polygon));
+      if (poly) setR({ polygon: poly });
+      else alert(t('room.redetectFail'));
+    };
+    body = (
+      <>
+        <strong>{t('plan.item.room')}</strong>
+        <label className="field">
+          <span>{t('room.name')}</span>
+          <input value={r.name} onChange={(e) => setR({ name: e.target.value })} />
+        </label>
+        <label className="field">
+          <span>{t('room.type')}</span>
+          <select
+            value={r.type ?? ''}
+            onChange={(e) => {
+              const type = (e.target.value || undefined) as RoomType | undefined;
+              setR({ type, ...(type === 'bathroom' && !r.wetRoom ? { wetRoom: 'yes' as const } : {}) });
+            }}
+          >
+            <option value="">{t('room.typeNone')}</option>
+            {ROOM_TYPE_LIST.map((k) => (
+              <option key={k} value={k}>
+                {t('kit.room.' + k)}
+              </option>
+            ))}
+          </select>
+        </label>
+        <label className="field">
+          <span>{t('room.wet')}</span>
+          <select value={r.wetRoom ?? ''} onChange={(e) => setR({ wetRoom: (e.target.value || undefined) as Room['wetRoom'] })}>
+            <option value="">{t('room.wetUnknown')}</option>
+            <option value="yes">{t('room.wetYes')}</option>
+            <option value="no">{t('room.wetNo')}</option>
+          </select>
+        </label>
+        <p className="small">{t('room.area', { area: (polygonArea(r.polygon) / 1e6).toFixed(1).replace('.', ',') })}</p>
+        <div className="row">
+          <button onClick={redetect} title={t('room.redetectHelp')}>
+            {t('room.redetect')}
+          </button>
+        </div>
+        {r.type ? (
+          <RoomEquip key={r.id + r.type + r.name + (r.wetRoom ?? '')} room={{ name: r.name, type: r.type, polygon: r.polygon, wetRoom: r.wetRoom }} />
+        ) : (
+          <p className="muted small">{t('room.chooseType')}</p>
+        )}
+        <p className="muted small">{t('room.help')}</p>
       </>
     );
   } else if (sel.type === 'furniture') {
