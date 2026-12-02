@@ -249,6 +249,29 @@ export interface Evidence {
 export const MAX_OBSERVATIONS = 20_000;
 export const MAX_PROPOSALS = 5_000;
 
+/**
+ * Champs du projet lus automatiquement (texte d'un dossier PDF, année convertie en date…) : provenance « importée » sur
+ * l'élément réservé `@project`, propriété « measurements.<champ> » ou « meta.<champ> » (audit de clôture RGIE, D). Une
+ * saisie de l'utilisateur retire l'entrée (src/store.ts). Le projet est modifié sur place (import en cours).
+ */
+export function markProjectFields(project: { evidence?: Evidence }, fields: string[], source: string, at = new Date().toISOString()): void {
+  project.evidence ??= emptyEvidence();
+  const prov = project.evidence.provenance;
+  for (const prop of fields) {
+    const i = prov.findIndex((p) => p.nodeId === '@project' && p.prop === prop);
+    const entry: Provenance = { nodeId: '@project', prop, basis: 'imported', observations: ['import:' + source], confidence: 0.5, at };
+    if (i >= 0) prov[i] = entry;
+    else prov.push(entry);
+  }
+}
+
+/** Retire la provenance « importée » des champs du projet saisis par l'utilisateur. */
+export function clearProjectFields<T extends { evidence?: Evidence }>(project: T, fields: string[]): T {
+  const ev = project.evidence;
+  if (!ev || !ev.provenance.some((p) => p.nodeId === '@project' && fields.includes(p.prop))) return project;
+  return { ...project, evidence: { ...ev, provenance: ev.provenance.filter((p) => !(p.nodeId === '@project' && fields.includes(p.prop))) } };
+}
+
 export function emptyEvidence(): Evidence {
   return { version: 1, sources: [], observations: [], proposals: [], questions: [], provenance: [], history: [] };
 }

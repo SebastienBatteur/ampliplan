@@ -8,6 +8,7 @@ import { orientSymbols } from './plan/geometry';
 import { isWallMounted } from './unifilar/symbols';
 import { isSurveyPart } from './rules';
 import { copyProvenance, noteManualEdit } from './assist/apply';
+import { clearProjectFields } from './assist/evidence';
 
 export type View = 'unifilar' | 'plan' | 'board' | 'bom' | 'project' | 'check';
 
@@ -181,8 +182,9 @@ export const useStore = create<State>((set, get) => {
       set({ selectedId: copy.id });
     },
     move: (id, delta) => commit((p) => ({ ...p, roots: moveSibling(p.roots, id, delta) })),
-    setMeta: (patch) => commit((p) => ({ ...p, meta: { ...p.meta, ...patch } })),
-    setMeasurements: (patch) => commit((p) => ({ ...p, measurements: { ...p.measurements, ...patch } })),
+    // Saisie de l'utilisateur : la valeur n'est plus « importée » (audit de clôture RGIE, D)
+    setMeta: (patch) => commit((p) => clearProjectFields({ ...p, meta: { ...p.meta, ...patch } }, Object.keys(patch).map((k) => 'meta.' + k))),
+    setMeasurements: (patch) => commit((p) => clearProjectFields({ ...p, measurements: { ...p.measurements, ...patch } }, Object.keys(patch).map((k) => 'measurements.' + k))),
     startPlacing: (placingId) => set({ placingId }),
     placeSymbol: (nodeId, pos) => {
       const { pageIndex } = get();

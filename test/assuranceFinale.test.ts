@@ -7,6 +7,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkProject } from '../src/rules';
 import { evaluateProject } from '../src/regulations';
+import { emptyEvidence, type Basis } from '../src/assist/evidence';
 import { circuit, existing, node, project } from './rule-cases/fixtures';
 import type { ElNode, Project } from '../src/model/types';
 
@@ -14,6 +15,11 @@ const outcome = (p: Project, id: string) => evaluateProject(p).find((r) => r.id 
 const findings = (p: Project, ruleId: string) => checkProject(p).filter((f) => f.ruleId === ruleId);
 const inv = (power: number | undefined, inverterType = 'dcAc') => node('inverter', { inverterType, ...(power !== undefined ? { power } : {}) });
 const pv = (...invs: ElNode[]) => project(circuit('mcb', 20, 4, invs, 'PV')).p;
+/** Provenance d'une valeur (assistant) : `basis` non confirmée = photo, déduction, import… */
+function prov(p: Project, nodeId: string, prop: string, basis: Basis = 'observed') {
+  p.evidence ??= emptyEvidence();
+  p.evidence.provenance.push({ nodeId, prop, basis, observations: [], confidence: 0.6, at: '2026-12-02T10:00:00.000Z' });
+}
 
 describe('A — photovoltaïque (7.112.1, ≤ 10 kVA)', () => {
   it('reproduction : un seul onduleur de 12 kVA → chapitre 7.112 non applicable, jamais « satisfait »', () => {
@@ -84,6 +90,52 @@ describe('C — isolement (6.4.5.1)', () => {
     delete b.p.measurements.insulationMOhm;
     b.p.measurements.insulationByCircuit = { supprime: 50, [b.sub.children.at(-1)!.id]: 50 };
     expect(outcome(b.p, 'BE-INSULATION')).toBe('insufficientData');
+  });
+});
+
+describe('D — provenance des mesures et des dates', () => {
+  it('reproduction : terre lue dans un PDF importé (non confirmée) → pas « satisfaite »', () => {
+    const p = project(circuit('mcb', 16, 2.5)).p;
+    prov(p, '@project', 'measurements.earthResistanceOhm', 'imported');
+    expect(outcome(p, 'BE-EARTH-RESISTANCE')).not.toBe('satisfied');
+  });
+  it('reproduction : date d’installation déduite par l’import → l’édition appliquée reste à vérifier', () => {
+    const p = existing(project(circuit('mcb', 16, 2.5)), '2022-01-01').p;
+    expect(outcome(p, 'BE-TOOL-EDITION')).toBe('satisfied');
+    prov(p, '@project', 'meta.installationDate', 'imported');
+    expect(outcome(p, 'BE-TOOL-EDITION')).not.toBe('satisfied');
+  });
+  it('mesure saisie à la main (sans provenance) : satisfaite', () => {
+    expect(outcome(project(circuit('mcb', 16, 2.5)).p, 'BE-EARTH-RESISTANCE')).toBe('satisfied');
+  });
+});
+
+describe('E — existence et raccordement déduits d’une photo', () => {
+  it('reproduction : 30 mA dont l’existence vient d’une photo → BE-RCD-HIGH-SENSITIVITY pas « satisfaite »', () => {
+    const b = project(circuit('mcb', 16, 2.5, [node('socket', { earth: true, childSafety: true })], 'Prises'));
+    prov(b.p, b.rcd30.id, '@node');
+    expect(outcome(b.p, 'BE-RCD-HIGH-SENSITIVITY')).not.toBe('satisfied');
+  });
+  it('reproduction : raccordement (@parent) du 30 mA déduit → pas « satisfaite »', () => {
+    const b = project(circuit('mcb', 16, 2.5, [node('socket', { earth: true, childSafety: true })], 'Prises'));
+    prov(b.p, b.rcd30.id, '@parent');
+    expect(outcome(b.p, 'BE-RCD-HIGH-SENSITIVITY')).not.toBe('satisfied');
+  });
+  it('reproduction : sensibilité du 30 mA lue sur une photo → pas « satisfaite »', () => {
+    const b = project(circuit('mcb', 16, 2.5, [node('socket', { earth: true, childSafety: true })], 'Prises'));
+    prov(b.p, b.rcd30.id, 'residualCurrent');
+    expect(outcome(b.p, 'BE-RCD-HIGH-SENSITIVITY')).not.toBe('satisfied');
+  });
+  it('reproduction : prise de terre dont l’existence vient d’une photo → BE-EARTH-ELECTRODE pas « satisfaite »', () => {
+    const b = project(circuit('mcb', 16, 2.5));
+    const earth = b.board.children.find((c) => c.kind === 'earthBar')!.children[0];
+    prov(b.p, earth.id, '@node');
+    expect(outcome(b.p, 'BE-EARTH-ELECTRODE')).not.toBe('satisfied');
+  });
+  it('valeur confirmée : satisfaite', () => {
+    const b = project(circuit('mcb', 16, 2.5, [node('socket', { earth: true, childSafety: true })], 'Prises'));
+    prov(b.p, b.rcd30.id, '@node', 'confirmed');
+    expect(outcome(b.p, 'BE-RCD-HIGH-SENSITIVITY')).toBe('satisfied');
   });
 });
 

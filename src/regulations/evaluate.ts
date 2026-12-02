@@ -19,8 +19,8 @@ export interface RequirementResult {
   outcome: Outcome;
   /** Constats du moteur à l'origine du résultat (vide si aucun). */
   findings: Finding[];
-  /** Raison courte (code) : `finding`, `notApplicable`, `missingData`, `expert`, `derogation`. */
-  reason: 'finding' | 'notApplicable' | 'missingData' | 'expert' | 'derogation' | 'none';
+  /** Raison courte (code) : `finding`, `notApplicable`, `missingData`, `expert`, `derogation`, `unconfirmed` (donnée non confirmée). */
+  reason: 'finding' | 'notApplicable' | 'missingData' | 'expert' | 'derogation' | 'unconfirmed' | 'none';
 }
 
 /** Applicabilité et disponibilité des données d'une exigence pour un projet (be/applicability.ts). */

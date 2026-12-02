@@ -18,6 +18,7 @@ import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
 import { Warnings } from './warnings';
 import { applyPdfInfo, checkBom, inZone, noWallZones, readBom, readCableLengths, readInstallationPeriod, readMainProtection, readMeasurements, readPdfInfo, type Rect } from './pdfInfo';
+import { markProjectFields } from '../assist/evidence';
 
 /** Morceau de texte d'une page (origine en haut à gauche, en points PDF). */
 export interface PdfText {
@@ -445,6 +446,8 @@ export function importPdfDossier(items: PdfText[], pages: PdfPageSize[], fileNam
     project.measurements = { ...project.measurements, ...meas };
     if (meas.earthResistanceOhm !== undefined) warnings.add('imp.pdf.measEarth', { ohm: meas.earthResistanceOhm });
     if (meas.insulationMOhm !== undefined) warnings.add('imp.pdf.measInsulation', { mohm: meas.insulationMOhm });
+    // Valeurs lues dans le texte du PDF : à confirmer (jamais une preuve de mesure)
+    markProjectFields(project, Object.keys(meas).filter((k) => k !== 'measuredOn').map((k) => 'measurements.' + k), 'pdf');
   }
   const lengths = readCableLengths(items);
   let withLength = 0;
@@ -460,6 +463,7 @@ export function importPdfDossier(items: PdfText[], pages: PdfPageSize[], fileNam
   const period = readInstallationPeriod(items);
   if (period?.to) {
     project.meta.installationDate = period.to;
+    markProjectFields(project, ['meta.installationDate'], 'pdf');
     if (period.from && period.from < '1981-10-01') warnings.add('imp.pdf.before1981');
     if (period.from && period.from !== period.to) warnings.add('imp.pdf.periodRange', { from: period.from, to: period.to });
     else warnings.add('imp.pdf.period', { date: period.to });

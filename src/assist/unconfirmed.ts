@@ -23,7 +23,7 @@ import type { Finding, FindingStatus, RuleDependencies, SurveyFact } from '../ru
 import { severityOf } from '../rules/context';
 import { isSeries } from '../model/tree';
 import { BE_DEPENDENCIES, PART, propsOf } from '../regulations/be/dependencies';
-import type { Question } from './evidence';
+import { UNCONFIRMED_BASES, type Question } from './evidence';
 import { unconfirmed } from './apply';
 import { historicByNode } from './historic';
 
@@ -116,7 +116,9 @@ export function withUnconfirmed(project: Project, findings: Finding[], surveyIds
   const deduced = unconfirmedByNode(project);
   const contra = contradictionsByNode(project);
   const historic = historicByNode(project, surveyIds);
-  if (!deduced.size && !contra.size && !historic.size) return findings;
+  // Champs du projet lus automatiquement et non confirmés (mesures, date : audit de clôture RGIE, D)
+  const fields = [...new Set((project.evidence.provenance ?? []).filter((p) => p.nodeId === '@project' && UNCONFIRMED_BASES.has(p.basis)).map((p) => p.prop))];
+  if (!deduced.size && !contra.size && !historic.size && !fields.length) return findings;
   const parentOf = parents(project);
   const byId = new Map<string, ElNode>();
   const index = (list: ElNode[]): void => list.forEach((n) => (byId.set(n.id, n), index(n.children)));
@@ -139,8 +141,16 @@ export function withUnconfirmed(project: Project, findings: Finding[], surveyIds
     for (const [at, props] of m) if (concerns(f, at, props, deps, rel)) return true;
     return false;
   };
+  const fieldHit = (f: Finding) => {
+    const deps = dependencies?.[f.ruleId];
+    return !!deps && fields.some((k) => (k.startsWith('meta.') && deps.meta.includes(k.slice(5))) || (k.startsWith('measurements.') && deps.measurements.includes(k.slice(13))));
+  };
   const marked = findings.map((f) => {
     if (f.status === 'derogation' || f.requirement === 'documentary') return f;
+    if (fieldHit(f)) {
+      if (f.status === 'nonCompliant' || f.status === 'warning') return reclassify(f, 'potential', 'deduced');
+      return f.inferred ? f : { ...f, inferred: true };
+    }
     if (UNSETTLED.includes(f.status ?? 'warning') && hits(f, contra)) return reclassify(f, 'contradictory', 'contradictory');
     if (hits(f, deduced)) {
       // Une non-conformité (ou un avertissement) qui repose sur une valeur non confirmée devient une anomalie potentielle.
@@ -177,6 +187,17 @@ export function withUnconfirmed(project: Project, findings: Finding[], surveyIds
       }),
     ),
   ];
+  if (fields.length)
+    extra.push({
+      ruleId: 'R-UNCONFIRMED',
+      severity: 'info',
+      status: 'manualCheck',
+      hazard: 'none',
+      blocking: false,
+      requirement: 'physical',
+      knowledge: 'deduced',
+      params: { props: fields.join(', ') },
+    });
   if (historic.size)
     extra.push({
       ruleId: 'R-HISTORIC',

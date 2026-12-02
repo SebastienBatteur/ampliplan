@@ -7,6 +7,8 @@ import type { Finding } from '../rules/types';
 import { CHECKS } from './be/applicability';
 import { REQUIREMENTS } from './be/requirements';
 import { evaluateRequirements, type RequirementResult } from './evaluate';
+import { BE_DEPENDENCIES } from './be/dependencies';
+import { dependsOnUncertain, uncertainInputs } from './uncertain';
 
 export { REQUIREMENTS } from './be/requirements';
 export { SOURCES, RGIE_L1_V07, REGISTRY_REVIEWED_ON } from './be/source';
@@ -21,5 +23,9 @@ export function requirementOfRule(ruleId: string) {
 
 /** Résultat par exigence pour un projet (Belgique). Les constats peuvent être fournis s'ils sont déjà calculés. */
 export function evaluateProject(project: Project, findings: Finding[] = checkProject(project)): RequirementResult[] {
-  return evaluateRequirements(project, findings, REQUIREMENTS, CHECKS);
+  const inputs = uncertainInputs(project);
+  // Donnée non confirmée (photo, déduction, import) ou contradictoire parmi les dépendances : jamais « satisfaite »
+  return evaluateRequirements(project, findings, REQUIREMENTS, CHECKS).map((r) =>
+    r.outcome === 'satisfied' && dependsOnUncertain(REQUIREMENTS.find((x) => x.id === r.id)?.rules ?? [], BE_DEPENDENCIES, inputs) ? { ...r, outcome: 'toVerify', reason: 'unconfirmed' } : r,
+  );
 }

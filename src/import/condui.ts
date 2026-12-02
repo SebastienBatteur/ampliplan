@@ -13,6 +13,7 @@ import { Warnings } from './warnings';
 import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
 import { splitRcdType } from '../model/rcd';
+import { markProjectFields } from '../assist/evidence';
 
 type Obj = Record<string, unknown>;
 type Props = Record<string, PropValue>;
@@ -182,7 +183,11 @@ export function importCondui(text: string, fileName = 'Projet Condui'): ConduiIm
     ean: str(pj.meterEanCode),
   };
   const year = num(pj.yearOfConstruction);
-  if (year && year > 1900) project.meta.installationDate = String(year);
+  if (year && year > 1900) {
+    project.meta.installationDate = String(year);
+    // Année seule convertie en date (ne tranche pas les dates du RGIE dans l'année) : à confirmer
+    markProjectFields(project, ['meta.installationDate'], 'condui');
+  }
 
   // ——— Schéma ———
   const nodeOf = new Map<string, ElNode>();
