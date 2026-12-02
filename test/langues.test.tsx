@@ -79,3 +79,18 @@ describe('E1 : protection du gestionnaire de réseau (5.3.5.5 j)', () => {
     for (const l of ['nl', 'en', 'de'] as const) expect(ruleText(f, t(l))).toMatch(/5\.3\.5\.5 j/);
   });
 });
+
+describe('nom du règlement dans les libellés des éditions et du référentiel (essai dans l’application, 02/12/2026)', () => {
+  it('AREI en néerlandais, A.O.E.A. en allemand, RGIE en français et en anglais', async () => {
+    const { BE_EDITIONS } = await import('../src/rules/be/catalog');
+    const { belgium } = await import('../src/rules/be/rgie');
+    const named = [...BE_EDITIONS.map((e) => e.label), belgium.label].filter((label) => /RGIE/.test(label.fr ?? ''));
+    expect(named).toHaveLength(3);
+    for (const label of named) {
+      expect(label.nl).toMatch(/AREI/);
+      expect(label.de).toMatch(/A\.O\.E\.A\./);
+      expect(label.de).not.toMatch(/AREI|RGIE/);
+      expect(label.en).toMatch(/RGIE/);
+    }
+  });
+});

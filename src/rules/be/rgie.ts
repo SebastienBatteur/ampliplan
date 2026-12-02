@@ -828,7 +828,7 @@ function checkRgie(project: Project): Finding[] {
 export const belgium: RulePack = {
   id: 'BE-RGIE',
   country: 'BE',
-  label: { fr: 'Belgique — RGIE (Livre 1)', nl: 'België — AREI (Boek 1)', en: 'Belgium — RGIE (Book 1)', de: 'Belgien — AREI (Buch 1)' },
+  label: { fr: 'Belgique — RGIE (Livre 1)', nl: 'België — AREI (Boek 1)', en: 'Belgium — RGIE (Book 1)', de: 'Belgien — A.O.E.A. (Buch 1)' },
   versions: ['new', 'old'],
   editions: BE_EDITIONS,
   rules: BE_RULES,

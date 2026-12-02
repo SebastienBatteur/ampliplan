@@ -29,7 +29,7 @@ export const BE_EDITIONS: Edition[] = [
     from: DATES.value.pre1981Until,
     until: '2020-06-01',
     legal: 'AR du 10 mars 1981',
-    label: { fr: 'Ancien RGIE (1981–2020)', nl: 'Oud AREI (1981–2020)', en: 'Former RGIE (1981–2020)', de: 'Alte AREI (1981–2020)' },
+    label: { fr: 'Ancien RGIE (1981–2020)', nl: 'Oud AREI (1981–2020)', en: 'Former RGIE (1981–2020)', de: 'Alte A.O.E.A. (1981–2020)' },
   },
   {
     id: '2020',
@@ -40,7 +40,7 @@ export const BE_EDITIONS: Edition[] = [
       { date: DATES.value.rgie2025, note: 'Modifications du Livre 1 (socles IPXX-D, salles de bain)' },
       { date: DATES.value.v07, note: 'Version 07 du Livre 1 (15/09/2026)' },
     ],
-    label: { fr: 'RGIE Livre 1 (depuis le 1/6/2020)', nl: 'AREI Boek 1 (sinds 1/6/2020)', en: 'RGIE Book 1 (since 1/6/2020)', de: 'AREI Buch 1 (seit 1.6.2020)' },
+    label: { fr: 'RGIE Livre 1 (depuis le 1/6/2020)', nl: 'AREI Boek 1 (sinds 1/6/2020)', en: 'RGIE Book 1 (since 1/6/2020)', de: 'A.O.E.A. Buch 1 (seit 1.6.2020)' },
   },
 ];
 
