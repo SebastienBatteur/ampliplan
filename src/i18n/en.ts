@@ -590,6 +590,7 @@ export const en: Partial<Dict> = {
   'meas.ok': "Compliant",
   'meas.earthRequirement': '< {max} Ω (above {extra} Ω: additional measures)',
   'meas.ko': "Not compliant",
+  'meas.unconfirmed': "To be confirmed (value taken from a document, not confirmed)",
   'meas.rcd': "RCD",
   'meas.tripMs': "Trip time (ms)",
   'meas.result': "Test",

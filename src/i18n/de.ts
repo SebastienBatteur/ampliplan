@@ -643,6 +643,7 @@ export const de: Partial<Dict> = {
   "meas.ok": "Konform",
   "meas.earthRequirement": "< {max} Ω (über {extra} Ω: zusätzliche Maßnahmen)",
   "meas.ko": "Nicht konform",
+  "meas.unconfirmed": "Zu bestätigen (aus einem Dokument übernommener, unbestätigter Wert)",
   "meas.rcd": "Differenzstrom-Schutzeinrichtung",
   "meas.tripMs": "Auslösung (ms)",
   "meas.result": "Prüfung",

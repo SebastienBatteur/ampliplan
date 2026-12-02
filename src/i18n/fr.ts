@@ -589,6 +589,7 @@ export const fr = {
   'meas.ok': "Conforme",
   'meas.earthRequirement': '< {max} Ω (au-delà de {extra} Ω : mesures complémentaires)',
   'meas.ko': "Non conforme",
+  'meas.unconfirmed': "À confirmer (valeur reprise d'un document, non confirmée)",
   'meas.rcd': "Différentiel",
   'meas.tripMs': "Déclenchement (ms)",
   'meas.result': "Essai",

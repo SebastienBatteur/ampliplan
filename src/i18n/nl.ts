@@ -590,6 +590,7 @@ export const nl: Partial<Dict> = {
   'meas.ok': "Conform",
   'meas.earthRequirement': '< {max} Ω (boven {extra} Ω: aanvullende maatregelen)',
   'meas.ko': "Niet conform",
+  'meas.unconfirmed': "Te bevestigen (waarde overgenomen uit een document, niet bevestigd)",
   'meas.rcd': "Differentieel",
   'meas.tripMs': "Uitschakeling (ms)",
   'meas.result': "Test",

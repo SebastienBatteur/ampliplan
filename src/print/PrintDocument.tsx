@@ -29,6 +29,7 @@ import { QrCode } from '../ui/QrCode';
 import { isHttpsUrl, qrLabelPayload } from './qrLabel';
 import { circuitRows } from './circuitList';
 import { EARTH_EXTRA_MEASURES_ABOVE, EARTH_MAX, INSULATION_MIN, RCD_TRIP_MAX } from '../regulations/be/values';
+import { uncertainInputs } from '../regulations/uncertain';
 
 export type PaperFormat = 'A4' | 'A3';
 export interface PrintSections {
@@ -480,11 +481,14 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
   if (sec.measures) {
     const m = project.measurements;
-    const okKo = (ok: boolean | undefined) => (ok === undefined ? '—' : ok ? t('meas.ok') : t('meas.ko'));
+    // Valeur reprise d'un document (import) ou d'une photo, non confirmée : jamais « conforme » sur le dossier imprimé
+    const unsure = uncertainInputs(project).fields;
+    const okKo = (ok: boolean | undefined, field?: string) =>
+      ok === undefined ? '—' : field && unsure.has('measurements.' + field) ? t('meas.unconfirmed') : ok ? t('meas.ok') : t('meas.ko');
     const rows: [string, string, string, string][] = [
-      [t('project.earthResistance'), m.earthResistanceOhm !== undefined ? `${m.earthResistanceOhm} Ω` : '—', t('meas.earthRequirement', { max: EARTH_MAX.value, extra: EARTH_EXTRA_MEASURES_ABOVE.value }), m.earthResistanceOhm === undefined ? '—' : okKo(m.earthResistanceOhm < EARTH_MAX.value)],
-      [t('project.insulation'), m.insulationMOhm !== undefined ? `${m.insulationMOhm} MΩ` : '—', `≥ ${String(INSULATION_MIN.value).replace('.', t('num.decimal'))} MΩ`, m.insulationMOhm === undefined ? '—' : okKo(m.insulationMOhm >= INSULATION_MIN.value)],
-      [t('project.bonding'), '', '', okKo(m.bondingOk)],
+      [t('project.earthResistance'), m.earthResistanceOhm !== undefined ? `${m.earthResistanceOhm} Ω` : '—', t('meas.earthRequirement', { max: EARTH_MAX.value, extra: EARTH_EXTRA_MEASURES_ABOVE.value }), m.earthResistanceOhm === undefined ? '—' : okKo(m.earthResistanceOhm < EARTH_MAX.value, 'earthResistanceOhm')],
+      [t('project.insulation'), m.insulationMOhm !== undefined ? `${m.insulationMOhm} MΩ` : '—', `≥ ${String(INSULATION_MIN.value).replace('.', t('num.decimal'))} MΩ`, m.insulationMOhm === undefined ? '—' : okKo(m.insulationMOhm >= INSULATION_MIN.value, 'insulationMOhm')],
+      [t('project.bonding'), '', '', okKo(m.bondingOk, 'bondingOk')],
     ];
     const covered = (r: ElNode) => {
       const l = [...walk(r.children)].filter((w) => w.node.kind === 'protection' && numbering.get(w.node.id)).map((w) => numbering.get(w.node.id)!);
@@ -498,7 +502,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
         `${t('meas.rcd')} ${node.props.ratedCurrent ? node.props.ratedCurrent + ' A ' : ''}${node.props.residualCurrent} mA${node.props.rcdType ? ' ' + node.props.rcdType : ''}${covered(node)}`,
         test?.tripMs !== undefined ? `${test.tripMs} ms` : '—',
         `≤ ${max} ms`,
-        okKo(test?.ok ?? (test?.tripMs !== undefined ? test.tripMs <= max : undefined)),
+        okKo(test?.ok ?? (test?.tripMs !== undefined ? test.tripMs <= max : undefined), 'rcdTests'),
       ]);
     }
     pages.push({

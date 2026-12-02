@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { unconfirmedMarks } from '../src/assist/marks';
 import { confirmHistoric } from '../src/assist/apply';
 import { proposeCorrection } from '../src/assist/corrections';
-import { emptyEvidence } from '../src/assist/evidence';
+import { emptyEvidence, markProjectFields } from '../src/assist/evidence';
 import { cableLabel, makeLabelFn, protectionLines } from '../src/ui/labels';
 import { circuitRows } from '../src/print/circuitList';
 import { layoutUnifilar } from '../src/unifilar/layout';
@@ -135,3 +135,21 @@ describe('dossier imprimé : travaux sur plusieurs pages', () => {
   });
 });
 
+
+describe('Mesures non confirmées dans le dossier imprimé (essai dans l’application, 02/12/2026)', () => {
+  const measures = (p: Project) => {
+    const numbering = computeNumbering(p.roots);
+    const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: checkProject(p), draft: 'none' as const, lang: 'fr' as const };
+    const page = buildPages(ctx, 'A4', { ...SECTIONS, unifilar: false, circuits: false, checks: false, measures: true }).find((pg) => pg.kind === t('print.measures'))!;
+    return renderToStaticMarkup(<>{page.body}</>);
+  };
+  it('valeur importée d’un PDF : « À confirmer », jamais « Conforme » ; saisie par l’utilisateur : « Conforme »', () => {
+    const { p } = project({ kind: 'new', old: false });
+    p.measurements = { earthResistanceOhm: 20, insulationMOhm: 10 };
+    expect(measures(p).match(/Conforme/g)).toHaveLength(2);
+    markProjectFields(p, ['measurements.earthResistanceOhm'], 'pdf');
+    const html = measures(p);
+    expect(html).toContain('À confirmer (valeur reprise d');
+    expect(html.match(/>Conforme</g)).toHaveLength(1);
+  });
+});
