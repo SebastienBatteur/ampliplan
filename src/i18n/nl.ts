@@ -831,6 +831,8 @@ export const nl: Partial<Dict> = {
   'print.correctionsMore': "Voorgestelde correcties (vervolg, {n} in totaal)",
   'check.blocking': '{n} blokkerende vaststelling(en) voor het keuringsdossier (het werkdocument blijft exporteerbaar).',
   'check.disclaimer': 'Hulpmiddel: vervangt de tekst van het AREI en het oordeel van het erkend organisme niet.',
+  'check.officialText': "Officiële tekst: {title}, versie {version} van {date} (pdf, FOD Economie).",
+  'check.officialOlder': "Oudere vertaling dan de referentieversie.",
   'check.advice': 'Advies',
   'severity.error': 'Niet conform',
   'severity.warning': 'Te verbeteren',

@@ -71,6 +71,8 @@ export const de: Partial<Dict> = {
   'print.corrections': "Vorgeschlagene Korrekturen ({n}): auszuführende Arbeiten, Ausführung nicht bestätigt",
   'print.correctionsMore': "Vorgeschlagene Korrekturen (Fortsetzung, insgesamt {n})",
   'check.disclaimer': "Prüfhilfe: ersetzt weder den Text der A.O.E.A. noch die Beurteilung der zugelassenen Stelle.",
+  'check.officialText': "Amtlicher Text: {title}, Fassung {version} vom {date} (PDF, FÖD Wirtschaft).",
+  'check.officialOlder': "Deutsche Übersetzung, älter als die französische und niederländische Fassung 07 vom 15.09.2026.",
   'check.advice': 'Hinweis',
   'severity.error': 'Nicht konform',
   'severity.warning': 'Zu beheben',

@@ -38,6 +38,8 @@ export interface OfficialSource {
   appliesFrom: string;
   legal: string;
   url: string;
+  /** Versions officielles dans les autres langues nationales (néerlandais, allemand), avec leur propre version. */
+  translations?: Partial<Record<'nl' | 'de', { title: string; version: string; publishedOn: string; url: string }>>;
 }
 
 /** Référence exacte dans le texte officiel (ou dans une norme pour une exigence normative). */

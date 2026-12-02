@@ -830,6 +830,8 @@ export const fr = {
   'print.correctionsMore': "Corrections proposées (suite, {n} au total)",
   'check.blocking': '{n} constat(s) bloquant(s) pour le dossier de réception (le document de travail reste exportable).',
   'check.disclaimer': "Aide à la vérification : ne remplace ni le texte du RGIE ni l'avis de l'organisme agréé.",
+  'check.officialText': "Texte officiel : {title}, version {version} du {date} (PDF, SPF Économie).",
+  'check.officialOlder': "Traduction plus ancienne que la version de référence.",
   'check.advice': 'Conseil',
   'severity.error': 'Non conforme',
   'severity.warning': 'À corriger',

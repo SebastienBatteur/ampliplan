@@ -11,7 +11,7 @@ import { BE_DEPENDENCIES } from './be/dependencies';
 import { dependsOnUncertain, uncertainInputs } from './uncertain';
 
 export { REQUIREMENTS } from './be/requirements';
-export { SOURCES, RGIE_L1_V07, REGISTRY_REVIEWED_ON } from './be/source';
+export { SOURCES, RGIE_L1_V07, REGISTRY_REVIEWED_ON, officialText } from './be/source';
 export { DEROGATIONS } from './be/derogations';
 export { summarize, type Outcome, type RequirementResult } from './evaluate';
 export type { RegRequirement, RequirementNature, DocValidation, HumanValidation } from './types';

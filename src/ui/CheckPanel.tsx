@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { evaluateProject, summarize } from '../regulations';
+import { evaluateProject, officialText, summarize } from '../regulations';
 import { useStore } from '../store';
 import { useDerived } from './derived';
 import {
@@ -370,6 +370,7 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
 export function CheckPanel() {
   const t = useStore((s) => s.t);
   const lang = useStore((s) => s.lang);
+  const official = officialText(lang);
   const project = useStore((s) => s.project);
   const setMeta = useStore((s) => s.setMeta);
   const { findings, numbering } = useDerived();
@@ -389,7 +390,13 @@ export function CheckPanel() {
   const reqSummary = { ok: counts.satisfied, nok: counts.notSatisfied, na: counts.notApplicable, pending: counts.insufficientData + counts.toVerify, rec: counts.recommendation };
   return (
     <div className="page-panel">
-      <p className="muted small">{t('check.disclaimer')}</p>
+      <p className="muted small">
+        {t('check.disclaimer')}{' '}
+        <a href={official.url} target="_blank" rel="noopener noreferrer">
+          {t('check.officialText', { title: official.title, version: official.version, date: official.publishedOn.split('-').reverse().join(lang === 'de' ? '.' : '/') })}
+        </a>
+        {official.older ? ' ' + t('check.officialOlder') : ''}
+      </p>
       <p>
         <strong>
           {t('project.installationKind')}

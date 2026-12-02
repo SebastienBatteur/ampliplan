@@ -81,6 +81,7 @@ export function transparencyBody(titleOf: (slug: string) => string | undefined):
   <ul>
     <li><strong>${esc(RGIE_L1_V07.title)}</strong>, version ${esc(RGIE_L1_V07.version)} du ${date(RGIE_L1_V07.publishedOn)}, applicable depuis le ${date(RGIE_L1_V07.appliesFrom)} (${esc(RGIE_L1_V07.legal)}).</li>
     <li>Texte officiel : <a href="${RGIE_L1_V07.url}" rel="noopener">publication du SPF Économie (PDF)</a>.</li>
+    <li>Versions officielles dans les autres langues nationales : <a href="${RGIE_L1_V07.translations!.nl!.url}" rel="noopener">AREI, Boek 1 (néerlandais, version ${esc(RGIE_L1_V07.translations!.nl!.version)} du ${date(RGIE_L1_V07.translations!.nl!.publishedOn)})</a> ; <a href="${RGIE_L1_V07.translations!.de!.url}" rel="noopener">Allgemeine Ordnung für elektrische Anlagen, Buch 1 (allemand, version ${esc(RGIE_L1_V07.translations!.de!.version)} du ${date(RGIE_L1_V07.translations!.de!.publishedOn)}, traduction plus ancienne que la version française)</a>. Voltaplan affiche dans le panneau Contrôle le texte de la langue choisie.</li>
     <li>Dernière révision du registre : ${date(REGISTRY_REVIEWED_ON)}.</li>
     <li>Champ : installations électriques domestiques à basse tension en Belgique, neuves ou existantes (avec l’époque de chaque partie : avant le 1/10/1981, ancien RGIE, Livre 1).</li>
   </ul>

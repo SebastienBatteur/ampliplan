@@ -831,6 +831,8 @@ export const en: Partial<Dict> = {
   'print.correctionsMore': "Proposed corrections (continued, {n} in total)",
   'check.blocking': '{n} blocking finding(s) for the inspection file (the working document can still be exported).',
   'check.disclaimer': 'Checking aid: does not replace the RGIE text or the opinion of the approved inspection body.',
+  'check.officialText': "Official text (French; no official English version): {title}, version {version} of {date} (PDF, FPS Economy).",
+  'check.officialOlder': "Older translation than the reference version.",
   'check.advice': 'Advice',
   'severity.error': 'Non-compliant',
   'severity.warning': 'To fix',
