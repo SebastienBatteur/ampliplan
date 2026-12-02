@@ -1,0 +1,386 @@
+/**
+ * Raccordement des éléments ajoutés à une pièce (fonctions pures, testées) : Voltaplan propose pour chaque élément du
+ * kit un circuit existant, un nouveau circuit ou « non raccordé », l'utilisateur relit et change, puis on applique.
+ *
+ * Règles suivies, toutes référencées dans src/regulations/be/values.ts et contrôlées ensuite par le moteur RGIE :
+ *  - circuit dédié pour les appareils de la liste de 5.2.1.2 (cuisinière, four, taque, lave-linge, sèche-linge,
+ *    lave-vaisselle, borne) et ceux qui peuvent dépasser 2 600 W : un nouveau circuit par appareil ;
+ *  - au plus 8 socles par circuit de prises, les appareils fixes comptant comme un socle (5.3.5.2 b, même comptage que
+ *    le contrôle) ;
+ *  - prises, éclairage, local humide et appareils de lavage sous un différentiel 30 mA (4.2.4.3 b), et au plus 8
+ *    circuits terminaux par 30 mA (4.2.4.3 b) ; sinon un nouveau différentiel 30 mA de type A (5.3.5.3 a) ;
+ *  - nouveau circuit : section minimale (2,5 mm² ; 1,5 mm² sans socle, 5.2.1.2 et tableau 5.1) et calibre maximal du
+ *    disjoncteur pour cette section (tableau 4.11). Circuit dédié : section et calibre laissés vides (ils dépendent
+ *    de la puissance de l'appareil). Rien d'autre n'est rempli : les données manquantes restent signalées.
+ *
+ * Le RGIE ne fixe pas de nombre de points pour l'éclairage : aucune limite n'est appliquée. Un circuit propre au local
+ * humide est un choix de Voltaplan, pas une exigence.
+ */
+import { createNode, isCircuit, isRcd, uid } from '../model/tree';
+import type { ElNode, Project } from '../model/types';
+import { RCD30_APPLIANCES } from '../model/schema';
+import { dedicatedNeed, socketCircuitPoints } from '../rules/be/rgie';
+import { CIRCUITS_PER_RCD30_MAX, RCD_HIGH_SENSITIVITY, SECTION_MIN_GENERAL, SECTION_MIN_NO_SOCKET, SOCKETS_PER_CIRCUIT_MAX, TABLE_4_11 } from '../regulations/be/values';
+
+type T = (key: string, params?: Record<string, string | number>) => string;
+
+/** Élément du kit ajouté (non raccordé) : ses racines dans `project.loose`. */
+export interface WireItem {
+  key: string;
+  nodes: ElNode[];
+}
+
+export type Category = 'lighting' | 'sockets' | 'dedicated' | 'none';
+
+export interface ItemInfo {
+  key: string;
+  category: Category;
+  /** Points au sens de 5.3.5.2 b (tous les exemplaires). */
+  points: number;
+  /** Sous un 30 mA (4.2.4.3 b). */
+  needs30: boolean;
+  /** Type de l'appareil d'un circuit dédié. */
+  appliance?: string;
+}
+
+/** Cible d'un élément : non raccordé, nouveau circuit, ou circuit existant (`c:<id de la protection>`). */
+export type Target = 'loose' | 'new' | `c:${string}`;
+
+const n = (v: unknown) => (typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : undefined);
+const all = (xs: ElNode[]): ElNode[] => xs.flatMap((x) => [x, ...all(x.children)]);
+const under30 = (chain: ElNode[]) => chain.some((a) => isRcd(a) && (n(a.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value);
+
+/** Circuit de prises fictif : pour compter les points d'un élément comme le contrôle. */
+const pointsOf = (nodes: ElNode[]) => {
+  const cable = createNode('cable');
+  cable.children = nodes;
+  const prot = createNode('protection');
+  prot.children = [cable];
+  return socketCircuitPoints(prot).points;
+};
+
+export function itemInfo(it: WireItem): ItemInfo {
+  const nodes = all(it.nodes);
+  const appliances = nodes.filter((x) => x.kind === 'appliance' || x.kind === 'motor');
+  const dedicated = appliances.find((a) => dedicatedNeed(a) !== 'no');
+  const wet = nodes.some((x) => x.props.wetRoom === 'yes');
+  const rcd30App = appliances.some((a) => RCD30_APPLIANCES.has(String(a.props.applianceType)));
+  const points = pointsOf(it.nodes);
+  if (dedicated) return { key: it.key, category: 'dedicated', points, needs30: wet || rcd30App, appliance: String(dedicated.props.applianceType ?? dedicated.kind) };
+  // Prise TV, prise de données… : pas un point d'utilisation d'un circuit électrique
+  if (!nodes.some((x) => ['socket', 'light', 'appliance', 'motor'].includes(x.kind))) return { key: it.key, category: 'none', points: 0, needs30: false };
+  const category = nodes.some((x) => x.kind === 'socket' || x.kind === 'appliance' || x.kind === 'motor') ? 'sockets' : 'lighting';
+  return { key: it.key, category, points, needs30: true };
+}
+
+// ————— Tableaux et circuits existants —————
+
+/**
+ * Tableaux « réels » : un groupe de circuits sous un différentiel d'un tableau (le « 30 mA » d'un projet neuf) n'en est
+ * pas un ; un tableau alimenté par un câble (sous-tableau) en est un.
+ */
+export function realBoards(project: Project): ElNode[] {
+  const out: ElNode[] = [];
+  const rec = (xs: ElNode[], parent: ElNode | null, inBoard: boolean) => {
+    for (const x of xs) {
+      const group = x.kind === 'board' && inBoard && !!parent && parent.kind === 'protection';
+      if (x.kind === 'board' && !group) out.push(x);
+      rec(x.children, x, inBoard || x.kind === 'board');
+    }
+  };
+  rec(project.roots, null, false);
+  return out;
+}
+
+export interface CircuitInfo {
+  id: string;
+  name: string;
+  kind: 'lighting' | 'sockets' | 'dedicated';
+  /** Points au sens de 5.3.5.2 b, et nombre de socles. */
+  points: number;
+  sockets: number;
+  under30: boolean;
+  /** Emplacements des points du circuit. */
+  rooms: string[];
+}
+
+interface Scope {
+  circuits: { node: ElNode; chain: ElNode[] }[];
+  rcds: { node: ElNode; count: number }[];
+}
+
+/** Circuits et 30 mA d'un tableau (sans entrer dans un autre tableau réel). */
+function scopeOf(board: ElNode): Scope {
+  const circuits: Scope['circuits'] = [];
+  const rcds: Scope['rcds'] = [];
+  const rec = (x: ElNode, chain: ElNode[]) => {
+    for (const c of x.children) {
+      if (c.kind === 'board' && x.kind !== 'protection') continue; // sous-tableau (alimenté par un câble) : hors de ce tableau
+      if (isCircuit(c)) circuits.push({ node: c, chain: [...chain, c] });
+      if (isRcd(c) && (n(c.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value)
+        rcds.push({ node: c, count: all(c.children).filter(isCircuit).length + (isCircuit(c) ? 1 : 0) });
+      rec(c, [...chain, c]);
+    }
+  };
+  rec(board, [board]);
+  return { circuits, rcds };
+}
+
+export function boardCircuits(project: Project, boardId: string): CircuitInfo[] {
+  const board = realBoards(project).find((b) => b.id === boardId);
+  if (!board) return [];
+  return scopeOf(board).circuits.map(({ node, chain }) => {
+    const content = all(node.children);
+    const { sockets, points } = socketCircuitPoints(node);
+    const ded = content.some((c) => (c.kind === 'appliance' || c.kind === 'motor') && dedicatedNeed(c) === 'yes');
+    return {
+      id: node.id,
+      name: String(node.props.circuitName ?? '').trim(),
+      kind: ded ? 'dedicated' : sockets || content.some((c) => c.kind === 'appliance' || c.kind === 'motor') ? 'sockets' : 'lighting',
+      points,
+      sockets,
+      under30: under30(chain),
+      rooms: [...new Set(content.map((c) => (c.location ?? '').trim()).filter(Boolean))],
+    };
+  });
+}
+
+// ————— Proposition —————
+
+export interface RoomCtx {
+  name: string;
+  wet: boolean;
+  /** Installation existante : rien n'est raccordé par défaut (on ne suppose pas le câblage d'un relevé). */
+  existing?: boolean;
+}
+
+const MAX = SOCKETS_PER_CIRCUIT_MAX.value;
+const same = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/** Cible proposée pour chaque élément du kit. */
+export function proposeWiring(project: Project, boardId: string | null, items: WireItem[], room: RoomCtx): Record<string, Target> {
+  const out: Record<string, Target> = {};
+  const infos = items.map(itemInfo);
+  const circuits = boardId ? boardCircuits(project, boardId) : [];
+  const ownRoom = (c: CircuitInfo) => c.rooms.length > 0 && c.rooms.every((r) => same(r, room.name));
+  for (const i of infos) out[i.key] = room.existing || i.category === 'none' || !boardId ? 'loose' : 'new';
+  if (room.existing || !boardId) return out;
+
+  // Éclairage : un circuit d'éclairage existant (sous 30 mA), celui de la pièce d'abord, sinon le moins chargé
+  const lights = circuits.filter((c) => c.kind === 'lighting' && c.under30).sort((a, b) => Number(ownRoom(b)) - Number(ownRoom(a)) || a.points - b.points);
+  for (const i of infos) if (i.category === 'lighting' && lights[0]) out[i.key] = `c:${lights[0].id}`;
+
+  // Prises : circuits de la pièce d'abord (élément par élément, 8 points au plus) ; puis, si tout le reste tient dans
+  // un seul circuit d'une autre pièce, celui-là (pas pour un local humide : son propre circuit) ; sinon nouveau circuit
+  const socks = circuits.filter((c) => c.kind === 'sockets' && c.under30);
+  const used = new Map<string, number>();
+  const room1 = socks.filter(ownRoom);
+  const rest: ItemInfo[] = [];
+  for (const i of infos.filter((x) => x.category === 'sockets')) {
+    const c = room1.find((x) => x.points + (used.get(x.id) ?? 0) + i.points <= MAX);
+    if (c) {
+      out[i.key] = `c:${c.id}`;
+      used.set(c.id, (used.get(c.id) ?? 0) + i.points);
+    } else rest.push(i);
+  }
+  const total = rest.reduce((s, i) => s + i.points, 0);
+  if (rest.length && !room.wet) {
+    const other = socks.filter((c) => !ownRoom(c) && c.points + total <= MAX).sort((a, b) => a.points - b.points)[0];
+    if (other) for (const i of rest) out[i.key] = `c:${other.id}`;
+  }
+  return out;
+}
+
+// ————— Plan de raccordement (après relecture) —————
+
+export interface NewCircuit {
+  key: string;
+  name: string;
+  category: Exclude<Category, 'none'>;
+  nodes: ElNode[];
+  points: number;
+  needs30: boolean;
+  section?: number;
+  rated?: number;
+  /** Différentiel 30 mA existant (id), nouveau différentiel (index), ou directement dans le tableau. */
+  parent: { rcd: string } | { newRcd: number } | { board: true };
+}
+
+export type WireWarning =
+  | { code: 'socketMax'; circuit: string; count: number }
+  | { code: 'dedicated'; item: string; circuit: string }
+  | { code: 'rcd30'; item: string; circuit: string }
+  | { code: 'newRcd'; count: number }
+  | { code: 'loose'; count: number };
+
+export interface Load {
+  /** Circuit existant (id) ou nouveau (clé). */
+  id: string;
+  name: string;
+  isNew: boolean;
+  before: number;
+  after: number;
+  /** Limite de points (circuit avec socles), sinon aucune. */
+  max?: number;
+}
+
+export interface WirePlan {
+  boardId: string | null;
+  moves: { nodes: ElNode[]; to: string }[];
+  newCircuits: NewCircuit[];
+  newRcds: number;
+  loads: Load[];
+  warnings: WireWarning[];
+}
+
+/** Calibre maximal du disjoncteur pour une section (tableau 4.11). */
+const breakerFor = (section: number) => TABLE_4_11.value.find((r) => r[0] === section)?.[2];
+
+export function planWiring(project: Project, boardId: string | null, items: WireItem[], targets: Record<string, Target>, room: RoomCtx, t: T): WirePlan {
+  const board = boardId ? realBoards(project).find((b) => b.id === boardId) : undefined;
+  const plan: WirePlan = { boardId: board?.id ?? null, moves: [], newCircuits: [], newRcds: 0, loads: [], warnings: [] };
+  const circuits = board ? boardCircuits(project, board.id) : [];
+  const byId = new Map(circuits.map((c) => [c.id, c]));
+  const added = new Map<string, number>();
+  let loose = 0;
+  const newOf = (cat: NewCircuit['category'], name: string, needs30: boolean): NewCircuit => {
+    const nc: NewCircuit = { key: 'n' + plan.newCircuits.length, name, category: cat, nodes: [], points: 0, needs30, parent: { board: true } };
+    plan.newCircuits.push(nc);
+    return nc;
+  };
+  let lighting: NewCircuit | null = null;
+  let sockets: NewCircuit | null = null;
+  for (const it of items) {
+    const info = itemInfo(it);
+    const tg = board ? targets[it.key] ?? 'loose' : 'loose';
+    if (tg === 'loose' || info.category === 'none') {
+      loose += it.nodes.length;
+      continue;
+    }
+    if (tg.startsWith('c:')) {
+      const c = byId.get(tg.slice(2));
+      if (!c) {
+        loose += it.nodes.length;
+        continue;
+      }
+      plan.moves.push({ nodes: it.nodes, to: c.id });
+      added.set(c.id, (added.get(c.id) ?? 0) + info.points);
+      if (info.category === 'dedicated') plan.warnings.push({ code: 'dedicated', item: it.key, circuit: c.id });
+      if (info.needs30 && !c.under30) plan.warnings.push({ code: 'rcd30', item: it.key, circuit: c.id });
+      continue;
+    }
+    // Nouveau circuit
+    if (info.category === 'dedicated') {
+      for (const node of it.nodes) {
+        const name = t('wire.name.dedicated', { appliance: t('enum.applianceType.' + info.appliance), room: room.name });
+        const nc = newOf('dedicated', name, info.needs30);
+        nc.nodes.push(node);
+        nc.points = pointsOf([node]);
+      }
+      continue;
+    }
+    if (info.category === 'lighting') {
+      lighting ??= newOf('lighting', t('wire.name.lighting', { room: room.name }), true);
+      lighting.nodes.push(...it.nodes);
+      lighting.points += info.points;
+      continue;
+    }
+    if (!sockets || sockets.points + info.points > MAX) sockets = newOf('sockets', t('wire.name.sockets', { room: room.name }), true);
+    sockets.nodes.push(...it.nodes);
+    sockets.points += info.points;
+  }
+  // Deux circuits de prises ou plus pour la pièce : numérotés
+  const sockNew = plan.newCircuits.filter((c) => c.category === 'sockets');
+  if (sockNew.length > 1) sockNew.forEach((c, i) => (c.name += ` (${i + 1})`));
+  for (const c of plan.newCircuits) {
+    // Section et calibre : seulement quand ils ne dépendent pas d'une puissance (pas pour un circuit dédié)
+    if (c.category === 'dedicated') continue;
+    c.section = c.nodes.some((x) => all([x]).some((y) => y.kind === 'socket')) || c.category === 'sockets' ? SECTION_MIN_GENERAL.value : SECTION_MIN_NO_SOCKET.value;
+    c.rated = breakerFor(c.section);
+  }
+  // 30 mA : différentiels existants du tableau tant qu'ils protègent moins de 8 circuits, puis nouveaux différentiels
+  if (board) {
+    const rcds = scopeOf(board).rcds.map((r) => ({ ...r }));
+    const fresh: number[] = [];
+    for (const c of plan.newCircuits) {
+      if (!c.needs30) continue;
+      const r = rcds.find((x) => x.count < CIRCUITS_PER_RCD30_MAX.value);
+      if (r) {
+        r.count++;
+        c.parent = { rcd: r.node.id };
+        continue;
+      }
+      let k = fresh.findIndex((cnt) => cnt < CIRCUITS_PER_RCD30_MAX.value);
+      if (k < 0) {
+        fresh.push(0);
+        k = fresh.length - 1;
+      }
+      fresh[k]++;
+      c.parent = { newRcd: k };
+    }
+    plan.newRcds = fresh.length;
+    if (fresh.length) plan.warnings.push({ code: 'newRcd', count: fresh.length });
+  }
+  for (const [id, a] of added) {
+    const c = byId.get(id)!;
+    const movedSocket = plan.moves.some((m) => m.to === id && all(m.nodes).some((x) => x.kind === 'socket'));
+    const withSockets = c.sockets > 0 || c.kind === 'sockets' || movedSocket;
+    plan.loads.push({ id, name: c.name, isNew: false, before: c.points, after: c.points + a, max: withSockets ? MAX : undefined });
+    if (withSockets && c.points + a > MAX) plan.warnings.push({ code: 'socketMax', circuit: id, count: c.points + a });
+  }
+  for (const c of plan.newCircuits)
+    plan.loads.push({ id: c.key, name: c.name, isNew: true, before: 0, after: c.points, max: c.category === 'sockets' ? MAX : undefined });
+  if (loose) plan.warnings.push({ code: 'loose', count: loose });
+  return plan;
+}
+
+/** Applique le plan : nouveaux différentiels et circuits créés, éléments déplacés de « non raccordés » vers leur circuit. */
+export function applyWiring(project: Project, plan: WirePlan): Project {
+  if (!plan.boardId || (!plan.moves.length && !plan.newCircuits.length)) return project;
+  const movedIds = new Set([...plan.moves.flatMap((m) => m.nodes), ...plan.newCircuits.flatMap((c) => c.nodes)].map((x) => x.id));
+  // Nœuds construits sans les valeurs par défaut du schéma (calibre, courbe, type de câble…) : seules les valeurs
+  // établies ci-dessus sont écrites, le reste est à compléter.
+  const make = (kind: ElNode['kind'], props: ElNode['props'], children: ElNode[] = []): ElNode => ({ id: uid(), kind, props, children });
+  // Nouveaux différentiels 30 mA (type A au moins, 5.3.5.3 a), avec leur groupe de circuits comme dans un projet neuf ;
+  // intensité nominale et pôles à compléter
+  const rcdGroups = Array.from({ length: plan.newRcds }, () => {
+    const group = make('board', { name: '30 mA' });
+    return { rcd: make('protection', { device: 'rcd', residualCurrent: RCD_HIGH_SENSITIVITY.value, rcdType: 'A' }, [group]), group };
+  });
+  const circuitNode = (c: NewCircuit) => {
+    const cable = make('cable', c.section ? { section: c.section } : {}, c.nodes);
+    return make('protection', { device: 'mcb', circuitName: c.name, ...(c.rated ? { ratedCurrent: c.rated } : {}) }, [cable]);
+  };
+  const toBoard: ElNode[] = [];
+  const toRcd = new Map<string, ElNode[]>();
+  for (const c of plan.newCircuits) {
+    const node = circuitNode(c);
+    if ('rcd' in c.parent) toRcd.set(c.parent.rcd, [...(toRcd.get(c.parent.rcd) ?? []), node]);
+    else if ('newRcd' in c.parent) rcdGroups[c.parent.newRcd].group.children.push(node);
+    else toBoard.push(node);
+  }
+  const toCircuit = new Map(plan.moves.map((m) => [m.to, [] as ElNode[]]));
+  for (const m of plan.moves) toCircuit.get(m.to)!.push(...m.nodes);
+
+  const rebuild = (xs: ElNode[]): ElNode[] =>
+    xs.map((x) => {
+      let children = rebuild(x.children);
+      if (x.id === plan.boardId) children = [...children, ...rcdGroups.map((g) => g.rcd), ...toBoard];
+      const forRcd = toRcd.get(x.id);
+      if (forRcd) {
+        // Groupe de circuits du différentiel (tableau « 30 mA » d'un projet neuf), sinon directement sous lui
+        const gi = children.findIndex((c) => c.kind === 'board');
+        if (gi >= 0) children = children.map((c, i) => (i === gi ? { ...c, children: [...c.children, ...forRcd] } : c));
+        else children = [...children, ...forRcd];
+      }
+      const forCircuit = toCircuit.get(x.id);
+      if (forCircuit) {
+        // Sous le câble du circuit (le premier), sinon sous la protection
+        const ci = children.findIndex((c) => c.kind === 'cable');
+        if (ci >= 0) children = children.map((c, i) => (i === ci ? { ...c, children: [...c.children, ...forCircuit] } : c));
+        else children = [...children, ...forCircuit];
+      }
+      return { ...x, children };
+    });
+  return { ...project, roots: rebuild(project.roots), loose: project.loose.filter((x) => !movedIds.has(x.id)) };
+}

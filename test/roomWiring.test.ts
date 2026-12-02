@@ -1,0 +1,165 @@
+import { describe, expect, it } from 'vitest';
+import { checkProject } from '../src/rules';
+import { createNode, emptyProject, walk } from '../src/model/tree';
+import type { ElNode, PlanPage, Project } from '../src/model/types';
+import { equipRoomShape, type RoomInput } from '../src/plan/roomKit';
+import { applyWiring, boardCircuits, itemInfo, planWiring, proposeWiring, realBoards, type Target } from '../src/plan/roomWiring';
+import { rectPolygon } from '../src/plan/roomZone';
+
+const t = (k: string, p?: Record<string, string | number>) => k + (p ? ' ' + JSON.stringify(p) : '');
+const poly = rectPolygon({ x0: 100, y0: 100, x1: 3900, y1: 2900 });
+
+function base(): Project {
+  const p = emptyProject();
+  p.meta.installationKind = 'new';
+  const page: PlanPage = { ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] };
+  return { ...p, plan: { ...p.plan, pages: [page] } };
+}
+const mainBoard = (p: Project) => realBoards(p)[0];
+const group30 = (p: Project) => [...walk(p.roots)].map((x) => x.node).find((x) => x.kind === 'board' && x.props.name === '30 mA')!;
+
+/** Circuit (disjoncteur → câble → points) ajouté dans le groupe 30 mA du projet neuf. */
+function addCircuit(p: Project, name: string, points: ElNode[], where: 'rcd30' | 'board' = 'rcd30'): ElNode {
+  const cable = createNode('cable', { section: 2.5 });
+  cable.children = points;
+  const prot = createNode('protection', { device: 'mcb', ratedCurrent: 20, circuitName: name });
+  prot.children = [cable];
+  (where === 'rcd30' ? group30(p) : mainBoard(p)).children.push(prot);
+  return prot;
+}
+const sockets = (k: number, room: string) => Array.from({ length: k }, () => Object.assign(createNode('socket', { count: 2 }), { location: room }));
+
+function equip(p: Project, room: RoomInput) {
+  const r = equipRoomShape(p, 0, room);
+  return { project: r.project, items: r.added };
+}
+
+describe('raccordement des éléments d’une pièce', () => {
+  it('classe les éléments : éclairage, prises, circuits dédiés (5.2.1.2), prises TV hors circuit', () => {
+    const { items } = equip(base(), { name: 'Cuisine', type: 'kitchen', polygon: poly });
+    const info = Object.fromEntries(items.map((i) => [i.key, itemInfo(i)]));
+    expect(info.lightSwitch).toMatchObject({ category: 'lighting', points: 1, needs30: true });
+    expect(info.counter).toMatchObject({ category: 'sockets', points: 3 });
+    expect(info['app.cooker']).toMatchObject({ category: 'dedicated', needs30: false, appliance: 'cooker' });
+    expect(info['app.dishwasher']).toMatchObject({ category: 'dedicated', needs30: true });
+    expect(info['app.hood']).toMatchObject({ category: 'sockets', points: 1 });
+    const living = equip(base(), { name: 'Salon', type: 'living', polygon: poly }).items;
+    expect(itemInfo(living.find((i) => i.key === 'other.tvOutlet')!).category).toBe('none');
+  });
+
+  it('cuisine d’un projet neuf : nouveaux circuits sous le 30 mA, cuisinière dans le tableau, sans constat RGIE sur ces points', () => {
+    const { project, items } = equip(base(), { name: 'Cuisine', type: 'kitchen', polygon: poly });
+    const board = mainBoard(project).id;
+    const targets = proposeWiring(project, board, items, { name: 'Cuisine', wet: false });
+    expect(Object.values(targets).every((x) => x === 'new')).toBe(true);
+    const plan = planWiring(project, board, items, targets, { name: 'Cuisine', wet: false }, t);
+    const byCat = (c: string) => plan.newCircuits.filter((x) => x.category === c);
+    expect(byCat('lighting')).toHaveLength(1);
+    expect(byCat('sockets')).toHaveLength(1);
+    expect(byCat('sockets')[0].points).toBe(5); // 3 prises doubles, frigo, hotte
+    expect(byCat('dedicated').map((x) => x.nodes[0].kind)).toEqual(['appliance', 'socket']);
+    // Valeurs : section minimale et calibre du tableau 4.11 ; rien pour un circuit dédié
+    expect(byCat('lighting')[0]).toMatchObject({ section: 1.5, rated: 16 });
+    expect(byCat('sockets')[0]).toMatchObject({ section: 2.5, rated: 20 });
+    expect(byCat('dedicated')[0].section).toBeUndefined();
+    expect(byCat('dedicated')[0].rated).toBeUndefined();
+    expect(plan.newRcds).toBe(0);
+
+    const out = applyWiring(project, plan);
+    expect(out.loose).toHaveLength(0);
+    const g = group30(out);
+    expect(g.children.map((c) => c.props.circuitName)).toHaveLength(3); // éclairage, prises, lave-vaisselle
+    const cooker = mainBoard(out).children.find((c) => c.kind === 'protection' && c.props.device === 'mcb')!;
+    expect(cooker.props).toEqual({ device: 'mcb', circuitName: expect.stringContaining('cooker') });
+    expect(cooker.children[0].props).toEqual({});
+    // Le projet neuf n'a pas d'autre circuit : aucun de ces constats ne doit apparaître
+    const f = checkProject(out).filter((x) => ['R-SOCKET-MAX', 'R-DEDICATED-CIRCUIT', 'R-RCD30', 'R-RCD30-MAX'].includes(x.ruleId));
+    expect(f).toEqual([]);
+  });
+
+  it('circuit de prises existant : de la pièce d’abord (8 points au plus), sinon un autre seulement si tout tient', () => {
+    const p = base();
+    const own = addCircuit(p, 'Prises cuisine', sockets(2, 'Cuisine'));
+    const other = addCircuit(p, 'Prises salon', sockets(4, 'Salon'));
+    const { project, items } = equip(p, { name: 'Cuisine', type: 'kitchen', polygon: poly });
+    const board = mainBoard(project).id;
+    const tg = proposeWiring(project, board, items, { name: 'Cuisine', wet: false });
+    // 2 + 3 (plan de travail) + 1 (hotte) + 1 (frigo) = 7 ≤ 8
+    expect(tg.counter).toBe(`c:${own.id}`);
+    expect(tg['app.hood']).toBe(`c:${own.id}`);
+    expect(tg['app.fridge']).toBe(`c:${own.id}`);
+    expect(tg['app.cooker']).toBe('new');
+    expect(Object.values(tg)).not.toContain(`c:${other.id}`);
+    const plan = planWiring(project, board, items, tg, { name: 'Cuisine', wet: false }, t);
+    expect(plan.loads.find((l) => l.id === own.id)).toMatchObject({ before: 2, after: 7, max: 8 });
+    const out = applyWiring(project, plan);
+    const c = boardCircuits(out, board).find((x) => x.id === own.id)!;
+    expect(c.points).toBe(7);
+  });
+
+  it('pas de place : nouveau circuit ; une autre pièce seulement si tout le reste y tient ; jamais pour un local humide', () => {
+    const p = base();
+    addCircuit(p, 'Prises salon', sockets(7, 'Salon'));
+    const roomy = addCircuit(p, 'Prises hall', sockets(1, 'Hall'));
+    const { project, items } = equip(p, { name: 'Chambre 1', type: 'bedroom', polygon: poly });
+    const board = mainBoard(project).id;
+    const tg = proposeWiring(project, board, items, { name: 'Chambre 1', wet: false });
+    expect(tg.bedside).toBe(`c:${roomy.id}`);
+    expect(tg.socket).toBe(`c:${roomy.id}`);
+    const sdb = equip(p, { name: 'SDB', type: 'bathroom', polygon: poly });
+    const tg2 = proposeWiring(sdb.project, board, sdb.items, { name: 'SDB', wet: true });
+    expect(tg2.socketMirror).toBe('new');
+  });
+
+  it('éclairage : circuit d’éclairage existant sous 30 mA (aucune limite de points)', () => {
+    const p = base();
+    const sw = createNode('switch');
+    sw.children = Array.from({ length: 12 }, () => createNode('light'));
+    const lit = addCircuit(p, 'Éclairage', [sw]);
+    const { project, items } = equip(p, { name: 'Chambre 2', type: 'bedroom', polygon: poly });
+    const tg = proposeWiring(project, mainBoard(project).id, items, { name: 'Chambre 2', wet: false });
+    expect(tg.lightSwitch).toBe(`c:${lit.id}`);
+  });
+
+  it('30 mA plein (8 circuits, 4.2.4.3 b) : nouveau différentiel 30 mA type A, intensité à compléter', () => {
+    const p = base();
+    for (let i = 0; i < 8; i++) addCircuit(p, 'C' + i, sockets(8, 'Ailleurs'));
+    const { project, items } = equip(p, { name: 'Bureau', type: 'office', polygon: poly });
+    const board = mainBoard(project).id;
+    const plan = planWiring(project, board, items, proposeWiring(project, board, items, { name: 'Bureau', wet: false }), { name: 'Bureau', wet: false }, t);
+    expect(plan.newRcds).toBe(1);
+    expect(plan.warnings).toContainEqual({ code: 'newRcd', count: 1 });
+    expect(plan.warnings).toContainEqual({ code: 'loose', count: 1 }); // prise de données
+    const out = applyWiring(project, plan);
+    const rcd = mainBoard(out).children.find((c) => c.kind === 'protection' && c.props.device === 'rcd' && c.props.ratedCurrent === undefined)!;
+    expect(rcd.props).toEqual({ device: 'rcd', residualCurrent: 30, rcdType: 'A' });
+    expect(rcd.children[0].children.length).toBe(2); // éclairage, prises
+  });
+
+  it('choix de l’utilisateur : avertissements (circuit dédié partagé, 8 socles dépassés, pas de 30 mA)', () => {
+    const p = base();
+    const full = addCircuit(p, 'Prises', sockets(7, 'Cuisine'));
+    const no30 = addCircuit(p, 'Sans 30 mA', sockets(1, 'Cave'), 'board');
+    const { project, items } = equip(p, { name: 'Cuisine', type: 'kitchen', polygon: poly });
+    const board = mainBoard(project).id;
+    const tg: Record<string, Target> = { ...proposeWiring(project, board, items, { name: 'Cuisine', wet: false }), 'app.dishwasher': `c:${full.id}`, counter: `c:${full.id}`, 'app.fridge': `c:${no30.id}` };
+    const plan = planWiring(project, board, items, tg, { name: 'Cuisine', wet: false }, t);
+    expect(plan.warnings).toContainEqual({ code: 'dedicated', item: 'app.dishwasher', circuit: full.id });
+    expect(plan.warnings).toContainEqual({ code: 'socketMax', circuit: full.id, count: 12 });
+    expect(plan.warnings).toContainEqual({ code: 'rcd30', item: 'app.fridge', circuit: no30.id });
+    // Le contrôle RGIE relève les mêmes points une fois appliqué
+    const rules = new Set(checkProject(applyWiring(project, plan)).map((f) => f.ruleId + '@' + f.nodeId));
+    expect(rules.has('R-SOCKET-MAX@' + full.id)).toBe(true);
+    expect(rules.has('R-RCD30@' + no30.id)).toBe(true);
+    expect([...rules].some((r) => r.startsWith('R-DEDICATED-CIRCUIT@'))).toBe(true);
+  });
+
+  it('installation existante ou sans tableau : rien de raccordé par défaut', () => {
+    const { project, items } = equip(base(), { name: 'Salon', type: 'living', polygon: poly });
+    const tg = proposeWiring(project, mainBoard(project).id, items, { name: 'Salon', wet: false, existing: true });
+    expect(Object.values(tg).every((x) => x === 'loose')).toBe(true);
+    expect(Object.values(proposeWiring(project, null, items, { name: 'Salon', wet: false })).every((x) => x === 'loose')).toBe(true);
+    const plan = planWiring(project, mainBoard(project).id, items, tg, { name: 'Salon', wet: false }, t);
+    expect(applyWiring(project, plan)).toBe(project);
+  });
+});

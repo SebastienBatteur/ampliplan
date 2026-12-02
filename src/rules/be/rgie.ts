@@ -236,7 +236,7 @@ export const DEDICATED_POWER_W = DEDICATED_POWER.value;
  * Circuit dédié exigé ? `yes` : liste nommée du RGIE (5.2.1.2 ; borne de recharge 7.22.3) ou puissance ≥ 2 600 W ;
  * `ifPowerKnown` : autre appareil fixe de puissance inconnue (à vérifier) ; `no` : puissance connue < 2 600 W.
  */
-function dedicatedNeed(ap: ElNode): 'yes' | 'ifPowerKnown' | 'no' {
+export function dedicatedNeed(ap: ElNode): 'yes' | 'ifPowerKnown' | 'no' {
   // Moteur (machine à poste fixe) : circuit dédié au-delà de 2 600 W ; puissance inconnue → à vérifier (audit de clôture, G)
   if (ap.kind === 'motor') {
     const w = n(ap.props.power);
@@ -279,6 +279,16 @@ function fixedPoints(circuit: ElNode, content: ElNode[]): Set<string> {
     keys.add(top ? top.id : c.id);
   }
   return keys;
+}
+
+/**
+ * Points d'un circuit comptés comme le contrôle de 5.3.5.2 b : socles, plus les appareils fixes (un par commande commune).
+ * La limite de 8 ne s'applique qu'à un circuit qui alimente au moins un socle.
+ */
+export function socketCircuitPoints(circuit: ElNode): { sockets: number; points: number } {
+  const content = circuitContent(circuit);
+  const sockets = content.filter((c) => c.kind === 'socket').length;
+  return { sockets, points: sockets + fixedPoints(circuit, content).size };
 }
 
 /** Différentiel de tête d'au moins 40 A : exigé pour les parties dont l'exécution a commencé le 16/9/1991 ou après (8.2.2). */
