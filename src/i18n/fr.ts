@@ -443,6 +443,7 @@ export const fr = {
   'print.legendNote': "Symboles du RGIE (Livre 1, tableau 2.23). Les mentions LED, h (étanche) et 3~ (triphasé) complètent les symboles officiels.",
   'print.labelsHelp': "Étiquettes à l'échelle 1:1 (module = 17,5 mm). Imprimez à 100 %, découpez et collez au-dessus des appareils.",
   'menu.saveAs': "Enregistrer sous…",
+  'menu.saveAsShortcut': 'Ctrl+Maj+S',
   'storage.openTitle': "Ouvrir un projet",
   'storage.saveTitle': "Enregistrer le projet",
   'storage.tab.device': "Cet appareil",

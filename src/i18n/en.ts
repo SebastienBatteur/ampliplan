@@ -444,6 +444,7 @@ export const en: Partial<Dict> = {
   'print.legendNote': "RGIE symbols (Book 1, table 2.23). The marks LED, h (splash-proof) and 3~ (three-phase) complement the official symbols.",
   'print.labelsHelp': "Labels at 1:1 scale (module = 17.5 mm). Print at 100 %, cut out and stick above the devices.",
   'menu.saveAs': "Save as…",
+  'menu.saveAsShortcut': 'Ctrl+Shift+S',
   'storage.openTitle': "Open a project",
   'storage.saveTitle': "Save the project",
   'storage.tab.device': "This device",

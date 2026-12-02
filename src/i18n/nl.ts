@@ -444,6 +444,7 @@ export const nl: Partial<Dict> = {
   'print.legendNote': "Symbolen van het AREI (Boek 1, tabel 2.23). De vermeldingen LED, h (waterdicht) en 3~ (driefasig) vullen de officiële symbolen aan.",
   'print.labelsHelp': "Etiketten op schaal 1:1 (module = 17,5 mm). Druk af op 100 %, knip uit en kleef boven de toestellen.",
   'menu.saveAs': "Opslaan als…",
+  'menu.saveAsShortcut': 'Ctrl+Shift+S',
   'storage.openTitle': "Project openen",
   'storage.saveTitle': "Project opslaan",
   'storage.tab.device': "Dit toestel",

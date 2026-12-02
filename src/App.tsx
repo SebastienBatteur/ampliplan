@@ -512,7 +512,7 @@ export function App() {
             { label: t('menu.open'), shortcut: 'Ctrl+O', run: () => setStorage('open') },
             { label: t('menu.import'), run: () => open(IMPORT_ACCEPT) },
             { label: t('menu.save'), shortcut: 'Ctrl+S', run: () => save(false), separatorBefore: true },
-            { label: t('menu.saveAs'), shortcut: 'Ctrl+Maj+S', run: () => save(true) },
+            { label: t('menu.saveAs'), shortcut: t('menu.saveAsShortcut'), run: () => save(true) },
             { label: t('menu.versions'), run: () => setVersionsOpen(true) },
             { label: t('menu.assistant'), run: () => setAssistOpen(true), separatorBefore: true },
             { label: t('menu.print'), shortcut: 'Ctrl+P', run: () => setPrintOpen(true), separatorBefore: true },
