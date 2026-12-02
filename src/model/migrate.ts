@@ -75,6 +75,7 @@ const page = z.looseObject({
   images: z.array(z.looseObject({ href: z.string() })).default([]),
   symbols: z.array(z.looseObject({ nodeId: z.string(), pos: pt, rotation: z.number().default(0) })).default([]),
   labels: z.array(z.looseObject({ id: z.string(), text: z.string(), pos: pt })).default([]),
+  rooms: z.array(z.looseObject({ id: z.string(), name: z.string().default(''), polygon: z.array(pt) })).optional(),
 });
 
 const projectSchema = z.looseObject({

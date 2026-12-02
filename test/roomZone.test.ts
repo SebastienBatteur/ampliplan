@@ -79,3 +79,19 @@ describe('polygones', () => {
     expect(e.d).toBeCloseTo(100);
   });
 });
+
+describe('pièces dans le fichier', () => {
+  it('relues et mises à l’échelle avec la page', async () => {
+    const { migrateProject } = await import('../src/model/migrate');
+    const { scalePage } = await import('../src/plan/geometry');
+    const p = emptyProject();
+    const room = { id: 'r1', name: 'Chambre 1', type: 'bedroom' as const, polygon: rectPolygon({ x0: 0, y0: 0, x1: 4000, y1: 3000 }), wetRoom: 'no' as const };
+    p.plan.pages[0] = { ...p.plan.pages[0], rooms: [room] };
+    const back = migrateProject(JSON.parse(JSON.stringify(p))).project;
+    expect(back.plan.pages[0].rooms).toEqual([room]);
+    // Fichier sans pièces : champ absent, inchangé
+    expect(migrateProject(JSON.parse(JSON.stringify(emptyProject()))).project.plan.pages[0].rooms).toBeUndefined();
+    const scaled = scalePage(p.plan.pages[0], { x: 0, y: 0 }, { x: 1000, y: 0 }, 2000);
+    expect(scaled.rooms![0].polygon[2]).toEqual({ x: 8000, y: 6000 });
+  });
+});

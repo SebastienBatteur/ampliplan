@@ -104,7 +104,7 @@ export function parseLength(s: string): number | null {
 
 /**
  * Mise à l'échelle de toute la page (plan dessiné ou importé sans fond, ex. plan Trikker tracé hors échelle) :
- * positions et longueurs des murs, ouvertures, meubles, textes et symboles. Le premier point reste fixe ;
+ * positions et longueurs des murs, ouvertures, meubles, pièces, textes et symboles. Le premier point reste fixe ;
  * l'épaisseur des murs et la taille des symboles ne changent pas.
  */
 export function scalePage(page: PlanPage, p1: Pt, p2: Pt, realMm: number): PlanPage {
@@ -119,6 +119,7 @@ export function scalePage(page: PlanPage, p1: Pt, p2: Pt, realMm: number): PlanP
     rects: page.rects.map((r) => ({ ...r, center: f(r.center), w: r.w * k, h: r.h * k })),
     images: page.images.map((im) => ({ ...im, center: f(im.center), w: im.w * k, h: im.h * k })),
     labels: page.labels.map((l) => ({ ...l, pos: f(l.pos) })),
+    rooms: page.rooms?.map((r) => ({ ...r, polygon: r.polygon.map(f) })),
     symbols: page.symbols.map((s) => ({ ...s, pos: f(s.pos) })),
     furniture: page.furniture?.map((m) => ({ ...m, center: f(m.center) })),
     wires: page.wires?.map((w) => ({ ...w, pts: w.pts.map(f) })),

@@ -183,6 +183,39 @@ export interface Furniture {
   angle: number;
 }
 
+/** Types de pièce reconnus (équipement type : src/plan/roomKit.ts). */
+export type RoomType =
+  | 'bedroom'
+  | 'living'
+  | 'dining'
+  | 'kitchen'
+  | 'bathroom'
+  | 'wc'
+  | 'hall'
+  | 'stairs'
+  | 'laundry'
+  | 'office'
+  | 'garage'
+  | 'storage'
+  | 'workshop'
+  | 'veranda'
+  | 'outdoor';
+
+/**
+ * Pièce définie sur le plan (zone fermée par des murs, ou contour tracé). Les éléments de la pièce la désignent par
+ * leur emplacement (`ElNode.location` = nom de la pièce) : la pièce ne change rien à l'installation électrique.
+ */
+export interface Room {
+  id: string;
+  name: string;
+  /** Absent : type non choisi (aucun équipement type proposé). */
+  type?: RoomType;
+  /** Contour intérieur (mm), sens horaire à l'écran. */
+  polygon: Pt[];
+  /** Local contenant une baignoire ou une douche : repris sur les éléments ajoutés (propriété wetRoom). */
+  wetRoom?: 'yes' | 'no';
+}
+
 export interface PlanPage {
   id: string;
   name: string;
@@ -211,6 +244,8 @@ export interface PlanPage {
    * raccordement est tourné automatiquement vers le mur le plus proche ; une rotation à la main l'arrête.
    */
   symbols: { nodeId: string; pos: Pt; rotation: number; labelSide?: string; autoRotate?: boolean }[];
+  /** Pièces définies sur le plan. Absent dans les anciens fichiers. */
+  rooms?: Room[];
   /** Textes libres (noms de pièces). */
   labels: { id: string; text: string; pos: Pt; size?: number }[];
   /**
