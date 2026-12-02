@@ -43,8 +43,8 @@ describe('ligne « Dérogation » traduite', () => {
   it('néerlandais : AREI, « punt », ponctuation néerlandaise', () => {
     expect(derogationText(d(), t('nl'))).toBe('AREI (8.2.1, punt 5; 8.2.1, punt 3)');
   });
-  it('allemand et anglais : « Punkt » / « point », sans espace avant le point-virgule', () => {
-    expect(derogationText(d(), t('de'))).toBe('RGIE (8.2.1, Punkt 5; 8.2.1, Punkt 3)');
+  it('allemand (A.O.E.A.) et anglais : « Punkt » / « point », sans espace avant le point-virgule', () => {
+    expect(derogationText(d(), t('de'))).toBe('A.O.E.A. (8.2.1, Punkt 5; 8.2.1, Punkt 3)');
     expect(derogationText(d(), t('en'))).toBe('RGIE (8.2.1, point 5; 8.2.1, point 3)');
   });
   it('une dérogation saisie par l’utilisateur garde son texte', () => {
