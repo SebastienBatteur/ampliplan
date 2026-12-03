@@ -9,6 +9,9 @@
   pièce entre deux circuits que si elle ne tient pas dans un seul ; points comptés comme le RGIE (5.3.5.2 b).
 - « Réorganiser les circuits… » demande d'abord de poser le tableau sur le plan (bouton « Placer sur le plan ») : sans
   lui, trajets, longueurs et chutes de tension n'ont pas de départ.
+- Un tableau rangé par « Mettre à jour » dans la colonne « à placer » (hors des murs) n'est plus pris pour un tableau
+  posé : ni par la réorganisation, ni par l'estimation des longueurs (trajets trop longs, chutes de tension signalées à
+  tort).
 
 - Supprimer le dernier point d'un circuit retire aussi son disjoncteur et son câble (même étape d'annulation ; relevé
   existant intact). Équiper une pièce réutilise un disjoncteur resté vide du même nom au lieu d'en créer un doublon.
