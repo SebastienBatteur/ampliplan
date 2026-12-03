@@ -237,6 +237,8 @@ export const fr = {
   'plan.item.text': "Texte",
   'plan.item.size': "Taille",
   "kit.title": "Équiper la pièce ({room})",
+  "kit.furnList": "Meubles qui seront ajoutés ({n})",
+  "kit.furnMore": "Ajouter un autre meuble…",
   "kit.furniture": "Ajouter le mobilier type",
   "kit.apply": "Ajouter à la pièce",
   "kit.save": "Enregistrer",

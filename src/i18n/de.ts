@@ -295,6 +295,8 @@ export const de: Partial<Dict> = {
   "plan.item.text": "Text",
   "plan.item.size": "Größe",
   "kit.title": "Raum ausstatten ({room})",
+  "kit.furnList": "Möbel, die hinzugefügt werden ({n})",
+  "kit.furnMore": "Weiteres Möbelstück hinzufügen…",
   "kit.furniture": "Typische Möbel hinzufügen",
   "kit.apply": "Zum Raum hinzufügen",
   "kit.save": "Speichern",

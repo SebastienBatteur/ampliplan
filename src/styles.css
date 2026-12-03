@@ -1648,6 +1648,19 @@ button.link {
   align-self: flex-start;
   margin-top: 4px;
 }
+/* Meubles qui seront ajoutés : liste dépliable sous « Ajouter le mobilier type » */
+.room-furn {
+  margin-left: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.room-furn summary {
+  cursor: pointer;
+}
+.room-furn select {
+  margin-top: 4px;
+}
 .room-wiring {
   display: flex;
   flex-direction: column;

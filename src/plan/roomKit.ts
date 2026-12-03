@@ -132,7 +132,7 @@ export const ROOM_FURNITURE: Partial<Record<RoomType, FurnitureKind[]>> = {
   living: ['sofa', 'coffeeTable', 'tvUnit'],
   dining: ['diningTable'],
   kitchen: ['fridge', 'counter', 'sink', 'counter', 'hob', 'counter'],
-  bathroom: ['bathtub', 'washbasin'],
+  bathroom: ['bathtub', 'washbasin', 'wc'],
   wc: ['wc'],
   laundry: ['washer'],
   office: ['desk'],
@@ -351,32 +351,58 @@ function besideDoor(sh: Shape, o: PlanPage['openings'][number]): Pt {
 /** Surface en dessous de laquelle une chambre reçoit un lit simple (mm², 9 m²). */
 const SMALL_BEDROOM = 9e6;
 
-function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
-  const kinds = ROOM_FURNITURE[type] ?? [];
+/** Emprise d'un meuble (rectangle englobant de ses coins). */
+type Box = { x0: number; y0: number; x1: number; y1: number };
+const boxOf = (pts: Pt[]): Box => ({ x0: Math.min(...pts.map((q) => q.x)), y0: Math.min(...pts.map((q) => q.y)), x1: Math.max(...pts.map((q) => q.x)), y1: Math.max(...pts.map((q) => q.y)) });
+const overlaps = (a: Box, b: Box) => a.x0 < b.x1 - 1 && b.x0 < a.x1 - 1 && a.y0 < b.y1 - 1 && b.y0 < a.y1 - 1;
+const cornersOf = (c: Pt, w: number, h: number, angle: number): Pt[] => {
+  const r = (angle * Math.PI) / 180;
+  const u = { x: Math.cos(r), y: Math.sin(r) };
+  const v = { x: -u.y, y: u.x };
+  return [
+    [-1, -1],
+    [1, -1],
+    [1, 1],
+    [-1, 1],
+  ].map(([a, b]) => ({ x: c.x + (u.x * a * w + v.x * b * h) / 2, y: c.y + (u.y * a * w + v.y * b * h) / 2 }));
+};
+
+/**
+ * Mobilier type posé dans la pièce. `kinds` : les meubles retenus (ceux du type de pièce par défaut) ; `keepOut` :
+ * zones à laisser libres (débattement des portes) ; `present` : meubles déjà dans la pièce, à ne pas chevaucher.
+ */
+function placeFurniture(type: RoomType, sh: Shape, main: number, kinds: FurnitureKind[] = ROOM_FURNITURE[type] ?? [], keepOut: Box[] = [], present: Furniture[] = []): Furniture[] {
   const out: Furniture[] = [];
+  const blocked = [...keepOut, ...present.map((f) => boxOf(cornersOf(f.center, f.w, f.h, f.angle)))];
   const L = sh.len(main);
   const depth = sh.depth(main);
   // Meuble gardé seulement si toute son emprise est dans la pièce (pièce en L, côté court…)
-  const add = (k: FurnitureKind, c: Pt, angle: number) => {
+  // Gardé seulement si toute son emprise est dans la pièce, sans chevaucher un autre meuble ni le débattement d'une porte
+  const add = (k: FurnitureKind, c: Pt, angle: number): boolean => {
     const { w, h } = FURNITURE[k];
-    const r = (angle * Math.PI) / 180;
-    const u = { x: Math.cos(r), y: Math.sin(r) };
-    const v = { x: -u.y, y: u.x };
-    const corners = [
-      [-1, -1],
-      [1, -1],
-      [1, 1],
-      [-1, 1],
-    ].map(([a, b]) => ({ x: c.x + (u.x * a * w + v.x * b * h) / 2, y: c.y + (u.y * a * w + v.y * b * h) / 2 }));
-    if (polygonInside(corners, sh.poly)) out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w, h, angle });
+    const corners = cornersOf(c, w, h, angle);
+    const box = boxOf(corners);
+    if (!polygonInside(corners, sh.poly) || blocked.some((b) => overlaps(box, b))) return false;
+    out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w, h, angle });
+    blocked.push(box);
+    return true;
   };
   // Contre un vrai mur seulement (pas contre une limite tracée entre deux espaces)
-  const put = (k: FurnitureKind, s: number, f: number, extra = 0) => {
-    if (sh.backedAt(s, f)) add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
+  const put = (k: FurnitureKind, s: number, f: number, extra = 0): boolean => sh.backedAt(s, f) && add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
+  // Le long des vrais murs : le mur principal d'abord, puis les autres du plus long au plus court
+  const sides = [main, ...Array.from({ length: sh.n }, (_, i) => i).filter((i) => i !== main && sh.isWall(i)).sort((a, b) => sh.len(b) - sh.len(a))];
+  const along = (k: FurnitureKind): boolean => {
+    const { w, h } = FURNITURE[k];
+    for (const s of sides) {
+      const len = sh.len(s);
+      if (w + 80 > len || h + 300 > sh.depth(s)) continue;
+      for (let x = 40; x + w <= len - 40; x += 100) if (put(k, s, (x + w / 2) / len)) return true;
+    }
+    return false;
   };
   const fits = (k: FurnitureKind, s: number) => FURNITURE[k].w + 200 <= sh.len(s) && FURNITURE[k].h + 400 <= sh.depth(s);
-  if (type === 'kitchen' || type === 'bathroom' || type === 'laundry') {
-    // Rangée contre le mur principal, depuis un angle
+  if (type === 'kitchen') {
+    // Rangée contre le mur principal, depuis un angle (plan de travail continu)
     let x = 40;
     for (const k of kinds) {
       const { w } = FURNITURE[k];
@@ -384,6 +410,11 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
       put(k, main, (x + w / 2) / L);
       x += w;
     }
+    return out;
+  }
+  if (type === 'bathroom' || type === 'laundry' || type === 'wc') {
+    // Chacun contre un mur, là où il tient : le mur principal d'abord, puis les autres
+    for (const k of kinds) along(k);
     return out;
   }
   for (const k0 of kinds) {
@@ -409,9 +440,31 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
       if (fits(k, side)) put(k, side, 0.12 + FURNITURE[k].w / 2 / sh.len(side));
       continue;
     }
-    if (fits(k, main)) put(k, main, 0.5);
+    if (!(fits(k, main) && put(k, main, 0.5))) along(k);
   }
   return out;
+}
+
+/** Appareils et meubles habituellement uniques dans un logement : pas proposés d'office s'il y en a déjà un. */
+const UNIQUE_APPLIANCES = new Set(['washingMachine', 'dryer', 'dishwasher', 'freezer']);
+const UNIQUE_FURNITURE = new Set<FurnitureKind>(['washer']);
+
+/** Éléments du kit et meubles uniques déjà présents ailleurs dans le projet (à décocher d'office). */
+export function alreadyPresent(project: Project, kit: KitItem[]): { items: Set<string>; furniture: Set<FurnitureKind> } {
+  const types = new Set<string>();
+  const visit = (xs: ElNode[]) => {
+    for (const x of xs) {
+      if (x.kind === 'appliance') types.add(String(x.props.applianceType ?? ''));
+      visit(x.children);
+    }
+  };
+  visit(project.roots);
+  visit(project.loose);
+  const typeOf = (s: Spec): string | null => (s.kind === 'appliance' ? String(s.props?.applianceType ?? '') : (s.children ?? []).map(typeOf).find(Boolean) ?? null);
+  const items = new Set(kit.filter((it) => { const ty = typeOf(it.spec); return !!ty && UNIQUE_APPLIANCES.has(ty) && types.has(ty); }).map((it) => it.key));
+  const placed = new Set(project.plan.pages.flatMap((pg) => (pg.furniture ?? []).map((f) => f.kind)));
+  const furniture = new Set([...UNIQUE_FURNITURE].filter((k) => placed.has(k)));
+  return { items, furniture };
 }
 
 // ————— Placement des points —————
@@ -421,6 +474,8 @@ export interface EquipOptions {
   items?: string[];
   /** Ajouter le mobilier type. */
   furniture?: boolean;
+  /** Meubles retenus (ceux du type de pièce par défaut ; un meuble répété, comme le plan de travail, l'est en entier). */
+  furnitureKinds?: FurnitureKind[];
   /** Éléments créés comme parties relevées (installation existante). */
   survey?: boolean;
 }
@@ -549,7 +604,19 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
   const main = sh.isWall(facing) ? facing : (sh.longestWall(doorSide) >= 0 ? sh.longestWall(doorSide) : facing);
 
   // Mobilier : nouveau, ou déjà présent dans la pièce (lit, plan de travail, lavabo servent de repères)
-  const newFurniture = opts.furniture ? placeFurniture(type, sh, main) : [];
+  // Débattement des portes : à laisser libre (une baie coulissante, seulement son passage)
+  const swings = doors.map((o) => {
+    // Côté intérieur de la pièce, sur la largeur de la porte
+    const len = dist(o.a, o.b) || 1;
+    const m = o.kind === 'slidingDoor' ? 300 : len;
+    let n = { x: -(o.b.y - o.a.y) / len, y: (o.b.x - o.a.x) / len };
+    const c = mid(o.a, o.b);
+    if ((center.x - c.x) * n.x + (center.y - c.y) * n.y < 0) n = { x: -n.x, y: -n.y };
+    return boxOf([o.a, o.b, { x: o.a.x + n.x * m, y: o.a.y + n.y * m }, { x: o.b.x + n.x * m, y: o.b.y + n.y * m }]);
+  });
+  const presentHere = (page.furniture ?? []).filter((f) => sh.inside(f.center));
+  const wanted = opts.furnitureKinds ? (ROOM_FURNITURE[type] ?? []).filter((k) => opts.furnitureKinds!.includes(k)).concat(opts.furnitureKinds.filter((k) => !(ROOM_FURNITURE[type] ?? []).includes(k))) : undefined;
+  const newFurniture = opts.furniture ? placeFurniture(type, sh, main, wanted, swings, presentHere) : [];
   const allFurniture = [...(page.furniture ?? []).filter((f) => sh.inside(f.center)), ...newFurniture];
   const find = (...kinds: string[]) => allFurniture.find((f) => kinds.includes(f.kind));
 

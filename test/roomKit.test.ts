@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProject } from '../src/model/tree';
 import type { ElNode, PlanPage, Project } from '../src/model/types';
-import { equipRoom, equipRoomShape, kitFor, kitForRoom, pointsInRoom, roomBounds, roomTypeOf } from '../src/plan/roomKit';
+import { alreadyPresent, equipRoom, equipRoomShape, kitFor, kitForRoom, pointsInRoom, roomBounds, roomTypeOf } from '../src/plan/roomKit';
 import { centroid, detectRoom, interiorPoint, nearestEdge, pointInPolygon, polygonInside, rectPolygon } from '../src/plan/roomZone';
 
 /** Pièce de 4 × 3 m (murs de 200 mm), porte en bas à gauche, nom au centre. */
@@ -118,6 +118,38 @@ describe('équiper la pièce', () => {
     };
     expect(sw(false)).toBeLessThan(1000);
     expect(sw(true)).toBeGreaterThan(3000);
+  });
+
+  it('petite salle de bain : baignoire, lavabo et WC chacun contre un mur, sans se chevaucher ni gêner la porte', () => {
+    const p = emptyProject();
+    const W = 2400;
+    const H = 2300;
+    const poly = rectPolygon({ x0: 0, y0: 0, x1: W, y1: H });
+    const page: PlanPage = {
+      ...p.plan.pages[0],
+      walls: [{ a: { x: 0, y: 0 }, b: { x: W, y: 0 }, thickness: 200 }, { a: { x: W, y: 0 }, b: { x: W, y: H }, thickness: 200 }, { a: { x: W, y: H }, b: { x: 0, y: H }, thickness: 200 }, { a: { x: 0, y: H }, b: { x: 0, y: 0 }, thickness: 200 }],
+      openings: [{ kind: 'door', a: { x: 1400, y: H }, b: { x: 2200, y: H }, width: 200 }],
+      symbols: [],
+      furniture: [],
+    };
+    const r = equipRoomShape({ ...p, plan: { ...p.plan, pages: [page] } }, 0, { name: 'Salle de bain', type: 'bathroom', polygon: poly }, { furniture: true });
+    const f = r.project.plan.pages[0].furniture!;
+    expect(f.map((x) => x.kind).sort()).toEqual(['bathtub', 'washbasin', 'wc']);
+    // Débattement de la porte (800 × 800 à l'intérieur) laissé libre
+    for (const x of f) expect(x.center.x + x.w / 2 > 1400 && x.center.y + x.h / 2 > H - 800, x.kind).toBe(false);
+    // Choix des meubles : seulement le lavabo
+    const only = equipRoomShape({ ...p, plan: { ...p.plan, pages: [page] } }, 0, { name: 'Salle de bain', type: 'bathroom', polygon: poly }, { furniture: true, furnitureKinds: ['washbasin'] });
+    expect(only.project.plan.pages[0].furniture!.map((x) => x.kind)).toEqual(['washbasin']);
+  });
+
+  it('appareils uniques déjà présents ailleurs : décochés d’office', () => {
+    const p = room('Buanderie');
+    const kit = kitForRoom('laundry', rectPolygon({ x0: 0, y0: 0, x1: 3000, y1: 2000 }));
+    expect(alreadyPresent(p, kit).items.size).toBe(0);
+    const withDryer: Project = { ...p, loose: [{ id: 'd', kind: 'appliance', props: { applianceType: 'dryer' }, children: [] }], plan: { ...p.plan, pages: [{ ...p.plan.pages[0], furniture: [{ id: 'w', kind: 'washer', center: { x: 0, y: 0 }, w: 600, h: 600, angle: 0 }] }] } };
+    const a = alreadyPresent(withDryer, kit);
+    expect([...a.items]).toEqual(['app.dryer']);
+    expect([...a.furniture]).toEqual(['washer']);
   });
 
   /** Hall de 8 × 1,2 m, portes données par leur abscisse sur le mur du bas. */

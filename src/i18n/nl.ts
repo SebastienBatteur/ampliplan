@@ -238,6 +238,8 @@ export const nl: Partial<Dict> = {
   'plan.item.text': "Tekst",
   'plan.item.size': "Grootte",
   "kit.title": "Ruimte uitrusten ({room})",
+  "kit.furnList": "Meubels die worden toegevoegd ({n})",
+  "kit.furnMore": "Nog een meubel toevoegen…",
   "kit.furniture": "Standaardmeubilair toevoegen",
   "kit.apply": "Aan de ruimte toevoegen",
   "kit.save": "Opslaan",

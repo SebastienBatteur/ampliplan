@@ -238,6 +238,8 @@ export const en: Partial<Dict> = {
   'plan.item.text': "Text",
   'plan.item.size': "Size",
   "kit.title": "Equip the room ({room})",
+  "kit.furnList": "Furniture to be added ({n})",
+  "kit.furnMore": "Add another piece of furniture…",
   "kit.furniture": "Add typical furniture",
   "kit.apply": "Add to the room",
   "kit.save": "Save",

@@ -3,7 +3,8 @@ import { useStore } from '../store';
 import type { ElNode } from '../model/types';
 import { useDerived } from './derived';
 import { isSurveyPart } from '../rules';
-import { equipRoomShape, kitForRoom, pointsInRoom, ROOM_FURNITURE, type RoomInput } from '../plan/roomKit';
+import { alreadyPresent, equipRoomShape, kitForRoom, pointsInRoom, ROOM_FURNITURE, type RoomInput } from '../plan/roomKit';
+import { FURNITURE, type FurnitureKind } from '../plan/furniture';
 import { applyWiring, boardCircuits, itemInfo, planWiring, proposeWiring, realBoards, type Target, type WireWarning } from '../plan/roomWiring';
 import { liveFurniture, liveKeys, recordEquipment, removeEquipment, snapshotIds } from '../plan/roomEquipment';
 
@@ -23,6 +24,9 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
   // Cases changées par rapport à l'état de référence (équipement présent, ou tout coché pour une pièce non équipée)
   const [flip, setFlip] = useState<string[]>([]);
   const [furnFlip, setFurnFlip] = useState(false);
+  // Meubles de la liste : décochés (par rapport au choix d'office) et ajoutés en plus
+  const [furnOff, setFurnOff] = useState<string[]>([]);
+  const [furnExtra, setFurnExtra] = useState<FurnitureKind[]>([]);
   const [boardId, setBoardId] = useState<string | null>(null);
   const [over, setOver] = useState<Record<string, Target>>({});
   const [done, setDone] = useState<string | null>(null);
@@ -39,14 +43,20 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
     ...kit.map((k) => ({ key: k.key, qty: k.qty, inKit: true, label: k.label })),
     ...[...live].filter((k) => !kit.some((x) => x.key === k)).map((key) => ({ key, qty: 1, inKit: false, label: undefined })),
   ];
-  const checked = (key: string) => (equipped ? live.has(key) : true) !== flip.includes(key);
+  // Appareils habituellement uniques (lave-linge, séchoir…) déjà présents ailleurs : décochés d'office
+  const taken = alreadyPresent(project, kit);
+  const checked = (key: string) => (equipped ? live.has(key) : !taken.items.has(key)) !== flip.includes(key);
   const toAdd = kit.map((k) => k.key).filter((k) => checked(k) && !live.has(k));
   const toRemove = new Set([...live].filter((k) => !checked(k)));
   // Meubles : case montrée tant qu'il y en a d'ajoutés, même si le nouveau type de pièce n'en propose pas ; ils ne
   // partent que si l'on décoche la case
   const showFurn = hasFurniture || liveF;
   const wantFurn = showFurn && (equipped ? liveF : true) !== furnFlip;
-  const furnAdd = wantFurn && !liveF && hasFurniture;
+  const furnDefault = [...new Set(ROOM_FURNITURE[room.type] ?? [])];
+  const furnList = [...furnDefault, ...furnExtra.filter((k) => !furnDefault.includes(k))];
+  const furnOn = (k: FurnitureKind) => (taken.furniture.has(k) && furnDefault.includes(k)) === furnOff.includes(k);
+  const furnKinds = furnList.filter(furnOn);
+  const furnAdd = wantFurn && !liveF && (hasFurniture || furnExtra.length > 0) && furnKinds.length > 0;
   const furnRemove = equipped && !wantFurn && liveF;
   const changed = toAdd.length > 0 || toRemove.size > 0 || furnAdd || furnRemove;
   const items = toAdd;
@@ -59,7 +69,7 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
   const existing = project.meta.installationKind === 'existing';
   const page = base.plan.pages[pageIndex];
   const ctx = { name: room.name, wet: room.wetRoom === 'yes' || (room.wetRoom === undefined && room.type === 'bathroom'), existing, page, polygon: room.polygon };
-  const opts = { items, furniture: furnAdd, survey: isSurveyPart(project, []) };
+  const opts = { items, furniture: furnAdd, furnitureKinds: furnKinds, survey: isSurveyPart(project, []) };
 
   // Essai à blanc : les éléments qui seraient ajoutés, la proposition de raccordement et ses conséquences
   const dry = equipRoomShape(base, pageIndex, room, opts);
@@ -129,6 +139,8 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
     setOver({});
     setFlip([]);
     setFurnFlip(false);
+    setFurnOff([]);
+    setFurnExtra([]);
   };
 
   return (
@@ -153,6 +165,34 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
           {t('kit.furniture')}
           {liveF && <span className="muted small"> · {t('kit.added')}</span>}
         </label>
+      )}
+      {/* Meubles qui seront ajoutés : à retirer ou compléter avant d'ajouter */}
+      {showFurn && wantFurn && !liveF && (
+        <details className="room-furn">
+          <summary>{t('kit.furnList', { n: furnKinds.length })}</summary>
+          {furnList.map((k) => (
+            <label key={k} className="check">
+              <input type="checkbox" checked={furnOn(k)} onChange={() => setFurnOff((o) => (o.includes(k) ? o.filter((x) => x !== k) : [...o, k]))} />
+              {t('furniture.' + k)}
+            </label>
+          ))}
+          <select
+            value=""
+            onChange={(e) => {
+              const k = e.target.value as FurnitureKind;
+              if (k) setFurnExtra((x) => (x.includes(k) ? x : [...x, k]));
+            }}
+          >
+            <option value="">{t('kit.furnMore')}</option>
+            {(Object.keys(FURNITURE) as FurnitureKind[])
+              .filter((k) => !furnList.includes(k))
+              .map((k) => (
+                <option key={k} value={k}>
+                  {t('furniture.' + k)}
+                </option>
+              ))}
+          </select>
+        </details>
       )}
       {!equipped && already > 0 && <p className="warn-text small">{t('kit.existing', { n: already })}</p>}
       {toRemove.size + (furnRemove ? 1 : 0) > 0 && <p className="muted small">{t('kit.willRemove', { n: toRemove.size + (furnRemove ? 1 : 0) })}</p>}
