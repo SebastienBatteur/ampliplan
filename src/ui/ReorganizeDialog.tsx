@@ -10,7 +10,7 @@ import { useDerived } from './derived';
 import { fmtNum } from './labels';
 import { roundTo } from '../calc/electrical';
 import { realBoards } from '../plan/roomWiring';
-import { reorganize, type ReorgNote, type ReorgSummary } from '../plan/reorganize';
+import { reorganize, type ReorgNote, type ReorgResult, type ReorgSummary } from '../plan/reorganize';
 
 addMessages({
   fr: {
@@ -34,7 +34,7 @@ addMessages({
     'reorg.status.kept': 'inchangé',
     'reorg.status.changed': 'modifié',
     'reorg.status.new': 'nouveau',
-    'reorg.note.noBoard': 'Le tableau n’est pas posé sur le plan : les trajets partent du premier point, les longueurs sont sous-estimées.',
+    'reorg.note.noBoard': 'Le tableau n’est pas posé sur le plan : les trajets partent du premier point, les longueurs et les chutes de tension sont sous-estimées. Posez le tableau sur le plan pour une proposition juste.',
     'reorg.note.notPlaced': '{n} point(s) pas encore posé(s) sur le plan reste(nt) dans leur circuit.',
     'reorg.note.survey': '{n} circuit(s) d’une partie existante relevée ne sont pas modifiés.',
     'reorg.note.complex': '{n} circuit(s) à plusieurs câbles ou à boîtes de dérivation ne sont pas modifiés.',
@@ -45,6 +45,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} circuit(s) sans puissance connue répartis en nombre sur les phases (aucune puissance n’est supposée).',
     'reorg.nothing': 'Rien à changer : le découpage actuel est déjà celui proposé.',
     'reorg.apply': 'Appliquer',
+    'reorg.placeFirst': 'Posez d’abord le tableau sur le plan : les trajets, les longueurs et les chutes de tension partent de lui. La réorganisation sera possible ensuite.',
   },
   nl: {
     'reorg.button': 'Stroombanen herschikken…',
@@ -67,7 +68,7 @@ addMessages({
     'reorg.status.kept': 'ongewijzigd',
     'reorg.status.changed': 'gewijzigd',
     'reorg.status.new': 'nieuw',
-    'reorg.note.noBoard': 'Het bord staat niet op het plan: de trajecten vertrekken vanaf het eerste punt, de lengtes zijn onderschat.',
+    'reorg.note.noBoard': 'Het bord staat niet op het plan: de trajecten vertrekken vanaf het eerste punt, lengtes en spanningsvallen zijn onderschat. Plaats het bord op het plan voor een juist voorstel.',
     'reorg.note.notPlaced': '{n} punt(en) nog niet op het plan blijft/blijven in hun stroombaan.',
     'reorg.note.survey': '{n} stroombaan/stroombanen van een opgenomen bestaand deel worden niet gewijzigd.',
     'reorg.note.complex': '{n} stroombaan/stroombanen met meerdere kabels of aftakdozen worden niet gewijzigd.',
@@ -78,6 +79,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} stroombaan/stroombanen zonder gekend vermogen in aantal over de fasen verdeeld (er wordt geen vermogen verondersteld).',
     'reorg.nothing': 'Niets te wijzigen: de huidige indeling is al de voorgestelde.',
     'reorg.apply': 'Toepassen',
+    'reorg.placeFirst': 'Plaats eerst het bord op het plan: trajecten, lengtes en spanningsvallen vertrekken ervan. Daarna kan de herschikking.',
   },
   en: {
     'reorg.button': 'Reorganise circuits…',
@@ -100,7 +102,7 @@ addMessages({
     'reorg.status.kept': 'unchanged',
     'reorg.status.changed': 'changed',
     'reorg.status.new': 'new',
-    'reorg.note.noBoard': 'The board is not placed on the plan: routes start at the first point, lengths are underestimated.',
+    'reorg.note.noBoard': 'The board is not placed on the plan: routes start at the first point, lengths and voltage drops are underestimated. Place the board on the plan for an accurate proposal.',
     'reorg.note.notPlaced': '{n} point(s) not yet placed on the plan stay in their circuit.',
     'reorg.note.survey': '{n} circuit(s) of a surveyed existing part are not changed.',
     'reorg.note.complex': '{n} circuit(s) with several cables or junction boxes are not changed.',
@@ -111,6 +113,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} circuit(s) without a known power spread by count over the phases (no power is assumed).',
     'reorg.nothing': 'Nothing to change: the current split is already the proposed one.',
     'reorg.apply': 'Apply',
+    'reorg.placeFirst': 'Place the board on the plan first: routes, lengths and voltage drops start from it. Reorganising will then be possible.',
   },
   de: {
     'reorg.button': 'Stromkreise neu ordnen…',
@@ -133,7 +136,7 @@ addMessages({
     'reorg.status.kept': 'unverändert',
     'reorg.status.changed': 'geändert',
     'reorg.status.new': 'neu',
-    'reorg.note.noBoard': 'Der Verteiler ist nicht auf dem Plan platziert: die Wege beginnen am ersten Punkt, die Längen sind unterschätzt.',
+    'reorg.note.noBoard': 'Der Verteiler ist nicht auf dem Plan platziert: die Wege beginnen am ersten Punkt, Längen und Spannungsfälle sind unterschätzt. Platzieren Sie den Verteiler auf dem Plan für einen genauen Vorschlag.',
     'reorg.note.notPlaced': '{n} noch nicht auf dem Plan platzierte(r) Punkt(e) bleibt/bleiben in seinem Stromkreis.',
     'reorg.note.survey': '{n} Stromkreis(e) eines aufgenommenen bestehenden Teils werden nicht geändert.',
     'reorg.note.complex': '{n} Stromkreis(e) mit mehreren Kabeln oder Abzweigdosen werden nicht geändert.',
@@ -144,6 +147,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} Stromkreis(e) ohne bekannte Leistung nach Anzahl auf die Phasen verteilt (es wird keine Leistung angenommen).',
     'reorg.nothing': 'Nichts zu ändern: die jetzige Aufteilung ist bereits die vorgeschlagene.',
     'reorg.apply': 'Anwenden',
+    'reorg.placeFirst': 'Platzieren Sie zuerst den Verteiler auf dem Plan: Wege, Längen und Spannungsfälle gehen von ihm aus. Danach ist die Neuordnung möglich.',
   },
 });
 
@@ -156,7 +160,9 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
   const boards = realBoards(project);
   const [boardId, setBoardId] = useState(boards[0]?.id ?? '');
   const [lightingDrop, setLightingDrop] = useState(false);
-  const r = useMemo(() => reorganize(project, boardId, t, { lightingDrop }), [project, boardId, t, lightingDrop]);
+  // Sans tableau posé sur le plan, les trajets n'auraient pas de départ : la réorganisation attend qu'il le soit
+  const placed = project.plan.pages.some((pg) => pg.symbols.some((x) => x.nodeId === boardId));
+  const r = useMemo(() => (placed ? reorganize(project, boardId, t, { lightingDrop }) : null), [placed, project, boardId, t, lightingDrop]);
   const three = /^\s*3/.test(String(project.meta.supply ?? ''));
   const f = (v: number | undefined, d = 1) => (v === undefined ? '—' : fmtNum(roundTo(v, d), lang));
 
@@ -173,13 +179,18 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
         return t('reorg.note.' + n.code, { n: n.count });
     }
   };
-  const row = (key: string, pick: (s: ReorgSummary) => string) => (
+  const row = (res: ReorgResult, key: string, pick: (s: ReorgSummary) => string) => (
     <tr>
       <th scope="row">{t(key)}</th>
-      <td>{pick(r.before)}</td>
-      <td>{pick(r.after)}</td>
+      <td>{pick(res.before)}</td>
+      <td>{pick(res.after)}</td>
     </tr>
   );
+  const placeBoard = () => {
+    onClose();
+    useStore.getState().setView('plan');
+    useStore.getState().startPlacing(boardId);
+  };
   const apply = () => {
     useStore.getState().applyProject((p) => reorganize(p, boardId, t, { lightingDrop }).project);
     onClose();
@@ -202,63 +213,78 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
             </select>
           </label>
         )}
-        <label className="check">
-          <input type="checkbox" checked={lightingDrop} onChange={(e) => setLightingDrop(e.target.checked)} /> {t('reorg.lightingDrop')}
-        </label>
-        <table className="bom-table reorg-sum">
-          <thead>
-            <tr>
-              <th />
-              <th scope="col">{t('reorg.before')}</th>
-              <th scope="col">{t('reorg.after')}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {row('reorg.sum.circuits', (s) => String(s.circuits))}
-            {row('reorg.sum.length', (s) => f(s.lengthM, 0))}
-            {row('reorg.sum.overDrop', (s) => String(s.overDrop))}
-            {three && row('reorg.sum.imbalance', (s) => (s.imbalancePct === undefined ? '—' : f(s.imbalancePct) + ' %'))}
-          </tbody>
-        </table>
-        {r.changed ? (
-          <table className="bom-table reorg-list">
-            <thead>
-              <tr>
-                <th scope="col">{t('reorg.col.circuit')}</th>
-                <th scope="col">{t('reorg.col.points')}</th>
-                <th scope="col">{t('reorg.col.length')}</th>
-                <th scope="col">{t('reorg.col.drop')}</th>
-                {three && <th scope="col">{t('reorg.col.phase')}</th>}
-              </tr>
-            </thead>
-            <tbody>
-              {r.circuits.map((c) => (
-                <tr key={c.id} className={'reorg-' + c.status}>
-                  <td>
-                    {c.name} <span className="muted small">({t('reorg.status.' + c.status)})</span>
-                  </td>
-                  <td>{c.points}</td>
-                  <td>{f(c.length, 0)}</td>
-                  <td className={c.drop !== undefined && c.dropLimit !== undefined && c.drop > c.dropLimit ? 'warn-text' : undefined}>{f(c.drop, 2)}</td>
-                  {three && <td>{c.phase ?? '—'}</td>}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        ) : (
-          <p>{t('reorg.nothing')}</p>
+        {!r && (
+          <>
+            <p className="warn-text">{t('reorg.placeFirst')}</p>
+            <div className="row end">
+              <button onClick={onClose}>{t('action.cancel')}</button>
+              <button className="primary" onClick={placeBoard} autoFocus>
+                {t('action.placeOnPlan')}
+              </button>
+            </div>
+          </>
         )}
-        {r.notes.map((n, i) => (
-          <p key={i} className="small muted">
-            {noteText(n)}
-          </p>
-        ))}
-        <div className="row end">
-          <button onClick={onClose}>{t('action.cancel')}</button>
-          <button className="primary" disabled={!r.changed} onClick={apply} autoFocus>
-            {t('reorg.apply')}
-          </button>
-        </div>
+        {r && (
+          <>
+            <label className="check">
+              <input type="checkbox" checked={lightingDrop} onChange={(e) => setLightingDrop(e.target.checked)} /> {t('reorg.lightingDrop')}
+            </label>
+            <table className="bom-table reorg-sum">
+              <thead>
+                <tr>
+                  <th />
+                  <th scope="col">{t('reorg.before')}</th>
+                  <th scope="col">{t('reorg.after')}</th>
+                </tr>
+              </thead>
+              <tbody>
+                {row(r, 'reorg.sum.circuits', (s) => String(s.circuits))}
+                {row(r, 'reorg.sum.length', (s) => f(s.lengthM, 0))}
+                {row(r, 'reorg.sum.overDrop', (s) => String(s.overDrop))}
+                {three && row(r, 'reorg.sum.imbalance', (s) => (s.imbalancePct === undefined ? '—' : f(s.imbalancePct) + ' %'))}
+              </tbody>
+            </table>
+            {r.changed ? (
+              <table className="bom-table reorg-list">
+                <thead>
+                  <tr>
+                    <th scope="col">{t('reorg.col.circuit')}</th>
+                    <th scope="col">{t('reorg.col.points')}</th>
+                    <th scope="col">{t('reorg.col.length')}</th>
+                    <th scope="col">{t('reorg.col.drop')}</th>
+                    {three && <th scope="col">{t('reorg.col.phase')}</th>}
+                  </tr>
+                </thead>
+                <tbody>
+                  {r.circuits.map((c) => (
+                    <tr key={c.id} className={'reorg-' + c.status}>
+                      <td>
+                        {c.name} <span className="muted small">({t('reorg.status.' + c.status)})</span>
+                      </td>
+                      <td>{c.points}</td>
+                      <td>{f(c.length, 0)}</td>
+                      <td className={c.drop !== undefined && c.dropLimit !== undefined && c.drop > c.dropLimit ? 'warn-text' : undefined}>{f(c.drop, 2)}</td>
+                      {three && <td>{c.phase ?? '—'}</td>}
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            ) : (
+              <p>{t('reorg.nothing')}</p>
+            )}
+            {r.notes.map((n, i) => (
+              <p key={i} className={n.code === 'noBoard' ? 'small warn-text' : 'small muted'}>
+                {noteText(n)}
+              </p>
+            ))}
+            <div className="row end">
+              <button onClick={onClose}>{t('action.cancel')}</button>
+              <button className="primary" disabled={!r.changed} onClick={apply} autoFocus>
+                {t('reorg.apply')}
+              </button>
+            </div>
+          </>
+        )}
       </div>
     </div>
   );

@@ -73,4 +73,24 @@ describe('fenêtre « Réorganiser les circuits »', () => {
     act(() => useStore.getState().undo());
     expect(useStore.getState().project.roots).toEqual(before.roots);
   });
+
+  it('tableau pas posé sur le plan : rien n’est calculé, on propose de le poser', () => {
+    useStore.getState().setLang('fr');
+    const p = sample();
+    const board = realBoards(p)[0];
+    p.plan.pages[0].symbols = p.plan.pages[0].symbols.filter((x) => x.nodeId !== board.id);
+    useStore.getState().loadProject(p, 'test.json');
+    let closed = false;
+    const host = document.createElement('div');
+    document.body.append(host);
+    root = createRoot(host);
+    act(() => root!.render(<ReorganizeDialog onClose={() => (closed = true)} />));
+    expect(host.textContent).toContain('Posez d’abord le tableau sur le plan');
+    expect([...host.querySelectorAll('button')].some((b) => b.textContent === 'Appliquer')).toBe(false);
+    const place = [...host.querySelectorAll('button')].find((b) => b.textContent === useStore.getState().t('action.placeOnPlan'))!;
+    act(() => place.click());
+    expect(closed).toBe(true);
+    expect(useStore.getState().view).toBe('plan');
+    expect(useStore.getState().placingId).toBe(board.id);
+  });
 });
