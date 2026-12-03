@@ -43,6 +43,22 @@ describe('mise à jour après ajout de circuits', () => {
     expect(q.meta.revisions).toEqual([{ version: '1', date: '2026-11-23', description: 'Version initiale' }]);
   });
 
+  it('groupe « 30 mA » (différentiel dans le tableau) : jamais posé sur le plan, retiré s’il y était', () => {
+    const { p, board } = project();
+    const rcd = createNode('protection', { device: 'rcd', residualCurrent: 30 });
+    const group = createNode('board', { name: '30 mA' });
+    group.children = [circuit('Cuisine')];
+    rcd.children = [group];
+    board.children = [...board.children, rcd];
+    const q = syncProject(p, opts).project;
+    const placed = new Set(q.plan.pages.flatMap((pg) => pg.symbols.map((s) => s.nodeId)));
+    expect(placed.has(group.id)).toBe(false);
+    expect(placed.has(board.id)).toBe(true);
+    // Posé par une version précédente : retiré à la mise à jour suivante
+    const old = { ...q, plan: { ...q.plan, pages: [{ ...q.plan.pages[0], symbols: [...q.plan.pages[0].symbols, { nodeId: group.id, pos: { x: -900, y: 0 }, rotation: 0 }] }] } };
+    expect(syncProject(old, opts).project.plan.pages[0].symbols.some((s) => s.nodeId === group.id)).toBe(false);
+  });
+
   it('ajout d’un circuit : seul le nouveau est posé, les autres ne bougent pas, révision 2', () => {
     const { p, board } = project();
     const first = syncProject(p, opts).project;

@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { useDerived } from './derived';
 import { ALLOWED_CHILDREN } from '../model/schema';
-import { ancestors, createNode, walk } from '../model/tree';
+import { ancestors, boardGroups, createNode, walk } from '../model/tree';
 import { isWallMounted, Symbol, symbolSize } from '../unifilar/symbols';
 import { FurnitureCatalog } from '../plan/FurnitureCatalog';
 import { kindKeywords, matches, normalize, searchFurniture } from './paletteSearch';
@@ -60,7 +60,8 @@ export function ElementsPanel() {
   /** Éléments pas encore sur le plan, par circuit (lettre et nom du circuit). */
   const unplaced = useMemo(() => {
     if (!onPlan) return [];
-    const placed = new Set(project.plan.pages.flatMap((p) => p.symbols.map((s) => s.nodeId)));
+    // Un groupe « 30 mA » n'est pas un élément du plan : jamais proposé à placer
+    const placed = new Set([...project.plan.pages.flatMap((p) => p.symbols.map((s) => s.nodeId)), ...boardGroups(project.roots)]);
     const groups = new Map<string, { title: string; nodes: ElNode[] }>();
     for (const { node } of walk(project.roots)) {
       if (!PLACEABLE.has(node.kind) || placed.has(node.id)) continue;

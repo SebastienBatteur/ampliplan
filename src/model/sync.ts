@@ -12,7 +12,7 @@
  * « Nouveau » = absent à la mise à jour précédente (meta.syncedIds) ; sans mise à jour précédente, tout est nouveau.
  */
 import type { BoardLayout, ElNode, PlanPage, Project, Pt } from './types';
-import { computeNumbering, isCircuit, walk } from './tree';
+import { boardGroups, computeNumbering, isCircuit, walk } from './tree';
 import { autoLayout, boardSize, conventionalLayout, enclosures, moduleWidth, placed } from '../board/model';
 import { estimateCableLengths } from '../calc/cableLength';
 
@@ -96,13 +96,15 @@ const STEP = 450; // mm entre deux symboles posés automatiquement
 const COLS = 4;
 
 function syncPlan(project: Project, isNew: (id: string) => boolean, rep: SyncReport): PlanPage[] {
-  const pages = project.plan.pages.map((p) => ({ ...p, symbols: [...p.symbols] }));
+  // Groupe « 30 mA » (différentiel et ses circuits dans le tableau) : pas un élément du plan ; retiré s'il y avait été posé
+  const groups = boardGroups(project.roots);
+  const pages = project.plan.pages.map((p) => ({ ...p, symbols: p.symbols.filter((s) => !groups.has(s.nodeId)) }));
   if (!pages.length) return pages;
   const onPlan = new Set(pages.flatMap((p) => p.symbols.map((s) => s.nodeId)));
   const perLabel = new Map<string, number>();
   const leftover: ElNode[] = [];
   for (const { node } of walk(project.roots)) {
-    if (!PLAN_KINDS.has(node.kind) || onPlan.has(node.id) || !isNew(node.id)) continue;
+    if (!PLAN_KINDS.has(node.kind) || groups.has(node.id) || onPlan.has(node.id) || !isNew(node.id)) continue;
     const loc = node.location ? norm(node.location) : '';
     let hit: { page: number; label: PlanPage['labels'][number] } | undefined;
     if (loc)

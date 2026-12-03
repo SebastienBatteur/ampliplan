@@ -114,6 +114,23 @@ export function circuitContent(circuit: ElNode): ElNode[] {
  * Un « circuit terminal » = une protection qui alimente une canalisation menant à des points
  * d'utilisation (et pas seulement un câble d'alimentation vers un sous-tableau).
  */
+/**
+ * Groupes de circuits sous un différentiel dans un tableau (le « 30 mA » d'un projet neuf) : des tableaux dans l'arbre,
+ * mais pas des tableaux réels. Ils n'ont pas de place sur le plan. Un tableau alimenté par un câble (sous-tableau) en est
+ * un vrai.
+ */
+export function boardGroups(roots: ElNode[]): Set<string> {
+  const out = new Set<string>();
+  const rec = (xs: ElNode[], parent: ElNode | null, inBoard: boolean) => {
+    for (const x of xs) {
+      if (x.kind === 'board' && inBoard && parent?.kind === 'protection') out.add(x.id);
+      rec(x.children, x, inBoard || x.kind === 'board');
+    }
+  };
+  rec(roots, null, false);
+  return out;
+}
+
 export function isCircuit(n: ElNode): boolean {
   if (n.kind !== 'protection' || isSeries(n)) return false;
   const content = circuitContent(n);
