@@ -298,8 +298,57 @@ export function interiorPoint(poly: Pt[]): Pt {
         bd = d;
       }
     }
+  // Pièce trop étroite pour la grille (couloir de 10 cm) : milieu du plus large passage d'une ligne horizontale
+  // tracée entre deux hauteurs de sommets, toujours dans la pièce
+  if (bd <= 0) {
+    const ysv = [...new Set(ys)].sort((a, b) => a - b);
+    let wide = 0;
+    for (let k = 0; k + 1 < ysv.length; k++) {
+      const y = (ysv[k] + ysv[k + 1]) / 2;
+      const xs2: number[] = [];
+      for (let i = 0; i < poly.length; i++) {
+        const a = poly[i];
+        const b = poly[(i + 1) % poly.length];
+        if (a.y > y !== b.y > y) xs2.push(a.x + ((y - a.y) * (b.x - a.x)) / (b.y - a.y));
+      }
+      xs2.sort((a, b) => a - b);
+      for (let i = 0; i + 1 < xs2.length; i += 2) {
+        const q = { x: (xs2[i] + xs2[i + 1]) / 2, y };
+        const d = Math.min(xs2[i + 1] - xs2[i], ysv[k + 1] - ysv[k]);
+        if (d > wide && pointInPolygon(q, poly)) {
+          best = q;
+          wide = d;
+        }
+      }
+    }
+    return best;
+  }
   // Le centre de gravité est gardé s'il est à au moins la moitié de la meilleure distance trouvée
   return dc > 0 && dc >= bd / 2 ? c : best;
+}
+
+/** Segments [a, b] et [c, d] qui se croisent franchement (pas un simple contact). */
+function crosses(a: Pt, b: Pt, c: Pt, d: Pt): boolean {
+  const o = (p: Pt, q: Pt, r: Pt) => (q.x - p.x) * (r.y - p.y) - (q.y - p.y) * (r.x - p.x);
+  const d1 = o(c, d, a);
+  const d2 = o(c, d, b);
+  const d3 = o(a, b, c);
+  const d4 = o(a, b, d);
+  const eps = 1e-6 * (1 + Math.abs(d1) + Math.abs(d2) + Math.abs(d3) + Math.abs(d4));
+  return ((d1 > eps && d2 < -eps) || (d1 < -eps && d2 > eps)) && ((d3 > eps && d4 < -eps) || (d3 < -eps && d4 > eps));
+}
+
+/**
+ * Polygone convexe `inner` (emprise d'un meuble) entièrement dans `poly`, à `tol` près : ses sommets sont dedans,
+ * aucun sommet de `poly` n'est franchement dans `inner` et aucun côté ne le traverse (pièce concave, encoche).
+ */
+export function polygonInside(inner: Pt[], poly: Pt[], tol = 1): boolean {
+  const near = (q: Pt) => pointInPolygon(q, poly) || nearestEdge(q, poly).d <= tol;
+  if (!inner.every(near)) return false;
+  if (poly.some((v) => pointInPolygon(v, inner) && nearestEdge(v, inner).d > tol)) return false;
+  for (let i = 0; i < inner.length; i++)
+    for (let j = 0; j < poly.length; j++) if (crosses(inner[i], inner[(i + 1) % inner.length], poly[j], poly[(j + 1) % poly.length])) return false;
+  return true;
 }
 
 export function perimeter(poly: Pt[]): number {

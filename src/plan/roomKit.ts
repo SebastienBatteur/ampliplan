@@ -13,7 +13,7 @@ import { createNode, uid } from '../model/tree';
 import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, RoomType } from '../model/types';
 import { FURNITURE, type FurnitureKind } from './furniture';
 import { orientSymbols } from './geometry';
-import { clockwise, interiorPoint, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
+import { clockwise, interiorPoint, polygonInside, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
 
 export type { RoomType } from '../model/types';
 
@@ -309,8 +309,13 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
     const r = (angle * Math.PI) / 180;
     const u = { x: Math.cos(r), y: Math.sin(r) };
     const v = { x: -u.y, y: u.x };
-    const corners = [-1, 1].flatMap((a) => [-1, 1].map((b) => ({ x: c.x + (u.x * a * w + v.x * b * h) / 2, y: c.y + (u.y * a * w + v.y * b * h) / 2 })));
-    if (corners.every((q) => sh.inside(q, 1))) out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w, h, angle });
+    const corners = [
+      [-1, -1],
+      [1, -1],
+      [1, 1],
+      [-1, 1],
+    ].map(([a, b]) => ({ x: c.x + (u.x * a * w + v.x * b * h) / 2, y: c.y + (u.y * a * w + v.y * b * h) / 2 }));
+    if (polygonInside(corners, sh.poly)) out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w, h, angle });
   };
   const put = (k: FurnitureKind, s: number, f: number, extra = 0) => add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
   const fits = (k: FurnitureKind, s: number) => FURNITURE[k].w + 200 <= sh.len(s) && FURNITURE[k].h + 400 <= sh.depth(s);
@@ -477,6 +482,14 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
     }
     if (i < 0) i = wallQueue.findIndex(free);
     if (i >= 0) return wallQueue.splice(i, 1)[0];
+    // Murs entièrement occupés : une place libre dans la pièce, à la même distance des autres points
+    const xs = sh.poly.map((q) => q.x);
+    const ys = sh.poly.map((q) => q.y);
+    for (let y = Math.min(...ys) + 150; y < Math.max(...ys); y += 150)
+      for (let x = Math.min(...xs) + 150; x < Math.max(...xs); x += 150) {
+        const q = { x, y };
+        if (sh.contains(q, 120) && free(q)) return q;
+      }
     return sh.clampIn({ x: center.x + taken.length * 100, y: center.y }, 120);
   };
 

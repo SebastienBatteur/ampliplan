@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { emptyProject } from '../src/model/tree';
 import type { ElNode, PlanPage, Project } from '../src/model/types';
 import { equipRoom, equipRoomShape, kitFor, kitForRoom, pointsInRoom, roomBounds, roomTypeOf } from '../src/plan/roomKit';
-import { centroid, detectRoom, interiorPoint, nearestEdge, pointInPolygon, rectPolygon } from '../src/plan/roomZone';
+import { centroid, detectRoom, interiorPoint, nearestEdge, pointInPolygon, polygonInside, rectPolygon } from '../src/plan/roomZone';
 
 /** Pièce de 4 × 3 m (murs de 200 mm), porte en bas à gauche, nom au centre. */
 function room(name: string): Project {
@@ -208,5 +208,55 @@ describe('géométrie de l’équipement : pièces irrégulières', () => {
     const pos = syms.filter((s) => socketIds.has(s.nodeId)).map((s) => s.pos.x + ',' + s.pos.y);
     expect(pos.length).toBe(12);
     expect(new Set(pos).size).toBe(pos.length);
+  });
+
+  it('murs déjà occupés : les prises vont à une place libre dans la pièce, jamais sur un point existant', () => {
+    const p = emptyProject();
+    const room = rectPolygon({ x0: 0, y0: 0, x1: 3000, y1: 2000 });
+    // Points existants tous les 200 mm le long des murs, à 120 mm du contour
+    const wall: { x: number; y: number }[] = [];
+    for (let x = 120; x <= 2880; x += 200) wall.push({ x, y: 120 }, { x, y: 1880 });
+    for (let y = 320; y <= 1680; y += 200) wall.push({ x: 120, y }, { x: 2880, y });
+    const symbols = wall.map((pos, i) => ({ id: 'e' + i, nodeId: 'n' + i, pos, rotation: 0 }));
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols, furniture: [] }] } };
+    const r = equipRoomShape(proj, 0, { name: 'Salon', type: 'living', polygon: room });
+    const socketIds = new Set(all(r.project.loose).filter((n) => n.kind === 'socket').map((n) => n.id));
+    const pg = r.project.plan.pages[0];
+    const placed = pg.symbols.filter((s) => socketIds.has(s.nodeId));
+    expect(placed.length).toBe(4);
+    for (const s of placed) {
+      expect(pointInPolygon(s.pos, room)).toBe(true);
+      for (const o of pg.symbols) if (o !== s) expect(Math.hypot(o.pos.x - s.pos.x, o.pos.y - s.pos.y), JSON.stringify(s.pos)).toBeGreaterThan(250);
+    }
+  });
+
+  it('pièce très étroite (couloirs de 10 cm) : point intérieur quand même dans le contour', () => {
+    const thin = [{ x: 0, y: 0 }, { x: 6000, y: 0 }, { x: 6000, y: 5000 }, { x: 5900, y: 5000 }, { x: 5900, y: 100 }, { x: 100, y: 100 }, { x: 100, y: 5000 }, { x: 0, y: 5000 }];
+    expect(pointInPolygon(centroid(thin), thin)).toBe(false);
+    expect(pointInPolygon(interiorPoint(thin), thin)).toBe(true);
+  });
+
+  it('meuble à cheval sur une encoche : refusé même si ses quatre coins sont dans la pièce', () => {
+    const notch = [{ x: 0, y: 0 }, { x: 4000, y: 0 }, { x: 4000, y: 1400 }, { x: 2800, y: 1400 }, { x: 2800, y: 1600 }, { x: 4000, y: 1600 }, { x: 4000, y: 3000 }, { x: 0, y: 3000 }];
+    const table = rectPolygon({ x0: 1071, y0: 1050, x1: 2871, y1: 1950 });
+    expect(table.every((q) => pointInPolygon(q, notch))).toBe(true);
+    expect(polygonInside(table, notch)).toBe(false);
+    expect(polygonInside(rectPolygon({ x0: 500, y0: 500, x1: 2300, y1: 1400 }), notch)).toBe(true);
+    const p = emptyProject();
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };
+    const slit = [{ x: 0, y: 0 }, { x: 7000, y: 0 }, { x: 7000, y: 4000 }, { x: 3000, y: 4000 }, { x: 3000, y: 400 }, { x: 2800, y: 400 }, { x: 2800, y: 4000 }, { x: 0, y: 4000 }];
+    for (const [type, poly] of [['dining', notch], ['living', slit]] as const) {
+      const r = equipRoomShape(proj, 0, { name: 'X', type, polygon: poly }, { furniture: true });
+      for (const f of r.project.plan.pages[0].furniture ?? []) {
+        const rad = (f.angle * Math.PI) / 180;
+        const u = { x: Math.cos(rad), y: Math.sin(rad) };
+        const v = { x: -u.y, y: u.x };
+        const fp = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ x: f.center.x + (u.x * a * f.w + v.x * b * f.h) / 2, y: f.center.y + (u.y * a * f.w + v.y * b * f.h) / 2 }));
+        expect(polygonInside(fp, poly), type + ' ' + f.kind).toBe(true);
+      }
+    }
+    // Pièce rectangulaire : la table reste
+    const rect = equipRoomShape(proj, 0, { name: 'Salle à manger', type: 'dining', polygon: rectPolygon({ x0: 0, y0: 0, x1: 4000, y1: 3000 }) }, { furniture: true });
+    expect((rect.project.plan.pages[0].furniture ?? []).some((f) => f.kind === 'diningTable')).toBe(true);
   });
 });
