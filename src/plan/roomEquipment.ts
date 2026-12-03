@@ -87,10 +87,28 @@ export function removeEquipment(p: Project, pageIndex: number, room: Room, keys:
   }
   let roots = p.roots;
   let loose = p.loose;
+  // Un élément déplacé hors de la pièce reste, même s'il dépend d'un élément retiré (luminaire sorti de la pièce,
+  // interrupteur resté dedans) : il devient non raccordé
+  const kept: ElNode[] = [];
+  const keepOutside = (n: ElNode) => {
+    for (const c of n.children) {
+      if (pos.has(c.id) && !inside(c)) kept.push(c);
+      else keepOutside(c);
+    }
+  };
+  for (const id of drop) {
+    const n = byId.get(id);
+    if (n) keepOutside(n);
+  }
+  for (const k of kept) {
+    roots = removeNode(roots, k.id);
+    loose = removeNode(loose, k.id);
+  }
   for (const id of drop) {
     roots = removeNode(roots, id);
     loose = removeNode(loose, id);
   }
+  loose = [...loose, ...kept];
   // Circuits créés pour l'équipement : retirés s'ils ne contiennent plus que d'autres éléments créés
   const created = new Set(eq.created);
   let removed = true;

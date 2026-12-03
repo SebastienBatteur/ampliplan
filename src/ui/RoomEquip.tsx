@@ -42,24 +42,33 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
   const checked = (key: string) => (equipped ? live.has(key) : true) !== flip.includes(key);
   const toAdd = kit.map((k) => k.key).filter((k) => checked(k) && !live.has(k));
   const toRemove = new Set([...live].filter((k) => !checked(k)));
-  const wantFurn = hasFurniture && (equipped ? liveF : true) !== furnFlip;
-  const furnAdd = wantFurn && !liveF;
+  // Meubles : case montrée tant qu'il y en a d'ajoutés, même si le nouveau type de pièce n'en propose pas ; ils ne
+  // partent que si l'on décoche la case
+  const showFurn = hasFurniture || liveF;
+  const wantFurn = showFurn && (equipped ? liveF : true) !== furnFlip;
+  const furnAdd = wantFurn && !liveF && hasFurniture;
   const furnRemove = equipped && !wantFurn && liveF;
   const changed = toAdd.length > 0 || toRemove.size > 0 || furnAdd || furnRemove;
   const items = toAdd;
-  const boards = realBoards(project);
+  // Ce qui est décoché est retiré d'abord : aperçu et enregistrement partent du même état (un circuit créé devenu vide
+  // n'est plus proposé)
+  const placed = project.plan.pages[pageIndex]?.rooms?.find((x) => x.id === room.id);
+  const base = placed && (toRemove.size || furnRemove) ? removeEquipment(project, pageIndex, placed, toRemove, furnRemove).project : project;
+  const boards = realBoards(base);
   const board = boards.find((b) => b.id === boardId) ?? boards[0] ?? null;
   const existing = project.meta.installationKind === 'existing';
-  const page = project.plan.pages[pageIndex];
+  const page = base.plan.pages[pageIndex];
   const ctx = { name: room.name, wet: room.wetRoom === 'yes' || (room.wetRoom === undefined && room.type === 'bathroom'), existing, page, polygon: room.polygon };
   const opts = { items, furniture: furnAdd, survey: isSurveyPart(project, []) };
 
   // Essai à blanc : les éléments qui seraient ajoutés, la proposition de raccordement et ses conséquences
-  const dry = equipRoomShape(project, pageIndex, room, opts);
+  const dry = equipRoomShape(base, pageIndex, room, opts);
   const proposed = proposeWiring(dry.project, board?.id ?? null, dry.added, ctx);
-  const targets: Record<string, Target> = Object.fromEntries(dry.added.map((a) => [a.key, over[a.key] ?? proposed[a.key]]));
-  const plan = planWiring(dry.project, board?.id ?? null, dry.added, targets, ctx, t);
   const circuits = board ? boardCircuits(dry.project, board.id) : [];
+  // Choix fait avant un changement qui a retiré son circuit : on revient à la proposition
+  const valid = (tg: Target | undefined): tg is Target => tg === 'new' || tg === 'loose' || (!!tg && circuits.some((c) => `c:${c.id}` === tg));
+  const targets: Record<string, Target> = Object.fromEntries(dry.added.map((a) => [a.key, valid(over[a.key]) ? over[a.key] : proposed[a.key]]));
+  const plan = planWiring(dry.project, board?.id ?? null, dry.added, targets, ctx, t);
   const circuitName = (id: string) => {
     const c = circuits.find((x) => x.id === id);
     return [numbering.get(id), c?.name || t('wire.unnamed')].filter(Boolean).join(' ');
@@ -90,10 +99,10 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
     useStore.getState().applyProject((p) => {
       let cur = p;
       let equipment = eq;
-      const placed = cur.plan.pages[pageIndex]?.rooms?.find((x) => x.id === room.id);
+      const here = cur.plan.pages[pageIndex]?.rooms?.find((x) => x.id === room.id);
       // Décoché : retiré s'il est encore dans la pièce
-      if (placed && (toRemove.size || furnRemove)) {
-        const r = removeEquipment(cur, pageIndex, placed, toRemove, furnRemove);
+      if (here && (toRemove.size || furnRemove)) {
+        const r = removeEquipment(cur, pageIndex, here, toRemove, furnRemove);
         cur = r.project;
         equipment = r.equipment;
         summary = t('kit.saved');
@@ -107,10 +116,10 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
         const connected = count([...pl.moves.flatMap((m) => m.nodes), ...pl.newCircuits.flatMap((c) => c.nodes)]);
         summary = t('wire.done', { points: r.points, connected, circuits: pl.newCircuits.length, names: pl.newCircuits.map((c) => c.name).join(', ') || '—' });
         cur = applyWiring(r.project, pl);
-        if (placed) equipment = recordEquipment(equipment, before, cur, pageIndex, r.added);
+        if (here) equipment = recordEquipment(equipment, before, cur, pageIndex, r.added);
       }
       // La pièce retient ce qu'elle a reçu
-      if (placed && equipment) {
+      if (here && equipment) {
         const eqv = equipment;
         cur = { ...cur, plan: { ...cur.plan, pages: cur.plan.pages.map((pg, i) => (i === pageIndex ? { ...pg, rooms: (pg.rooms ?? []).map((x) => (x.id === room.id ? { ...x, equipment: eqv } : x)) } : pg)) } };
       }
@@ -138,7 +147,7 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
           {live.has(it.key) && <span className="muted small"> · {t('kit.added')}</span>}
         </label>
       ))}
-      {hasFurniture && (
+      {showFurn && (
         <label className="check">
           <input type="checkbox" checked={wantFurn} onChange={() => setFurnFlip((f) => !f)} />
           {t('kit.furniture')}
@@ -146,7 +155,7 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
         </label>
       )}
       {!equipped && already > 0 && <p className="warn-text small">{t('kit.existing', { n: already })}</p>}
-      {toRemove.size > 0 && <p className="muted small">{t('kit.willRemove', { n: toRemove.size })}</p>}
+      {toRemove.size + (furnRemove ? 1 : 0) > 0 && <p className="muted small">{t('kit.willRemove', { n: toRemove.size + (furnRemove ? 1 : 0) })}</p>}
 
       {dry.added.length > 0 && (
         <div className="room-wiring">

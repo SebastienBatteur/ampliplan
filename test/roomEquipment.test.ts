@@ -85,4 +85,16 @@ describe('pièce : équipement retenu, enregistré et retiré avec elle', () => 
     expect(ids(r.project).has('mine')).toBe(true);
     expect(ids(r.project).has(cable.id)).toBe(true);
   });
+
+  it('luminaire sorti de la pièce, interrupteur resté dedans : le luminaire reste, non raccordé', () => {
+    const p0 = equip(base());
+    const sw = [...walk(p0.loose), ...walk(p0.roots)].map((x) => x.node).find((n) => n.kind === 'switch')!;
+    const light = sw.children.find((c) => c.kind === 'light')!;
+    const page = p0.plan.pages[0];
+    const p: Project = { ...p0, plan: { ...p0.plan, pages: [{ ...page, symbols: page.symbols.map((s) => (s.nodeId === light.id ? { ...s, pos: { x: 9000, y: 9000 } } : s)) }] } };
+    const r = removeEquipment(p, 0, roomOf(p), 'all', true);
+    expect(ids(r.project).has(sw.id)).toBe(false);
+    expect(r.project.loose.some((n) => n.id === light.id)).toBe(true);
+    expect(r.project.plan.pages[0].symbols.some((s) => s.nodeId === light.id)).toBe(true);
+  });
 });
