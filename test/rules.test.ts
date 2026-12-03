@@ -1,13 +1,16 @@
 import { RULE_PACKS, checkProject, getRulePack } from '../src/rules';
 import type { RulePack } from '../src/rules';
 import { addMessages, translate } from '../src/i18n';
-import { emptyProject } from '../src/model/tree';
+import { emptyProject, removeNode, walk } from '../src/model/tree';
 
 describe('référentiels par pays', () => {
   it('Belgique (RGIE) par défaut', () => {
     const p = emptyProject();
     expect(getRulePack(p.meta.ruleset).id).toBe('BE-RGIE');
-    expect(checkProject(p).some((f) => f.ruleId === 'R-EARTH-MISSING')).toBe(true);
+    // Projet neuf : prise de terre prévue d'office ; retirée, son absence est signalée
+    expect(checkProject(p).some((f) => f.ruleId === 'R-EARTH-MISSING')).toBe(false);
+    const noEarth = { ...p, roots: removeNode(p.roots, [...walk(p.roots)].find((x) => x.node.kind === 'earthBar')!.node.id) };
+    expect(checkProject(noEarth).some((f) => f.ruleId === 'R-EARTH-MISSING')).toBe(true);
   });
 
   it('un autre pays se branche sans modifier le moteur', () => {

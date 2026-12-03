@@ -246,6 +246,11 @@ export function emptyProject(): Project {
   const rcd30 = createNode('protection', { device: 'rcd', ratedCurrent: 40, residualCurrent: 30, poles: '2P', rcdType: 'A' });
   rcd30.children.push(createNode('board', { name: '30 mA' }));
   board.children.push(rcd30);
+  // Installation neuve : la prise de terre est à prévoir (barrette de terre au tableau principal et prise de terre),
+  // comme dans le modèle « maison type » ; un relevé d'installation existante part d'un tableau vide (newExistingProject)
+  const earthBar = createNode('earthBar');
+  earthBar.children.push(createNode('earth'));
+  board.children.push(earthBar);
   main.children.push(board);
   meter.children.push(main);
   origin.children.push(meter);

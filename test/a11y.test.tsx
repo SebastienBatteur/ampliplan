@@ -142,7 +142,7 @@ describe('arborescence', () => {
   it('« + » ouvre le menu d’ajout au clavier ; Échap le ferme et rend le focus à la ligne', async () => {
     act(() => useStore.getState().select(null));
     const h = mount(<TreePanel />);
-    const board = items(h).at(-1)!; // tableau principal
+    const board = items(h).find((x) => x.textContent?.includes('Tableau principal'))!; // tableau principal
     board.focus();
     key(board, '+');
     await tick();
