@@ -9,8 +9,12 @@
   facultatif `rooms` des pages du plan (anciens fichiers inchangés).
 - « Équiper la pièce » suit le vrai contour (pièce en L) ; prises doubles selon le périmètre.
 - Raccordement proposé pour chaque élément, à relire avant d'ajouter : circuits dédiés (5.2.1.2), 8 socles au plus par
-  circuit (5.3.5.2 b), 30 mA et 8 circuits par 30 mA (4.2.4.3 b). Nouveau circuit : section minimale et calibre du
-  tableau 4.11 seulement ; le reste est à compléter. Installation existante : rien de raccordé par défaut.
+  circuit (5.3.5.2 b), 30 mA et 8 circuits par 30 mA, 30 mA en amont du tableau compris (4.2.4.3 b). Un choix qui s'en
+  écarte donne un avertissement, sans empêcher l'ajout. Un disjoncteur différentiel ne reçoit jamais de nouveau
+  circuit ; en local humide, un circuit n'est repris que si ses points sont dans le contour de la pièce.
+- Nouveau circuit d'éclairage ou de prises : section minimale (2,5 mm² avec un socle, sinon 1,5 mm²) et calibre du
+  tableau 4.11 seulement. Circuit dédié : section et calibre laissés vides (ils dépendent de la puissance de
+  l'appareil). Installation existante : rien de raccordé par défaut.
 
 ### Moteur réglementaire : corrections issues de l'audit, contre-audit et validation externe (2026-11-27)
 
