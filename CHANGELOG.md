@@ -2,6 +2,17 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : pièces, retours d'usage (2026-12-03)
+
+- Clic droit sur le plan : « Définir la pièce ici », ouvrir la pièce déjà définie, ou commencer le tracé de son
+  contour à partir de ce point. Un second clic dans une pièce existante l'ouvre au lieu de la recréer.
+- Espace ouvert : le contour d'une pièce déjà définie sépare aussi (salle à manger trouvée à côté du salon) ; prises,
+  interrupteurs et meubles seulement sur les vrais murs, jamais sur une limite tracée.
+- Chambre de moins de 9 m² (ou trop étroite pour un lit double) : lit simple. Seuil choisi par Voltaplan.
+- La pièce retient ce que « Équiper la pièce » lui a ajouté (champ facultatif `equipment` de la pièce) : le bouton
+  devient « Enregistrer », grisé tant que rien n'a changé ; décocher retire l'élément s'il est encore dans la pièce.
+  Supprimer la pièce retire aussi ce qu'elle a reçu et qui y est encore (une seule étape d'annulation).
+
 ### Plan : pièces, équipement type et raccordement dans l'unifilaire (2026-12-02)
 
 - Outil « Pièce » : clic dans une zone fermée par des murs (contour intérieur trouvé automatiquement), ou contour
