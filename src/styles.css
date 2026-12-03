@@ -3085,3 +3085,20 @@ body.resizing-h * {
   color: var(--warning);
   font-weight: 600;
 }
+
+/* Réorganisation des circuits : aperçu avant / après */
+.reorg-dialog {
+  width: min(720px, 100%);
+}
+.reorg-dialog table {
+  width: 100%;
+  margin: 8px 0;
+}
+.reorg-dialog td:not(:first-child),
+.reorg-dialog th:not(:first-child) {
+  text-align: right;
+}
+.reorg-dialog .reorg-new td:first-child,
+.reorg-dialog .reorg-changed td:first-child {
+  font-weight: 600;
+}

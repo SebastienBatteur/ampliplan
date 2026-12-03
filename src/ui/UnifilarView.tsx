@@ -10,6 +10,8 @@ import { useCoarsePointer } from './touch';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
 import { emptyCircuits, removeEmptyCircuits } from '../model/cleanup';
+import { ReorganizeDialog } from './ReorganizeDialog';
+import { realBoards } from '../plan/roomWiring';
 
 export function UnifilarView() {
   const project = useStore((s) => s.project);
@@ -27,6 +29,8 @@ export function UnifilarView() {
     setAdding({ node, at: { x: e.clientX, y: e.clientY } });
   };
   const empties = useMemo(() => emptyCircuits(project), [project]);
+  const [reorg, setReorg] = useState(false);
+  const hasBoard = useMemo(() => realBoards(project).length > 0, [project]);
   const inChain = (id?: string) => (id && chain.has(id) && id !== selectedId ? ' chain' : '');
   const up = project.meta.unifilarDirection !== 'down';
 
@@ -70,8 +74,11 @@ export function UnifilarView() {
             {t('unifilar.removeEmpty', { n: empties.length })}
           </button>
         )}
+        {/* Découpage des circuits d'après le plan : aperçu avant / après, puis une étape d'annulation */}
+        {hasBoard && <button onClick={() => setReorg(true)}>{t('reorg.button')}</button>}
       </div>
       {cmap && <CircuitLegend map={cmap} />}
+      {reorg && <ReorganizeDialog onClose={() => setReorg(false)} />}
       <svg
         ref={pz.svgRef}
         className={'canvas unifilar' + (selectedId ? ' has-sel' : '') + (pz.panning ? ' panning' : '')}
