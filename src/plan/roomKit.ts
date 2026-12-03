@@ -13,7 +13,7 @@ import { createNode, uid } from '../model/tree';
 import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, RoomType } from '../model/types';
 import { FURNITURE, type FurnitureKind } from './furniture';
 import { orientSymbols } from './geometry';
-import { clockwise, interiorPoint, polygonInside, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
+import { clockwise, interiorPoint, polygonArea, polygonInside, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
 
 export type { RoomType } from '../model/types';
 
@@ -298,6 +298,9 @@ function besideDoor(sh: Shape, o: PlanPage['openings'][number]): Pt {
 
 // ————— Mobilier —————
 
+/** Surface en dessous de laquelle une chambre reçoit un lit simple (mm², 9 m²). */
+const SMALL_BEDROOM = 9e6;
+
 function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
   const kinds = ROOM_FURNITURE[type] ?? [];
   const out: Furniture[] = [];
@@ -330,7 +333,10 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
     }
     return out;
   }
-  for (const k of kinds) {
+  for (const k0 of kinds) {
+    // Petite chambre (moins de 9 m², ou lit double qui ne tient pas) : lit simple. Seuil choisi par Voltaplan, pas
+    // une exigence du RGIE.
+    const k: FurnitureKind = k0 === 'bedDouble' && (polygonArea(sh.poly) < SMALL_BEDROOM || !fits('bedDouble', main)) ? 'bedSingle' : k0;
     if (k === 'coffeeTable') {
       if (out.length) put(k, main, 0.5, FURNITURE.sofa.h + 350);
       continue;

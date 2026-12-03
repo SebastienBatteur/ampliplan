@@ -154,6 +154,14 @@ describe('équiper la pièce', () => {
     expect(r.added[1].nodes).toHaveLength(8);
   });
 
+  it('petite chambre (moins de 9 m²) : lit simple ; chambre plus grande : lit double', () => {
+    const p = emptyProject();
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };
+    const bedOf = (w: number, h: number) => equipRoomShape(proj, 0, { name: 'Chambre', type: 'bedroom', polygon: rectPolygon({ x0: 0, y0: 0, x1: w, y1: h }) }, { furniture: true }).project.plan.pages[0].furniture!.find((f) => f.kind.startsWith('bed'))!.kind;
+    expect(bedOf(2800, 2600)).toBe('bedSingle'); // 7,3 m²
+    expect(bedOf(3800, 2800)).toBe('bedDouble'); // 10,6 m²
+  });
+
   it('local humide déclaré sur la pièce : repris sur les éléments ajoutés', () => {
     const p = room('Buanderie');
     const poly = rectPolygon({ x0: 100, y0: 100, x1: 3900, y1: 2900 });
