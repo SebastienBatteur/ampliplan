@@ -54,7 +54,8 @@ const MIN_ROOM_AREA = 250_000;
 type Tool = PlanTool;
 export type PlanSel = { type: 'wall' | 'opening' | 'label' | 'image' | 'furniture' | 'room'; index: number } | null;
 /** Glisser d'un élément du plan : la page d'origine est gardée pour annuler en une étape. */
-type ItemDrag = { sel: NonNullable<PlanSel>; handle?: 'a' | 'b'; start: Pt; orig: PlanPage; moved: boolean };
+// handle : extrémité d'un mur ('a', 'b') ou coin d'une pièce (rang dans le contour)
+type ItemDrag = { sel: NonNullable<PlanSel>; handle?: 'a' | 'b' | number; start: Pt; orig: PlanPage; moved: boolean };
 
 export function PlanSymbol({ node, selected, sev, chain }: { node: ElNode; selected: boolean; sev: string | null; chain?: boolean }) {
   // Tous les éléments ont un symbole de plan (tableau 2.23), sauf la protection : simple étiquette.
@@ -959,6 +960,16 @@ export function PlanView() {
                   return;
                 }
             }
+            // Coin de la pièce sélectionnée : le glisser change la forme de la pièce
+            if (sel?.type === 'room') {
+              const poly = (page.rooms ?? [])[sel.index]?.polygon ?? [];
+              const k = poly.findIndex((q) => dist(q, p) < tol() * 1.2);
+              if (k >= 0) {
+                setItemDrag({ sel, handle: k, start: p, orig: page, moved: false });
+                (e.currentTarget as Element).setPointerCapture(e.pointerId);
+                return;
+              }
+            }
             const hit = hitTest(page, p, tol());
             if (hit?.type === 'room') {
               // Intérieur d'une pièce : sélection de la pièce, et glisser déplace la vue (comme une zone vide)
@@ -995,7 +1006,12 @@ export function PlanView() {
             const o = itemDrag.orig;
             const i = itemDrag.sel.index;
             let next = o;
-            if (itemDrag.handle) {
+            if (typeof itemDrag.handle === 'number') {
+              // Coin de pièce : accroche aux extrémités des murs et à la grille, comme au tracé du contour
+              const k = itemDrag.handle;
+              const q = snapPoint(p, o, tol());
+              next = { ...o, rooms: (o.rooms ?? []).map((r, j) => (j === i ? { ...r, polygon: r.polygon.map((v, m) => (m === k ? { x: Math.round(q.x), y: Math.round(q.y) } : v)) } : r)) };
+            } else if (itemDrag.handle) {
               // Accroche aux extrémités des autres murs et à la grille (pas d'angle droit forcé : on peut biaiser un mur)
               const from = o.walls[i][itemDrag.handle];
               const others = { ...o, walls: o.walls.filter((w, k) => k !== i && dist(w.a, from) > 1 && dist(w.b, from) > 1) };
@@ -1098,6 +1114,12 @@ export function PlanView() {
             const q = (preview ?? page).walls[sel.index][end];
             return <rect key={end} x={q.x - tol() * 0.6} y={q.y - tol() * 0.6} width={tol() * 1.2} height={tol() * 1.2} className="handle" />;
           })}
+        {/* Poignées aux coins de la pièce sélectionnée */}
+        {tool === 'select' &&
+          sel?.type === 'room' &&
+          ((preview ?? page).rooms ?? [])[sel.index]?.polygon.map((q, k) => (
+            <rect key={'c' + k} x={q.x - tol() * 0.6} y={q.y - tol() * 0.6} width={tol() * 1.2} height={tol() * 1.2} className="handle" />
+          ))}
         {/* Tracés de câbles (repris de Condui, ou créés d'après l'unifilaire : plus pâles), sous les symboles */}
         {(page.wires ?? []).map((w, i) => {
           const at = (id: string) => (dragging?.id === id ? dragging.pos : page.symbols.find((s) => s.nodeId === id)?.pos);
