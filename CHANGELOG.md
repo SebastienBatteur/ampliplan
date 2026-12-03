@@ -4,6 +4,12 @@
 
 ### Unifilaire : nettoyage et réorganisation des circuits, chute de tension (2026-12-03)
 
+- Réorganisation, retour d'usage : sans tableau posé sur le plan, chaque pièce recevait son circuit (10 → 31). Le
+  découpage vise maintenant d'abord le moins de circuits possible, parcourt les pièces une par une et ne partage une
+  pièce entre deux circuits que si elle ne tient pas dans un seul ; points comptés comme le RGIE (5.3.5.2 b).
+- « Réorganiser les circuits… » demande d'abord de poser le tableau sur le plan (bouton « Placer sur le plan ») : sans
+  lui, trajets, longueurs et chutes de tension n'ont pas de départ.
+
 - Supprimer le dernier point d'un circuit retire aussi son disjoncteur et son câble (même étape d'annulation ; relevé
   existant intact). Équiper une pièce réutilise un disjoncteur resté vide du même nom au lieu d'en créer un doublon.
 - « Réorganiser les circuits… » : proposition d'après le plan, montrée avant / après puis appliquée en une étape.
