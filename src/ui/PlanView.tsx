@@ -40,6 +40,7 @@ import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
 import { removeEquipment } from '../plan/roomEquipment';
+import { copyItem, copyNode, getPlanClip, pasteClip, setPlanClip, type PasteResult } from '../plan/planClipboard';
 import { clockwise, detectRoom, interiorPoint, overlapRatio, pointInPolygon, polygonArea } from '../plan/roomZone';
 import { roomTypeOf } from '../plan/roomKit';
 
@@ -326,7 +327,10 @@ export function PlanView() {
   }, [catalogOpen]);
   const [preview, setPreview] = useState<PlanPage | null>(null);
   /** Ajout d'un élément de l'unifilaire à cet endroit du plan (clic droit, ou outil « Élément »). */
-  const [adding, setAdding] = useState<{ at: { x: number; y: number }; pos: Pt; room?: { label: string; run: () => void } } | null>(null);
+  type MenuAction = { label: string; run: () => void; danger?: boolean };
+  const [adding, setAdding] = useState<{ at: { x: number; y: number }; pos: Pt; actions: MenuAction[]; addForm: boolean } | null>(null);
+  // Dernière position du pointeur sur le plan : là où Ctrl+V colle
+  const hover = useRef<Pt | null>(null);
 
   /** Tolérance d'accroche : 12 pixels écran, en mm. */
   const tol = () => {
@@ -378,7 +382,9 @@ export function PlanView() {
   }, [page.id]);
 
   const deleteSel = () => {
-    if (!sel) return;
+    if (sel) deleteSelOf(sel);
+  };
+  const deleteSelOf = (sel: NonNullable<PlanSel>) => {
     // Pièce : ce que « Équiper la pièce » y a ajouté part avec elle, s'il y est encore (une seule étape d'annulation)
     const room = sel.type === 'room' ? (page.rooms ?? [])[sel.index] : undefined;
     if (room?.equipment) {
@@ -410,6 +416,20 @@ export function PlanView() {
         e.stopImmediatePropagation();
         e.preventDefault();
         deleteSel();
+      } else if ((e.ctrlKey || e.metaKey) && !e.altKey && ['c', 'x', 'v'].includes(e.key.toLowerCase())) {
+        // Ctrl+C, Ctrl+X, Ctrl+V : presse-papiers du plan (texte sélectionné dans la page : comportement normal)
+        if (window.getSelection()?.toString()) return;
+        const k = e.key.toLowerCase();
+        if (k === 'v') {
+          if (!getPlanClip()) return;
+          e.preventDefault();
+          pasteAt(hover.current);
+          return;
+        }
+        const tg = current();
+        if (!tg) return;
+        e.preventDefault();
+        if (copySel(tg) && k === 'x') deleteTarget(tg);
       }
     };
     window.addEventListener('keydown', onKey, { capture: true });
@@ -433,6 +453,48 @@ export function PlanView() {
       alert(err instanceof DxfError ? t(`dxf.${err.code}`) : importErrorText(err, t));
     } finally {
       setBusy(false);
+    }
+  };
+
+  // ————— Copier, couper, coller (plan) —————
+  type Target = { node?: string | null; item?: PlanSel };
+  const current = (): Target | null => {
+    const id = useStore.getState().selectedId;
+    if (id && page.symbols.some((x) => x.nodeId === id)) return { node: id };
+    return sel ? { item: sel } : null;
+  };
+  /** Met l'élément dans le presse-papiers du plan ; faux s'il ne peut pas être copié (élément non posé ici). */
+  const copySel = (tg: Target): boolean => {
+    const pi = Math.min(pageIndex, project_.plan.pages.length - 1);
+    const c = tg.node ? copyNode(useStore.getState().project, pi, tg.node) : tg.item ? copyItem(page, tg.item.type, tg.item.index) : null;
+    if (c) setPlanClip(c);
+    return !!c;
+  };
+  const deleteTarget = (tg: Target) => {
+    if (tg.node) useStore.getState().remove(tg.node);
+    else if (tg.item) {
+      setSel(tg.item);
+      deleteSelOf(tg.item);
+    }
+  };
+  const pasteAt = (at: Pt | null) => {
+    const c = getPlanClip();
+    if (!c) return;
+    const pi = Math.min(pageIndex, project_.plan.pages.length - 1);
+    // Sans position (clavier, pointeur hors du plan) : à côté de l'original
+    const where = at ?? { x: c.anchor.x + 500, y: c.anchor.y + 500 };
+    let res: PasteResult | null = null;
+    useStore.getState().applyProject((p) => {
+      res = pasteClip(p, pi, c, { x: Math.round(where.x), y: Math.round(where.y) });
+      return res.project;
+    });
+    const r = res as PasteResult | null;
+    if (r?.nodeId) {
+      setSel(null);
+      select(r.nodeId);
+    } else if (r?.item) {
+      select(null);
+      setSel(r.item);
     }
   };
 
@@ -577,7 +639,7 @@ export function PlanView() {
       }
       case 'element':
         // Outil « Élément » (palette) : même fenêtre que le clic droit, avec l'élément choisi
-        if (lastPointer.current) setAdding({ at: lastPointer.current, pos: p });
+        if (lastPointer.current) setAdding({ at: lastPointer.current, pos: p, actions: [], addForm: true });
         return;
       case 'rectify': {
         // 4 coins d'un rectangle connu (façades), puis ses dimensions réelles.
@@ -867,7 +929,8 @@ export function PlanView() {
           pos={adding.pos}
           page={page}
           initialKind={elementKind}
-          room={adding.room}
+          actions={adding.actions}
+          addForm={adding.addForm}
           onClose={() => {
             setAdding(null);
             if (tool === 'element') setTool('select');
@@ -923,6 +986,7 @@ export function PlanView() {
           pz.onPointerDown(e);
         }}
         onPointerMove={(e) => {
+          hover.current = pz.toSvg(e.clientX, e.clientY);
           if (pz.onPointerMove(e)) return; // la vue se déplace (zone vide ou appui long)
           if (itemDrag) {
             const p = pz.toSvg(e.clientX, e.clientY);
@@ -989,11 +1053,39 @@ export function PlanView() {
           if (roomPoly && roomPoly.length >= 3) addRoom(roomPoly);
         }}
         onContextMenu={(e) => {
-          // Clic droit : ajouter un élément de l'unifilaire à cet endroit
+          // Clic droit : sur un élément, le copier, le couper ou le supprimer ; ailleurs, coller, la pièce à cet endroit
+          // et ajouter un élément de l'unifilaire
           e.preventDefault();
           setChain(null);
           const pos = pz.toSvg(e.clientX, e.clientY);
-          setAdding({ at: { x: e.clientX, y: e.clientY }, pos, room: roomAction(pos) });
+          const at = { x: e.clientX, y: e.clientY };
+          const nodeId = (e.target as Element).closest('[data-node]')?.getAttribute('data-node') ?? null;
+          const hit = nodeId ? null : hitTest(page, pos, tol());
+          const target = nodeId ? { nodeId } : hit && hit.type !== 'room' && !(hit.type === 'image' && page.images[hit.index]?.background) ? { item: hit } : null;
+          const paste: MenuAction[] = getPlanClip() ? [{ label: t('plan.menu.paste'), run: () => pasteAt(pos) }] : [];
+          if (target) {
+            if (target.nodeId) {
+              setSel(null);
+              select(target.nodeId);
+            } else {
+              setSel(target.item ?? null);
+              select(null);
+            }
+            const one = { node: target.nodeId, item: target.item };
+            setAdding({
+              at,
+              pos,
+              addForm: false,
+              actions: [
+                { label: t('plan.menu.copy'), run: () => copySel(one) },
+                { label: t('plan.menu.cut'), run: () => copySel(one) && deleteTarget(one) },
+                { label: t('plan.menu.delete'), run: () => deleteTarget(one), danger: true },
+                ...paste,
+              ],
+            });
+            return;
+          }
+          setAdding({ at, pos, addForm: true, actions: [...paste, roomAction(pos)] });
         }}
       >
         <rect data-bg="1" x={pz.vb.x - 1e6} y={pz.vb.y - 1e6} width={2e6 + pz.vb.w} height={2e6 + pz.vb.h} className="canvas-bg" />
@@ -1024,6 +1116,7 @@ export function PlanView() {
           return (
             <g
               key={s.nodeId}
+              data-node={s.nodeId}
               transform={`translate(${pos.x},${pos.y})`}
               onPointerDown={(e) => {
                 if (e.button !== 0 || placingId || tool !== 'select') return;

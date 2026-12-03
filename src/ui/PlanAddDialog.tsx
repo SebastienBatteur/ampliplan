@@ -23,15 +23,18 @@ export function PlanAddDialog({
   page,
   initialKind,
   onClose,
-  room,
+  actions = [],
+  addForm = true,
 }: {
   at: { x: number; y: number };
   pos: Pt;
   page: PlanPage;
   initialKind: NodeKind | null;
   onClose: () => void;
-  /** Action sur la pièce à cet endroit (la définir, l'ouvrir, ou tracer son contour), en tête du menu. */
-  room?: { label: string; run: () => void };
+  /** Actions en tête du menu : copier, couper, supprimer, coller, pièce à cet endroit… */
+  actions?: { label: string; run: () => void; danger?: boolean }[];
+  /** Formulaire « Ajouter un élément de l'unifilaire ici » (pas sur un élément cliqué). */
+  addForm?: boolean;
 }) {
   const t = useStore((s) => s.t);
   const project = useStore((s) => s.project);
@@ -135,68 +138,71 @@ export function PlanAddDialog({
         if (parent) add();
       }}
     >
-      {room && (
-        <>
-          <button
-            type="button"
-            className="room-action"
-            onClick={() => {
-              onClose();
-              room.run();
-            }}
-          >
-            {room.label}
-          </button>
-          <hr />
-        </>
-      )}
-      <div className="add-menu-title">{t('plan.addTitle')}</div>
-      <label className="field">
-        <span>{t('plan.addKind')}</span>
-        <select
-          autoFocus
-          value={kind}
-          onChange={(e) => {
-            const k = e.target.value as NodeKind;
-            setKind(k);
-            setParent(guessParent(k));
+      {actions.map((a) => (
+        <button
+          key={a.label}
+          type="button"
+          className={'room-action' + (a.danger ? ' danger' : '')}
+          onClick={() => {
+            onClose();
+            a.run();
           }}
         >
-          {kinds.map((f) => (
-            <optgroup key={f.key} label={t('family.' + f.key)}>
-              {f.kinds.map((k) => (
-                <option key={k} value={k}>
-                  {t('kind.' + k)}
+          {a.label}
+        </button>
+      ))}
+      {actions.length > 0 && addForm && <hr />}
+      {addForm && (
+        <>
+          <div className="add-menu-title">{t('plan.addTitle')}</div>
+          <label className="field">
+            <span>{t('plan.addKind')}</span>
+            <select
+              autoFocus
+              value={kind}
+              onChange={(e) => {
+                const k = e.target.value as NodeKind;
+                setKind(k);
+                setParent(guessParent(k));
+              }}
+            >
+              {kinds.map((f) => (
+                <optgroup key={f.key} label={t('family.' + f.key)}>
+                  {f.kinds.map((k) => (
+                    <option key={k} value={k}>
+                      {t('kind.' + k)}
+                    </option>
+                  ))}
+                </optgroup>
+              ))}
+            </select>
+          </label>
+          <label className="field">
+            <span>{t('plan.addWhere')}</span>
+            <select value={parent} onChange={(e) => setParent(e.target.value)}>
+              {parents.map((n) => (
+                <option key={n.id} value={n.id}>
+                  {placeLabel(n)}
                 </option>
               ))}
-            </optgroup>
-          ))}
-        </select>
-      </label>
-      <label className="field">
-        <span>{t('plan.addWhere')}</span>
-        <select value={parent} onChange={(e) => setParent(e.target.value)}>
-          {parents.map((n) => (
-            <option key={n.id} value={n.id}>
-              {placeLabel(n)}
-            </option>
-          ))}
-          {ALLOWED_CHILDREN.cable.includes(kind) &&
-            boards.map((b) => (
-              <option key={b.id} value={NEW_CIRCUIT + b.id}>
-                {t('plan.addNewCircuit', { board: labelFn.title(find(b.id) ?? b) })}
-              </option>
-            ))}
-        </select>
-      </label>
-      <div className="row">
-        <button type="submit" className="primary" disabled={!parent}>
-          {t('plan.addConfirm')}
-        </button>
-        <button type="button" onClick={onClose}>
-          {t('action.cancel')}
-        </button>
-      </div>
+              {ALLOWED_CHILDREN.cable.includes(kind) &&
+                boards.map((b) => (
+                  <option key={b.id} value={NEW_CIRCUIT + b.id}>
+                    {t('plan.addNewCircuit', { board: labelFn.title(find(b.id) ?? b) })}
+                  </option>
+                ))}
+            </select>
+          </label>
+          <div className="row">
+            <button type="submit" className="primary" disabled={!parent}>
+              {t('plan.addConfirm')}
+            </button>
+            <button type="button" onClick={onClose}>
+              {t('action.cancel')}
+            </button>
+          </div>
+        </>
+      )}
     </form>
   );
 }
