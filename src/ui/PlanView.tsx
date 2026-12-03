@@ -302,6 +302,7 @@ export function PlanView() {
   const [scalePts, setScalePts] = useState<Pt[]>([]);
   /** Outil « Pièce » : contour tracé point par point (zone non fermée par des murs), null hors tracé. */
   const [roomPoly, setRoomPoly] = useState<Pt[] | null>(null);
+  const roomStart = useRef<Pt | null>(null);
   const [sel, setSel] = useState<PlanSel>(null);
   const [thickness, setThickness] = useState(200);
   const [busy, setBusy] = useState(false);
@@ -324,7 +325,7 @@ export function PlanView() {
   }, [catalogOpen]);
   const [preview, setPreview] = useState<PlanPage | null>(null);
   /** Ajout d'un élément de l'unifilaire à cet endroit du plan (clic droit, ou outil « Élément »). */
-  const [adding, setAdding] = useState<{ at: { x: number; y: number }; pos: Pt } | null>(null);
+  const [adding, setAdding] = useState<{ at: { x: number; y: number }; pos: Pt; room?: { label: string; run: () => void } } | null>(null);
 
   /** Tolérance d'accroche : 12 pixels écran, en mm. */
   const tol = () => {
@@ -357,7 +358,9 @@ export function PlanView() {
   useEffect(() => {
     setChain(null);
     setScalePts([]);
-    setRoomPoly(null);
+    // Tracé commencé depuis le menu du clic droit : premier point déjà posé
+    setRoomPoly(tool === 'room' && roomStart.current ? [roomStart.current] : null);
+    roomStart.current = null;
     if (tool !== 'select') {
       setSel(null);
       if (useStore.getState().placingId) startPlacing(null);
@@ -421,11 +424,49 @@ export function PlanView() {
     }
   };
 
+  /** Pièce déjà définie à cet endroit (la plus petite si plusieurs se recouvrent). */
+  const roomAt = (p: Pt): number => {
+    let best = -1;
+    (page.rooms ?? []).forEach((r, i) => {
+      if (r.polygon.length >= 3 && pointInPolygon(p, r.polygon) && (best < 0 || polygonArea(r.polygon) < polygonArea(page.rooms![best].polygon))) best = i;
+    });
+    return best;
+  };
+  const openRoom = (index: number) => {
+    setTool('select');
+    setRoomPoly(null);
+    setSel({ type: 'room', index });
+  };
+
+  /** Action sur la pièce au point du clic droit : l'ouvrir si elle existe, la définir si des murs la ferment, sinon tracer. */
+  const roomAction = (p: Pt): { label: string; run: () => void } => {
+    const i = roomAt(p);
+    if (i >= 0) return { label: t('room.menuOpen', { name: page.rooms![i].name || t('plan.item.room') }), run: () => openRoom(i) };
+    const poly = detectRoom(page, p);
+    if (poly) return { label: t('room.menuDefine'), run: () => addRoom(poly) };
+    return {
+      label: t('room.menuTrace'),
+      run: () => {
+        const q = snapPoint(p, page, tol(), null);
+        roomStart.current = q;
+        setTool('room');
+        setRoomPoly([q]);
+      },
+    };
+  };
+
   /** Nouvelle pièce : nom (proposé d'après un texte de pièce dans le contour), type reconnu dans le nom. */
   const addRoom = (pts: Pt[]) => {
     // Double-clic de fin de tracé : points répétés retirés
     const polygon = clockwise(pts.filter((q, i, a) => i === 0 || dist(q, a[i - 1]) > 1));
     if (polygon.length < 3) return;
+    // Même pièce déjà définie (second clic, double-clic) : on l'ouvre au lieu d'en créer une deuxième
+    const twin = roomAt(interiorPoint(polygon));
+    if (twin >= 0) {
+      const a = polygonArea(page.rooms![twin].polygon);
+      const b = polygonArea(polygon);
+      if (b > a * 0.8 && b < a * 1.25) return openRoom(twin);
+    }
     // Points alignés ou contour minuscule : pas une pièce
     if (polygonArea(polygon) < MIN_ROOM_AREA) {
       alert(t('room.tooSmall'));
@@ -453,6 +494,9 @@ export function PlanView() {
           else setRoomPoly([...roomPoly, q]);
           return;
         }
+        // Clic dans une pièce déjà définie : on l'ouvre, sans la recréer
+        const existing = roomAt(p);
+        if (existing >= 0) return openRoom(existing);
         const poly = detectRoom(page, p);
         if (poly) addRoom(poly);
         else {
@@ -814,6 +858,7 @@ export function PlanView() {
           pos={adding.pos}
           page={page}
           initialKind={elementKind}
+          room={adding.room}
           onClose={() => {
             setAdding(null);
             if (tool === 'element') setTool('select');
@@ -938,7 +983,8 @@ export function PlanView() {
           // Clic droit : ajouter un élément de l'unifilaire à cet endroit
           e.preventDefault();
           setChain(null);
-          setAdding({ at: { x: e.clientX, y: e.clientY }, pos: pz.toSvg(e.clientX, e.clientY) });
+          const pos = pz.toSvg(e.clientX, e.clientY);
+          setAdding({ at: { x: e.clientX, y: e.clientY }, pos, room: roomAction(pos) });
         }}
       >
         <rect data-bg="1" x={pz.vb.x - 1e6} y={pz.vb.y - 1e6} width={2e6 + pz.vb.w} height={2e6 + pz.vb.h} className="canvas-bg" />

@@ -2004,6 +2004,20 @@ body.resizing-h * {
   border-color: var(--accent);
   color: #fff;
 }
+/* Clic droit sur le plan : action sur la pièce, en tête du menu */
+.plan-add .room-action {
+  border: 1px solid var(--border);
+  background: var(--panel);
+  text-align: left;
+  padding: 6px 10px;
+  font-weight: 600;
+}
+.plan-add hr {
+  width: 100%;
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2px 0;
+}
 
 /* --- pages légales (pied de page) --- */
 .legal-footer {

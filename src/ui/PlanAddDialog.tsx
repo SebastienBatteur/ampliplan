@@ -23,12 +23,15 @@ export function PlanAddDialog({
   page,
   initialKind,
   onClose,
+  room,
 }: {
   at: { x: number; y: number };
   pos: Pt;
   page: PlanPage;
   initialKind: NodeKind | null;
   onClose: () => void;
+  /** Action sur la pièce à cet endroit (la définir, l'ouvrir, ou tracer son contour), en tête du menu. */
+  room?: { label: string; run: () => void };
 }) {
   const t = useStore((s) => s.t);
   const project = useStore((s) => s.project);
@@ -132,6 +135,21 @@ export function PlanAddDialog({
         if (parent) add();
       }}
     >
+      {room && (
+        <>
+          <button
+            type="button"
+            className="room-action"
+            onClick={() => {
+              onClose();
+              room.run();
+            }}
+          >
+            {room.label}
+          </button>
+          <hr />
+        </>
+      )}
       <div className="add-menu-title">{t('plan.addTitle')}</div>
       <label className="field">
         <span>{t('plan.addKind')}</span>
