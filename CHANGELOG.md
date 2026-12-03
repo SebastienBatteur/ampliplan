@@ -12,6 +12,11 @@
 - Un tableau rangé par « Mettre à jour » dans la colonne « à placer » (hors des murs) n'est plus pris pour un tableau
   posé : ni par la réorganisation, ni par l'estimation des longueurs (trajets trop longs, chutes de tension signalées à
   tort).
+- « Mettre à jour » ne pose plus les groupes « 30 mA » (différentiel et ses circuits dans le tableau) sur le plan : ce ne
+  sont pas des éléments du plan ; ceux déjà posés sont retirés, et ils ne sont plus proposés « à placer ».
+- Équiper la pièce : la prise d'un appareil est posée contre son meuble, l'appareil sur le meuble (lave-linge et
+  sèche-linge chacun sur le sien, réfrigérateur, lave-vaisselle sous le plan de travail) ; sans meuble, l'appareil reste
+  à côté de sa prise. Deux lave-linge/sèche-linge dans le mobilier type de la buanderie.
 
 - Supprimer le dernier point d'un circuit retire aussi son disjoncteur et son câble (même étape d'annulation ; relevé
   existant intact). Équiper une pièce réutilise un disjoncteur resté vide du même nom au lieu d'en créer un doublon.
