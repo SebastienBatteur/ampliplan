@@ -94,6 +94,17 @@ describe('pièces dans le fichier', () => {
     const scaled = scalePage(p.plan.pages[0], { x: 0, y: 0 }, { x: 1000, y: 0 }, 2000);
     expect(scaled.rooms![0].polygon[2]).toEqual({ x: 8000, y: 6000 });
   });
+
+  it('type ou local humide inconnus : oubliés à la lecture, la pièce reste', async () => {
+    const { migrateProject } = await import('../src/model/migrate');
+    const p = emptyProject();
+    const polygon = rectPolygon({ x0: 0, y0: 0, x1: 4000, y1: 3000 });
+    const raw = JSON.parse(JSON.stringify({ ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], rooms: [{ id: 'r1', name: 'Atelier', type: 'sauna', polygon, wetRoom: 'peut-être' }] }] } }));
+    const room = migrateProject(raw).project.plan.pages[0].rooms![0];
+    expect(room.type).toBeUndefined();
+    expect(room.wetRoom).toBeUndefined();
+    expect(room).toMatchObject({ id: 'r1', name: 'Atelier', polygon });
+  });
 });
 
 describe('contour redressé', () => {

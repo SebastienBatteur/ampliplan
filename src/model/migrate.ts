@@ -14,7 +14,7 @@ import { isSurveyPart } from '../rules';
 import { z } from 'zod';
 import { FILE_FORMAT, LEGACY_FORMATS } from '../brand';
 import { validateProject, type Issue } from './integrity';
-import type { Project } from './types';
+import { ROOM_TYPES, type Project } from './types';
 
 /**
  * Version courante du modèle (champ `version` de project.json).
@@ -75,7 +75,18 @@ const page = z.looseObject({
   images: z.array(z.looseObject({ href: z.string() })).default([]),
   symbols: z.array(z.looseObject({ nodeId: z.string(), pos: pt, rotation: z.number().default(0) })).default([]),
   labels: z.array(z.looseObject({ id: z.string(), text: z.string(), pos: pt })).default([]),
-  rooms: z.array(z.looseObject({ id: z.string(), name: z.string().default(''), polygon: z.array(pt) })).optional(),
+  // Type ou local humide inconnus (fichier d'une version plus récente, ou abîmé) : oubliés, la pièce reste
+  rooms: z
+    .array(
+      z.looseObject({
+        id: z.string(),
+        name: z.string().default(''),
+        type: z.enum(ROOM_TYPES).optional().catch(undefined),
+        polygon: z.array(pt),
+        wetRoom: z.enum(['yes', 'no']).optional().catch(undefined),
+      }),
+    )
+    .optional(),
 });
 
 const projectSchema = z.looseObject({

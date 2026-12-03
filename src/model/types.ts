@@ -184,22 +184,8 @@ export interface Furniture {
 }
 
 /** Types de pièce reconnus (équipement type : src/plan/roomKit.ts). */
-export type RoomType =
-  | 'bedroom'
-  | 'living'
-  | 'dining'
-  | 'kitchen'
-  | 'bathroom'
-  | 'wc'
-  | 'hall'
-  | 'stairs'
-  | 'laundry'
-  | 'office'
-  | 'garage'
-  | 'storage'
-  | 'workshop'
-  | 'veranda'
-  | 'outdoor';
+export const ROOM_TYPES = ['bedroom', 'living', 'dining', 'kitchen', 'bathroom', 'wc', 'hall', 'stairs', 'laundry', 'office', 'garage', 'storage', 'workshop', 'veranda', 'outdoor'] as const;
+export type RoomType = (typeof ROOM_TYPES)[number];
 
 /**
  * Pièce définie sur le plan (zone fermée par des murs, ou contour tracé). Les éléments de la pièce la désignent par
