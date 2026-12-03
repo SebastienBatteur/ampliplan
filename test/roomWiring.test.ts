@@ -163,3 +163,71 @@ describe('raccordement des éléments d’une pièce', () => {
     expect(applyWiring(project, plan)).toBe(project);
   });
 });
+
+describe('raccordement : points relevés à la revue', () => {
+  it('un disjoncteur différentiel 30 mA (RCBO) ne reçoit jamais de nouveau circuit', () => {
+    const p = base();
+    // Le groupe 30 mA du projet neuf est plein ; seul un RCBO 30 mA reste dans le tableau
+    for (let i = 0; i < 8; i++) addCircuit(p, 'C' + i, sockets(1, 'Ailleurs'));
+    const rcbo = createNode('protection', { device: 'rcbo', residualCurrent: 30, ratedCurrent: 16 });
+    rcbo.children = [createNode('cable')];
+    mainBoard(p).children.push(rcbo);
+    const { project, items } = equip(p, { name: 'Bureau', type: 'office', polygon: poly });
+    const board = mainBoard(project).id;
+    const plan = planWiring(project, board, items, proposeWiring(project, board, items, { name: 'Bureau', wet: false }), { name: 'Bureau', wet: false }, t);
+    expect(plan.newCircuits.every((c) => !c.needs30 || c.parent === undefined || !('rcd' in c.parent) || c.parent.rcd !== rcbo.id)).toBe(true);
+    expect(plan.newRcds).toBe(1);
+  });
+
+  it('sous-tableau alimenté sous un 30 mA : ses circuits comptent pour ce 30 mA (4.2.4.3 b)', () => {
+    const p = base();
+    // Sous-tableau dans le groupe 30 mA, avec 7 circuits au-dessus : un seul circuit de plus possible
+    for (let i = 0; i < 7; i++) addCircuit(p, 'C' + i, sockets(1, 'Ailleurs'));
+    const feed = createNode('protection', { device: 'mcb', ratedCurrent: 20 });
+    const cable = createNode('cable');
+    const sub = createNode('board', { name: 'Garage' });
+    cable.children = [sub];
+    feed.children = [cable];
+    group30(p).children.push(feed);
+    const boards = realBoards(p);
+    expect(boards.map((b) => b.id)).toContain(sub.id);
+    const { project, items } = equip(p, { name: 'Garage', type: 'garage', polygon: poly });
+    const plan = planWiring(project, sub.id, items, proposeWiring(project, sub.id, items, { name: 'Garage', wet: false }), { name: 'Garage', wet: false }, t);
+    expect(plan.newCircuits.length).toBeGreaterThan(1);
+    expect(plan.warnings.some((w) => w.code === 'rcd30Max')).toBe(true);
+  });
+
+  it('local humide : un circuit d’une autre pièce du même nom n’est pas repris', () => {
+    const p = base();
+    const other = addCircuit(p, 'Prises SDB', sockets(1, 'SDB'));
+    const { project, items } = equip(p, { name: 'SDB', type: 'bathroom', polygon: poly });
+    const page = project.plan.pages[0];
+    const tg = proposeWiring(project, mainBoard(project).id, items, { name: 'SDB', wet: true, page, polygon: poly });
+    expect(Object.values(tg)).not.toContain(`c:${other.id}`);
+    // Point posé dans le contour : même pièce, repris
+    const sock = other.children[0].children[0];
+    const page2: PlanPage = { ...page, symbols: [...page.symbols, { id: 's-x', nodeId: sock.id, pos: { x: 2000, y: 1500 }, rotation: 0 } as PlanPage['symbols'][number]] };
+    const tg2 = proposeWiring(project, mainBoard(project).id, items, { name: 'SDB', wet: true, page: page2, polygon: poly });
+    expect(Object.values(tg2)).toContain(`c:${other.id}`);
+  });
+
+  it('élément placé sur un circuit dédié existant : avertissement', () => {
+    const p = base();
+    const ded = addCircuit(p, 'Lave-linge', [createNode('appliance', { applianceType: 'washingMachine' })]);
+    const { project, items } = equip(p, { name: 'Cuisine', type: 'kitchen', polygon: poly });
+    const board = mainBoard(project).id;
+    expect(boardCircuits(project, board).find((c) => c.id === ded.id)!.kind).toBe('dedicated');
+    const tg: Record<string, Target> = { ...proposeWiring(project, board, items, { name: 'Cuisine', wet: false }), counter: `c:${ded.id}` };
+    const plan = planWiring(project, board, items, tg, { name: 'Cuisine', wet: false }, t);
+    expect(plan.warnings).toContainEqual({ code: 'intoDedicated', item: 'counter', circuit: ded.id });
+  });
+
+  it('nouveau circuit sans socle (hotte seule) : 1,5 mm² et pas de limite de 8', () => {
+    const { project, items } = equip(base(), { name: 'Cuisine', type: 'kitchen', polygon: poly });
+    const board = mainBoard(project).id;
+    const only = items.filter((i) => i.key === 'app.hood');
+    const plan = planWiring(project, board, only, { 'app.hood': 'new' }, { name: 'Cuisine', wet: false }, t);
+    expect(plan.newCircuits[0]).toMatchObject({ category: 'sockets', section: 1.5, rated: 16 });
+    expect(plan.loads[0].max).toBeUndefined();
+  });
+});

@@ -16,8 +16,9 @@
  * Le RGIE ne fixe pas de nombre de points pour l'éclairage : aucune limite n'est appliquée. Un circuit propre au local
  * humide est un choix de Voltaplan, pas une exigence.
  */
-import { createNode, isCircuit, isRcd, uid } from '../model/tree';
-import type { ElNode, Project } from '../model/types';
+import { ancestors, createNode, isCircuit, isRcd, uid } from '../model/tree';
+import type { ElNode, PlanPage, Project, Pt } from '../model/types';
+import { pointInPolygon } from './roomZone';
 import { RCD30_APPLIANCES } from '../model/schema';
 import { dedicatedNeed, socketCircuitPoints } from '../rules/be/rgie';
 import { CIRCUITS_PER_RCD30_MAX, RCD_HIGH_SENSITIVITY, SECTION_MIN_GENERAL, SECTION_MIN_NO_SOCKET, SOCKETS_PER_CIRCUIT_MAX, TABLE_4_11 } from '../regulations/be/values';
@@ -102,34 +103,53 @@ export interface CircuitInfo {
   under30: boolean;
   /** Emplacements des points du circuit. */
   rooms: string[];
+  /** Points d'utilisation du circuit (ids). */
+  loadIds: string[];
+}
+
+const is30 = (x: ElNode) => isRcd(x) && (n(x.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value;
+
+interface Rcd30 {
+  node: ElNode;
+  /** Circuits terminaux qu'il protège (4.2.4.3 b : 8 au plus). */
+  count: number;
+  /** Différentiels 30 mA qui le contiennent (en amont), dans le tableau ou avant lui. */
+  enclosing: string[];
+  /** Différentiel de répartition dans le tableau (peut recevoir de nouveaux circuits) ; sinon en amont du tableau. */
+  inBoard: boolean;
 }
 
 interface Scope {
   circuits: { node: ElNode; chain: ElNode[] }[];
-  rcds: { node: ElNode; count: number }[];
+  rcds: Rcd30[];
 }
 
-/** Circuits et 30 mA d'un tableau (sans entrer dans un autre tableau réel). */
-function scopeOf(board: ElNode): Scope {
+/**
+ * Circuits et 30 mA d'un tableau (sans entrer dans un autre tableau réel). La chaîne commence par l'amont du tableau :
+ * un circuit d'un sous-tableau alimenté sous un 30 mA est protégé par lui. Un disjoncteur différentiel (protection d'un
+ * seul circuit) ne reçoit jamais de nouveau circuit.
+ */
+function scopeOf(project: Project, board: ElNode): Scope {
   const circuits: Scope['circuits'] = [];
-  const rcds: Scope['rcds'] = [];
+  const upstream = ancestors(project.roots, board.id);
+  const countOf = (x: ElNode) => all(x.children).filter(isCircuit).length;
+  const rcds: Rcd30[] = upstream.filter(is30).map((x, i, arr) => ({ node: x, count: countOf(x), enclosing: arr.slice(0, i).map((y) => y.id), inBoard: false }));
   const rec = (x: ElNode, chain: ElNode[]) => {
     for (const c of x.children) {
       if (c.kind === 'board' && x.kind !== 'protection') continue; // sous-tableau (alimenté par un câble) : hors de ce tableau
       if (isCircuit(c)) circuits.push({ node: c, chain: [...chain, c] });
-      if (isRcd(c) && (n(c.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value)
-        rcds.push({ node: c, count: all(c.children).filter(isCircuit).length + (isCircuit(c) ? 1 : 0) });
+      else if (is30(c) && c.props.device !== 'rcbo') rcds.push({ node: c, count: countOf(c), enclosing: chain.filter(is30).map((y) => y.id), inBoard: true });
       rec(c, [...chain, c]);
     }
   };
-  rec(board, [board]);
+  rec(board, [...upstream, board]);
   return { circuits, rcds };
 }
 
 export function boardCircuits(project: Project, boardId: string): CircuitInfo[] {
   const board = realBoards(project).find((b) => b.id === boardId);
   if (!board) return [];
-  return scopeOf(board).circuits.map(({ node, chain }) => {
+  return scopeOf(project, board).circuits.map(({ node, chain }) => {
     const content = all(node.children);
     const { sockets, points } = socketCircuitPoints(node);
     const ded = content.some((c) => (c.kind === 'appliance' || c.kind === 'motor') && dedicatedNeed(c) === 'yes');
@@ -141,6 +161,7 @@ export function boardCircuits(project: Project, boardId: string): CircuitInfo[] 
       sockets,
       under30: under30(chain),
       rooms: [...new Set(content.map((c) => (c.location ?? '').trim()).filter(Boolean))],
+      loadIds: content.filter((c) => c.kind !== 'cable' && c.kind !== 'junctionBox').map((c) => c.id),
     };
   });
 }
@@ -152,6 +173,9 @@ export interface RoomCtx {
   wet: boolean;
   /** Installation existante : rien n'est raccordé par défaut (on ne suppose pas le câblage d'un relevé). */
   existing?: boolean;
+  /** Page et contour de la pièce : un circuit n'est « de la pièce » humide que si ses points posés y sont. */
+  page?: PlanPage;
+  polygon?: Pt[];
 }
 
 const MAX = SOCKETS_PER_CIRCUIT_MAX.value;
@@ -162,7 +186,15 @@ export function proposeWiring(project: Project, boardId: string | null, items: W
   const out: Record<string, Target> = {};
   const infos = items.map(itemInfo);
   const circuits = boardId ? boardCircuits(project, boardId) : [];
-  const ownRoom = (c: CircuitInfo) => c.rooms.length > 0 && c.rooms.every((r) => same(r, room.name));
+  // Même nom de pièce ; pour un local humide, il faut en plus que les points posés du circuit soient dans son contour
+  // (deux salles de bain nommées « SDB » ne partagent pas un circuit par erreur)
+  const placedInside = (c: CircuitInfo) => {
+    if (!room.page || !room.polygon || room.polygon.length < 3) return false;
+    const ids = new Set(c.loadIds);
+    const syms = room.page.symbols.filter((x) => ids.has(x.nodeId));
+    return syms.length > 0 && syms.every((x) => pointInPolygon(x.pos, room.polygon!));
+  };
+  const ownRoom = (c: CircuitInfo) => c.rooms.length > 0 && c.rooms.every((r) => same(r, room.name)) && (!room.wet || placedInside(c));
   for (const i of infos) out[i.key] = room.existing || i.category === 'none' || !boardId ? 'loose' : 'new';
   if (room.existing || !boardId) return out;
 
@@ -209,6 +241,8 @@ export interface NewCircuit {
 export type WireWarning =
   | { code: 'socketMax'; circuit: string; count: number }
   | { code: 'dedicated'; item: string; circuit: string }
+  | { code: 'intoDedicated'; item: string; circuit: string }
+  | { code: 'rcd30Max'; rcd: string; count: number }
   | { code: 'rcd30'; item: string; circuit: string }
   | { code: 'newRcd'; count: number }
   | { code: 'loose'; count: number };
@@ -266,6 +300,7 @@ export function planWiring(project: Project, boardId: string | null, items: Wire
       plan.moves.push({ nodes: it.nodes, to: c.id });
       added.set(c.id, (added.get(c.id) ?? 0) + info.points);
       if (info.category === 'dedicated') plan.warnings.push({ code: 'dedicated', item: it.key, circuit: c.id });
+      else if (c.kind === 'dedicated') plan.warnings.push({ code: 'intoDedicated', item: it.key, circuit: c.id });
       if (info.needs30 && !c.under30) plan.warnings.push({ code: 'rcd30', item: it.key, circuit: c.id });
       continue;
     }
@@ -292,24 +327,35 @@ export function planWiring(project: Project, boardId: string | null, items: Wire
   // Deux circuits de prises ou plus pour la pièce : numérotés
   const sockNew = plan.newCircuits.filter((c) => c.category === 'sockets');
   if (sockNew.length > 1) sockNew.forEach((c, i) => (c.name += ` (${i + 1})`));
+  const hasSocket = (xs: ElNode[]) => all(xs).some((y) => y.kind === 'socket');
   for (const c of plan.newCircuits) {
-    // Section et calibre : seulement quand ils ne dépendent pas d'une puissance (pas pour un circuit dédié)
+    // Section et calibre : seulement quand ils ne dépendent pas d'une puissance (pas pour un circuit dédié) ; selon la
+    // présence réelle d'un socle (hotte seule : circuit sans socle)
     if (c.category === 'dedicated') continue;
-    c.section = c.nodes.some((x) => all([x]).some((y) => y.kind === 'socket')) || c.category === 'sockets' ? SECTION_MIN_GENERAL.value : SECTION_MIN_NO_SOCKET.value;
+    c.section = hasSocket(c.nodes) ? SECTION_MIN_GENERAL.value : SECTION_MIN_NO_SOCKET.value;
     c.rated = breakerFor(c.section);
   }
-  // 30 mA : différentiels existants du tableau tant qu'ils protègent moins de 8 circuits, puis nouveaux différentiels
+  // 30 mA : différentiels de répartition existants tant qu'eux et ceux qui les contiennent protègent moins de 8 circuits,
+  // puis nouveaux différentiels. Un circuit ajouté compte pour chaque 30 mA en amont.
   if (board) {
-    const rcds = scopeOf(board).rcds.map((r) => ({ ...r }));
+    const LIM = CIRCUITS_PER_RCD30_MAX.value;
+    const rcds = scopeOf(project, board).rcds.map((r) => ({ ...r }));
+    const byRcd = new Map(rcds.map((r) => [r.node.id, r]));
+    const upstream = rcds.filter((r) => !r.inBoard);
+    const bump = (ids: string[]) => ids.forEach((id) => byRcd.get(id) && byRcd.get(id)!.count++);
     const fresh: number[] = [];
     for (const c of plan.newCircuits) {
-      if (!c.needs30) continue;
-      const r = rcds.find((x) => x.count < CIRCUITS_PER_RCD30_MAX.value);
+      if (!c.needs30) {
+        bump(upstream.map((u) => u.node.id));
+        continue;
+      }
+      const r = rcds.find((x) => x.inBoard && x.count < LIM && x.enclosing.every((id) => (byRcd.get(id)?.count ?? 0) < LIM));
       if (r) {
-        r.count++;
+        bump([r.node.id, ...r.enclosing]);
         c.parent = { rcd: r.node.id };
         continue;
       }
+      bump(upstream.map((u) => u.node.id));
       let k = fresh.findIndex((cnt) => cnt < CIRCUITS_PER_RCD30_MAX.value);
       if (k < 0) {
         fresh.push(0);
@@ -320,16 +366,19 @@ export function planWiring(project: Project, boardId: string | null, items: Wire
     }
     plan.newRcds = fresh.length;
     if (fresh.length) plan.warnings.push({ code: 'newRcd', count: fresh.length });
+    // 30 mA en amont du tableau déjà plein : un nouveau différentiel dans le tableau n'y change rien
+    for (const u of upstream) if (u.count > LIM) plan.warnings.push({ code: 'rcd30Max', rcd: u.node.id, count: u.count });
   }
   for (const [id, a] of added) {
     const c = byId.get(id)!;
     const movedSocket = plan.moves.some((m) => m.to === id && all(m.nodes).some((x) => x.kind === 'socket'));
-    const withSockets = c.sockets > 0 || c.kind === 'sockets' || movedSocket;
+    // Limite de 8 : seulement pour un circuit qui alimente un socle (déjà, ou avec ce qu'on y ajoute)
+    const withSockets = c.sockets > 0 || movedSocket;
     plan.loads.push({ id, name: c.name, isNew: false, before: c.points, after: c.points + a, max: withSockets ? MAX : undefined });
     if (withSockets && c.points + a > MAX) plan.warnings.push({ code: 'socketMax', circuit: id, count: c.points + a });
   }
   for (const c of plan.newCircuits)
-    plan.loads.push({ id: c.key, name: c.name, isNew: true, before: 0, after: c.points, max: c.category === 'sockets' ? MAX : undefined });
+    plan.loads.push({ id: c.key, name: c.name, isNew: true, before: 0, after: c.points, max: hasSocket(c.nodes) ? MAX : undefined });
   if (loose) plan.warnings.push({ code: 'loose', count: loose });
   return plan;
 }

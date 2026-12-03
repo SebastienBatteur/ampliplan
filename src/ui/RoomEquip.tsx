@@ -29,7 +29,8 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
   const boards = realBoards(project);
   const board = boards.find((b) => b.id === boardId) ?? boards[0] ?? null;
   const existing = project.meta.installationKind === 'existing';
-  const ctx = { name: room.name, wet: room.wetRoom === 'yes' || (room.wetRoom === undefined && room.type === 'bathroom'), existing };
+  const page = project.plan.pages[pageIndex];
+  const ctx = { name: room.name, wet: room.wetRoom === 'yes' || (room.wetRoom === undefined && room.type === 'bathroom'), existing, page, polygon: room.polygon };
   const opts = { items, furniture: hasFurniture && furn, survey: isSurveyPart(project, []) };
 
   // Essai à blanc : les éléments qui seraient ajoutés, la proposition de raccordement et ses conséquences
@@ -51,6 +52,10 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
         return t('wire.warn.dedicated', { item: itemName(w.item), circuit: circuitName(w.circuit) });
       case 'rcd30':
         return t('wire.warn.rcd30', { item: itemName(w.item), circuit: circuitName(w.circuit) });
+      case 'intoDedicated':
+        return t('wire.warn.intoDedicated', { item: itemName(w.item), circuit: circuitName(w.circuit) });
+      case 'rcd30Max':
+        return t('wire.warn.rcd30Max', { n: w.count });
       case 'newRcd':
         return t('wire.warn.newRcd', { n: w.count });
       default:
