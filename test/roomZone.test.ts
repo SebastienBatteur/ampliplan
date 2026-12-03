@@ -59,6 +59,15 @@ describe('détection d’une pièce fermée par des murs', () => {
     expect(detectRoom(pageWith([]), { x: 0, y: 0 })).toBeNull();
   });
 
+  it('pièce déjà définie dans un espace ouvert : le reste de l’espace est trouvé à côté d’elle', () => {
+    const page = { ...pageWith(loop([{ x: 0, y: 0 }, { x: 8000, y: 0 }, { x: 8000, y: 4000 }, { x: 0, y: 4000 }])), rooms: [{ id: 's', name: 'Salon', polygon: rectPolygon({ x0: 100, y0: 100, x1: 4000, y1: 3900 }) }] };
+    const poly = detectRoom(page, { x: 6000, y: 2000 })!;
+    expect(poly).toHaveLength(4);
+    for (const c of [{ x: 4000, y: 100 }, { x: 7900, y: 100 }, { x: 7900, y: 3900 }, { x: 4000, y: 3900 }]) expect(near(poly, c, 80), JSON.stringify(poly)).toBe(true);
+    // Clic dans le salon lui-même : son contour ne gêne pas
+    expect(polygonArea(detectRoom(page, { x: 2000, y: 2000 })!) / 1e6).toBeCloseTo(7.8 * 3.8, 0);
+  });
+
   it('escalier : n’arrête pas le remplissage', () => {
     const page = pageWith(loop([{ x: 0, y: 0 }, { x: 4000, y: 0 }, { x: 4000, y: 3000 }, { x: 0, y: 3000 }]), [
       { kind: 'stairs', a: { x: 2000, y: 100 }, b: { x: 2000, y: 2900 }, width: 900 },

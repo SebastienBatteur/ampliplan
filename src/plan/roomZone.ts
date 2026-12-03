@@ -55,6 +55,8 @@ export function detectRoom(page: PlanPage, p: Pt): Pt[] | null {
   const segs: Seg[] = [
     ...page.walls.map((w) => ({ a: w.a, b: w.b, half: w.thickness / 2 })),
     ...page.openings.filter((o) => o.kind !== 'stairs').map((o) => ({ a: o.a, b: o.b, half: (o.width ?? 150) / 2 })),
+    // Pièces déjà définies : leur contour sépare aussi (espace ouvert partagé en salon et salle à manger)
+    ...(page.rooms ?? []).filter((r) => r.polygon.length >= 3 && !pointInPolygon(p, r.polygon)).flatMap((r) => r.polygon.map((a, i) => ({ a, b: r.polygon[(i + 1) % r.polygon.length], half: 1 }))),
   ].filter((s) => s.half > 0);
   if (!page.walls.length) return null;
   let x0 = Infinity;
