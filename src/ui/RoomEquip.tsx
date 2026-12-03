@@ -28,7 +28,7 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
   const [done, setDone] = useState<string | null>(null);
   if (!room) return <p className="muted small">{t('kit.unknown')}</p>;
 
-  const kit = kitForRoom(room.type, room.polygon);
+  const kit = kitForRoom(room.type, room.polygon, project.plan.pages[pageIndex]);
   const hasFurniture = !!ROOM_FURNITURE[room.type];
   const eq = room.equipment;
   const equipped = !!eq;
@@ -36,8 +36,8 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
   const liveF = liveFurniture(project, pageIndex, eq);
   // Lignes : l'équipement type, plus ce qui a été ajouté et n'en fait plus partie (type de pièce changé)
   const rows = [
-    ...kit.map((k) => ({ key: k.key, qty: k.qty, inKit: true })),
-    ...[...live].filter((k) => !kit.some((x) => x.key === k)).map((key) => ({ key, qty: 1, inKit: false })),
+    ...kit.map((k) => ({ key: k.key, qty: k.qty, inKit: true, label: k.label })),
+    ...[...live].filter((k) => !kit.some((x) => x.key === k)).map((key) => ({ key, qty: 1, inKit: false, label: undefined })),
   ];
   const checked = (key: string) => (equipped ? live.has(key) : true) !== flip.includes(key);
   const toAdd = kit.map((k) => k.key).filter((k) => checked(k) && !live.has(k));
@@ -143,7 +143,7 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
             onChange={() => setFlip((o) => (o.includes(it.key) ? o.filter((k) => k !== it.key) : [...o, it.key]))}
           />
           {it.qty > 1 ? `${it.qty} × ` : ''}
-          {itemName(it.key)}
+          {it.label ? t(it.label.key, it.label.params) : itemName(it.key)}
           {live.has(it.key) && <span className="muted small"> · {t('kit.added')}</span>}
         </label>
       ))}

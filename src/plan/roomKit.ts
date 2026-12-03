@@ -49,12 +49,14 @@ export function roomTypeOf(text: string): RoomType | null {
 }
 
 /** Où poser un point : centre, près de la porte, le long d'un mur, au chevet, au plan de travail, au miroir. */
-type Slot = 'center' | 'door' | 'door2' | 'wall' | 'bedside' | 'counter' | 'mirror' | 'hob';
+type Slot = 'center' | 'door' | 'door2' | 'doorAt' | 'line' | 'wall' | 'bedside' | 'counter' | 'mirror' | 'hob';
 
 interface Spec {
   kind: NodeKind;
   props?: ElNode['props'];
   slot: Slot;
+  /** 'doorAt' : rang du point de commande (porte) ; 'line' : rang du luminaire sur la longueur de la pièce. */
+  at?: number;
   children?: Spec[];
 }
 
@@ -64,6 +66,8 @@ export interface KitItem {
   /** Nombre d'exemplaires (prises doubles, etc.). */
   qty: number;
   spec: Spec;
+  /** Libellé autre que `kit.item.<key>` (nombre de luminaires, d'interrupteurs), avec ses paramètres. */
+  label?: { key: string; params: Record<string, number> };
 }
 
 const light = (props: ElNode['props'] = {}, slot: Slot = 'center'): Spec => ({ kind: 'light', props, slot });
@@ -449,11 +453,62 @@ export function kitFor(text: string): KitItem[] {
 /** Prises doubles le long des murs : une par 3 m de mur environ, au moins le nombre du kit, au plus 8. */
 const WALL_SOCKET_EVERY = 3000;
 
-/** Kit d'une pièce de contour connu : nombre de prises doubles le long des murs selon le périmètre. */
-export function kitForRoom(type: RoomType, polygon: Pt[]): KitItem[] {
+/** Portes à moins de cette distance l'une de l'autre : un seul point de commande (pas de va-et-vient entre elles). */
+const SAME_CONTROL = 2000;
+/** Hall : un point lumineux par 4 m de longueur environ, au plus 3 ; au plus 4 points de commande. */
+const HALL_LIGHT_EVERY = 4000;
+const MAX_LIGHTS = 3;
+const MAX_CONTROLS = 4;
+
+/** Points de commande d'un hall : ses portes, celles qui sont proches l'une de l'autre comptant pour une seule. */
+function controlDoors(page: PlanPage, sh: Shape): PlanPage['openings'] {
+  const out: PlanPage['openings'] = [];
+  for (const o of roomDoors(page, sh, sh.center)) if (out.every((q) => dist(mid(q.a, q.b), mid(o.a, o.b)) >= SAME_CONTROL)) out.push(o);
+  return out.slice(0, MAX_CONTROLS);
+}
+
+/** Longueur de la pièce : plus grand côté du rectangle qui l'entoure. */
+function roomLength(polygon: Pt[]): number {
+  const xs = polygon.map((q) => q.x);
+  const ys = polygon.map((q) => q.y);
+  return Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+}
+
+/**
+ * Éclairage d'un hall d'après ses portes (page connue) : un interrupteur par point de commande (va-et-vient à partir
+ * de deux portes éloignées, permutateur au-delà), et un point lumineux par 4 m de longueur. Suggestion, pas une
+ * exigence du RGIE.
+ */
+function hallLighting(page: PlanPage, polygon: Pt[]): KitItem {
+  const sh = new Shape(polygon, page.walls);
+  const doors = controlDoors(page, sh).length;
+  // Aucune porte dessinée : va-et-vient habituel (porte et mur opposé)
+  if (!doors) return ROOM_KITS.hall.find((it) => it.key === 'twoWay')!;
+  const controls = doors;
+  const lights = Math.min(MAX_LIGHTS, Math.max(1, Math.round(roomLength(polygon) / HALL_LIGHT_EVERY)));
+  const lamps: Spec[] = Array.from({ length: lights }, (_, k) => ({ kind: 'light', props: {}, slot: 'line', at: k }));
+  if (controls === 1) {
+    return { key: 'lightSwitch', qty: 1, spec: { kind: 'switch', props: { switchType: 'single' }, slot: 'doorAt', at: 0, children: lamps }, label: lights > 1 ? { key: 'kit.item.lightsSwitch', params: { lights } } : undefined };
+  }
+  // Va-et-vient aux deux bouts, permutateur(s) entre eux ; les luminaires derrière le dernier interrupteur
+  let spec: Spec = { kind: 'switch', props: { switchType: 'twoWay' }, slot: 'doorAt', at: controls - 1, children: lamps };
+  for (let k = controls - 2; k >= 0; k--) spec = { kind: 'switch', props: { switchType: k === 0 ? 'twoWay' : 'intermediate' }, slot: 'doorAt', at: k, children: [spec] };
+  const label: KitItem['label'] = controls > 2 ? { key: 'kit.item.multiWay', params: { lights, n: controls } } : lights > 1 ? { key: 'kit.item.lightsTwoWay', params: { lights } } : undefined;
+  return { key: 'twoWay', qty: 1, spec, label };
+}
+
+/**
+ * Kit d'une pièce de contour connu : nombre de prises doubles le long des murs selon le périmètre ; pour un hall,
+ * éclairage selon ses portes et sa longueur (page connue).
+ */
+export function kitForRoom(type: RoomType, polygon: Pt[], page?: PlanPage): KitItem[] {
   const per = polygon.length >= 3 ? perimeter(polygon) : 0;
   return ROOM_KITS[type].map((it) =>
-    it.key === 'socketDouble' ? { ...it, qty: Math.min(8, Math.max(it.qty, Math.round(per / WALL_SOCKET_EVERY))) } : it,
+    it.key === 'socketDouble'
+      ? { ...it, qty: Math.min(8, Math.max(it.qty, Math.round(per / WALL_SOCKET_EVERY))) }
+      : type === 'hall' && it.key === 'twoWay' && page && polygon.length >= 3
+        ? hallLighting(page, polygon)
+        : it,
   );
 }
 
@@ -599,8 +654,14 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
   }
   let lights = 0;
   let firstSwitch: Pt | null = null;
-  const slotPos = (slot: Slot): Pt => {
-    switch (slot) {
+  const ctrlDoors = controlDoors(page, sh);
+  const len = room.polygon.length >= 3 ? roomLength(room.polygon) : 0;
+  const xs = room.polygon.map((q) => q.x);
+  const ys = room.polygon.map((q) => q.y);
+  const axis = Math.max(...xs) - Math.min(...xs) >= Math.max(...ys) - Math.min(...ys) ? { x: 1, y: 0 } : { x: 0, y: 1 };
+  let lineCount = 1;
+  const slotPos = (s: Spec): Pt => {
+    switch (s.slot) {
       case 'center': {
         const p = sh.clampIn({ x: center.x + lights * 600, y: center.y }, 300);
         lights++;
@@ -610,6 +671,17 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
         const p = onWall(doors.length ? besideDoor(sh, doors[0]) : sh.clampIn(sh.onSide(sh.opposite(main), 0.1, 120), 120));
         firstSwitch = p;
         return free(p) ? p : wallSlot(1);
+      }
+      case 'doorAt': {
+        const o = ctrlDoors[s.at ?? 0];
+        const p = onWall(o ? besideDoor(sh, o) : sh.clampIn(sh.onSide(sh.opposite(main), 0.1, 120), 120));
+        return free(p) ? p : wallSlot(1);
+      }
+      case 'line': {
+        // Luminaires répartis sur la longueur de la pièce
+        const n = Math.max(1, lineCount);
+        const f = ((s.at ?? 0) + 0.5) / n - 0.5;
+        return sh.clampIn({ x: center.x + axis.x * f * len, y: center.y + axis.y * f * len }, 300);
       }
       case 'door2': {
         if (doors[1]) return onWall(besideDoor(sh, doors[1]));
@@ -630,7 +702,7 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
     }
   };
 
-  const chosen = kitForRoom(type, room.polygon).filter((it) => !opts.items || opts.items.includes(it.key));
+  const chosen = kitForRoom(type, room.polygon, page).filter((it) => !opts.items || opts.items.includes(it.key));
   const added: EquipResult['added'] = [];
   const symbols: PlanPage['symbols'] = [];
   const build = (s: Spec): ElNode => {
@@ -638,9 +710,11 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
     if (room.wetRoom && WET_KINDS.has(s.kind)) props.wetRoom = room.wetRoom;
     const n = createNode(s.kind, props, { survey: opts.survey });
     n.location = name;
-    const pos = take(slotPos(s.slot));
+    const pos = take(slotPos(s));
     // Luminaire au plafond : pas tourné vers un mur ; le reste (prises, interrupteurs, appliques) l'est
     symbols.push({ nodeId: n.id, pos, rotation: 0, autoRotate: s.slot !== 'center' });
+    const line = (s.children ?? []).filter((c) => c.slot === 'line').length;
+    if (line) lineCount = line;
     n.children = (s.children ?? []).map(build);
     return n;
   };

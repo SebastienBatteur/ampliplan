@@ -94,12 +94,52 @@ describe('équiper la pièce', () => {
     }
   });
 
-  it('hall : va-et-vient (deux interrupteurs, le luminaire derrière le second)', () => {
+  it('hall à une seule porte : un interrupteur simple ; sans porte dessinée : va-et-vient', () => {
     const r = equipRoom(room('Hall'), 0, 0);
     const sw = r.project.loose.find((n) => n.kind === 'switch')!;
-    expect(sw.props.switchType).toBe('twoWay');
-    expect(sw.children[0].kind).toBe('switch');
-    expect(sw.children[0].children[0].kind).toBe('light');
+    expect(sw.props.switchType).toBe('single');
+    expect(sw.children.map((c) => c.kind)).toEqual(['light']);
+    const p = room('Hall');
+    const none = equipRoom({ ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], openings: [] }] } }, 0, 0);
+    const sw2 = none.project.loose.find((n) => n.kind === 'switch')!;
+    expect(sw2.props.switchType).toBe('twoWay');
+    expect(sw2.children[0].kind).toBe('switch');
+    expect(sw2.children[0].children[0].kind).toBe('light');
+  });
+
+  /** Hall de 8 × 1,2 m, portes données par leur abscisse sur le mur du bas. */
+  function longHall(doorsAt: number[]) {
+    const p = emptyProject();
+    const poly = rectPolygon({ x0: 0, y0: 0, x1: 8000, y1: 1200 });
+    const page: PlanPage = {
+      ...p.plan.pages[0],
+      walls: [{ a: { x: 0, y: 0 }, b: { x: 8000, y: 0 }, thickness: 200 }, { a: { x: 8000, y: 0 }, b: { x: 8000, y: 1200 }, thickness: 200 }, { a: { x: 8000, y: 1200 }, b: { x: 0, y: 1200 }, thickness: 200 }, { a: { x: 0, y: 1200 }, b: { x: 0, y: 0 }, thickness: 200 }],
+      openings: doorsAt.map((x) => ({ kind: 'door', a: { x, y: 1200 }, b: { x: x + 900, y: 1200 }, width: 200 })),
+      symbols: [],
+      furniture: [],
+    };
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [page] } };
+    const r = equipRoomShape(proj, 0, { name: 'Hall de nuit', type: 'hall', polygon: poly });
+    return { r, page, poly, nodes: all(r.project.loose) };
+  }
+
+  it('hall : deux portes proches comptent pour un seul point de commande', () => {
+    const { nodes } = longHall([300, 1500]);
+    expect(nodes.filter((n) => n.kind === 'switch').map((n) => n.props.switchType)).toEqual(['single']);
+  });
+
+  it('hall long : va-et-vient entre portes éloignées, permutateur au-delà, deux points lumineux', () => {
+    const two = longHall([300, 6500]);
+    expect(two.nodes.filter((n) => n.kind === 'switch').map((n) => n.props.switchType)).toEqual(['twoWay', 'twoWay']);
+    const lights = two.nodes.filter((n) => n.kind === 'light');
+    expect(lights).toHaveLength(2);
+    // Répartis sur la longueur
+    const pos = lights.map((l) => two.r.project.plan.pages[0].symbols.find((s) => s.nodeId === l.id)!.pos.x).sort((a, b) => a - b);
+    expect(pos[0]).toBeLessThan(4000);
+    expect(pos[1]).toBeGreaterThan(4000);
+    expect(kitForRoom('hall', two.poly, two.page).find((k) => k.key === 'twoWay')?.label).toEqual({ key: 'kit.item.lightsTwoWay', params: { lights: 2 } });
+    const three = longHall([300, 3500, 6800]);
+    expect(three.nodes.filter((n) => n.kind === 'switch').map((n) => n.props.switchType)).toEqual(['twoWay', 'intermediate', 'twoWay']);
   });
 
   it('cuisine : prises au plan de travail, appareils ; salle de bain : points en local humide', () => {
