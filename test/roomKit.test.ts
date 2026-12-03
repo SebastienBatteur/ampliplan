@@ -107,6 +107,19 @@ describe('équiper la pièce', () => {
     expect(sw2.children[0].children[0].kind).toBe('light');
   });
 
+  it('baie coulissante : interrupteur du côté où l’on passe, pas du côté où les vantaux s’empilent', () => {
+    const p = room('Salle à manger');
+    const pg = p.plan.pages[0];
+    const sw = (mirrored: boolean) => {
+      const q: Project = { ...p, plan: { ...p.plan, pages: [{ ...pg, openings: [{ kind: 'slidingDoor', a: { x: 1000, y: 3000 }, b: { x: 3000, y: 3000 }, width: 200, mirrored }] }] } };
+      const r = equipRoom(q, 0, 0);
+      const n = all(r.project.loose).find((x) => x.kind === 'switch')!;
+      return r.project.plan.pages[0].symbols.find((s) => s.nodeId === n.id)!.pos.x;
+    };
+    expect(sw(false)).toBeLessThan(1000);
+    expect(sw(true)).toBeGreaterThan(3000);
+  });
+
   /** Hall de 8 × 1,2 m, portes données par leur abscisse sur le mur du bas. */
   function longHall(doorsAt: number[]) {
     const p = emptyProject();

@@ -336,8 +336,11 @@ function roomDoors(page: PlanPage, sh: Shape, p: Pt) {
 
 /** Interrupteur près d'une porte, côté poignée (opposé à la charnière), à l'intérieur de la pièce. */
 function besideDoor(sh: Shape, o: PlanPage['openings'][number]): Pt {
-  const hinge = o.mirrored ? o.b : o.a;
-  const latch = o.mirrored ? o.a : o.b;
+  // Baie coulissante : le vantail glisse de a vers b (de b vers a si « mirrored ») ; on passe du côté qu'il libère,
+  // l'interrupteur va de ce côté-là, pas du côté où les vantaux s'empilent
+  const sliding = o.kind === 'slidingDoor';
+  const hinge = sliding ? (o.mirrored ? o.a : o.b) : o.mirrored ? o.b : o.a;
+  const latch = sliding ? (o.mirrored ? o.b : o.a) : o.mirrored ? o.a : o.b;
   const len = dist(hinge, latch) || 1;
   const u = { x: (latch.x - hinge.x) / len, y: (latch.y - hinge.y) / len };
   return sh.clampIn({ x: latch.x + u.x * 250, y: latch.y + u.y * 250 }, 150);
@@ -553,7 +556,9 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
   // Positions déjà prises (points existants de la page + ceux qu'on ajoute)
   const taken: Pt[] = page.symbols.map((s) => s.pos);
   const free = (p: Pt) => taken.every((q) => dist(p, q) > 250);
-  const avoidDoors = (p: Pt) => doors.every((o) => dist(p, mid(o.a, o.b)) > dist(o.a, o.b) / 2 + 300);
+  // Prises et points le long des murs : pas dans une ouverture (porte, porte de garage, fenêtre), ni juste à côté
+  const openings = page.openings.filter((o) => o.kind !== 'stairs' && sh.inside(mid(o.a, o.b), (o.width ?? 300) + 150));
+  const avoidDoors = (p: Pt) => openings.every((o) => dist(p, mid(o.a, o.b)) > dist(o.a, o.b) / 2 + 300);
   const take = (p: Pt): Pt => {
     const q = { x: Math.round(p.x), y: Math.round(p.y) };
     taken.push(q);
