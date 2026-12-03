@@ -230,10 +230,20 @@ describe('géométrie de l’équipement : pièces irrégulières', () => {
     }
   });
 
-  it('pièce très étroite (couloirs de 10 cm) : point intérieur quand même dans le contour', () => {
+  it('pièce très étroite (branches de 10 à 11 cm) : point intérieur et points posés dans le contour', () => {
     const thin = [{ x: 0, y: 0 }, { x: 6000, y: 0 }, { x: 6000, y: 5000 }, { x: 5900, y: 5000 }, { x: 5900, y: 100 }, { x: 100, y: 100 }, { x: 100, y: 5000 }, { x: 0, y: 5000 }];
     expect(pointInPolygon(centroid(thin), thin)).toBe(false);
     expect(pointInPolygon(interiorPoint(thin), thin)).toBe(true);
+    // U de 6 × 6 m aux branches de 110 mm : la grille ne tombe pas dedans, le centre de gravité est dehors
+    const a = 110;
+    const U = [{ x: 0, y: 0 }, { x: 6000, y: 0 }, { x: 6000, y: 6000 }, { x: 6000 - a, y: 6000 }, { x: 6000 - a, y: a }, { x: a, y: a }, { x: a, y: 6000 }, { x: 0, y: 6000 }];
+    expect(pointInPolygon(centroid(U), U)).toBe(false);
+    expect(pointInPolygon(interiorPoint(U), U)).toBe(true);
+    // Équipée quand même : la marge ne peut être tenue, mais aucun point n'est posé hors de la pièce
+    const p = emptyProject();
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };
+    const r = equipRoomShape(proj, 0, { name: 'Couloir', type: 'hall', polygon: U });
+    for (const sym of r.project.plan.pages[0].symbols) expect(pointInPolygon(sym.pos, U), JSON.stringify(sym.pos)).toBe(true);
   });
 
   it('meuble à cheval sur une encoche : refusé même si ses quatre coins sont dans la pièce', () => {
