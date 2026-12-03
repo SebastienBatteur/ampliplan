@@ -43,6 +43,15 @@ describe('longueur des câbles estimée d’après le plan', () => {
     expect(findNode(r.project.roots, cable.id)!.props.length).toBe(Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 3000 + 300) * 1.1) / 1000));
   });
 
+  it('tableau rangé dans la colonne « à placer », hors des murs : pas un départ, signalé', () => {
+    const { p } = sample();
+    const page = p.plan.pages[0];
+    const board = p.roots[0].children[0].children[0].children[0];
+    const walls = [{ a: { x: 1000, y: -500 }, b: { x: 6000, y: -500 }, thickness: 200 }, { a: { x: 6000, y: -500 }, b: { x: 6000, y: 3000 }, thickness: 200 }];
+    const out = { ...p, plan: { ...p.plan, pages: [{ ...page, walls, symbols: page.symbols.map((s) => (s.nodeId === board.id ? { ...s, pos: { x: -900, y: 0 } } : s)) }] } };
+    expect(estimateCableLengths(out).noBoard).toBe(1);
+  });
+
   it('un tracé dessiné entre deux points est suivi au lieu du trajet à angles droits', () => {
     const { p, cable } = sample();
     const sw = cable.children[1];

@@ -56,6 +56,18 @@ const MARGIN = 1.1;
 const manhattan = (a: Pt, b: Pt) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 const polyline = (pts: Pt[]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
 
+/**
+ * Point dans l'emprise des murs de la page (page sans murs : partout). « Mettre à jour » range ce qui n'est pas encore
+ * placé dans une colonne « à placer » à gauche du plan : un tableau qui y attend n'a pas encore de place.
+ */
+export function insideWalls(page: PlanPage, p: Pt): boolean {
+  const pts = page.walls.flatMap((w) => [w.a, w.b]);
+  if (!pts.length) return true;
+  const xs = pts.map((q) => q.x);
+  const ys = pts.map((q) => q.y);
+  return p.x >= Math.min(...xs) && p.x <= Math.max(...xs) && p.y >= Math.min(...ys) && p.y <= Math.max(...ys);
+}
+
 /** Point posé sur le plan : page et position (mm). */
 export interface PlacedAt {
   page: number;
@@ -134,7 +146,7 @@ export function autoWires(project: Project): { project: Project; added: number }
   });
   const existing = project.plan.pages.map((pg) => pg.wires ?? []);
   const added = project.plan.pages.map((): NonNullable<PlanPage['wires']> => []);
-  for (const { board, points } of cableRuns(project, (id) => where.has(id))) {
+  for (const { board, points } of cableRuns(project, (id) => !!where.get(id) && insideWalls(project.plan.pages[where.get(id)!.page], where.get(id)!.pos))) {
     const seq = [...(board ? [board] : []), ...points].filter((n) => where.has(n.id));
     const ids = new Set(seq.map((n) => n.id));
     if (existing.some((ws) => ws.some((w) => ids.has(w.a) && ids.has(w.b)))) continue;
@@ -171,9 +183,10 @@ export function estimateCableLengths(project: Project): LengthEstimate {
   const lengths = new Map<string, number>();
   let notPlaced = 0;
   let noBoard = 0;
-  for (const { cable, board, points: pts } of cableRuns(project, (id) => where.has(id))) {
-    // Départ : le tableau qui contient la protection du circuit, s'il est posé sur le plan
-    const start = board ? where.get(board.id) : undefined;
+  for (const { cable, board, points: pts } of cableRuns(project, (id) => !!where.get(id) && insideWalls(project.plan.pages[where.get(id)!.page], where.get(id)!.pos))) {
+    // Départ : le tableau qui contient la protection du circuit, s'il est posé dans le bâtiment
+    const at = board ? where.get(board.id) : undefined;
+    const start = at && insideWalls(project.plan.pages[at.page], at.pos) ? at : undefined;
     {
       if (Number(cable.props.length) > 0 && cable.props.lengthEstimated !== true) continue;
       const placed = pts.filter((p) => where.has(p.id));
