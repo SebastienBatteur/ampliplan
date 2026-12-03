@@ -168,4 +168,35 @@ describe('réorganisation des circuits d’après le plan', () => {
     expect(r2.notes).toContainEqual({ code: 'notPlaced', count: 1 });
     void q;
   });
+
+  it('tableau pas posé sur le plan : pas un circuit par pièce, les pièces restent entières', () => {
+    const p = base();
+    p.plan.pages[0].symbols = [];
+    const salon = sockets(p, 3, 500, 5500);
+    const chambre = sockets(p, 2, 6500, 9500);
+    const cuisine = sockets(p, 2, 10500, 13500);
+    const sw = [1000, 7000, 11000].map((x) => {
+      const s = createNode('switch');
+      s.children = [createNode('light')];
+      place(p, s, { x, y: 3500 });
+      return s;
+    });
+    addCircuit(p, 'Prises', [salon[0], chambre[0], cuisine[0], salon[1], chambre[1], cuisine[1], salon[2]]);
+    addCircuit(p, 'Éclairage', sw, { ratedCurrent: 16 });
+    const r = reorganize(p, mainBoard(p).id, t);
+    expect(r.notes).toContainEqual({ code: 'noBoard' });
+    expect(new Set(sw.map((s) => circuitWith(r.project, s.id).id)).size).toBe(1);
+    expect(new Set([...salon, ...chambre, ...cuisine].map((s) => circuitWith(r.project, s.id).id)).size).toBe(1);
+    expect(r.after.circuits).toBe(r.before.circuits);
+  });
+
+  it('une pièce n’est partagée entre deux circuits que si elle ne tient pas dans un seul', () => {
+    const p = base();
+    const salon = sockets(p, 5, 500, 5500);
+    const chambre = sockets(p, 4, 6500, 9500);
+    addCircuit(p, 'Prises', [...salon.slice(0, 4), ...chambre.slice(0, 4)]);
+    addCircuit(p, 'Prises 2', [salon[4]]);
+    const r = reorganize(p, mainBoard(p).id, t);
+    for (const room of [salon, chambre]) expect(new Set(room.map((s) => circuitWith(r.project, s.id).id)).size).toBe(1);
+  });
 });

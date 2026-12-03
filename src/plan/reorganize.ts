@@ -7,16 +7,17 @@
  * dérivation, un point pas encore posé sur le plan (il reste dans son circuit), une prise TV ou de données.
  *
  * Méthode (heuristique « trajet d'abord, découpage ensuite », pas une optimisation exacte), étage par étage :
- *  1. trajet : du tableau posé sur le plan, chaque fois le point le plus proche (angles droits, comme l'estimation des
- *     longueurs), puis amélioration par inversion de tronçons (2-opt) ;
- *  2. découpage du trajet en circuits consécutifs, au total de câble le plus court (chaque circuit repart du tableau),
- *     sous ces contraintes :
+ *  1. trajet, pièce par pièce : les pièces dans l'ordre le plus court depuis le tableau posé sur le plan, puis les points
+ *     de chaque pièce (plus proche voisin à angles droits, comme l'estimation des longueurs, puis 2-opt) ;
+ *  2. découpage du trajet en circuits consécutifs : le moins de circuits possible, puis le total de câble le plus court
+ *     (chaque circuit repart du tableau), sous ces contraintes :
  *     - au plus 8 points par circuit de prises, les appareils fixes comptant comme un socle (RGIE 5.3.5.2 b) ;
  *     - chute de tension estimée sous la limite du contrôle R-VDROP (src/calc/electrical.ts, limites usuelles de
  *       l'IEC 60364-5-52 annexe G : 5 % prises, 3 % éclairage), au calibre de la protection, section minimale du RGIE
  *       (5.2.1.2, tableau 5.1) et calibre maximal pour cette section (tableau 4.11). Pour l'éclairage, seulement sur
  *       demande : le RGIE ne fixe pas de nombre de points d'éclairage et ce calcul au calibre multiplie les circuits ;
- *     - couper un circuit au milieu d'une pièce coûte un peu (on préfère couper entre deux pièces) ;
+ *     - une pièce n'est partagée entre deux circuits que si elle ne tient pas dans un seul (plus de 8 points, chute) :
+ *       quitte à ajouter un circuit ;
  *     - les prises d'un local humide restent sur un circuit à lui (choix de Voltaplan, comme l'équipement des pièces).
  *  3. les disjoncteurs existants sont repris (celui qui contenait déjà le plus de points du nouveau circuit), les vides
  *     retirés ; un nouveau circuit va sous un 30 mA qui en protège moins de 8 (4.2.4.3 b), sinon sous un nouveau 30 mA ;
@@ -34,6 +35,7 @@ import { calcCircuit, conservativeDropPct, VDROP_LIMIT } from '../calc/electrica
 import { circuitPower, imbalance, PHASES, type Phase } from '../calc/balance';
 import { SECTION_MIN_GENERAL, SECTION_MIN_NO_SOCKET, SOCKETS_PER_CIRCUIT_MAX } from '../regulations/be/values';
 import { pointInPolygon } from './roomZone';
+import { socketCircuitPoints } from '../rules/be/rgie';
 import { applyWiring, boardCircuits, breakerFor, emptyOf, itemInfo, placeNewCircuits, realBoards, scopeOf, under30, type NewCircuit } from './roomWiring';
 
 type T = (key: string, params?: Record<string, string | number>) => string;
@@ -110,18 +112,21 @@ interface Candidate {
 
 const MAX = SOCKETS_PER_CIRCUIT_MAX.value;
 /** Coût (m) d'un circuit coupé entre deux points d'une même pièce. */
-const SPLIT_PENALTY = 3;
+const SPLIT_PENALTY = 150000;
+/**
+ * Coût d'un circuit de plus, bien au-delà de toute longueur : on ne crée un circuit que si une contrainte l'exige (sans
+ * tableau posé sur le plan, découper ne coûterait rien et chaque pièce recevrait le sien).
+ */
+const CIRCUIT_COST = 100000;
 const all = (xs: ElNode[]): ElNode[] => xs.flatMap((x) => [x, ...all(x.children)]);
 const num = (v: unknown) => (typeof v === 'number' ? v : Number.isFinite(Number(v)) && String(v ?? '').trim() !== '' ? Number(v) : undefined);
 const isThreePhase = (n: ElNode) => /^[34]/.test(String(n.props.poles ?? ''));
 
-/** Ordre de pose : plus proche voisin depuis le tableau, puis 2-opt (chemin ouvert, départ fixé). */
-function tour(units: Unit[], start: PlacedAt | undefined): Unit[] {
-  if (units.length < 2) return units;
-  const first = (u: Unit) => u.pts[0].at;
-  const last = (u: Unit) => u.pts[u.pts.length - 1].at;
-  const left = [...units];
-  const out: Unit[] = [];
+/** Plus proche voisin depuis `start` (sinon depuis le premier en haut à gauche), puis 2-opt (chemin ouvert, départ fixé). */
+function order<X>(items: X[], start: PlacedAt | undefined, first: (x: X) => PlacedAt, last: (x: X) => PlacedAt): X[] {
+  if (items.length < 2) return items;
+  const left = [...items];
+  const out: X[] = [];
   let cur = start;
   if (!cur) {
     left.sort((a, b) => first(a).page - first(b).page || first(a).pos.x + first(a).pos.y - (first(b).pos.x + first(b).pos.y));
@@ -131,11 +136,11 @@ function tour(units: Unit[], start: PlacedAt | undefined): Unit[] {
   while (left.length) {
     let k = 0;
     for (let i = 1; i < left.length; i++) if (runMm(cur!, first(left[i])) < runMm(cur!, first(left[k]))) k = i;
-    const u = left.splice(k, 1)[0];
-    out.push(u);
-    cur = last(u);
+    const x = left.splice(k, 1)[0];
+    out.push(x);
+    cur = last(x);
   }
-  const cost = (seq: Unit[]) => seq.reduce((s, u, i) => s + (i ? runMm(last(seq[i - 1]), first(u)) : start ? runMm(start, first(u)) : 0), 0);
+  const cost = (seq: X[]) => seq.reduce((s, x, i) => s + (i ? runMm(last(seq[i - 1]), first(x)) : start ? runMm(start, first(x)) : 0), 0);
   let best = cost(out);
   let seq = out;
   for (let pass = 0, improved = true; improved && pass < 50; pass++) {
@@ -152,6 +157,34 @@ function tour(units: Unit[], start: PlacedAt | undefined): Unit[] {
       }
   }
   return seq;
+}
+
+/**
+ * Ordre de pose, pièce par pièce : les pièces dans l'ordre le plus court depuis le tableau (centre de leurs points),
+ * puis les points de chaque pièce depuis la sortie de la précédente. Une pièce est finie avant de passer à la suivante.
+ */
+function tour(units: Unit[], start: PlacedAt | undefined): Unit[] {
+  if (units.length < 2) return units;
+  const first = (u: Unit) => u.pts[0].at;
+  const last = (u: Unit) => u.pts[u.pts.length - 1].at;
+  const byRoom = new Map<string, Unit[]>();
+  for (const u of units) {
+    const key = u.room ? u.room.toLowerCase() : '#' + u.node.id;
+    byRoom.set(key, [...(byRoom.get(key) ?? []), u]);
+  }
+  const rooms = [...byRoom.values()].map((list) => {
+    const at = first(list[0]);
+    const here = list.map(first).filter((q) => q.page === at.page);
+    return { list, at: { page: at.page, pos: { x: here.reduce((s, q) => s + q.pos.x, 0) / here.length, y: here.reduce((s, q) => s + q.pos.y, 0) / here.length } } };
+  });
+  const out: Unit[] = [];
+  let cur = start;
+  for (const r of order(rooms, start, (x) => x.at, (x) => x.at)) {
+    const seq = order(r.list, cur, first, last);
+    out.push(...seq);
+    cur = last(seq[seq.length - 1]);
+  }
+  return out;
 }
 
 /** Découpage du trajet en circuits consécutifs : total le plus court sous les contraintes (voir l'en-tête). */
@@ -174,7 +207,7 @@ function split(seq: Unit[], cat: Cat, start: PlacedAt | undefined, upstreamPct: 
       const over = useDrop && upstreamPct + conservativeDropPct(len, S, I) > limit;
       if (over && i - j > 1) continue;
       const cut = j > 0 && seq[j - 1].room !== '' && seq[j - 1].room === seq[j].room ? SPLIT_PENALTY : 0;
-      const c = best[j] + len + cut;
+      const c = best[j] + CIRCUIT_COST + len + cut;
       if (c < best[i]) {
         best[i] = c;
         from[i] = j;
@@ -217,15 +250,16 @@ function summarize(project: Project, boardId: string): ReorgSummary {
  * connus), reçoit la phase la moins chargée ; les plus puissants d'abord, puis ceux de puissance inconnue en nombre.
  */
 function assignPhases(project: Project, board: ElNode): { project: Project; unknown: number } {
-  const groups = new Map<string, { ids: string[]; w: number; unknown: boolean }>();
+  const groups = new Map<string, { ids: string[]; circuits: number; w: number; unknown: boolean }>();
   for (const { node, chain } of scopeOf(project, board).circuits) {
     if (isThreePhase(node) || isSurveyPart(project, chain)) continue;
     const inBoard = chain.slice(chain.findIndex((a) => a.id === board.id) + 1);
     const group = inBoard.find((a) => a.kind === 'protection' && a.props.device === 'rcd' && !isThreePhase(a));
     const key = group?.id ?? node.id;
-    const g = groups.get(key) ?? { ids: group ? [group.id] : [], w: 0, unknown: false };
+    const g = groups.get(key) ?? { ids: group ? [group.id] : [], circuits: 0, w: 0, unknown: false };
     const { w, unknown } = circuitPower(node);
     g.ids.push(node.id);
+    g.circuits++;
     g.w += w;
     if (unknown && !w) g.unknown = true;
     groups.set(key, g);
@@ -249,7 +283,7 @@ function assignPhases(project: Project, board: ElNode): { project: Project; unkn
   }
   let roots = project.roots;
   for (const [id, p] of phaseOf) roots = updateNode(roots, id, (n) => ({ ...n, props: { ...n.props, phase: p } }));
-  return { project: { ...project, roots }, unknown: rest.reduce((s, g) => s + g.ids.length, 0) };
+  return { project: { ...project, roots }, unknown: rest.reduce((s, g) => s + g.circuits, 0) };
 }
 
 export function reorganize(project: Project, boardId: string, t: T, opts: ReorgOptions = {}): ReorgResult {
@@ -445,7 +479,7 @@ export function reorganize(project: Project, boardId: string, t: T, opts: ReorgO
       name,
       category: kind as ReorgCircuit['category'],
       status,
-      points: all(node.children).filter((c) => c.kind !== 'cable').length,
+      points: kind === 'lighting' ? all(node.children).filter((c) => c.kind !== 'cable').length : socketCircuitPoints(node).points,
       length: r.length,
       drop: r.checkDropPct,
       dropLimit: r.dropLimit,
