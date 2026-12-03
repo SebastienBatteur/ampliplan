@@ -7,7 +7,7 @@
  *   même enveloppe. Un tableau alimenté par une canalisation est un tableau divisionnaire (autre enveloppe).
  * - Largeur des appareils en modules de 17,5 mm : propriété `modules` si elle est remplie, sinon valeur
  *   usuelle selon l'appareil et le nombre de pôles. Un disjoncteur 1P+N peut faire 1 ou 2 modules selon la
- *   gamme : à préciser sur l'appareil.
+ *   gamme : à préciser sur l'appareil. Gamme compacte choisie sur le tableau : bipolaire 1 module, tétrapolaire 2.
  */
 import { RCD_HIGH_SENSITIVITY } from '../regulations/be/values';
 import type { BoardLayout, ElNode } from '../model/types';
@@ -74,8 +74,11 @@ export function boardCandidates(enc: Enclosure, all: Enclosure[]): ElNode[] {
   return out;
 }
 
-/** Largeur d'un appareil en modules. */
-export function moduleWidth(n: ElNode): number {
+/**
+ * Largeur d'un appareil en modules. Tableau en gamme compacte (`compactDevices`, choix de l'utilisateur selon la marque) :
+ * disjoncteur bipolaire sur 1 module, tri- ou tétrapolaire sur 2 ; les différentiels gardent leur largeur usuelle.
+ */
+export function moduleWidth(n: ElNode, board?: ElNode): number {
   const m = Number(n.props.modules);
   if (m > 0) return Math.round(m);
   if (n.kind === 'relay') return n.props.relayType === 'contactor' || n.props.relayType === 'timer' ? 2 : 1;
@@ -84,6 +87,7 @@ export function moduleWidth(n: ElNode): number {
   const device = String(n.props.device ?? 'mcb');
   const poles = String(n.props.poles ?? '1P+N');
   const p = poles.startsWith('4') || poles === '3P+N' ? 4 : poles.startsWith('3') ? 3 : poles.startsWith('2') ? 2 : 1;
+  const compact = board?.props.compactDevices === true;
   switch (device) {
     case 'rcd':
       return p >= 3 ? 4 : 2;
@@ -94,7 +98,8 @@ export function moduleWidth(n: ElNode): number {
     case 'fuse':
       return Math.max(1, p);
     default: // disjoncteur
-      return poles === '1P+N' || poles === '1P' ? 1 : p;
+      if (poles === '1P+N' || poles === '1P') return 1;
+      return compact ? (p >= 3 ? 2 : 1) : p;
   }
 }
 
@@ -115,7 +120,7 @@ export function placed(enc: Enclosure, layout: BoardLayout | undefined): { place
   const un: ElNode[] = [];
   for (const d of enc.devices) {
     const s = layout?.slots[d.id];
-    if (s) out.push({ node: d, row: s.row, col: s.col, width: moduleWidth(d) });
+    if (s) out.push({ node: d, row: s.row, col: s.col, width: moduleWidth(d, enc.board) });
     else un.push(d);
   }
   return { placed: out, unplaced: un };
@@ -127,7 +132,7 @@ export function autoLayout(enc: Enclosure, rows: number, perRow: number): BoardL
   let row = 0;
   let col = 0;
   for (const d of enc.devices) {
-    const w = moduleWidth(d);
+    const w = moduleWidth(d, enc.board);
     if (col + w > perRow) {
       row++;
       col = 0;
@@ -175,8 +180,8 @@ export function conventionalLayout(enc: Enclosure, rows: number, perRow: number,
     const out = start.length ? start : [[]];
     for (const it of items) {
       const cur = out[out.length - 1];
-      const used = cur.reduce((a, x) => a + moduleWidth(x), 0);
-      if (cur.length && used + moduleWidth(it) > perRow) out.push([it]);
+      const used = cur.reduce((a, x) => a + moduleWidth(x, enc.board), 0);
+      if (cur.length && used + moduleWidth(it, enc.board) > perRow) out.push([it]);
       else cur.push(it);
     }
     return out;
@@ -185,9 +190,9 @@ export function conventionalLayout(enc: Enclosure, rows: number, perRow: number,
   const groupRows: Row[] = [];
   for (const g of groups) {
     const items = [g.head, ...g.members];
-    const width = items.reduce((a, x) => a + moduleWidth(x), 0);
+    const width = items.reduce((a, x) => a + moduleWidth(x, enc.board), 0);
     const last = mainRows[mainRows.length - 1];
-    const free = last ? perRow - last.reduce((a, x) => a + moduleWidth(x), 0) : 0;
+    const free = last ? perRow - last.reduce((a, x) => a + moduleWidth(x, enc.board), 0) : 0;
     if (isMultiPhase(g.head) && last && width <= free) last.push(...items);
     else if (isMultiPhase(g.head)) mainRows = [...mainRows, ...fill(items)];
     else groupRows.push(...fill(items));
@@ -202,7 +207,7 @@ export function conventionalLayout(enc: Enclosure, rows: number, perRow: number,
     let col = 0;
     for (const d of row) {
       slots[d.id] = { row: at, col };
-      col += moduleWidth(d);
+      col += moduleWidth(d, enc.board);
     }
   }
   return { slots, rows: need };
@@ -215,14 +220,14 @@ export function conventionalLayout(enc: Enclosure, rows: number, perRow: number,
 export function placeDevice(enc: Enclosure, layout: BoardLayout, id: string, row: number, col: number, perRow: number): BoardLayout | null {
   const dev = enc.devices.find((d) => d.id === id);
   if (!dev) return null;
-  const w = moduleWidth(dev);
+  const w = moduleWidth(dev, enc.board);
   if (col < 0 || col + w > perRow) return null;
   const slots = { ...layout.slots };
   delete slots[id];
   // Appareils de la rangée, triés
   const inRow = enc.devices
     .filter((d) => slots[d.id]?.row === row)
-    .map((d) => ({ id: d.id, col: slots[d.id].col, w: moduleWidth(d) }))
+    .map((d) => ({ id: d.id, col: slots[d.id].col, w: moduleWidth(d, enc.board) }))
     .sort((a, b) => a.col - b.col);
   // Ceux qui chevauchent ou suivent la position choisie sont poussés vers la droite.
   let end = col + w;

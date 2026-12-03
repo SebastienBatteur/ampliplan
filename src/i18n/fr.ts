@@ -1220,6 +1220,7 @@ export const fr = {
   'prop.mainRow': 'Rangée principale (général, hors 30 mA)',
   'enum.mainRow.top': 'En haut',
   'enum.mainRow.bottom': 'En bas',
+  'prop.compactDevices': 'Gamme compacte (disjoncteur bipolaire sur 1 module, tétrapolaire sur 2)',
   'board.autoHelp': "Range comme d'habitude : une rangée par différentiel 30 mA suivi de ses disjoncteurs, réserve en fin de rangée ; le général et ce qui n'est pas sous 30 mA sur la rangée principale.",
   'enum.inverterType.acDc': "Redresseur/onduleur AC ↔ DC (batterie)",
   'enum.inverterType.dcDc': "Hacheur DC → DC",

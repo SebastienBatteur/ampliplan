@@ -33,7 +33,18 @@ describe('tableaux', () => {
 
   it('largeurs usuelles, et largeur imposée prioritaire', () => {
     const t = tree();
-    expect([t.rcd300, t.rcd30, t.c1, t.c2, t.c3].map(moduleWidth)).toEqual([4, 2, 1, 2, 2]);
+    expect([t.rcd300, t.rcd30, t.c1, t.c2, t.c3].map((n) => moduleWidth(n))).toEqual([4, 2, 1, 2, 2]);
+  });
+
+  it('gamme compacte (selon la marque) : bipolaire 1 module, tétrapolaire 2 ; différentiels inchangés', () => {
+    const board = createNode('board', { compactDevices: true });
+    const mcb = (poles: string) => createNode('protection', { device: 'mcb', poles });
+    expect(['1P+N', '2P', '3P', '4P'].map((p) => moduleWidth(mcb(p), board))).toEqual([1, 1, 2, 2]);
+    expect(['1P+N', '2P', '3P', '4P'].map((p) => moduleWidth(mcb(p)))).toEqual([1, 2, 3, 4]);
+    expect(moduleWidth(createNode('protection', { device: 'rcd', poles: '2P' }), board)).toBe(2);
+    expect(moduleWidth(createNode('protection', { device: 'rcd', poles: '4P' }), board)).toBe(4);
+    // Largeur saisie sur l'appareil : toujours prioritaire
+    expect(moduleWidth(createNode('protection', { device: 'mcb', poles: '2P', modules: 2 }), board)).toBe(2);
   });
 
   it('disposition automatique sans couper un appareil entre deux rangées', () => {

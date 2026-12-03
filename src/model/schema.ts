@@ -129,6 +129,8 @@ export const PROP_SCHEMAS: Partial<Record<NodeKind, PropDef[]>> = {
     { key: 'modulesPerRow', type: 'number', default: 13 },
     // Rangée principale (général, circuits hors 30 mA) en haut ou en bas du tableau : rangement automatique
     { key: 'mainRow', type: 'enum', options: ['top', 'bottom'], default: 'top' },
+    // Gamme compacte (selon la marque) : disjoncteur bipolaire sur 1 module, tétrapolaire sur 2 (src/board/model.ts)
+    { key: 'compactDevices', type: 'bool', default: false },
     { key: 'installedOn', type: 'text' },
     { key: 'installationKind', type: 'enum', options: ['', 'new', 'existing'] },
     // Facteur de simultanéité (0–1) saisi par l'utilisateur : aucun n'est supposé par défaut

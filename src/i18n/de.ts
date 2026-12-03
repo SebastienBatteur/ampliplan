@@ -1113,6 +1113,7 @@ export const de: Partial<Dict> = {
   "prop.mainRow": "Hauptreihe (Hauptschalter, ohne 30 mA)",
   "enum.mainRow.top": "Oben",
   "enum.mainRow.bottom": "Unten",
+  "prop.compactDevices": "Kompakte Baureihe (zweipoliger Leitungsschutzschalter auf 1 Modul, vierpoliger auf 2)",
   "board.autoHelp": "Ordnet wie üblich an: eine Reihe pro 30-mA-Differenzstrom-Schutzeinrichtung mit ihren Leitungsschutzschaltern, Reserve am Reihenende; der Hauptschalter und alles, was nicht unter 30 mA liegt, kommen in die Hauptreihe.",
   "enum.inverterType.acDc": "Gleichrichter/Wechselrichter AC ↔ DC (Batterie)",
   "enum.inverterType.dcDc": "Gleichstromsteller DC → DC",

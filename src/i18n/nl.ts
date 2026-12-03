@@ -1217,6 +1217,7 @@ export const nl: Partial<Dict> = {
   'prop.mainRow': "Hoofdrij (algemene schakelaar, buiten 30 mA)",
   'enum.mainRow.top': 'Bovenaan',
   'enum.mainRow.bottom': 'Onderaan',
+  'prop.compactDevices': 'Compact gamma (tweepolige automaat op 1 module, vierpolige op 2)',
   'board.autoHelp': "Schikt zoals gebruikelijk: één rij per 30 mA-differentieel met zijn vermogensschakelaars, reserve aan het einde van de rij; de hoofdschakelaar en wat niet achter 30 mA zit op de hoofdrij.",
   'enum.inverterType.acDc': "Gelijkrichter/omvormer AC ↔ DC (batterij)",
   'enum.inverterType.dcDc': "Chopper DC → DC",

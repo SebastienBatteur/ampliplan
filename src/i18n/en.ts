@@ -1217,6 +1217,7 @@ export const en: Partial<Dict> = {
   'prop.mainRow': 'Main row (main switch, not behind 30 mA)',
   'enum.mainRow.top': 'Top',
   'enum.mainRow.bottom': 'Bottom',
+  'prop.compactDevices': 'Compact range (two-pole breaker on 1 module, four-pole on 2)',
   'board.autoHelp': 'Arranges as usual: one row per 30 mA RCD followed by its breakers, spare space at the end of the row; the main device and anything not behind 30 mA on the main row.',
   'enum.inverterType.acDc': "Rectifier/inverter AC ↔ DC (battery)",
   'enum.inverterType.dcDc': "Chopper DC → DC",

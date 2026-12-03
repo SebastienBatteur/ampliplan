@@ -600,7 +600,7 @@ export function BoardView() {
     if (!n) return;
     const patch: Record<string, string | number | boolean> = {};
     if (BOARD_EXTRA_KINDS.has(n.kind)) patch.inBoard = true;
-    if (x.width !== moduleWidth(n)) patch.modules = x.width;
+    if (x.width !== moduleWidth(n, enc?.board)) patch.modules = x.width;
     if (x.model && !String(n.props.reference ?? '').trim()) patch.reference = x.model;
     // Propriétés et place sur le rail : une seule annulation
     applyProject((p) => ({
@@ -656,7 +656,7 @@ export function BoardView() {
     select(node.id);
     setMsg(t('ai.createdSeries', { circuit: nameOf(up) }));
   };
-  const target = drag && dragged && drag.moved ? slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, moduleWidth(dragged)) : null;
+  const target = drag && dragged && drag.moved ? slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, moduleWidth(dragged, enc?.board)) : null;
 
   return (
     <div className={'canvas-wrap stacked' + (corners ? ' calibrating' : '')}>
@@ -972,7 +972,7 @@ export function BoardView() {
           if (pz.onPointerUp()) return;
           if (drag) {
             if (drag.moved && dragged) {
-              const tgt = slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, moduleWidth(dragged));
+              const tgt = slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, moduleWidth(dragged, enc?.board));
               if (tgt) {
                 const next = placeDevice(enc, layout, drag.id, tgt.row, tgt.col, size.perRow);
                 if (next) save(next);
@@ -1113,16 +1113,16 @@ export function BoardView() {
                 pz.armLongPress(e, () => setDrag(null));
               }}
             >
-              <DeviceFace n={n} width={moduleWidth(n)} ref_={numbering.get(n.id)} selected={n.id === selectedId} chain={chain.has(n.id)} marks={labelFn.marks?.(n.id)} />
+              <DeviceFace n={n} width={moduleWidth(n, enc?.board)} ref_={numbering.get(n.id)} selected={n.id === selectedId} chain={chain.has(n.id)} marks={labelFn.marks?.(n.id)} />
             </g>
           );
         })}
         {/* Glisser : appareil sous le pointeur et emplacement visé */}
         {drag?.moved && dragged && (
           <>
-            {target && <rect x={MARGIN + target.col * MOD} y={rowTop(target.row)} width={moduleWidth(dragged) * MOD} height={DEV_H} className="drop-target" />}
+            {target && <rect x={MARGIN + target.col * MOD} y={rowTop(target.row)} width={moduleWidth(dragged, enc?.board) * MOD} height={DEV_H} className="drop-target" />}
             <g transform={`translate(${drag.pos.x},${drag.pos.y})`} opacity={0.85} style={{ pointerEvents: 'none' }}>
-              <DeviceFace n={dragged} width={moduleWidth(dragged)} ref_={numbering.get(dragged.id)} selected />
+              <DeviceFace n={dragged} width={moduleWidth(dragged, enc?.board)} ref_={numbering.get(dragged.id)} selected />
             </g>
           </>
         )}
