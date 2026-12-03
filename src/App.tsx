@@ -55,6 +55,8 @@ import { SidePanels } from './ui/SidePanels';
 import { FileMenu } from './ui/FileMenu';
 import { TreePanel } from './ui/TreePanel';
 import { PropsPanel } from './ui/PropsPanel';
+import { useNodeGroup } from './ui/nodeGroup';
+import { removeMany } from './model/cleanup';
 import { ProjectPanel } from './ui/ProjectPanel';
 import { CheckPanel } from './ui/CheckPanel';
 import { useDerived } from './ui/derived';
@@ -92,6 +94,7 @@ function SaveIcon() {
 
 export function App() {
   const s = useStore();
+  const group = useNodeGroup((g) => g.ids);
   const { t } = s;
   const { findings } = useDerived();
   const [toast, setToast] = useState<{ text: string; warnings?: string[] } | null>(null);
@@ -349,7 +352,15 @@ export function App() {
         e.preventDefault();
         open([FILE_EXT, ...LEGACY_EXTS, '.json', '.trik', '.vschema', '.eds', '.draadwijs', '.zip'].join(','));
       } else if (e.key === 'Delete' && !typing && s.selectedId) s.remove(s.selectedId);
-      else if (e.key === 'Escape') s.startPlacing(null);
+      else if (e.key === 'Delete' && !typing && group.length > 1 && (s.view === 'unifilar' || s.view === 'board')) {
+        // Sélection multiple de l'unifilaire ou du tableau (le plan traite la sienne) : une étape d'annulation
+        const ids = group;
+        s.applyProject((p) => removeMany(p, ids));
+        useNodeGroup.getState().clear();
+      } else if (e.key === 'Escape') {
+        s.startPlacing(null);
+        useNodeGroup.getState().clear();
+      }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);

@@ -1,4 +1,4 @@
-import { autoLayout, compareRow, enclosures, moduleWidth, placeDevice, placed } from '../src/board/model';
+import { autoLayout, compareRow, enclosures, groupOrder, moduleWidth, placeDevice, placed, placeGroup } from '../src/board/model';
 import { createNode } from '../src/model/tree';
 import type { ElNode } from '../src/model/types';
 
@@ -64,6 +64,24 @@ describe('tableaux', () => {
     const ok = placeDevice(enc, autoLayout(enc, 2, 13), t.c3.id, 0, 0, 13)!;
     expect(ok.slots[t.rcd300.id]).toEqual({ row: 0, col: 2 });
     expect(placed(enc, ok).unplaced).toHaveLength(0);
+  });
+
+  it('sélection multiple : le groupe est posé côte à côte, dans son ordre sur le rail, les suivants poussés', () => {
+    const t = tree();
+    const enc = enclosures(t.roots)[0];
+    const lay = autoLayout(enc, 2, 13); // rangée 0 : rcd300 0-4, rcd30 4-6, c1 6-7, c2 7-9, c3 9-11
+    const ids = groupOrder(enc, lay, [t.c3.id, t.c1.id]);
+    expect(ids).toEqual([t.c1.id, t.c3.id]);
+    const next = placeGroup(enc, lay, ids, 1, 0, 13)!;
+    expect(next.slots[t.c1.id]).toEqual({ row: 1, col: 0 });
+    expect(next.slots[t.c3.id]).toEqual({ row: 1, col: 1 });
+    // En tête de la rangée 0 : les autres sont poussés à droite
+    const front = placeGroup(enc, lay, ids, 0, 0, 13)!;
+    expect(front.slots[t.c1.id]).toEqual({ row: 0, col: 0 });
+    expect(front.slots[t.c3.id]).toEqual({ row: 0, col: 1 });
+    expect(front.slots[t.rcd300.id].col).toBeGreaterThanOrEqual(3);
+    // Rangée trop courte : refus
+    expect(placeGroup(enc, lay, ids, 1, 12, 13)).toBeNull();
   });
 
   it('compare avec la photo : séparations détectées', () => {

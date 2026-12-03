@@ -11,6 +11,8 @@ import { confirmHistoric, historicProps } from '../assist/apply';
 import { isModularInBoard } from '../board/model';
 import { PV_STUDY_URL } from '../brand';
 import { MARK } from '../assist/marks';
+import { useNodeGroup } from './nodeGroup';
+import { NodeGroupPanel } from './NodeGroupPanel';
 
 function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain?: boolean }) {
   const t = useStore((s) => s.t);
@@ -79,6 +81,9 @@ export function PropsPanel() {
   const { find, numbering, byNode, labelFn } = useDerived();
   const node = selectedId ? find(selectedId) : undefined;
   const [adding, setAdding] = useState<{ x: number; y: number } | null>(null);
+  // Sélection multiple de l'unifilaire ou du tableau : liste et actions sur le groupe
+  const group = useNodeGroup((g) => g.ids);
+  if (!node && group.length > 1 && view !== 'plan') return <NodeGroupPanel />;
   if (!node) return <div className="props empty">{t('panel.nothingSelected')}</div>;
 
   const placed = project.plan.pages.some((p) => p.symbols.some((s) => s.nodeId === node.id));

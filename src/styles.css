@@ -430,6 +430,12 @@ main {
   flex-wrap: wrap;
   align-items: center;
 }
+.group-list {
+  margin: 6px 0;
+  padding-left: 18px;
+  max-height: 40vh;
+  overflow-y: auto;
+}
 .props-findings {
   margin-bottom: 8px;
 }
@@ -974,6 +980,20 @@ main {
 }
 .canvas.plan .sel-image {
   outline: 2px solid var(--accent);
+}
+/* Cadre de sélection (Ctrl ou Maj + glisser depuis une zone vide) */
+.canvas .sel-frame {
+  fill: color-mix(in srgb, var(--accent) 10%, transparent);
+  stroke: var(--accent);
+  stroke-dasharray: 6 4;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.plan-group-panel .row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
 }
 .canvas.plan .draft-wall {
   opacity: 0.45;

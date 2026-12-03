@@ -248,6 +248,36 @@ export function placeDevice(enc: Enclosure, layout: BoardLayout, id: string, row
   return { ...layout, slots };
 }
 
+/**
+ * Place plusieurs appareils (sélection multiple) côte à côte sur une rangée à partir de `col`, dans l'ordre donné ;
+ * les appareils qui suivent sont poussés comme pour un seul. Renvoie null si la rangée déborde.
+ */
+export function placeGroup(enc: Enclosure, layout: BoardLayout, ids: string[], row: number, col: number, perRow: number): BoardLayout | null {
+  const slots = { ...layout.slots };
+  for (const id of ids) delete slots[id];
+  let next: BoardLayout | null = { ...layout, slots };
+  let c = col;
+  for (const id of ids) {
+    const dev = enc.devices.find((d) => d.id === id);
+    if (!dev) continue;
+    next = placeDevice(enc, next, id, row, c, perRow);
+    if (!next) return null;
+    c = next.slots[id].col + moduleWidth(dev, enc.board);
+  }
+  return next;
+}
+
+/** Ordre d'un groupe d'appareils : ceux du rail rangée par rangée, de gauche à droite, puis ceux de la réserve. */
+export function groupOrder(enc: Enclosure, layout: BoardLayout | undefined, ids: string[]): string[] {
+  const set = new Set(ids);
+  const devs = enc.devices.filter((d) => set.has(d.id));
+  const at = (id: string) => layout?.slots[id];
+  return devs
+    .map((d, i) => ({ id: d.id, i, s: at(d.id) }))
+    .sort((a, b) => (a.s && b.s ? a.s.row - b.s.row || a.s.col - b.s.col : a.s ? -1 : b.s ? 1 : a.i - b.i))
+    .map((x) => x.id);
+}
+
 /** Retire un appareil du tableau (il retourne dans la réserve). */
 export function unplaceDevice(layout: BoardLayout, id: string): BoardLayout {
   const slots = { ...layout.slots };

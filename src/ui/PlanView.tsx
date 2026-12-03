@@ -43,6 +43,20 @@ import { removeEquipment } from '../plan/roomEquipment';
 import { copyItem, copyNode, getPlanClip, pasteClip, setPlanClip, type PasteResult } from '../plan/planClipboard';
 import { clockwise, detectRoom, interiorPoint, overlapRatio, pointInPolygon, polygonArea } from '../plan/roomZone';
 import { roomTypeOf } from '../plan/roomKit';
+import {
+  addPicks,
+  copyGroup,
+  deleteGroup,
+  pasteGroup,
+  pickKey,
+  picksInFrame,
+  rotateGroup,
+  togglePick,
+  translateGroup,
+  unplaceGroup,
+  validPicks,
+  type PlanPick,
+} from '../plan/planGroup';
 
 /** Échelle des symboles sur le plan (unités symbole → mm). */
 export const S = 12;
@@ -80,7 +94,9 @@ export function PlanSymbol({ node, selected, sev, chain }: { node: ElNode; selec
   );
 }
 
-export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
+export function Walls({ page, sel, multi }: { page: PlanPage; sel: PlanSel; multi?: Set<string> }) {
+  // Élément sélectionné seul, ou dans une sélection multiple (clés de src/plan/planGroup.ts)
+  const on = (type: NonNullable<PlanSel>['type'], i: number) => (sel?.type === type && sel.index === i) || !!multi?.has(type + ':' + i);
   return (
     <g>
       {page.images.map((im, i) => (
@@ -95,7 +111,7 @@ export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
           preserveAspectRatio="none"
           transform={`rotate(${im.angle} ${im.center.x} ${im.center.y})`}
           style={{ pointerEvents: 'none' }}
-          className={sel?.type === 'image' && sel.index === i ? 'sel-image' : undefined}
+          className={on('image', i) ? 'sel-image' : undefined}
         />
       ))}
       <g className="rooms">
@@ -125,7 +141,7 @@ export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
           <g
             key={f.id}
             transform={`translate(${f.center.x},${f.center.y}) rotate(${f.angle})`}
-            className={sel?.type === 'furniture' && sel.index === i ? 'sel' : undefined}
+            className={on('furniture', i) ? 'sel' : undefined}
           >
             <FurnitureShape kind={f.kind} w={f.w} h={f.h} />
           </g>
@@ -139,7 +155,7 @@ export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
           x2={w.b.x}
           y2={w.b.y}
           style={{ strokeWidth: w.thickness }}
-          className={'wall' + (sel?.type === 'wall' && sel.index === i ? ' sel' : '')}
+          className={'wall' + (on('wall', i) ? ' sel' : '')}
         />
       ))}
       {page.rects.map((r, i) => (
@@ -149,7 +165,7 @@ export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
         const len = Math.hypot(o.b.x - o.a.x, o.b.y - o.a.y);
         const ang = (Math.atan2(o.b.y - o.a.y, o.b.x - o.a.x) * 180) / Math.PI;
         const th = o.width ?? 150;
-        const selected = sel?.type === 'opening' && sel.index === i;
+        const selected = on('opening', i);
         if (o.kind === 'stairs') {
           const steps = Math.max(3, Math.round(len / 250));
           return (
@@ -210,7 +226,7 @@ export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
           x={l.pos.x}
           y={l.pos.y}
           fontSize={(l.size ?? 3) * 90}
-          className={'room-label' + (sel?.type === 'label' && sel.index === i ? ' sel-text' : '')}
+          className={'room-label' + (on('label', i) ? ' sel-text' : '')}
           textAnchor="middle"
         >
           {l.text}
@@ -307,6 +323,13 @@ export function PlanView() {
   const [roomPoly, setRoomPoly] = useState<Pt[] | null>(null);
   const roomStart = useRef<Pt | null>(null);
   const [sel, setSel] = useState<PlanSel>(null);
+  /** Sélection multiple (Ctrl, Cmd ou Maj + clic, cadre) : vide hors sélection multiple. */
+  const [group, setGroup] = useState<PlanPick[]>([]);
+  /** Cadre de sélection en cours (Ctrl ou Maj + glisser depuis une zone vide) ; `base` : sélection avant le cadre. */
+  const [frame, setFrame] = useState<{ a: Pt; b: Pt; base: PlanPick[] } | null>(null);
+  const [groupDrag, setGroupDrag] = useState<{ start: Pt; orig: PlanPage; moved: boolean } | null>(null);
+  /** Clic avec Ctrl ou Maj déjà traité à l'appui : le relâcher ne sélectionne rien d'autre. */
+  const skipClick = useRef(false);
   const [thickness, setThickness] = useState(200);
   const [busy, setBusy] = useState(false);
   const [itemDrag, setItemDrag] = useState<ItemDrag | null>(null);
@@ -346,6 +369,7 @@ export function PlanView() {
     setScalePts([]);
     setRoomPoly(null);
     setSel(null);
+    setGroup([]);
     if (placingId) startPlacing(null);
   };
 
@@ -353,6 +377,7 @@ export function PlanView() {
   useEffect(() => {
     if (!selectedId) return;
     setSel(null);
+    setGroup([]);
     const pi = project_.plan.pages.findIndex((p) => p.symbols.some((s) => s.nodeId === selectedId));
     if (pi >= 0 && pi !== pageIndex) setPage(pi);
     const sym = project_.plan.pages[pi]?.symbols.find((s) => s.nodeId === selectedId);
@@ -369,6 +394,7 @@ export function PlanView() {
     roomStart.current = null;
     if (tool !== 'select') {
       setSel(null);
+      setGroup([]);
       if (useStore.getState().placingId) startPlacing(null);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -378,6 +404,7 @@ export function PlanView() {
   useEffect(() => {
     setChain(null);
     setSel(null);
+    setGroup([]);
     setScalePts([]);
     setRoomPoly((r) => (r ? [] : r));
   }, [page.id]);
@@ -402,17 +429,55 @@ export function PlanView() {
     setSel(null);
   };
 
+  // ————— Sélection multiple —————
+  const groupNow = validPicks(page, group);
+  const groupKeys = new Set(groupNow.map(pickKey));
+  const groupNodes = new Set(groupNow.flatMap((x) => ('node' in x ? [x.node] : [])));
+  const additive = (e: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean }) => e.ctrlKey || e.metaKey || e.shiftKey;
+  /** Élément de dessin qui peut entrer dans une sélection multiple (pas une pièce ni le fond de plan). */
+  const groupable = (h: PlanSel): h is { type: Exclude<NonNullable<PlanSel>['type'], 'room'>; index: number } =>
+    !!h && h.type !== 'room' && !(h.type === 'image' && page.images[h.index]?.background);
+  /** Sélection actuelle en liste : un élément sélectionné seul est le point de départ d'une sélection multiple. */
+  const currentPicks = (): PlanPick[] => {
+    if (groupNow.length) return groupNow;
+    const id = useStore.getState().selectedId;
+    if (id && page.symbols.some((x) => x.nodeId === id)) return [{ node: id }];
+    return groupable(sel) ? [{ type: sel.type, index: sel.index }] : [];
+  };
+  /** Nouvelle sélection : plusieurs éléments forment un groupe ; un seul est sélectionné comme d'un simple clic. */
+  const setPicks = (l: PlanPick[]) => {
+    const one = l.length === 1 ? l[0] : null;
+    setGroup(l.length > 1 ? l : []);
+    setSel(one && !('node' in one) ? one : null);
+    select(one && 'node' in one ? one.node : null);
+  };
+  const deleteGroupNow = () => {
+    const picks = groupNow;
+    const pi = Math.min(pageIndex, useStore.getState().project.plan.pages.length - 1);
+    useStore.getState().applyProject((p) => deleteGroup(p, pi, picks));
+    setGroup([]);
+  };
+  const inGroup = (x: PlanPick) => groupNow.length > 1 && groupKeys.has(pickKey(x));
+
   // Clavier : Échap termine le dessin ; Suppr efface l'élément de plan sélectionné.
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
-      if (e.key === 'Escape' && (chain || scalePts.length || roomPoly || tool !== 'select')) {
+      if (e.key === 'Escape' && tool === 'select' && groupNow.length && !chain && !scalePts.length && !roomPoly) {
+        // Échap : sélection multiple abandonnée
+        e.stopImmediatePropagation();
+        setGroup([]);
+      } else if (e.key === 'Escape' && (chain || scalePts.length || roomPoly || tool !== 'select')) {
         e.stopImmediatePropagation();
         if (chain) setChain(null);
         else if (roomPoly?.length) setRoomPoly([]);
         else if (scalePts.length) setScalePts([]);
         else setTool('select');
+      } else if ((e.key === 'Delete' || e.key === 'Backspace') && groupNow.length > 1) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        deleteGroupNow();
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) {
         e.stopImmediatePropagation();
         e.preventDefault();
@@ -458,8 +523,9 @@ export function PlanView() {
   };
 
   // ————— Copier, couper, coller (plan) —————
-  type Target = { node?: string | null; item?: PlanSel };
+  type Target = { node?: string | null; item?: PlanSel; group?: PlanPick[] };
   const current = (): Target | null => {
+    if (groupNow.length > 1) return { group: groupNow };
     const id = useStore.getState().selectedId;
     if (id && page.symbols.some((x) => x.nodeId === id)) return { node: id };
     return sel ? { item: sel } : null;
@@ -467,12 +533,18 @@ export function PlanView() {
   /** Met l'élément dans le presse-papiers du plan ; faux s'il ne peut pas être copié (élément non posé ici). */
   const copySel = (tg: Target): boolean => {
     const pi = Math.min(pageIndex, project_.plan.pages.length - 1);
+    if (tg.group) {
+      const g = copyGroup(useStore.getState().project, pi, tg.group);
+      if (g) setPlanClip(g);
+      return !!g;
+    }
     const c = tg.node ? copyNode(useStore.getState().project, pi, tg.node) : tg.item ? copyItem(page, tg.item.type, tg.item.index) : null;
     if (c) setPlanClip(c);
     return !!c;
   };
   const deleteTarget = (tg: Target) => {
-    if (tg.node) useStore.getState().remove(tg.node);
+    if (tg.group) deleteGroupNow();
+    else if (tg.node) useStore.getState().remove(tg.node);
     else if (tg.item) {
       setSel(tg.item);
       deleteSelOf(tg.item);
@@ -484,6 +556,16 @@ export function PlanView() {
     const pi = Math.min(pageIndex, project_.plan.pages.length - 1);
     // Sans position (clavier, pointeur hors du plan) : à côté de l'original
     const where = at ?? { x: c.anchor.x + 500, y: c.anchor.y + 500 };
+    if (c.kind === 'group') {
+      let picks: PlanPick[] = [];
+      useStore.getState().applyProject((p) => {
+        const g = pasteGroup(p, pi, c, { x: Math.round(where.x), y: Math.round(where.y) });
+        picks = g.picks;
+        return g.project;
+      });
+      setPicks(picks);
+      return;
+    }
     let res: PasteResult | null = null;
     useStore.getState().applyProject((p) => {
       res = pasteClip(p, pi, c, { x: Math.round(where.x), y: Math.round(where.y) });
@@ -679,6 +761,7 @@ export function PlanView() {
       default: {
         const hit = hitTest(page, p, tol());
         setSel(hit);
+        setGroup([]);
         select(null); // clic ailleurs que sur un symbole : plus rien de sélectionné dans l'installation
       }
     }
@@ -924,6 +1007,23 @@ export function PlanView() {
       )}
       {empty && tool === 'select' && <div className="empty-hint">{t('plan.empty')}</div>}
       {sel && tool === 'select' && <PlanItemPanel page={page} sel={sel} onDelete={deleteSel} />}
+      {groupNow.length > 1 && tool === 'select' && (
+        <div className="plan-item-panel plan-group-panel">
+          <strong>{t('plan.group.count', { n: groupNow.length })}</strong>
+          <div className="row">
+            <button onClick={() => editPage((pg) => rotateGroup(pg, groupNow, 90))}>{t('plan.rotate')}</button>
+            <button onClick={() => copySel({ group: groupNow })}>{t('plan.group.copy')}</button>
+            {groupNodes.size > 0 && <button onClick={() => editPage((pg) => unplaceGroup(pg, groupNow))}>{t('plan.unplace')}</button>}
+          </div>
+          <div className="row">
+            <button onClick={() => setGroup([])}>{t('plan.group.clear')}</button>
+            <button className="danger" onClick={deleteGroupNow}>
+              {t('plan.group.delete')}
+            </button>
+          </div>
+          <p className="muted small">{t('plan.group.help')}</p>
+        </div>
+      )}
       {adding && (
         <PlanAddDialog
           at={adding.at}
@@ -950,6 +1050,34 @@ export function PlanView() {
           }
           if (tool === 'select' && e.button === 0) {
             const p = pz.toSvg(e.clientX, e.clientY);
+            if (additive(e)) {
+              // Ctrl, Cmd ou Maj + clic : l'élément entre dans la sélection ou en sort ; sur une zone vide (ou dans une
+              // pièce), glisser trace un cadre de sélection
+              skipClick.current = true;
+              const h = hitTest(page, p, tol());
+              if (groupable(h)) setPicks(togglePick(currentPicks(), { type: h.type, index: h.index }));
+              else {
+                setFrame({ a: p, b: p, base: currentPicks() });
+                (e.currentTarget as Element).setPointerCapture(e.pointerId);
+              }
+              return;
+            }
+            const gh = hitTest(page, p, tol());
+            if (groupable(gh) && inGroup({ type: gh.type, index: gh.index })) {
+              // Élément d'une sélection multiple : glisser déplace tout le groupe
+              setGroupDrag({ start: p, orig: page, moved: false });
+              (e.currentTarget as Element).setPointerCapture(e.pointerId);
+              pz.armLongPress(e, () => {
+                setGroupDrag(null);
+                setPreview(null);
+              });
+              return;
+            }
+            if (groupNow.length > 1 && !groupable(gh)) {
+              // Zone vide ou pièce : glisser déplace la vue sans perdre la sélection ; un simple clic la quitte
+              pz.onPointerDown(e, true);
+              return;
+            }
             // Poignée d'extrémité du mur sélectionné
             if (sel?.type === 'wall') {
               const w = page.walls[sel.index];
@@ -980,6 +1108,7 @@ export function PlanView() {
             }
             if (hit && !(hit.type === 'image' && page.images[hit.index]?.background)) {
               setSel(hit);
+              setGroup([]);
               select(null);
               setItemDrag({ sel: hit, start: p, orig: page, moved: false });
               (e.currentTarget as Element).setPointerCapture(e.pointerId);
@@ -999,6 +1128,18 @@ export function PlanView() {
         onPointerMove={(e) => {
           hover.current = pz.toSvg(e.clientX, e.clientY);
           if (pz.onPointerMove(e)) return; // la vue se déplace (zone vide ou appui long)
+          if (frame) {
+            setFrame({ ...frame, b: pz.toSvg(e.clientX, e.clientY) });
+            return;
+          }
+          if (groupDrag) {
+            const p = pz.toSvg(e.clientX, e.clientY);
+            const d = { x: Math.round((p.x - groupDrag.start.x) / 10) * 10, y: Math.round((p.y - groupDrag.start.y) / 10) * 10 };
+            if (!groupDrag.moved && Math.hypot(d.x, d.y) < tol() * 0.4) return;
+            setPreview(translateGroup(groupDrag.orig, groupNow, d));
+            if (!groupDrag.moved) setGroupDrag({ ...groupDrag, moved: true });
+            return;
+          }
           if (itemDrag) {
             const p = pz.toSvg(e.clientX, e.clientY);
             const d = { x: Math.round((p.x - itemDrag.start.x) / 10) * 10, y: Math.round((p.y - itemDrag.start.y) / 10) * 10 };
@@ -1043,6 +1184,25 @@ export function PlanView() {
         onPointerUp={(e) => {
           const panned = pz.onPointerUp();
           if (panned) return;
+          if (frame) {
+            setPicks(addPicks(frame.base, picksInFrame(page, frame.a, frame.b)));
+            setFrame(null);
+            skipClick.current = false;
+            return;
+          }
+          if (groupDrag) {
+            if (groupDrag.moved && preview) {
+              const done = preview;
+              editPage(() => done);
+            }
+            setGroupDrag(null);
+            setPreview(null);
+            return;
+          }
+          if (skipClick.current) {
+            skipClick.current = false;
+            return;
+          }
           if (itemDrag) {
             if (itemDrag.moved && preview) {
               const done = preview;
@@ -1079,7 +1239,26 @@ export function PlanView() {
           const hit = nodeId ? null : hitTest(page, pos, tol());
           const target = nodeId ? { nodeId } : hit && hit.type !== 'room' && !(hit.type === 'image' && page.images[hit.index]?.background) ? { item: hit } : null;
           const paste: MenuAction[] = getPlanClip() ? [{ label: t('plan.menu.paste'), run: () => pasteAt(pos) }] : [];
+          const pick: PlanPick | null = target?.nodeId ? { node: target.nodeId } : target?.item && groupable(target.item) ? { type: target.item.type, index: target.item.index } : null;
+          if (pick && inGroup(pick)) {
+            // Clic droit sur un élément de la sélection multiple : les actions portent sur tout le groupe
+            const all = { group: groupNow };
+            setAdding({
+              at,
+              pos,
+              addForm: false,
+              actions: [
+                { label: t('plan.rotate'), run: () => editPage((pg) => rotateGroup(pg, all.group, 90)) },
+                { label: t('plan.menu.copy'), run: () => copySel(all) },
+                { label: t('plan.menu.cut'), run: () => copySel(all) && deleteTarget(all) },
+                { label: t('plan.menu.delete'), run: () => deleteTarget(all), danger: true },
+                ...paste,
+              ],
+            });
+            return;
+          }
           if (target) {
+            setGroup([]);
             if (target.nodeId) {
               setSel(null);
               select(target.nodeId);
@@ -1105,7 +1284,7 @@ export function PlanView() {
         }}
       >
         <rect data-bg="1" x={pz.vb.x - 1e6} y={pz.vb.y - 1e6} width={2e6 + pz.vb.w} height={2e6 + pz.vb.h} className="canvas-bg" />
-        <Walls page={preview ?? page} sel={sel} />
+        <Walls page={preview ?? page} sel={sel} multi={groupKeys} />
         {/* Poignées d'extrémité du mur sélectionné */}
         {tool === 'select' &&
           sel?.type === 'wall' &&
@@ -1122,13 +1301,13 @@ export function PlanView() {
           ))}
         {/* Tracés de câbles (repris de Condui, ou créés d'après l'unifilaire : plus pâles), sous les symboles */}
         {(page.wires ?? []).map((w, i) => {
-          const at = (id: string) => (dragging?.id === id ? dragging.pos : page.symbols.find((s) => s.nodeId === id)?.pos);
+          const at = (id: string) => (dragging?.id === id ? dragging.pos : (preview ?? page).symbols.find((s) => s.nodeId === id)?.pos);
           const a = at(w.a);
           const b = at(w.b);
           if (!a || !b) return null;
           return <polyline key={'w' + i} points={[a, ...w.pts, b].map((p) => `${p.x},${p.y}`).join(' ')} className={w.auto ? 'plan-wire auto' : 'plan-wire'} />;
         })}
-        {page.symbols.map((s) => {
+        {(preview ?? page).symbols.map((s) => {
           const node = find(s.nodeId);
           if (!node) return null;
           const pos = dragging?.id === s.nodeId ? dragging.pos : s.pos;
@@ -1143,7 +1322,26 @@ export function PlanView() {
               onPointerDown={(e) => {
                 if (e.button !== 0 || placingId || tool !== 'select') return;
                 e.stopPropagation();
+                if (additive(e)) {
+                  // Ctrl, Cmd ou Maj + clic : le symbole entre dans la sélection ou en sort
+                  skipClick.current = true;
+                  setPicks(togglePick(currentPicks(), { node: node.id }));
+                  (e.currentTarget.ownerSVGElement as SVGSVGElement).setPointerCapture(e.pointerId);
+                  return;
+                }
+                if (inGroup({ node: node.id })) {
+                  // Symbole d'une sélection multiple : glisser déplace tout le groupe
+                  const p = pz.toSvg(e.clientX, e.clientY);
+                  setGroupDrag({ start: p, orig: page, moved: false });
+                  (e.currentTarget.ownerSVGElement as SVGSVGElement).setPointerCapture(e.pointerId);
+                  pz.armLongPress(e, () => {
+                    setGroupDrag(null);
+                    setPreview(null);
+                  });
+                  return;
+                }
                 setSel(null);
+                setGroup([]);
                 select(node.id);
                 const p = pz.toSvg(e.clientX, e.clientY);
                 setDragging({ id: node.id, pos: s.pos, start: { x: p.x - s.pos.x, y: p.y - s.pos.y }, moved: false });
@@ -1157,7 +1355,7 @@ export function PlanView() {
                 className={cmap?.get(node.id) ? 'cc' : undefined}
                 style={cmap?.get(node.id) ? ({ '--cc': cmap.get(node.id)!.color } as React.CSSProperties) : undefined}
               >
-                <PlanSymbol node={node} selected={node.id === selectedId} sev={sev} chain={selChain.has(node.id)} />
+                <PlanSymbol node={node} selected={node.id === selectedId || groupNodes.has(node.id)} sev={sev} chain={selChain.has(node.id)} />
               </g>
               {ref && (
                 <text
@@ -1165,7 +1363,7 @@ export function PlanView() {
                   y={-S * 16}
                   fontSize={S * 9}
                   textAnchor="middle"
-                  className={'plan-ref' + (node.id === selectedId ? ' sel-text' : selChain.has(node.id) ? ' chain' : '') + (cmap?.get(node.id) ? ' cc' : '')}
+                  className={'plan-ref' + (node.id === selectedId || groupNodes.has(node.id) ? ' sel-text' : selChain.has(node.id) ? ' chain' : '') + (cmap?.get(node.id) ? ' cc' : '')}
                   style={cmap?.get(node.id) ? ({ '--cc': cmap.get(node.id)!.color } as React.CSSProperties) : undefined}
                 >
                   {ref}
@@ -1187,6 +1385,16 @@ export function PlanView() {
               {(dist(chain, snapped) / 1000).toFixed(2).replace('.', ',')} m
             </text>
           </g>
+        )}
+        {frame && (
+          <rect
+            x={Math.min(frame.a.x, frame.b.x)}
+            y={Math.min(frame.a.y, frame.b.y)}
+            width={Math.abs(frame.b.x - frame.a.x)}
+            height={Math.abs(frame.b.y - frame.a.y)}
+            className="sel-frame"
+            style={{ strokeWidth: tol() * 0.15 }}
+          />
         )}
         {snapped && <circle cx={snapped.x} cy={snapped.y} r={tol() * 0.5} className="snap" />}
         {tool === 'room' && roomPoly && roomPoly.length > 0 && (

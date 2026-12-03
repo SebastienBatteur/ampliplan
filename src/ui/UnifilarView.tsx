@@ -12,6 +12,8 @@ import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
 import { emptyCircuits, removeEmptyCircuits } from '../model/cleanup';
 import { ReorganizeDialog } from './ReorganizeDialog';
 import { realBoards } from '../plan/roomWiring';
+import { additive, currentIds, setSelection, toggleInSelection, useNodeGroup } from './nodeGroup';
+import type { Pt } from '../model/types';
 
 export function UnifilarView() {
   const project = useStore((s) => s.project);
@@ -32,6 +34,13 @@ export function UnifilarView() {
   const [reorg, setReorg] = useState(false);
   const hasBoard = useMemo(() => realBoards(project).length > 0, [project]);
   const inChain = (id?: string) => (id && chain.has(id) && id !== selectedId ? ' chain' : '');
+  // Sélection multiple (Ctrl, Cmd ou Maj + clic, cadre), partagée avec le tableau
+  const groupIds = useNodeGroup((g) => g.ids);
+  const groupSet = new Set(groupIds);
+  const isSel = (id?: string) => !!id && (id === selectedId || groupSet.has(id));
+  const pick = (e: React.MouseEvent, id: string) => (additive(e) ? toggleInSelection(id) : select(id));
+  /** Cadre de sélection (Ctrl ou Maj + glisser depuis une zone vide) ; `base` : sélection avant le cadre. */
+  const [frame, setFrame] = useState<{ a: Pt; b: Pt; base: string[] } | null>(null);
   const up = project.meta.unifilarDirection !== 'down';
 
   const layout = useMemo(() => layoutUnifilar(project.roots, labelFn, { up }), [project.roots, labelFn, up]);
@@ -81,14 +90,38 @@ export function UnifilarView() {
       {reorg && <ReorganizeDialog onClose={() => setReorg(false)} />}
       <svg
         ref={pz.svgRef}
-        className={'canvas unifilar' + (selectedId ? ' has-sel' : '') + (pz.panning ? ' panning' : '')}
+        className={'canvas unifilar' + (selectedId || groupIds.length ? ' has-sel' : '') + (pz.panning ? ' panning' : '')}
         viewBox={`${pz.vb.x} ${pz.vb.y} ${pz.vb.w} ${pz.vb.h}`}
-        onPointerDown={(e) => pz.onPointerDown(e, true)}
-        onPointerMove={pz.onPointerMove}
+        onPointerDown={(e) => {
+          if (e.button === 0 && additive(e) && !(e.target as Element).closest('.hit')) {
+            const p = pz.toSvg(e.clientX, e.clientY);
+            setFrame({ a: p, b: p, base: currentIds() });
+            (e.currentTarget as Element).setPointerCapture(e.pointerId);
+            return;
+          }
+          pz.onPointerDown(e, true);
+        }}
+        onPointerMove={(e) => {
+          if (frame) setFrame({ ...frame, b: pz.toSvg(e.clientX, e.clientY) });
+          else pz.onPointerMove(e);
+        }}
         onPointerUp={(e) => {
+          if (frame) {
+            const x0 = Math.min(frame.a.x, frame.b.x);
+            const x1 = Math.max(frame.a.x, frame.b.x);
+            const y0 = Math.min(frame.a.y, frame.b.y);
+            const y1 = Math.max(frame.a.y, frame.b.y);
+            const inside = [...layout.pos].filter(([, q]) => q.x >= x0 && q.x <= x1 && q.y >= y0 && q.y <= y1).map(([id]) => id);
+            if (inside.length) setSelection([...frame.base, ...inside]);
+            setFrame(null);
+            return;
+          }
           const moved = pz.onPointerUp();
           // Clic hors d'un élément : désélectionner (un clic sur un texte d'élément le resélectionne ensuite)
-          if (!moved && !(e.target as Element).closest('.hit')) select(null);
+          if (!moved && !(e.target as Element).closest('.hit')) {
+            select(null);
+            useNodeGroup.getState().clear();
+          }
         }}
       >
         <rect data-bg="1" x={pz.vb.x - 1e5} y={pz.vb.y - 1e5} width={2e5 + pz.vb.w} height={2e5 + pz.vb.h} className="canvas-bg" />
@@ -108,7 +141,7 @@ export function UnifilarView() {
               );
             case 'bus':
               return (
-                <g key={i} className={'hit' + (p.node.id === selectedId ? ' selected' : '') + inChain(p.node.id)} onClick={() => select(p.node.id)} onContextMenu={(e) => openAdd(e, p.node)}>
+                <g key={i} className={'hit' + (isSel(p.node.id) ? ' selected' : '') + inChain(p.node.id)} onClick={(e) => pick(e, p.node.id)} onContextMenu={(e) => openAdd(e, p.node)}>
                   <line x1={p.x1} y1={p.y} x2={p.x2} y2={p.y} className="bus" />
                   <rect x={p.x1} y={p.y - 6} width={p.x2 - p.x1} height={12} className="hitbox" />
                 </g>
@@ -121,8 +154,8 @@ export function UnifilarView() {
                   y={p.y}
                   fontSize={p.size ?? 10}
                   textAnchor={p.anchor ?? 'start'}
-                  className={(p.bold ? 'bold ' : '') + (p.muted ? 'muted ' : '') + (p.nodeId === selectedId ? 'sel-text' : '') + inChain(p.nodeId) + (p.bold ? cc(p.nodeId).className : '')}
-                  onClick={p.nodeId ? () => select(p.nodeId!) : undefined}
+                  className={(p.bold ? 'bold ' : '') + (p.muted ? 'muted ' : '') + (isSel(p.nodeId) ? 'sel-text' : '') + inChain(p.nodeId) + (p.bold ? cc(p.nodeId).className : '')}
+                  onClick={p.nodeId ? (e) => pick(e, p.nodeId!) : undefined}
                   style={p.nodeId ? { cursor: 'pointer', ...(p.bold ? cc(p.nodeId).style : {}) } : undefined}
                 >
                   {p.text}
@@ -136,10 +169,11 @@ export function UnifilarView() {
               return (
                 <g
                   key={i}
+                  data-node={p.node.id}
                   transform={`translate(${p.x},${p.y})`}
-                  className={'hit sym' + (p.node.id === selectedId ? ' selected' : '') + inChain(p.node.id) + cc(p.node.id).className}
+                  className={'hit sym' + (isSel(p.node.id) ? ' selected' : '') + inChain(p.node.id) + cc(p.node.id).className}
                   style={cc(p.node.id).style}
-                  onClick={() => select(p.node.id)}
+                  onClick={(e) => pick(e, p.node.id)}
                   onContextMenu={(e) => openAdd(e, p.node)}
                 >
                   <rect x={box.x} y={box.y} width={box.w} height={box.h} className="hitbox" />
@@ -150,6 +184,15 @@ export function UnifilarView() {
             }
           }
         })}
+        {frame && (
+          <rect
+            x={Math.min(frame.a.x, frame.b.x)}
+            y={Math.min(frame.a.y, frame.b.y)}
+            width={Math.abs(frame.b.x - frame.a.x)}
+            height={Math.abs(frame.b.y - frame.a.y)}
+            className="sel-frame"
+          />
+        )}
       </svg>
     </div>
   );

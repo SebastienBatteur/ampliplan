@@ -42,3 +42,16 @@ export function removeWithEmptyCircuit(project: Project, id: string): Project {
   }
   return pruneReferences(next);
 }
+
+/**
+ * Supprime plusieurs éléments en une fois (sélection multiple), chacun comme `removeWithEmptyCircuit`. L'origine de
+ * l'installation reste ; un élément déjà parti avec un autre (descendant, circuit vidé) est simplement ignoré.
+ */
+export function removeMany(project: Project, ids: string[]): Project {
+  let next = project;
+  for (const id of ids) {
+    const n = [...walk(next.roots), ...walk(next.loose)].find((x) => x.node.id === id)?.node;
+    if (n && n.kind !== 'origin') next = removeWithEmptyCircuit(next, id);
+  }
+  return next;
+}

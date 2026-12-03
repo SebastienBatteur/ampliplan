@@ -2,6 +2,18 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Sélection multiple : plan, unifilaire et tableau (2026-12-03)
+
+- Ctrl (Cmd) ou Maj + clic ajoute un élément à la sélection ou l'en retire ; Ctrl ou Maj + glisser depuis une zone vide
+  trace un cadre de sélection ; Échap ou un clic simple ailleurs désélectionne.
+- Plan : symboles, murs, ouvertures, textes, meubles et images (pas les pièces ni le fond de plan). Glisser un élément
+  sélectionné déplace tout le groupe (un mur raccordé garde son raccord, une porte suit son mur) ; pivoter de 90°
+  autour du centre du groupe, copier, couper, coller, retirer du plan ou supprimer, chaque fois en une étape
+  d'annulation (Suppr, Ctrl+C/X/V, clic droit, panneau « N éléments sélectionnés »).
+- Unifilaire et tableau : même sélection dans les deux vues ; le panneau des propriétés liste le groupe, avec
+  « Supprimer » (Suppr), « Retirer du tableau » et « Tout désélectionner ». Dans le tableau, glisser un appareil
+  sélectionné pose tout le groupe d'un bloc, dans son ordre, à l'emplacement visé (ou le rend à la réserve).
+
 ### Unifilaire : nettoyage et réorganisation des circuits, chute de tension (2026-12-03)
 
 - Réorganisation, retour d'usage : sans tableau posé sur le plan, chaque pièce recevait son circuit (10 → 31). Le

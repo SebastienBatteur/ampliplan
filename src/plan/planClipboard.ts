@@ -14,9 +14,12 @@ export type PlanClip =
   | { kind: 'node'; node: ElNode; parentId: string | null; symbols: PlanPage['symbols']; anchor: Pt }
   | { kind: 'item'; type: PlanItemType; item: unknown; anchor: Pt };
 
-let clip: PlanClip | null = null;
+/** Plusieurs éléments copiés ensemble (sélection multiple, src/plan/planGroup.ts), collés autour de `anchor`. */
+export type GroupClip = { kind: 'group'; parts: PlanClip[]; anchor: Pt };
+
+let clip: PlanClip | GroupClip | null = null;
 export const getPlanClip = () => clip;
-export const setPlanClip = (c: PlanClip | null) => {
+export const setPlanClip = (c: PlanClip | GroupClip | null) => {
   clip = c;
 };
 

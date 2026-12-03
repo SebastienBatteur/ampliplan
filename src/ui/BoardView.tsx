@@ -15,11 +15,14 @@ import {
   enclosures,
   layoutFromPhotoRows,
   moduleWidth,
+  groupOrder,
   placeDevice,
   placed,
+  placeGroup,
   unplaceDevice,
   type Placed,
 } from '../board/model';
+import { additive, currentIds, setSelection, toggleInSelection, useNodeGroup } from './nodeGroup';
 import { analyzeRow, boundaries, moduleStats, rowProfile, rowTransform } from '../board/photo';
 import { download, pickFile } from '../io/files';
 import { importErrorText } from '../io/limits';
@@ -143,7 +146,8 @@ export function DeviceFace({
   );
 }
 
-type Drag = { id: string; from: 'rail' | 'reserve'; offset: Pt; pos: Pt; moved: boolean };
+// group : appareil d'une sélection multiple, tout le groupe le suit
+type Drag = { id: string; from: 'rail' | 'reserve'; offset: Pt; pos: Pt; moved: boolean; group?: boolean };
 
 export function BoardView() {
   const project = useStore((s) => s.project);
@@ -158,6 +162,12 @@ export function BoardView() {
   // Téléphone à l'horizontale : réglages repliés au départ (la hauteur manque)
   const [toolsOpen, setToolsOpen] = useState(() => !matchesNow(SHORT_LANDSCAPE_QUERY));
   const [drag, setDrag] = useState<Drag | null>(null);
+  // Sélection multiple (Ctrl, Cmd ou Maj + clic, cadre), partagée avec l'unifilaire
+  const groupIds = useNodeGroup((g) => g.ids);
+  /** Cadre de sélection (Ctrl ou Maj + glisser depuis une zone vide) ; `base` : sélection avant le cadre. */
+  const [frame, setFrame] = useState<{ a: Pt; b: Pt; base: string[] } | null>(null);
+  /** Clic avec Ctrl ou Maj déjà traité à l'appui : le relâcher ne désélectionne pas. */
+  const skipClick = useRef(false);
   const [corners, setCorners] = useState<Pt[] | null>(null);
   const [detect, setDetect] = useState<Map<string, 'ok' | 'width' | 'unsure'> | null>(null);
   const [busy, setBusy] = useState(false);
@@ -273,6 +283,26 @@ export function BoardView() {
 
   // Position de la réserve (appareils non placés)
   const perReserveRow = Math.max(1, Math.floor((W - 2 * MARGIN) / (MOD * 2.5)));
+  const groupSet = new Set(groupIds);
+  /** Appareils de la sélection multiple dans ce tableau, dans leur ordre sur le rail. */
+  const groupHere = enc ? groupOrder(enc, layout, groupIds) : [];
+  const groupWidth = groupHere.reduce((w, id) => w + moduleWidth(enc.devices.find((d) => d.id === id)!, enc.board), 0);
+  const isSel = (id: string) => id === selectedId || groupSet.has(id);
+  /** Appui sur un appareil : Ctrl ou Maj l'ajoute à la sélection ; dans une sélection multiple, tout le groupe glisse. */
+  const pressDevice = (e: React.PointerEvent, id: string, from: Drag['from'], at: Pt) => {
+    e.stopPropagation();
+    (e.currentTarget as SVGElement).ownerSVGElement?.setPointerCapture(e.pointerId);
+    if (additive(e)) {
+      skipClick.current = true;
+      toggleInSelection(id);
+      return;
+    }
+    const group = groupHere.length > 1 && groupSet.has(id);
+    if (!group) select(id);
+    const p = pz.toSvg(e.clientX, e.clientY);
+    setDrag({ id, from, offset: { x: p.x - at.x, y: p.y - at.y }, pos: at, moved: false, group });
+    pz.armLongPress(e, () => setDrag(null)); // appui long : déplacer la vue plutôt que l'appareil
+  };
   const reservePos = (i: number): Pt => ({ x: MARGIN + (i % perReserveRow) * MOD * 2.5, y: reserveTop + 30 + Math.floor(i / perReserveRow) * (DEV_H + 20) });
 
   const slotAt = (p: Pt, width: number): { row: number; col: number } | null => {
@@ -656,7 +686,8 @@ export function BoardView() {
     select(node.id);
     setMsg(t('ai.createdSeries', { circuit: nameOf(up) }));
   };
-  const target = drag && dragged && drag.moved ? slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, moduleWidth(dragged, enc?.board)) : null;
+  const dragWidth = drag?.group ? groupWidth : dragged ? moduleWidth(dragged, enc?.board) : 1;
+  const target = drag && dragged && drag.moved ? slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, dragWidth) : null;
 
   return (
     <div className={'canvas-wrap stacked' + (corners ? ' calibrating' : '')}>
@@ -960,8 +991,20 @@ export function BoardView() {
         viewBox={`${pz.vb.x} ${pz.vb.y} ${pz.vb.w} ${pz.vb.h}`}
         // Les appareils arrêtent l'événement : ce qui arrive ici est le fond, le cadre, les rails ou la photo,
         // donc un glisser déplace toute la vue (un simple clic désélectionne ou place un point de calage).
-        onPointerDown={(e) => pz.onPointerDown(e, true)}
+        onPointerDown={(e) => {
+          if (e.button === 0 && additive(e) && !corners) {
+            const p = pz.toSvg(e.clientX, e.clientY);
+            setFrame({ a: p, b: p, base: currentIds() });
+            (e.currentTarget as Element).setPointerCapture(e.pointerId);
+            return;
+          }
+          pz.onPointerDown(e, true);
+        }}
         onPointerMove={(e) => {
+          if (frame) {
+            setFrame({ ...frame, b: pz.toSvg(e.clientX, e.clientY) });
+            return;
+          }
           if (pz.onPointerMove(e)) return; // la vue se déplace (glisser sur le fond ou appui long)
           if (drag) {
             const p = pz.toSvg(e.clientX, e.clientY);
@@ -969,7 +1012,40 @@ export function BoardView() {
           }
         }}
         onPointerUp={(e) => {
+          if (frame) {
+            // Appareils dont le centre est dans le cadre (rail et réserve)
+            const x0 = Math.min(frame.a.x, frame.b.x);
+            const x1 = Math.max(frame.a.x, frame.b.x);
+            const y0 = Math.min(frame.a.y, frame.b.y);
+            const y1 = Math.max(frame.a.y, frame.b.y);
+            const inside = (q: Pt) => q.x >= x0 && q.x <= x1 && q.y >= y0 && q.y <= y1;
+            const ids = [
+              ...devs.filter((d) => inside({ x: MARGIN + (d.col + d.width / 2) * MOD, y: rowTop(d.row) + DEV_H / 2 })).map((d) => d.node.id),
+              ...unplaced.filter((n, i) => inside({ x: reservePos(i).x + (moduleWidth(n, enc?.board) * MOD) / 2, y: reservePos(i).y + DEV_H / 2 })).map((n) => n.id),
+            ];
+            if (ids.length) setSelection([...frame.base, ...ids]);
+            setFrame(null);
+            skipClick.current = false;
+            return;
+          }
           if (pz.onPointerUp()) return;
+          if (skipClick.current) {
+            skipClick.current = false;
+            return;
+          }
+          if (drag?.group) {
+            if (drag.moved) {
+              // Sélection multiple : posée d'un bloc à l'emplacement visé, ou rendue à la réserve
+              const tgt = slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, groupWidth);
+              if (tgt) {
+                const next = placeGroup(enc, layout, groupHere, tgt.row, tgt.col, size.perRow);
+                if (next) save(next);
+                else setMsg(t('board.noRoom'));
+              } else if (drag.pos.y > reserveTop - 20) save(groupHere.reduce((l, id) => unplaceDevice(l, id), layout));
+            }
+            setDrag(null);
+            return;
+          }
           if (drag) {
             if (drag.moved && dragged) {
               const tgt = slotAt({ x: drag.pos.x + MOD / 2, y: drag.pos.y + DEV_H / 2 }, moduleWidth(dragged, enc?.board));
@@ -992,6 +1068,7 @@ export function BoardView() {
             return;
           }
           select(null); // clic hors d'un appareil : désélectionner
+          useNodeGroup.getState().clear();
         }}
       >
         <rect data-bg="1" x={pz.vb.x - 1e5} y={pz.vb.y - 1e5} width={2e5 + pz.vb.w} height={2e5 + pz.vb.h} className="canvas-bg" />
@@ -1041,7 +1118,7 @@ export function BoardView() {
         ))}
         {/* Appareils placés */}
         {devs.map((d) => {
-          const isDrag = drag?.id === d.node.id && drag.moved;
+          const isDrag = (drag?.id === d.node.id || (!!drag?.group && groupSet.has(d.node.id))) && !!drag?.moved;
           const x = MARGIN + d.col * MOD;
           const y = rowTop(d.row);
           return (
@@ -1050,25 +1127,21 @@ export function BoardView() {
                 {truncateFit(nameOf(d.node), d.width)}
               </text>
               <g
+                data-node={d.node.id}
                 transform={`translate(${x},${y})`}
                 // Avec une photo : appareils semi-transparents pour comparer à l'œil
                 opacity={isDrag ? 0.3 : layout.photo?.rows ? 0.55 : 1}
                 style={{ cursor: 'grab' }}
                 onPointerDown={(e) => {
                   if (e.button !== 0 || corners) return;
-                  e.stopPropagation();
-                  select(d.node.id);
-                  const p = pz.toSvg(e.clientX, e.clientY);
-                  setDrag({ id: d.node.id, from: 'rail', offset: { x: p.x - x, y: p.y - y }, pos: { x, y }, moved: false });
-                  (e.currentTarget.ownerSVGElement as SVGSVGElement).setPointerCapture(e.pointerId);
-                  pz.armLongPress(e, () => setDrag(null)); // appui long : déplacer la vue plutôt que l'appareil
+                  pressDevice(e, d.node.id, 'rail', { x, y });
                 }}
               >
                 <DeviceFace
                   n={d.node}
                   width={d.width}
                   ref_={numbering.get(d.node.id)}
-                  selected={d.node.id === selectedId}
+                  selected={isSel(d.node.id)}
                   chain={chain.has(d.node.id)}
                   check={checkOf(d.node.id)}
                   marks={labelFn.marks?.(d.node.id)}
@@ -1096,35 +1169,40 @@ export function BoardView() {
         </text>
         {unplaced.map((n, i) => {
           const p = reservePos(i);
-          const isDrag = drag?.id === n.id && drag.moved;
+          const isDrag = (drag?.id === n.id || (!!drag?.group && groupSet.has(n.id))) && !!drag?.moved;
           return (
             <g
               key={n.id}
+              data-node={n.id}
               transform={`translate(${p.x},${p.y})`}
               opacity={isDrag ? 0.3 : 1}
               style={{ cursor: 'grab' }}
               onPointerDown={(e) => {
                 if (e.button !== 0 || corners) return;
-                e.stopPropagation();
-                select(n.id);
-                const q = pz.toSvg(e.clientX, e.clientY);
-                setDrag({ id: n.id, from: 'reserve', offset: { x: q.x - p.x, y: q.y - p.y }, pos: p, moved: false });
-                (e.currentTarget.ownerSVGElement as SVGSVGElement).setPointerCapture(e.pointerId);
-                pz.armLongPress(e, () => setDrag(null));
+                pressDevice(e, n.id, 'reserve', p);
               }}
             >
-              <DeviceFace n={n} width={moduleWidth(n, enc?.board)} ref_={numbering.get(n.id)} selected={n.id === selectedId} chain={chain.has(n.id)} marks={labelFn.marks?.(n.id)} />
+              <DeviceFace n={n} width={moduleWidth(n, enc?.board)} ref_={numbering.get(n.id)} selected={isSel(n.id)} chain={chain.has(n.id)} marks={labelFn.marks?.(n.id)} />
             </g>
           );
         })}
         {/* Glisser : appareil sous le pointeur et emplacement visé */}
         {drag?.moved && dragged && (
           <>
-            {target && <rect x={MARGIN + target.col * MOD} y={rowTop(target.row)} width={moduleWidth(dragged, enc?.board) * MOD} height={DEV_H} className="drop-target" />}
+            {target && <rect x={MARGIN + target.col * MOD} y={rowTop(target.row)} width={dragWidth * MOD} height={DEV_H} className="drop-target" />}
             <g transform={`translate(${drag.pos.x},${drag.pos.y})`} opacity={0.85} style={{ pointerEvents: 'none' }}>
               <DeviceFace n={dragged} width={moduleWidth(dragged, enc?.board)} ref_={numbering.get(dragged.id)} selected />
             </g>
           </>
+        )}
+        {frame && (
+          <rect
+            x={Math.min(frame.a.x, frame.b.x)}
+            y={Math.min(frame.a.y, frame.b.y)}
+            width={Math.abs(frame.b.x - frame.a.x)}
+            height={Math.abs(frame.b.y - frame.a.y)}
+            className="sel-frame"
+          />
         )}
         {/* Calage : la photo passe au premier plan (le dessin du tableau reste estompé derrière) pour cliquer ses repères */}
         {corners && layout.photo && (

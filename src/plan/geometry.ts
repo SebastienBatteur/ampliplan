@@ -180,7 +180,7 @@ const same = (p: Pt, q: Pt) => dist(p, q) <= 1;
  * Après une modification des murs : chaque ouverture garde sa position relative (centre à la même fraction
  * de son mur) et sa largeur, et suit la nouvelle direction du mur.
  */
-function reattachOpenings(before: PlanPage, after: PlanPage): PlanPage {
+export function reattachOpenings(before: PlanPage, after: PlanPage): PlanPage {
   return {
     ...after,
     openings: before.openings.map((o) => {
