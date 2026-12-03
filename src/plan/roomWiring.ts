@@ -186,13 +186,22 @@ export function proposeWiring(project: Project, boardId: string | null, items: W
   const out: Record<string, Target> = {};
   const infos = items.map(itemInfo);
   const circuits = boardId ? boardCircuits(project, boardId) : [];
-  // Même nom de pièce ; pour un local humide, il faut en plus que les points posés du circuit soient dans son contour
-  // (deux salles de bain nommées « SDB » ne partagent pas un circuit par erreur)
+  // Même nom de pièce ; pour un local humide, il faut en plus que tous les points posés du circuit, sur toutes les
+  // pages, soient dans son contour (deux salles de bain nommées « SDB » ne partagent pas un circuit par erreur).
+  // L'éclairage n'est pas concerné : un circuit d'éclairage dessert couramment plusieurs pièces.
   const placedInside = (c: CircuitInfo) => {
-    if (!room.page || !room.polygon || room.polygon.length < 3) return false;
+    const here = room.page;
+    const poly = room.polygon;
+    if (!here || !poly || poly.length < 3) return false;
     const ids = new Set(c.loadIds);
-    const syms = room.page.symbols.filter((x) => ids.has(x.nodeId));
-    return syms.length > 0 && syms.every((x) => pointInPolygon(x.pos, room.polygon!));
+    let inside = 0;
+    for (const pg of project.plan.pages) {
+      const syms = (pg.id === here.id ? here : pg).symbols.filter((x) => ids.has(x.nodeId));
+      if (!syms.length) continue;
+      if (pg.id !== here.id || !syms.every((x) => pointInPolygon(x.pos, poly))) return false;
+      inside += syms.length;
+    }
+    return inside > 0;
   };
   const ownRoom = (c: CircuitInfo) => c.rooms.length > 0 && c.rooms.every((r) => same(r, room.name)) && (!room.wet || placedInside(c));
   for (const i of infos) out[i.key] = room.existing || i.category === 'none' || !boardId ? 'loose' : 'new';

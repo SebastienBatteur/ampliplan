@@ -209,6 +209,13 @@ describe('raccordement : points relevés à la revue', () => {
     const page2: PlanPage = { ...page, symbols: [...page.symbols, { id: 's-x', nodeId: sock.id, pos: { x: 2000, y: 1500 }, rotation: 0 } as PlanPage['symbols'][number]] };
     const tg2 = proposeWiring(project, mainBoard(project).id, items, { name: 'SDB', wet: true, page: page2, polygon: poly });
     expect(Object.values(tg2)).toContain(`c:${other.id}`);
+    // Un autre point du même circuit posé sur une autre page (autre « SDB ») : plus repris
+    const sock2 = sockets(1, 'SDB')[0];
+    other.children[0].children.push(sock2);
+    const page3: PlanPage = { ...page, id: 'etage', symbols: [{ id: 's-y', nodeId: sock2.id, pos: { x: 2000, y: 1500 }, rotation: 0 } as PlanPage['symbols'][number]] };
+    const two: Project = { ...project, plan: { ...project.plan, pages: [page2, page3] } };
+    const tg3 = proposeWiring(two, mainBoard(two).id, items, { name: 'SDB', wet: true, page: page2, polygon: poly });
+    expect(Object.values(tg3)).not.toContain(`c:${other.id}`);
   });
 
   it('élément placé sur un circuit dédié existant : avertissement', () => {
