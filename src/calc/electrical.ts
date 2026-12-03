@@ -61,6 +61,11 @@ export const MAGNETIC: Record<string, number> = { B: 5, C: 10, D: 20 };
 /** Limites usuelles de chute de tension depuis l'origine (IEC 60364-5-52, annexe G) : éclairage / autres usages. */
 export const VDROP_LIMIT = { lighting: 3, other: 5 };
 
+/** Chute de tension conservative d'un circuit monophasé 230 V (%), au calibre de la protection : 2·ρ·L·I / (S·U). */
+export function conservativeDropPct(lengthM: number, section: number, rated: number, rho = RHO_CU): number {
+  return (100 * 2 * rho * lengthM * rated) / (section * 230);
+}
+
 /** Hypothèses retenues pour un résultat (clés traduites par `calc.assumption.<clé>`). */
 export type CalcAssumption =
   | 'copperAssumed' // au moins un câble sans matière : cuivre supposé

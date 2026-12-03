@@ -56,6 +56,32 @@ const MARGIN = 1.1;
 const manhattan = (a: Pt, b: Pt) => Math.abs(a.x - b.x) + Math.abs(a.y - b.y);
 const polyline = (pts: Pt[]) => pts.slice(1).reduce((s, p, i) => s + Math.hypot(p.x - pts[i].x, p.y - pts[i].y), 0);
 
+/** Point posé sur le plan : page et position (mm). */
+export interface PlacedAt {
+  page: number;
+  pos: Pt;
+}
+
+/** Distance de pose entre deux points (angles droits ; changement d'étage compté), en mm. */
+export function runMm(a: PlacedAt, b: PlacedAt): number {
+  return (a.page === b.page ? 0 : FLOOR * Math.abs(a.page - b.page)) + manhattan(a.pos, b.pos);
+}
+
+/**
+ * Longueur estimée (m) d'un câble qui part du tableau `start` (absent : du premier point) et dessert ces points dans cet
+ * ordre : même règle que l'estimation d'après le plan, sans les tracés dessinés.
+ */
+export function runLengthM(start: PlacedAt | undefined, pts: { node: ElNode; at: PlacedAt }[]): number {
+  if (!pts.length) return 0;
+  let mm = start ? BOARD_RISE : 0;
+  let cur = start ?? pts[0].at;
+  for (const p of pts) {
+    mm += runMm(cur, p.at) + vertical(p.node);
+    cur = p.at;
+  }
+  return Math.max(1, Math.ceil((mm * MARGIN) / 1000));
+}
+
 export interface LengthEstimate {
   project: Project;
   /** Câbles dont la longueur a été (ré)estimée. */

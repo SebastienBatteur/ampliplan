@@ -57,7 +57,7 @@ export type Target = 'loose' | 'new' | `c:${string}`;
 
 const n = (v: unknown) => (typeof v === 'number' ? v : typeof v === 'string' && v.trim() !== '' && Number.isFinite(Number(v)) ? Number(v) : undefined);
 const all = (xs: ElNode[]): ElNode[] => xs.flatMap((x) => [x, ...all(x.children)]);
-const under30 = (chain: ElNode[]) => chain.some((a) => isRcd(a) && (n(a.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value);
+export const under30 = (chain: ElNode[]) => chain.some((a) => isRcd(a) && (n(a.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value);
 
 /** Circuit de prises fictif : pour compter les points d'un élément comme le contrôle. */
 const pointsOf = (nodes: ElNode[]) => {
@@ -127,7 +127,7 @@ interface Rcd30 {
   inBoard: boolean;
 }
 
-interface Scope {
+export interface Scope {
   circuits: { node: ElNode; chain: ElNode[] }[];
   rcds: Rcd30[];
 }
@@ -137,7 +137,7 @@ interface Scope {
  * un circuit d'un sous-tableau alimenté sous un 30 mA est protégé par lui. Un disjoncteur différentiel (protection d'un
  * seul circuit) ne reçoit jamais de nouveau circuit.
  */
-function scopeOf(project: Project, board: ElNode): Scope {
+export function scopeOf(project: Project, board: ElNode): Scope {
   const circuits: Scope['circuits'] = [];
   const upstream = ancestors(project.roots, board.id);
   const countOf = (x: ElNode) => all(x.children).filter(isCircuit).length;
@@ -196,7 +196,7 @@ const dropOk = (project: Project, circuitId: string, nodes: ElNode[]) => {
 };
 
 /** Disjoncteurs vides du tableau (sans entrer dans un sous-tableau), avec leur chaîne depuis l'origine. */
-function emptyOf(project: Project, board: ElNode): { node: ElNode; chain: ElNode[] }[] {
+export function emptyOf(project: Project, board: ElNode): { node: ElNode; chain: ElNode[] }[] {
   const reals = new Set(realBoards(project).map((b) => b.id));
   return emptyCircuits(project)
     .map((node) => ({ node, chain: [...ancestors(project.roots, node.id), node] }))
@@ -330,7 +330,7 @@ export interface WirePlan {
 }
 
 /** Calibre maximal du disjoncteur pour une section (tableau 4.11). */
-const breakerFor = (section: number) => TABLE_4_11.value.find((r) => r[0] === section)?.[2];
+export const breakerFor = (section: number) => TABLE_4_11.value.find((r) => r[0] === section)?.[2];
 
 export function planWiring(project: Project, boardId: string | null, items: WireItem[], targets: Record<string, Target>, room: RoomCtx, t: T): WirePlan {
   const board = boardId ? realBoards(project).find((b) => b.id === boardId) : undefined;
@@ -410,39 +410,10 @@ export function planWiring(project: Project, boardId: string | null, items: Wire
       return false;
     });
   }
-  // 30 mA : différentiels de répartition existants tant qu'eux et ceux qui les contiennent protègent moins de 8 circuits,
-  // puis nouveaux différentiels. Un circuit ajouté compte pour chaque 30 mA en amont.
   if (board) {
-    const LIM = CIRCUITS_PER_RCD30_MAX.value;
-    const rcds = scopeOf(project, board).rcds.map((r) => ({ ...r }));
-    const byRcd = new Map(rcds.map((r) => [r.node.id, r]));
-    const upstream = rcds.filter((r) => !r.inBoard);
-    const bump = (ids: string[]) => ids.forEach((id) => byRcd.get(id) && byRcd.get(id)!.count++);
-    const fresh: number[] = [];
-    for (const c of plan.newCircuits) {
-      if (!c.needs30) {
-        bump(upstream.map((u) => u.node.id));
-        continue;
-      }
-      const r = rcds.find((x) => x.inBoard && x.count < LIM && x.enclosing.every((id) => (byRcd.get(id)?.count ?? 0) < LIM));
-      if (r) {
-        bump([r.node.id, ...r.enclosing]);
-        c.parent = { rcd: r.node.id };
-        continue;
-      }
-      bump(upstream.map((u) => u.node.id));
-      let k = fresh.findIndex((cnt) => cnt < CIRCUITS_PER_RCD30_MAX.value);
-      if (k < 0) {
-        fresh.push(0);
-        k = fresh.length - 1;
-      }
-      fresh[k]++;
-      c.parent = { newRcd: k };
-    }
-    plan.newRcds = fresh.length;
-    if (fresh.length) plan.warnings.push({ code: 'newRcd', count: fresh.length });
-    // 30 mA en amont du tableau déjà plein : un nouveau différentiel dans le tableau n'y change rien
-    for (const u of upstream) if (u.count > LIM) plan.warnings.push({ code: 'rcd30Max', rcd: u.node.id, count: u.count });
+    const placed = placeNewCircuits(project, board, plan.newCircuits, reusedLoads.map((l) => l.id));
+    plan.newRcds = placed.newRcds;
+    plan.warnings.push(...placed.warnings);
   }
   for (const [id, a] of added) {
     const c = byId.get(id)!;
@@ -474,6 +445,46 @@ export function planWiring(project: Project, boardId: string | null, items: Wire
   }
   if (loose) plan.warnings.push({ code: 'loose', count: loose });
   return plan;
+}
+
+/**
+ * Place de nouveaux circuits dans le tableau (modifie `parent`) : différentiels 30 mA de répartition existants tant
+ * qu'eux et ceux qui les contiennent protègent moins de 8 circuits (4.2.4.3 b), puis nouveaux différentiels. Un circuit
+ * ajouté compte pour chaque 30 mA en amont ; `reused` : disjoncteurs vides qui redeviennent des circuits.
+ */
+export function placeNewCircuits(project: Project, board: ElNode, circuits: NewCircuit[], reused: string[] = []): { newRcds: number; warnings: WireWarning[] } {
+  const warnings: WireWarning[] = [];
+  const LIM = CIRCUITS_PER_RCD30_MAX.value;
+  const rcds = scopeOf(project, board).rcds.map((r) => ({ ...r }));
+  const byRcd = new Map(rcds.map((r) => [r.node.id, r]));
+  const upstream = rcds.filter((r) => !r.inBoard);
+  const bump = (ids: string[]) => ids.forEach((id) => byRcd.get(id) && byRcd.get(id)!.count++);
+  for (const id of reused) bump(ancestors(project.roots, id).map((a) => a.id));
+  const fresh: number[] = [];
+  for (const c of circuits) {
+    if (!c.needs30) {
+      bump(upstream.map((u) => u.node.id));
+      continue;
+    }
+    const r = rcds.find((x) => x.inBoard && x.count < LIM && x.enclosing.every((id) => (byRcd.get(id)?.count ?? 0) < LIM));
+    if (r) {
+      bump([r.node.id, ...r.enclosing]);
+      c.parent = { rcd: r.node.id };
+      continue;
+    }
+    bump(upstream.map((u) => u.node.id));
+    let k = fresh.findIndex((cnt) => cnt < LIM);
+    if (k < 0) {
+      fresh.push(0);
+      k = fresh.length - 1;
+    }
+    fresh[k]++;
+    c.parent = { newRcd: k };
+  }
+  if (fresh.length) warnings.push({ code: 'newRcd', count: fresh.length });
+  // 30 mA en amont du tableau déjà plein : un nouveau différentiel dans le tableau n'y change rien
+  for (const u of upstream) if (u.count > LIM) warnings.push({ code: 'rcd30Max', rcd: u.node.id, count: u.count });
+  return { newRcds: fresh.length, warnings };
 }
 
 /** Applique le plan : nouveaux différentiels et circuits créés, éléments déplacés de « non raccordés » vers leur circuit. */
