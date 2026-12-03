@@ -13,7 +13,7 @@ import { createNode, uid } from '../model/tree';
 import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, RoomType } from '../model/types';
 import { FURNITURE, type FurnitureKind } from './furniture';
 import { orientSymbols } from './geometry';
-import { centroid, clockwise, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
+import { clockwise, interiorPoint, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
 
 export type { RoomType } from '../model/types';
 
@@ -186,9 +186,8 @@ class Shape {
   constructor(poly: Pt[]) {
     this.poly = clockwise(poly);
     this.n = this.poly.length;
-    const c = centroid(this.poly);
-    // Pièce en L : le centre de gravité peut tomber dehors
-    this.center = this.contains(c, 300) ? c : this.clampIn(c, 600);
+    // Pièce en L ou en U : le centre de gravité peut tomber dehors
+    this.center = interiorPoint(this.poly);
   }
   edge(i: number) {
     const a = this.poly[((i % this.n) + this.n) % this.n];
@@ -216,12 +215,18 @@ class Shape {
   /** Point ramené dans la pièce, à au moins `m` du contour. */
   clampIn(p: Pt, m: number): Pt {
     let q = p;
-    for (let k = 0; k < 4 && !this.contains(q, m); k++) {
+    for (let k = 0; k < 6 && !this.contains(q, m); k++) {
       const e = nearestEdge(q, this.poly);
       const nIn = this.edge(e.index).nIn;
       q = { x: e.q.x + nIn.x * m, y: e.q.y + nIn.y * m };
     }
-    return q;
+    if (this.contains(q, m)) return q;
+    // Coin rentrant ou pièce trop étroite pour la marge : point du segment vers le point intérieur, sinon ce point
+    for (let f = 0.1; f < 1; f += 0.1) {
+      const r = { x: q.x + (this.center.x - q.x) * f, y: q.y + (this.center.y - q.y) * f };
+      if (this.contains(r, m)) return r;
+    }
+    return this.center;
   }
   /** Côté le plus proche d'un point. */
   sideOf(p: Pt) {
@@ -298,11 +303,16 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
   const out: Furniture[] = [];
   const L = sh.len(main);
   const depth = sh.depth(main);
-  const put = (k: FurnitureKind, s: number, f: number, extra = 0) => {
+  // Meuble gardé seulement si toute son emprise est dans la pièce (pièce en L, côté court…)
+  const add = (k: FurnitureKind, c: Pt, angle: number) => {
     const { w, h } = FURNITURE[k];
-    const p = sh.onSide(s, f, h / 2 + 20 + extra);
-    out.push({ id: uid(), kind: k, center: { x: Math.round(p.x), y: Math.round(p.y) }, w, h, angle: sh.backAngle(s) });
+    const r = (angle * Math.PI) / 180;
+    const u = { x: Math.cos(r), y: Math.sin(r) };
+    const v = { x: -u.y, y: u.x };
+    const corners = [-1, 1].flatMap((a) => [-1, 1].map((b) => ({ x: c.x + (u.x * a * w + v.x * b * h) / 2, y: c.y + (u.y * a * w + v.y * b * h) / 2 })));
+    if (corners.every((q) => sh.inside(q, 1))) out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w, h, angle });
   };
+  const put = (k: FurnitureKind, s: number, f: number, extra = 0) => add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
   const fits = (k: FurnitureKind, s: number) => FURNITURE[k].w + 200 <= sh.len(s) && FURNITURE[k].h + 400 <= sh.depth(s);
   if (type === 'kitchen' || type === 'bathroom' || type === 'laundry') {
     // Rangée contre le mur principal, depuis un angle
@@ -326,10 +336,7 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
       continue;
     }
     if (k === 'diningTable') {
-      if (FURNITURE[k].w + 1200 <= L && FURNITURE[k].h + 1200 <= depth) {
-        const c = sh.center;
-        out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w: FURNITURE[k].w, h: FURNITURE[k].h, angle: sh.alongAngle(main) });
-      }
+      if (FURNITURE[k].w + 1200 <= L && FURNITURE[k].h + 1200 <= depth) add(k, sh.center, sh.alongAngle(main));
       continue;
     }
     if (k === 'wardrobe') {
@@ -438,30 +445,39 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
 
   // Prises le long des murs : on fait le tour de la pièce depuis la porte, positions régulières
   const wallQueue: Pt[] = [];
-  const wallSlot = (n: number): Pt => {
-    if (!wallQueue.length) {
-      const per = Array.from({ length: sh.n }, (_, i) => sh.len(i));
-      const total = per.reduce((a, c) => a + c, 0);
-      const start = doorSide ?? 0;
-      const steps = Math.max(8, n * 3);
-      for (let i = 0; i < steps; i++) {
-        let d = ((i + 0.5) / steps) * total;
-        for (let k = 0; k < sh.n; k++) {
-          const s = (start + k) % sh.n;
-          const len = per[s];
-          if (d <= len) {
-            wallQueue.push(sh.clampIn(sh.onSide(s, d / len, 120), 120));
-            break;
-          }
-          d -= len;
+  let steps = 0;
+  const fillWall = (count: number) => {
+    wallQueue.length = 0;
+    const per = Array.from({ length: sh.n }, (_, i) => sh.len(i));
+    const total = per.reduce((a, c) => a + c, 0);
+    const start = doorSide ?? 0;
+    for (let i = 0; i < count; i++) {
+      let d = ((i + 0.5) / count) * total;
+      for (let k = 0; k < sh.n; k++) {
+        const s = (start + k) % sh.n;
+        const len = per[s];
+        if (d <= len) {
+          wallQueue.push(sh.clampIn(sh.onSide(s, d / len, 120), 120));
+          break;
         }
+        d -= len;
       }
-      // Ordre : un sur trois d'abord pour bien répartir, puis le reste
-      const spread = [...wallQueue.filter((_, i) => i % 3 === 1), ...wallQueue.filter((_, i) => i % 3 !== 1)];
-      wallQueue.splice(0, wallQueue.length, ...spread);
     }
-    const i = wallQueue.findIndex((p) => free(p) && avoidDoors(p));
-    return i >= 0 ? wallQueue.splice(i, 1)[0] : sh.clampIn({ x: center.x + taken.length * 100, y: center.y }, 120);
+    // Ordre : un sur trois d'abord pour bien répartir, puis le reste
+    const spread = [...wallQueue.filter((_, i) => i % 3 === 1), ...wallQueue.filter((_, i) => i % 3 !== 1)];
+    wallQueue.splice(0, wallQueue.length, ...spread);
+  };
+  const wallSlot = (n: number): Pt => {
+    if (!steps) fillWall((steps = Math.max(8, n * 3)));
+    let i = wallQueue.findIndex((p) => free(p) && avoidDoors(p));
+    // Plus de place libre : positions plus serrées le long des murs, puis à côté d'une porte, puis dans la pièce
+    while (i < 0 && steps < 512) {
+      fillWall((steps *= 2));
+      i = wallQueue.findIndex((p) => free(p) && avoidDoors(p));
+    }
+    if (i < 0) i = wallQueue.findIndex(free);
+    if (i >= 0) return wallQueue.splice(i, 1)[0];
+    return sh.clampIn({ x: center.x + taken.length * 100, y: center.y }, 120);
   };
 
   const bed = find('bedDouble', 'bedSingle');

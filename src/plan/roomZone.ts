@@ -271,6 +271,37 @@ export function centroid(poly: Pt[]): Pt {
   return { x: cx / (6 * a), y: cy / (6 * a) };
 }
 
+/**
+ * Point sûrement dans la pièce : le centre de gravité s'il y est à bonne distance du contour, sinon le point d'une
+ * grille le plus éloigné du contour (pièce en L ou en U, dont le centre de gravité peut tomber dehors).
+ */
+export function interiorPoint(poly: Pt[]): Pt {
+  const c = centroid(poly);
+  if (poly.length < 3) return c;
+  const xs = poly.map((q) => q.x);
+  const ys = poly.map((q) => q.y);
+  const x0 = Math.min(...xs);
+  const y0 = Math.min(...ys);
+  const w = Math.max(...xs) - x0;
+  const h = Math.max(...ys) - y0;
+  const room = (q: Pt) => (pointInPolygon(q, poly) ? nearestEdge(q, poly).d : -1);
+  const dc = room(c);
+  const N = 24;
+  let best = c;
+  let bd = dc;
+  for (let i = 0; i < N; i++)
+    for (let j = 0; j < N; j++) {
+      const q = { x: x0 + (w * (i + 0.5)) / N, y: y0 + (h * (j + 0.5)) / N };
+      const d = room(q);
+      if (d > bd) {
+        best = q;
+        bd = d;
+      }
+    }
+  // Le centre de gravité est gardé s'il est à au moins la moitié de la meilleure distance trouvée
+  return dc > 0 && dc >= bd / 2 ? c : best;
+}
+
 export function perimeter(poly: Pt[]): number {
   let s = 0;
   for (let i = 0; i < poly.length; i++) s += Math.hypot(poly[(i + 1) % poly.length].x - poly[i].x, poly[(i + 1) % poly.length].y - poly[i].y);

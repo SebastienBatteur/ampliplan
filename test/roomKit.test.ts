@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { emptyProject } from '../src/model/tree';
 import type { ElNode, PlanPage, Project } from '../src/model/types';
 import { equipRoom, equipRoomShape, kitFor, kitForRoom, pointsInRoom, roomBounds, roomTypeOf } from '../src/plan/roomKit';
-import { detectRoom, pointInPolygon, rectPolygon } from '../src/plan/roomZone';
+import { centroid, detectRoom, interiorPoint, nearestEdge, pointInPolygon, rectPolygon } from '../src/plan/roomZone';
 
 /** Pièce de 4 × 3 m (murs de 200 mm), porte en bas à gauche, nom au centre. */
 function room(name: string): Project {
@@ -161,5 +161,52 @@ describe('équiper la pièce', () => {
     expect(all(r.project.loose).every((n) => n.props.wetRoom === 'yes')).toBe(true);
     const sdb = equipRoomShape(p, 0, { name: 'SDB', type: 'bathroom', polygon: poly, wetRoom: 'no' });
     expect(all(sdb.project.loose).some((n) => n.props.wetRoom === 'yes')).toBe(false);
+  });
+});
+
+describe('géométrie de l’équipement : pièces irrégulières', () => {
+  // Pièce en U : le centre de gravité tombe dans l'encoche, hors de la pièce
+  const U = [{ x: 0, y: 0 }, { x: 6000, y: 0 }, { x: 6000, y: 5000 }, { x: 4500, y: 5000 }, { x: 4500, y: 1500 }, { x: 1500, y: 1500 }, { x: 1500, y: 5000 }, { x: 0, y: 5000 }];
+  const furnCorners = (f: { center: { x: number; y: number }; w: number; h: number; angle: number }) => {
+    const r = (f.angle * Math.PI) / 180;
+    const u = { x: Math.cos(r), y: Math.sin(r) };
+    const v = { x: -u.y, y: u.x };
+    return [-1, 1].flatMap((a) => [-1, 1].map((b) => ({ x: f.center.x + (u.x * a * f.w + v.x * b * f.h) / 2, y: f.center.y + (u.y * a * f.w + v.y * b * f.h) / 2 })));
+  };
+  const inOrOn = (q: { x: number; y: number }, poly: { x: number; y: number }[]) => pointInPolygon(q, poly) || nearestEdge(q, poly).d <= 1;
+
+  it('point intérieur : centre de gravité s’il est dans la pièce, sinon un point bien dedans', () => {
+    expect(pointInPolygon(centroid(U), U)).toBe(false);
+    const q = interiorPoint(U);
+    expect(pointInPolygon(q, U)).toBe(true);
+    expect(nearestEdge(q, U).d).toBeGreaterThan(500);
+    const r = rectPolygon({ x0: 0, y0: 0, x1: 4000, y1: 3000 });
+    expect(interiorPoint(r)).toEqual(centroid(r));
+  });
+
+  it('pièce en U : points dans le contour, meubles entièrement dedans', () => {
+    const p = emptyProject();
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };
+    for (const type of ['living', 'bedroom', 'kitchen', 'dining'] as const) {
+      const r = equipRoomShape(proj, 0, { name: 'U', type, polygon: U }, { furniture: true });
+      const pg = r.project.plan.pages[0];
+      for (const s of pg.symbols) expect(pointInPolygon(s.pos, U), type + JSON.stringify(s.pos)).toBe(true);
+      for (const f of pg.furniture ?? []) for (const c of furnCorners(f)) expect(inOrOn(c, U), type + ' ' + f.kind).toBe(true);
+    }
+  });
+
+  it('beaucoup de prises dans une petite pièce : toutes dans la pièce, prises sans doublon', () => {
+    const p = emptyProject();
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };
+    const small = rectPolygon({ x0: 0, y0: 0, x1: 2000, y1: 1500 });
+    let cur = proj;
+    for (let k = 0; k < 3; k++) cur = equipRoomShape(cur, 0, { name: 'Bureau', type: 'living', polygon: small }).project;
+    const syms = cur.plan.pages[0].symbols;
+    for (const s of syms) expect(pointInPolygon(s.pos, small)).toBe(true);
+    // Les prises le long des murs ne se superposent jamais (une place libre est cherchée plus serrée, puis ailleurs)
+    const socketIds = new Set(all(cur.loose).filter((n) => n.kind === 'socket').map((n) => n.id));
+    const pos = syms.filter((s) => socketIds.has(s.nodeId)).map((s) => s.pos.x + ',' + s.pos.y);
+    expect(pos.length).toBe(12);
+    expect(new Set(pos).size).toBe(pos.length);
   });
 });
