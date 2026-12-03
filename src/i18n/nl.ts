@@ -834,6 +834,7 @@ export const nl: Partial<Dict> = {
   'plan.addTitle': "Hier een element uit het eendraadsschema toevoegen",
   'plan.addKind': "Element",
   'plan.addWhere': "Plaats in het eendraadsschema",
+  'plan.addAuto': "Automatisch: {place}",
   'plan.addNewCircuit': "＋ Nieuwe stroombaan in {board}",
   'plan.addConfirm': "Toevoegen",
   'plan.hint.element': "Klik op het plan om te plaatsen: {name}. Daarna kiest u waar het in het eendraadsschema aangesloten wordt. (Rechtsklik op het plan: hetzelfde, voor elk element.)",

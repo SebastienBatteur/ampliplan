@@ -833,6 +833,7 @@ export const fr = {
   'plan.addTitle': "Ajouter un élément de l'unifilaire ici",
   'plan.addKind': "Élément",
   'plan.addWhere': "Emplacement dans l'unifilaire",
+  'plan.addAuto': "Automatique : {place}",
   'plan.addNewCircuit': "＋ Nouveau circuit dans {board}",
   'plan.addConfirm': "Ajouter",
   'plan.hint.element': "Cliquez sur le plan pour placer : {name}. Vous choisirez ensuite où il se branche dans l'unifilaire. (Clic droit sur le plan : même chose, pour n'importe quel élément.)",

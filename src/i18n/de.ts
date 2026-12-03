@@ -885,6 +885,7 @@ export const de: Partial<Dict> = {
   "plan.addTitle": "Hier ein Element des Einstrich-Schemas hinzufügen",
   "plan.addKind": "Element",
   "plan.addWhere": "Platz im Einstrich-Schema",
+  "plan.addAuto": "Automatisch: {place}",
   "plan.addNewCircuit": "＋ Neuer Stromkreis in {board}",
   "plan.addConfirm": "Hinzufügen",
   "plan.hint.element": "Klicken Sie in den Plan, um zu platzieren: {name}. Anschließend wählen Sie, wo es im Einstrich-Schema angeschlossen wird. (Rechtsklick auf den Plan: dasselbe, für jedes beliebige Element.)",

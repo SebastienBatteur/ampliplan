@@ -834,6 +834,7 @@ export const en: Partial<Dict> = {
   'plan.addTitle': "Add a single-line diagram element here",
   'plan.addKind': "Element",
   'plan.addWhere': "Position in the single-line diagram",
+  'plan.addAuto': "Automatic: {place}",
   'plan.addNewCircuit': "＋ New circuit in {board}",
   'plan.addConfirm': "Add",
   'plan.hint.element': "Click on the plan to place: {name}. You will then choose where it connects in the single-line diagram. (Right-click on the plan: same thing, for any element.)",

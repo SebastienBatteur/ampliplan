@@ -7,10 +7,13 @@ import { isSurveyPart } from '../rules';
 import { orientSymbols } from '../plan/geometry';
 import { isWallMounted } from '../unifilar/symbols';
 import { FAMILIES, PLACEABLE } from './families';
+import { autoPlace } from '../plan/autoPlace';
 import type { ElNode, NodeKind, PlanPage, Pt } from '../model/types';
 
 /** Valeur « nouveau circuit sous ce tableau » dans la liste des emplacements. */
 const NEW_CIRCUIT = '__circuit:';
+/** Valeur « Automatique » : circuit de l'élément de même sorte le plus proche, à côté de lui. */
+const AUTO = '__auto';
 
 /**
  * Ajout depuis le plan (clic droit, ou outil « Élément » de la palette) : on choisit l'élément et sa place
@@ -49,6 +52,8 @@ export function PlanAddDialog({
     (f) => f.kinds.length,
   );
 
+  const auto = (k: NodeKind) => autoPlace(project, page, k, pos, new Set(parentsFor(k).map((n) => n.id)));
+
   /** Emplacement proposé : là où est branché l'élément le plus proche sur le plan, sinon l'élément sélectionné. */
   const guessParent = (k: NodeKind): string => {
     const allowed = new Set(parentsFor(k).map((n) => n.id));
@@ -66,7 +71,8 @@ export function PlanAddDialog({
   };
 
   const [kind, setKind] = useState<NodeKind>(initialKind && PLACEABLE.has(initialKind) ? initialKind : 'socket');
-  const [parent, setParent] = useState<string>(() => guessParent(initialKind && PLACEABLE.has(initialKind) ? initialKind : 'socket'));
+  const firstParent = (k: NodeKind) => (auto(k) ? AUTO : guessParent(k));
+  const [parent, setParent] = useState<string>(() => firstParent(initialKind && PLACEABLE.has(initialKind) ? initialKind : 'socket'));
 
   useEffect(() => {
     const close = (e: Event) => {
@@ -91,21 +97,23 @@ export function PlanAddDialog({
 
   const add = () => {
     const cur = useStore.getState().project;
-    const parentId = parent.startsWith(NEW_CIRCUIT) ? parent.slice(NEW_CIRCUIT.length) : parent;
+    const place = parent === AUTO ? autoPlace(cur, page, kind, pos, new Set(parentsFor(kind).map((n) => n.id))) : null;
+    const parentId = place ? place.parentId : parent.startsWith(NEW_CIRCUIT) ? parent.slice(NEW_CIRCUIT.length) : parent === AUTO ? guessParent(kind) : parent;
+    if (!parentId) return;
     const parentNode = findNode(cur.roots, parentId);
     // Relevé d'une partie existante : pas de valeur par défaut réglementaire (ADR-0010)
     const survey = isSurveyPart(cur, [...ancestors(cur.roots, parentId), ...(parentNode ? [parentNode] : [])]);
     const node = createNode(kind, {}, { survey });
     useStore.getState().applyProject((p) => {
       let roots = p.roots;
-      if (parent.startsWith(NEW_CIRCUIT)) {
+      if (parentId.startsWith(NEW_CIRCUIT)) {
         // Nouveau circuit : disjoncteur sous le tableau, câble, puis l'élément
         const prot = survey ? createNode('protection', {}, { survey }) : createNode('protection', { device: 'mcb' });
         const cable = createNode('cable', {}, { survey });
         cable.children = [node];
         prot.children = [cable];
-        roots = insertChild(roots, parent.slice(NEW_CIRCUIT.length), prot);
-      } else roots = insertChild(roots, parent, node);
+        roots = insertChild(roots, parentId.slice(NEW_CIRCUIT.length), prot);
+      } else roots = insertChild(roots, parentId, node, place?.index);
       return {
         ...p,
         roots,
@@ -127,6 +135,8 @@ export function PlanAddDialog({
   };
 
   const parents = parentsFor(kind);
+  const autoHere = auto(kind);
+  const autoNode = autoHere && find(autoHere.parentId);
   const style = { left: Math.min(at.x, window.innerWidth - 360), top: Math.min(at.y, window.innerHeight - 230) };
   return (
     <form
@@ -163,7 +173,7 @@ export function PlanAddDialog({
               onChange={(e) => {
                 const k = e.target.value as NodeKind;
                 setKind(k);
-                setParent(guessParent(k));
+                setParent(firstParent(k));
               }}
             >
               {kinds.map((f) => (
@@ -180,6 +190,7 @@ export function PlanAddDialog({
           <label className="field">
             <span>{t('plan.addWhere')}</span>
             <select value={parent} onChange={(e) => setParent(e.target.value)}>
+              {autoNode && <option value={AUTO}>{t('plan.addAuto', { place: placeLabel(autoNode) })}</option>}
               {parents.map((n) => (
                 <option key={n.id} value={n.id}>
                   {placeLabel(n)}
