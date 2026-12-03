@@ -6,7 +6,7 @@ import type { PlanSel } from './PlanView';
 import { FURNITURE, type FurnitureKind } from '../plan/furniture';
 import { RoomEquip } from './RoomEquip';
 import { labelRoom, ROOM_TYPE_LIST } from '../plan/roomKit';
-import { centroid, detectRoom, polygonArea } from '../plan/roomZone';
+import { detectRoom, interiorPoint, polygonArea } from '../plan/roomZone';
 import type { Room, RoomType } from '../model/types';
 
 const OPENING_KINDS = ['door', 'doubleDoor', 'frenchDoor', 'slidingDoor', 'window', 'garageDoor', 'stairs'] as const;
@@ -121,7 +121,7 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
     const setR = (patch: Partial<Room>) => editPage((pg) => ({ ...pg, rooms: (pg.rooms ?? []).map((x, i) => (i === sel.index ? { ...x, ...patch } : x)) }));
     // Murs déplacés depuis : le contour est recherché à nouveau depuis le centre de la pièce
     const redetect = () => {
-      const poly = detectRoom(page, centroid(r.polygon));
+      const poly = detectRoom(page, interiorPoint(r.polygon));
       if (poly) setR({ polygon: poly });
       else alert(t('room.redetectFail'));
     };

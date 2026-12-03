@@ -281,6 +281,7 @@ export const en: Partial<Dict> = {
   "plan.hint.roomClose": "Click the first corner (or double-click) to close the outline.",
   "room.namePrompt": "Room name (“Bedroom 2”, “Kitchen”…):",
   "room.notClosed": "This area is not enclosed by walls (or the click landed in a wall). Draw the room outline by clicking its corners one after the other.",
+  "room.tooSmall": "Outline too small or points in a line: this is not a room. Start again by clicking the room's corners.",
   "plan.item.room": "Room",
   "room.name": "Name",
   "room.type": "Room type",

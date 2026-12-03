@@ -280,6 +280,7 @@ export const fr = {
   "plan.hint.roomClose": "Cliquez sur le premier coin (ou double-cliquez) pour fermer le contour.",
   "room.namePrompt": "Nom de la pièce (« Chambre 2 », « Cuisine »…) :",
   "room.notClosed": "Cette zone n'est pas fermée par des murs (ou le clic est tombé dans un mur). Tracez le contour de la pièce en cliquant ses coins l'un après l'autre.",
+  "room.tooSmall": "Contour trop petit ou points alignés : ce n'est pas une pièce. Recommencez le tracé en cliquant les coins de la pièce.",
   "plan.item.room": "Pièce",
   "room.name": "Nom",
   "room.type": "Type de pièce",

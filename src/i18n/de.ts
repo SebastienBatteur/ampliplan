@@ -338,6 +338,7 @@ export const de: Partial<Dict> = {
   "plan.hint.roomClose": "Klicken Sie auf die erste Ecke (oder doppelklicken Sie), um den Umriss zu schließen.",
   "room.namePrompt": "Name des Raums („Schlafzimmer 2“, „Küche“ …):",
   "room.notClosed": "Dieser Bereich ist nicht von Wänden umschlossen (oder der Klick lag in einer Wand). Zeichnen Sie den Umriss des Raums, indem Sie seine Ecken nacheinander anklicken.",
+  "room.tooSmall": "Umriss zu klein oder Punkte auf einer Linie: das ist kein Raum. Beginnen Sie erneut, indem Sie die Ecken des Raums anklicken.",
   "plan.item.room": "Raum",
   "room.name": "Name",
   "room.type": "Raumtyp",

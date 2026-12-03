@@ -39,13 +39,15 @@ import { AssetImage } from '../format/AssetImage';
 import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
-import { centroid, clockwise, detectRoom, pointInPolygon, polygonArea } from '../plan/roomZone';
+import { clockwise, detectRoom, interiorPoint, pointInPolygon, polygonArea } from '../plan/roomZone';
 import { roomTypeOf } from '../plan/roomKit';
 
 /** Échelle des symboles sur le plan (unités symbole → mm). */
 export const S = 12;
 /** Largeur par défaut d'un fond de plan importé, avant mise à l'échelle (mm). */
 const BG_DEFAULT_W = 12000;
+/** Plus petite pièce tracée à la main (mm², 0,25 m²) : en dessous, points alignés ou clic par erreur. */
+const MIN_ROOM_AREA = 250_000;
 
 type Tool = PlanTool;
 export type PlanSel = { type: 'wall' | 'opening' | 'label' | 'image' | 'furniture' | 'room'; index: number } | null;
@@ -96,7 +98,7 @@ export function Walls({ page, sel }: { page: PlanPage; sel: PlanSel }) {
       <g className="rooms">
         {(page.rooms ?? []).map((r, i) => {
           if (r.polygon.length < 3) return null;
-          const c = centroid(r.polygon);
+          const c = interiorPoint(r.polygon);
           const fs = 220;
           // Nom déjà écrit sur le plan (texte de pièce dans le contour) : pas répété
           const named = page.labels.some((l) => l.text.trim().toLowerCase() === r.name.trim().toLowerCase() && pointInPolygon(l.pos, r.polygon));
@@ -368,6 +370,7 @@ export function PlanView() {
     setChain(null);
     setSel(null);
     setScalePts([]);
+    setRoomPoly((r) => (r ? [] : r));
   }, [page.id]);
 
   const deleteSel = () => {
@@ -423,6 +426,12 @@ export function PlanView() {
     // Double-clic de fin de tracé : points répétés retirés
     const polygon = clockwise(pts.filter((q, i, a) => i === 0 || dist(q, a[i - 1]) > 1));
     if (polygon.length < 3) return;
+    // Points alignés ou contour minuscule : pas une pièce
+    if (polygonArea(polygon) < MIN_ROOM_AREA) {
+      alert(t('room.tooSmall'));
+      setRoomPoly([]);
+      return;
+    }
     const label = page.labels.find((l) => pointInPolygon(l.pos, polygon) && roomTypeOf(l.text)) ?? page.labels.find((l) => pointInPolygon(l.pos, polygon));
     const name = prompt(t('room.namePrompt'), label?.text.trim() ?? '');
     if (name === null) return;

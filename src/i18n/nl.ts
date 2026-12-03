@@ -281,6 +281,7 @@ export const nl: Partial<Dict> = {
   "plan.hint.roomClose": "Klik op de eerste hoek (of dubbelklik) om de omtrek te sluiten.",
   "room.namePrompt": "Naam van de ruimte (« Slaapkamer 2 », « Keuken »…):",
   "room.notClosed": "Deze zone is niet door muren omsloten (of de klik viel in een muur). Teken de omtrek van de ruimte door de hoeken een voor een aan te klikken.",
+  "room.tooSmall": "Omtrek te klein of punten op één lijn: dit is geen ruimte. Begin opnieuw door de hoeken van de ruimte aan te klikken.",
   "plan.item.room": "Ruimte",
   "room.name": "Naam",
   "room.type": "Type ruimte",
