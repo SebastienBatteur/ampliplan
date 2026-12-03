@@ -2,6 +2,17 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan et unifilaire : copier/coller, ajout automatique, équipement des pièces (2026-12-03)
+
+- Plan : copier, couper, coller et supprimer au clic droit et avec Ctrl+C, Ctrl+X, Ctrl+V ; coins d'une pièce
+  sélectionnée déplaçables ; emplacement « Automatique » à l'ajout (circuit de l'élément de même sorte le plus proche,
+  à côté de lui ; circuit de prises déjà à 8 socles écarté, 5.3.5.2 b).
+- Unifilaire : « Retirer les circuits vides » (disjoncteurs sans rien d'alimenté ; relevé existant intact).
+- Équiper la pièce : hall selon ses portes (va-et-vient seulement entre portes éloignées) et sa longueur ; points hors
+  des ouvertures ; interrupteur côté passage d'une baie coulissante ; salle de bain avec lavabo et WC ; liste des
+  meubles au choix ; appareils habituellement uniques déjà présents plus cochés d'office. Suggestions de Voltaplan.
+- Nouveau projet vierge d'installation neuve : barrette et prise de terre prévues au tableau principal.
+
 ### Plan : pièces, retours d'usage (2026-12-03)
 
 - Clic droit sur le plan : « Définir la pièce ici », ouvrir la pièce déjà définie, ou commencer le tracé de son
