@@ -293,6 +293,7 @@ export const fr = {
   "room.redetect": "Recalculer le contour",
   "room.redetectHelp": "Après avoir déplacé des murs : cherche à nouveau la zone fermée autour du centre de la pièce.",
   "room.redetectFail": "Aucune zone fermée par des murs autour du centre de la pièce : le contour n'a pas changé.",
+  "room.redetectChanged": "Le contour trouvé est très différent de l'actuel ({before} m² → {after} m²) : une autre pièce, ou un mur retiré ? Remplacer quand même le contour ?",
   "room.chooseType": "Choisissez le type de pièce pour voir son équipement type.",
   "room.help": "Les éléments ajoutés à la pièce reçoivent son nom comme emplacement. « Baignoire ou douche » est repris sur ces éléments (local humide, 30 mA).",
   "wire.title": "Raccordement dans l'unifilaire",

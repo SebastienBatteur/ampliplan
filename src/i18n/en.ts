@@ -294,6 +294,7 @@ export const en: Partial<Dict> = {
   "room.redetect": "Recompute the outline",
   "room.redetectHelp": "After moving walls: finds the enclosed area around the centre of the room again.",
   "room.redetectFail": "No area enclosed by walls around the centre of the room: the outline has not changed.",
+  "room.redetectChanged": "The outline found is very different from the current one ({before} m² → {after} m²): another room, or a removed wall? Replace the outline anyway?",
   "room.chooseType": "Choose the room type to see its usual equipment.",
   "room.help": "Items added to the room get its name as their location. “Bath or shower” is copied to these items (wet room, 30 mA).",
   "wire.title": "Connection in the single-line diagram",

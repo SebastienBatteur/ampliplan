@@ -122,8 +122,13 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
     // Murs déplacés depuis : le contour est recherché à nouveau depuis le centre de la pièce
     const redetect = () => {
       const poly = detectRoom(page, interiorPoint(r.polygon));
-      if (poly) setR({ polygon: poly });
-      else alert(t('room.redetectFail'));
+      if (!poly) return alert(t('room.redetectFail'));
+      // Contour très différent (autre pièce trouvée, mur retiré) : confirmation avant de remplacer
+      const before = polygonArea(r.polygon);
+      const after = polygonArea(poly);
+      const m2 = (a: number) => (a / 1e6).toFixed(1);
+      if ((after > before * 1.5 || after < before / 1.5) && !confirm(t('room.redetectChanged', { before: m2(before), after: m2(after) }))) return;
+      setR({ polygon: poly });
     };
     body = (
       <>

@@ -294,6 +294,7 @@ export const nl: Partial<Dict> = {
   "room.redetect": "Omtrek opnieuw bepalen",
   "room.redetectHelp": "Na het verplaatsen van muren: zoekt opnieuw de omsloten zone rond het midden van de ruimte.",
   "room.redetectFail": "Geen door muren omsloten zone rond het midden van de ruimte: de omtrek is niet gewijzigd.",
+  "room.redetectChanged": "De gevonden omtrek verschilt sterk van de huidige ({before} m² → {after} m²): een andere ruimte, of een verwijderde muur? De omtrek toch vervangen?",
   "room.chooseType": "Kies het type ruimte om de gebruikelijke uitrusting te zien.",
   "room.help": "De aan de ruimte toegevoegde elementen krijgen haar naam als plaats. « Bad of douche » wordt op die elementen overgenomen (vochtige ruimte, 30 mA).",
   "wire.title": "Aansluiting in het eendraadschema",

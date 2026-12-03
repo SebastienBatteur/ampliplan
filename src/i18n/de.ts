@@ -351,6 +351,7 @@ export const de: Partial<Dict> = {
   "room.redetect": "Umriss neu bestimmen",
   "room.redetectHelp": "Nach dem Verschieben von Wänden: sucht erneut den umschlossenen Bereich um die Raummitte.",
   "room.redetectFail": "Kein von Wänden umschlossener Bereich um die Raummitte: Der Umriss wurde nicht geändert.",
+  "room.redetectChanged": "Der gefundene Umriss weicht stark vom aktuellen ab ({before} m² → {after} m²): ein anderer Raum oder eine entfernte Wand? Umriss trotzdem ersetzen?",
   "room.chooseType": "Wählen Sie den Raumtyp, um die übliche Ausstattung zu sehen.",
   "room.help": "Die dem Raum hinzugefügten Elemente erhalten seinen Namen als Ort. „Badewanne oder Dusche“ wird auf diese Elemente übernommen (Feuchtraum, 30 mA).",
   "wire.title": "Anschluss im Übersichtsschaltplan",
