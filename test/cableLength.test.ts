@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { autoWires, estimateCableLengths } from '../src/calc/cableLength';
-import { createNode, emptyPage, emptyProject, findNode } from '../src/model/tree';
+import { createNode, walk, emptyPage, emptyProject, findNode } from '../src/model/tree';
 import type { ElNode, Project } from '../src/model/types';
 import { syncProject } from '../src/model/sync';
 
@@ -30,6 +30,17 @@ describe('longueur des câbles estimée d’après le plan', () => {
     // (plafond 2,60 m, interrupteur 1,10 m) + point lumineux au plafond 0,3 ; × 1,1
     const expected = Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 3000 + 300) * 1.1) / 1000);
     expect(findNode(r.project.roots, cable.id)!.props).toMatchObject({ length: expected, lengthEstimated: true });
+  });
+
+  it('circuit dans le groupe « 30 mA » (sans place sur le plan) : le trajet part du tableau posé', () => {
+    const { p, cable } = sample();
+    const main = p.roots[0].children[0].children[0].children[0];
+    const mcb = main.children.pop()!;
+    const group = [...walk(main.children)].map((x) => x.node).find((n) => n.kind === 'board')!;
+    group.children.push(mcb);
+    const r = estimateCableLengths(p);
+    expect(r.noBoard).toBe(0);
+    expect(findNode(r.project.roots, cable.id)!.props.length).toBe(Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 3000 + 300) * 1.1) / 1000));
   });
 
   it('un tracé dessiné entre deux points est suivi au lieu du trajet à angles droits', () => {

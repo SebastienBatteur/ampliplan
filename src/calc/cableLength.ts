@@ -70,13 +70,16 @@ export interface LengthEstimate {
 
 /**
  * Points d'un câble dans l'ordre du schéma (ordre de pose), précédés du tableau du circuit : le trajet que suit
- * l'estimation (tableau → premier point → suivants, les commandes avant les points qu'elles commandent).
+ * l'estimation (tableau → premier point → suivants, les commandes avant les points qu'elles commandent). Le tableau est
+ * le plus proche au-dessus du circuit qui est posé sur le plan : un groupe de circuits sous un différentiel (le
+ * « 30 mA » d'un projet neuf) est dans le tableau, il n'a pas de place à lui.
  */
-function cableRuns(project: Project): { cable: ElNode; board?: ElNode; points: ElNode[] }[] {
+function cableRuns(project: Project, placed: (id: string) => boolean): { cable: ElNode; board?: ElNode; points: ElNode[] }[] {
   const out: { cable: ElNode; board?: ElNode; points: ElNode[] }[] = [];
   for (const { node: circuit } of walk(project.roots)) {
     if (!isCircuit(circuit)) continue;
-    const board = [...ancestors(project.roots, circuit.id)].reverse().find((n) => n.kind === 'board');
+    const boards = [...ancestors(project.roots, circuit.id)].reverse().filter((n) => n.kind === 'board');
+    const board = boards.find((b) => placed(b.id)) ?? boards[0];
     for (const cable of circuitContent(circuit).filter((c) => c.kind === 'cable')) {
       const points: ElNode[] = [];
       const rec = (list: ElNode[]) => {
@@ -105,7 +108,7 @@ export function autoWires(project: Project): { project: Project; added: number }
   });
   const existing = project.plan.pages.map((pg) => pg.wires ?? []);
   const added = project.plan.pages.map((): NonNullable<PlanPage['wires']> => []);
-  for (const { board, points } of cableRuns(project)) {
+  for (const { board, points } of cableRuns(project, (id) => where.has(id))) {
     const seq = [...(board ? [board] : []), ...points].filter((n) => where.has(n.id));
     const ids = new Set(seq.map((n) => n.id));
     if (existing.some((ws) => ws.some((w) => ids.has(w.a) && ids.has(w.b)))) continue;
@@ -142,7 +145,7 @@ export function estimateCableLengths(project: Project): LengthEstimate {
   const lengths = new Map<string, number>();
   let notPlaced = 0;
   let noBoard = 0;
-  for (const { cable, board, points: pts } of cableRuns(project)) {
+  for (const { cable, board, points: pts } of cableRuns(project, (id) => where.has(id))) {
     // Départ : le tableau qui contient la protection du circuit, s'il est posé sur le plan
     const start = board ? where.get(board.id) : undefined;
     {
