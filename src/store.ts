@@ -1,9 +1,9 @@
 import { STORAGE_PREFIX } from './brand';
 import { create } from 'zustand';
 import type { BoardLayout, ElNode, NodeKind, Project, ProjectMeta, Measurements, PlanPage, Pt, PropValue } from './model/types';
-import { ancestors, cloneWithNewIds, createNode, emptyPage, emptyProject, findNode, findParent, insertChild, insertInSeries, moveSibling, removeNode, updateNode, autoDocNumber } from './model/tree';
+import { ancestors, cloneWithNewIds, createNode, emptyPage, emptyProject, findNode, findParent, insertChild, insertInSeries, moveSibling, updateNode, autoDocNumber } from './model/tree';
 import { detectLang, translate, type Lang } from './i18n';
-import { pruneReferences } from './model/integrity';
+import { removeWithEmptyCircuit } from './model/cleanup';
 import { orientSymbols } from './plan/geometry';
 import { isWallMounted } from './unifilar/symbols';
 import { isSurveyPart } from './rules';
@@ -163,11 +163,11 @@ export const useStore = create<State>((set, get) => {
     },
     remove: (id) => {
       const parent = findParent(get().project.roots, id);
-      commit((p) => {
-        // Retire aussi tout ce qui référence l'élément et ses descendants (plan, tableau, mesures, dérogations…)
-        return pruneReferences({ ...p, roots: removeNode(p.roots, id), loose: removeNode(p.loose, id) });
-      });
-      set({ selectedId: parent?.id ?? null });
+      // Retire aussi tout ce qui référence l'élément et ses descendants (plan, tableau, mesures, dérogations…), et son
+      // circuit s'il n'alimente plus rien
+      commit((p) => removeWithEmptyCircuit(p, id));
+      const after = get().project;
+      set({ selectedId: parent && (findNode(after.roots, parent.id) || findNode(after.loose, parent.id)) ? parent.id : null });
     },
     duplicate: (id) => {
       const { project } = get();

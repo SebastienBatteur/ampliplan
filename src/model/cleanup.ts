@@ -26,3 +26,19 @@ export function removeEmptyCircuits(project: Project): Project {
   for (const n of emptyCircuits(project)) roots = removeNode(roots, n.id);
   return pruneReferences({ ...project, roots });
 }
+
+/**
+ * Supprime un élément ; si c'était le dernier point alimenté de son circuit, le disjoncteur et son câble partent avec
+ * lui (même étape d'annulation). Pas dans une partie existante relevée, ni pour un différentiel.
+ */
+export function removeWithEmptyCircuit(project: Project, id: string): Project {
+  const chain = ancestors(project.roots, id);
+  const circuit = [...chain].reverse().find((a) => a.kind === 'protection' && a.props.device !== 'rcd');
+  let next: Project = { ...project, roots: removeNode(project.roots, id), loose: removeNode(project.loose, id) };
+  if (circuit && emptyCircuits(next).some((n) => n.id === circuit.id)) {
+    // Seulement si le circuit avait du contenu avant : supprimer un câble d'un circuit déjà vide ne le retire pas
+    const had = [...walk(circuit.children)].some((x) => x.node.kind !== 'cable');
+    if (had) next = { ...next, roots: removeNode(next.roots, circuit.id) };
+  }
+  return pruneReferences(next);
+}

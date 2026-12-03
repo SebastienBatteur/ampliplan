@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProject, walk } from '../src/model/tree';
 import type { ElNode, Project } from '../src/model/types';
-import { emptyCircuits, removeEmptyCircuits } from '../src/model/cleanup';
+import { emptyCircuits, removeEmptyCircuits, removeWithEmptyCircuit } from '../src/model/cleanup';
 
 function base(kind: 'new' | 'existing' = 'new'): Project {
   const p = emptyProject();
@@ -26,5 +26,30 @@ describe('circuits vides', () => {
 
   it('installation existante relevée : rien n’est retiré', () => {
     expect(emptyCircuits(base('existing'))).toEqual([]);
+  });
+});
+
+describe('suppression du dernier point d’un circuit', () => {
+  it('retire aussi son disjoncteur et son câble', () => {
+    const left = ids(removeWithEmptyCircuit(base(), 's1'));
+    for (const id of ['s1', 'q1', 'k1']) expect(left.has(id)).toBe(false);
+    expect(left.has('q2')).toBe(true);
+  });
+
+  it('garde le circuit s’il alimente encore autre chose', () => {
+    const p = base();
+    const q1 = p.roots[0].children[0];
+    q1.children[0].children.push({ id: 's2', kind: 'socket', props: {}, children: [] });
+    const left = ids(removeWithEmptyCircuit(p, 's1'));
+    for (const id of ['q1', 'k1', 's2']) expect(left.has(id)).toBe(true);
+  });
+
+  it('installation existante relevée : le disjoncteur reste', () => {
+    const left = ids(removeWithEmptyCircuit(base('existing'), 's1'));
+    expect(left.has('q1')).toBe(true);
+  });
+
+  it('supprimer le câble d’un circuit déjà vide ne retire pas le disjoncteur', () => {
+    expect(ids(removeWithEmptyCircuit(base(), 'k2')).has('q2')).toBe(true);
   });
 });
