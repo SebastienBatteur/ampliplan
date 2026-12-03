@@ -2,6 +2,22 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Unifilaire : nettoyage et réorganisation des circuits, chute de tension (2026-12-03)
+
+- Supprimer le dernier point d'un circuit retire aussi son disjoncteur et son câble (même étape d'annulation ; relevé
+  existant intact). Équiper une pièce réutilise un disjoncteur resté vide du même nom au lieu d'en créer un doublon.
+- « Réorganiser les circuits… » : proposition d'après le plan, montrée avant / après puis appliquée en une étape.
+  Trajet le plus court depuis le tableau, au plus 8 points par circuit de prises (5.3.5.2 b), chute de tension sous la
+  limite du contrôle (IEC 60364-5-52 annexe G ; éclairage seulement sur demande), coupure de préférence entre deux
+  pièces, prises d'un local humide à part, appareil à circuit dédié sur le sien (5.2.1.2), nouveaux circuits sous un
+  30 mA qui en protège moins de 8 (4.2.4.3 b), disjoncteurs repris ou retirés, circuits renommés d'après leurs pièces.
+  Réseau triphasé : phases attribuées sur les puissances connues, les inconnues réparties en nombre. Heuristique de
+  Voltaplan, pas une optimisation exacte ; points non posés, circuits complexes et relevés laissés tels quels.
+- Équiper la pièce : la chute de tension estimée d'après le plan est montrée pour chaque circuit ; un circuit existant
+  qui dépasserait sa limite n'est plus proposé.
+- Longueur estimée : le trajet part du tableau posé sur le plan, plus du groupe « 30 mA » (sans place à lui) d'où
+  elle était comptée depuis le premier point, donc trop courte.
+
 ### Plan et unifilaire : copier/coller, ajout automatique, équipement des pièces (2026-12-03)
 
 - Plan : copier, couper, coller et supprimer au clic droit et avec Ctrl+C, Ctrl+X, Ctrl+V ; coins d'une pièce
