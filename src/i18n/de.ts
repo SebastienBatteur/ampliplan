@@ -197,6 +197,7 @@ export const de: Partial<Dict> = {
   "wizard.create": "Projekt erstellen",
   "wizard.defaultTitle": "Neues Projekt",
   "action.cancel": "Abbrechen",
+  "unifilar.removeEmpty": "Leere Stromkreise entfernen ({n})",
   "unifilar.dirUp": "Richtung: unten → oben (A.O.E.A. Abb. 3.1)",
   "unifilar.dirDown": "Richtung: oben → unten",
   "plan.notPlaced": "Noch nicht im Lageplan platziert",

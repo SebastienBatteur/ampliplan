@@ -9,6 +9,7 @@ import { usePanZoom } from './usePanZoom';
 import { useCoarsePointer } from './touch';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
+import { emptyCircuits, removeEmptyCircuits } from '../model/cleanup';
 
 export function UnifilarView() {
   const project = useStore((s) => s.project);
@@ -25,6 +26,7 @@ export function UnifilarView() {
     select(node.id);
     setAdding({ node, at: { x: e.clientX, y: e.clientY } });
   };
+  const empties = useMemo(() => emptyCircuits(project), [project]);
   const inChain = (id?: string) => (id && chain.has(id) && id !== selectedId ? ' chain' : '');
   const up = project.meta.unifilarDirection !== 'down';
 
@@ -62,6 +64,12 @@ export function UnifilarView() {
           {t(up ? 'unifilar.dirUp' : 'unifilar.dirDown')}
         </button>
         <CircuitColorsToggle />
+        {/* Circuits restés sans rien d'alimenté (prises supprimées…) : les retirer en une étape d'annulation */}
+        {empties.length > 0 && (
+          <button onClick={() => useStore.getState().applyProject(removeEmptyCircuits)} title={empties.map((n) => labelFn.title(n)).join(', ')}>
+            {t('unifilar.removeEmpty', { n: empties.length })}
+          </button>
+        )}
       </div>
       {cmap && <CircuitLegend map={cmap} />}
       <svg

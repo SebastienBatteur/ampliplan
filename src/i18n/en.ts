@@ -138,6 +138,7 @@ export const en: Partial<Dict> = {
   'action.showOnUnifilar': 'Show on single-line',
   'action.placeOnPlan': 'Place on plan',
   'action.zoomFit': 'Fit',
+  'unifilar.removeEmpty': "Remove empty circuits ({n})",
   'unifilar.dirUp': 'Direction: bottom → top (RGIE fig. 3.1)',
   'unifilar.dirDown': 'Direction: top → bottom',
   'field.location': 'Location / room',

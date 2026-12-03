@@ -138,6 +138,7 @@ export const nl: Partial<Dict> = {
   'action.showOnUnifilar': "Toon op eendraadsschema",
   'action.placeOnPlan': 'Op plan plaatsen',
   'action.zoomFit': 'Passend',
+  'unifilar.removeEmpty': "Lege stroombanen verwijderen ({n})",
   'unifilar.dirUp': 'Richting: onder → boven (AREI fig. 3.1)',
   'unifilar.dirDown': 'Richting: boven → onder',
   'field.location': 'Locatie / ruimte',

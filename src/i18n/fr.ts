@@ -137,6 +137,7 @@ export const fr = {
   'action.showOnUnifilar': "Voir sur l'unifilaire",
   'action.placeOnPlan': 'Placer sur le plan',
   'action.zoomFit': 'Ajuster',
+  'unifilar.removeEmpty': "Retirer les circuits vides ({n})",
   'unifilar.dirUp': 'Sens : bas → haut (RGIE fig. 3.1)',
   'unifilar.dirDown': 'Sens : haut → bas',
   'field.location': 'Localisation / pièce',
