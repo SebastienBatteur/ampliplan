@@ -237,4 +237,51 @@ describe('raccordement : points relevés à la revue', () => {
     expect(plan.newCircuits[0]).toMatchObject({ category: 'sockets', section: 1.5, rated: 16 });
     expect(plan.loads[0].max).toBeUndefined();
   });
+
+  it('chute de tension : un circuit existant qui dépasserait sa limite n’est pas proposé, le dépassement est signalé', () => {
+    const p = base();
+    // Tableau posé loin de la pièce (≈ 60 m) : l'éclairage existant (1,5 mm², 16 A) dépasserait 3 %
+    p.plan.pages[0].symbols.push({ nodeId: mainBoard(p).id, pos: { x: 60000, y: 1500 }, rotation: 0 });
+    const sw = createNode('switch');
+    sw.children = [createNode('light')];
+    const lit = addCircuit(p, 'Éclairage', [sw]);
+    lit.props.ratedCurrent = 16;
+    lit.children[0].props.section = 1.5;
+    const { project, items } = equip(p, { name: 'Chambre 2', type: 'bedroom', polygon: poly });
+    const board = mainBoard(project).id;
+    const ctx = { name: 'Chambre 2', wet: false };
+    const tg = proposeWiring(project, board, items, ctx);
+    expect(tg.lightSwitch).toBe('new');
+    const plan = planWiring(project, board, items, tg, ctx, t);
+    const light = plan.loads.find((l) => l.isNew && l.name.includes('lighting'))!;
+    expect(light.drop).toBeGreaterThan(3);
+    expect(light.dropLimit).toBe(3);
+    expect(plan.warnings).toContainEqual(expect.objectContaining({ code: 'vdrop', id: light.id, limit: 3 }));
+    // Tableau tout près : le circuit existant reste proposé
+    const near = base();
+    near.plan.pages[0].symbols.push({ nodeId: mainBoard(near).id, pos: { x: 200, y: 200 }, rotation: 0 });
+    const lit2 = addCircuit(near, 'Éclairage', [createNode('switch')]);
+    lit2.children[0].children[0].children = [createNode('light')];
+    const r = equip(near, { name: 'Chambre 2', type: 'bedroom', polygon: poly });
+    expect(proposeWiring(r.project, mainBoard(r.project).id, r.items, ctx).lightSwitch).toBe(`c:${lit2.id}`);
+  });
+
+  it('disjoncteur resté vide du même nom : réutilisé au lieu d’un doublon', () => {
+    const p = base();
+    const { project, items } = equip(p, { name: 'Cuisine', type: 'kitchen', polygon: poly });
+    const board = mainBoard(project).id;
+    const ctx = { name: 'Cuisine', wet: false };
+    const first = planWiring(project, board, items, proposeWiring(project, board, items, ctx), ctx, t);
+    const dish = first.newCircuits.find((c) => [...walk(c.nodes)].some((x) => x.node.props.applianceType === 'dishwasher'))!;
+    // Le même nom sur un disjoncteur vide sous le 30 mA
+    const empty = addCircuit(project, dish.name, []);
+    const plan = planWiring(project, board, items, proposeWiring(project, board, items, ctx), ctx, t);
+    expect(plan.newCircuits.some((c) => c.name === dish.name)).toBe(false);
+    expect(plan.moves).toContainEqual(expect.objectContaining({ to: empty.id }));
+    expect(plan.loads).toContainEqual(expect.objectContaining({ id: empty.id, reused: true }));
+    const out = applyWiring(project, plan);
+    const all = [...walk(out.roots)].map((x) => x.node);
+    expect(all.filter((n) => n.props.circuitName === dish.name)).toHaveLength(1);
+    expect(all.find((n) => n.id === empty.id)!.children[0].children.length).toBeGreaterThan(0);
+  });
 });

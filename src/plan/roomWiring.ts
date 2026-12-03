@@ -13,10 +13,18 @@
  *    disjoncteur pour cette section (tableau 4.11). Circuit dédié : section et calibre laissés vides (ils dépendent
  *    de la puissance de l'appareil). Rien d'autre n'est rempli : les données manquantes restent signalées.
  *
+ *  - un disjoncteur resté vide (ses points supprimés) qui porte le nom du nouveau circuit est réutilisé ;
+ *  - chute de tension : longueurs estimées d'après le plan (src/calc/cableLength.ts) et même calcul que le contrôle
+ *    R-VDROP (src/calc/electrical.ts, limites usuelles de l'IEC 60364-5-52 annexe G) ; un circuit existant qui
+ *    dépasserait la limite avec les nouveaux points n'est pas proposé, et un dépassement est signalé avant d'appliquer.
+ *
  * Le RGIE ne fixe pas de nombre de points pour l'éclairage : aucune limite n'est appliquée. Un circuit propre au local
  * humide est un choix de Voltaplan, pas une exigence.
  */
-import { ancestors, createNode, isCircuit, isRcd, uid } from '../model/tree';
+import { ancestors, createNode, findNode, isCircuit, isRcd, uid } from '../model/tree';
+import { emptyCircuits } from '../model/cleanup';
+import { estimateCableLengths } from '../calc/cableLength';
+import { calcCircuit } from '../calc/electrical';
 import type { ElNode, PlanPage, Project, Pt } from '../model/types';
 import { pointInPolygon } from './roomZone';
 import { RCD30_APPLIANCES } from '../model/schema';
@@ -166,6 +174,35 @@ export function boardCircuits(project: Project, boardId: string): CircuitInfo[] 
   });
 }
 
+// ————— Chute de tension —————
+
+/** Chute de tension d'un circuit (valeur comparée par le contrôle R-VDROP) et sa limite, longueurs estimées d'après le plan. */
+export function circuitDrop(project: Project, circuitId: string): { pct: number; limit: number } | undefined {
+  const est = estimateCableLengths(project).project;
+  const c = findNode(est.roots, circuitId);
+  if (!c) return undefined;
+  const r = calcCircuit(c, est);
+  return r.checkDropPct === undefined ? undefined : { pct: r.checkDropPct, limit: r.dropLimit };
+}
+
+/** Projet où ces points (non raccordés) sont ajoutés au circuit. */
+const withNodes = (project: Project, circuitId: string, nodes: ElNode[]) =>
+  applyWiring(project, { boardId: circuitId, moves: [{ nodes, to: circuitId }], newCircuits: [], newRcds: 0, loads: [], warnings: [] });
+
+/** Le circuit reste sous sa limite de chute de tension avec ces points (vrai si elle ne peut pas être calculée). */
+const dropOk = (project: Project, circuitId: string, nodes: ElNode[]) => {
+  const d = circuitDrop(withNodes(project, circuitId, nodes), circuitId);
+  return !d || d.pct <= d.limit;
+};
+
+/** Disjoncteurs vides du tableau (sans entrer dans un sous-tableau), avec leur chaîne depuis l'origine. */
+function emptyOf(project: Project, board: ElNode): { node: ElNode; chain: ElNode[] }[] {
+  const reals = new Set(realBoards(project).map((b) => b.id));
+  return emptyCircuits(project)
+    .map((node) => ({ node, chain: [...ancestors(project.roots, node.id), node] }))
+    .filter(({ chain }) => [...chain].reverse().find((a) => reals.has(a.id))?.id === board.id);
+}
+
 // ————— Proposition —————
 
 export interface RoomCtx {
@@ -209,24 +246,34 @@ export function proposeWiring(project: Project, boardId: string | null, items: W
 
   // Éclairage : un circuit d'éclairage existant (sous 30 mA), celui de la pièce d'abord, sinon le moins chargé
   const lights = circuits.filter((c) => c.kind === 'lighting' && c.under30).sort((a, b) => Number(ownRoom(b)) - Number(ownRoom(a)) || a.points - b.points);
-  for (const i of infos) if (i.category === 'lighting' && lights[0]) out[i.key] = `c:${lights[0].id}`;
+  const lightNodes = items.filter((_, k) => infos[k].category === 'lighting').flatMap((it) => it.nodes);
+  const light = lightNodes.length ? lights.find((c) => dropOk(project, c.id, lightNodes)) : undefined;
+  for (const i of infos) if (i.category === 'lighting' && light) out[i.key] = `c:${light.id}`;
 
   // Prises : circuits de la pièce d'abord (élément par élément, 8 points au plus) ; puis, si tout le reste tient dans
   // un seul circuit d'une autre pièce, celui-là (pas pour un local humide : son propre circuit) ; sinon nouveau circuit
   const socks = circuits.filter((c) => c.kind === 'sockets' && c.under30);
   const used = new Map<string, number>();
+  const usedNodes = new Map<string, ElNode[]>();
+  const nodesOf = new Map(items.map((it) => [it.key, it.nodes]));
   const room1 = socks.filter(ownRoom);
   const rest: ItemInfo[] = [];
   for (const i of infos.filter((x) => x.category === 'sockets')) {
-    const c = room1.find((x) => x.points + (used.get(x.id) ?? 0) + i.points <= MAX);
+    const mine = nodesOf.get(i.key) ?? [];
+    const c = room1.find((x) => x.points + (used.get(x.id) ?? 0) + i.points <= MAX && dropOk(project, x.id, [...(usedNodes.get(x.id) ?? []), ...mine]));
     if (c) {
       out[i.key] = `c:${c.id}`;
       used.set(c.id, (used.get(c.id) ?? 0) + i.points);
+      usedNodes.set(c.id, [...(usedNodes.get(c.id) ?? []), ...mine]);
     } else rest.push(i);
   }
   const total = rest.reduce((s, i) => s + i.points, 0);
   if (rest.length && !room.wet) {
-    const other = socks.filter((c) => !ownRoom(c) && c.points + total <= MAX).sort((a, b) => a.points - b.points)[0];
+    const restNodes = rest.flatMap((i) => nodesOf.get(i.key) ?? []);
+    const other = socks
+      .filter((c) => !ownRoom(c) && c.points + total <= MAX)
+      .sort((a, b) => a.points - b.points)
+      .find((c) => dropOk(project, c.id, restNodes));
     if (other) for (const i of rest) out[i.key] = `c:${other.id}`;
   }
   return out;
@@ -254,7 +301,8 @@ export type WireWarning =
   | { code: 'rcd30Max'; rcd: string; count: number }
   | { code: 'rcd30'; item: string; circuit: string }
   | { code: 'newRcd'; count: number }
-  | { code: 'loose'; count: number };
+  | { code: 'loose'; count: number }
+  | { code: 'vdrop'; id: string; name: string; isNew: boolean; pct: number; limit: number };
 
 export interface Load {
   /** Circuit existant (id) ou nouveau (clé). */
@@ -265,6 +313,11 @@ export interface Load {
   after: number;
   /** Limite de points (circuit avec socles), sinon aucune. */
   max?: number;
+  /** Disjoncteur resté vide réutilisé pour un nouveau circuit. */
+  reused?: boolean;
+  /** Chute de tension estimée d'après le plan après raccordement (%) et sa limite. */
+  drop?: number;
+  dropLimit?: number;
 }
 
 export interface WirePlan {
@@ -344,6 +397,19 @@ export function planWiring(project: Project, boardId: string | null, items: Wire
     c.section = hasSocket(c.nodes) ? SECTION_MIN_GENERAL.value : SECTION_MIN_NO_SOCKET.value;
     c.rated = breakerFor(c.section);
   }
+  // Disjoncteur resté vide du même nom (points supprimés, pièce rééquipée…) : réutilisé plutôt qu'un doublon
+  const reusedLoads: Load[] = [];
+  if (board) {
+    const free = emptyOf(project, board);
+    plan.newCircuits = plan.newCircuits.filter((c) => {
+      const k = free.findIndex((e) => same(String(e.node.props.circuitName ?? ''), c.name) && (!c.needs30 || under30(e.chain)));
+      if (k < 0) return true;
+      const e = free.splice(k, 1)[0];
+      plan.moves.push({ nodes: c.nodes, to: e.node.id });
+      reusedLoads.push({ id: e.node.id, name: c.name, isNew: false, reused: true, before: 0, after: c.points, max: hasSocket(c.nodes) ? MAX : undefined });
+      return false;
+    });
+  }
   // 30 mA : différentiels de répartition existants tant qu'eux et ceux qui les contiennent protègent moins de 8 circuits,
   // puis nouveaux différentiels. Un circuit ajouté compte pour chaque 30 mA en amont.
   if (board) {
@@ -386,8 +452,26 @@ export function planWiring(project: Project, boardId: string | null, items: Wire
     plan.loads.push({ id, name: c.name, isNew: false, before: c.points, after: c.points + a, max: withSockets ? MAX : undefined });
     if (withSockets && c.points + a > MAX) plan.warnings.push({ code: 'socketMax', circuit: id, count: c.points + a });
   }
+  plan.loads.push(...reusedLoads);
   for (const c of plan.newCircuits)
     plan.loads.push({ id: c.key, name: c.name, isNew: true, before: 0, after: c.points, max: hasSocket(c.nodes) ? MAX : undefined });
+  // Chute de tension après raccordement, longueurs estimées d'après le plan
+  if (board && plan.loads.length) {
+    const est = estimateCableLengths(applyWiring(project, plan)).project;
+    const circuitOf = (l: Load) => {
+      if (!l.isNew) return findNode(est.roots, l.id);
+      const first = plan.newCircuits.find((c) => c.key === l.id)?.nodes[0];
+      return first ? [...ancestors(est.roots, first.id)].reverse().find((a) => a.kind === 'protection' && a.props.device !== 'rcd') : undefined;
+    };
+    for (const l of plan.loads) {
+      const c = circuitOf(l);
+      const r = c && calcCircuit(c, est);
+      if (r?.checkDropPct === undefined) continue;
+      l.drop = r.checkDropPct;
+      l.dropLimit = r.dropLimit;
+      if (r.checkDropPct > r.dropLimit) plan.warnings.push({ code: 'vdrop', id: l.id, name: l.name, isNew: l.isNew, pct: r.checkDropPct, limit: r.dropLimit });
+    }
+  }
   if (loose) plan.warnings.push({ code: 'loose', count: loose });
   return plan;
 }

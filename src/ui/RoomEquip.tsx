@@ -2,6 +2,9 @@ import { useState } from 'react';
 import { useStore } from '../store';
 import type { ElNode } from '../model/types';
 import { useDerived } from './derived';
+import { fmtNum } from './labels';
+import { roundTo } from '../calc/electrical';
+import { estimateCableLengths } from '../calc/cableLength';
 import { isSurveyPart } from '../rules';
 import { alreadyPresent, equipRoomShape, kitForRoom, pointsInRoom, ROOM_FURNITURE, type RoomInput } from '../plan/roomKit';
 import { FURNITURE, type FurnitureKind } from '../plan/furniture';
@@ -18,6 +21,7 @@ import { liveFurniture, liveKeys, recordEquipment, removeEquipment, snapshotIds 
  */
 export function RoomEquip({ room }: { room: RoomInput | null }) {
   const t = useStore((s) => s.t);
+  const lang = useStore((s) => s.lang);
   const project = useStore((s) => s.project);
   const pageIndex = useStore((s) => Math.min(s.pageIndex, s.project.plan.pages.length - 1));
   const { numbering } = useDerived();
@@ -98,10 +102,13 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
         return t('wire.warn.rcd30Max', { n: w.count });
       case 'newRcd':
         return t('wire.warn.newRcd', { n: w.count });
+      case 'vdrop':
+        return t('wire.warn.vdrop', { circuit: w.isNew ? w.name : circuitName(w.id), pct: fmtPct(w.pct), limit: fmtPct(w.limit) });
       default:
         return t('wire.warn.loose', { n: w.count });
     }
   };
+  const fmtPct = (v: number) => fmtNum(roundTo(v, 2), lang);
   const already = pointsInRoom(project, room.name);
 
   const apply = () => {
@@ -125,7 +132,8 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
         const count = (xs: ElNode[]): number => xs.reduce((s, x) => s + 1 + count(x.children), 0);
         const connected = count([...pl.moves.flatMap((m) => m.nodes), ...pl.newCircuits.flatMap((c) => c.nodes)]);
         summary = t('wire.done', { points: r.points, connected, circuits: pl.newCircuits.length, names: pl.newCircuits.map((c) => c.name).join(', ') || '—' });
-        cur = applyWiring(r.project, pl);
+        // Longueurs des nouveaux câbles estimées d'après le plan (les longueurs saisies ne changent pas)
+        cur = estimateCableLengths(applyWiring(r.project, pl)).project;
         if (here) equipment = recordEquipment(equipment, before, cur, pageIndex, r.added);
       }
       // La pièce retient ce qu'elle a reçu
@@ -245,10 +253,11 @@ export function RoomEquip({ room }: { room: RoomInput | null }) {
           {plan.loads.length > 0 && (
             <ul className="wire-loads small">
               {plan.loads.map((l) => (
-                <li key={l.id} className={l.max !== undefined && l.after > l.max ? 'warn-text' : undefined}>
-                  {l.isNew ? t('wire.newNamed', { name: l.name }) : circuitName(l.id)} : {l.isNew ? '' : `${l.before} → `}
+                <li key={l.id} className={(l.max !== undefined && l.after > l.max) || (l.drop ?? 0) > (l.dropLimit ?? Infinity) ? 'warn-text' : undefined}>
+                  {l.isNew ? t('wire.newNamed', { name: l.name }) : l.reused ? t('wire.reused', { name: l.name }) : circuitName(l.id)} : {l.isNew || l.reused ? '' : `${l.before} → `}
                   {l.after}
                   {l.max !== undefined ? ` / ${l.max}` : ''} {t('wire.points')}
+                  {l.drop !== undefined && l.dropLimit !== undefined ? ' · ' + t('wire.drop', { pct: fmtPct(l.drop), limit: fmtPct(l.dropLimit) }) : ''}
                 </li>
               ))}
             </ul>
