@@ -10,7 +10,7 @@ import { useDerived } from './derived';
 import { fmtNum } from './labels';
 import { roundTo } from '../calc/electrical';
 import { realBoards } from '../plan/roomWiring';
-import { reorganize, type ReorgNote, type ReorgResult, type ReorgSummary } from '../plan/reorganize';
+import { boardOnPlan, reorganize, type ReorgNote, type ReorgResult, type ReorgSummary } from '../plan/reorganize';
 
 addMessages({
   fr: {
@@ -45,7 +45,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} circuit(s) sans puissance connue répartis en nombre sur les phases (aucune puissance n’est supposée).',
     'reorg.nothing': 'Rien à changer : le découpage actuel est déjà celui proposé.',
     'reorg.apply': 'Appliquer',
-    'reorg.placeFirst': 'Posez d’abord le tableau sur le plan : les trajets, les longueurs et les chutes de tension partent de lui. La réorganisation sera possible ensuite.',
+    'reorg.placeFirst': 'Posez d’abord le tableau à sa place sur le plan, dans le bâtiment (la colonne « à placer » à gauche du plan ne compte pas) : les trajets, les longueurs et les chutes de tension partent de lui. La réorganisation sera possible ensuite.',
   },
   nl: {
     'reorg.button': 'Stroombanen herschikken…',
@@ -79,7 +79,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} stroombaan/stroombanen zonder gekend vermogen in aantal over de fasen verdeeld (er wordt geen vermogen verondersteld).',
     'reorg.nothing': 'Niets te wijzigen: de huidige indeling is al de voorgestelde.',
     'reorg.apply': 'Toepassen',
-    'reorg.placeFirst': 'Plaats eerst het bord op het plan: trajecten, lengtes en spanningsvallen vertrekken ervan. Daarna kan de herschikking.',
+    'reorg.placeFirst': 'Plaats eerst het bord op zijn plaats op het plan, in het gebouw (de kolom „te plaatsen” links van het plan telt niet): trajecten, lengtes en spanningsvallen vertrekken ervan. Daarna kan de herschikking.',
   },
   en: {
     'reorg.button': 'Reorganise circuits…',
@@ -113,7 +113,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} circuit(s) without a known power spread by count over the phases (no power is assumed).',
     'reorg.nothing': 'Nothing to change: the current split is already the proposed one.',
     'reorg.apply': 'Apply',
-    'reorg.placeFirst': 'Place the board on the plan first: routes, lengths and voltage drops start from it. Reorganising will then be possible.',
+    'reorg.placeFirst': 'Place the board at its spot on the plan first, inside the building (the “to place” column left of the plan does not count): routes, lengths and voltage drops start from it. Reorganising will then be possible.',
   },
   de: {
     'reorg.button': 'Stromkreise neu ordnen…',
@@ -147,7 +147,7 @@ addMessages({
     'reorg.note.phaseUnknown': '{n} Stromkreis(e) ohne bekannte Leistung nach Anzahl auf die Phasen verteilt (es wird keine Leistung angenommen).',
     'reorg.nothing': 'Nichts zu ändern: die jetzige Aufteilung ist bereits die vorgeschlagene.',
     'reorg.apply': 'Anwenden',
-    'reorg.placeFirst': 'Platzieren Sie zuerst den Verteiler auf dem Plan: Wege, Längen und Spannungsfälle gehen von ihm aus. Danach ist die Neuordnung möglich.',
+    'reorg.placeFirst': 'Platzieren Sie zuerst den Verteiler an seinem Ort auf dem Plan, im Gebäude (die Spalte „zu platzieren“ links vom Plan zählt nicht): Wege, Längen und Spannungsfälle gehen von ihm aus. Danach ist die Neuordnung möglich.',
   },
 });
 
@@ -161,7 +161,7 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
   const [boardId, setBoardId] = useState(boards[0]?.id ?? '');
   const [lightingDrop, setLightingDrop] = useState(false);
   // Sans tableau posé sur le plan, les trajets n'auraient pas de départ : la réorganisation attend qu'il le soit
-  const placed = project.plan.pages.some((pg) => pg.symbols.some((x) => x.nodeId === boardId));
+  const placed = !!boardOnPlan(project, boardId);
   const r = useMemo(() => (placed ? reorganize(project, boardId, t, { lightingDrop }) : null), [placed, project, boardId, t, lightingDrop]);
   const three = /^\s*3/.test(String(project.meta.supply ?? ''));
   const f = (v: number | undefined, d = 1) => (v === undefined ? '—' : fmtNum(roundTo(v, d), lang));

@@ -85,12 +85,39 @@ describe('fenêtre « Réorganiser les circuits »', () => {
     document.body.append(host);
     root = createRoot(host);
     act(() => root!.render(<ReorganizeDialog onClose={() => (closed = true)} />));
-    expect(host.textContent).toContain('Posez d’abord le tableau sur le plan');
+    expect(host.textContent).toContain('Posez d’abord le tableau à sa place sur le plan');
     expect([...host.querySelectorAll('button')].some((b) => b.textContent === 'Appliquer')).toBe(false);
     const place = [...host.querySelectorAll('button')].find((b) => b.textContent === useStore.getState().t('action.placeOnPlan'))!;
     act(() => place.click());
     expect(closed).toBe(true);
     expect(useStore.getState().view).toBe('plan');
     expect(useStore.getState().placingId).toBe(board.id);
+  });
+
+  it('tableau rangé dans la colonne « à placer » (hors des murs) : pas encore posé', () => {
+    useStore.getState().setLang('fr');
+    const p = sample();
+    const board = realBoards(p)[0];
+    const page = p.plan.pages[0];
+    page.walls = [
+      { a: { x: 0, y: 0 }, b: { x: 12000, y: 0 }, thickness: 200 },
+      { a: { x: 12000, y: 0 }, b: { x: 12000, y: 4000 }, thickness: 200 },
+    ];
+    page.symbols = page.symbols.map((x) => (x.nodeId === board.id ? { ...x, pos: { x: -900, y: 0 } } : x));
+    useStore.getState().loadProject(p, 'test.json');
+    const host = document.createElement('div');
+    document.body.append(host);
+    root = createRoot(host);
+    act(() => root!.render(<ReorganizeDialog onClose={() => undefined} />));
+    expect(host.textContent).toContain('Posez d’abord le tableau à sa place sur le plan');
+    // Dans le bâtiment : la proposition est calculée
+    act(() => root!.unmount());
+    root = null;
+    useStore.getState().loadProject({ ...p, plan: { ...p.plan, pages: [{ ...page, symbols: page.symbols.map((x) => (x.nodeId === board.id ? { ...x, pos: { x: 100, y: 100 } } : x)) }] } }, 'test.json');
+    const host2 = document.createElement('div');
+    document.body.append(host2);
+    root = createRoot(host2);
+    act(() => root!.render(<ReorganizeDialog onClose={() => undefined} />));
+    expect(host2.textContent).toContain('Appliquer');
   });
 });

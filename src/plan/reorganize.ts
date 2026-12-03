@@ -30,7 +30,7 @@
 import type { ElNode, Project } from '../model/types';
 import { ancestors, removeNode, updateNode } from '../model/tree';
 import { isSurveyPart } from '../rules';
-import { estimateCableLengths, runLengthM, runMm, type PlacedAt } from '../calc/cableLength';
+import { estimateCableLengths, insideWalls, runLengthM, runMm, type PlacedAt } from '../calc/cableLength';
 import { calcCircuit, conservativeDropPct, VDROP_LIMIT } from '../calc/electrical';
 import { circuitPower, imbalance, PHASES, type Phase } from '../calc/balance';
 import { SECTION_MIN_GENERAL, SECTION_MIN_NO_SOCKET, SOCKETS_PER_CIRCUIT_MAX } from '../regulations/be/values';
@@ -286,6 +286,15 @@ function assignPhases(project: Project, board: ElNode): { project: Project; unkn
   return { project: { ...project, roots }, unknown: rest.reduce((s, g) => s + g.circuits, 0) };
 }
 
+/** Place du tableau sur le plan, s'il y est vraiment posé (pas dans la colonne « à placer », voir insideWalls). */
+export function boardOnPlan(project: Project, boardId: string): PlacedAt | undefined {
+  for (const [i, pg] of project.plan.pages.entries()) {
+    const s = pg.symbols.find((x) => x.nodeId === boardId);
+    if (s) return insideWalls(pg, s.pos) ? { page: i, pos: s.pos } : undefined;
+  }
+  return undefined;
+}
+
 export function reorganize(project: Project, boardId: string, t: T, opts: ReorgOptions = {}): ReorgResult {
   const board = realBoards(project).find((b) => b.id === boardId);
   const estimatedBefore = estimateCableLengths(project).project;
@@ -298,7 +307,7 @@ export function reorganize(project: Project, boardId: string, t: T, opts: ReorgO
   project.plan.pages.forEach((pg, i) => {
     for (const s of pg.symbols) if (!where.has(s.nodeId)) where.set(s.nodeId, { page: i, pos: s.pos });
   });
-  const start = where.get(board.id);
+  const start = boardOnPlan(project, board.id);
   if (!start) notes.push({ code: 'noBoard' });
   const roomAt = (at: PlacedAt) => (project.plan.pages[at.page]?.rooms ?? []).find((r) => r.polygon.length >= 3 && pointInPolygon(at.pos, r.polygon));
 
