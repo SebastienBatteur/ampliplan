@@ -13,7 +13,7 @@ import { createNode, uid } from '../model/tree';
 import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, RoomEquipment, RoomType } from '../model/types';
 import { FURNITURE, type FurnitureKind } from './furniture';
 import { orientSymbols } from './geometry';
-import { clockwise, interiorPoint, polygonArea, polygonInside, walledEdges, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
+import { clockwise, interiorPoint, polygonArea, polygonInside, wallBacked, walledEdges, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
 
 export type { RoomType } from '../model/types';
 
@@ -185,16 +185,23 @@ class Shape {
   readonly center: Pt;
   /** Côtés le long d'un vrai mur (pas une limite tracée entre deux espaces) : seuls à recevoir prises et meubles. */
   readonly walled: boolean[];
+  readonly walls: PlanPage['walls'];
   constructor(poly: Pt[], walls: PlanPage['walls'] = []) {
     this.poly = clockwise(poly);
     this.n = this.poly.length;
     // Pièce en L ou en U : le centre de gravité peut tomber dehors
     this.center = interiorPoint(this.poly);
-    const w = walledEdges(this.poly, walls);
-    this.walled = w.some(Boolean) ? w : w.map(() => true);
+    this.walls = walls;
+    // Page sans mur : tous les côtés comptent ; page avec murs : seulement ceux qui en longent un (aucun pour une pièce
+    // tracée en plein espace ouvert : prises et interrupteurs vont alors à l'intérieur, sans meuble contre un mur)
+    this.walled = walledEdges(this.poly, walls);
   }
   isWall(i: number) {
     return this.walled[((i % this.n) + this.n) % this.n];
+  }
+  /** Position `f` du côté `i` adossée à un vrai mur (un côté peut n'être longé par un mur que sur une partie). */
+  backedAt(i: number, f: number) {
+    return !this.walls.length || (this.isWall(i) && wallBacked(this.onSide(i, f, 0), this.walls));
   }
   /** Point ramené contre le vrai mur le plus proche, à `m` de lui. */
   toWall(p: Pt, m: number): Pt {
@@ -203,12 +210,16 @@ class Shape {
     for (let i = 0; i < this.n; i++) {
       if (!this.isWall(i)) continue;
       const e = this.edge(i);
-      const t = Math.max(0.05, Math.min(0.95, ((p.x - e.a.x) * e.u.x + (p.y - e.a.y) * e.u.y) / e.len));
-      const q = { x: e.a.x + e.u.x * e.len * t + e.nIn.x * m, y: e.a.y + e.u.y * e.len * t + e.nIn.y * m };
-      const d = dist(p, q);
-      if (d < bd && this.contains(q, m - 1)) {
-        best = q;
-        bd = d;
+      // Positions le long du côté, seulement là où un mur l'adosse
+      for (let k = 0; k <= 20; k++) {
+        const t = 0.05 + (0.9 * k) / 20;
+        if (!this.backedAt(i, t)) continue;
+        const q = { x: e.a.x + e.u.x * e.len * t + e.nIn.x * m, y: e.a.y + e.u.y * e.len * t + e.nIn.y * m };
+        const d = dist(p, q);
+        if (d < bd && this.contains(q, m - 1)) {
+          best = q;
+          bd = d;
+        }
       }
     }
     return best ?? this.clampIn(p, m);
@@ -354,7 +365,7 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
   };
   // Contre un vrai mur seulement (pas contre une limite tracée entre deux espaces)
   const put = (k: FurnitureKind, s: number, f: number, extra = 0) => {
-    if (sh.isWall(s)) add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
+    if (sh.backedAt(s, f)) add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
   };
   const fits = (k: FurnitureKind, s: number) => FURNITURE[k].w + 200 <= sh.len(s) && FURNITURE[k].h + 400 <= sh.depth(s);
   if (type === 'kitchen' || type === 'bathroom' || type === 'laundry') {
@@ -496,7 +507,12 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
 
   // Prises le long des murs : on fait le tour de la pièce depuis la porte, positions régulières
   // Interrupteur : contre un vrai mur (ramené sur le plus proche s'il tombe sur une limite tracée)
-  const onWall = (p: Pt): Pt => (sh.isWall(sh.sideOf(p)) ? p : sh.toWall(p, 120));
+  const onWall = (p: Pt): Pt => {
+    const i = sh.sideOf(p);
+    const e = sh.edge(i);
+    const f = ((p.x - e.a.x) * e.u.x + (p.y - e.a.y) * e.u.y) / e.len;
+    return sh.backedAt(i, f) ? p : sh.toWall(p, 120);
+  };
   const wallQueue: Pt[] = [];
   let steps = 0;
   const fillWall = (count: number) => {
@@ -511,7 +527,7 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
         const s = (start + k) % sh.n;
         const len = per[s];
         if (len > 0 && d <= len) {
-          wallQueue.push(sh.clampIn(sh.onSide(s, d / len, 120), 120));
+          if (sh.backedAt(s, d / len)) wallQueue.push(sh.clampIn(sh.onSide(s, d / len, 120), 120));
           break;
         }
         d -= len;

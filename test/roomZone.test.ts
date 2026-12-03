@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProject } from '../src/model/tree';
 import type { PlanPage, Pt } from '../src/model/types';
-import { centroid, clockwise, detectRoom, nearestEdge, pointInPolygon, polygonArea, rectPolygon } from '../src/plan/roomZone';
+import { centroid, clockwise, detectRoom, nearestEdge, overlapRatio, pointInPolygon, polygonArea, rectPolygon } from '../src/plan/roomZone';
 
 const T = 200;
 const wall = (a: Pt, b: Pt) => ({ a, b, thickness: T });
@@ -126,5 +126,15 @@ describe('contour redressé', () => {
       const b = poly[(i + 1) % poly.length];
       expect(a.x === b.x || a.y === b.y, JSON.stringify([a, b])).toBe(true);
     }
+  });
+});
+
+describe('recouvrement de deux contours (même pièce tracée deux fois)', () => {
+  it('même contour : 1 ; décalé de 1,9 m sur 4 m : nettement moins ; petite pièce au centre d’une grande : peu', () => {
+    const a = rectPolygon({ x0: 0, y0: 0, x1: 4000, y1: 4000 });
+    expect(overlapRatio(a, a)).toBeCloseTo(1, 5);
+    expect(overlapRatio(a, rectPolygon({ x0: 20, y0: 10, x1: 4010, y1: 3990 }))).toBeGreaterThan(0.85);
+    expect(overlapRatio(a, rectPolygon({ x0: 1900, y0: 0, x1: 5900, y1: 4000 }))).toBeLessThan(0.6);
+    expect(overlapRatio(a, rectPolygon({ x0: 1500, y0: 1500, x1: 2500, y1: 2500 }))).toBeLessThan(0.1);
   });
 });

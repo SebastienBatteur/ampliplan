@@ -179,6 +179,33 @@ describe('équiper la pièce', () => {
     for (const f of pg.furniture ?? []) expect(f.center.x + f.w / 2, f.kind).toBeLessThan(3900);
   });
 
+  it('mur réel sur une partie du côté seulement : prises et interrupteur là où le mur existe', () => {
+    const p = emptyProject();
+    const page: PlanPage = { ...p.plan.pages[0], walls: [{ a: { x: 0, y: 0 }, b: { x: 4000, y: 0 }, thickness: 200 }], openings: [], symbols: [], furniture: [] };
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [page] } };
+    const poly = rectPolygon({ x0: 0, y0: 100, x1: 6000, y1: 4000 });
+    const r = equipRoomShape(proj, 0, { name: 'Bureau', type: 'office', polygon: poly }, { furniture: true });
+    const pg = r.project.plan.pages[0];
+    const kinds = new Map(all(r.project.loose).map((n) => [n.id, n.kind]));
+    for (const sym of pg.symbols) {
+      const k = kinds.get(sym.nodeId);
+      if (k === 'light') continue;
+      // Près du seul mur (en haut), jamais au-delà de sa fin (x = 4000)
+      if (sym.pos.y < 500) expect(sym.pos.x, k + JSON.stringify(sym.pos)).toBeLessThan(4100);
+    }
+    for (const f of pg.furniture ?? []) expect(f.center.x + f.w / 2, f.kind).toBeLessThan(4200);
+  });
+
+  it('pièce tracée sans aucun mur autour, sur une page qui en a : pas de meuble contre une limite, points dedans', () => {
+    const p = emptyProject();
+    const page: PlanPage = { ...p.plan.pages[0], walls: [{ a: { x: 0, y: 0 }, b: { x: 10000, y: 0 }, thickness: 200 }], openings: [], symbols: [], furniture: [] };
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [page] } };
+    const poly = rectPolygon({ x0: 2000, y0: 3000, x1: 6000, y1: 6000 });
+    const r = equipRoomShape(proj, 0, { name: 'Coin bureau', type: 'office', polygon: poly }, { furniture: true });
+    expect(r.project.plan.pages[0].furniture).toEqual([]);
+    for (const sym of r.project.plan.pages[0].symbols) expect(pointInPolygon(sym.pos, poly)).toBe(true);
+  });
+
   it('petite chambre (moins de 9 m²) : lit simple ; chambre plus grande : lit double', () => {
     const p = emptyProject();
     const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };

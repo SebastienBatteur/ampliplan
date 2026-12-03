@@ -40,7 +40,7 @@ import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
 import { removeEquipment } from '../plan/roomEquipment';
-import { clockwise, detectRoom, interiorPoint, pointInPolygon, polygonArea } from '../plan/roomZone';
+import { clockwise, detectRoom, interiorPoint, overlapRatio, pointInPolygon, polygonArea } from '../plan/roomZone';
 import { roomTypeOf } from '../plan/roomKit';
 
 /** Échelle des symboles sur le plan (unités symbole → mm). */
@@ -472,13 +472,10 @@ export function PlanView() {
     // Double-clic de fin de tracé : points répétés retirés
     const polygon = clockwise(pts.filter((q, i, a) => i === 0 || dist(q, a[i - 1]) > 1));
     if (polygon.length < 3) return;
-    // Même pièce déjà définie (second clic, double-clic) : on l'ouvre au lieu d'en créer une deuxième
-    const twin = roomAt(interiorPoint(polygon));
-    if (twin >= 0) {
-      const a = polygonArea(page.rooms![twin].polygon);
-      const b = polygonArea(polygon);
-      if (b > a * 0.8 && b < a * 1.25) return openRoom(twin);
-    }
+    // Même pièce déjà définie (second clic, double-clic, contour presque identique) : on l'ouvre au lieu d'en créer une
+    // deuxième ; toutes les pièces sont comparées, par leur recouvrement réel
+    const twin = (page.rooms ?? []).findIndex((r) => overlapRatio(r.polygon, polygon) >= 0.85);
+    if (twin >= 0) return openRoom(twin);
     // Points alignés ou contour minuscule : pas une pièce
     if (polygonArea(polygon) < MIN_ROOM_AREA) {
       alert(t('room.tooSmall'));

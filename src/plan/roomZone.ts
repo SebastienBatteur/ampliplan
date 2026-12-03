@@ -35,6 +35,11 @@ const segDist = (p: Pt, s: Seg) => {
  * Côtés du contour qui longent un vrai mur de la page (et non une limite tracée entre deux espaces ouverts) : au moins
  * 60 % des points du côté à moins d'une demi-épaisseur de mur (+ 150 mm) d'un mur. Page sans mur : tous les côtés.
  */
+/** Point du contour adossé à un vrai mur (à moins d'une demi-épaisseur + 150 mm de son axe). */
+export function wallBacked(q: Pt, walls: { a: Pt; b: Pt; thickness: number }[]): boolean {
+  return walls.some((w) => segDist(q, { a: w.a, b: w.b, half: 0 }) <= w.thickness / 2 + 150);
+}
+
 export function walledEdges(poly: Pt[], walls: { a: Pt; b: Pt; thickness: number }[]): boolean[] {
   if (!walls.length) return poly.map(() => true);
   return poly.map((a, i) => {
@@ -44,7 +49,7 @@ export function walledEdges(poly: Pt[], walls: { a: Pt; b: Pt; thickness: number
     for (let k = 0; k < N; k++) {
       const f = (k + 0.5) / N;
       const q = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
-      if (walls.some((w) => segDist(q, { a: w.a, b: w.b, half: 0 }) <= w.thickness / 2 + 150)) near++;
+      if (wallBacked(q, walls)) near++;
     }
     return near >= 0.6 * N;
   });
@@ -370,6 +375,28 @@ export function polygonInside(inner: Pt[], poly: Pt[], tol = 1): boolean {
   for (let i = 0; i < inner.length; i++)
     for (let j = 0; j < poly.length; j++) if (crosses(inner[i], inner[(i + 1) % inner.length], poly[j], poly[(j + 1) % poly.length])) return false;
   return true;
+}
+
+/** Recouvrement de deux contours (surface commune / surface réunie, 0 à 1), estimé sur une grille de 60 × 60. */
+export function overlapRatio(a: Pt[], b: Pt[]): number {
+  if (a.length < 3 || b.length < 3) return 0;
+  const pts = [...a, ...b];
+  const x0 = Math.min(...pts.map((q) => q.x));
+  const y0 = Math.min(...pts.map((q) => q.y));
+  const w = Math.max(...pts.map((q) => q.x)) - x0;
+  const h = Math.max(...pts.map((q) => q.y)) - y0;
+  const N = 60;
+  let both = 0;
+  let either = 0;
+  for (let i = 0; i < N; i++)
+    for (let j = 0; j < N; j++) {
+      const q = { x: x0 + (w * (i + 0.5)) / N, y: y0 + (h * (j + 0.5)) / N };
+      const ia = pointInPolygon(q, a);
+      const ib = pointInPolygon(q, b);
+      if (ia && ib) both++;
+      if (ia || ib) either++;
+    }
+  return either ? both / either : 0;
 }
 
 export function perimeter(poly: Pt[]): number {
