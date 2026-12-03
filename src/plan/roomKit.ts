@@ -10,10 +10,10 @@
  */
 import { interpretLabel } from '../assist/labels';
 import { createNode, uid } from '../model/tree';
-import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, RoomType } from '../model/types';
+import type { ElNode, Furniture, NodeKind, PlanPage, Project, Pt, RoomEquipment, RoomType } from '../model/types';
 import { FURNITURE, type FurnitureKind } from './furniture';
 import { orientSymbols } from './geometry';
-import { clockwise, interiorPoint, polygonArea, polygonInside, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
+import { clockwise, interiorPoint, polygonArea, polygonInside, walledEdges, nearestEdge, perimeter, pointInPolygon, rectPolygon } from './roomZone';
 
 export type { RoomType } from '../model/types';
 
@@ -183,11 +183,35 @@ class Shape {
   readonly poly: Pt[];
   readonly n: number;
   readonly center: Pt;
-  constructor(poly: Pt[]) {
+  /** Côtés le long d'un vrai mur (pas une limite tracée entre deux espaces) : seuls à recevoir prises et meubles. */
+  readonly walled: boolean[];
+  constructor(poly: Pt[], walls: PlanPage['walls'] = []) {
     this.poly = clockwise(poly);
     this.n = this.poly.length;
     // Pièce en L ou en U : le centre de gravité peut tomber dehors
     this.center = interiorPoint(this.poly);
+    const w = walledEdges(this.poly, walls);
+    this.walled = w.some(Boolean) ? w : w.map(() => true);
+  }
+  isWall(i: number) {
+    return this.walled[((i % this.n) + this.n) % this.n];
+  }
+  /** Point ramené contre le vrai mur le plus proche, à `m` de lui. */
+  toWall(p: Pt, m: number): Pt {
+    let best: Pt | null = null;
+    let bd = Infinity;
+    for (let i = 0; i < this.n; i++) {
+      if (!this.isWall(i)) continue;
+      const e = this.edge(i);
+      const t = Math.max(0.05, Math.min(0.95, ((p.x - e.a.x) * e.u.x + (p.y - e.a.y) * e.u.y) / e.len));
+      const q = { x: e.a.x + e.u.x * e.len * t + e.nIn.x * m, y: e.a.y + e.u.y * e.len * t + e.nIn.y * m };
+      const d = dist(p, q);
+      if (d < bd && this.contains(q, m - 1)) {
+        best = q;
+        bd = d;
+      }
+    }
+    return best ?? this.clampIn(p, m);
   }
   edge(i: number) {
     const a = this.poly[((i % this.n) + this.n) % this.n];
@@ -254,16 +278,24 @@ class Shape {
   opposite(i: number) {
     const ni = this.edge(i).nIn;
     let best = -1;
+    // Vrai mur d'abord, le plus long ; une limite tracée seulement s'il n'y a pas de mur en face
+    const score = (j: number) => (this.isWall(j) ? 1e9 : 0) + this.len(j);
     for (let j = 0; j < this.n; j++) {
       const nj = this.edge(j).nIn;
-      if (j !== i && ni.x * nj.x + ni.y * nj.y < -0.7 && (best < 0 || this.len(j) > this.len(best))) best = j;
+      if (j !== i && ni.x * nj.x + ni.y * nj.y < -0.7 && (best < 0 || score(j) > score(best))) best = j;
     }
     return best >= 0 ? best : (i + Math.floor(this.n / 2)) % this.n;
   }
   /** Côté du haut (le plus haut à l'écran) : mur principal par défaut, sans porte. */
   top() {
-    let best = 0;
-    for (let i = 1; i < this.n; i++) if (mid(this.edge(i).a, this.edge(i).b).y < mid(this.edge(best).a, this.edge(best).b).y - 0.5) best = i;
+    let best = -1;
+    for (let i = 0; i < this.n; i++) if (this.isWall(i) && (best < 0 || mid(this.edge(i).a, this.edge(i).b).y < mid(this.edge(best).a, this.edge(best).b).y - 0.5)) best = i;
+    return Math.max(0, best);
+  }
+  /** Plus long vrai mur, hors du côté `not`. */
+  longestWall(not: number | null) {
+    let best = -1;
+    for (let i = 0; i < this.n; i++) if (i !== not && this.isWall(i) && (best < 0 || this.len(i) > this.len(best))) best = i;
     return best;
   }
   /** Rotation d'un meuble dont le dos (−y local) est contre le côté `i`. */
@@ -320,7 +352,10 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
     ].map(([a, b]) => ({ x: c.x + (u.x * a * w + v.x * b * h) / 2, y: c.y + (u.y * a * w + v.y * b * h) / 2 }));
     if (polygonInside(corners, sh.poly)) out.push({ id: uid(), kind: k, center: { x: Math.round(c.x), y: Math.round(c.y) }, w, h, angle });
   };
-  const put = (k: FurnitureKind, s: number, f: number, extra = 0) => add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
+  // Contre un vrai mur seulement (pas contre une limite tracée entre deux espaces)
+  const put = (k: FurnitureKind, s: number, f: number, extra = 0) => {
+    if (sh.isWall(s)) add(k, sh.onSide(s, f, FURNITURE[k].h / 2 + 20 + extra), sh.backAngle(s));
+  };
   const fits = (k: FurnitureKind, s: number) => FURNITURE[k].w + 200 <= sh.len(s) && FURNITURE[k].h + 400 <= sh.depth(s);
   if (type === 'kitchen' || type === 'bathroom' || type === 'laundry') {
     // Rangée contre le mur principal, depuis un angle
@@ -352,7 +387,7 @@ function placeFurniture(type: RoomType, sh: Shape, main: number): Furniture[] {
     }
     if (k === 'wardrobe') {
       // Armoire sur un mur latéral, côté du mur principal
-      const side = (main + 1) % sh.n;
+      const side = sh.isWall(main + 1) ? (main + 1) % sh.n : (main - 1 + sh.n) % sh.n;
       if (fits(k, side)) put(k, side, 0.12 + FURNITURE[k].w / 2 / sh.len(side));
       continue;
     }
@@ -389,6 +424,9 @@ export interface RoomInput {
   /** Point de repère (nom de la pièce) : la porte la plus proche est la porte principale. */
   anchor?: Pt;
   wetRoom?: 'yes' | 'no';
+  /** Pièce définie sur le plan (absent pour un simple nom de pièce) et ce qu'elle a déjà reçu. */
+  id?: string;
+  equipment?: RoomEquipment;
 }
 
 /** Éléments du kit d'un nom de pièce (vide si la pièce n'est pas reconnue). */
@@ -432,12 +470,14 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
   if (!page || room.polygon.length < 3) return { project, points: 0, furniture: 0, added: [] };
   const type = room.type;
   const name = room.name.trim();
-  const sh = new Shape(room.polygon);
+  const sh = new Shape(room.polygon, page.walls);
   const center = sh.center;
   const anchor = room.anchor ?? center;
   const doors = roomDoors(page, sh, anchor);
   const doorSide = doors.length ? sh.sideOf(mid(doors[0].a, doors[0].b)) : null;
-  const main = doorSide !== null ? sh.opposite(doorSide) : sh.top();
+  const facing = doorSide !== null ? sh.opposite(doorSide) : sh.top();
+  // Mur principal : un vrai mur (en face de la porte si possible, sinon le plus long)
+  const main = sh.isWall(facing) ? facing : (sh.longestWall(doorSide) >= 0 ? sh.longestWall(doorSide) : facing);
 
   // Mobilier : nouveau, ou déjà présent dans la pièce (lit, plan de travail, lavabo servent de repères)
   const newFurniture = opts.furniture ? placeFurniture(type, sh, main) : [];
@@ -455,11 +495,14 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
   };
 
   // Prises le long des murs : on fait le tour de la pièce depuis la porte, positions régulières
+  // Interrupteur : contre un vrai mur (ramené sur le plus proche s'il tombe sur une limite tracée)
+  const onWall = (p: Pt): Pt => (sh.isWall(sh.sideOf(p)) ? p : sh.toWall(p, 120));
   const wallQueue: Pt[] = [];
   let steps = 0;
   const fillWall = (count: number) => {
     wallQueue.length = 0;
-    const per = Array.from({ length: sh.n }, (_, i) => sh.len(i));
+    // Le long des vrais murs seulement (une limite tracée entre deux espaces ne reçoit pas de prise)
+    const per = Array.from({ length: sh.n }, (_, i) => (sh.isWall(i) ? sh.len(i) : 0));
     const total = per.reduce((a, c) => a + c, 0);
     const start = doorSide ?? 0;
     for (let i = 0; i < count; i++) {
@@ -467,7 +510,7 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
       for (let k = 0; k < sh.n; k++) {
         const s = (start + k) % sh.n;
         const len = per[s];
-        if (d <= len) {
+        if (len > 0 && d <= len) {
           wallQueue.push(sh.clampIn(sh.onSide(s, d / len, 120), 120));
           break;
         }
@@ -548,15 +591,15 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
         return p;
       }
       case 'door': {
-        const p = doors.length ? besideDoor(sh, doors[0]) : sh.clampIn(sh.onSide(sh.opposite(main), 0.1, 120), 120);
+        const p = onWall(doors.length ? besideDoor(sh, doors[0]) : sh.clampIn(sh.onSide(sh.opposite(main), 0.1, 120), 120));
         firstSwitch = p;
         return free(p) ? p : wallSlot(1);
       }
       case 'door2': {
-        if (doors[1]) return besideDoor(sh, doors[1]);
+        if (doors[1]) return onWall(besideDoor(sh, doors[1]));
         const f: Pt = firstSwitch ?? sh.poly[0];
         // Mur opposé, à la même hauteur relative
-        return sh.clampIn({ x: 2 * center.x - f.x, y: 2 * center.y - f.y }, 150);
+        return onWall(sh.clampIn({ x: 2 * center.x - f.x, y: 2 * center.y - f.y }, 150));
       }
       case 'bedside':
         return bedsides.find(free) ?? wallSlot(1);

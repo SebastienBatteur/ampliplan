@@ -31,6 +31,25 @@ const segDist = (p: Pt, s: Seg) => {
   return Math.hypot(p.x - s.a.x - t * dx, p.y - s.a.y - t * dy);
 };
 
+/**
+ * Côtés du contour qui longent un vrai mur de la page (et non une limite tracée entre deux espaces ouverts) : au moins
+ * 60 % des points du côté à moins d'une demi-épaisseur de mur (+ 150 mm) d'un mur. Page sans mur : tous les côtés.
+ */
+export function walledEdges(poly: Pt[], walls: { a: Pt; b: Pt; thickness: number }[]): boolean[] {
+  if (!walls.length) return poly.map(() => true);
+  return poly.map((a, i) => {
+    const b = poly[(i + 1) % poly.length];
+    let near = 0;
+    const N = 9;
+    for (let k = 0; k < N; k++) {
+      const f = (k + 0.5) / N;
+      const q = { x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f };
+      if (walls.some((w) => segDist(q, { a: w.a, b: w.b, half: 0 }) <= w.thickness / 2 + 150)) near++;
+    }
+    return near >= 0.6 * N;
+  });
+}
+
 /** Contour intérieur de la zone fermée par des murs qui contient `p` (sens horaire à l'écran), ou null. */
 export function detectRoom(page: PlanPage, p: Pt): Pt[] | null {
   const segs: Seg[] = [

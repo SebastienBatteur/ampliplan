@@ -191,6 +191,16 @@ export type RoomType = (typeof ROOM_TYPES)[number];
  * Pièce définie sur le plan (zone fermée par des murs, ou contour tracé). Les éléments de la pièce la désignent par
  * leur emplacement (`ElNode.location` = nom de la pièce) : la pièce ne change rien à l'installation électrique.
  */
+/** Éléments ajoutés à une pièce par « Équiper la pièce ». */
+export interface RoomEquipment {
+  /** Par élément de l'équipement type : les points ajoutés (racines des sous-arbres). */
+  items: { key: string; nodes: string[] }[];
+  /** Meubles ajoutés. */
+  furniture: string[];
+  /** Circuits, câbles et différentiels créés pour les raccorder. */
+  created: string[];
+}
+
 export interface Room {
   id: string;
   name: string;
@@ -200,6 +210,11 @@ export interface Room {
   polygon: Pt[];
   /** Local contenant une baignoire ou une douche : repris sur les éléments ajoutés (propriété wetRoom). */
   wetRoom?: 'yes' | 'no';
+  /**
+   * Ce que « Équiper la pièce » a ajouté (ids) : pour enregistrer un changement d'équipement et, à la suppression de
+   * la pièce, retirer ce qui y est encore. Absent : pièce jamais équipée.
+   */
+  equipment?: RoomEquipment;
 }
 
 export interface PlanPage {

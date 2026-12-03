@@ -154,6 +154,31 @@ describe('équiper la pièce', () => {
     expect(r.added[1].nodes).toHaveLength(8);
   });
 
+  it('espace ouvert partagé par une limite tracée : prises, interrupteurs et meubles sur les vrais murs seulement', () => {
+    const p = emptyProject();
+    const T = 200;
+    const pts = [{ x: 0, y: 0 }, { x: 8000, y: 0 }, { x: 8000, y: 4000 }, { x: 0, y: 4000 }];
+    const page: PlanPage = {
+      ...p.plan.pages[0],
+      walls: pts.map((a, i) => ({ a, b: pts[(i + 1) % pts.length], thickness: T })),
+      openings: [{ kind: 'door', a: { x: 600, y: 4000 }, b: { x: 1500, y: 4000 }, width: T }],
+      symbols: [],
+      furniture: [],
+    };
+    const proj: Project = { ...p, plan: { ...p.plan, pages: [page] } };
+    // Salon : moitié gauche ; son côté droit (x = 4000) est une limite tracée, sans mur
+    const salon = rectPolygon({ x0: 100, y0: 100, x1: 4000, y1: 3900 });
+    const r = equipRoomShape(proj, 0, { name: 'Salon', type: 'living', polygon: salon }, { furniture: true });
+    const pg = r.project.plan.pages[0];
+    const kinds = new Map(all(r.project.loose).map((n) => [n.id, n.kind]));
+    for (const sym of pg.symbols) {
+      if (kinds.get(sym.nodeId) === 'light') continue; // au plafond
+      expect(sym.pos.x, kinds.get(sym.nodeId) + JSON.stringify(sym.pos)).toBeLessThan(3600);
+    }
+    // Aucun meuble dos à la limite tracée (dos vers +x : angle 270)
+    for (const f of pg.furniture ?? []) expect(f.center.x + f.w / 2, f.kind).toBeLessThan(3900);
+  });
+
   it('petite chambre (moins de 9 m²) : lit simple ; chambre plus grande : lit double', () => {
     const p = emptyProject();
     const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };
