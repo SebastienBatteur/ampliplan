@@ -329,6 +329,39 @@ describe('géométrie de l’équipement : pièces irrégulières', () => {
     expect(interiorPoint(r)).toEqual(centroid(r));
   });
 
+  it('buanderie : chaque prise d’appareil contre son meuble, l’appareil sur le meuble (lave-linge et sa prise côte à côte)', () => {
+    const p = room('Buanderie');
+    const poly = rectPolygon({ x0: 100, y0: 100, x1: 3900, y1: 2900 });
+    const r = equipRoomShape(p, 0, { name: 'Buanderie', type: 'laundry', polygon: poly }, { furniture: true });
+    const page = r.project.plan.pages[0];
+    const washers = page.furniture!.filter((f) => f.kind === 'washer');
+    expect(washers).toHaveLength(2);
+    const pos = (id: string) => page.symbols.find((x) => x.nodeId === id)!.pos;
+    const near = (q: { x: number; y: number }, c: { x: number; y: number }, d: number) => Math.hypot(q.x - c.x, q.y - c.y) <= d;
+    const used = new Set<string>();
+    for (const key of ['app.washingMachine', 'app.dryer']) {
+      const socket = r.added.find((a) => a.key === key)!.nodes[0];
+      const app = socket.children[0];
+      const f = washers.find((w) => near(pos(app.id), w.center, 1))!;
+      expect(f).toBeDefined();
+      used.add(f.id);
+      // Prise à moins d'un mètre du centre de son meuble
+      expect(near(pos(socket.id), f.center, 1000)).toBe(true);
+    }
+    expect(used.size).toBe(2);
+  });
+
+  it('sans meuble : l’appareil reste à côté de sa prise', () => {
+    const p = room('Buanderie');
+    const poly = rectPolygon({ x0: 100, y0: 100, x1: 3900, y1: 2900 });
+    const r = equipRoomShape(p, 0, { name: 'Buanderie', type: 'laundry', polygon: poly });
+    const page = r.project.plan.pages[0];
+    const pos = (id: string) => page.symbols.find((x) => x.nodeId === id)!.pos;
+    const socket = r.added.find((a) => a.key === 'app.washingMachine')!.nodes[0];
+    const d = Math.hypot(pos(socket.id).x - pos(socket.children[0].id).x, pos(socket.id).y - pos(socket.children[0].id).y);
+    expect(d).toBeLessThan(600);
+  });
+
   it('pièce en U : points dans le contour, meubles entièrement dedans', () => {
     const p = emptyProject();
     const proj: Project = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], walls: [], openings: [], symbols: [], furniture: [] }] } };

@@ -49,7 +49,7 @@ export function roomTypeOf(text: string): RoomType | null {
 }
 
 /** Où poser un point : centre, près de la porte, le long d'un mur, au chevet, au plan de travail, au miroir. */
-type Slot = 'center' | 'door' | 'door2' | 'doorAt' | 'line' | 'wall' | 'bedside' | 'counter' | 'mirror' | 'hob';
+type Slot = 'center' | 'door' | 'door2' | 'doorAt' | 'line' | 'wall' | 'bedside' | 'counter' | 'mirror' | 'hob' | 'furniture' | 'onFurniture';
 
 interface Spec {
   kind: NodeKind;
@@ -57,6 +57,8 @@ interface Spec {
   slot: Slot;
   /** 'doorAt' : rang du point de commande (porte) ; 'line' : rang du luminaire sur la longueur de la pièce. */
   at?: number;
+  /** 'furniture' : meubles où va l'appareil (le premier libre de la pièce) ; la prise est au mur, juste à côté. */
+  near?: FurnitureKind[];
   children?: Spec[];
 }
 
@@ -87,9 +89,21 @@ const sockets = (key: string, qty: number, count: number, slot: Slot = 'wall', p
   qty,
   spec: { kind: 'socket', props: { count, ...props }, slot },
 });
+/** Meuble qui reçoit l'appareil : sa prise est posée contre lui (lave-linge et sa prise côte à côte). */
+const APPLIANCE_FURNITURE: Record<string, FurnitureKind[]> = {
+  washingMachine: ['washer'],
+  dryer: ['washer'],
+  fridge: ['fridge'],
+  freezer: ['fridge'],
+  dishwasher: ['counter'],
+};
 const appliance = (applianceType: string, viaSocket = false, slot: Slot = 'wall'): KitItem =>
   viaSocket
-    ? { key: 'app.' + applianceType, qty: 1, spec: { kind: 'socket', props: { count: 1 }, slot: 'wall', children: [{ kind: 'appliance', props: { applianceType }, slot: 'wall' }] } }
+    ? {
+        key: 'app.' + applianceType,
+        qty: 1,
+        spec: { kind: 'socket', props: { count: 1 }, slot: 'furniture', near: APPLIANCE_FURNITURE[applianceType], children: [{ kind: 'appliance', props: { applianceType }, slot: 'onFurniture' }] },
+      }
     : { key: 'app.' + applianceType, qty: 1, spec: { kind: 'appliance', props: { applianceType }, slot } };
 const other = (otherType: string): KitItem => ({ key: 'other.' + otherType, qty: 1, spec: { kind: 'other', props: { otherType }, slot: 'wall' } });
 
@@ -134,7 +148,7 @@ export const ROOM_FURNITURE: Partial<Record<RoomType, FurnitureKind[]>> = {
   kitchen: ['fridge', 'counter', 'sink', 'counter', 'hob', 'counter'],
   bathroom: ['bathtub', 'washbasin', 'wc'],
   wc: ['wc'],
-  laundry: ['washer'],
+  laundry: ['washer', 'washer'],
   office: ['desk'],
 };
 
@@ -769,12 +783,37 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
         return mirrorSlots.find(free) ?? wallSlot(1);
       case 'hob':
         return hobSlots.find(free) ?? wallSlot(1);
+      case 'furniture': {
+        // Prise au mur, juste à côté du meuble de l'appareil (de part et d'autre, sinon derrière) ; le meuble est réservé
+        const f = allFurniture.find((x) => ((s.near ?? []) as string[]).includes(x.kind) && !usedFurniture.has(x));
+        nearFurniture = f ?? null;
+        if (!f) return wallSlot(1);
+        usedFurniture.add(f);
+        const rad = (f.angle * Math.PI) / 180;
+        const ux = { x: Math.cos(rad), y: Math.sin(rad) };
+        const back = { x: Math.sin(rad), y: -Math.cos(rad) };
+        const base = { x: f.center.x + back.x * (f.h / 2 - 80), y: f.center.y + back.y * (f.h / 2 - 80) };
+        const spots = [1, -1, 0].map((sgn) => sh.clampIn({ x: base.x + ux.x * sgn * (f.w / 2 + 150), y: base.y + ux.y * sgn * (f.w / 2 + 150) }, 100));
+        return spots.find((p) => free(p) && avoidDoors(p)) ?? spots.find(free) ?? wallSlot(1);
+      }
+      case 'onFurniture': {
+        // L'appareil sur son meuble ; sans meuble, à côté de sa prise, vers l'intérieur de la pièce
+        if (nearFurniture) return nearFurniture.center;
+        const q = lastPos ?? center;
+        const dx = center.x - q.x;
+        const dy = center.y - q.y;
+        const d = Math.hypot(dx, dy) || 1;
+        return sh.clampIn({ x: q.x + (dx / d) * 450, y: q.y + (dy / d) * 450 }, 150);
+      }
       default:
         return wallSlot(1);
     }
   };
 
   const chosen = kitForRoom(type, room.polygon, page).filter((it) => !opts.items || opts.items.includes(it.key));
+  const usedFurniture = new Set<(typeof allFurniture)[number]>();
+  let nearFurniture: (typeof allFurniture)[number] | null = null;
+  let lastPos: Pt | null = null;
   const added: EquipResult['added'] = [];
   const symbols: PlanPage['symbols'] = [];
   const build = (s: Spec): ElNode => {
@@ -783,6 +822,7 @@ export function equipRoomShape(project: Project, pageIndex: number, room: RoomIn
     const n = createNode(s.kind, props, { survey: opts.survey });
     n.location = name;
     const pos = take(slotPos(s));
+    lastPos = pos;
     // Luminaire au plafond : pas tourné vers un mur ; le reste (prises, interrupteurs, appliques) l'est
     symbols.push({ nodeId: n.id, pos, rotation: 0, autoRotate: s.slot !== 'center' });
     const line = (s.children ?? []).filter((c) => c.slot === 'line').length;
