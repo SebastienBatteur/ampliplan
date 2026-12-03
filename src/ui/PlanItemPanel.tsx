@@ -169,7 +169,7 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
           </button>
         </div>
         {r.type ? (
-          <RoomEquip key={r.id + r.type + r.name + (r.wetRoom ?? '')} room={{ name: r.name, type: r.type, polygon: r.polygon, wetRoom: r.wetRoom }} />
+          <RoomEquip key={r.id + r.type + r.name + (r.wetRoom ?? '')} room={{ id: r.id, name: r.name, type: r.type, polygon: r.polygon, wetRoom: r.wetRoom, equipment: r.equipment }} />
         ) : (
           <p className="muted small">{t('room.chooseType')}</p>
         )}

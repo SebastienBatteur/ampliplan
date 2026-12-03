@@ -84,6 +84,14 @@ const page = z.looseObject({
         type: z.enum(ROOM_TYPES).optional().catch(undefined),
         polygon: z.array(pt),
         wetRoom: z.enum(['yes', 'no']).optional().catch(undefined),
+        equipment: z
+          .object({
+            items: z.array(z.object({ key: z.string(), nodes: z.array(z.string()) })).default([]),
+            furniture: z.array(z.string()).default([]),
+            created: z.array(z.string()).default([]),
+          })
+          .optional()
+          .catch(undefined),
       }),
     )
     .optional(),

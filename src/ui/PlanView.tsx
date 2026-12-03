@@ -39,6 +39,7 @@ import { AssetImage } from '../format/AssetImage';
 import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
+import { removeEquipment } from '../plan/roomEquipment';
 import { clockwise, detectRoom, interiorPoint, pointInPolygon, polygonArea } from '../plan/roomZone';
 import { roomTypeOf } from '../plan/roomKit';
 
@@ -378,6 +379,17 @@ export function PlanView() {
 
   const deleteSel = () => {
     if (!sel) return;
+    // Pièce : ce que « Équiper la pièce » y a ajouté part avec elle, s'il y est encore (une seule étape d'annulation)
+    const room = sel.type === 'room' ? (page.rooms ?? [])[sel.index] : undefined;
+    if (room?.equipment) {
+      const pi = Math.min(pageIndex, useStore.getState().project.plan.pages.length - 1);
+      useStore.getState().applyProject((p) => {
+        const r = removeEquipment(p, pi, room, 'all', true);
+        return { ...r.project, plan: { ...r.project.plan, pages: r.project.plan.pages.map((pg, i) => (i === pi ? { ...pg, rooms: (pg.rooms ?? []).filter((x) => x.id !== room.id) } : pg)) } };
+      });
+      setSel(null);
+      return;
+    }
     const key = ({ wall: 'walls', opening: 'openings', label: 'labels', image: 'images', furniture: 'furniture', room: 'rooms' } as const)[sel.type];
     editPage((pg) => ({ ...pg, [key]: ((pg[key] ?? []) as unknown[]).filter((_, i) => i !== sel.index) }));
     setSel(null);
