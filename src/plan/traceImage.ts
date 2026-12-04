@@ -2,7 +2,7 @@
  * Liaison navigateur de src/plan/trace.ts : lecture de l'image de fond, redressement, détection des murs,
  * et conversion pixels ↔ millimètres du plan (position, taille et rotation de l'image sur la page).
  */
-import { aiDoors, attachedOnly, cotesInMm, facadeOpenings, fitCotes, joinEnds, matchAiWalls, openingsOnSide, type CoteFit, type PlanHints } from './cotes';
+import { aiDoors, attachedOnly, cotesInMm, facadeOpenings, fitCotes, joinEnds, matchAiWalls, openingsOnSide, trimOvershoots, type CoteFit, type PlanHints } from './cotes';
 import type { PlanPage, Pt } from '../model/types';
 import { I18nError } from '../i18n/error';
 import { applyH, bandGaps, clipToPolygon, darkMask, density, doorsFromGaps, extractWalls, homography, insetOutline, linePairs, opening, outlineEdges, outlineQuad, quadSize, rectify, rectifyMargins, squareOutline, thinLines, toGray, wallLikeShare, type RGBA, type WallPx } from './trace';
@@ -205,6 +205,8 @@ export function traceWalls(src: RGBA, bg: Bg, hints?: Partial<PlanHints>): Trace
     walls = joinEnds(kept, envelope);
   } else if (aiWalls) walls = joinEnds(walls.filter((w) => w.thickness <= 300), envelope);
   else walls = interiorOnly(walls, envelope);
+  // Bouts qui dépassent d'un mur sans rien toucher (boisseau, conduit) : coupés au mur traversé
+  if (aiWalls || fit) walls = trimOvershoots(walls, envelope);
   // Portes intérieures : lues par l'IA si elle a lu les murs ; sinon cloisons interrompues de 60 à 130 cm (y compris
   // face à une façade)
   const found = aiWalls ? { walls, doors: aiDoors(walls, hints?.doors ?? []) } : doorsFromGaps([...envelope, ...walls]);
@@ -244,7 +246,16 @@ export function traceWalls(src: RGBA, bg: Bg, hints?: Partial<PlanHints>): Trace
       const p = e.horiz ? pxToPage(bg, { x: g, y: from.y }, src.w, src.h) : pxToPage(bg, { x: from.x, y: g }, src.w, src.h);
       return q(e.horiz ? p.x : p.y);
     };
-    const gaps = bandGaps(gray, { x0: from.x, y0: from.y, x1: to.x, y1: to.y }, e.horiz, px(400), px(4000)).map(([g0, g1]) => [along(g0), along(g1)] as [number, number]);
+    // Papier de référence : bande de 50 cm dans la pièce, à 15 cm de la face intérieure du mur
+    const p0 = e.c + e.inward * (t + 150);
+    const p1 = e.c + e.inward * (t + 650);
+    const pa = e.horiz ? P(e.from + t, p0) : P(p0, e.from + t);
+    const pb = e.horiz ? P(e.to - t, p1) : P(p1, e.to - t);
+    const gaps = bandGaps(gray, { x0: from.x, y0: from.y, x1: to.x, y1: to.y }, e.horiz, px(400), px(4000), {
+      paper: { x0: pa.x, y0: pa.y, x1: pb.x, y1: pb.y },
+      reach: px(400),
+      dip: px(150),
+    }).map(([g0, g1]) => [along(g0), along(g1)] as [number, number]);
     const ai = openingsOnSide(hints?.openings ?? [], e).map((o) => ({ ...o, lo: Math.max(o.lo, e.from + t), hi: Math.min(o.hi, e.to - t) })).filter((o) => o.hi - o.lo >= 400);
     for (const o of facadeOpenings(gaps, ai)) {
       const a = e.horiz ? { x: o.lo, y: ax } : { x: ax, y: o.lo };

@@ -590,12 +590,27 @@ export function parseSize(s: string): { w: number; h: number } | null {
  * Ouvertures d'une façade : le long d'une bande (rectangle px, dans le sens de la façade),
  * on mesure le gris moyen ; les passages nettement plus clairs que le mur sont des ouvertures.
  * Renvoie des intervalles [début, fin] en pixels le long de la bande.
+ *
+ * Avec `paper` (bande parallèle dans la pièce, à côté du mur) : chaque position est comparée au papier voisin
+ * (le plus clair à ± `reach` px), pas à un seuil commun à toute la façade. Une photo plus claire d'un côté que de
+ * l'autre ne fait plus passer du mur hachuré bien éclairé pour une fenêtre. `dip` : un trait foncé plus court que
+ * cela (trait de coupe, montant) ne coupe pas une ouverture en deux.
  */
-export function bandGaps(g: Gray, band: { x0: number; y0: number; x1: number; y1: number }, horiz: boolean, minLen: number, maxLen: number): [number, number][] {
-  const x0 = Math.max(0, Math.round(band.x0));
-  const x1 = Math.min(g.w - 1, Math.round(band.x1));
-  const y0 = Math.max(0, Math.round(band.y0));
-  const y1 = Math.min(g.h - 1, Math.round(band.y1));
+export function bandGaps(
+  g: Gray,
+  band: { x0: number; y0: number; x1: number; y1: number },
+  horiz: boolean,
+  minLen: number,
+  maxLen: number,
+  opts: { paper?: { x0: number; y0: number; x1: number; y1: number }; reach?: number; dip?: number } = {},
+): [number, number][] {
+  const box = (b: { x0: number; y0: number; x1: number; y1: number }) => ({
+    x0: Math.max(0, Math.round(Math.min(b.x0, b.x1))),
+    x1: Math.min(g.w - 1, Math.round(Math.max(b.x0, b.x1))),
+    y0: Math.max(0, Math.round(Math.min(b.y0, b.y1))),
+    y1: Math.min(g.h - 1, Math.round(Math.max(b.y0, b.y1))),
+  });
+  const { x0, x1, y0, y1 } = box(band);
   const prof: number[] = [];
   if (horiz)
     for (let x = x0; x <= x1; x++) {
@@ -611,7 +626,7 @@ export function bandGaps(g: Gray, band: { x0: number; y0: number; x1: number; y1
     }
   if (!prof.length) return [];
   // Lissage léger (traits fins des châssis)
-  const sm = prof.map((_, i) => {
+  let sm = prof.map((_, i) => {
     let s = 0;
     let n = 0;
     for (let k = Math.max(0, i - 2); k <= Math.min(prof.length - 1, i + 2); k++) {
@@ -620,12 +635,37 @@ export function bandGaps(g: Gray, band: { x0: number; y0: number; x1: number; y1
     }
     return s / n;
   });
-  const sorted = [...sm].sort((a, b) => a - b);
-  const wall = sorted[Math.floor(sorted.length * 0.2)];
-  const open = sorted[Math.floor(sorted.length * 0.95)];
-  if (open - wall < 12) return []; // pas de contraste : on ne devine pas
-  const thr = (wall + open) / 2;
-  const out: [number, number][] = [];
+  let thr: number;
+  if (opts.paper) {
+    // Papier à chaque position : gris clair (3/4) de la bande voisine, puis le plus clair à ± reach (meubles, textes)
+    const p = box(opts.paper);
+    const ref: number[] = [];
+    for (let i = 0; i < sm.length; i++) {
+      const v: number[] = [];
+      if (horiz) for (let y = p.y0; y <= p.y1; y++) v.push(g.d[y * g.w + Math.min(g.w - 1, x0 + i)]);
+      else for (let x = p.x0; x <= p.x1; x++) v.push(g.d[Math.min(g.h - 1, y0 + i) * g.w + x]);
+      v.sort((a, b) => a - b);
+      ref.push(v[Math.floor(v.length * 0.75)] || 1);
+    }
+    const reach = opts.reach ?? 0;
+    sm = sm.map((v, i) => {
+      let m = 1;
+      for (let k = Math.max(0, i - reach); k <= Math.min(ref.length - 1, i + reach); k++) m = Math.max(m, ref[k]);
+      return Math.min(1, v / m);
+    });
+    const sorted = [...sm].sort((a, b) => a - b);
+    const wall = sorted[Math.floor(sorted.length * 0.2)];
+    if (sorted[Math.floor(sorted.length * 0.95)] - wall < 0.08) return [];
+    // Mur hachuré : environ 0,5 à 0,65 du papier ; fenêtre (traits fins) : 0,7 et plus
+    thr = Math.min(0.9, Math.max(0.68, wall + 0.12));
+  } else {
+    const sorted = [...sm].sort((a, b) => a - b);
+    const wall = sorted[Math.floor(sorted.length * 0.2)];
+    const open = sorted[Math.floor(sorted.length * 0.95)];
+    if (open - wall < 12) return []; // pas de contraste : on ne devine pas
+    thr = (wall + open) / 2;
+  }
+  const runs: [number, number][] = [];
   let i = 0;
   while (i < sm.length) {
     if (sm[i] <= thr) {
@@ -634,10 +674,13 @@ export function bandGaps(g: Gray, band: { x0: number; y0: number; x1: number; y1
     }
     let j = i;
     while (j < sm.length && sm[j] > thr) j++;
-    if (j - i >= minLen && j - i <= maxLen) out.push([i + (horiz ? x0 : y0), j + (horiz ? x0 : y0)]);
+    const last = runs[runs.length - 1];
+    if (last && opts.dip && i - last[1] <= opts.dip) last[1] = j;
+    else runs.push([i, j]);
     i = j;
   }
-  return out;
+  const o = horiz ? x0 : y0;
+  return runs.filter(([a, b]) => b - a >= minLen && b - a <= maxLen).map(([a, b]) => [a + o, b + o]);
 }
 
 export interface WallMm {

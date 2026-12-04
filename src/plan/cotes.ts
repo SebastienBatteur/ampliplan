@@ -264,6 +264,42 @@ export function joinEnds(walls: Wall[], others: Wall[] = [], near = 300): Wall[]
   });
 }
 
+/**
+ * Bout de cloison qui dépasse d'un mur perpendiculaire de moins de `max` mm et ne touche rien au-delà (boisseau,
+ * conduit, trait de meuble prolongé) : coupé au mur traversé.
+ */
+export function trimOvershoots(walls: Wall[], others: Wall[] = [], max = 700): Wall[] {
+  const all = [...walls, ...others];
+  return walls.map((w) => {
+    const h = isHoriz(w);
+    const c = axisOf(w);
+    const touches = (p: Pt) => all.some((o) => o !== w && distToWall(p, o) <= o.thickness / 2 + 50);
+    // Murs perpendiculaires qui traversent cette cloison : position le long de celle-ci
+    const cross = all
+      .filter((o) => o !== w && isHoriz(o) !== h)
+      .filter((o) => {
+        const [s0, s1] = spanOf(o);
+        return c >= s0 - 1 && c <= s1 + 1;
+      })
+      .map(axisOf);
+    const [lo, hi] = spanOf(w);
+    let a = lo;
+    let b = hi;
+    const at = (v: number): Pt => (h ? { x: v, y: c } : { x: c, y: v });
+    if (!touches(at(lo))) {
+      const k = cross.filter((x) => x > lo && x - lo <= max && x < hi).sort((p, q) => p - q)[0];
+      if (k !== undefined) a = k;
+    }
+    if (!touches(at(hi))) {
+      const k = cross.filter((x) => x < hi && hi - x <= max && x > a).sort((p, q) => q - p)[0];
+      if (k !== undefined) b = k;
+    }
+    if (a === lo && b === hi) return w;
+    const fwd = (h ? w.a.x : w.a.y) <= (h ? w.b.x : w.b.y);
+    return { ...w, a: at(fwd ? a : b), b: at(fwd ? b : a) };
+  });
+}
+
 /** Segment lu sur le plan (mm de la page, approximatif). */
 export interface SegHint {
   a: Pt;

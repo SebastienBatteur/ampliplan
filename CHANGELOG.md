@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Tracer les murs : fenêtres sur une photo inégalement éclairée, bouts de mur (2026-12-04)
+
+- Les ouvertures des façades sont cherchées en comparant le mur au papier juste à côté, et non plus à un seuil
+  commun à toute la façade : sur une photo plus claire d'un côté, du mur hachuré bien éclairé ne passe plus pour une
+  fenêtre. Un trait de coupe qui traverse une fenêtre ne la coupe plus en deux morceaux trop courts.
+- Un bout de cloison qui dépasse de moins de 70 cm d'un mur sans rien toucher (boisseau, conduit) est coupé au mur.
+
 ### Tracer les murs : barre de chargement (2026-12-04)
 
 - Pendant le tracé, une barre en bas du plan montre l'étape en cours (préparation, lecture du plan par l'IA, détection

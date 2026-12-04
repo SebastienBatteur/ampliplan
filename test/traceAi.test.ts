@@ -3,8 +3,8 @@
  * (montants, portes, porte de garage).
  */
 import { describe, expect, it } from 'vitest';
-import { linePairs, thinLines, wallLikeShare } from '../src/plan/trace';
-import { aiDoors, facadeOpenings, matchAiWalls, openingsOnSide } from '../src/plan/cotes';
+import { bandGaps, linePairs, thinLines, wallLikeShare } from '../src/plan/trace';
+import { aiDoors, facadeOpenings, matchAiWalls, openingsOnSide, trimOvershoots } from '../src/plan/cotes';
 import { outlineEdges } from '../src/plan/trace';
 import { traceWalls } from '../src/plan/traceImage';
 import type { PlanPage } from '../src/model/types';
@@ -166,5 +166,54 @@ describe('tracé avec murs lus par l’IA', () => {
     expect(r.aiWalls).toBe(2);
     expect(r.openings.filter((o) => o.kind === 'door' && o.a.x === o.b.x)).toHaveLength(1);
     expect(r.openings.find((o) => o.kind === 'door' && o.a.y === o.b.y)).toMatchObject({ a: { x: 4800 }, b: { x: 5900 } });
+  });
+});
+
+describe('façade sur une photo inégalement éclairée', () => {
+  // Façade horizontale de 600 px : bande du mur en y 10..19, papier en y 30..39. L'éclairage baisse de gauche à droite
+  // (papier 230 → 110). Mur hachuré : 55 % du papier ; fenêtre (traits fins) : 85 %, en x 400..479, coupée en x 430 par
+  // un trait de coupe de 4 px.
+  function photo() {
+    const w = 600;
+    const h = 50;
+    const d = new Uint8Array(w * h);
+    for (let x = 0; x < w; x++) {
+      const paper = 230 - (120 * x) / w;
+      const win = x >= 400 && x < 480 && !(x >= 430 && x < 434);
+      for (let y = 0; y < h; y++) d[y * w + x] = Math.round(y >= 10 && y < 20 ? paper * (win ? 0.85 : 0.55) : paper);
+    }
+    return { w, h, d };
+  }
+  const band = { x0: 0, y0: 10, x1: 599, y1: 19 };
+
+  it('seuil commun : le mur bien éclairé passe pour une ouverture', () => {
+    expect(bandGaps(photo(), band, true, 30, 500).some(([a]) => a < 300)).toBe(true);
+  });
+
+  it('comparé au papier voisin : seule la fenêtre, d’un seul tenant malgré le trait de coupe', () => {
+    const gaps = bandGaps(photo(), band, true, 30, 500, { paper: { x0: 0, y0: 30, x1: 599, y1: 39 }, reach: 20, dip: 8 });
+    expect(gaps).toHaveLength(1);
+    expect(gaps[0][0]).toBeGreaterThanOrEqual(396);
+    expect(gaps[0][1]).toBeLessThanOrEqual(484);
+    expect(gaps[0][1] - gaps[0][0]).toBeGreaterThan(70);
+  });
+});
+
+describe('bout de cloison qui dépasse', () => {
+  const env: Wall[] = [
+    { a: { x: 0, y: 0 }, b: { x: 10000, y: 0 }, thickness: 300 },
+    { a: { x: 0, y: 0 }, b: { x: 0, y: 8000 }, thickness: 300 },
+  ];
+  it('coupé au mur traversé s’il ne touche rien ; gardé s’il touche un mur ou dépasse beaucoup', () => {
+    const wc = { a: { x: 6380, y: 4000 }, b: { x: 6380, y: 6000 }, thickness: 100 };
+    const stub = { a: { x: 5700, y: 4000 }, b: { x: 8400, y: 4000 }, thickness: 100 };
+    const right = { a: { x: 8400, y: 0 }, b: { x: 8400, y: 6000 }, thickness: 100 };
+    expect(trimOvershoots([wc, stub, right], env)[1]).toEqual({ a: { x: 6380, y: 4000 }, b: { x: 8400, y: 4000 }, thickness: 100 });
+    // Bout libre à 1,5 m du mur traversé : un vrai mur, gardé
+    const long = { ...stub, a: { x: 4880, y: 4000 } };
+    expect(trimOvershoots([wc, long, right], env)[1]).toEqual(long);
+    // Bout qui rejoint la façade : gardé
+    const toFacade = { ...stub, a: { x: 0, y: 4000 } };
+    expect(trimOvershoots([wc, { ...toFacade, a: { x: 150, y: 4000 } }, right], env)[1].a.x).toBe(150);
   });
 });
