@@ -51,7 +51,7 @@ const noSocketBelow = (cable: ElNode) => {
 
 /** Pôles d'un circuit monophasé selon le réseau. */
 export function singlePhasePoles(supply: unknown): string {
-  return /^\s*3\s*N|400\s*V/i.test(String(supply ?? '')) ? '1P+N' : '2P';
+  return /^\s*(?:3\s*N|.*400\s*V)/i.test(String(supply ?? '')) ? '1P+N' : '2P';
 }
 
 const DC_SOURCES = new Set(['solarPanel', 'inverter', 'battery']);

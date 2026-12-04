@@ -30,7 +30,7 @@ export type SupplyKind = 'mono' | 'tri' | 'tetra';
 export function supplyKind(supply: unknown): SupplyKind | undefined {
   const s = String(supply ?? '');
   if (/^\s*2/.test(s)) return 'mono';
-  if (/^\s*3\s*N|400\s*V/i.test(s)) return 'tetra';
+  if (/^\s*(?:3\s*N|.*400\s*V)/i.test(s)) return 'tetra';
   if (/^\s*3/.test(s)) return 'tri';
   return undefined;
 }
