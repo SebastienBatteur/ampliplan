@@ -11,6 +11,7 @@ import { copyProvenance, noteManualEdit } from './assist/apply';
 import { clearProjectFields } from './assist/evidence';
 import { cablesFollow, contextProps } from './model/contextProps';
 import { ALLOWED_CHILDREN } from './model/schema';
+import { attachUnder } from './model/attach';
 
 export type View = 'unifilar' | 'plan' | 'board' | 'bom' | 'project' | 'check';
 
@@ -26,6 +27,10 @@ interface State {
   pageIndex: number;
   /** Nœud en attente de placement sur le plan (clic sur le plan pour le poser). */
   placingId: string | null;
+  /** Élément à raccorder sous le prochain élément sélectionné (« Raccorder sous… »). */
+  linkingId: string | null;
+  /** Résultat du dernier raccordement (clé de texte et paramètres), affiché dans le panneau des propriétés. */
+  linkNote: { key: string; params?: Record<string, string>; error?: boolean } | null;
   past: Project[];
   future: Project[];
 
@@ -33,7 +38,10 @@ interface State {
   setLang: (l: Lang) => void;
   setView: (v: View) => void;
   setPage: (i: number) => void;
+  /** Sélectionne un élément ; en mode « Raccorder sous… », raccorde l'élément en attente sous celui-ci. */
   select: (id: string | null) => void;
+  /** Entre dans le mode « Raccorder sous… » (null : en sortir). */
+  startLinking: (id: string | null) => void;
   loadProject: (p: Project, fileName: string) => void;
   markSaved: (fileName?: string) => void;
 
@@ -111,6 +119,8 @@ export const useStore = create<State>((set, get) => {
     lang,
     pageIndex: 0,
     placingId: null,
+    linkingId: null,
+    linkNote: null,
     past: [],
     future: [],
 
@@ -126,13 +136,35 @@ export const useStore = create<State>((set, get) => {
     },
     setView: (view) => set({ view }),
     setPage: (pageIndex) => set({ pageIndex }),
-    select: (selectedId) => set({ selectedId }),
+    select: (selectedId) => {
+      const { linkingId, project } = get();
+      if (!linkingId) return set({ selectedId, linkNote: null });
+      // Clic hors d'un élément : le raccordement est abandonné, l'élément en attente reste sélectionné
+      if (!selectedId) return set({ linkingId: null, linkNote: null });
+      if (selectedId === linkingId) return;
+      const target = findNode(project.roots, selectedId) ?? findNode(project.loose, selectedId);
+      const chain = [...ancestors(project.roots, selectedId), ...(target ? [target] : [])];
+      const res = attachUnder(project, linkingId, selectedId, () => {
+        const survey = isSurveyPart(project, chain);
+        const c = createNode('cable', {}, { survey });
+        return survey ? c : { ...c, props: { ...c.props, ...contextProps(project, chain, c) } };
+      });
+      const kind = target ? get().t('kind.' + target.kind) : '';
+      if (res.error) {
+        // Cible refusée : le mode reste actif pour cliquer sur un autre élément
+        set({ linkNote: { key: 'link.error.' + res.error, params: { kind }, error: true } });
+        return;
+      }
+      commit(() => res.project);
+      set({ linkingId: null, selectedId: linkingId, linkNote: { key: 'link.done', params: { kind } } });
+    },
+    startLinking: (linkingId) => set({ linkingId, linkNote: null }),
     loadProject: (project, fileName) =>
       set({
         // Projet sans numéro de dossier (fichier ancien, import) : numéro proposé, sans marquer le projet modifié
         project: project.meta.docNumber?.trim() ? project : { ...project, meta: { ...project.meta, docNumber: autoDocNumber(project.meta.date) } },
         fileName,
-        loadSeq: get().loadSeq + 1, dirty: false, selectedId: null, past: [], future: [], pageIndex: 0, placingId: null }),
+        loadSeq: get().loadSeq + 1, dirty: false, selectedId: null, past: [], future: [], pageIndex: 0, placingId: null, linkingId: null, linkNote: null }),
     markSaved: (fileName) => set((s) => ({ dirty: false, fileName: fileName ?? s.fileName })),
 
     setProps: (id, patch) => commit((p) => patchProps(p, id, patch)),

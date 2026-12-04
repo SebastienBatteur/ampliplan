@@ -2,6 +2,15 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Raccorder un élément existant sous un autre (2026-12-04)
+
+- Nouveau bouton « Raccorder sous… » dans les propriétés d'un élément : cliquer ensuite sur l'élément du dessus, sur
+  le plan, dans l'unifilaire ou dans l'arborescence. L'élément passe dessous avec tout ce qui en dépend ; il garde sa
+  place sur le plan et ses propriétés. Exemple du va-et-vient : le 2e interrupteur sous le 1er, la lampe sous le 2e,
+  puis le 1er sous le circuit (il va sur le câble du circuit, créé au besoin).
+- Une cible impossible (lampe sous une prise, élément sous ce qui en dépend) est refusée avec un message, et l'on peut
+  cliquer sur un autre élément. Échap, « Annuler » ou un clic dans le vide abandonnent ; Ctrl+Z revient en arrière.
+
 ### Tracer les murs : porte au bout d'un mur, fenêtres voisines, cloison gardée où elle est dessinée (2026-12-04)
 
 - Une porte lue au bout d'un mur qui s'arrête juste avant elle : le mur est prolongé jusqu'au mur voisin et la porte

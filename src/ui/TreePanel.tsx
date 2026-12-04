@@ -71,7 +71,8 @@ export function TreePanel() {
   // comme un clic.
   const rows = () => [...(listRef.current?.querySelectorAll<HTMLElement>('[role="treeitem"]') ?? [])];
   const focusRow = (id: string) => {
-    select(id);
+    // « Raccorder sous… » : se déplacer au clavier ne choisit pas encore l'élément du dessus (Entrée le choisit)
+    if (!useStore.getState().linkingId) select(id);
     requestAnimationFrame(() => rows().find((r) => r.dataset.id === id)?.focus());
   };
   const openAdd = (n: ElNode, el: HTMLElement) => {

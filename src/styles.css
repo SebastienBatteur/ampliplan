@@ -3278,3 +3278,16 @@ body.resizing-h * {
     opacity: 0.5;
   }
 }
+
+/* « Raccorder sous… » : consigne pendant le choix de l'élément du dessus, puis résultat */
+.link-banner {
+  margin: 6px 0;
+  padding: 4px 8px;
+  border-left: 3px solid var(--accent, currentColor);
+}
+.link-banner.warn {
+  border-left-color: var(--warning);
+}
+.link-banner p {
+  margin: 2px 0;
+}

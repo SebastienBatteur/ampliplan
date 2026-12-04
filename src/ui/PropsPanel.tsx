@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { AddMenu } from './AddMenu';
 import { useStore } from '../store';
 import { useDerived } from './derived';
@@ -115,12 +115,45 @@ function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain
   );
 }
 
+/**
+ * « Raccorder sous… » : consigne pendant le choix de l'élément du dessus (Échap ou « Annuler » pour en sortir), puis
+ * résultat du raccordement.
+ */
+function LinkBanner({ nodeId }: { nodeId: string }) {
+  const t = useStore((s) => s.t);
+  const linkingId = useStore((s) => s.linkingId);
+  const note = useStore((s) => s.linkNote);
+  const startLinking = useStore((s) => s.startLinking);
+  const active = linkingId === nodeId;
+  useEffect(() => {
+    if (!active) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && startLinking(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [active, startLinking]);
+  if (!active && !note) return null;
+  return (
+    <div className={'hint link-banner' + (note?.error ? ' warn' : '')} role="status">
+      {note && <p>{t(note.key, note.params)}</p>}
+      {active && (
+        <p>
+          {t('link.hint')}{' '}
+          <button type="button" onClick={() => startLinking(null)}>
+            {t('link.cancel')}
+          </button>
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function PropsPanel() {
   const selectedId = useStore((s) => s.selectedId);
   const project = useStore((s) => s.project);
   const t = useStore((s) => s.t);
   const view = useStore((s) => s.view);
-  const { setLocation, remove, duplicate, move, setView, startPlacing, insertSeries, applyProject } = useStore.getState();
+  const { setLocation, remove, duplicate, move, setView, startPlacing, insertSeries, applyProject, startLinking } = useStore.getState();
+  const linking = useStore((s) => s.linkingId);
   const { find, numbering, byNode, labelFn } = useDerived();
   const node = selectedId ? find(selectedId) : undefined;
   const [adding, setAdding] = useState<{ x: number; y: number } | null>(null);
@@ -158,6 +191,7 @@ export function PropsPanel() {
         {ref && <span className="ref">{ref}</span>}
         {node.kind !== 'protection' && labelFn.title(node) !== t('kind.' + node.kind) && <span className="title">{labelFn.title(node)}</span>}
       </div>
+      <LinkBanner nodeId={node.id} />
 
       {findings.length > 0 && (
         <div className="props-findings">
@@ -207,6 +241,11 @@ export function PropsPanel() {
             ↓
           </button>
           {node.kind !== 'origin' && <button onClick={() => duplicate(node.id)}>{t('action.duplicate')}</button>}
+          {node.kind !== 'origin' && (
+            <button className={linking === node.id ? 'active' : ''} aria-pressed={linking === node.id} onClick={() => startLinking(linking === node.id ? null : node.id)} title={t('action.attachUnderHelp')}>
+              {t('action.attachUnder')}
+            </button>
+          )}
           {node.kind === 'protection' && (
             <button onClick={() => insertSeries(node.id)} title={t('action.insertSeriesHelp')}>
               {t('action.insertSeries')}
