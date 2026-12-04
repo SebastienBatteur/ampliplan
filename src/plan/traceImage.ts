@@ -2,7 +2,7 @@
  * Liaison navigateur de src/plan/trace.ts : lecture de l'image de fond, redressement, détection des murs,
  * et conversion pixels ↔ millimètres du plan (position, taille et rotation de l'image sur la page).
  */
-import { aiDoors, attachedOnly, cotesInMm, doorSide, facadeOpenings, fitCotes, joinEnds, matchAiWalls, openingsOnSide, trimOvershoots, type CoteFit, type PlanHints, type SwingHint } from './cotes';
+import { aiDoors, attachedOnly, cotesInMm, doorSide, facadeOpenings, fitCotes, joinEnds, matchAiWalls, openingsOnSide, trimOvershoots, wallsForDoors, type CoteFit, type PlanHints, type SwingHint } from './cotes';
 import type { PlanPage, Pt } from '../model/types';
 import { I18nError } from '../i18n/error';
 import { applyH, bandGaps, clipToPolygon, darkMask, density, doorsFromGaps, extractWalls, homography, insetOutline, linePairs, opening, outlineEdges, outlineQuad, quadSize, rectify, rectifyMargins, squareOutline, thinLines, toGray, wallLikeShare, type RGBA, type WallPx } from './trace';
@@ -196,6 +196,19 @@ export function traceWalls(src: RGBA, bg: Bg, hints?: Partial<PlanHints>): Trace
     fit = fitCotes(outline, walls, inMm);
     if (!fit.used) fit = null;
   }
+  if (fit) {
+    // Cloison déplacée par les cotes sur du papier blanc alors que l'image la montre à sa place (cote mal lue ou
+    // rattachée au mauvais mur) : gardée à la place vue, avec l'épaisseur des cotes
+    const before = walls;
+    fit.walls = fit.walls.map((w, i) => {
+      const o = before[i];
+      if (!o || isHorizontal(o) !== isHorizontal(w)) return w;
+      const c = (x: PlanPage['walls'][number]) => (isHorizontal(x) ? x.a.y : x.a.x);
+      if (Math.abs(c(w) - c(o)) < 80) return w;
+      if (inkAlong(raw, src.w, src.h, bg, w) >= 0.25 || inkAlong(raw, src.w, src.h, bg, o) < 0.5) return w;
+      return isHorizontal(w) ? { ...w, a: { ...w.a, y: c(o) }, b: { ...w.b, y: c(o) } } : { ...w, a: { ...w.a, x: c(o) }, b: { ...w.b, x: c(o) } };
+    });
+  }
   if (fit) t = fit.tExt;
   const axis = insetOutline(outline, t / 2).map((p) => ({ x: q(p.x), y: q(p.y) }));
   const envelope = axis.map((a, i) => ({ a, b: axis[(i + 1) % axis.length], thickness: t }));
@@ -209,6 +222,7 @@ export function traceWalls(src: RGBA, bg: Bg, hints?: Partial<PlanHints>): Trace
   if (aiWalls || fit) walls = trimOvershoots(walls, envelope);
   // Portes intérieures : lues par l'IA si elle a lu les murs ; sinon cloisons interrompues de 60 à 130 cm (y compris
   // face à une façade)
+  if (aiWalls) walls = wallsForDoors(walls, hints?.doors ?? [], envelope);
   const found = aiWalls ? { walls, doors: aiDoors(walls, hints?.doors ?? []) } : doorsFromGaps([...envelope, ...walls]);
   walls = found.walls.filter((w) => !envelope.some((e) => same(e, w)));
   // Les cloisons qui s'arrêtent à moins de 60 cm d'une façade la rejoignent (façade perpendiculaire qui passe là).
@@ -301,6 +315,34 @@ export function interiorOnly(walls: PlanPage['walls'], envelope: PlanPage['walls
  * Pixels de mur : zones foncées (seuil local) et denses sur 10 cm, ce qui garde les murs pleins comme les murs hachurés
  * (deux traits et des hachures) ; les traits isolés (cotes, textes, contours de meubles) sont retirés.
  */
+const isHorizontal = (w: PlanPage['walls'][number]) => w.a.y === w.b.y;
+
+/**
+ * Part de la longueur d'un mur (droit) où l'image montre un trait : un point foncé du masque à moins de la
+ * demi-épaisseur (6 cm au moins) de son axe. Les 10 % de chaque bout ne comptent pas.
+ */
+export function inkAlong(mask: Uint8Array, w: number, h: number, bg: Bg, wall: PlanPage['walls'][number]): number {
+  const horiz = isHorizontal(wall);
+  const reach = Math.max(60, wall.thickness / 2);
+  const lo = Math.min(horiz ? wall.a.x : wall.a.y, horiz ? wall.b.x : wall.b.y);
+  const hi = Math.max(horiz ? wall.a.x : wall.a.y, horiz ? wall.b.x : wall.b.y);
+  const c = horiz ? wall.a.y : wall.a.x;
+  const n = 40;
+  let hit = 0;
+  for (let i = 0; i < n; i++) {
+    const along = lo + (hi - lo) * (0.1 + (0.8 * (i + 0.5)) / n);
+    let found = false;
+    for (let d = -reach; d <= reach && !found; d += 20) {
+      const p = pageToPx(bg, horiz ? { x: along, y: c + d } : { x: c + d, y: along }, w, h);
+      const x = Math.round(p.x);
+      const y = Math.round(p.y);
+      if (x >= 0 && y >= 0 && x < w && y < h && mask[y * w + x]) found = true;
+    }
+    if (found) hit++;
+  }
+  return hit / n;
+}
+
 function wallMask(gray: ReturnType<typeof toGray>, px: (mm: number) => number, open: number): { raw: Uint8Array; mask: Uint8Array } {
   const raw = darkMask(gray, px(3000), 0.85);
   const dense = density(raw, gray.w, gray.h, px(50), 0.4);

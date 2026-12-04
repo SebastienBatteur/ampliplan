@@ -374,6 +374,45 @@ export function matchAiWalls(cands: Wall[], ai: SegHint[], tInt = DEFAULT_INT): 
   return out;
 }
 
+/**
+ * Porte lue au bout d'un mur qui s'arrête juste avant elle (le mur lu n'allait pas jusqu'au mur voisin) : le mur est
+ * prolongé sur la porte, jusqu'au mur perpendiculaire tout proche s'il y en a un.
+ */
+export function wallsForDoors(walls: Wall[], doors: SegHint[], others: Wall[] = []): Wall[] {
+  const out = walls.map((w) => ({ ...w }));
+  for (const s of doors.map(segAxis)) {
+    const len = s.hi - s.lo;
+    if (len < 500 || len > 2000) continue;
+    const mid = s.lo + len / 2;
+    const near = (x: Wall) => isHoriz(x) === s.horiz && Math.abs(axisOf(x) - s.c) <= 500;
+    if (out.some((x) => near(x) && mid > spanOf(x)[0] && mid < spanOf(x)[1])) continue;
+    // Mur dont un bout touche la porte (à 40 cm près)
+    const w = out
+      .filter(near)
+      .map((x) => ({ x, d: Math.min(Math.abs(spanOf(x)[1] - s.lo), Math.abs(spanOf(x)[0] - s.hi)) }))
+      .filter(({ d }) => d <= 400)
+      .sort((p, q) => p.d - q.d || Math.abs(axisOf(p.x) - s.c) - Math.abs(axisOf(q.x) - s.c))[0]?.x;
+    if (!w) continue;
+    const h = isHoriz(w);
+    const c = axisOf(w);
+    const [w0, w1] = spanOf(w);
+    const after = Math.abs(w1 - s.lo) <= Math.abs(w0 - s.hi);
+    let end = after ? s.hi : s.lo;
+    // Mur perpendiculaire qui passe à moins de 40 cm au-delà : le mur prolongé s'y arrête
+    const stop = [...out, ...others]
+      .filter((o) => o !== w && isHoriz(o) !== h && c >= spanOf(o)[0] - 1 && c <= spanOf(o)[1] + 1)
+      .map(axisOf)
+      .filter((x) => Math.abs(x - end) <= 400)
+      .sort((p, q) => Math.abs(p - end) - Math.abs(q - end))[0];
+    if (stop !== undefined) end = stop;
+    const at = (v: number): Pt => (h ? { x: v, y: c } : { x: c, y: v });
+    const lo = after ? w0 : Math.min(end, w0);
+    const hi = after ? Math.max(end, w1) : w1;
+    Object.assign(w, { a: at(lo), b: at(hi) });
+  }
+  return out;
+}
+
 /** Portes intérieures lues par l'IA, posées sur le mur le plus proche (même sens, à 50 cm près, dans sa longueur). */
 export function aiDoors(walls: Wall[], doors: DoorHint[]): { a: Pt; b: Pt; width: number; swing?: SwingHint }[] {
   const out: { a: Pt; b: Pt; width: number; swing?: SwingHint }[] = [];
@@ -398,11 +437,11 @@ export function aiDoors(walls: Wall[], doors: DoorHint[]): { a: Pt; b: Pt; width
 /**
  * Ouvertures d'une façade : parties claires vues sur l'image (lo..hi le long de la façade, mm) et ouvertures lues par
  * l'IA sur cette façade. Deux parties séparées par un montant de moins de `mullion` mm forment une seule ouverture ;
- * une ouverture de l'IA donne son type aux parties qu'elle recouvre (réunies), ou est ajoutée à sa place lue si l'image
- * n'y montre rien. Le reste : fenêtres.
+ * une ouverture de l'IA donne son type aux parties qu'elle recouvre (réunies si moins de `pier` mm de mur les
+ * séparent), ou est ajoutée à sa place lue si l'image n'y montre rien. Le reste : fenêtres.
  */
 type SideOpening = { kind: FacadeOpeningKind; lo: number; hi: number; swing?: SwingHint };
-export function facadeOpenings(gaps: [number, number][], ai: SideOpening[], mullion = 150): SideOpening[] {
+export function facadeOpenings(gaps: [number, number][], ai: SideOpening[], mullion = 150, pier = 400): SideOpening[] {
   const merged: [number, number][] = [];
   for (const [a, b] of [...gaps].sort((p, q) => p[0] - q[0])) {
     const last = merged[merged.length - 1];
@@ -413,7 +452,17 @@ export function facadeOpenings(gaps: [number, number][], ai: SideOpening[], mull
   const out: SideOpening[] = [];
   for (const o of [...ai].sort((p, q) => p.lo - q.lo)) {
     const sw = o.swing ? { swing: o.swing } : {};
-    const hit = merged.map((g, i) => ({ g, i })).filter(({ g, i }) => !used.has(i) && Math.min(g[1], o.hi + 300) - Math.max(g[0], o.lo - 300) > 0);
+    const near = merged.map((g, i) => ({ g, i })).filter(({ g, i }) => !used.has(i) && Math.min(g[1], o.hi + 300) - Math.max(g[0], o.lo - 300) > 0);
+    // Parties séparées par plus de `pier` mm de mur plein : des ouvertures distinctes ; l'IA n'en prend qu'un groupe,
+    // celui qui recouvre le plus sa position lue (la ou les autres restent pour une autre ouverture lue, ou des fenêtres)
+    const groups: (typeof near)[] = [];
+    for (const h of near) {
+      const last = groups[groups.length - 1];
+      if (last && h.g[0] - last[last.length - 1].g[1] <= pier) last.push(h);
+      else groups.push([h]);
+    }
+    const cover = (gs: typeof near) => gs.reduce((sum, { g }) => sum + Math.max(0, Math.min(g[1], o.hi) - Math.max(g[0], o.lo)), 0);
+    const hit = groups.sort((p, q) => cover(q) - cover(p))[0] ?? [];
     hit.forEach(({ i }) => used.add(i));
     if (hit.length) out.push({ kind: o.kind, lo: Math.min(...hit.map(({ g }) => g[0])), hi: Math.max(...hit.map(({ g }) => g[1])), ...sw });
     else out.push({ kind: o.kind, lo: Math.round(o.lo / 10) * 10, hi: Math.round(o.hi / 10) * 10, ...sw });

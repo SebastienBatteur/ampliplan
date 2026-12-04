@@ -134,4 +134,17 @@ describe('tracé avec cotes lues', () => {
     expect(withCotes.cotes).toMatchObject({ used: 2, tExt: 300, tInt: 100, fromCotes: true });
     expect(withCotes.walls.filter((w) => w.thickness === 300)).toHaveLength(4);
   });
+
+  it('cote qui déplacerait la cloison sur du papier blanc : cloison gardée où l’image la montre', () => {
+    // 430 + 500 : la chaîne tient (murs de 30 cm, cloison de 10 cm) mais met la cloison en x = 4650, où rien n'est dessiné
+    const r = traceWalls(plan(), bg, {
+      cotes: [
+        { text: '430', a: { x: 300, y: 6000 }, b: { x: 4600, y: 6000 } },
+        { text: '500', a: { x: 4700, y: 6000 }, b: { x: 9700, y: 6000 } },
+      ],
+    });
+    const v = r.walls.filter((w) => w.a.x === w.b.x && w.thickness < 250);
+    expect(v).toHaveLength(1);
+    expect(Math.abs(v[0].a.x - 4350)).toBeLessThanOrEqual(30);
+  });
 });

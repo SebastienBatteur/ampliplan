@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { bandGaps, linePairs, thinLines, wallLikeShare } from '../src/plan/trace';
-import { aiDoors, doorSide, facadeOpenings, matchAiWalls, openingsOnSide, trimOvershoots } from '../src/plan/cotes';
+import { aiDoors, doorSide, facadeOpenings, matchAiWalls, openingsOnSide, trimOvershoots, wallsForDoors } from '../src/plan/cotes';
 import { outlineEdges } from '../src/plan/trace';
 import { traceWalls } from '../src/plan/traceImage';
 import type { PlanPage } from '../src/model/types';
@@ -240,5 +240,34 @@ describe('sens d’ouverture des portes', () => {
     const swing = { hinge: { x: 4400, y: 2880 }, into: { x: 5000, y: 2500 } };
     expect(aiDoors(walls, [{ a: { x: 4420, y: 2050 }, b: { x: 4400, y: 2880 }, swing }])[0].swing).toEqual(swing);
     expect(facadeOpenings([[4800, 5900]], [{ kind: 'door', lo: 4800, hi: 5900, swing }])[0].swing).toEqual(swing);
+  });
+});
+
+describe('cas du plan réel (4 décembre)', () => {
+  it('porte au bout d’un mur qui s’arrête avant elle : mur prolongé jusqu’au couloir, porte posée', () => {
+    const corridor = { a: { x: 8480, y: 2170 }, b: { x: 8480, y: 6610 }, thickness: 100 };
+    const room = { a: { x: 9430, y: 5870 }, b: { x: 11930, y: 5870 }, thickness: 100 };
+    const door = { a: { x: 8500, y: 5900 }, b: { x: 9350, y: 5880 } };
+    const walls = wallsForDoors([corridor, room], [door]);
+    expect(walls[1]).toEqual({ a: { x: 8480, y: 5870 }, b: { x: 11930, y: 5870 }, thickness: 100 });
+    expect(walls[0]).toEqual(corridor);
+    expect(aiDoors(walls, [door])).toHaveLength(1);
+    // Porte déjà sur un mur : rien ne change
+    expect(wallsForDoors(walls, [door])).toEqual(walls);
+  });
+
+  it('deux fenêtres séparées par un trumeau : pas réunies par une fenêtre lue un peu large', () => {
+    expect(
+      facadeOpenings(
+        [[11820, 12510], [13120, 14010]],
+        [
+          { kind: 'window', lo: 11700, hi: 12900 },
+          { kind: 'window', lo: 13210, hi: 14450 },
+        ],
+      ),
+    ).toEqual([
+      { kind: 'window', lo: 11820, hi: 12510 },
+      { kind: 'window', lo: 13120, hi: 14010 },
+    ]);
   });
 });

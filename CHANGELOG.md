@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Tracer les murs : porte au bout d'un mur, fenêtres voisines, cloison gardée où elle est dessinée (2026-12-04)
+
+- Une porte lue au bout d'un mur qui s'arrête juste avant elle : le mur est prolongé jusqu'au mur voisin et la porte
+  posée (porte de la chambre 1 qui manquait).
+- Deux fenêtres séparées par plus de 40 cm de mur plein restent deux fenêtres, même si l'IA en lit une un peu large.
+- Une cloison que les cotes déplaceraient sur du papier blanc, alors que l'image la montre ailleurs, reste à sa place
+  vue (cote mal lue ou rattachée au mauvais mur).
+
 ### Tracer les murs : fenêtres sur une photo inégalement éclairée, bouts de mur, sens des portes (2026-12-04)
 
 - Les ouvertures des façades sont cherchées en comparant le mur au papier juste à côté, et non plus à un seuil
