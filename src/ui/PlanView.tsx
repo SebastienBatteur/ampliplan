@@ -875,14 +875,28 @@ export function PlanView() {
               if ((page.walls.length || page.openings.length) && !confirm(t('plan.traceReplace', { n: page.walls.length }))) return;
               setBusy(true);
               try {
-                const r = await tracePlan(bg);
+                // Cotes lues par l'IA (si activée et autorisée pour le plan) : position et épaisseur des murs
+                const { readCotes } = await import('../ocr/plan');
+                const read = await readCotes(bg);
+                const r = await tracePlan(bg, read.cotes);
                 editPage((pg) => ({ ...pg, walls: r.walls, openings: r.openings }));
+                const cm = (mm: number) => String(Math.round(mm / 10));
                 alert(
-                  t('plan.traceDone', {
-                    n: r.walls.length,
-                    d: r.openings.filter((o) => o.kind === 'door').length,
-                    w: r.openings.filter((o) => o.kind === 'window').length,
-                  }),
+                  [
+                    t('plan.traceDone', {
+                      n: r.walls.length,
+                      d: r.openings.filter((o) => o.kind === 'door').length,
+                      w: r.openings.filter((o) => o.kind === 'window').length,
+                    }),
+                    r.cotes
+                      ? t(r.cotes.fromCotes ? 'plan.traceCotes' : 'plan.traceCotesDefault', { n: r.cotes.used, e: cm(r.cotes.tExt), i: cm(r.cotes.tInt) })
+                      : read.ai === 'used'
+                        ? t('plan.traceCotesNone')
+                        : '',
+                    read.ai === 'locked' ? t('ocr.aiLocked') : read.ai === 'offline' ? t('ocr.aiOffline') : read.ai === 'error' ? t('ocr.aiError', { msg: read.aiError ?? '' }) : '',
+                  ]
+                    .filter(Boolean)
+                    .join('\n\n'),
                 );
               } catch (err) {
                 alert(String((err as Error).message ?? err));

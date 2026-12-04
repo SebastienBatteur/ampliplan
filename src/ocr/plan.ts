@@ -11,6 +11,7 @@ import { ocrImage, photoDataUrl } from './engine';
 import { roomLabels, type RoomLabel } from './parse';
 import { measurePhoto, qualityIssues, type QualityIssue } from './quality';
 import { AI_PROBLEM, type AiUse } from './meter';
+import type { CoteRead } from '../plan/cotes';
 
 type Bg = PlanPage['images'][number];
 
@@ -115,4 +116,29 @@ export async function readPlan(bg: Bg, lang: string, progress?: (f: number) => v
   if (best.length < 2) for (const i of qualityIssues(await measurePhoto(blob), true)) issues.add(i);
   if (issues.size > 1) issues.delete('framing');
   return { rooms: best, symbols, ai, aiError, issues: [...issues] };
+}
+
+/**
+ * Cotes du fond de plan lues par l'IA (si activée et autorisée pour le plan), pour « Tracer les murs ».
+ * Sans IA : aucune cote, le tracé se fait sur l'image seule.
+ */
+export async function readCotes(bg: Bg): Promise<{ cotes: CoteRead[]; ai: AiUse; aiError?: string }> {
+  const { aiFor } = await import('../ai/settings');
+  const st = aiFor('planFromPhoto');
+  if (st.state !== 'ready') return { cotes: [], ai: st.state };
+  try {
+    const { imageBlob } = await import('../io/projectData');
+    const { pxToPage } = await import('../plan/traceImage');
+    const { readCotesAi } = await import('../ai/photoAi');
+    const blob = await imageBlob(bg.href);
+    const bmp = await createImageBitmap(blob);
+    const ow = bmp.width;
+    const oh = bmp.height;
+    bmp.close();
+    const r = await readCotesAi(st.config, await photoDataUrl(blob, 2000));
+    const at = (x: number, y: number) => pxToPage(bg, { x: Math.max(0, Math.min(1, x)) * ow, y: Math.max(0, Math.min(1, y)) * oh }, ow, oh);
+    return { cotes: r.cotes.map((k) => ({ text: k.value, a: at(k.x1, k.y1), b: at(k.x2, k.y2) })), ai: 'used' };
+  } catch (e) {
+    return { cotes: [], ai: 'error', aiError: e instanceof Error ? e.message : String(e) };
+  }
 }
