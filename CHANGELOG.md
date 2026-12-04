@@ -20,8 +20,10 @@
   courbe et le pouvoir de coupure des autres disjoncteurs du tableau (à défaut : pôles selon le réseau, courbe C,
   3 kA) ; un nouveau 30 mA reprend l'intensité, les pôles et le type des autres (à défaut 40 A, 2P, type A) ; un câble
   est en cuivre, en alternatif (continu en aval d'un panneau, d'un onduleur ou d'une batterie), avec le nombre de
-  conducteurs des pôles de sa protection (3, 4 en 3P, 5 en 3P+N ou 4P). Pôles changés : le câble qui en part suit,
-  sauf si son nombre de conducteurs a été changé à la main. Rien n'est proposé dans un relevé d'installation existante.
+  conducteurs des pôles de sa protection (3, 4 en 3P, 5 en 3P+N ou 4P) et la section de son calibre : la plus petite
+  du tableau 4.11 (RGIE 4.4.1.4) qui l'admet, au moins 2,5 mm² (5.2.1.2), 1,5 mm² pour un circuit sans socle de
+  prise. Pôles ou calibre changés : le câble qui en part suit, sauf si sa valeur a été changée à la main. Rien n'est
+  proposé dans un relevé d'installation existante.
 - Propriétés d'une protection : la sensibilité, le type et le « S » d'un différentiel ne s'affichent plus pour un
   disjoncteur ou un fusible, ni la courbe et le pouvoir de coupure pour un différentiel (sauf valeur déjà saisie).
 - Tableau : un disjoncteur 1P+N occupe 2 modules en gamme standard (1 en gamme compacte, ou la largeur précisée sur
