@@ -7,7 +7,7 @@ import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it } from 'vitest';
 import { ancestors, createNode, emptyProject, findNode } from '../src/model/tree';
 import type { ElNode, Project } from '../src/model/types';
-import { cablesFollowPoles, conductorsFor, contextProps } from '../src/model/contextProps';
+import { cablesFollow, conductorsFor, contextProps, sectionFor } from '../src/model/contextProps';
 import { applyWiring, realBoards } from '../src/plan/roomWiring';
 import { useStore } from '../src/store';
 import { PropsPanel } from '../src/ui/PropsPanel';
@@ -82,7 +82,7 @@ describe('valeurs d’un élément créé automatiquement', () => {
     expect(['1P+N', '2P', '3P', '3P+N', '4P'].map(conductorsFor)).toEqual([3, 3, 4, 5, 5]);
     const prot = createNode('protection', { device: 'mcb', poles: '2P' });
     prot.children = [createNode('cable', { conductors: 3 }), createNode('cable', { conductors: 4 })];
-    const next = cablesFollowPoles({ ...prot, props: { ...prot.props, poles: '4P' } }, '2P');
+    const next = cablesFollow({ ...prot, props: { ...prot.props, poles: '4P' } }, prot.props);
     expect(next.children.map((c) => c.props.conductors)).toEqual([5, 4]);
   });
 
@@ -97,6 +97,33 @@ describe('valeurs d’un élément créé automatiquement', () => {
     expect(findNode(useStore.getState().project.roots, cableId)!.props).toMatchObject({ conductors: 5, material: 'Cu', current: 'ac' });
     act(() => useStore.getState().setProps(protId, { poles: '1P+N' }));
     expect(findNode(useStore.getState().project.roots, cableId)!.props.conductors).toBe(3);
+  });
+});
+
+describe('section d’après le calibre (tableau 4.11, minimum du 5.2.1.2)', () => {
+  it('plus petite section admise, 2,5 mm² au moins, 1,5 mm² sans socle de prise', () => {
+    expect([16, 20, 25, 32, 40].map((a) => sectionFor(a, 'mcb'))).toEqual([2.5, 2.5, 4, 6, 6]);
+    expect([10, 16, 20].map((a) => sectionFor(a, 'mcb', true))).toEqual([1.5, 1.5, 2.5]);
+    expect(sectionFor(20, 'fuse')).toBe(4);
+    expect(sectionFor(160, 'mcb')).toBeUndefined();
+    expect(sectionFor(undefined, 'mcb')).toBeUndefined();
+  });
+
+  it('ajout à la main : section du calibre ; calibre changé : la section suit, sauf si elle a été changée à la main', () => {
+    useStore.getState().loadProject(emptyProject(), 'test.json');
+    const board = realBoards(useStore.getState().project)[0];
+    act(() => useStore.getState().addChild(board.id, 'protection'));
+    const protId = useStore.getState().selectedId!;
+    act(() => useStore.getState().setProps(protId, { ratedCurrent: 32 }));
+    act(() => useStore.getState().addChild(protId, 'cable'));
+    const cableId = useStore.getState().selectedId!;
+    const cable = () => findNode(useStore.getState().project.roots, cableId)!.props;
+    expect(cable().section).toBe(6);
+    act(() => useStore.getState().setProps(protId, { ratedCurrent: 20 }));
+    expect(cable().section).toBe(2.5);
+    act(() => useStore.getState().setProps(cableId, { section: 10 }));
+    act(() => useStore.getState().setProps(protId, { ratedCurrent: 40 }));
+    expect(cable().section).toBe(10);
   });
 });
 

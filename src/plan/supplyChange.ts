@@ -19,7 +19,7 @@
 import type { ElNode, Project } from '../model/types';
 import { ancestors, isCircuit, updateNode, walk } from '../model/tree';
 import { isSurveyPart } from '../rules';
-import { cablesFollowPoles } from '../model/contextProps';
+import { cablesFollow } from '../model/contextProps';
 import { PHASES, type Phase } from '../calc/balance';
 import { isThreePhase, phaseGroups, spreadPhases } from '../calc/phaseSpread';
 import { realBoards } from './roomWiring';
@@ -156,7 +156,7 @@ export function applySupplyChange(project: Project, supply: string, opts: Supply
   let unchecked = false;
   let size: SupplyApplied['size'];
   // Le câble qui part de la protection suit ses pôles (conducteurs)
-  const setPoles = (id: string, to: string) => (p = { ...p, roots: updateNode(p.roots, id, (n) => cablesFollowPoles({ ...n, props: { ...n.props, poles: to } }, n.props.poles)) });
+  const setPoles = (id: string, to: string) => (p = { ...p, roots: updateNode(p.roots, id, (n) => cablesFollow({ ...n, props: { ...n.props, poles: to } }, n.props)) });
   if (opts.main && plan.main) setPoles(plan.main.id, plan.main.to);
   if (opts.poles) for (const c of plan.poles) setPoles(c.id, c.to);
   // Après les pôles : un interrupteur général passé en 4P prend aussi de la place dans le coffret

@@ -8,11 +8,14 @@
  *  - Différentiel : intensité, pôles et type des autres 30 mA du tableau ; à défaut 40 A, 2P, type A (5.3.5.3 a).
  *  - Câble : âme en cuivre ; courant continu en aval d'un panneau, d'un onduleur ou d'une batterie, alternatif
  *    sinon ; nombre de conducteurs (terre comprise, comme « 3G2,5 ») d'après les pôles de la protection qui le précède :
- *    3 en monophasé, 4 en 3P, 5 en 3P+N ou 4P. En courant continu, il n'est pas déduit.
+ *    3 en monophasé, 4 en 3P, 5 en 3P+N ou 4P ; section d'après le calibre de cette protection : la plus petite du
+ *    tableau 4.11 (RGIE 4.4.1.4) qui l'admet, sans descendre sous 2,5 mm² (5.2.1.2), ni sous 1,5 mm² pour un circuit
+ *    sans socle de prise (tableau 5.1). En courant continu, ni conducteurs ni section ne sont déduits.
  */
 import type { ElNode, Project, PropValue } from './types';
 import { ancestors, findNode, isSeries, walk } from './tree';
 import { PROP_SCHEMAS } from './schema';
+import { SECTION_MIN_GENERAL, SECTION_MIN_NO_SOCKET, TABLE_4_11 } from '../regulations/be/values';
 
 type Props = Record<string, PropValue>;
 
@@ -26,6 +29,25 @@ export function conductorsFor(poles: unknown): number | undefined {
   if (p === '3P+N' || p === '4P') return 5;
   return undefined;
 }
+
+/**
+ * Section d'un câble d'après le calibre de sa protection (tableau 4.11 : colonne fusible ou disjoncteur) et le minimum
+ * du 5.2.1.2 (`noSocket` : circuit sans socle de prise, connu comme tel). Calibre inconnu ou hors tableau : rien.
+ */
+export function sectionFor(rated: unknown, device: unknown, noSocket = false): number | undefined {
+  const a = Number(rated);
+  if (!(a > 0)) return undefined;
+  const min = noSocket ? SECTION_MIN_NO_SOCKET.value : SECTION_MIN_GENERAL.value;
+  const row = TABLE_4_11.value.find(([s, fuse, mcb]) => s >= min && (device === 'fuse' ? fuse : mcb) >= a);
+  return row?.[0];
+}
+
+const LOADS = new Set(['socket', 'light', 'appliance', 'motor']);
+/** Circuit sans socle de prise : des points d'utilisation connus, aucun socle. */
+const noSocketBelow = (cable: ElNode) => {
+  const below = [...walk(cable.children)].map((x) => x.node);
+  return below.some((x) => LOADS.has(x.kind)) && !below.some((x) => x.kind === 'socket');
+};
 
 /** Pôles d'un circuit monophasé selon le réseau. */
 export function singlePhasePoles(supply: unknown): string {
@@ -98,6 +120,8 @@ export function contextProps(project: Project, chain: ElNode[], node: ElNode, ex
       const prot = [...chain].reverse().find((a) => a.kind === 'protection' && a.props.device !== 'rcd');
       const c = conductorsFor(prot?.props.poles);
       if (c !== undefined) out.conductors = c;
+      const s = sectionFor(prot?.props.ratedCurrent, prot?.props.device ?? 'mcb', noSocketBelow(node));
+      if (s !== undefined) out.section = s;
     }
   }
   return out;
@@ -128,15 +152,24 @@ function replace(nodes: ElNode[], id: string, next: ElNode): ElNode[] {
 }
 
 /**
- * Pôles d'une protection changés : les câbles qui en partent (directement sous elle) suivent, s'ils avaient le nombre
- * de conducteurs des anciens pôles ou aucun.
+ * Pôles ou calibre d'une protection changés : les câbles qui en partent (directement sous elle, en alternatif) suivent,
+ * pour le nombre de conducteurs comme pour la section, s'ils avaient la valeur déduite des anciennes données ou aucune
+ * (une valeur changée à la main est gardée). `before` : propriétés de la protection avant le changement.
  */
-export function cablesFollowPoles(node: ElNode, before: unknown): ElNode {
-  const was = conductorsFor(before);
-  const now = conductorsFor(node.props.poles);
-  if (now === undefined || was === now) return node;
-  const children = node.children.map((c) =>
-    c.kind === 'cable' && c.props.current !== 'dc' && (c.props.conductors === undefined || Number(c.props.conductors) === was) ? { ...c, props: { ...c.props, conductors: now } } : c,
-  );
-  return { ...node, children };
+export function cablesFollow(node: ElNode, before: Props): ElNode {
+  const was = { conductors: conductorsFor(before.poles), section: undefined as number | undefined };
+  const now = { conductors: conductorsFor(node.props.poles), section: undefined as number | undefined };
+  const children = node.children.map((c) => {
+    if (c.kind !== 'cable' || c.props.current === 'dc') return c;
+    const noSocket = noSocketBelow(c);
+    was.section = sectionFor(before.ratedCurrent, before.device ?? 'mcb', noSocket);
+    now.section = sectionFor(node.props.ratedCurrent, node.props.device ?? 'mcb', noSocket);
+    const props = { ...c.props };
+    for (const k of ['conductors', 'section'] as const) {
+      if (now[k] === undefined || was[k] === now[k]) continue;
+      if (props[k] === undefined || Number(props[k]) === was[k]) props[k] = now[k];
+    }
+    return props.conductors === c.props.conductors && props.section === c.props.section ? c : { ...c, props };
+  });
+  return children.every((c, i) => c === node.children[i]) ? node : { ...node, children };
 }

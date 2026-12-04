@@ -9,7 +9,7 @@ import { isWallMounted } from './unifilar/symbols';
 import { isSurveyPart } from './rules';
 import { copyProvenance, noteManualEdit } from './assist/apply';
 import { clearProjectFields } from './assist/evidence';
-import { cablesFollowPoles, contextProps } from './model/contextProps';
+import { cablesFollow, contextProps } from './model/contextProps';
 
 export type View = 'unifilar' | 'plan' | 'board' | 'bom' | 'project' | 'check';
 
@@ -124,8 +124,10 @@ export const useStore = create<State>((set, get) => {
             // Longueur saisie à la main : ce n'est plus une estimation d'après le plan
             if ('length' in patch && !('lengthEstimated' in patch)) delete props.lengthEstimated;
             for (const k of Object.keys(props)) if (props[k] === undefined || props[k] === '') delete props[k];
-            // Pôles d'une protection changés : le câble qui en part suit (conducteurs), sauf dans un relevé
-            if (n.kind === 'protection' && 'poles' in patch && !isSurveyPart(p, [...ancestors(p.roots, id), n])) return cablesFollowPoles({ ...n, props }, n.props.poles);
+            // Pôles ou calibre d'une protection changés : le câble qui en part suit (conducteurs, section), sauf dans un
+            // relevé
+            if (n.kind === 'protection' && ('poles' in patch || 'ratedCurrent' in patch || 'device' in patch) && !isSurveyPart(p, [...ancestors(p.roots, id), n]))
+              return cablesFollow({ ...n, props }, n.props);
             return { ...n, props };
           });
         // Valeur d'origine connue (assistant, ancien enregistrement) changée à la main : elle devient « manuelle »
