@@ -6,6 +6,7 @@ import { RULE_PACKS, findRulePack, getRulePack, packLabel, projectContext } from
 import { useStore } from '../store';
 import type { Address } from '../model/types';
 import { MeterOcr } from './MeterOcr';
+import { SupplySelect, useSupplyChange } from './SupplyChangeDialog';
 
 function AddressFields({ value, onChange }: { value: Address; onChange: (a: Address) => void }) {
   const t = useStore((s) => s.t);
@@ -47,6 +48,7 @@ export function ProjectPanel() {
   const setMeta = useStore((s) => s.setMeta);
   const setMeasurements = useStore((s) => s.setMeasurements);
   const num = (v: string) => (v === '' ? undefined : Number(v.replace(',', '.')));
+  const supplyChange = useSupplyChange();
 
   return (
     <div className="page-panel form">
@@ -132,13 +134,10 @@ export function ProjectPanel() {
         <legend>{t('project.supply')}</legend>
         <label className="field">
           <span>{t('project.supply')}</span>
-          <select value={meta.supply} onChange={(e) => setMeta({ supply: e.target.value })}>
-            {Array.from(new Set(['2 x 230V ~ 50Hz', '3 x 230V ~ 50Hz', '3N x 400V ~ 50Hz', meta.supply])).map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
+          <SupplySelect value={meta.supply} onChange={supplyChange.request} />
         </label>
-        <MeterOcr onApply={(supply) => setMeta({ supply })} />
+        <MeterOcr onApply={supplyChange.request} />
+        {supplyChange.dialog}
         <label className="field">
           <span>{t('project.earthing')}</span>
           <select value={meta.earthing ?? ''} onChange={(e) => setMeta({ earthing: (e.target.value || undefined) as 'TT' | undefined })}>

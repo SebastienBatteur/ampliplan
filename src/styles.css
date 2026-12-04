@@ -3106,6 +3106,19 @@ body.resizing-h * {
   font-weight: 600;
 }
 
+/* Changement de réseau d'alimentation */
+.supply-dialog {
+  width: min(620px, 100%);
+}
+.supply-dialog .check {
+  display: block;
+  margin: 6px 0;
+}
+.supply-issues ul {
+  margin: 4px 0 8px;
+  padding-left: 20px;
+}
+
 /* Réorganisation des circuits : aperçu avant / après */
 .reorg-dialog {
   width: min(720px, 100%);

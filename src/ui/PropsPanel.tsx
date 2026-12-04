@@ -13,6 +13,23 @@ import { PV_STUDY_URL } from '../brand';
 import { MARK } from '../assist/marks';
 import { useNodeGroup } from './nodeGroup';
 import { NodeGroupPanel } from './NodeGroupPanel';
+import { SupplySelect, useSupplyChange } from './SupplyChangeDialog';
+
+/** Arrivée de ligne : réseau d'alimentation du projet (même choix que l'onglet Projet, avec la même fenêtre). */
+function OriginSupply() {
+  const t = useStore((s) => s.t);
+  const supply = useStore((s) => s.project.meta.supply);
+  const change = useSupplyChange();
+  return (
+    <>
+      <label className="field">
+        <span>{t('project.supply')}</span>
+        <SupplySelect value={supply} onChange={change.request} />
+      </label>
+      {change.dialog}
+    </>
+  );
+}
 
 function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain?: boolean }) {
   const t = useStore((s) => s.t);
@@ -131,6 +148,7 @@ export function PropsPanel() {
         </p>
       )}
 
+      {node.kind === 'origin' && <OriginSupply />}
       {(PROP_SCHEMAS[node.kind] ?? []).map((d) => (
         <Field key={d.key} def={d} node={node} uncertain={labelFn.marks?.(node.id)?.has(d.key)} />
       ))}
