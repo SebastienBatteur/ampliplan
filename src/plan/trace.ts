@@ -148,10 +148,11 @@ export function quadSize(c: Pt[]): { w: number; h: number } {
 
 /**
  * Marges qui gardent toute l'image source autour du rectangle redressé (même unité que `rect`) : le plan n'est pas
- * rogné au rectangle choisi (un garage, une annexe en dehors restent visibles). Bornées à `max` × le rectangle de
- * chaque côté, pour une photo très de biais.
+ * rogné au rectangle choisi (un garage, une annexe en dehors restent visibles). Bornes : `far` × le rectangle de chaque
+ * côté pour une photo ordinaire (sécurité seulement) ; `max` × le rectangle quand un coin de la photo passe au-delà
+ * de l'horizon (photo très de biais), où la projection n'a plus de sens.
  */
-export function rectifyMargins(corners: Pt[], srcW: number, srcH: number, rect: { w: number; h: number }, max = 1.5): Margins {
+export function rectifyMargins(corners: Pt[], srcW: number, srcH: number, rect: { w: number; h: number }, max = 1.5, far = 10): Margins {
   const fwd = homography(corners, [
     { x: 0, y: 0 },
     { x: rect.w, y: 0 },
@@ -163,13 +164,17 @@ export function rectifyMargins(corners: Pt[], srcW: number, srcH: number, rect: 
     { x: srcW, y: 0 },
     { x: srcW, y: srcH },
     { x: 0, y: srcH },
-  ].map((p) => applyH(fwd, p));
-  const clamp = (v: number, lim: number) => (Number.isFinite(v) ? Math.min(lim, Math.max(0, v)) : lim);
+  ];
+  // Coin de la photo derrière l'horizon (dénominateur ≤ 0) : sa projection est inversée, on se limite à `max`
+  const beyond = ps.some((p) => fwd[6] * p.x + fwd[7] * p.y + fwd[8] <= 0);
+  const lim = beyond ? max : far;
+  const qs = ps.map((p) => applyH(fwd, p));
+  const clamp = (v: number, l: number) => (Number.isFinite(v) && !beyond ? Math.min(l, Math.max(0, v)) : l);
   return {
-    l: clamp(-Math.min(...ps.map((p) => p.x)), max * rect.w),
-    t: clamp(-Math.min(...ps.map((p) => p.y)), max * rect.h),
-    r: clamp(Math.max(...ps.map((p) => p.x)) - rect.w, max * rect.w),
-    b: clamp(Math.max(...ps.map((p) => p.y)) - rect.h, max * rect.h),
+    l: clamp(-Math.min(...qs.map((p) => p.x)), lim * rect.w),
+    t: clamp(-Math.min(...qs.map((p) => p.y)), lim * rect.h),
+    r: clamp(Math.max(...qs.map((p) => p.x)) - rect.w, lim * rect.w),
+    b: clamp(Math.max(...qs.map((p) => p.y)) - rect.h, lim * rect.h),
   };
 }
 
@@ -461,15 +466,17 @@ export function parseSize(s: string): { w: number; h: number } | null {
     .trim()
     .toLowerCase()
     .replace(/,/g, '.')
-    .match(/^([0-9]*\.?[0-9]+)\s*(?:m)?\s*[x×*]\s*([0-9]*\.?[0-9]+)\s*(m|cm|mm)?$/);
+    .match(/^([0-9]*\.?[0-9]+)\s*(m|cm|mm)?\s*[x×*]\s*([0-9]*\.?[0-9]+)\s*(m|cm|mm)?$/);
   if (!m) return null;
+  // Unité écrite après le second nombre, sinon après le premier (« 100 m x 80 »)
+  const unit = m[4] ?? m[2];
   // Sans unité : des mètres pour un bâtiment (13 x 8,5) ; des centimètres pour les cotes d'un plan (1000 x 840) ;
   // des millimètres au-delà (10000 x 8400)
-  const big = Math.max(parseFloat(m[1]), parseFloat(m[2]));
-  const u = m[3] ?? (big >= 3000 ? 'mm' : big >= 100 ? 'cm' : 'm');
+  const big = Math.max(parseFloat(m[1]), parseFloat(m[3]));
+  const u = unit ?? (big >= 3000 ? 'mm' : big >= 100 ? 'cm' : 'm');
   const k = u === 'mm' ? 1 : u === 'cm' ? 10 : 1000;
   const w = parseFloat(m[1]) * k;
-  const h = parseFloat(m[2]) * k;
+  const h = parseFloat(m[3]) * k;
   return w > 0 && h > 0 ? { w, h } : null;
 }
 

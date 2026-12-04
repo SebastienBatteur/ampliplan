@@ -59,7 +59,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
   const [breakerRead, setBreakerRead] = useState<number | null>(null);
   const onBreaker = (a: number) => {
     setBreakerRead(a);
-    setMainCurrent((prev) => prev ?? String(a));
+    setMainCurrent((prev) => (prev?.trim() ? prev : String(a)));
   };
   const onSupply = (s: string, chosen = false) => {
     setSupplyRead(s);

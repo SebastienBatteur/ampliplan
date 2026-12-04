@@ -86,10 +86,16 @@ export function scaleBackground(page: PlanPage, p1: Pt, p2: Pt, realMm: number):
     ...page,
     images: page.images.map((im) =>
       im.background
-        ? { ...im, w: im.w * k, h: im.h * k, center: { x: p1.x + (im.center.x - p1.x) * k, y: p1.y + (im.center.y - p1.y) * k } }
+        ? { ...im, w: im.w * k, h: im.h * k, center: { x: p1.x + (im.center.x - p1.x) * k, y: p1.y + (im.center.y - p1.y) * k }, ...scaledFrame(im.frame, p1, k) }
         : im,
     ),
   };
+}
+
+/** Cadre des façades d'un fond redressé, mis à l'échelle avec lui (point fixe `p1`, facteur `k`). */
+function scaledFrame(frame: PlanPage['images'][number]['frame'], p1: Pt, k: number): { frame?: PlanPage['images'][number]['frame'] } {
+  if (!frame) return {};
+  return { frame: { x: p1.x + (frame.x - p1.x) * k, y: p1.y + (frame.y - p1.y) * k, w: frame.w * k, h: frame.h * k } };
 }
 
 /** Lecture d'une distance saisie : « 4,5 » ou « 4.5 m », « 450 cm », « 4500 mm » ou « 4500 ». Résultat en mm. */
@@ -117,7 +123,7 @@ export function scalePage(page: PlanPage, p1: Pt, p2: Pt, realMm: number): PlanP
     walls: page.walls.map((w) => ({ ...w, a: f(w.a), b: f(w.b) })),
     openings: page.openings.map((o) => ({ ...o, a: f(o.a), b: f(o.b) })),
     rects: page.rects.map((r) => ({ ...r, center: f(r.center), w: r.w * k, h: r.h * k })),
-    images: page.images.map((im) => ({ ...im, center: f(im.center), w: im.w * k, h: im.h * k })),
+    images: page.images.map((im) => ({ ...im, center: f(im.center), w: im.w * k, h: im.h * k, ...scaledFrame(im.frame, p1, k) })),
     labels: page.labels.map((l) => ({ ...l, pos: f(l.pos) })),
     rooms: page.rooms?.map((r) => ({ ...r, polygon: r.polygon.map(f) })),
     symbols: page.symbols.map((s) => ({ ...s, pos: f(s.pos) })),

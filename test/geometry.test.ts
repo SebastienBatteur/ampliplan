@@ -59,6 +59,24 @@ describe('mise à l’échelle de toute la page', () => {
   });
 });
 
+describe('fond redressé puis mis à l’échelle', () => {
+  const page = (): PlanPage => ({
+    ...emptyPage('bg'),
+    images: [{ center: { x: 50, y: 40 }, w: 100, h: 80, angle: 0, href: 'x', background: true, frame: { x: 10, y: 10, w: 60, h: 40 } }],
+  });
+
+  it('le cadre des façades suit le fond (fond seul ou toute la page)', () => {
+    for (const f of [scaleBackground, scalePage]) {
+      const im = f(page(), { x: 10, y: 10 }, { x: 70, y: 10 }, 6000).images[0];
+      expect(im.frame).toEqual({ x: 10, y: 10, w: 6000, h: 4000 });
+    }
+  });
+
+  it('facteur 1 : cadre inchangé', () => {
+    expect(scaleBackground(page(), { x: 0, y: 0 }, { x: 60, y: 0 }, 60).images[0].frame).toEqual({ x: 10, y: 10, w: 60, h: 40 });
+  });
+});
+
 describe('calage du fond de plan', () => {
   it('amène deux points de la photo sur deux points du plan (échelle et rotation)', () => {
     const p = emptyPage('bg');

@@ -83,6 +83,9 @@ describe('reconnaissance d’un plan photographié', () => {
     expect(parseSize('1000 x 840')).toEqual({ w: 10000, h: 8400 });
     expect(parseSize('10000 x 8400')).toEqual({ w: 10000, h: 8400 });
     expect(parseSize('10 x 8,4')).toEqual({ w: 10000, h: 8400 });
+    // Unité écrite après le premier nombre seulement
+    expect(parseSize('100 m x 80')).toEqual({ w: 100000, h: 80000 });
+    expect(parseSize('1000 cm x 840')).toEqual({ w: 10000, h: 8400 });
   });
 
   it('coins cliqués dans n’importe quel ordre : remis dans l’ordre haut-gauche, haut-droit, bas-droit, bas-gauche', () => {
@@ -149,6 +152,11 @@ describe('reconnaissance d’un plan photographié', () => {
 
   it('contour : nombre impair de coins refusé', () => {
     expect(outlineQuad([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0.5, y: 1.5 }, { x: 0, y: 1 }])).toBeNull();
+  });
+
+  it('petit rectangle sur une grande photo : toutes les marges gardées', () => {
+    const mg = rectifyMargins([{ x: 400, y: 400 }, { x: 600, y: 400 }, { x: 600, y: 600 }, { x: 400, y: 600 }], 1000, 1000, { w: 200, h: 200 });
+    for (const v of [mg.l, mg.t, mg.r, mg.b]) expect(v).toBeCloseTo(400);
   });
 
   it('photo très de biais : marges bornées', () => {
