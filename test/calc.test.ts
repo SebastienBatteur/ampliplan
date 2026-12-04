@@ -34,7 +34,7 @@ describe('chute de tension et court-circuit (méthode conventionnelle)', () => {
     expect(r.assumptions).toContain('ratingCurrent');
   });
   it('courbe B : Lmax = 0,8·230·2,5 / (2·0,0225·5·20) = 102,2 m', () => {
-    const r = calcCircuit(circuit(30, 2.5, 20, 'B'), project);
+    const r = calcCircuit(circuit(30, 2.5, 20, 'B', { material: undefined }), project);
     expect(r.magnetic).toBe(100);
     expect(r.lmax).toBeCloseTo(920 / 9, 6);
     expect(r.assumptions).toContain('copperAssumed');

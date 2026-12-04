@@ -21,6 +21,7 @@
  * Le RGIE ne fixe pas de nombre de points pour l'éclairage : aucune limite n'est appliquée. Un circuit propre au local
  * humide est un choix de Voltaplan, pas une exigence.
  */
+import { completeCreated } from '../model/contextProps';
 import { ancestors, createNode, findNode, isCircuit, isRcd, uid } from '../model/tree';
 import { emptyCircuits } from '../model/cleanup';
 import { estimateCableLengths } from '../calc/cableLength';
@@ -491,11 +492,16 @@ export function placeNewCircuits(project: Project, board: ElNode, circuits: NewC
 export function applyWiring(project: Project, plan: WirePlan): Project {
   if (!plan.boardId || (!plan.moves.length && !plan.newCircuits.length)) return project;
   const movedIds = new Set([...plan.moves.flatMap((m) => m.nodes), ...plan.newCircuits.flatMap((c) => c.nodes)].map((x) => x.id));
-  // Nœuds construits sans les valeurs par défaut du schéma (calibre, courbe, type de câble…) : seules les valeurs
-  // établies ci-dessus sont écrites, le reste est à compléter.
-  const make = (kind: ElNode['kind'], props: ElNode['props'], children: ElNode[] = []): ElNode => ({ id: uid(), kind, props, children });
+  // Nœuds créés avec les valeurs établies ci-dessus, puis complétés d'après leur tableau et leur amont (pôles, courbe,
+  // pouvoir de coupure, cuivre, nature du courant, conducteurs : src/model/contextProps.ts) ; le reste est à compléter.
+  const created = new Set<string>();
+  const make = (kind: ElNode['kind'], props: ElNode['props'], children: ElNode[] = []): ElNode => {
+    const node = { id: uid(), kind, props, children };
+    created.add(node.id);
+    return node;
+  };
   // Nouveaux différentiels 30 mA (type A au moins, 5.3.5.3 a), avec leur groupe de circuits comme dans un projet neuf ;
-  // intensité nominale et pôles à compléter
+  // intensité nominale et pôles repris des autres 30 mA du tableau (completeCreated)
   const rcdGroups = Array.from({ length: plan.newRcds }, () => {
     const group = make('board', { name: '30 mA' });
     return { rcd: make('protection', { device: 'rcd', residualCurrent: RCD_HIGH_SENSITIVITY.value, rcdType: 'A' }, [group]), group };
@@ -535,5 +541,5 @@ export function applyWiring(project: Project, plan: WirePlan): Project {
       }
       return { ...x, children };
     });
-  return { ...project, roots: rebuild(project.roots), loose: project.loose.filter((x) => !movedIds.has(x.id)) };
+  return completeCreated({ ...project, roots: rebuild(project.roots), loose: project.loose.filter((x) => !movedIds.has(x.id)) }, created);
 }

@@ -31,6 +31,16 @@ function OriginSupply() {
   );
 }
 
+/**
+ * Champ propre à certains appareils (courbe, sensibilité…) : masqué pour les autres, sauf s'il a une valeur saisie
+ * (autre que la valeur par défaut d'un nouvel élément), pour qu'on puisse la voir et l'effacer.
+ */
+const shownFor = (d: PropDef, node: ElNode) => {
+  if (!d.devices || d.devices.includes(String(node.props.device ?? 'mcb'))) return true;
+  const v = node.props[d.key];
+  return v !== undefined && v !== '' && v !== d.default;
+};
+
 function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain?: boolean }) {
   const t = useStore((s) => s.t);
   const setProps = useStore((s) => s.setProps);
@@ -149,7 +159,7 @@ export function PropsPanel() {
       )}
 
       {node.kind === 'origin' && <OriginSupply />}
-      {(PROP_SCHEMAS[node.kind] ?? []).map((d) => (
+      {(PROP_SCHEMAS[node.kind] ?? []).filter((d) => shownFor(d, node)).map((d) => (
         <Field key={d.key} def={d} node={node} uncertain={labelFn.marks?.(node.id)?.has(d.key)} />
       ))}
       {(node.kind === 'solarPanel' || node.kind === 'inverter' || node.kind === 'battery') && (

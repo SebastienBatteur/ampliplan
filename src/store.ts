@@ -9,6 +9,7 @@ import { isWallMounted } from './unifilar/symbols';
 import { isSurveyPart } from './rules';
 import { copyProvenance, noteManualEdit } from './assist/apply';
 import { clearProjectFields } from './assist/evidence';
+import { cablesFollowPoles, contextProps } from './model/contextProps';
 
 export type View = 'unifilar' | 'plan' | 'board' | 'bom' | 'project' | 'check';
 
@@ -123,6 +124,8 @@ export const useStore = create<State>((set, get) => {
             // Longueur saisie à la main : ce n'est plus une estimation d'après le plan
             if ('length' in patch && !('lengthEstimated' in patch)) delete props.lengthEstimated;
             for (const k of Object.keys(props)) if (props[k] === undefined || props[k] === '') delete props[k];
+            // Pôles d'une protection changés : le câble qui en part suit (conducteurs), sauf dans un relevé
+            if (n.kind === 'protection' && 'poles' in patch && !isSurveyPart(p, [...ancestors(p.roots, id), n])) return cablesFollowPoles({ ...n, props }, n.props.poles);
             return { ...n, props };
           });
         // Valeur d'origine connue (assistant, ancien enregistrement) changée à la main : elle devient « manuelle »
@@ -137,7 +140,9 @@ export const useStore = create<State>((set, get) => {
       const { roots } = get().project;
       const parent = findNode(roots, parentId);
       const survey = isSurveyPart(get().project, [...ancestors(roots, parentId), ...(parent ? [parent] : [])]);
-      const node = createNode(kind, {}, { survey });
+      const created = createNode(kind, {}, { survey });
+      // Conception : pôles, courbe, pouvoir de coupure, cuivre, nature du courant et conducteurs d'après l'amont
+      const node = survey ? created : { ...created, props: { ...created.props, ...contextProps(get().project, [...ancestors(roots, parentId), ...(parent ? [parent] : [])], created) } };
       commit((p) => ({ ...p, roots: insertChild(p.roots, parentId, node) }));
       set({ selectedId: node.id });
     },

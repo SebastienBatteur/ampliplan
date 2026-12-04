@@ -8,7 +8,13 @@ export interface PropDef {
   options?: string[];
   unit?: string;
   default?: PropValue;
+  /** Protection : appareils concernés (champ masqué pour les autres, sauf s'il a une valeur). */
+  devices?: readonly string[];
 }
+
+const BREAKERS = ['mcb', 'rcbo'];
+const WITH_KA = ['mcb', 'rcbo', 'fuse'];
+const RESIDUAL = ['rcd', 'rcbo'];
 
 /** Local avec baignoire ou douche : non précisé (''), oui, non. */
 export const WET_ROOM_OPTIONS = ['', 'yes', 'no'];
@@ -105,12 +111,12 @@ export const PROP_SCHEMAS: Partial<Record<NodeKind, PropDef[]>> = {
     { key: 'fixedLetter', type: 'text' },
     { key: 'ratedCurrent', type: 'number', unit: 'A', default: 20 },
     { key: 'poles', type: 'enum', options: [...POLES], default: '1P+N' },
-    { key: 'curve', type: 'enum', options: ['B', 'C', 'D'], default: 'C' },
-    { key: 'breakingCapacity', type: 'number', unit: 'kA', default: 3 },
-    { key: 'residualCurrent', type: 'number', unit: 'mA' },
-    { key: 'rcdType', type: 'enum', options: ['AC', 'A', 'F', 'B'] },
+    { key: 'curve', type: 'enum', options: ['B', 'C', 'D'], default: 'C', devices: BREAKERS },
+    { key: 'breakingCapacity', type: 'number', unit: 'kA', default: 3, devices: WITH_KA },
+    { key: 'residualCurrent', type: 'number', unit: 'mA', devices: RESIDUAL },
+    { key: 'rcdType', type: 'enum', options: ['AC', 'A', 'F', 'B'], devices: RESIDUAL },
     // Caractéristique « S » (sélectif), séparée du type (revue du 29/11/2026, point 9)
-    { key: 'rcdSelective', type: 'bool' },
+    { key: 'rcdSelective', type: 'bool', devices: RESIDUAL },
     { key: 'phase', type: 'enum', options: ['', 'L1', 'L2', 'L3'] },
     { key: 'modules', type: 'number', unit: 'mod' },
     { key: 'oldPart', type: 'bool' },
@@ -147,9 +153,10 @@ export const PROP_SCHEMAS: Partial<Record<NodeKind, PropDef[]>> = {
   cable: [
     { key: 'cableType', type: 'enum', options: [...CABLE_TYPES], default: 'VOB' },
     { key: 'section', type: 'number', unit: 'mm²', default: 2.5 },
-    // Matière de l'âme : absente = cuivre supposé par les calculs (src/calc/electrical.ts)
-    { key: 'material', type: 'enum', options: ['Cu', 'Al'] },
-    // Nature du courant : absente = déduite (en aval d'un panneau, d'un onduleur ou d'une batterie : continu supposé)
+    // Matière de l'âme : cuivre par défaut en conception ; absente (relevé) = cuivre supposé par les calculs
+    { key: 'material', type: 'enum', options: ['Cu', 'Al'], default: 'Cu' },
+    // Nature du courant : proposée à la création d'après l'amont (src/model/contextProps.ts) ; absente en aval d'un
+    // panneau, d'un onduleur ou d'une batterie : un constat demande de la préciser
     { key: 'current', type: 'enum', options: ['ac', 'dc'] },
     { key: 'conductors', type: 'number', default: 3 },
     { key: 'inConduit', type: 'bool', default: true },
@@ -305,7 +312,7 @@ export const ALLOWED_CHILDREN: Record<NodeKind, NodeKind[]> = {
  */
 export const SURVEY_UNSET: Partial<Record<NodeKind, readonly string[]>> = {
   protection: ['device', 'ratedCurrent', 'poles', 'curve', 'breakingCapacity'],
-  cable: ['cableType', 'section', 'conductors'],
+  cable: ['cableType', 'section', 'conductors', 'material'],
   socket: ['earth', 'childSafety'],
   transformer: ['safety'],
 };

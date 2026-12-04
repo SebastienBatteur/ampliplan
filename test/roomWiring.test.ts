@@ -70,8 +70,10 @@ describe('raccordement des éléments d’une pièce', () => {
     const g = group30(out);
     expect(g.children.map((c) => c.props.circuitName)).toHaveLength(3); // éclairage, prises, lave-vaisselle
     const cooker = mainBoard(out).children.find((c) => c.kind === 'protection' && c.props.device === 'mcb')!;
-    expect(cooker.props).toEqual({ device: 'mcb', circuitName: expect.stringContaining('cooker') });
-    expect(cooker.children[0].props).toEqual({});
+    // Pôles selon le réseau (pas d'autre disjoncteur dans ce tableau), courbe et pouvoir de coupure par défaut ;
+    // câble en cuivre, alternatif, 3 conducteurs ; calibre et section restent à choisir
+    expect(cooker.props).toEqual({ device: 'mcb', circuitName: expect.stringContaining('cooker'), poles: '2P', curve: 'C', breakingCapacity: 3 });
+    expect(cooker.children[0].props).toEqual({ material: 'Cu', current: 'ac', conductors: 3 });
     // Le projet neuf n'a pas d'autre circuit : aucun de ces constats ne doit apparaître
     const f = checkProject(out).filter((x) => ['R-SOCKET-MAX', 'R-DEDICATED-CIRCUIT', 'R-RCD30', 'R-RCD30-MAX'].includes(x.ruleId));
     expect(f).toEqual([]);
@@ -121,7 +123,7 @@ describe('raccordement des éléments d’une pièce', () => {
     expect(tg.lightSwitch).toBe(`c:${lit.id}`);
   });
 
-  it('30 mA plein (8 circuits, 4.2.4.3 b) : nouveau différentiel 30 mA type A, intensité à compléter', () => {
+  it('30 mA plein (8 circuits, 4.2.4.3 b) : nouveau différentiel 30 mA type A, intensité et pôles des autres 30 mA', () => {
     const p = base();
     for (let i = 0; i < 8; i++) addCircuit(p, 'C' + i, sockets(8, 'Ailleurs'));
     const { project, items } = equip(p, { name: 'Bureau', type: 'office', polygon: poly });
@@ -131,8 +133,8 @@ describe('raccordement des éléments d’une pièce', () => {
     expect(plan.warnings).toContainEqual({ code: 'newRcd', count: 1 });
     expect(plan.warnings).toContainEqual({ code: 'loose', count: 1 }); // prise de données
     const out = applyWiring(project, plan);
-    const rcd = mainBoard(out).children.find((c) => c.kind === 'protection' && c.props.device === 'rcd' && c.props.ratedCurrent === undefined)!;
-    expect(rcd.props).toEqual({ device: 'rcd', residualCurrent: 30, rcdType: 'A' });
+    const rcd = mainBoard(out).children.filter((c) => c.kind === 'protection' && c.props.device === 'rcd').at(-1)!;
+    expect(rcd.props).toEqual({ device: 'rcd', residualCurrent: 30, rcdType: 'A', ratedCurrent: 40, poles: '2P' });
     expect(rcd.children[0].children.length).toBe(2); // éclairage, prises
   });
 
