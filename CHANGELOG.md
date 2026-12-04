@@ -2,6 +2,18 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Tracer les murs : façades d'après le contour cliqué, murs hachurés (2026-12-04)
+
+- Les coins cliqués pour « Redresser (coins du bâtiment) » sont gardés avec le fond du plan (champ facultatif
+  `outline` de l'image ; absent dans les anciens fichiers, rien à convertir). Ils suivent « Mettre à l'échelle » et
+  « Aligner le fond ».
+- « Tracer les murs » pose les façades sur ce contour, garage en L compris, et ne cherche les cloisons qu'à
+  l'intérieur : plus de murs devinés dans les cotes, le jardin ou le cartouche.
+- Les murs dessinés hachurés (ou en pointillé serré) sont reconnus : la recherche se fait sur la densité de trait, pas
+  seulement sur les aplats noirs. Les petits traits isolés (meubles, textes) sont écartés.
+- Limites connues : des meubles dessinés en traits épais (rangée de chaises) peuvent encore donner un bout de mur, et
+  une cloison fine peut manquer ; les murs tracés restent à vérifier et se corrigent à la main.
+
 ### Plan redressé sans rogner, disjoncteur de branchement lu sur la photo (2026-12-04)
 
 - « Redresser » : on clique tous les coins extérieurs du bâtiment dans l'ordre du tour (4 pour un rectangle, 6 pour
@@ -9,7 +21,7 @@
   n'existent pas (maison avec garage en L). Toute la photo est gardée : rien n'est rogné. Les dimensions hors tout se
   lisent sur les cotes du plan : « 10 x 14 » (mètres) ou « 1000 x 1400 » (centimètres) ; plus de valeur d'exemple
   acceptée par mégarde. Laissées vides, le plan est redressé à ses proportions, puis « Mettre à l'échelle » est
-  proposé. Seul un contour rectangulaire sert de cadre des façades à « Tracer les murs ».
+  proposé.
 - Photo du compteur : le calibre du disjoncteur de branchement, s'il est sur la photo, est lu (lecture locale ; l'IA
   seulement si elle est configurée) et pré-remplit le courant du branchement, à vérifier. Un seul calibre normalisé lu
   en dehors du courant du compteur, sinon rien n'est proposé.
