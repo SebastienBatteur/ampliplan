@@ -53,3 +53,9 @@ useStore.subscribe((s, prev) => {
     if (useNodeGroup.getState().ids.length) useNodeGroup.getState().clear();
   }
 });
+
+/**
+ * Éléments de l'installation compris dans la sélection multiple du plan (symboles ; murs et meubles n'en font pas
+ * partie) : le panneau des propriétés affiche leurs propriétés communes. Tenu à jour par la vue du plan.
+ */
+export const usePlanGroup = create<{ ids: string[] }>(() => ({ ids: [] }));

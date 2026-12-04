@@ -1,5 +1,6 @@
 import { NumberField } from './NumberField';
 import { useEffect, useRef, useState, useMemo } from 'react';
+import { usePlanGroup } from './nodeGroup';
 import { useStore } from '../store';
 import { useChain, useDerived } from './derived';
 import { usePanZoom } from './usePanZoom';
@@ -433,6 +434,12 @@ export function PlanView() {
   const groupNow = validPicks(page, group);
   const groupKeys = new Set(groupNow.map(pickKey));
   const groupNodes = new Set(groupNow.flatMap((x) => ('node' in x ? [x.node] : [])));
+  // Panneau des propriétés : propriétés communes des éléments de l'installation du groupe
+  const groupNodeKey = groupNow.length > 1 ? [...groupNodes].join(',') : '';
+  useEffect(() => {
+    usePlanGroup.setState({ ids: groupNodeKey ? groupNodeKey.split(',') : [] });
+  }, [groupNodeKey]);
+  useEffect(() => () => usePlanGroup.setState({ ids: [] }), []);
   const additive = (e: { ctrlKey: boolean; metaKey: boolean; shiftKey: boolean }) => e.ctrlKey || e.metaKey || e.shiftKey;
   /** Élément de dessin qui peut entrer dans une sélection multiple (pas une pièce ni le fond de plan). */
   const groupable = (h: PlanSel): h is { type: Exclude<NonNullable<PlanSel>['type'], 'room'>; index: number } =>

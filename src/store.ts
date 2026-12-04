@@ -10,6 +10,7 @@ import { isSurveyPart } from './rules';
 import { copyProvenance, noteManualEdit } from './assist/apply';
 import { clearProjectFields } from './assist/evidence';
 import { cablesFollow, contextProps } from './model/contextProps';
+import { ALLOWED_CHILDREN } from './model/schema';
 
 export type View = 'unifilar' | 'plan' | 'board' | 'bom' | 'project' | 'check';
 
@@ -37,6 +38,7 @@ interface State {
   markSaved: (fileName?: string) => void;
 
   setProps: (id: string, patch: Record<string, PropValue>) => void;
+  setPropsMany: (ids: string[], patch: Record<string, PropValue>) => void;
   setLocation: (id: string, location: string) => void;
   addChild: (parentId: string, kind: NodeKind) => void;
   /** Protection en série sous une protection (même circuit) : reprend les câbles en dessous. */
@@ -70,6 +72,24 @@ const wallMounted = (p: Project, nodeId: string) => {
   const n = findNode(p.roots, nodeId) ?? findNode(p.loose, nodeId);
   return !!n && isWallMounted(n);
 };
+
+/** Modifie des propriétés d'un élément (panneau des propriétés). */
+function patchProps(p: Project, id: string, patch: Record<string, PropValue>): Project {
+  const before = (findNode(p.roots, id) ?? findNode(p.loose, id))?.props ?? {};
+  const upd = (list: ElNode[]) =>
+    updateNode(list, id, (n) => {
+      const props = { ...n.props, ...patch };
+      // Longueur saisie à la main : ce n'est plus une estimation d'après le plan
+      if ('length' in patch && !('lengthEstimated' in patch)) delete props.lengthEstimated;
+      for (const k of Object.keys(props)) if (props[k] === undefined || props[k] === '') delete props[k];
+      // Pôles ou calibre d'une protection changés : le câble qui en part suit (conducteurs, section), sauf dans un relevé
+      if (n.kind === 'protection' && ('poles' in patch || 'ratedCurrent' in patch || 'device' in patch) && !isSurveyPart(p, [...ancestors(p.roots, id), n]))
+        return cablesFollow({ ...n, props }, n.props);
+      return { ...n, props };
+    });
+  // Valeur d'origine connue (assistant, ancien enregistrement) changée à la main : elle devient « manuelle »
+  return noteManualEdit({ ...p, roots: upd(p.roots), loose: upd(p.loose) }, id, patch, before);
+}
 
 export const useStore = create<State>((set, get) => {
   /** Applique une modification du projet en l'ajoutant à l'historique. */
@@ -115,37 +135,41 @@ export const useStore = create<State>((set, get) => {
         loadSeq: get().loadSeq + 1, dirty: false, selectedId: null, past: [], future: [], pageIndex: 0, placingId: null }),
     markSaved: (fileName) => set((s) => ({ dirty: false, fileName: fileName ?? s.fileName })),
 
-    setProps: (id, patch) =>
-      commit((p) => {
-        const before = (findNode(p.roots, id) ?? findNode(p.loose, id))?.props ?? {};
-        const upd = (list: ElNode[]) =>
-          updateNode(list, id, (n) => {
-            const props = { ...n.props, ...patch };
-            // Longueur saisie à la main : ce n'est plus une estimation d'après le plan
-            if ('length' in patch && !('lengthEstimated' in patch)) delete props.lengthEstimated;
-            for (const k of Object.keys(props)) if (props[k] === undefined || props[k] === '') delete props[k];
-            // Pôles ou calibre d'une protection changés : le câble qui en part suit (conducteurs, section), sauf dans un
-            // relevé
-            if (n.kind === 'protection' && ('poles' in patch || 'ratedCurrent' in patch || 'device' in patch) && !isSurveyPart(p, [...ancestors(p.roots, id), n]))
-              return cablesFollow({ ...n, props }, n.props);
-            return { ...n, props };
-          });
-        // Valeur d'origine connue (assistant, ancien enregistrement) changée à la main : elle devient « manuelle »
-        return noteManualEdit({ ...p, roots: upd(p.roots), loose: upd(p.loose) }, id, patch, before);
-      }),
+    setProps: (id, patch) => commit((p) => patchProps(p, id, patch)),
+    // Sélection multiple : la même modification sur chaque élément, en une étape d'annulation
+    setPropsMany: (ids, patch) => commit((p) => ids.reduce((q, id) => patchProps(q, id, patch), p)),
     setLocation: (id, location) =>
       commit((p) => {
         const upd = (list: ElNode[]) => updateNode(list, id, (n) => ({ ...n, location: location || undefined }));
         return { ...p, roots: upd(p.roots), loose: upd(p.loose) };
       }),
     addChild: (parentId, kind) => {
-      const { roots } = get().project;
+      const project = get().project;
+      const { roots } = project;
       const parent = findNode(roots, parentId);
-      const survey = isSurveyPart(get().project, [...ancestors(roots, parentId), ...(parent ? [parent] : [])]);
-      const created = createNode(kind, {}, { survey });
+      const chain = [...ancestors(roots, parentId), ...(parent ? [parent] : [])];
+      const survey = isSurveyPart(project, chain);
       // Conception : pôles, courbe, pouvoir de coupure, cuivre, nature du courant et conducteurs d'après l'amont
-      const node = survey ? created : { ...created, props: { ...created.props, ...contextProps(get().project, [...ancestors(roots, parentId), ...(parent ? [parent] : [])], created) } };
-      commit((p) => ({ ...p, roots: insertChild(p.roots, parentId, node) }));
+      const make = (k: NodeKind, up: ElNode[]) => {
+        const created = createNode(k, {}, { survey });
+        return survey ? created : { ...created, props: { ...created.props, ...contextProps(project, up, created) } };
+      };
+      // Élément de ligne (prise, point lumineux…) ajouté sous une protection : il va sur le câble du circuit, créé au
+      // besoin (une protection ne porte que câbles, tableaux et protections)
+      const onLine = parent?.kind === 'protection' && !ALLOWED_CHILDREN.protection.includes(kind) && ALLOWED_CHILDREN.cable.includes(kind);
+      const lineCable = onLine ? parent!.children.find((c) => c.kind === 'cable') : undefined;
+      let node: ElNode;
+      if (onLine && lineCable) {
+        node = make(kind, [...chain, lineCable]);
+        commit((p) => ({ ...p, roots: insertChild(p.roots, lineCable.id, node) }));
+      } else if (onLine) {
+        const cable = make('cable', chain);
+        node = make(kind, [...chain, cable]);
+        commit((p) => ({ ...p, roots: insertChild(p.roots, parentId, { ...cable, children: [node] }) }));
+      } else {
+        node = make(kind, chain);
+        commit((p) => ({ ...p, roots: insertChild(p.roots, parentId, node) }));
+      }
       set({ selectedId: node.id });
     },
     insertSeries: (protectionId, props = {}) => {

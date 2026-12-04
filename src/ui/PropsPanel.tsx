@@ -11,9 +11,11 @@ import { confirmHistoric, historicProps } from '../assist/apply';
 import { isModularInBoard } from '../board/model';
 import { PV_STUDY_URL } from '../brand';
 import { MARK } from '../assist/marks';
-import { useNodeGroup } from './nodeGroup';
+import { useNodeGroup, usePlanGroup } from './nodeGroup';
+import { GroupFields } from './GroupFields';
 import { NodeGroupPanel } from './NodeGroupPanel';
 import { SupplySelect, useSupplyChange } from './SupplyChangeDialog';
+import { shownFor } from './propVisibility';
 
 /** Arrivée de ligne : réseau d'alimentation du projet (même choix que l'onglet Projet, avec la même fenêtre). */
 function OriginSupply() {
@@ -31,15 +33,29 @@ function OriginSupply() {
   );
 }
 
-/**
- * Champ propre à certains appareils (courbe, sensibilité…) : masqué pour les autres, sauf s'il a une valeur saisie
- * (autre que la valeur par défaut d'un nouvel élément), pour qu'on puisse la voir et l'effacer.
- */
-const shownFor = (d: PropDef, node: ElNode) => {
-  if (!d.devices || d.devices.includes(String(node.props.device ?? 'mcb'))) return true;
-  const v = node.props[d.key];
-  return v !== undefined && v !== '' && v !== d.default;
-};
+
+/** Plan : propriétés communes des éléments de l'installation de la sélection multiple. */
+function PlanGroupProps({ ids }: { ids: string[] }) {
+  const t = useStore((s) => s.t);
+  const { find, numbering, labelFn } = useDerived();
+  const nodes = ids.flatMap((id) => {
+    const n = find(id);
+    return n ? [n] : [];
+  });
+  return (
+    <div className="props group-props">
+      <div className="props-head">
+        <strong>{t('plan.group.count', { n: nodes.length })}</strong>
+      </div>
+      <ul className="group-list">
+        {nodes.map((n) => (
+          <li key={n.id}>{[numbering.get(n.id), labelFn.title(n)].filter(Boolean).join(' ')}</li>
+        ))}
+      </ul>
+      <GroupFields nodes={nodes} />
+    </div>
+  );
+}
 
 function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain?: boolean }) {
   const t = useStore((s) => s.t);
@@ -110,7 +126,9 @@ export function PropsPanel() {
   const [adding, setAdding] = useState<{ x: number; y: number } | null>(null);
   // Sélection multiple de l'unifilaire ou du tableau : liste et actions sur le groupe
   const group = useNodeGroup((g) => g.ids);
+  const planGroup = usePlanGroup((g) => g.ids);
   if (!node && group.length > 1 && view !== 'plan') return <NodeGroupPanel />;
+  if (!node && view === 'plan' && planGroup.length > 0) return <PlanGroupProps ids={planGroup} />;
   if (!node) return <div className="props empty">{t('panel.nothingSelected')}</div>;
 
   const placed = project.plan.pages.some((p) => p.symbols.some((s) => s.nodeId === node.id));

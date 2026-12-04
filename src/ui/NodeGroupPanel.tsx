@@ -3,6 +3,7 @@ import { useDerived } from './derived';
 import { setSelection, useNodeGroup } from './nodeGroup';
 import { removeMany } from '../model/cleanup';
 import type { Project } from '../model/types';
+import { GroupFields } from './GroupFields';
 
 /** Retire des tableaux (retour dans la réserve) les appareils donnés. */
 export function unplaceFromBoards(p: Project, ids: string[]): Project {
@@ -44,6 +45,7 @@ export function NodeGroupPanel() {
           </li>
         ))}
       </ul>
+      <GroupFields nodes={nodes} />
       <div className="props-actions">
         <div className="row">
         {onRail && (

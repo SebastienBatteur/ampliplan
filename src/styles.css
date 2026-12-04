@@ -436,6 +436,16 @@ main {
   max-height: 40vh;
   overflow-y: auto;
 }
+/* Sélection multiple : propriétés communes ; valeurs différentes (info-bulle) */
+.group-fields h4 {
+  margin: 10px 0 4px;
+}
+.group-fields .field.mixed input::placeholder {
+  font-style: italic;
+}
+.group-fields .field.mixed {
+  cursor: help;
+}
 .props-findings {
   margin-bottom: 8px;
 }
