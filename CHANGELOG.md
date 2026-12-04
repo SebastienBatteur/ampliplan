@@ -16,6 +16,16 @@
   « Réorganiser les circuits » (1 par défaut ; choix de l'utilisateur, pas une exigence du RGIE). Des 30 mA sont ajoutés
   et des circuits y passent, seulement si le coffret (rangées × modules de l'onglet Tableau) a la place ; sinon c'est
   signalé.
+- Éléments créés (équipement d'une pièce, réorganisation, ajout à la main) : un disjoncteur reprend les pôles, la
+  courbe et le pouvoir de coupure des autres disjoncteurs du tableau (à défaut : pôles selon le réseau, courbe C,
+  3 kA) ; un nouveau 30 mA reprend l'intensité, les pôles et le type des autres (à défaut 40 A, 2P, type A) ; un câble
+  est en cuivre, en alternatif (continu en aval d'un panneau, d'un onduleur ou d'une batterie), avec le nombre de
+  conducteurs des pôles de sa protection (3, 4 en 3P, 5 en 3P+N ou 4P). Pôles changés : le câble qui en part suit,
+  sauf si son nombre de conducteurs a été changé à la main. Rien n'est proposé dans un relevé d'installation existante.
+- Propriétés d'une protection : la sensibilité, le type et le « S » d'un différentiel ne s'affichent plus pour un
+  disjoncteur ou un fusible, ni la courbe et le pouvoir de coupure pour un différentiel (sauf valeur déjà saisie).
+- Tableau : un disjoncteur 1P+N occupe 2 modules en gamme standard (1 en gamme compacte, ou la largeur précisée sur
+  l'appareil).
 - Répartition des phases : sans puissances connues, un groupe sous un 30 mA pèse son nombre de circuits (un 30 mA de 7
   circuits n'est plus compté comme un de 4), et un groupe garde sa phase à charge égale (L3 ne devient plus L2 sans
   raison).
