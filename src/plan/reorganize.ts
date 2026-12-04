@@ -29,7 +29,7 @@
  * Le contrôle RGIE habituel repasse sur le résultat ; rien n'est présenté comme conforme.
  */
 import type { ElNode, Project } from '../model/types';
-import { ancestors, removeNode, updateNode } from '../model/tree';
+import { ancestors, findNode, isRcd, removeNode, updateNode } from '../model/tree';
 import { isSurveyPart } from '../rules';
 import { estimateCableLengths, insideWalls, runLengthM, runMm, type PlacedAt } from '../calc/cableLength';
 import { calcCircuit, conservativeDropPct, VDROP_LIMIT } from '../calc/electrical';
@@ -56,7 +56,8 @@ export interface ReorgCircuit {
   id: string;
   name: string;
   category: Cat | 'dedicated';
-  status: 'kept' | 'changed' | 'new';
+  /** `moved` : mêmes points, mais sous un autre 30 mA ou sur une autre phase. */
+  status: 'kept' | 'changed' | 'new' | 'moved';
   points: number;
   /** Longueur estimée ou saisie (m), chute de tension (%) et limite. */
   length?: number;
@@ -73,6 +74,8 @@ export interface ReorgSummary {
   overDrop: number;
   /** Déséquilibre des puissances connues (%), réseau triphasé. */
   imbalancePct?: number;
+  /** Différentiels 30 mA de répartition du tableau. */
+  rcds30: number;
 }
 
 export type ReorgNote =
@@ -231,8 +234,9 @@ function split(seq: Unit[], cat: Cat, start: PlacedAt | undefined, upstreamPct: 
 /** Résumé d'un projet pour un tableau : circuits, longueurs, chutes au-delà de la limite, déséquilibre. */
 function summarize(project: Project, boardId: string): ReorgSummary {
   const board = realBoards(project).find((b) => b.id === boardId);
-  const out: ReorgSummary = { circuits: 0, lengthM: 0, overDrop: 0 };
+  const out: ReorgSummary = { circuits: 0, lengthM: 0, overDrop: 0, rcds30: 0 };
   if (!board) return out;
+  out.rcds30 = scopeOf(project, board).rcds.filter((r) => r.inBoard).length;
   const perPhase: Record<Phase, number> = { L1: 0, L2: 0, L3: 0 };
   let unassigned = false;
   for (const { node, chain } of scopeOf(project, board).circuits) {
@@ -451,13 +455,23 @@ export function reorganize(project: Project, boardId: string, t: T, opts: ReorgO
     if (q) newIds.set(q.id, c.category);
   }
   const reBoard = realBoards(p).find((b) => b.id === board.id) ?? board;
+  // 30 mA et phase de chaque circuit avant : un circuit gardé tel quel mais passé sous un autre 30 mA ou sur une autre
+  // phase est « déplacé »
+  const placeOf = (roots: ElNode[], id: string) => {
+    const up = [...ancestors(roots, id)].reverse();
+    return up.find((a) => isRcd(a) && a.props.device !== 'rcbo')?.id ?? '';
+  };
+  const phaseIn = (roots: ElNode[], id: string, self?: ElNode) =>
+    [...(self ? [self] : []), ...[...ancestors(roots, id)].reverse()].find((a) => a.kind === 'protection' && PHASES.includes(a.props.phase as Phase))?.props.phase ?? '';
   const circuits: ReorgCircuit[] = [];
   const manual: string[] = [];
   for (const { node, chain } of scopeOf(p, reBoard).circuits) {
     if (isSurveyPart(p, chain)) continue;
     const r = calcCircuit(node, p);
     const kind = newIds.get(node.id) ?? boardCircuits(p, reBoard.id).find((c) => c.id === node.id)?.kind ?? 'sockets';
-    const status: ReorgCircuit['status'] = newIds.has(node.id) ? 'new' : taken.has(node.id) && !kept.has(node.id) ? 'changed' : 'kept';
+    const was = findNode(project.roots, node.id);
+    const moved = !!was && (placeOf(project.roots, node.id) !== placeOf(p.roots, node.id) || phaseIn(project.roots, node.id, was) !== phaseIn(p.roots, node.id, node));
+    const status: ReorgCircuit['status'] = newIds.has(node.id) ? 'new' : taken.has(node.id) && !kept.has(node.id) ? 'changed' : moved ? 'moved' : 'kept';
     const name = String(node.props.circuitName ?? '').trim() || t('wire.unnamed');
     if (status === 'changed' && all(node.children).some((c) => c.kind === 'cable' && num(c.props.length) && c.props.lengthEstimated !== true)) manual.push(name);
     circuits.push({

@@ -151,6 +151,27 @@ describe('réorganisation des circuits d’après le plan', () => {
     expect(r.after.imbalancePct).toBeDefined();
   });
 
+  it('triphasé, un seul 30 mA : 30 mA ajoutés, circuits passés dessous « déplacés », résumé des 30 mA', () => {
+    const p = base();
+    p.meta.supply = '3N x 400V ~ 50Hz';
+    // Coffret de taille non renseignée : la place n'est pas vérifiée
+    delete mainBoard(p).props.rows;
+    delete mainBoard(p).props.modulesPerRow;
+    const names = ['A', 'B', 'C', 'D', 'E', 'F'];
+    names.forEach((n, i) => {
+      const a = createNode('appliance', { applianceType: 'dishwasher' });
+      place(p, a, { x: 500 + i * 1500, y: 3000 });
+      addCircuit(p, n, [a]);
+    });
+    const r = reorganize(p, mainBoard(p).id, t);
+    expect(r.before.rcds30).toBe(1);
+    expect(r.after.rcds30).toBe(3);
+    expect(r.changed).toBe(true);
+    expect(r.circuits.filter((c) => c.status === 'moved').length).toBeGreaterThan(0);
+    expect(r.circuits.every((c) => c.status === 'moved' || c.status === 'kept')).toBe(true);
+    expect(new Set(r.circuits.map((c) => c.phase))).toEqual(new Set(['L1', 'L2', 'L3']));
+  });
+
   it('partie existante relevée et points non posés : rien ne bouge', () => {
     const p = base();
     p.meta.installationKind = 'existing';

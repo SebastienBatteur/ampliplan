@@ -34,6 +34,8 @@ addMessages({
     'reorg.status.kept': 'inchangé',
     'reorg.status.changed': 'modifié',
     'reorg.status.new': 'nouveau',
+    'reorg.status.moved': 'déplacé : autre 30 mA ou autre phase',
+    'reorg.sum.rcds30': 'Différentiels 30 mA',
     'reorg.note.noBoard': 'Le tableau n’est pas posé sur le plan : les trajets partent du premier point, les longueurs et les chutes de tension sont sous-estimées. Posez le tableau sur le plan pour une proposition juste.',
     'reorg.note.notPlaced': '{n} point(s) pas encore posé(s) sur le plan reste(nt) dans leur circuit.',
     'reorg.note.survey': '{n} circuit(s) d’une partie existante relevée ne sont pas modifiés.',
@@ -73,6 +75,8 @@ addMessages({
     'reorg.status.kept': 'ongewijzigd',
     'reorg.status.changed': 'gewijzigd',
     'reorg.status.new': 'nieuw',
+    'reorg.status.moved': 'verplaatst: andere 30 mA of andere fase',
+    'reorg.sum.rcds30': '30 mA-verliesstroomschakelaars',
     'reorg.note.noBoard': 'Het bord staat niet op het plan: de trajecten vertrekken vanaf het eerste punt, lengtes en spanningsvallen zijn onderschat. Plaats het bord op het plan voor een juist voorstel.',
     'reorg.note.notPlaced': '{n} punt(en) nog niet op het plan blijft/blijven in hun stroombaan.',
     'reorg.note.survey': '{n} stroombaan/stroombanen van een opgenomen bestaand deel worden niet gewijzigd.',
@@ -112,6 +116,8 @@ addMessages({
     'reorg.status.kept': 'unchanged',
     'reorg.status.changed': 'changed',
     'reorg.status.new': 'new',
+    'reorg.status.moved': 'moved: other 30 mA or other phase',
+    'reorg.sum.rcds30': '30 mA RCDs',
     'reorg.note.noBoard': 'The board is not placed on the plan: routes start at the first point, lengths and voltage drops are underestimated. Place the board on the plan for an accurate proposal.',
     'reorg.note.notPlaced': '{n} point(s) not yet placed on the plan stay in their circuit.',
     'reorg.note.survey': '{n} circuit(s) of a surveyed existing part are not changed.',
@@ -151,6 +157,8 @@ addMessages({
     'reorg.status.kept': 'unverändert',
     'reorg.status.changed': 'geändert',
     'reorg.status.new': 'neu',
+    'reorg.status.moved': 'verlegt: anderer 30 mA oder andere Phase',
+    'reorg.sum.rcds30': '30-mA-FI-Schalter',
     'reorg.note.noBoard': 'Der Verteiler ist nicht auf dem Plan platziert: die Wege beginnen am ersten Punkt, Längen und Spannungsfälle sind unterschätzt. Platzieren Sie den Verteiler auf dem Plan für einen genauen Vorschlag.',
     'reorg.note.notPlaced': '{n} noch nicht auf dem Plan platzierte(r) Punkt(e) bleibt/bleiben in seinem Stromkreis.',
     'reorg.note.survey': '{n} Stromkreis(e) eines aufgenommenen bestehenden Teils werden nicht geändert.',
@@ -275,6 +283,7 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
                 {row(r, 'reorg.sum.circuits', (s) => String(s.circuits))}
                 {row(r, 'reorg.sum.length', (s) => f(s.lengthM, 0))}
                 {row(r, 'reorg.sum.overDrop', (s) => String(s.overDrop))}
+                {row(r, 'reorg.sum.rcds30', (s) => String(s.rcds30))}
                 {three && row(r, 'reorg.sum.imbalance', (s) => (s.imbalancePct === undefined ? '—' : f(s.imbalancePct) + ' %'))}
               </tbody>
             </table>

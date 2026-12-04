@@ -3142,6 +3142,7 @@ body.resizing-h * {
   text-align: right;
 }
 .reorg-dialog .reorg-new td:first-child,
-.reorg-dialog .reorg-changed td:first-child {
+.reorg-dialog .reorg-changed td:first-child,
+.reorg-dialog .reorg-moved td:first-child {
   font-weight: 600;
 }
