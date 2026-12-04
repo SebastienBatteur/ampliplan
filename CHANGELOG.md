@@ -2,6 +2,24 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Changement de réseau, phases, réserve sur les 30 mA (2026-12-04)
+
+- Changer le réseau d'alimentation (onglet Projet, ou arrivée de ligne dans l'unifilaire) ouvre une fenêtre qui propose
+  ce qui peut suivre, appliqué en une étape d'annulation, ou « Changer seulement le réseau » :
+  - interrupteur général en 4P (3N × 400 V), 3P (3 × 230 V) ou 2P (2 × 230 V) ;
+  - triphasé : 30 mA et circuits répartis sur les trois phases, avec au besoin un 30 mA de plus pour qu'aucune phase
+    ne reste vide ; monophasé : phases retirées, différentiels tétrapolaires repassés en 2P ;
+  - 3 × 230 V : disjoncteurs 1P+N ou 1P en 2P (pas de neutre) ;
+  - éléments qui ne conviennent plus signalés, jamais modifiés d'office (circuit triphasé en monophasé, 3P+N sans
+    neutre…). Les parties relevées d'une installation existante ne sont pas modifiées.
+- Réserve d'évolution : 0, 1 ou 2 places libres à garder par 30 mA (sur 8), au changement de réseau et dans
+  « Réorganiser les circuits » (1 par défaut ; choix de l'utilisateur, pas une exigence du RGIE). Des 30 mA sont ajoutés
+  et des circuits y passent, seulement si le coffret (rangées × modules de l'onglet Tableau) a la place ; sinon c'est
+  signalé.
+- Répartition des phases : sans puissances connues, un groupe sous un 30 mA pèse son nombre de circuits (un 30 mA de 7
+  circuits n'est plus compté comme un de 4), et un groupe garde sa phase à charge égale (L3 ne devient plus L2 sans
+  raison).
+
 ### Sélection multiple : plan, unifilaire et tableau (2026-12-03)
 
 - Ctrl (Cmd) ou Maj + clic ajoute un élément à la sélection ou l'en retire ; Ctrl ou Maj + glisser depuis une zone vide
