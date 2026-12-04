@@ -2,6 +2,11 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Tracer les murs : barre de chargement (2026-12-04)
+
+- Pendant le tracé, une barre en bas du plan montre l'étape en cours (préparation, lecture du plan par l'IA, détection
+  des murs sur l'image) et les secondes écoulées : la lecture par l'IA peut prendre une minute.
+
 ### Tracer les murs : cloisons fines, meubles écartés, portes et porte de garage (2026-12-04)
 
 - Avec l'IA autorisée pour le plan, la même lecture que les cotes donne aussi les murs intérieurs, les portes

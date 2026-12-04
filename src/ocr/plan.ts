@@ -122,7 +122,8 @@ export async function readPlan(bg: Bg, lang: string, progress?: (f: number) => v
  * Lecture du fond de plan par l'IA (si activée et autorisée pour le plan), pour « Tracer les murs » : cotes, murs
  * intérieurs et ouvertures des façades, en mm de la page. Sans IA : rien, le tracé se fait sur l'image seule.
  */
-export async function readPlanShape(bg: Bg): Promise<{ hints: PlanHints; ai: AiUse; aiError?: string }> {
+/** `onAi` : appelé juste avant la demande à l'IA (barre de chargement). */
+export async function readPlanShape(bg: Bg, onAi?: () => void): Promise<{ hints: PlanHints; ai: AiUse; aiError?: string }> {
   const none: PlanHints = { cotes: [], walls: [], doors: [], openings: [] };
   const { aiFor } = await import('../ai/settings');
   const st = aiFor('planFromPhoto');
@@ -136,6 +137,7 @@ export async function readPlanShape(bg: Bg): Promise<{ hints: PlanHints; ai: AiU
     const ow = bmp.width;
     const oh = bmp.height;
     bmp.close();
+    onAi?.();
     const r = await readPlanShapeAi(st.config, await photoDataUrl(blob, 2000));
     const at = (x: number, y: number) => pxToPage(bg, { x: Math.max(0, Math.min(1, x)) * ow, y: Math.max(0, Math.min(1, y)) * oh }, ow, oh);
     return {

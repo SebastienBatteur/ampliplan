@@ -37,6 +37,7 @@ import { pickFile } from '../io/files';
 import { importErrorText } from '../io/limits';
 import { parseSize } from '../plan/trace';
 import { rectifyBackground, tracePlan } from '../plan/traceImage';
+import { BusyBar, nextPaint } from './BusyBar';
 import { AssetImage } from '../format/AssetImage';
 import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
@@ -333,6 +334,8 @@ export function PlanView() {
   const skipClick = useRef(false);
   const [thickness, setThickness] = useState(200);
   const [busy, setBusy] = useState(false);
+  /** Étape du tracé des murs en cours (barre de chargement). */
+  const [traceStep, setTraceStep] = useState<'prepare' | 'ai' | 'detect' | null>(null);
   const [itemDrag, setItemDrag] = useState<ItemDrag | null>(null);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [bgOpen, setBgOpen] = useState(false);
@@ -874,10 +877,13 @@ export function PlanView() {
             onClick={async () => {
               if ((page.walls.length || page.openings.length) && !(await askConfirm(t('plan.traceReplace', { n: page.walls.length })))) return;
               setBusy(true);
+              setTraceStep('prepare');
               try {
                 // Lecture du plan par l'IA (si activée et autorisée pour le plan) : cotes, murs, ouvertures des façades
                 const { readPlanShape } = await import('../ocr/plan');
-                const read = await readPlanShape(bg);
+                const read = await readPlanShape(bg, () => setTraceStep('ai'));
+                setTraceStep('detect');
+                await nextPaint(); // la barre s'affiche avant le calcul, qui bloque la page un instant
                 const r = await tracePlan(bg, read.hints);
                 editPage((pg) => ({ ...pg, walls: r.walls, openings: r.openings }));
                 const cm = (mm: number) => String(Math.round(mm / 10));
@@ -903,6 +909,7 @@ export function PlanView() {
                 void showMessage(String((err as Error).message ?? err));
               } finally {
                 setBusy(false);
+                setTraceStep(null);
               }
             }}
           >
@@ -1040,6 +1047,7 @@ export function PlanView() {
       ) : (
         hint && <div className="hint">{hint}</div>
       )}
+      {traceStep && <BusyBar label={t('plan.traceStep.' + traceStep)} />}
       {empty && tool === 'select' && <div className="empty-hint">{t('plan.empty')}</div>}
       {sel && tool === 'select' && <PlanItemPanel page={page} sel={sel} onDelete={deleteSel} />}
       {groupNow.length > 1 && tool === 'select' && (

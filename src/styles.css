@@ -3225,3 +3225,56 @@ body.resizing-h * {
   min-height: 40px;
   min-width: 88px;
 }
+/* Barre de chargement d'un traitement long (src/ui/BusyBar.tsx), en bas de la vue du plan (la barre d'outils reste visible) */
+.busy-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 4;
+  width: min(420px, calc(100% - 16px));
+  box-sizing: border-box;
+  padding: 8px 12px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+.busy-bar-text {
+  display: block;
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+.busy-bar-track {
+  display: block;
+  position: relative;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--border);
+}
+.busy-bar-fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 35%;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: busy-bar 1.4s ease-in-out infinite;
+}
+@keyframes busy-bar {
+  from {
+    left: -35%;
+  }
+  to {
+    left: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .busy-bar-fill {
+    animation: none;
+    left: 0;
+    width: 100%;
+    opacity: 0.5;
+  }
+}
