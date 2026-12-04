@@ -96,6 +96,14 @@ const SEG = {
   y2: z.number(),
 };
 
+/** Sens d'ouverture d'une porte : charnière et point de la pièce où s'ouvre le battant (null si inconnu ou sans battant). */
+const SWING = {
+  hingeX: z.number().nullable().describe('Charnière : extrémité de la baie où le battant est fixé (pointe du triangle ou centre de l’arc)'),
+  hingeY: z.number().nullable(),
+  intoX: z.number().nullable().describe('Un point de la pièce dans laquelle le battant s’ouvre (côté de l’arc)'),
+  intoY: z.number().nullable(),
+};
+
 /** Ouvertures des façades reconnues par l'IA (types du plan de Voltaplan). */
 export const FACADE_OPENINGS = ['window', 'door', 'frenchDoor', 'slidingDoor', 'garageDoor'] as const;
 
@@ -106,13 +114,14 @@ export const FACADE_OPENINGS = ['window', 'door', 'frenchDoor', 'slidingDoor', '
 export const PlanShapeAiReading = z.object({
   cotes: z.array(z.object({ value: z.string().describe('Valeur telle qu’écrite, sans unité ajoutée (ex. « 357 », « 3,57 »)'), ...SEG })),
   walls: z.array(z.object(SEG)).describe('Murs intérieurs et cloisons entre pièces, par leur axe'),
-  doors: z.array(z.object(SEG)).describe('Portes intérieures, par la largeur de leur baie le long du mur'),
+  doors: z.array(z.object({ ...SEG, ...SWING })).describe('Portes intérieures, par la largeur de leur baie le long du mur, et leur sens d’ouverture'),
   openings: z.array(
     z.object({
       kind: z
         .enum(FACADE_OPENINGS)
         .describe('window = fenêtre, door = porte, frenchDoor = porte-fenêtre, slidingDoor = baie coulissante, garageDoor = porte de garage'),
       ...SEG,
+      ...SWING,
     }),
   ),
   problem: PROBLEM,
@@ -127,11 +136,16 @@ export function planShapePrompt(): string {
     'written, and the two ends of its dimension line, where the extension lines or tick marks are. Not heights (e.g. "h=1,40"), ' +
     'areas, section marks (A, B) or texts. ' +
     '2) "walls": every INTERIOR wall or partition between two rooms (or between a room and a hall), as a straight segment along ' +
-    'its centre line, from end to end, including the part where a door is. Not the exterior walls. Not furniture or fixtures ' +
+    'its centre line, from end to end, including the part where a door is. Only where a wall is actually drawn: not across ' +
+    'an open passage or between two spaces that no wall line separates. Not the exterior walls. Not furniture or fixtures ' +
     '(bed, wardrobe, cupboard, kitchen worktop, bath, shower, sink, WC), not dimension lines, stairs or dashed lines. ' +
-    '3) "doors": every INTERIOR door, as the segment of its opening along the wall it is in (the gap, not the swing arc). ' +
+    '3) "doors": every INTERIOR door, as the segment of its opening along the wall it is in (the gap, not the swing arc), ' +
+    'with its swing: "hingeX/hingeY" = the end of the opening where the leaf is hinged (the apex of the leaf triangle or ' +
+    'the centre of the swing arc), "intoX/intoY" = a point inside the room into which the leaf opens (on the arc side). ' +
     '4) "openings": every opening in the EXTERIOR walls with its type (window, door, French window to the garden, sliding ' +
-    'door, garage door), as the segment it occupies along the wall. A window split by a mullion is ONE opening. ' +
+    'door, garage door), as the segment it occupies along the wall. A window split by a mullion is ONE opening. An ' +
+    'exterior opening drawn with a door leaf (a line or thin triangle from one end) or a swing arc is a door or French ' +
+    'window, not a window. For a door or French window give its swing as for interior doors; otherwise null. ' +
     'If the photo quality prevents reading, set "problem".'
   );
 }

@@ -140,12 +140,15 @@ export async function readPlanShape(bg: Bg, onAi?: () => void): Promise<{ hints:
     onAi?.();
     const r = await readPlanShapeAi(st.config, await photoDataUrl(blob, 2000));
     const at = (x: number, y: number) => pxToPage(bg, { x: Math.max(0, Math.min(1, x)) * ow, y: Math.max(0, Math.min(1, y)) * oh }, ow, oh);
+    // Sens d'ouverture lu : charnière et point de la pièce où s'ouvre le battant
+    const swing = (d: { hingeX: number | null; hingeY: number | null; intoX: number | null; intoY: number | null }) =>
+      d.hingeX !== null && d.hingeY !== null && d.intoX !== null && d.intoY !== null ? { hinge: at(d.hingeX, d.hingeY), into: at(d.intoX, d.intoY) } : undefined;
     return {
       hints: {
         cotes: r.cotes.map((k) => ({ text: k.value, a: at(k.x1, k.y1), b: at(k.x2, k.y2) })),
         walls: r.walls.map((w) => ({ a: at(w.x1, w.y1), b: at(w.x2, w.y2) })),
-        doors: r.doors.map((d) => ({ a: at(d.x1, d.y1), b: at(d.x2, d.y2) })),
-        openings: r.openings.map((o) => ({ kind: o.kind, a: at(o.x1, o.y1), b: at(o.x2, o.y2) })),
+        doors: r.doors.map((d) => ({ a: at(d.x1, d.y1), b: at(d.x2, d.y2), swing: swing(d) })),
+        openings: r.openings.map((o) => ({ kind: o.kind, a: at(o.x1, o.y1), b: at(o.x2, o.y2), swing: swing(o) })),
       },
       ai: 'used',
     };

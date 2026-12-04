@@ -2,7 +2,7 @@
  * Liaison navigateur de src/plan/trace.ts : lecture de l'image de fond, redressement, détection des murs,
  * et conversion pixels ↔ millimètres du plan (position, taille et rotation de l'image sur la page).
  */
-import { aiDoors, attachedOnly, cotesInMm, facadeOpenings, fitCotes, joinEnds, matchAiWalls, openingsOnSide, trimOvershoots, type CoteFit, type PlanHints } from './cotes';
+import { aiDoors, attachedOnly, cotesInMm, doorSide, facadeOpenings, fitCotes, joinEnds, matchAiWalls, openingsOnSide, trimOvershoots, type CoteFit, type PlanHints, type SwingHint } from './cotes';
 import type { PlanPage, Pt } from '../model/types';
 import { I18nError } from '../i18n/error';
 import { applyH, bandGaps, clipToPolygon, darkMask, density, doorsFromGaps, extractWalls, homography, insetOutline, linePairs, opening, outlineEdges, outlineQuad, quadSize, rectify, rectifyMargins, squareOutline, thinLines, toGray, wallLikeShare, type RGBA, type WallPx } from './trace';
@@ -229,7 +229,12 @@ export function traceWalls(src: RGBA, bg: Bg, hints?: Partial<PlanHints>): Trace
     const horiz = w.a.y === w.b.y;
     return { ...w, a: snapEnd(w.a, horiz), b: snapEnd(w.b, horiz) };
   });
-  const openings: PlanPage['openings'] = found.doors.map((d) => ({ kind: 'door', a: d.a, b: d.b, width: d.width, hinge: 'left' }));
+  // Sens des portes : lu par l'IA (charnière, pièce où s'ouvre le battant), sinon charnière en a, côté 'left'
+  const openings: PlanPage['openings'] = found.doors.map((d) => {
+    const swing = (d as { swing?: SwingHint }).swing;
+    const side = swing ? doorSide(d.a, d.b, swing) : { hinge: 'left' as const, mirrored: false };
+    return { kind: 'door', a: d.a, b: d.b, width: d.width, hinge: side.hinge, ...(side.mirrored ? { mirrored: true } : {}) };
+  });
 
   // Ouvertures des façades : parties claires dans l'épaisseur (hors angles), réunies de part et d'autre d'un montant ;
   // type lu par l'IA (porte, porte-fenêtre, porte de garage…), fenêtre sinon
@@ -260,7 +265,14 @@ export function traceWalls(src: RGBA, bg: Bg, hints?: Partial<PlanHints>): Trace
     for (const o of facadeOpenings(gaps, ai)) {
       const a = e.horiz ? { x: o.lo, y: ax } : { x: ax, y: o.lo };
       const b = e.horiz ? { x: o.hi, y: ax } : { x: ax, y: o.hi };
-      openings.push(o.kind === 'window' || o.kind === 'garageDoor' ? { kind: o.kind, a, b, width: t } : { kind: o.kind, a, b, width: t, hinge: 'left' });
+      if (o.kind === 'window' || o.kind === 'garageDoor' || o.kind === 'slidingDoor') {
+        openings.push({ kind: o.kind, a, b, width: t });
+        continue;
+      }
+      // Porte de façade : sens lu par l'IA ; sinon elle s'ouvre vers l'intérieur
+      const inside = e.horiz ? { x: (a.x + b.x) / 2, y: ax + e.inward * 1000 } : { x: ax + e.inward * 1000, y: (a.y + b.y) / 2 };
+      const side = doorSide(a, b, o.swing ?? { hinge: a, into: inside });
+      openings.push({ kind: o.kind, a, b, width: t, hinge: side.hinge, ...(side.mirrored ? { mirrored: true } : {}) });
     }
   }
   const cotes = fit ? { used: fit.used, tExt: fit.tExt, tInt: fit.tInt, fromCotes: fit.fromCotes } : undefined;

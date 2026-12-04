@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { bandGaps, linePairs, thinLines, wallLikeShare } from '../src/plan/trace';
-import { aiDoors, facadeOpenings, matchAiWalls, openingsOnSide, trimOvershoots } from '../src/plan/cotes';
+import { aiDoors, doorSide, facadeOpenings, matchAiWalls, openingsOnSide, trimOvershoots } from '../src/plan/cotes';
 import { outlineEdges } from '../src/plan/trace';
 import { traceWalls } from '../src/plan/traceImage';
 import type { PlanPage } from '../src/model/types';
@@ -157,15 +157,22 @@ describe('tracé avec murs lus par l’IA', () => {
         { a: { x: 4300, y: 400 }, b: { x: 4300, y: 7600 } },
         { a: { x: 400, y: 5000 }, b: { x: 4300, y: 5000 } },
       ],
-      doors: [{ a: { x: 4350, y: 2000 }, b: { x: 4350, y: 2850 } }],
+      doors: [{ a: { x: 4350, y: 2000 }, b: { x: 4350, y: 2850 }, swing: { hinge: { x: 4350, y: 2850 }, into: { x: 3000, y: 2400 } } }],
       openings: [{ kind: 'door', a: { x: 4800, y: 7850 }, b: { x: 5900, y: 7850 } }],
     });
-    const inner = r.walls.filter((w) => w.thickness < 250);
-    expect(inner.some((w) => w.a.x === w.b.x && Math.abs(w.a.x - 4350) <= 30)).toBe(true);
-    expect(inner.some((w) => w.a.y === w.b.y && Math.abs(w.a.y - 3040) < 200)).toBe(false);
+    const innerWalls = r.walls.filter((w) => w.thickness < 250);
+    expect(innerWalls.some((w) => w.a.x === w.b.x && Math.abs(w.a.x - 4350) <= 30)).toBe(true);
+    expect(innerWalls.some((w) => w.a.y === w.b.y && Math.abs(w.a.y - 3040) < 200)).toBe(false);
     expect(r.aiWalls).toBe(2);
     expect(r.openings.filter((o) => o.kind === 'door' && o.a.x === o.b.x)).toHaveLength(1);
     expect(r.openings.find((o) => o.kind === 'door' && o.a.y === o.b.y)).toMatchObject({ a: { x: 4800 }, b: { x: 5900 } });
+    // Porte intérieure : charnière en bas (b), battant vers la gauche (-x)
+    const inner = r.openings.find((o) => o.kind === 'door' && o.a.x === o.b.x)!;
+    const geo = doorSide(inner.a, inner.b, { hinge: { x: 4350, y: 2850 }, into: { x: 3000, y: 2400 } });
+    expect(inner).toMatchObject({ hinge: geo.hinge, mirrored: true });
+    // Porte d'entrée sans sens lu : s'ouvre vers l'intérieur (-y pour la façade du bas)
+    const entry = r.openings.find((o) => o.kind === 'door' && o.a.y === o.b.y)!;
+    expect(doorSide(entry.a, entry.b, { hinge: entry.a, into: { x: 5000, y: 6000 } }).hinge).toBe(entry.hinge);
   });
 });
 
@@ -215,5 +222,23 @@ describe('bout de cloison qui dépasse', () => {
     // Bout qui rejoint la façade : gardé
     const toFacade = { ...stub, a: { x: 0, y: 4000 } };
     expect(trimOvershoots([wc, { ...toFacade, a: { x: 150, y: 4000 } }, right], env)[1].a.x).toBe(150);
+  });
+});
+
+describe('sens d’ouverture des portes', () => {
+  const a = { x: 1000, y: 0 };
+  const b = { x: 1900, y: 0 };
+  it('charnière et pièce lues : côté et extrémité de la charnière', () => {
+    // Battant vers -y, charnière en a : réglage par défaut
+    expect(doorSide(a, b, { hinge: { x: 1020, y: 30 }, into: { x: 1400, y: -600 } })).toEqual({ hinge: 'left', mirrored: false });
+    // Battant vers +y, charnière en b
+    expect(doorSide(a, b, { hinge: { x: 1880, y: -20 }, into: { x: 1500, y: 700 } })).toEqual({ hinge: 'right', mirrored: true });
+  });
+
+  it('sens gardé avec la porte posée sur son mur', () => {
+    const walls = [{ a: { x: 4350, y: 300 }, b: { x: 4350, y: 7700 }, thickness: 100 }];
+    const swing = { hinge: { x: 4400, y: 2880 }, into: { x: 5000, y: 2500 } };
+    expect(aiDoors(walls, [{ a: { x: 4420, y: 2050 }, b: { x: 4400, y: 2880 }, swing }])[0].swing).toEqual(swing);
+    expect(facadeOpenings([[4800, 5900]], [{ kind: 'door', lo: 4800, hi: 5900, swing }])[0].swing).toEqual(swing);
   });
 });

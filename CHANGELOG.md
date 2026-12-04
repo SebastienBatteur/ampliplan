@@ -2,12 +2,16 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
-### Tracer les murs : fenêtres sur une photo inégalement éclairée, bouts de mur (2026-12-04)
+### Tracer les murs : fenêtres sur une photo inégalement éclairée, bouts de mur, sens des portes (2026-12-04)
 
 - Les ouvertures des façades sont cherchées en comparant le mur au papier juste à côté, et non plus à un seuil
   commun à toute la façade : sur une photo plus claire d'un côté, du mur hachuré bien éclairé ne passe plus pour une
   fenêtre. Un trait de coupe qui traverse une fenêtre ne la coupe plus en deux morceaux trop courts.
 - Un bout de cloison qui dépasse de moins de 70 cm d'un mur sans rien toucher (boisseau, conduit) est coupé au mur.
+- Sens des portes : l'IA donne pour chaque porte la charnière et la pièce où s'ouvre le battant ; la porte est posée
+  dans ce sens. Une porte de façade dont le sens n'est pas lu s'ouvre vers l'intérieur.
+- Lecture par l'IA : une ouverture de façade dessinée avec un battant est une porte, pas une fenêtre ; un mur n'est
+  donné que là où il est dessiné (pas en travers d'un passage ouvert).
 
 ### Tracer les murs : barre de chargement (2026-12-04)
 

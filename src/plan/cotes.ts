@@ -306,7 +306,15 @@ export interface SegHint {
   b: Pt;
 }
 export type FacadeOpeningKind = 'window' | 'door' | 'frenchDoor' | 'slidingDoor' | 'garageDoor';
-export interface OpeningHint extends SegHint {
+/** Sens d'ouverture lu : charnière et point de la pièce où s'ouvre le battant. */
+export interface SwingHint {
+  hinge: Pt;
+  into: Pt;
+}
+export interface DoorHint extends SegHint {
+  swing?: SwingHint;
+}
+export interface OpeningHint extends DoorHint {
   kind: FacadeOpeningKind;
 }
 /** Ce que l'IA a lu sur le plan : cotes, murs intérieurs, ouvertures des façades. Vide sans IA. */
@@ -314,8 +322,18 @@ export interface PlanHints {
   cotes: CoteRead[];
   walls: SegHint[];
   /** Portes intérieures. */
-  doors: SegHint[];
+  doors: DoorHint[];
   openings: OpeningHint[];
+}
+
+/**
+ * Sens d'une porte posée de a à b (modèle du plan) : charnière en b (`mirrored`) si la charnière lue est plus près de
+ * b ; battant du côté +y local (`hinge: 'right'`) si le point de la pièce lu y est, comme au clic de l'outil « Porte ».
+ */
+export function doorSide(a: Pt, b: Pt, swing: SwingHint): { hinge: 'left' | 'right'; mirrored: boolean } {
+  const mirrored = Math.hypot(swing.hinge.x - b.x, swing.hinge.y - b.y) < Math.hypot(swing.hinge.x - a.x, swing.hinge.y - a.y);
+  const cross = (b.x - a.x) * (swing.into.y - a.y) - (b.y - a.y) * (swing.into.x - a.x);
+  return { hinge: cross > 0 ? 'right' : 'left', mirrored };
 }
 
 const segAxis = (s: SegHint) => {
@@ -357,9 +375,10 @@ export function matchAiWalls(cands: Wall[], ai: SegHint[], tInt = DEFAULT_INT): 
 }
 
 /** Portes intérieures lues par l'IA, posées sur le mur le plus proche (même sens, à 50 cm près, dans sa longueur). */
-export function aiDoors(walls: Wall[], doors: SegHint[]): { a: Pt; b: Pt; width: number }[] {
-  const out: { a: Pt; b: Pt; width: number }[] = [];
-  for (const s of doors.map(segAxis)) {
+export function aiDoors(walls: Wall[], doors: DoorHint[]): { a: Pt; b: Pt; width: number; swing?: SwingHint }[] {
+  const out: { a: Pt; b: Pt; width: number; swing?: SwingHint }[] = [];
+  for (const d of doors) {
+    const s = segAxis(d);
     const len = s.hi - s.lo;
     if (len < 500 || len > 2000) continue;
     const w = walls
@@ -370,7 +389,8 @@ export function aiDoors(walls: Wall[], doors: SegHint[]): { a: Pt; b: Pt; width:
     const lo = Math.round(Math.max(w0, s.lo) / 10) * 10;
     const hi = Math.round(Math.min(w1, s.hi) / 10) * 10;
     const c = axisOf(w);
-    out.push({ a: s.horiz ? { x: lo, y: c } : { x: c, y: lo }, b: s.horiz ? { x: hi, y: c } : { x: c, y: hi }, width: w.thickness });
+    const door = { a: s.horiz ? { x: lo, y: c } : { x: c, y: lo }, b: s.horiz ? { x: hi, y: c } : { x: c, y: hi }, width: w.thickness };
+    out.push(d.swing ? { ...door, swing: d.swing } : door);
   }
   return out;
 }
@@ -381,7 +401,8 @@ export function aiDoors(walls: Wall[], doors: SegHint[]): { a: Pt; b: Pt; width:
  * une ouverture de l'IA donne son type aux parties qu'elle recouvre (réunies), ou est ajoutée à sa place lue si l'image
  * n'y montre rien. Le reste : fenêtres.
  */
-export function facadeOpenings(gaps: [number, number][], ai: { kind: FacadeOpeningKind; lo: number; hi: number }[], mullion = 150): { kind: FacadeOpeningKind; lo: number; hi: number }[] {
+type SideOpening = { kind: FacadeOpeningKind; lo: number; hi: number; swing?: SwingHint };
+export function facadeOpenings(gaps: [number, number][], ai: SideOpening[], mullion = 150): SideOpening[] {
   const merged: [number, number][] = [];
   for (const [a, b] of [...gaps].sort((p, q) => p[0] - q[0])) {
     const last = merged[merged.length - 1];
@@ -389,12 +410,13 @@ export function facadeOpenings(gaps: [number, number][], ai: { kind: FacadeOpeni
     else merged.push([a, b]);
   }
   const used = new Set<number>();
-  const out: { kind: FacadeOpeningKind; lo: number; hi: number }[] = [];
+  const out: SideOpening[] = [];
   for (const o of [...ai].sort((p, q) => p.lo - q.lo)) {
+    const sw = o.swing ? { swing: o.swing } : {};
     const hit = merged.map((g, i) => ({ g, i })).filter(({ g, i }) => !used.has(i) && Math.min(g[1], o.hi + 300) - Math.max(g[0], o.lo - 300) > 0);
     hit.forEach(({ i }) => used.add(i));
-    if (hit.length) out.push({ kind: o.kind, lo: Math.min(...hit.map(({ g }) => g[0])), hi: Math.max(...hit.map(({ g }) => g[1])) });
-    else out.push({ kind: o.kind, lo: Math.round(o.lo / 10) * 10, hi: Math.round(o.hi / 10) * 10 });
+    if (hit.length) out.push({ kind: o.kind, lo: Math.min(...hit.map(({ g }) => g[0])), hi: Math.max(...hit.map(({ g }) => g[1])), ...sw });
+    else out.push({ kind: o.kind, lo: Math.round(o.lo / 10) * 10, hi: Math.round(o.hi / 10) * 10, ...sw });
   }
   merged.forEach((g, i) => {
     if (!used.has(i)) out.push({ kind: 'window', lo: g[0], hi: g[1] });
@@ -403,9 +425,9 @@ export function facadeOpenings(gaps: [number, number][], ai: { kind: FacadeOpeni
 }
 
 /** Ouvertures de l'IA rattachées à une façade : même sens, à 80 cm de sa face, dans sa longueur. */
-export function openingsOnSide(ai: OpeningHint[], e: OutlineEdge): { kind: FacadeOpeningKind; lo: number; hi: number }[] {
+export function openingsOnSide(ai: OpeningHint[], e: OutlineEdge): SideOpening[] {
   return ai
     .map((o) => ({ o, s: segAxis(o) }))
     .filter(({ s }) => s.horiz === e.horiz && Math.abs(s.c - e.c) <= 800 && Math.min(s.hi, e.to) - Math.max(s.lo, e.from) > 0)
-    .map(({ o, s }) => ({ kind: o.kind, lo: Math.max(s.lo, e.from), hi: Math.min(s.hi, e.to) }));
+    .map(({ o, s }) => ({ kind: o.kind, lo: Math.max(s.lo, e.from), hi: Math.min(s.hi, e.to), ...(o.swing ? { swing: o.swing } : {}) }));
 }
