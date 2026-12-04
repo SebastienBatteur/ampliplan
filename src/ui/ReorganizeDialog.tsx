@@ -42,6 +42,11 @@ addMessages({
     'reorg.note.manualLength': 'Longueur saisie à la main à revoir : {names}.',
     'reorg.note.removed': 'Disjoncteurs retirés (plus rien à alimenter) : {names}.',
     'reorg.note.newRcd': '{n} nouveau(x) différentiel(s) 30 mA type A (RGIE 4.2.4.3 b) : intensité nominale et pôles à compléter.',
+    'reorg.reserve': 'Places libres à garder par 30 mA (sur 8), pour une évolution',
+    'reorg.reserveHelp': 'Choix de l’utilisateur, pas une exigence du RGIE : des 30 mA sont ajoutés s’il le faut, seulement si le coffret a la place.',
+    'reorg.note.rcdAdded': '{n} différentiel(s) 30 mA ajouté(s) (réserve gardée, et trois phases occupées en triphasé) ; des circuits y passent.',
+    'reorg.note.rcdUnchecked': '{n} différentiel(s) 30 mA ajouté(s) ; la taille du coffret n’est pas renseignée (onglet Tableau) : la place n’a pas été vérifiée.',
+    'reorg.note.rcdNoRoom': '{n} différentiel(s) 30 mA de plus seraient utiles, mais le coffret ({rows} rangée(s) de {perRow} modules) n’a pas la place : agrandissez-le dans l’onglet Tableau si c’est possible.',
     'reorg.note.phaseUnknown': '{n} circuit(s) sans puissance connue répartis en nombre sur les phases (aucune puissance n’est supposée).',
     'reorg.nothing': 'Rien à changer : le découpage actuel est déjà celui proposé.',
     'reorg.apply': 'Appliquer',
@@ -76,6 +81,11 @@ addMessages({
     'reorg.note.manualLength': 'Handmatig ingevoerde lengte na te kijken: {names}.',
     'reorg.note.removed': 'Verwijderde automaten (niets meer te voeden): {names}.',
     'reorg.note.newRcd': '{n} nieuwe differentieelschakelaar(s) 30 mA type A (AREI 4.2.4.3 b): nominale stroom en polen aan te vullen.',
+    'reorg.reserve': 'Vrije plaatsen per 30 mA (op 8) voor latere uitbreiding',
+    'reorg.reserveHelp': 'Keuze van de gebruiker, geen eis van het AREI: zo nodig worden 30 mA-schakelaars toegevoegd, alleen als de kast plaats heeft.',
+    'reorg.note.rcdAdded': '{n} 30 mA-verliesstroomschakelaar(s) toegevoegd (reserve behouden, en drie fasen bezet bij driefasig); er gaan stroombanen naartoe.',
+    'reorg.note.rcdUnchecked': '{n} 30 mA-verliesstroomschakelaar(s) toegevoegd; de grootte van de kast is niet ingevuld (tabblad Verdeelbord): de plaats is niet gecontroleerd.',
+    'reorg.note.rcdNoRoom': '{n} extra 30 mA-verliesstroomschakelaar(s) zou(den) nuttig zijn, maar de kast ({rows} rij(en) van {perRow} modules) heeft geen plaats: maak ze groter in het tabblad Verdeelbord als dat kan.',
     'reorg.note.phaseUnknown': '{n} stroombaan/stroombanen zonder gekend vermogen in aantal over de fasen verdeeld (er wordt geen vermogen verondersteld).',
     'reorg.nothing': 'Niets te wijzigen: de huidige indeling is al de voorgestelde.',
     'reorg.apply': 'Toepassen',
@@ -110,6 +120,11 @@ addMessages({
     'reorg.note.manualLength': 'Manually entered length to review: {names}.',
     'reorg.note.removed': 'Breakers removed (nothing left to supply): {names}.',
     'reorg.note.newRcd': '{n} new 30 mA type A RCD(s) (RGIE 4.2.4.3 b): rated current and poles to complete.',
+    'reorg.reserve': 'Free places to keep per 30 mA (out of 8), for future changes',
+    'reorg.reserveHelp': 'User choice, not an RGIE requirement: 30 mA devices are added if needed, only if the enclosure has room.',
+    'reorg.note.rcdAdded': '{n} 30 mA RCD(s) added (reserve kept, and three phases used on a three-phase supply); circuits move to them.',
+    'reorg.note.rcdUnchecked': '{n} 30 mA RCD(s) added; the enclosure size is not filled in (Board tab): room was not checked.',
+    'reorg.note.rcdNoRoom': '{n} more 30 mA RCD(s) would help, but the enclosure ({rows} row(s) of {perRow} modules) has no room: enlarge it in the Board tab if possible.',
     'reorg.note.phaseUnknown': '{n} circuit(s) without a known power spread by count over the phases (no power is assumed).',
     'reorg.nothing': 'Nothing to change: the current split is already the proposed one.',
     'reorg.apply': 'Apply',
@@ -144,6 +159,11 @@ addMessages({
     'reorg.note.manualLength': 'Von Hand eingegebene Länge zu prüfen: {names}.',
     'reorg.note.removed': 'Entfernte Leitungsschutzschalter (nichts mehr zu versorgen): {names}.',
     'reorg.note.newRcd': '{n} neue(r) Fehlerstromschutzschalter 30 mA Typ A (A.O.E.A. 4.2.4.3 b): Nennstrom und Pole zu ergänzen.',
+    'reorg.reserve': 'Freie Plätze je 30 mA (von 8) für spätere Erweiterungen',
+    'reorg.reserveHelp': 'Wahl des Benutzers, keine Anforderung der A.O.E.A.: Bei Bedarf werden 30-mA-Schalter hinzugefügt, nur wenn der Verteiler Platz hat.',
+    'reorg.note.rcdAdded': '{n} 30-mA-FI-Schalter hinzugefügt (Reserve gewahrt, bei Drehstrom drei Phasen belegt); Stromkreise werden dorthin verlegt.',
+    'reorg.note.rcdUnchecked': '{n} 30-mA-FI-Schalter hinzugefügt; die Größe des Verteilers ist nicht angegeben (Reiter Verteiler): der Platz wurde nicht geprüft.',
+    'reorg.note.rcdNoRoom': '{n} weitere(r) 30-mA-FI-Schalter wäre(n) sinnvoll, aber der Verteiler ({rows} Reihe(n) zu {perRow} Modulen) hat keinen Platz: vergrößern Sie ihn im Reiter Verteiler, wenn möglich.',
     'reorg.note.phaseUnknown': '{n} Stromkreis(e) ohne bekannte Leistung nach Anzahl auf die Phasen verteilt (es wird keine Leistung angenommen).',
     'reorg.nothing': 'Nichts zu ändern: die jetzige Aufteilung ist bereits die vorgeschlagene.',
     'reorg.apply': 'Anwenden',
@@ -160,9 +180,10 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
   const boards = realBoards(project);
   const [boardId, setBoardId] = useState(boards[0]?.id ?? '');
   const [lightingDrop, setLightingDrop] = useState(false);
+  const [reserve, setReserve] = useState(1);
   // Sans tableau posé sur le plan, les trajets n'auraient pas de départ : la réorganisation attend qu'il le soit
   const placed = !!boardOnPlan(project, boardId);
-  const r = useMemo(() => (placed ? reorganize(project, boardId, t, { lightingDrop }) : null), [placed, project, boardId, t, lightingDrop]);
+  const r = useMemo(() => (placed ? reorganize(project, boardId, t, { lightingDrop, reserve }) : null), [placed, project, boardId, t, lightingDrop, reserve]);
   const three = /^\s*3/.test(String(project.meta.supply ?? ''));
   const f = (v: number | undefined, d = 1) => (v === undefined ? '—' : fmtNum(roundTo(v, d), lang));
 
@@ -175,6 +196,8 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
       case 'manualLength':
       case 'removed':
         return t('reorg.note.' + n.code, { names: n.names.join(', ') });
+      case 'rcdNoRoom':
+        return t('reorg.note.rcdNoRoom', { n: n.count, rows: n.rows ?? '?', perRow: n.perRow ?? '?' });
       default:
         return t('reorg.note.' + n.code, { n: n.count });
     }
@@ -192,7 +215,7 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
     useStore.getState().startPlacing(boardId);
   };
   const apply = () => {
-    useStore.getState().applyProject((p) => reorganize(p, boardId, t, { lightingDrop }).project);
+    useStore.getState().applyProject((p) => reorganize(p, boardId, t, { lightingDrop, reserve }).project);
     onClose();
   };
 
@@ -229,6 +252,17 @@ export function ReorganizeDialog({ onClose }: { onClose: () => void }) {
             <label className="check">
               <input type="checkbox" checked={lightingDrop} onChange={(e) => setLightingDrop(e.target.checked)} /> {t('reorg.lightingDrop')}
             </label>
+            <label className="field">
+              <span>{t('reorg.reserve')}</span>
+              <select value={reserve} onChange={(e) => setReserve(Number(e.target.value))}>
+                {[0, 1, 2].map((n) => (
+                  <option key={n} value={n}>
+                    {n}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <p className="small muted">{t('reorg.reserveHelp')}</p>
             <table className="bom-table reorg-sum">
               <thead>
                 <tr>

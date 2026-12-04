@@ -23,7 +23,8 @@
  *     retirés ; un nouveau circuit va sous un 30 mA qui en protège moins de 8 (4.2.4.3 b), sinon sous un nouveau 30 mA ;
  *  4. un appareil qui demande un circuit dédié (5.2.1.2) et qui partageait un circuit en reçoit un ;
  *  5. réseau triphasé : chaque circuit (ou groupe sous un différentiel monophasé) reçoit la phase la moins chargée, les
- *     plus puissants d'abord ; une puissance inconnue n'est jamais supposée : ces circuits sont répartis en nombre.
+ *     plus puissants d'abord ; une puissance inconnue n'est jamais supposée : les groupes sont alors répartis au nombre
+ *     de circuits, et gardent leur phase à charge égale (src/calc/phaseSpread.ts).
  *
  * Le contrôle RGIE habituel repasse sur le résultat ; rien n'est présenté comme conforme.
  */
@@ -33,6 +34,8 @@ import { isSurveyPart } from '../rules';
 import { estimateCableLengths, insideWalls, runLengthM, runMm, type PlacedAt } from '../calc/cableLength';
 import { calcCircuit, conservativeDropPct, VDROP_LIMIT } from '../calc/electrical';
 import { circuitPower, imbalance, PHASES, type Phase } from '../calc/balance';
+import { isThreePhase, spreadPhases } from '../calc/phaseSpread';
+import { regroupRcds } from './rcdGroups';
 import { SECTION_MIN_GENERAL, SECTION_MIN_NO_SOCKET, SOCKETS_PER_CIRCUIT_MAX } from '../regulations/be/values';
 import { pointInPolygon } from './roomZone';
 import { socketCircuitPoints } from '../rules/be/rgie';
@@ -44,6 +47,8 @@ type Cat = 'lighting' | 'sockets';
 export interface ReorgOptions {
   /** Limiter aussi la chute de tension de l'éclairage (plus de circuits). */
   lightingDrop?: boolean;
+  /** Places à garder libres par 30 mA (0, 1 ou 2) pour une évolution future ; en triphasé, au moins trois 30 mA. */
+  reserve?: number;
 }
 
 export interface ReorgCircuit {
@@ -79,7 +84,10 @@ export type ReorgNote =
   | { code: 'manualLength'; names: string[] }
   | { code: 'removed'; names: string[] }
   | { code: 'newRcd'; count: number }
-  | { code: 'phaseUnknown'; count: number };
+  | { code: 'phaseUnknown'; count: number }
+  | { code: 'rcdAdded'; count: number }
+  | { code: 'rcdNoRoom'; count: number; rows?: number; perRow?: number }
+  | { code: 'rcdUnchecked'; count: number };
 
 export interface ReorgResult {
   project: Project;
@@ -120,7 +128,6 @@ const SPLIT_PENALTY = 150000;
 const CIRCUIT_COST = 100000;
 const all = (xs: ElNode[]): ElNode[] => xs.flatMap((x) => [x, ...all(x.children)]);
 const num = (v: unknown) => (typeof v === 'number' ? v : Number.isFinite(Number(v)) && String(v ?? '').trim() !== '' ? Number(v) : undefined);
-const isThreePhase = (n: ElNode) => /^[34]/.test(String(n.props.poles ?? ''));
 
 /** Plus proche voisin depuis `start` (sinon depuis le premier en haut à gauche), puis 2-opt (chemin ouvert, départ fixé). */
 function order<X>(items: X[], start: PlacedAt | undefined, first: (x: X) => PlacedAt, last: (x: X) => PlacedAt): X[] {
@@ -243,47 +250,6 @@ function summarize(project: Project, boardId: string): ReorgSummary {
   }
   if (/^\s*3/.test(String(project.meta.supply ?? '')) && !unassigned) out.imbalancePct = imbalance(perPhase);
   return out;
-}
-
-/**
- * Phases d'un réseau triphasé : un circuit monophasé, ou tout le groupe sous un différentiel monophasé (ou sans pôles
- * connus), reçoit la phase la moins chargée ; les plus puissants d'abord, puis ceux de puissance inconnue en nombre.
- */
-function assignPhases(project: Project, board: ElNode): { project: Project; unknown: number } {
-  const groups = new Map<string, { ids: string[]; circuits: number; w: number; unknown: boolean }>();
-  for (const { node, chain } of scopeOf(project, board).circuits) {
-    if (isThreePhase(node) || isSurveyPart(project, chain)) continue;
-    const inBoard = chain.slice(chain.findIndex((a) => a.id === board.id) + 1);
-    const group = inBoard.find((a) => a.kind === 'protection' && a.props.device === 'rcd' && !isThreePhase(a));
-    const key = group?.id ?? node.id;
-    const g = groups.get(key) ?? { ids: group ? [group.id] : [], circuits: 0, w: 0, unknown: false };
-    const { w, unknown } = circuitPower(node);
-    g.ids.push(node.id);
-    g.circuits++;
-    g.w += w;
-    if (unknown && !w) g.unknown = true;
-    groups.set(key, g);
-  }
-  const load: Record<Phase, number> = { L1: 0, L2: 0, L3: 0 };
-  const count: Record<Phase, number> = { L1: 0, L2: 0, L3: 0 };
-  const phaseOf = new Map<string, Phase>();
-  const list = [...groups.values()];
-  const known = list.filter((g) => g.w > 0).sort((a, b) => b.w - a.w);
-  const rest = list.filter((g) => !(g.w > 0));
-  for (const g of known) {
-    const p = PHASES.reduce((m, x) => (load[x] < load[m] ? x : m), PHASES[0]);
-    load[p] += g.w;
-    count[p]++;
-    for (const id of g.ids) phaseOf.set(id, p);
-  }
-  for (const g of rest) {
-    const p = PHASES.reduce((m, x) => (count[x] < count[m] || (count[x] === count[m] && load[x] < load[m]) ? x : m), PHASES[0]);
-    count[p]++;
-    for (const id of g.ids) phaseOf.set(id, p);
-  }
-  let roots = project.roots;
-  for (const [id, p] of phaseOf) roots = updateNode(roots, id, (n) => ({ ...n, props: { ...n.props, phase: p } }));
-  return { project: { ...project, roots }, unknown: rest.reduce((s, g) => s + g.circuits, 0) };
 }
 
 /** Place du tableau sur le plan, s'il y est vraiment posé (pas dans la colonne « à placer », voir insideWalls). */
@@ -459,9 +425,20 @@ export function reorganize(project: Project, boardId: string, t: T, opts: ReorgO
     if (placed.newRcds) notes.push({ code: 'newRcd', count: placed.newRcds });
     p = applyWiring(p, { boardId: board.id, moves: [], newCircuits: fresh, newRcds: placed.newRcds, loads: [], warnings: [] });
   }
+  // 30 mA : réserve de places libres et, en triphasé, trois groupes ; seulement si le coffret a la place
+  const three = /^\s*3/.test(String(p.meta.supply ?? ''));
+  if (opts.reserve || three) {
+    const rb = realBoards(p).find((b) => b.id === board.id);
+    if (rb) {
+      const rg = regroupRcds(p, rb, { reserve: opts.reserve ?? 0, minGroups: three ? 3 : 0 });
+      p = rg.project;
+      if (rg.added) notes.push({ code: rg.unchecked ? 'rcdUnchecked' : 'rcdAdded', count: rg.added });
+      if (rg.noRoom) notes.push({ code: 'rcdNoRoom', count: rg.noRoom, rows: rg.size?.rows, perRow: rg.size?.perRow });
+    }
+  }
   // Phases (réseau triphasé)
-  if (/^\s*3/.test(String(p.meta.supply ?? ''))) {
-    const ph = assignPhases(p, realBoards(p).find((b) => b.id === board.id) ?? board);
+  if (three) {
+    const ph = spreadPhases(p, realBoards(p).find((b) => b.id === board.id) ?? board, (chain) => isSurveyPart(p, chain));
     p = ph.project;
     if (ph.unknown) notes.push({ code: 'phaseUnknown', count: ph.unknown });
   }
