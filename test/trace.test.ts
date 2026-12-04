@@ -1,4 +1,4 @@
-import { applyH, bandGaps, darkMask, doorsFromGaps, extractWalls, homography, opening, orderCorners, parseSize, quadSize, rectify, rectifyMargins, toGray, type RGBA } from '../src/plan/trace';
+import { applyH, bandGaps, darkMask, doorsFromGaps, extractWalls, homography, opening, orderCorners, outlineQuad, parseSize, quadSize, rectify, rectifyMargins, toGray, type RGBA } from '../src/plan/trace';
 
 function blank(w: number, h: number): RGBA {
   return { w, h, data: new Uint8ClampedArray(w * h * 4).fill(230) };
@@ -118,6 +118,37 @@ describe('reconnaissance d’un plan photographié', () => {
     expect(origin.x).toBeCloseTo(20);
     expect(origin.y).toBeCloseTo(20);
     expect(out.data[(160 * out.w + 50) * 4]).toBeLessThan(20);
+  });
+
+  it('contour en L vu de biais : le coin hors tout absent du bâtiment est retrouvé', () => {
+    // Maison 10 x 8 m et garage 4 x 6 m dessous à droite (le coin bas-gauche hors tout n'existe pas)
+    const real = [
+      { x: 0, y: 0 },
+      { x: 10, y: 0 },
+      { x: 10, y: 14 },
+      { x: 6, y: 14 },
+      { x: 6, y: 8 },
+      { x: 0, y: 8 },
+    ];
+    // Photo prise de biais (perspective)
+    const H = homography(
+      [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 14 }, { x: 0, y: 14 }],
+      [{ x: 130, y: 95 }, { x: 860, y: 120 }, { x: 900, y: 1010 }, { x: 95, y: 960 }],
+    );
+    const photo = real.map((p) => applyH(H, p));
+    const q = outlineQuad(photo)!;
+    const expected = [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 10, y: 14 }, { x: 0, y: 14 }].map((p) => applyH(H, p));
+    q.forEach((p, i) => {
+      expect(p.x).toBeCloseTo(expected[i].x, 6);
+      expect(p.y).toBeCloseTo(expected[i].y, 6);
+    });
+    // Le tour peut commencer à n'importe quel coin, dans les deux sens
+    const turned = [...photo.slice(3), ...photo.slice(0, 3)].reverse();
+    outlineQuad(turned)!.forEach((p, i) => expect(p.x).toBeCloseTo(expected[i].x, 6));
+  });
+
+  it('contour : nombre impair de coins refusé', () => {
+    expect(outlineQuad([{ x: 0, y: 0 }, { x: 1, y: 0 }, { x: 1, y: 1 }, { x: 0.5, y: 1.5 }, { x: 0, y: 1 }])).toBeNull();
   });
 
   it('photo très de biais : marges bornées', () => {

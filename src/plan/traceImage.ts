@@ -3,7 +3,8 @@
  * et conversion pixels ↔ millimètres du plan (position, taille et rotation de l'image sur la page).
  */
 import type { PlanPage, Pt } from '../model/types';
-import { bandGaps, darkMask, doorsFromGaps, extractWalls, opening, orderCorners, quadSize, rectify, rectifyMargins, toGray, type RGBA } from './trace';
+import { I18nError } from '../i18n/error';
+import { bandGaps, darkMask, doorsFromGaps, extractWalls, opening, outlineQuad, quadSize, rectify, rectifyMargins, toGray, type RGBA } from './trace';
 
 type Bg = PlanPage['images'][number];
 
@@ -52,13 +53,15 @@ export function pxToPage(bg: Bg, p: Pt, pw: number, ph: number): Pt {
 }
 
 /**
- * Redresse le fond : `clicked` = 4 coins (sur la page) d'un rectangle du plan, cliqués dans n'importe quel ordre ;
- * `size` = ses dimensions réelles (mm). Sans dimensions, le rectangle garde ses proportions sur la photo : le fond est
- * droit mais reste à mettre à l'échelle. Toute la photo est gardée autour du rectangle (rien n'est rogné) ; le
- * rectangle est placé à partir de son coin haut-gauche.
+ * Redresse le fond : `clicked` = coins (sur la page) d'un rectangle du plan, dans n'importe quel ordre, ou tous les
+ * coins extérieurs du bâtiment, dans l'ordre du tour (voir `outlineQuad`) ; `size` = dimensions réelles hors tout
+ * (mm). Sans dimensions, le rectangle hors tout garde ses proportions sur la photo : le fond est droit mais reste à
+ * mettre à l'échelle. Toute la photo est gardée autour (rien n'est rogné) ; le rectangle hors tout est placé à partir
+ * de son coin haut-gauche. Seul un rectangle (4 coins) devient le cadre des façades utilisé par « Tracer les murs ».
  */
 export async function rectifyBackground(bg: Bg, clicked: Pt[], size: { w: number; h: number } | null): Promise<Bg> {
-  const corners = orderCorners(clicked);
+  const corners = outlineQuad(clicked);
+  if (!corners) throw new I18nError('imp.trace.outline', undefined, 'Contour non reconnu : cliquez les coins extérieurs dans l’ordre du tour.');
   const src = await loadRGBA(bg.href);
   const cpx = corners.map((p) => pageToPx(bg, p, src.w, src.h));
   const real = size ?? quadSize(corners);
@@ -76,7 +79,7 @@ export async function rectifyBackground(bg: Bg, clicked: Pt[], size: { w: number
     h,
     angle: 0,
     center: { x: tl.x - origin.x / k + w / 2, y: tl.y - origin.y / k + h / 2 },
-    frame: { x: tl.x, y: tl.y, w: real.w, h: real.h },
+    frame: clicked.length === 4 ? { x: tl.x, y: tl.y, w: real.w, h: real.h } : undefined,
   };
 }
 

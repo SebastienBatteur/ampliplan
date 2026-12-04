@@ -731,13 +731,19 @@ export function PlanView() {
         if (lastPointer.current) setAdding({ at: lastPointer.current, pos: p, actions: [], addForm: true });
         return;
       case 'rectify': {
-        // 4 coins d'un rectangle du plan (dans n'importe quel ordre), puis ses dimensions réelles si on les connaît.
-        const pts = [...scalePts, p];
-        if (pts.length < 4) {
-          setScalePts(pts);
+        // Coins extérieurs du bâtiment dans l'ordre du tour (ou d'un rectangle du plan), fermés en recliquant le
+        // premier ; puis les dimensions hors tout si on les connaît.
+        const closing = scalePts.length >= 4 && Math.hypot(p.x - scalePts[0].x, p.y - scalePts[0].y) < tol() * 1.5;
+        if (!closing) {
+          setScalePts([...scalePts, p]);
           return;
         }
+        const pts = scalePts;
         setScalePts([]);
+        if (pts.length % 2) {
+          alert(t('plan.rectifyOdd'));
+          return;
+        }
         const answer = prompt(t('plan.rectifyPrompt'), '');
         // Annuler : rien ; vide : proportions de la photo, à mettre à l'échelle ensuite
         if (answer === null) return;
@@ -797,7 +803,9 @@ export function PlanView() {
       : tool === 'align'
       ? t('plan.hint.align' + scalePts.length)
       : tool === 'rectify'
-        ? t('plan.hint.rectify' + scalePts.length)
+        ? scalePts.length
+          ? t('plan.hint.rectifyNext', { n: scalePts.length })
+          : t('plan.hint.rectify0')
       : tool === 'scale' && !page.images.some((i) => i.background)
       ? page.walls.length
         ? t('plan.hint.scalePage')
@@ -1426,7 +1434,7 @@ export function PlanView() {
           />
         )}
         {tool === 'rectify' &&
-          scalePts.map((p, i) => <circle key={'rc' + i} cx={p.x} cy={p.y} r={tol() * 0.5} className="snap" />)}
+          scalePts.map((p, i) => <circle key={'rc' + i} cx={p.x} cy={p.y} r={tol() * (i === 0 && scalePts.length >= 4 ? 0.9 : 0.5)} className="snap" />)}
         {tool === 'align' &&
           scalePts.map((p, i) => (
             <g key={'al' + i} className="draft">

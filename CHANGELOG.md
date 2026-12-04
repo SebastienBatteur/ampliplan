@@ -4,11 +4,12 @@
 
 ### Plan redressé sans rogner, disjoncteur de branchement lu sur la photo (2026-12-04)
 
-- « Redresser (4 coins) » garde toute la photo autour du rectangle : rien n'est rogné. Le rectangle peut donc être
-  une partie du plan seulement (le corps principal quand un garage dépasse), et ses coins se cliquent dans n'importe
-  quel ordre. Les dimensions se lisent sur les cotes du plan : « 10 x 8,4 » (mètres) ou « 1000 x 840 » (centimètres) ;
-  plus de valeur d'exemple acceptée par mégarde. Laissées vides, le plan est redressé à ses proportions, puis l'outil
-  « Mettre à l'échelle » est proposé.
+- « Redresser » : on clique tous les coins extérieurs du bâtiment dans l'ordre du tour (4 pour un rectangle, 6 pour
+  un L…) puis on reclique le premier. Les façades extrêmes sont prolongées jusqu'aux coins hors tout, même ceux qui
+  n'existent pas (maison avec garage en L). Toute la photo est gardée : rien n'est rogné. Les dimensions hors tout se
+  lisent sur les cotes du plan : « 10 x 14 » (mètres) ou « 1000 x 1400 » (centimètres) ; plus de valeur d'exemple
+  acceptée par mégarde. Laissées vides, le plan est redressé à ses proportions, puis « Mettre à l'échelle » est
+  proposé. Seul un contour rectangulaire sert de cadre des façades à « Tracer les murs ».
 - Photo du compteur : le calibre du disjoncteur de branchement, s'il est sur la photo, est lu (lecture locale ; l'IA
   seulement si elle est configurée) et pré-remplit le courant du branchement, à vérifier. Un seul calibre normalisé lu
   en dehors du courant du compteur, sinon rien n'est proposé.

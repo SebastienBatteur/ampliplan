@@ -91,6 +91,55 @@ export function orderCorners(pts: Pt[]): Pt[] {
   return [...round.slice(first), ...round.slice(0, first)];
 }
 
+/** Intersection de deux droites (a1 b1) et (a2 b2) ; rien si elles sont parallèles. */
+function intersect(a1: Pt, b1: Pt, a2: Pt, b2: Pt): Pt | null {
+  const d1 = { x: b1.x - a1.x, y: b1.y - a1.y };
+  const d2 = { x: b2.x - a2.x, y: b2.y - a2.y };
+  const den = d1.x * d2.y - d1.y * d2.x;
+  if (Math.abs(den) < 1e-9 * Math.hypot(d1.x, d1.y) * Math.hypot(d2.x, d2.y)) return null;
+  const s = ((a2.x - a1.x) * d2.y - (a2.y - a1.y) * d2.x) / den;
+  return { x: a1.x + s * d1.x, y: a1.y + s * d1.y };
+}
+
+/**
+ * Contour extérieur d'un bâtiment aux murs d'équerre (rectangle, L, T, U…), coins cliqués dans l'ordre du tour →
+ * les 4 coins du rectangle hors tout, dans l'ordre haut-gauche, haut-droit, bas-droit, bas-gauche. Sur la photo, les
+ * côtés du contour alternent entre deux familles de droites (les façades « en largeur » et « en profondeur ») ; les
+ * deux façades extrêmes de chaque famille sont prolongées et se croisent aux coins hors tout, même là où le bâtiment
+ * n'a pas de coin (une droite reste droite sur une photo). Rien si le contour n'a pas un nombre pair de coins (≥ 4).
+ */
+export function outlineQuad(pts: Pt[]): Pt[] | null {
+  const n = pts.length;
+  if (n < 4 || n % 2) return null;
+  if (n === 4) return orderCorners(pts);
+  const edges = pts.map((a, i) => ({ a, b: pts[(i + 1) % n] }));
+  const unit = (e: { a: Pt; b: Pt }) => {
+    const l = Math.hypot(e.b.x - e.a.x, e.b.y - e.a.y) || 1;
+    return { x: (e.b.x - e.a.x) / l, y: (e.b.y - e.a.y) / l };
+  };
+  const extremes = [0, 1].map((k) => {
+    const es = edges.filter((_, i) => i % 2 === k);
+    const d0 = unit(es[0]);
+    let dx = 0;
+    let dy = 0;
+    for (const e of es) {
+      const u = unit(e);
+      const sgn = u.x * d0.x + u.y * d0.y < 0 ? -1 : 1;
+      dx += sgn * u.x;
+      dy += sgn * u.y;
+    }
+    // Position de chaque façade le long de la normale à la direction moyenne de sa famille
+    const off = (e: { a: Pt; b: Pt }) => (-dy * (e.a.x + e.b.x)) / 2 + (dx * (e.a.y + e.b.y)) / 2;
+    const sorted = [...es].sort((p, q) => off(p) - off(q));
+    return [sorted[0], sorted[sorted.length - 1]];
+  });
+  const [a0, a1] = extremes[0];
+  const [b0, b1] = extremes[1];
+  const c = [intersect(a0.a, a0.b, b0.a, b0.b), intersect(a0.a, a0.b, b1.a, b1.b), intersect(a1.a, a1.b, b1.a, b1.b), intersect(a1.a, a1.b, b0.a, b0.b)];
+  if (c.some((p) => !p)) return null;
+  return orderCorners(c as Pt[]);
+}
+
 /** Proportions d'un rectangle vu de biais, faute de dimensions connues : moyenne des côtés opposés. */
 export function quadSize(c: Pt[]): { w: number; h: number } {
   const d = (a: Pt, b: Pt) => Math.hypot(b.x - a.x, b.y - a.y);
