@@ -2,6 +2,11 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Réorganisation : circuits déplacés et nombre de 30 mA montrés (2026-12-04)
+
+- Un circuit gardé tel quel mais passé sous un autre 30 mA ou sur une autre phase est marqué « déplacé » (il était
+  dit « inchangé » alors que la note annonçait un 30 mA ajouté) ; le résumé avant / après compte les 30 mA du tableau.
+
 ### Sélection multiple : propriétés communes ; ajout sur la ligne d'un disjoncteur (2026-12-04)
 
 - Plusieurs éléments sélectionnés (unifilaire, tableau, plan) : le panneau des propriétés montre leurs propriétés
