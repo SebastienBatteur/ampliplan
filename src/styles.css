@@ -3146,3 +3146,60 @@ body.resizing-h * {
 .reorg-dialog .reorg-moved td:first-child {
   font-weight: 600;
 }
+
+/* Documents joints (nouveau projet, assistant de relevé) */
+.doc-drop {
+  border: 2px dashed var(--border);
+  border-radius: 6px;
+  padding: 10px;
+}
+.doc-drop.over {
+  border-color: var(--accent);
+  background: var(--accent-bg);
+}
+.doc-list,
+.doc-kept {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.doc-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 0;
+  border-top: 1px solid var(--border);
+}
+.doc-list img,
+.doc-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 4px;
+  flex: none;
+}
+.doc-icon {
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  border: 1px solid var(--border);
+  color: var(--muted);
+}
+.doc-list .doc-name {
+  flex: 1;
+  min-width: 8em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.doc-list select {
+  max-width: 100%;
+}
+.doc-note {
+  flex-basis: 100%;
+  margin: 0 0 0 56px;
+}
+.project-docs {
+  margin-bottom: 12px;
+}

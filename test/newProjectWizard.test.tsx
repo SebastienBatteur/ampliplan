@@ -1,48 +1,105 @@
-/**
- * Assistant « Nouveau projet » : un relevé créé sans passer par l'étape Alimentation n'a ni réseau ni courant de
- * branchement supposés (ADR-0010, décision 8) ; une conception garde les valeurs proposées.
- */
+/** Nouveau projet : prise de terre d'un relevé (présente, absente, inconnue) et documents joints dès la création. */
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
-import { afterEach, describe, expect, it } from 'vitest';
-import { NewProjectWizard } from '../src/ui/NewProjectWizard';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { useStore } from '../src/store';
+import { walk } from '../src/model/tree';
+import { checkProject } from '../src/rules';
+import { NewProjectWizard } from '../src/ui/NewProjectWizard';
 import type { Project } from '../src/model/types';
+
+vi.mock('../src/io/projectData', async (orig) => {
+  const real = await orig<typeof import('../src/io/projectData')>();
+  return { ...real, assetSession: { ...real.assetSession, store: { add: async () => ({ sha256: 'c'.repeat(64) }) } } };
+});
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
 let root: Root | null = null;
-let host: HTMLElement | null = null;
 afterEach(() => {
   if (root) act(() => root!.unmount());
-  host?.remove();
   root = null;
+  document.body.innerHTML = '';
 });
 
-function createNow(kind: 'new' | 'existing'): Project {
-  let created: Project | undefined;
+function mount(kind: 'new' | 'existing', onCreate: (p: Project, note?: string) => void) {
   act(() => useStore.getState().setLang('fr'));
-  host = document.createElement('div');
+  const host = document.createElement('div');
   document.body.append(host);
   root = createRoot(host);
-  act(() => root!.render(<NewProjectWizard initialKind={kind} onClose={() => undefined} onCreate={(p) => (created = p)} />));
-  const button = [...host.querySelectorAll('button')].find((b) => b.textContent?.includes('Créer maintenant'))!;
-  act(() => button.click());
-  return created!;
+  act(() => root!.render(<NewProjectWizard initialKind={kind} onClose={() => undefined} onCreate={onCreate} />));
+  return host;
 }
 
-describe('Assistant nouveau projet : réseau', () => {
-  it('relevé créé tout de suite : réseau et courant du branchement inconnus', () => {
-    const p = createNow('existing');
-    expect(p.meta.installationKind).toBe('existing');
-    expect(p.meta.supply).toBe('');
-    expect(p.meta.mainCurrent).toBeUndefined();
+function choose(el: HTMLSelectElement, value: string) {
+  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value')!.set!.call(el, value);
+  act(() => void el.dispatchEvent(new Event('change', { bubbles: true })));
+}
+const button = (el: HTMLElement, text: string) => [...el.querySelectorAll('button')].find((b) => b.textContent === text)!;
+const next = (el: HTMLElement, n: number) => {
+  for (let i = 0; i < n; i++) act(() => button(el, 'Suivant').click());
+};
+const earthSelect = (el: HTMLElement) => [...el.querySelectorAll('label')].find((l) => l.textContent?.startsWith('Prise de terre'))!.querySelector('select')!;
+const kinds = (p: Project) => [...walk(p.roots)].map((x) => x.node.kind);
+
+async function createWith(kind: 'new' | 'existing', setup: (el: HTMLElement) => void = () => undefined) {
+  let out: { p: Project; note?: string } | undefined;
+  const el = mount(kind, (p, note) => (out = { p, note }));
+  setup(el);
+  await act(async () => button(el, 'Créer le projet').click());
+  return out!;
+}
+
+describe('Nouveau relevé : prise de terre', () => {
+  it('présente : barrette et prise de terre au tableau principal', async () => {
+    const { p } = await createWith('existing', (el) => {
+      next(el, 4);
+      choose(earthSelect(el), 'present');
+    });
+    expect(kinds(p)).toEqual(expect.arrayContaining(['earthBar', 'earth']));
+    expect(p.meta.survey?.earth).toBe('present');
+    expect(checkProject(p).some((f) => f.ruleId === 'R-EARTH-MISSING')).toBe(false);
   });
 
-  it('conception créée tout de suite : valeurs proposées (inchangé)', () => {
-    const p = createNow('new');
-    expect(p.meta.installationKind).toBe('new');
-    expect(p.meta.supply).toMatch(/230V/);
-    expect(p.meta.mainCurrent).toBe(40);
+  it('absente : retenue comme constat, rien de dessiné', async () => {
+    const { p } = await createWith('existing', (el) => {
+      next(el, 4);
+      choose(earthSelect(el), 'absent');
+    });
+    expect(kinds(p)).not.toContain('earth');
+    expect(p.meta.survey?.earth).toBe('absent');
+  });
+
+  it('sans réponse : inconnue (rien de supposé)', async () => {
+    const { p } = await createWith('existing', (el) => next(el, 4));
+    expect(kinds(p)).not.toContain('earth');
+    expect(p.meta.survey?.earth).toBeUndefined();
+  });
+
+  it('installation neuve : pas de question, la terre est prévue comme avant', async () => {
+    const { p } = await createWith('new', (el) => {
+      next(el, 4);
+      expect([...el.querySelectorAll('label')].some((l) => l.textContent?.startsWith('Prise de terre'))).toBe(false);
+    });
+    expect(kinds(p)).toEqual(expect.arrayContaining(['earthBar', 'earth']));
+  });
+});
+
+describe('Nouveau projet : documents', () => {
+  it('fichier déposé, type choisi, gardé avec le dossier', async () => {
+    const { p, note } = await createWith('existing', (el) => {
+      next(el, 3);
+      const input = el.querySelector('input[type=file]') as HTMLInputElement;
+      const file = new File(['%PDF-1.4'], 'ancien.pdf', { type: 'application/pdf' });
+      Object.defineProperty(input, 'files', { value: [file], configurable: true });
+      act(() => void input.dispatchEvent(new Event('change', { bubbles: true })));
+      const type = el.querySelector('select[aria-label="Type du fichier ancien.pdf"]') as HTMLSelectElement;
+      // Un PDF est proposé comme plan ; l'utilisateur dit que c'est l'ancien schéma
+      expect(type.value).toBe('plan');
+      choose(type, 'oldSchema');
+      next(el, 1);
+    });
+    expect(p.evidence?.sources).toEqual([expect.objectContaining({ kind: 'oldSchema', label: 'ancien.pdf', sha256: 'c'.repeat(64) })]);
+    expect(note).toContain('1 document(s) gardé(s)');
   });
 });

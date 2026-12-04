@@ -58,11 +58,10 @@ import {
   validPicks,
   type PlanPick,
 } from '../plan/planGroup';
+import { BG_DEFAULT_W } from './startDocuments';
 
 /** Échelle des symboles sur le plan (unités symbole → mm). */
 export const S = 12;
-/** Largeur par défaut d'un fond de plan importé, avant mise à l'échelle (mm). */
-const BG_DEFAULT_W = 12000;
 /** Plus petite pièce tracée à la main (mm², 0,25 m²) : en dessous, points alignés ou clic par erreur. */
 const MIN_ROOM_AREA = 250_000;
 

@@ -19,6 +19,7 @@ import type { Evidence, Proposal, Question } from '../assist/evidence';
 import type { PropValue } from '../model/types';
 import { APPLIANCE_TYPES } from '../model/schema';
 import { useModalDialog } from './a11y';
+import { ProjectDocuments } from './DocumentDrop';
 
 /**
  * Assistant : parcours simple, en 4 étapes, pour un électricien qui n'aime pas l'informatique.
@@ -56,6 +57,7 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
     return (
       <Shell t={t} onClose={onClose}>
         <p>{ev ? t('assist.allDone') : t('assist.empty')}</p>
+        <ProjectDocuments />
         {ev && (
           <button className="primary" onClick={() => (setView('check'), onClose())}>
             {t('assist.runCheck')}
@@ -68,6 +70,7 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
   return (
     <Shell t={t} onClose={onClose}>
       <p className="muted small">{t('assist.intro')}</p>
+      <ProjectDocuments />
 
       <h3>1. {t('assist.step.bulk')}</h3>
       {bulk.length ? (

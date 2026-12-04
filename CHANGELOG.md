@@ -2,6 +2,20 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Nouveau projet : documents joints, prise de terre d'un relevé (2026-12-04)
+
+- Nouvelle étape « Documents » dans « Nouveau projet » et « Nouveau relevé » : on y dépose (ou choisit) des photos,
+  des PDF ou un plan DXF, et on dit ce qu'est chaque fichier : plan du bâtiment, photo du tableau, photo du compteur,
+  ancien schéma, autre. Le plan devient le fond du plan (nouvelle page s'il y en a plusieurs), la photo du tableau est
+  posée sur le tableau principal, prête à caler avant « Lire avec l'IA » ; les autres sont gardés avec le dossier et
+  s'ouvrent depuis l'assistant de relevé, qui permet aussi d'en joindre d'autres. Un fichier ne change aucune valeur de
+  l'installation.
+- La photo du compteur est lue sur place (lecture locale ; l'IA seulement si elle est configurée pour cet usage) : le
+  réseau lu est proposé à l'étape « Alimentation », modifiable.
+- Nouveau relevé : la prise de terre est demandée (inconnue, présente ou absente). « Présente » ajoute la barrette et la
+  prise de terre au tableau principal ; « absente » est retenue comme constat ; sans réponse, elle reste inconnue, comme
+  avant (rien n'est supposé dans un relevé).
+
 ### Réorganisation : circuits déplacés et nombre de 30 mA montrés (2026-12-04)
 
 - Un circuit gardé tel quel mais passé sous un autre 30 mA ou sur une autre phase est marqué « déplacé » (il était

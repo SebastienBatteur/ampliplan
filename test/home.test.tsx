@@ -74,7 +74,7 @@ describe('assistant de nouveau projet', () => {
     el.dispatchEvent(new Event(el instanceof HTMLSelectElement ? 'change' : 'input', { bubbles: true }));
   };
 
-  it('4 étapes : le projet créé porte l’adresse, l’installateur et l’alimentation ; l’installateur est retenu', () => {
+  it('5 étapes (sans document) : le projet créé porte l’adresse, l’installateur et l’alimentation ; l’installateur est retenu', () => {
     act(() => useStore.getState().setLang('fr'));
     const onCreate = vi.fn<(p: Project) => void>();
     host = document.createElement('div');
@@ -95,6 +95,8 @@ describe('assistant de nouveau projet', () => {
       setv(inputs()[0], 'Élec SRL');
       setv(inputs()[1], 'Installateur électricien');
     });
+    click('Suivant');
+    // Documents : aucun fichier joint
     click('Suivant');
     act(() => setv(host!.querySelector('select')!, '3N x 400V ~ 50Hz'));
     click('Créer le projet');

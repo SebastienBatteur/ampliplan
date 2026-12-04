@@ -457,7 +457,7 @@ export function App() {
     if (!s.dirty && s.fileName) rememberRecent(useStore.getState().project, s.fileName, location.current);
   }, [s.dirty, s.fileName, s.loadSeq, s.project.meta.status]);
 
-  const createProject = (p: import('./model/types').Project) => {
+  const createProject = (p: import('./model/types').Project, note?: string) => {
     resetHandle();
     location.current = { kind: 'device' };
     s.loadProject(p, '');
@@ -466,8 +466,11 @@ export function App() {
     setHomeOpen(false);
     if (p.meta.installationKind === 'existing') {
       s.setView('board');
-      setToast({ text: t('assist.newSurveyHelp') });
-    } else s.setView('unifilar');
+      setToast({ text: [t('assist.newSurveyHelp'), note].filter(Boolean).join(' ') });
+    } else {
+      s.setView('unifilar');
+      if (note) setToast({ text: note });
+    }
   };
 
   const openRecent = async (e: RecentEntry) => {
