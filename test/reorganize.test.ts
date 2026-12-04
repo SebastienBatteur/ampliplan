@@ -172,6 +172,26 @@ describe('réorganisation des circuits d’après le plan', () => {
     expect(new Set(r.circuits.map((c) => c.phase))).toEqual(new Set(['L1', 'L2', 'L3']));
   });
 
+  it('monophasé, réserve d’une place : un 30 mA ajouté ; « déplacé » d’après le 30 mA seul, sans phase', () => {
+    const p = base();
+    delete mainBoard(p).props.rows;
+    delete mainBoard(p).props.modulesPerRow;
+    const ids = Array.from({ length: 8 }, (_, i) => {
+      const a = createNode('appliance', { applianceType: 'dishwasher' });
+      place(p, a, { x: 500 + i * 1000, y: 3000 });
+      return addCircuit(p, 'C' + i, [a]).id;
+    });
+    const r = reorganize(p, mainBoard(p).id, t, { reserve: 1 });
+    expect(r.after.rcds30).toBe(2);
+    const rcdOf = (id: string) => [...walk(r.project.roots)].map((x) => x.node).find((n) => n.props.residualCurrent === 30 && [...walk(n.children)].some((x) => x.node.id === id))!.id;
+    const first = rcdOf(ids[0]);
+    for (const c of r.circuits.filter((x) => ids.includes(x.id))) {
+      expect(c.phase).toBeUndefined();
+      expect(c.status).toBe(rcdOf(c.id) === first ? 'kept' : 'moved');
+    }
+    expect(r.circuits.filter((c) => c.status === 'moved')).toHaveLength(4);
+  });
+
   it('partie existante relevée et points non posés : rien ne bouge', () => {
     const p = base();
     p.meta.installationKind = 'existing';
