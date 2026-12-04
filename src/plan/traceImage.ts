@@ -4,7 +4,7 @@
  */
 import type { PlanPage, Pt } from '../model/types';
 import { I18nError } from '../i18n/error';
-import { bandGaps, darkMask, doorsFromGaps, extractWalls, opening, outlineQuad, quadSize, rectify, rectifyMargins, toGray, type RGBA } from './trace';
+import { applyH, bandGaps, clipToPolygon, darkMask, density, doorsFromGaps, extractWalls, homography, insetOutline, opening, outlineEdges, outlineQuad, quadSize, rectify, rectifyMargins, squareOutline, toGray, type RGBA } from './trace';
 
 type Bg = PlanPage['images'][number];
 
@@ -57,7 +57,8 @@ export function pxToPage(bg: Bg, p: Pt, pw: number, ph: number): Pt {
  * coins extérieurs du bâtiment, dans l'ordre du tour (voir `outlineQuad`) ; `size` = dimensions réelles hors tout
  * (mm). Sans dimensions, le rectangle hors tout garde ses proportions sur la photo : le fond est droit mais reste à
  * mettre à l'échelle. Toute la photo est gardée autour (rien n'est rogné) ; le rectangle hors tout est placé à partir
- * de son coin haut-gauche. Seul un rectangle (4 coins) devient le cadre des façades utilisé par « Tracer les murs ».
+ * de son coin haut-gauche. Les coins cliqués, redressés, sont gardés comme contour du bâtiment (`outline`) pour
+ * « Tracer les murs » ; un rectangle (4 coins) est aussi gardé comme cadre (`frame`, anciens fichiers).
  */
 export async function rectifyBackground(bg: Bg, clicked: Pt[], size: { w: number; h: number } | null): Promise<Bg> {
   const corners = outlineQuad(clicked);
@@ -72,6 +73,17 @@ export async function rectifyBackground(bg: Bg, clicked: Pt[], size: { w: number
   const w = img.w / k;
   const h = img.h / k;
   const tl = corners[0];
+  // Coins cliqués → image redressée (pixels) → page : contour du bâtiment
+  const fwd = homography(cpx, [
+    { x: origin.x, y: origin.y },
+    { x: origin.x + real.w * k, y: origin.y },
+    { x: origin.x + real.w * k, y: origin.y + real.h * k },
+    { x: origin.x, y: origin.y + real.h * k },
+  ]);
+  const toPage = (p: Pt) => {
+    const q = applyH(fwd, pageToPx(bg, p, src.w, src.h));
+    return { x: tl.x + (q.x - origin.x) / k, y: tl.y + (q.y - origin.y) / k };
+  };
   return {
     ...bg,
     href: toDataUrl(img),
@@ -80,29 +92,43 @@ export async function rectifyBackground(bg: Bg, clicked: Pt[], size: { w: number
     angle: 0,
     center: { x: tl.x - origin.x / k + w / 2, y: tl.y - origin.y / k + h / 2 },
     frame: clicked.length === 4 ? { x: tl.x, y: tl.y, w: real.w, h: real.h } : undefined,
+    outline: clicked.map(toPage),
   };
+}
+
+/** Contour des façades d'un fond redressé (page, mm), d'équerre ; rien si le fond n'est pas droit. */
+export function facadeOutline(bg: Bg): Pt[] | null {
+  if (Math.abs(bg.angle) > 0.01) return null;
+  if (bg.outline) return squareOutline(bg.outline);
+  const f = bg.frame;
+  if (!f) return null;
+  return [
+    { x: f.x, y: f.y },
+    { x: f.x + f.w, y: f.y },
+    { x: f.x + f.w, y: f.y + f.h },
+    { x: f.x, y: f.y + f.h },
+  ];
 }
 
 /**
  * Détection des murs sur le fond de plan → murs de la page (mm).
- * Fond redressé (`frame` connu) : les façades sont posées d'après le rectangle, et la détection se limite
- * à l'intérieur (les cotes et textes autour du plan sont ignorés).
+ * Fond redressé (contour du bâtiment ou rectangle des façades connu) : les façades sont posées d'après le contour,
+ * et la détection se limite à l'intérieur (les cotes et textes autour du plan sont ignorés).
  */
 export async function tracePlan(bg: Bg): Promise<{ walls: PlanPage['walls']; openings: PlanPage['openings'] }> {
-  const src = await loadRGBA(bg.href);
+  return traceWalls(await loadRGBA(bg.href), bg);
+}
+
+/** Détection des murs sur l'image du fond déjà chargée (pixels) ; voir `tracePlan`. */
+export function traceWalls(src: RGBA, bg: Bg): { walls: PlanPage['walls']; openings: PlanPage['openings'] } {
   const pxPerMm = src.w / bg.w;
   const px = (mm: number) => Math.max(1, Math.round(mm * pxPerMm));
   const gray = toGray(src);
-  const mask = opening(darkMask(gray, px(3000), 0.85), src.w, src.h, px(25));
+  const mask = wallMask(gray, px);
   const q = (v: number) => Math.round(v / 10) * 10;
-  const f = bg.frame;
-  if (f) {
-    // Masque limité à l'intérieur du rectangle des façades
-    const p0 = pageToPx(bg, { x: f.x, y: f.y }, src.w, src.h);
-    const p1 = pageToPx(bg, { x: f.x + f.w, y: f.y + f.h }, src.w, src.h);
-    for (let y = 0; y < src.h; y++)
-      for (let x = 0; x < src.w; x++) if (x < p0.x - 2 || x > p1.x + 2 || y < p0.y - 2 || y > p1.y + 2) mask[y * src.w + x] = 0;
-  }
+  const outline = facadeOutline(bg);
+  // Masque limité à l'intérieur du contour (avec 2 px de marge)
+  if (outline) clipToPolygon(mask, src.w, src.h, insetOutline(outline.map((p) => pageToPx(bg, p, src.w, src.h)), -2));
   let walls = extractWalls(mask, src.w, src.h, px(500), px(600))
     .map((w) => {
       const a = pxToPage(bg, w.a, src.w, src.h);
@@ -110,62 +136,96 @@ export async function tracePlan(bg: Bg): Promise<{ walls: PlanPage['walls']; ope
       return { a: { x: q(a.x), y: q(a.y) }, b: { x: q(b.x), y: q(b.y) }, thickness: Math.max(50, q(w.thickness / pxPerMm)) };
     })
     .filter((w) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y) >= 300);
-  if (!f) return { walls, openings: [] };
+  if (!outline) return { walls, openings: [] };
 
-  // Morceaux de façade détectés (parallèles et collés au bord du rectangle) : on les remplace par l'enveloppe.
+  const sides = outlineEdges(outline);
+  // Morceaux de façade détectés (parallèles et collés à un côté du contour) : on les remplace par l'enveloppe.
   const band = 450;
   const facade = (w: PlanPage['walls'][number]) => {
     const horiz = w.a.y === w.b.y;
-    return horiz ? Math.min(Math.abs(w.a.y - f.y), Math.abs(w.a.y - (f.y + f.h))) < band : Math.min(Math.abs(w.a.x - f.x), Math.abs(w.a.x - (f.x + f.w))) < band;
+    const c = horiz ? w.a.y : w.a.x;
+    const lo = Math.min(horiz ? w.a.x : w.a.y, horiz ? w.b.x : w.b.y);
+    const hi = Math.max(horiz ? w.a.x : w.a.y, horiz ? w.b.x : w.b.y);
+    return sides.some((e) => e.horiz === horiz && Math.abs(c - e.c) < band && lo < e.to && hi > e.from);
   };
   const pieces = walls.filter(facade).map((w) => w.thickness).sort((a, b) => a - b);
   // Épaisseur des façades : mesurée si possible (le remplissage gris des photos est souvent pâle, d'où le minimum de 25 cm).
   const t = Math.min(500, Math.max(250, pieces.length ? pieces[Math.floor(pieces.length / 2)] : 250));
   walls = walls.filter((w) => !facade(w));
-  const x0 = q(f.x + t / 2);
-  const y0 = q(f.y + t / 2);
-  const x1 = q(f.x + f.w - t / 2);
-  const y1 = q(f.y + f.h - t / 2);
-  const c = [
-    { x: x0, y: y0 },
-    { x: x1, y: y0 },
-    { x: x1, y: y1 },
-    { x: x0, y: y1 },
-  ];
-  const envelope = c.map((a, i) => ({ a, b: c[(i + 1) % 4], thickness: t }));
+  const axis = insetOutline(outline, t / 2).map((p) => ({ x: q(p.x), y: q(p.y) }));
+  const envelope = axis.map((a, i) => ({ a, b: axis[(i + 1) % axis.length], thickness: t }));
+  walls = interiorOnly(walls, envelope);
   // Portes intérieures : cloisons interrompues de 60 à 130 cm (y compris face à une façade)
   const found = doorsFromGaps([...envelope, ...walls]);
   walls = found.walls.filter((w) => !envelope.some((e) => same(e, w)));
-  // Les cloisons qui s'arrêtent à moins de 60 cm d'une façade la rejoignent.
-  const snap = (v: number, lo: number, hi: number) => (Math.abs(v - lo) < 600 + t / 2 ? lo : Math.abs(v - hi) < 600 + t / 2 ? hi : v);
-  walls = walls.map((w) =>
-    w.a.y === w.b.y
-      ? { ...w, a: { ...w.a, x: snap(w.a.x, x0, x1) }, b: { ...w.b, x: snap(w.b.x, x0, x1) } }
-      : { ...w, a: { ...w.a, y: snap(w.a.y, y0, y1) }, b: { ...w.b, y: snap(w.b.y, y0, y1) } },
-  );
+  // Les cloisons qui s'arrêtent à moins de 60 cm d'une façade la rejoignent (façade perpendiculaire qui passe là).
+  const axes = outlineEdges(axis);
+  const snapEnd = (p: Pt, horiz: boolean): Pt => {
+    let best: { d: number; c: number } | null = null;
+    for (const e of axes) {
+      if (e.horiz === horiz) continue;
+      const along = horiz ? p.y : p.x;
+      if (along < e.from - 1 || along > e.to + 1) continue;
+      const d = Math.abs((horiz ? p.x : p.y) - e.c);
+      if (d < 600 + t / 2 && (!best || d < best.d)) best = { d, c: e.c };
+    }
+    if (!best) return p;
+    return horiz ? { ...p, x: best.c } : { ...p, y: best.c };
+  };
+  walls = walls.map((w) => {
+    const horiz = w.a.y === w.b.y;
+    return { ...w, a: snapEnd(w.a, horiz), b: snapEnd(w.b, horiz) };
+  });
   const openings: PlanPage['openings'] = found.doors.map((d) => ({ kind: 'door', a: d.a, b: d.b, width: d.width, hinge: 'left' }));
 
   // Fenêtres : parties claires dans l'épaisseur des façades (hors angles)
   const P = (x: number, y: number) => pageToPx(bg, { x, y }, src.w, src.h);
-  const edges = [
-    { horiz: true, from: P(f.x + t, f.y), to: P(f.x + f.w - t, f.y + t), axis: y0 },
-    { horiz: true, from: P(f.x + t, f.y + f.h - t), to: P(f.x + f.w - t, f.y + f.h), axis: y1 },
-    { horiz: false, from: P(f.x, f.y + t), to: P(f.x + t, f.y + f.h - t), axis: x0 },
-    { horiz: false, from: P(f.x + f.w - t, f.y + t), to: P(f.x + f.w, f.y + f.h - t), axis: x1 },
-  ];
-  for (const e of edges) {
-    const band = { x0: e.from.x, y0: e.from.y, x1: e.to.x, y1: e.to.y };
-    for (const [g0, g1] of bandGaps(gray, band, e.horiz, px(400), px(4000))) {
-      const a = e.horiz ? pxToPage(bg, { x: g0, y: e.from.y }, src.w, src.h) : pxToPage(bg, { x: e.from.x, y: g0 }, src.w, src.h);
-      const b = e.horiz ? pxToPage(bg, { x: g1, y: e.from.y }, src.w, src.h) : pxToPage(bg, { x: e.from.x, y: g1 }, src.w, src.h);
+  for (const [i, e] of sides.entries()) {
+    if (e.to - e.from <= 2 * t) continue;
+    const inner = e.c + e.inward * t;
+    const c0 = Math.min(e.c, inner);
+    const c1 = Math.max(e.c, inner);
+    const from = e.horiz ? P(e.from + t, c0) : P(c0, e.from + t);
+    const to = e.horiz ? P(e.to - t, c1) : P(c1, e.to - t);
+    const ax = axes[i].c;
+    for (const [g0, g1] of bandGaps(gray, { x0: from.x, y0: from.y, x1: to.x, y1: to.y }, e.horiz, px(400), px(4000))) {
+      const a = e.horiz ? pxToPage(bg, { x: g0, y: from.y }, src.w, src.h) : pxToPage(bg, { x: from.x, y: g0 }, src.w, src.h);
+      const b = e.horiz ? pxToPage(bg, { x: g1, y: from.y }, src.w, src.h) : pxToPage(bg, { x: from.x, y: g1 }, src.w, src.h);
       openings.push(
         e.horiz
-          ? { kind: 'window', a: { x: q(a.x), y: e.axis }, b: { x: q(b.x), y: e.axis }, width: t }
-          : { kind: 'window', a: { x: e.axis, y: q(a.y) }, b: { x: e.axis, y: q(b.y) }, width: t },
+          ? { kind: 'window', a: { x: q(a.x), y: ax }, b: { x: q(b.x), y: ax }, width: t }
+          : { kind: 'window', a: { x: ax, y: q(a.y) }, b: { x: ax, y: q(b.y) }, width: t },
       );
     }
   }
   return { walls: [...envelope, ...walls], openings };
+}
+
+/**
+ * Cloisons plausibles à l'intérieur : pas plus de 30 cm d'épaisseur (au-delà : meuble ou texte noirci), et un morceau
+ * court (moins de 1,2 m) seulement s'il touche un autre mur ou une façade (à 30 cm près) ; un morceau isolé est le
+ * plus souvent une chaise, un lit ou un nom de pièce.
+ */
+export function interiorOnly(walls: PlanPage['walls'], envelope: PlanPage['walls']): PlanPage['walls'] {
+  const thin = walls.filter((w) => w.thickness <= 300);
+  const len = (w: PlanPage['walls'][number]) => Math.hypot(w.b.x - w.a.x, w.b.y - w.a.y);
+  const near = (p: Pt, w: PlanPage['walls'][number], d: number) => {
+    const vx = w.b.x - w.a.x;
+    const vy = w.b.y - w.a.y;
+    const l2 = vx * vx + vy * vy || 1;
+    const s = Math.max(0, Math.min(1, ((p.x - w.a.x) * vx + (p.y - w.a.y) * vy) / l2));
+    return Math.hypot(p.x - (w.a.x + s * vx), p.y - (w.a.y + s * vy)) <= d + w.thickness / 2;
+  };
+  return thin.filter((w) => len(w) >= 1200 || [...thin, ...envelope].some((o) => o !== w && (near(w.a, o, 300) || near(w.b, o, 300))));
+}
+
+/**
+ * Pixels de mur : zones foncées (seuil local) et denses sur 10 cm, ce qui garde les murs pleins comme les murs hachurés
+ * (deux traits et des hachures) ; les traits isolés (cotes, textes, contours de meubles) sont retirés.
+ */
+function wallMask(gray: ReturnType<typeof toGray>, px: (mm: number) => number): Uint8Array {
+  const dense = density(darkMask(gray, px(3000), 0.85), gray.w, gray.h, px(50), 0.4);
+  return opening(dense, gray.w, gray.h, px(40));
 }
 
 const same = (p: PlanPage['walls'][number], q: PlanPage['walls'][number]) =>

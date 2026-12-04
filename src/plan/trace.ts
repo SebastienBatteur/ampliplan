@@ -140,6 +140,85 @@ export function outlineQuad(pts: Pt[]): Pt[] | null {
   return orderCorners(c as Pt[]);
 }
 
+/**
+ * Contour d'équerre : chaque côté devient horizontal ou vertical (le plus proche), à la position moyenne de ses deux
+ * coins ; les coins sont les croisements des côtés voisins. Rien si deux côtés voisins ont le même sens (contour qui
+ * n'est pas d'équerre, ou coin cliqué en trop).
+ */
+export function squareOutline(pts: Pt[]): Pt[] | null {
+  const n = pts.length;
+  if (n < 4 || n % 2) return null;
+  const edges = pts.map((a, i) => {
+    const b = pts[(i + 1) % n];
+    const horiz = Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);
+    return { horiz, c: horiz ? (a.y + b.y) / 2 : (a.x + b.x) / 2 };
+  });
+  if (edges.some((e, i) => e.horiz === edges[(i + 1) % n].horiz)) return null;
+  // Coin i : entre le côté i - 1 et le côté i
+  return edges.map((e, i) => {
+    const prev = edges[(i - 1 + n) % n];
+    return e.horiz ? { x: prev.c, y: e.c } : { x: e.c, y: prev.c };
+  });
+}
+
+/** Côtés d'un contour d'équerre, avec leur sens, leur position, leur étendue et le côté intérieur (+1 ou -1). */
+export interface OutlineEdge {
+  horiz: boolean;
+  /** y d'un côté horizontal, x d'un côté vertical. */
+  c: number;
+  from: number;
+  to: number;
+  /** Sens de l'intérieur, perpendiculaire au côté (+1 : vers les y ou x croissants). */
+  inward: 1 | -1;
+}
+
+export function outlineEdges(poly: Pt[]): OutlineEdge[] {
+  const n = poly.length;
+  // Aire signée : le sens du tour dit de quel côté est l'intérieur
+  let area = 0;
+  for (let i = 0; i < n; i++) area += poly[i].x * poly[(i + 1) % n].y - poly[(i + 1) % n].x * poly[i].y;
+  const turn = area > 0 ? 1 : -1;
+  return poly.map((a, i) => {
+    const b = poly[(i + 1) % n];
+    const horiz = Math.abs(b.x - a.x) >= Math.abs(b.y - a.y);
+    // Normale (-dy, dx) × sens du tour : vers l'intérieur
+    const d = horiz ? Math.sign(b.x - a.x) : Math.sign(b.y - a.y);
+    const inward = (horiz ? d * turn : -d * turn) > 0 ? 1 : -1;
+    return { horiz, c: horiz ? a.y : a.x, from: Math.min(horiz ? a.x : a.y, horiz ? b.x : b.y), to: Math.max(horiz ? a.x : a.y, horiz ? b.x : b.y), inward };
+  });
+}
+
+/** Contour d'équerre décalé de `d` vers l'intérieur (négatif : vers l'extérieur). */
+export function insetOutline(poly: Pt[], d: number): Pt[] {
+  const es = outlineEdges(poly).map((e) => ({ ...e, c: e.c + e.inward * d }));
+  const n = es.length;
+  return es.map((e, i) => {
+    const prev = es[(i - 1 + n) % n];
+    return e.horiz ? { x: prev.c, y: e.c } : { x: e.c, y: prev.c };
+  });
+}
+
+/** Masque limité à l'intérieur d'un polygone (pixels), ligne par ligne. */
+export function clipToPolygon(mask: Uint8Array, w: number, h: number, poly: Pt[]): void {
+  const n = poly.length;
+  for (let y = 0; y < h; y++) {
+    const yc = y + 0.5;
+    const xs: number[] = [];
+    for (let i = 0, j = n - 1; i < n; j = i++) {
+      const a = poly[i];
+      const b = poly[j];
+      if (a.y > yc !== b.y > yc) xs.push(a.x + ((yc - a.y) * (b.x - a.x)) / (b.y - a.y));
+    }
+    xs.sort((p, q) => p - q);
+    let k = 0;
+    for (let x = 0; x < w; x++) {
+      while (k < xs.length && xs[k] <= x + 0.5) k++;
+      // Nombre impair de croisements à gauche : dedans
+      if (k % 2 === 0) mask[y * w + x] = 0;
+    }
+  }
+}
+
 /** Proportions d'un rectangle vu de biais, faute de dimensions connues : moyenne des côtés opposés. */
 export function quadSize(c: Pt[]): { w: number; h: number } {
   const d = (a: Pt, b: Pt) => Math.hypot(b.x - a.x, b.y - a.y);
@@ -263,6 +342,33 @@ export function darkMask(g: Gray, win: number, ratio = 0.78): Uint8Array {
 }
 
 /** Érosion puis dilatation par un carré de côté 2r+1 : efface les traits plus fins que 2r+1 pixels. */
+/**
+ * Densité de pixels foncés : 1 là où la fenêtre carrée de rayon `r` est foncée à `thr` au moins. Un mur hachuré
+ * (deux traits et des hachures serrées) est dense sur toute son épaisseur ; un trait isolé (cote, meuble) ne l'est pas.
+ */
+export function density(mask: Uint8Array, w: number, h: number, r: number, thr: number): Uint8Array {
+  const S = new Int32Array((w + 1) * (h + 1));
+  for (let y = 0; y < h; y++) {
+    let row = 0;
+    for (let x = 0; x < w; x++) {
+      row += mask[y * w + x];
+      S[(y + 1) * (w + 1) + x + 1] = S[y * (w + 1) + x + 1] + row;
+    }
+  }
+  const out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) {
+    const y0 = Math.max(0, y - r);
+    const y1 = Math.min(h, y + r + 1);
+    for (let x = 0; x < w; x++) {
+      const x0 = Math.max(0, x - r);
+      const x1 = Math.min(w, x + r + 1);
+      const s = S[y1 * (w + 1) + x1] - S[y0 * (w + 1) + x1] - S[y1 * (w + 1) + x0] + S[y0 * (w + 1) + x0];
+      out[y * w + x] = s >= thr * (x1 - x0) * (y1 - y0) ? 1 : 0;
+    }
+  }
+  return out;
+}
+
 export function opening(mask: Uint8Array, w: number, h: number, r: number): Uint8Array {
   const er = morph(morph(mask, w, h, r, true, true), w, h, r, false, true);
   return morph(morph(er, w, h, r, true, false), w, h, r, false, false);

@@ -86,16 +86,21 @@ export function scaleBackground(page: PlanPage, p1: Pt, p2: Pt, realMm: number):
     ...page,
     images: page.images.map((im) =>
       im.background
-        ? { ...im, w: im.w * k, h: im.h * k, center: { x: p1.x + (im.center.x - p1.x) * k, y: p1.y + (im.center.y - p1.y) * k }, ...scaledFrame(im.frame, p1, k) }
+        ? { ...im, w: im.w * k, h: im.h * k, center: { x: p1.x + (im.center.x - p1.x) * k, y: p1.y + (im.center.y - p1.y) * k }, ...scaledFrame(im, p1, k) }
         : im,
     ),
   };
 }
 
-/** Cadre des façades d'un fond redressé, mis à l'échelle avec lui (point fixe `p1`, facteur `k`). */
-function scaledFrame(frame: PlanPage['images'][number]['frame'], p1: Pt, k: number): { frame?: PlanPage['images'][number]['frame'] } {
-  if (!frame) return {};
-  return { frame: { x: p1.x + (frame.x - p1.x) * k, y: p1.y + (frame.y - p1.y) * k, w: frame.w * k, h: frame.h * k } };
+type Img = PlanPage['images'][number];
+
+/** Cadre et contour des façades d'un fond redressé, mis à l'échelle avec lui (point fixe `p1`, facteur `k`). */
+function scaledFrame(im: Img, p1: Pt, k: number): Pick<Img, 'frame' | 'outline'> {
+  const f = im.frame;
+  return {
+    ...(f ? { frame: { x: p1.x + (f.x - p1.x) * k, y: p1.y + (f.y - p1.y) * k, w: f.w * k, h: f.h * k } } : {}),
+    ...(im.outline ? { outline: im.outline.map((p) => ({ x: p1.x + (p.x - p1.x) * k, y: p1.y + (p.y - p1.y) * k })) } : {}),
+  };
 }
 
 /** Lecture d'une distance saisie : « 4,5 » ou « 4.5 m », « 450 cm », « 4500 mm » ou « 4500 ». Résultat en mm. */
@@ -123,7 +128,7 @@ export function scalePage(page: PlanPage, p1: Pt, p2: Pt, realMm: number): PlanP
     walls: page.walls.map((w) => ({ ...w, a: f(w.a), b: f(w.b) })),
     openings: page.openings.map((o) => ({ ...o, a: f(o.a), b: f(o.b) })),
     rects: page.rects.map((r) => ({ ...r, center: f(r.center), w: r.w * k, h: r.h * k })),
-    images: page.images.map((im) => ({ ...im, center: f(im.center), w: im.w * k, h: im.h * k, ...scaledFrame(im.frame, p1, k) })),
+    images: page.images.map((im) => ({ ...im, center: f(im.center), w: im.w * k, h: im.h * k, ...scaledFrame(im, p1, k) })),
     labels: page.labels.map((l) => ({ ...l, pos: f(l.pos) })),
     rooms: page.rooms?.map((r) => ({ ...r, polygon: r.polygon.map(f) })),
     symbols: page.symbols.map((s) => ({ ...s, pos: f(s.pos) })),
@@ -151,9 +156,31 @@ export function alignBackground(page: PlanPage, i1: Pt, q1: Pt, i2: Pt, q2: Pt):
   return {
     ...page,
     images: page.images.map((im) =>
-      im.background ? { ...im, center: T(im.center), w: im.w * s, h: im.h * s, angle: im.angle + (rot * 180) / Math.PI } : im,
+      im.background ? { ...im, center: T(im.center), w: im.w * s, h: im.h * s, angle: im.angle + (rot * 180) / Math.PI, ...alignedFrame(im, T) } : im,
     ),
   };
+}
+
+/**
+ * Cadre et contour des façades après un calage : le contour suit la similitude `T` ; le cadre (rectangle aux côtés
+ * horizontaux) aussi, tant que le fond reste droit, sinon il devient le contour.
+ */
+function alignedFrame(im: Img, T: (p: Pt) => Pt): Pick<Img, 'frame' | 'outline'> {
+  const f = im.frame;
+  const corners = f
+    ? [
+        { x: f.x, y: f.y },
+        { x: f.x + f.w, y: f.y },
+        { x: f.x + f.w, y: f.y + f.h },
+        { x: f.x, y: f.y + f.h },
+      ]
+    : undefined;
+  const outline = (im.outline ?? corners)?.map(T);
+  if (!f) return outline ? { outline } : {};
+  const a = T(corners![0]);
+  const b = T(corners![2]);
+  const straight = Math.abs(T(corners![1]).y - a.y) < 1e-6 * Math.max(1, f.w);
+  return { frame: straight ? { x: a.x, y: a.y, w: b.x - a.x, h: b.y - a.y } : undefined, outline };
 }
 
 // ---------------------------------------------------------------------------
