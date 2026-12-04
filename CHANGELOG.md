@@ -2,6 +2,19 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Tracer les murs : cloisons fines, meubles écartés, portes et porte de garage (2026-12-04)
+
+- Avec l'IA autorisée pour le plan, la même lecture que les cotes donne aussi les murs intérieurs, les portes
+  intérieures et le type des ouvertures des façades. Les cloisons fines (deux traits, hachures légères) sont cherchées
+  sur l'image ; ne sont gardés que les traits qui correspondent à un mur lu par l'IA : lit, placard, baignoire, plan de
+  travail, chaises et textes sont écartés. Les morceaux d'une même cloison sont réunis ; les portes intérieures viennent
+  de l'IA, pas des vides entre deux traits. Un mur que l'image ne montre pas est ajouté à la place lue, à vérifier.
+- Façades : une fenêtre coupée par un montant est une seule ouverture ; l'IA donne le type (porte d'entrée,
+  porte-fenêtre, baie coulissante, porte de garage), et une ouverture qu'elle voit sans que l'image la montre est
+  ajoutée.
+- Sans IA : un trait seul, même épais (lit, placard), n'est plus pris pour un mur ; les cloisons en double trait sont
+  cherchées aussi.
+
 ### Fenêtres de l'appli à la place de celles du navigateur (2026-12-04)
 
 - Les questions, confirmations et messages (dimensions du redressement, échelle, nom d'une pièce ou d'une page,
