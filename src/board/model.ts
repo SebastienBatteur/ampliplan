@@ -6,8 +6,9 @@
  *   tableau (sans canalisation entre les deux) sert seulement à grouper des circuits : il fait partie de la
  *   même enveloppe. Un tableau alimenté par une canalisation est un tableau divisionnaire (autre enveloppe).
  * - Largeur des appareils en modules de 17,5 mm : propriété `modules` si elle est remplie, sinon valeur
- *   usuelle selon l'appareil et le nombre de pôles. Un disjoncteur 1P+N peut faire 1 ou 2 modules selon la
- *   gamme : à préciser sur l'appareil. Gamme compacte choisie sur le tableau : bipolaire 1 module, tétrapolaire 2.
+ *   usuelle selon l'appareil et le nombre de pôles. Un disjoncteur 1P+N ou 2P fait 2 modules en gamme standard ;
+ *   gamme compacte choisie sur le tableau : 1P+N et bipolaire sur 1 module, tétrapolaire sur 2. Un appareil d'une
+ *   autre largeur se précise sur lui (`modules`).
  */
 import { RCD_HIGH_SENSITIVITY } from '../regulations/be/values';
 import type { BoardLayout, ElNode } from '../model/types';
@@ -98,7 +99,9 @@ export function moduleWidth(n: ElNode, board?: ElNode): number {
     case 'fuse':
       return Math.max(1, p);
     default: // disjoncteur
-      if (poles === '1P+N' || poles === '1P') return 1;
+      if (poles === '1P') return 1;
+      // 1P+N : 2 modules en gamme standard (phase et neutre coupés côte à côte), 1 en gamme compacte
+      if (poles === '1P+N') return compact ? 1 : 2;
       return compact ? (p >= 3 ? 2 : 1) : p;
   }
 }

@@ -133,7 +133,8 @@ describe('unifilaire et tableau : sélection multiple', () => {
     fire(svg, 'pointerup', svg, { x: rx + 5, y: ry });
     const slots = useStore.getState().project.boards?.[enc.board.id]?.slots ?? {};
     expect(slots[ids[0]]).toEqual({ row: 1, col: 0 });
-    expect(slots[ids[2]]).toEqual({ row: 1, col: 1 });
+    // Juste après le premier (disjoncteur 1P+N de 2 modules en gamme standard)
+    expect(slots[ids[2]]).toEqual({ row: 1, col: 2 });
     expect(slots[ids[1]]).toBeUndefined();
   });
 });

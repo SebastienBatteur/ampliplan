@@ -41,7 +41,7 @@ describe('disposition d’après la photo (sans IA)', () => {
   it('pose les différentiels à leur place et les disjoncteurs d’un module dans l’ordre', () => {
     const rcd300 = createNode('protection', { device: 'rcd', poles: '4P', residualCurrent: 300 });
     const rcd30 = [1, 2, 3].map(() => createNode('protection', { device: 'rcd', poles: '2P', residualCurrent: 30 }));
-    const mcbs = Array.from({ length: 18 }, () => createNode('protection', { device: 'mcb', poles: '1P+N' }));
+    const mcbs = Array.from({ length: 18 }, () => createNode('protection', { device: 'mcb', poles: '1P+N', modules: 1 }));
     const r = layoutFromPhotoRows([rcd300, rcd30[0], ...mcbs.slice(0, 6), rcd30[1], ...mcbs.slice(6), rcd30[2]], rows);
     // Différentiels 2P : les 3 premiers emplacements de 2 modules de la rangée 2
     expect(rcd30.map((d) => r.slots[d.id])).toEqual([
@@ -65,7 +65,7 @@ describe('disposition d’après la photo (sans IA)', () => {
   });
 
   it('garde les places déjà justes ; un module domotique coché par erreur ne décale pas les disjoncteurs', () => {
-    const mcbs = Array.from({ length: 18 }, () => createNode('protection', { device: 'mcb', poles: '1P+N' }));
+    const mcbs = Array.from({ length: 18 }, () => createNode('protection', { device: 'mcb', poles: '1P+N', modules: 1 }));
     const rgb = createNode('domotic', { name: 'Contrôleur RGBCW', inBoard: true });
     // Arbre : le contrôleur suit le 7e disjoncteur (comme G6 sous G)
     const tree = [...mcbs.slice(0, 7), rgb, ...mcbs.slice(7)];

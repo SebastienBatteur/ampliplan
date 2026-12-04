@@ -9,7 +9,8 @@ function tree() {
     return x;
   };
   const sub = n('board', [n('protection', [n('cable', [n('socket')])], { device: 'mcb', poles: '1P+N' })], { name: 'Garage' });
-  const c1 = n('protection', [n('cable', [n('socket')])], { device: 'mcb', poles: '1P+N' });
+  // Disjoncteur 1P+N d'un module (largeur précisée sur l'appareil)
+  const c1 = n('protection', [n('cable', [n('socket')])], { device: 'mcb', poles: '1P+N', modules: 1 });
   const c2 = n('protection', [n('cable', [n('light')])], { device: 'mcb', poles: '2P' });
   const c3 = n('protection', [n('cable', [sub])], { device: 'mcb', poles: '1P+N', modules: 2 });
   const group = n('board', [c1, c2]);
@@ -40,7 +41,8 @@ describe('tableaux', () => {
     const board = createNode('board', { compactDevices: true });
     const mcb = (poles: string) => createNode('protection', { device: 'mcb', poles });
     expect(['1P+N', '2P', '3P', '4P'].map((p) => moduleWidth(mcb(p), board))).toEqual([1, 1, 2, 2]);
-    expect(['1P+N', '2P', '3P', '4P'].map((p) => moduleWidth(mcb(p)))).toEqual([1, 2, 3, 4]);
+    expect(['1P+N', '2P', '3P', '4P'].map((p) => moduleWidth(mcb(p)))).toEqual([2, 2, 3, 4]);
+    expect(moduleWidth(mcb('1P'))).toBe(1);
     expect(moduleWidth(createNode('protection', { device: 'rcd', poles: '2P' }), board)).toBe(2);
     expect(moduleWidth(createNode('protection', { device: 'rcd', poles: '4P' }), board)).toBe(4);
     // Largeur saisie sur l'appareil : toujours prioritaire

@@ -20,9 +20,9 @@ const seen = (startModule: number, widthModules: number, kind: PhotoDeviceT['kin
 
 describe("disposition d'après la lecture de l'IA", () => {
   const rcd = dev({ device: 'rcd', poles: '2P', residualCurrent: 30, ratedCurrent: 40 });
-  const a = dev({ device: 'mcb', poles: '1P+N', ratedCurrent: 16, curve: 'B' });
-  const b = dev({ device: 'mcb', poles: '1P+N', ratedCurrent: 20, curve: 'B' });
-  const c = dev({ device: 'mcb', poles: '1P+N', ratedCurrent: 10, curve: 'B' });
+  const a = dev({ device: 'mcb', poles: '1P+N', modules: 1, ratedCurrent: 16, curve: 'B' });
+  const b = dev({ device: 'mcb', poles: '1P+N', modules: 1, ratedCurrent: 20, curve: 'B' });
+  const c = dev({ device: 'mcb', poles: '1P+N', modules: 1, ratedCurrent: 10, curve: 'B' });
   const labels = new Map([
     [a.id, 'A Prises cuisine'],
     [b.id, 'B Four'],

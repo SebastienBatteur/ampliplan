@@ -8,7 +8,8 @@ const n = (kind: ElNode['kind'], kids: ElNode[] = [], props = {}) => {
   x.children = kids;
   return x;
 };
-const mcb = (poles = '1P+N') => n('protection', [n('cable', [n('socket')])], { device: 'mcb', poles });
+// Disjoncteurs 1P+N d'un module (largeur précisée sur l'appareil)
+const mcb = (poles = '1P+N') => n('protection', [n('cable', [n('socket')])], { device: 'mcb', poles, ...(poles === '1P+N' ? { modules: 1 } : {}) });
 
 function tree(opts: { rcd3?: boolean } = {}) {
   const g1 = [mcb(), mcb(), mcb()];
