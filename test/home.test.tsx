@@ -85,6 +85,8 @@ describe('assistant de nouveau projet', () => {
     const inputs = () => [...host!.querySelectorAll<HTMLInputElement>('input:not([type=checkbox])')];
     act(() => setv(inputs()[0], 'Maison Test'));
     click('Suivant');
+    // Documents : aucun fichier joint
+    click('Suivant');
     act(() => {
       setv(inputs()[0], 'Jean Dupont');
       setv(inputs()[3], '7500');
@@ -95,8 +97,6 @@ describe('assistant de nouveau projet', () => {
       setv(inputs()[0], 'Élec SRL');
       setv(inputs()[1], 'Installateur électricien');
     });
-    click('Suivant');
-    // Documents : aucun fichier joint
     click('Suivant');
     act(() => setv(host!.querySelector('select')!, '3N x 400V ~ 50Hz'));
     click('Créer le projet');

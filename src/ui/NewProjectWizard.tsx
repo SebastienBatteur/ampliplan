@@ -11,8 +11,9 @@ import { attachDocs, DocumentDrop, releaseThumbs, type PendingDoc } from './Docu
 const SUPPLIES = ['2 x 230V ~ 50Hz', '3 x 230V ~ 50Hz', '3N x 400V ~ 50Hz'];
 
 /**
- * Assistant de nouveau projet, en 5 étapes courtes : type d'installation, lieu et client, responsable des travaux,
- * documents (plan, photos du tableau et du compteur, ancien schéma), alimentation. Tout est facultatif et modifiable
+ * Assistant de nouveau projet, en 5 étapes courtes : type d'installation, documents (plan, photos du tableau et du
+ * compteur, ancien schéma), lieu et client, responsable des travaux, alimentation. Les documents viennent d'abord : le
+ * réseau lu sur la photo du compteur pré-remplit l'étape Alimentation (à confirmer). Tout est facultatif et modifiable
  * ensuite (onglet Projet) ; ce qui est saisi remplit les mentions obligatoires du dossier (RGIE 3.1.2.1). Les
  * coordonnées de l'installateur sont reprises d'un projet à l'autre, sur cet appareil seulement.
  *
@@ -59,7 +60,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
     setSupply((prev) => (chosen ? s : (prev ?? s)));
   };
 
-  const STEPS = ['kind', 'site', 'installer', 'documents', 'supply'] as const;
+  const STEPS = ['kind', 'documents', 'site', 'installer', 'supply'] as const;
   const last = step === STEPS.length - 1;
 
   const create = async () => {
@@ -144,7 +145,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
           </div>
         )}
 
-        {step === 1 && (
+        {step === 2 && (
           <div className="wizard-body">
             <p className="muted small">{t('wizard.siteHelp')}</p>
             {field(t('wizard.client'), client, setClient, { autoComplete: 'name' })}
@@ -155,7 +156,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
           </div>
         )}
 
-        {step === 2 && (
+        {step === 3 && (
           <div className="wizard-body">
             <p className="muted small">{t('wizard.installerHelp')}</p>
             {field(t('addr.name'), inst.name, (v) => setInst({ ...inst, name: v }), { autoComplete: 'organization' })}
@@ -168,7 +169,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
           </div>
         )}
 
-        {step === 3 && (
+        {step === 1 && (
           <div className="wizard-body">
             <p className="muted small">{t('wizard.documentsHelp')}</p>
             <DocumentDrop items={docs} onChange={setDocs} onSupply={onSupply} />

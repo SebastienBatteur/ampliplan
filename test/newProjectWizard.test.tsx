@@ -97,7 +97,7 @@ describe('Nouveau relevé : prise de terre', () => {
 describe('Nouveau projet : documents', () => {
   it('fichier déposé, type choisi, gardé avec le dossier', async () => {
     const { p, note } = await createWith('existing', (el) => {
-      next(el, 3);
+      next(el, 1);
       const input = el.querySelector('input[type=file]') as HTMLInputElement;
       const file = new File(['%PDF-1.4'], 'ancien.pdf', { type: 'application/pdf' });
       Object.defineProperty(input, 'files', { value: [file], configurable: true });
@@ -106,7 +106,7 @@ describe('Nouveau projet : documents', () => {
       // Un PDF est proposé comme plan ; l'utilisateur dit que c'est l'ancien schéma
       expect(type.value).toBe('plan');
       choose(type, 'oldSchema');
-      next(el, 1);
+      next(el, 3);
     });
     expect(p.evidence?.sources).toEqual([expect.objectContaining({ kind: 'oldSchema', label: 'ancien.pdf', sha256: 'c'.repeat(64) })]);
     expect(note).toContain('1 document(s) gardé(s)');
@@ -123,13 +123,13 @@ describe('Nouveau projet : lectures en cours', () => {
   it('photo du compteur retirée pendant sa lecture : le réseau lu est ignoré', async () => {
     let created: Project | undefined;
     const el = mount('existing', (p) => (created = p));
-    next(el, 3);
+    next(el, 1);
     drop(el, new File(['x'], 'compteur.jpg', { type: 'image/jpeg' }));
     await act(async () => undefined);
     expect(meterDone).toBeDefined();
     act(() => (el.querySelector('button[aria-label="Retirer compteur.jpg"]') as HTMLButtonElement).click());
     await act(async () => meterDone!('3N x 400V ~ 50Hz'));
-    next(el, 1);
+    next(el, 3);
     await act(async () => button(el, 'Créer le projet').click());
     expect(created!.meta.supply).toBe('');
   });
@@ -137,11 +137,13 @@ describe('Nouveau projet : lectures en cours', () => {
   it('photo du compteur gardée : le réseau lu est proposé', async () => {
     let created: Project | undefined;
     const el = mount('existing', (p) => (created = p));
-    next(el, 3);
+    next(el, 1);
     drop(el, new File(['x'], 'compteur.jpg', { type: 'image/jpeg' }));
     await act(async () => undefined);
     await act(async () => meterDone!('3N x 400V ~ 50Hz'));
-    next(el, 1);
+    next(el, 3);
+    // Étape Alimentation pré-remplie, modifiable
+    expect((el.querySelector('select') as HTMLSelectElement).value).toBe('3N x 400V ~ 50Hz');
     await act(async () => button(el, 'Créer le projet').click());
     expect(created!.meta.supply).toBe('3N x 400V ~ 50Hz');
   });
@@ -149,10 +151,10 @@ describe('Nouveau projet : lectures en cours', () => {
   it('assistant fermé pendant la lecture des fichiers : aucun projet créé', async () => {
     const onCreate = vi.fn();
     const el = mount('existing', onCreate);
-    next(el, 3);
+    next(el, 1);
     drop(el, new File(['%PDF-1.4'], 'ancien.pdf', { type: 'application/pdf' }));
     choose(el.querySelector('select[aria-label="Type du fichier ancien.pdf"]') as HTMLSelectElement, 'oldSchema');
-    next(el, 1);
+    next(el, 3);
     act(() => button(el, 'Créer le projet').click());
     act(() => root!.unmount());
     root = null;
