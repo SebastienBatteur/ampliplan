@@ -1413,7 +1413,6 @@ export function PlanView() {
             width={Math.abs(frame.b.x - frame.a.x)}
             height={Math.abs(frame.b.y - frame.a.y)}
             className="sel-frame"
-            style={{ strokeWidth: tol() * 0.15 }}
           />
         )}
         {snapped && <circle cx={snapped.x} cy={snapped.y} r={tol() * 0.5} className="snap" />}
