@@ -16,7 +16,9 @@ export function AddMenu({ node, at, onClose }: { node: ElNode; at: { x: number; 
   const t = useStore((s) => s.t);
   const addChild = useStore((s) => s.addChild);
   const ref = useRef<HTMLDivElement>(null);
-  const kinds = [...ALLOWED_CHILDREN[node.kind]].sort((a, b) => {
+  // Sous une protection : aussi les éléments de ligne, posés sur le câble du circuit (créé au besoin, voir addChild)
+  const allowed = node.kind === 'protection' ? [...new Set([...ALLOWED_CHILDREN.protection, ...ALLOWED_CHILDREN.cable])] : ALLOWED_CHILDREN[node.kind];
+  const kinds = [...allowed].sort((a, b) => {
     const ia = COMMON.indexOf(a);
     const ib = COMMON.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);

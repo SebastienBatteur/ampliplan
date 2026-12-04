@@ -2,6 +2,15 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Sélection multiple : propriétés communes ; ajout sur la ligne d'un disjoncteur (2026-12-04)
+
+- Plusieurs éléments sélectionnés (unifilaire, tableau, plan) : le panneau des propriétés montre leurs propriétés
+  communes. Valeur identique partout : elle est affichée ; sinon le champ est vide (« Valeurs différentes ») et
+  l'info-bulle donne chaque valeur avec le nombre d'éléments qui l'ont. Une modification s'applique à tous, en une étape
+  d'annulation. La lettre imposée et le code EAN restent propres à chaque élément.
+- « Ajouter » sur un disjoncteur propose aussi les éléments de ligne (prise, point lumineux, interrupteur, appareil…) :
+  ils vont sur le câble du circuit, créé s'il n'y en a pas encore.
+
 ### Changement de réseau, phases, réserve sur les 30 mA (2026-12-04)
 
 - Changer le réseau d'alimentation (onglet Projet, ou arrivée de ligne dans l'unifilaire) ouvre une fenêtre qui propose
