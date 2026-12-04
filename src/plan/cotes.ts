@@ -263,3 +263,113 @@ export function joinEnds(walls: Wall[], others: Wall[] = [], near = 300): Wall[]
     return { ...w, a: snap(w.a), b: snap(w.b) };
   });
 }
+
+/** Segment lu sur le plan (mm de la page, approximatif). */
+export interface SegHint {
+  a: Pt;
+  b: Pt;
+}
+export type FacadeOpeningKind = 'window' | 'door' | 'frenchDoor' | 'slidingDoor' | 'garageDoor';
+export interface OpeningHint extends SegHint {
+  kind: FacadeOpeningKind;
+}
+/** Ce que l'IA a lu sur le plan : cotes, murs intérieurs, ouvertures des façades. Vide sans IA. */
+export interface PlanHints {
+  cotes: CoteRead[];
+  walls: SegHint[];
+  /** Portes intérieures. */
+  doors: SegHint[];
+  openings: OpeningHint[];
+}
+
+const segAxis = (s: SegHint) => {
+  const horiz = Math.abs(s.b.x - s.a.x) >= Math.abs(s.b.y - s.a.y);
+  return {
+    horiz,
+    c: horiz ? (s.a.y + s.b.y) / 2 : (s.a.x + s.b.x) / 2,
+    lo: Math.min(horiz ? s.a.x : s.a.y, horiz ? s.b.x : s.b.y),
+    hi: Math.max(horiz ? s.a.x : s.a.y, horiz ? s.b.x : s.b.y),
+  };
+};
+
+/**
+ * Un mur par mur lu par l'IA. Les traits vus sur l'image qui lui correspondent (même sens, à 50 cm près, sur la moitié
+ * de leur longueur) donnent sa position exacte (le plus long) ; ses morceaux sont réunis (les vides entre eux ne sont
+ * pas des portes : l'IA donne les portes à part). Sans trait correspondant, il est posé à la place lue par l'IA. Les
+ * autres traits (meubles, sanitaires, placards, textes) sont écartés.
+ */
+export function matchAiWalls(cands: Wall[], ai: SegHint[], tInt = DEFAULT_INT): Wall[] {
+  const out: Wall[] = [];
+  const q = (v: number) => Math.round(v / 10) * 10;
+  for (const s of ai.map(segAxis).filter((x) => x.hi - x.lo >= 400)) {
+    const pieces = cands.filter((w) => {
+      if (isHoriz(w) !== s.horiz || Math.abs(axisOf(w) - s.c) > 500) return false;
+      const [w0, w1] = spanOf(w);
+      return Math.min(w1, s.hi + 300) - Math.max(w0, s.lo - 300) >= 0.5 * Math.max(1, w1 - w0);
+    });
+    const longest = [...pieces].sort((p, o) => spanOf(o)[1] - spanOf(o)[0] - (spanOf(p)[1] - spanOf(p)[0]))[0];
+    const c = q(longest ? axisOf(longest) : s.c);
+    // Les traits vus prolongent le mur lu de 30 cm au plus (un trait voisin, plan de travail ou meuble, ne l'allonge pas)
+    const lo = q(pieces.length ? Math.min(s.lo, Math.max(s.lo - 300, Math.min(...pieces.map((w) => spanOf(w)[0])))) : s.lo);
+    const hi = q(pieces.length ? Math.max(s.hi, Math.min(s.hi + 300, Math.max(...pieces.map((w) => spanOf(w)[1])))) : s.hi);
+    const t = longest && longest.thickness <= 300 ? longest.thickness : tInt;
+    // Deux murs de l'IA pour le même trait : un seul
+    if (out.some((w) => isHoriz(w) === s.horiz && Math.abs(axisOf(w) - c) < 150 && Math.min(spanOf(w)[1], hi) - Math.max(spanOf(w)[0], lo) > 0.5 * (hi - lo))) continue;
+    out.push(s.horiz ? { a: { x: lo, y: c }, b: { x: hi, y: c }, thickness: t } : { a: { x: c, y: lo }, b: { x: c, y: hi }, thickness: t });
+  }
+  return out;
+}
+
+/** Portes intérieures lues par l'IA, posées sur le mur le plus proche (même sens, à 50 cm près, dans sa longueur). */
+export function aiDoors(walls: Wall[], doors: SegHint[]): { a: Pt; b: Pt; width: number }[] {
+  const out: { a: Pt; b: Pt; width: number }[] = [];
+  for (const s of doors.map(segAxis)) {
+    const len = s.hi - s.lo;
+    if (len < 500 || len > 2000) continue;
+    const w = walls
+      .filter((x) => isHoriz(x) === s.horiz && Math.abs(axisOf(x) - s.c) <= 500 && s.lo + len / 2 > spanOf(x)[0] && s.lo + len / 2 < spanOf(x)[1])
+      .sort((p, o) => Math.abs(axisOf(p) - s.c) - Math.abs(axisOf(o) - s.c))[0];
+    if (!w) continue;
+    const [w0, w1] = spanOf(w);
+    const lo = Math.round(Math.max(w0, s.lo) / 10) * 10;
+    const hi = Math.round(Math.min(w1, s.hi) / 10) * 10;
+    const c = axisOf(w);
+    out.push({ a: s.horiz ? { x: lo, y: c } : { x: c, y: lo }, b: s.horiz ? { x: hi, y: c } : { x: c, y: hi }, width: w.thickness });
+  }
+  return out;
+}
+
+/**
+ * Ouvertures d'une façade : parties claires vues sur l'image (lo..hi le long de la façade, mm) et ouvertures lues par
+ * l'IA sur cette façade. Deux parties séparées par un montant de moins de `mullion` mm forment une seule ouverture ;
+ * une ouverture de l'IA donne son type aux parties qu'elle recouvre (réunies), ou est ajoutée à sa place lue si l'image
+ * n'y montre rien. Le reste : fenêtres.
+ */
+export function facadeOpenings(gaps: [number, number][], ai: { kind: FacadeOpeningKind; lo: number; hi: number }[], mullion = 150): { kind: FacadeOpeningKind; lo: number; hi: number }[] {
+  const merged: [number, number][] = [];
+  for (const [a, b] of [...gaps].sort((p, q) => p[0] - q[0])) {
+    const last = merged[merged.length - 1];
+    if (last && a - last[1] <= mullion) last[1] = Math.max(last[1], b);
+    else merged.push([a, b]);
+  }
+  const used = new Set<number>();
+  const out: { kind: FacadeOpeningKind; lo: number; hi: number }[] = [];
+  for (const o of [...ai].sort((p, q) => p.lo - q.lo)) {
+    const hit = merged.map((g, i) => ({ g, i })).filter(({ g, i }) => !used.has(i) && Math.min(g[1], o.hi + 300) - Math.max(g[0], o.lo - 300) > 0);
+    hit.forEach(({ i }) => used.add(i));
+    if (hit.length) out.push({ kind: o.kind, lo: Math.min(...hit.map(({ g }) => g[0])), hi: Math.max(...hit.map(({ g }) => g[1])) });
+    else out.push({ kind: o.kind, lo: Math.round(o.lo / 10) * 10, hi: Math.round(o.hi / 10) * 10 });
+  }
+  merged.forEach((g, i) => {
+    if (!used.has(i)) out.push({ kind: 'window', lo: g[0], hi: g[1] });
+  });
+  return out.sort((p, q) => p.lo - q.lo);
+}
+
+/** Ouvertures de l'IA rattachées à une façade : même sens, à 80 cm de sa face, dans sa longueur. */
+export function openingsOnSide(ai: OpeningHint[], e: OutlineEdge): { kind: FacadeOpeningKind; lo: number; hi: number }[] {
+  return ai
+    .map((o) => ({ o, s: segAxis(o) }))
+    .filter(({ s }) => s.horiz === e.horiz && Math.abs(s.c - e.c) <= 800 && Math.min(s.hi, e.to) - Math.max(s.lo, e.from) > 0)
+    .map(({ o, s }) => ({ kind: o.kind, lo: Math.max(s.lo, e.from), hi: Math.min(s.hi, e.to) }));
+}

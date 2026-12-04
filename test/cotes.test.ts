@@ -122,10 +122,12 @@ describe('tracé avec cotes lues', () => {
     expect(at(without, 2000)).toHaveLength(1);
     expect(without.cotes).toBeUndefined();
 
-    const withCotes = traceWalls(src, bg, [
-      { text: '400', a: { x: 300, y: 6000 }, b: { x: 4250, y: 6000 } },
-      { text: '530', a: { x: 4450, y: 6000 }, b: { x: 9700, y: 6000 } },
-    ]);
+    const withCotes = traceWalls(src, bg, {
+      cotes: [
+        { text: '400', a: { x: 300, y: 6000 }, b: { x: 4250, y: 6000 } },
+        { text: '530', a: { x: 4450, y: 6000 }, b: { x: 9700, y: 6000 } },
+      ],
+    });
     expect(at(withCotes, 2000)).toHaveLength(0);
     expect(at(withCotes, 4350)).toEqual([expect.objectContaining({ thickness: 100 })]);
     expect(at(withCotes, 4350)[0].a.x).toBe(4350);

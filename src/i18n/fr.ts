@@ -220,6 +220,7 @@ export const fr = {
   'plan.traceCotes': "{n} cote(s) lue(s) par l'IA ont placé les cloisons. Épaisseurs tirées des cotes : murs extérieurs {e} cm, cloisons {i} cm. Les traits sans cote qui ne touchent aucun mur (meubles) sont écartés.",
   'plan.traceCotesDefault': "{n} cote(s) lue(s) par l'IA ont placé les cloisons. Les cotes ne suffisent pas pour les épaisseurs : valeurs habituelles retenues, à vérifier (murs extérieurs {e} cm, cloisons {i} cm).",
   'plan.traceCotesNone': "L'IA n'a trouvé aucune cote utilisable entre deux murs : murs tracés d'après l'image seule.",
+  'plan.traceAiWalls': "L'IA a reconnu {n} mur(s) intérieur(s) : seuls les traits de l'image qui y correspondent sont gardés (meubles, sanitaires et placards écartés), les murs qu'elle voit en plus sont ajoutés, à vérifier.",
   'app.updateReady': "Nouvelle version de Voltaplan disponible.",
   'app.reload': "Recharger",
   'app.updateLater': "Plus tard",

@@ -88,32 +88,54 @@ export function readPlanAi(config: ProviderConfig, imageDataUrl: string, lang: s
   return readImageStructured(config, { imageDataUrl, prompt: planPrompt(lang, knownRooms), schema: PlanAiReading, name: 'plan_reading', maxTokens: 4000 });
 }
 
-/** Cotes d'un plan : valeur telle qu'écrite et extrémités de la ligne de cote (fractions de l'image). */
-export const CotesAiReading = z.object({
-  cotes: z.array(
+/** Segment sur l'image : extrémités en fractions de la taille de l'image. */
+const SEG = {
+  x1: z.number().describe('0 = bord gauche, 1 = bord droit'),
+  y1: z.number().describe('0 = haut, 1 = bas'),
+  x2: z.number(),
+  y2: z.number(),
+};
+
+/** Ouvertures des façades reconnues par l'IA (types du plan de Voltaplan). */
+export const FACADE_OPENINGS = ['window', 'door', 'frenchDoor', 'slidingDoor', 'garageDoor'] as const;
+
+/**
+ * Lecture du plan pour « Tracer les murs » : cotes (valeur telle qu'écrite, extrémités de la ligne de cote), murs
+ * intérieurs (axe) et ouvertures des façades avec leur type.
+ */
+export const PlanShapeAiReading = z.object({
+  cotes: z.array(z.object({ value: z.string().describe('Valeur telle qu’écrite, sans unité ajoutée (ex. « 357 », « 3,57 »)'), ...SEG })),
+  walls: z.array(z.object(SEG)).describe('Murs intérieurs et cloisons entre pièces, par leur axe'),
+  doors: z.array(z.object(SEG)).describe('Portes intérieures, par la largeur de leur baie le long du mur'),
+  openings: z.array(
     z.object({
-      value: z.string().describe('Valeur telle qu’écrite, sans unité ajoutée (ex. « 357 », « 3,57 »)'),
-      x1: z.number().describe('Début de la ligne de cote : 0 = bord gauche, 1 = bord droit'),
-      y1: z.number().describe('0 = haut, 1 = bas'),
-      x2: z.number(),
-      y2: z.number(),
+      kind: z
+        .enum(FACADE_OPENINGS)
+        .describe('window = fenêtre, door = porte, frenchDoor = porte-fenêtre, slidingDoor = baie coulissante, garageDoor = porte de garage'),
+      ...SEG,
     }),
   ),
   problem: PROBLEM,
 });
-export type CotesAiReadingT = z.infer<typeof CotesAiReading>;
+export type PlanShapeAiReadingT = z.infer<typeof PlanShapeAiReading>;
 
-export function cotesPrompt(): string {
+export function planShapePrompt(): string {
   return (
-    'Architectural floor plan (Belgium), possibly hand-drawn, scanned or photographed. ' +
-    'List every DIMENSION (cote) written on the plan, inside and outside the building: the number as written, and the two ends ' +
-    'of its dimension line, where the extension lines or tick marks are (the two points whose distance the number gives). ' +
-    'Positions are fractions of the image size (x from the left edge, y from the top edge); be as precise as you can. ' +
-    'Only horizontal and vertical dimensions. Do not list heights (e.g. "h=1,40"), room areas, sections (A, B) or texts. ' +
+    'Architectural floor plan (Belgium), possibly hand-drawn, scanned or photographed. Positions are fractions of the image ' +
+    'size (x from the left edge, y from the top edge); be as precise as you can. ' +
+    '1) "cotes": every horizontal or vertical DIMENSION written on the plan, inside and outside the building: the number as ' +
+    'written, and the two ends of its dimension line, where the extension lines or tick marks are. Not heights (e.g. "h=1,40"), ' +
+    'areas, section marks (A, B) or texts. ' +
+    '2) "walls": every INTERIOR wall or partition between two rooms (or between a room and a hall), as a straight segment along ' +
+    'its centre line, from end to end, including the part where a door is. Not the exterior walls. Not furniture or fixtures ' +
+    '(bed, wardrobe, cupboard, kitchen worktop, bath, shower, sink, WC), not dimension lines, stairs or dashed lines. ' +
+    '3) "doors": every INTERIOR door, as the segment of its opening along the wall it is in (the gap, not the swing arc). ' +
+    '4) "openings": every opening in the EXTERIOR walls with its type (window, door, French window to the garden, sliding ' +
+    'door, garage door), as the segment it occupies along the wall. A window split by a mullion is ONE opening. ' +
     'If the photo quality prevents reading, set "problem".'
   );
 }
 
-export function readCotesAi(config: ProviderConfig, imageDataUrl: string): Promise<CotesAiReadingT> {
-  return readImageStructured(config, { imageDataUrl, prompt: cotesPrompt(), schema: CotesAiReading, name: 'plan_dimensions', maxTokens: 6000 });
+export function readPlanShapeAi(config: ProviderConfig, imageDataUrl: string): Promise<PlanShapeAiReadingT> {
+  return readImageStructured(config, { imageDataUrl, prompt: planShapePrompt(), schema: PlanShapeAiReading, name: 'plan_shape', maxTokens: 10000 });
 }

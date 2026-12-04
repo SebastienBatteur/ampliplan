@@ -2,10 +2,10 @@
  * Liaison navigateur de src/plan/trace.ts : lecture de l'image de fond, redressement, détection des murs,
  * et conversion pixels ↔ millimètres du plan (position, taille et rotation de l'image sur la page).
  */
-import { attachedOnly, cotesInMm, fitCotes, joinEnds, type CoteFit, type CoteRead } from './cotes';
+import { aiDoors, attachedOnly, cotesInMm, facadeOpenings, fitCotes, joinEnds, matchAiWalls, openingsOnSide, type CoteFit, type PlanHints } from './cotes';
 import type { PlanPage, Pt } from '../model/types';
 import { I18nError } from '../i18n/error';
-import { applyH, bandGaps, clipToPolygon, darkMask, density, doorsFromGaps, extractWalls, homography, insetOutline, opening, outlineEdges, outlineQuad, quadSize, rectify, rectifyMargins, squareOutline, toGray, type RGBA } from './trace';
+import { applyH, bandGaps, clipToPolygon, darkMask, density, doorsFromGaps, extractWalls, homography, insetOutline, linePairs, opening, outlineEdges, outlineQuad, quadSize, rectify, rectifyMargins, squareOutline, thinLines, toGray, wallLikeShare, type RGBA, type WallPx } from './trace';
 
 type Bg = PlanPage['images'][number];
 
@@ -121,23 +121,50 @@ export interface TraceResult {
   walls: PlanPage['walls'];
   openings: PlanPage['openings'];
   cotes?: { used: number; tExt: number; tInt: number; fromCotes: boolean };
+  /** Murs intérieurs lus par l'IA ayant servi (tri des traits vus sur l'image). */
+  aiWalls?: number;
 }
 
-export async function tracePlan(bg: Bg, cotes?: CoteRead[]): Promise<TraceResult> {
-  return traceWalls(await loadRGBA(bg.href), bg, cotes);
+export async function tracePlan(bg: Bg, hints?: PlanHints): Promise<TraceResult> {
+  return traceWalls(await loadRGBA(bg.href), bg, hints);
 }
 
 /** Détection des murs sur l'image du fond déjà chargée (pixels) ; voir `tracePlan`. */
-export function traceWalls(src: RGBA, bg: Bg, reads?: CoteRead[]): TraceResult {
+export function traceWalls(src: RGBA, bg: Bg, hints?: Partial<PlanHints>): TraceResult {
   const pxPerMm = src.w / bg.w;
   const px = (mm: number) => Math.max(1, Math.round(mm * pxPerMm));
   const gray = toGray(src);
-  const mask = wallMask(gray, px);
+  // Murs intérieurs lus par l'IA : on cherche large sur l'image (cloisons fines) et l'IA fait le tri ; sans elle, on ne
+  // garde que les traits nettement épais (moins de cloisons trouvées, mais pas de meubles).
+  const aiWalls = (hints?.walls?.length ?? 0) >= 2 ? hints!.walls! : null;
+  const { raw, mask } = wallMask(gray, px, aiWalls ? 20 : 40);
   const q = (v: number) => Math.round(v / 10) * 10;
   const outline = facadeOutline(bg);
-  // Masque limité à l'intérieur du contour (avec 2 px de marge)
-  if (outline) clipToPolygon(mask, src.w, src.h, insetOutline(outline.map((p) => pageToPx(bg, p, src.w, src.h)), -2));
-  let walls = extractWalls(mask, src.w, src.h, px(500), px(600))
+  // Masques limités à l'intérieur du contour (avec 2 px de marge)
+  if (outline) {
+    const poly = insetOutline(outline.map((p) => pageToPx(bg, p, src.w, src.h)), -2);
+    clipToPolygon(mask, src.w, src.h, poly);
+    clipToPolygon(raw, src.w, src.h, poly);
+  }
+  // Murs pleins ou hachurés (densité de trait), sauf les traits seuls épais (lit, placard, plan de travail)
+  const dense = extractWalls(mask, src.w, src.h, px(500), px(600)).filter(
+    (w) => wallLikeShare(raw, src.w, src.h, w, px(60), Math.max(px(60), Math.round(w.thickness / 2)) + 2, !aiWalls) >= 0.5,
+  );
+  // Cloisons en double trait (deux traits fins parallèles distants de 6 à 22 cm), si pas déjà trouvées
+  const sameWall = (p: WallPx, o: WallPx) => {
+    const hp = Math.abs(p.b.y - p.a.y) < Math.abs(p.b.x - p.a.x);
+    const ho = Math.abs(o.b.y - o.a.y) < Math.abs(o.b.x - o.a.x);
+    if (hp !== ho) return false;
+    const cp = hp ? p.a.y : p.a.x;
+    const co = ho ? o.a.y : o.a.x;
+    const [p0, p1] = [Math.min(hp ? p.a.x : p.a.y, hp ? p.b.x : p.b.y), Math.max(hp ? p.a.x : p.a.y, hp ? p.b.x : p.b.y)];
+    const [o0, o1] = [Math.min(ho ? o.a.x : o.a.y, ho ? o.b.x : o.b.y), Math.max(ho ? o.a.x : o.a.y, ho ? o.b.x : o.b.y)];
+    return Math.abs(cp - co) < px(150) && Math.min(p1, o1) - Math.max(p0, o0) > 0.5 * Math.min(p1 - p0, o1 - o0);
+  };
+  const doubles: WallPx[] = [];
+  for (const d of linePairs(thinLines(raw, src.w, src.h, px(600), 2, Math.max(2, px(30))), px(60), px(220), px(600)))
+    if (!dense.some((w) => sameWall(d, w)) && !doubles.some((w) => sameWall(d, w))) doubles.push(d);
+  let walls = [...dense, ...doubles]
     .map((w) => {
       const a = pxToPage(bg, w.a, src.w, src.h);
       const b = pxToPage(bg, w.b, src.w, src.h);
@@ -160,9 +187,11 @@ export function traceWalls(src: RGBA, bg: Bg, reads?: CoteRead[]): TraceResult {
   // Épaisseur des façades : mesurée si possible (le remplissage gris des photos est souvent pâle, d'où le minimum de 25 cm).
   let t = Math.min(500, Math.max(250, pieces.length ? pieces[Math.floor(pieces.length / 2)] : 250));
   walls = walls.filter((w) => !facade(w));
+  // Murs de l'IA : traits vus confirmés (les autres, meubles et sanitaires, écartés), murs manquants ajoutés
+  if (aiWalls) walls = matchAiWalls(walls, aiWalls);
   // Cotes lues : épaisseurs et cloisons placées d'après leurs valeurs ; murs non cotés gardés s'ils touchent un mur
   let fit: CoteFit | null = null;
-  const inMm = reads ? cotesInMm(reads) : [];
+  const inMm = hints?.cotes?.length ? cotesInMm(hints.cotes) : [];
   if (inMm.length) {
     fit = fitCotes(outline, walls, inMm);
     if (!fit.used) fit = null;
@@ -171,11 +200,14 @@ export function traceWalls(src: RGBA, bg: Bg, reads?: CoteRead[]): TraceResult {
   const axis = insetOutline(outline, t / 2).map((p) => ({ x: q(p.x), y: q(p.y) }));
   const envelope = axis.map((a, i) => ({ a, b: axis[(i + 1) % axis.length], thickness: t }));
   if (fit) {
-    const kept = attachedOnly(fit.walls, fit.confirmed, envelope).filter((w) => w.thickness <= 300);
+    const confirmed = aiWalls ? new Set(fit.walls.map((_, i) => i)) : fit.confirmed;
+    const kept = attachedOnly(fit.walls, confirmed, envelope).filter((w) => w.thickness <= 300);
     walls = joinEnds(kept, envelope);
-  } else walls = interiorOnly(walls, envelope);
-  // Portes intérieures : cloisons interrompues de 60 à 130 cm (y compris face à une façade)
-  const found = doorsFromGaps([...envelope, ...walls]);
+  } else if (aiWalls) walls = joinEnds(walls.filter((w) => w.thickness <= 300), envelope);
+  else walls = interiorOnly(walls, envelope);
+  // Portes intérieures : lues par l'IA si elle a lu les murs ; sinon cloisons interrompues de 60 à 130 cm (y compris
+  // face à une façade)
+  const found = aiWalls ? { walls, doors: aiDoors(walls, hints?.doors ?? []) } : doorsFromGaps([...envelope, ...walls]);
   walls = found.walls.filter((w) => !envelope.some((e) => same(e, w)));
   // Les cloisons qui s'arrêtent à moins de 60 cm d'une façade la rejoignent (façade perpendiculaire qui passe là).
   const axes = outlineEdges(axis);
@@ -197,7 +229,8 @@ export function traceWalls(src: RGBA, bg: Bg, reads?: CoteRead[]): TraceResult {
   });
   const openings: PlanPage['openings'] = found.doors.map((d) => ({ kind: 'door', a: d.a, b: d.b, width: d.width, hinge: 'left' }));
 
-  // Fenêtres : parties claires dans l'épaisseur des façades (hors angles)
+  // Ouvertures des façades : parties claires dans l'épaisseur (hors angles), réunies de part et d'autre d'un montant ;
+  // type lu par l'IA (porte, porte-fenêtre, porte de garage…), fenêtre sinon
   const P = (x: number, y: number) => pageToPx(bg, { x, y }, src.w, src.h);
   for (const [i, e] of sides.entries()) {
     if (e.to - e.from <= 2 * t) continue;
@@ -207,18 +240,20 @@ export function traceWalls(src: RGBA, bg: Bg, reads?: CoteRead[]): TraceResult {
     const from = e.horiz ? P(e.from + t, c0) : P(c0, e.from + t);
     const to = e.horiz ? P(e.to - t, c1) : P(c1, e.to - t);
     const ax = axes[i].c;
-    for (const [g0, g1] of bandGaps(gray, { x0: from.x, y0: from.y, x1: to.x, y1: to.y }, e.horiz, px(400), px(4000))) {
-      const a = e.horiz ? pxToPage(bg, { x: g0, y: from.y }, src.w, src.h) : pxToPage(bg, { x: from.x, y: g0 }, src.w, src.h);
-      const b = e.horiz ? pxToPage(bg, { x: g1, y: from.y }, src.w, src.h) : pxToPage(bg, { x: from.x, y: g1 }, src.w, src.h);
-      openings.push(
-        e.horiz
-          ? { kind: 'window', a: { x: q(a.x), y: ax }, b: { x: q(b.x), y: ax }, width: t }
-          : { kind: 'window', a: { x: ax, y: q(a.y) }, b: { x: ax, y: q(b.y) }, width: t },
-      );
+    const along = (g: number) => {
+      const p = e.horiz ? pxToPage(bg, { x: g, y: from.y }, src.w, src.h) : pxToPage(bg, { x: from.x, y: g }, src.w, src.h);
+      return q(e.horiz ? p.x : p.y);
+    };
+    const gaps = bandGaps(gray, { x0: from.x, y0: from.y, x1: to.x, y1: to.y }, e.horiz, px(400), px(4000)).map(([g0, g1]) => [along(g0), along(g1)] as [number, number]);
+    const ai = openingsOnSide(hints?.openings ?? [], e).map((o) => ({ ...o, lo: Math.max(o.lo, e.from + t), hi: Math.min(o.hi, e.to - t) })).filter((o) => o.hi - o.lo >= 400);
+    for (const o of facadeOpenings(gaps, ai)) {
+      const a = e.horiz ? { x: o.lo, y: ax } : { x: ax, y: o.lo };
+      const b = e.horiz ? { x: o.hi, y: ax } : { x: ax, y: o.hi };
+      openings.push(o.kind === 'window' || o.kind === 'garageDoor' ? { kind: o.kind, a, b, width: t } : { kind: o.kind, a, b, width: t, hinge: 'left' });
     }
   }
   const cotes = fit ? { used: fit.used, tExt: fit.tExt, tInt: fit.tInt, fromCotes: fit.fromCotes } : undefined;
-  return { walls: [...envelope, ...walls], openings, cotes };
+  return { walls: [...envelope, ...walls], openings, cotes, aiWalls: aiWalls?.length };
 }
 
 /**
@@ -243,9 +278,10 @@ export function interiorOnly(walls: PlanPage['walls'], envelope: PlanPage['walls
  * Pixels de mur : zones foncées (seuil local) et denses sur 10 cm, ce qui garde les murs pleins comme les murs hachurés
  * (deux traits et des hachures) ; les traits isolés (cotes, textes, contours de meubles) sont retirés.
  */
-function wallMask(gray: ReturnType<typeof toGray>, px: (mm: number) => number): Uint8Array {
-  const dense = density(darkMask(gray, px(3000), 0.85), gray.w, gray.h, px(50), 0.4);
-  return opening(dense, gray.w, gray.h, px(40));
+function wallMask(gray: ReturnType<typeof toGray>, px: (mm: number) => number, open: number): { raw: Uint8Array; mask: Uint8Array } {
+  const raw = darkMask(gray, px(3000), 0.85);
+  const dense = density(raw, gray.w, gray.h, px(50), 0.4);
+  return { raw, mask: opening(dense, gray.w, gray.h, px(open)) };
 }
 
 const same = (p: PlanPage['walls'][number], q: PlanPage['walls'][number]) =>

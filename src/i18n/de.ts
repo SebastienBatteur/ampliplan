@@ -278,6 +278,7 @@ export const de: Partial<Dict> = {
   "plan.traceCotes": "{n} von der KI gelesene(s) Maß(e) haben die Innenwände platziert. Dicken aus den Maßen: Außenwände {e} cm, Innenwände {i} cm. Linien ohne Maß, die keine Wand berühren (Möbel), werden ausgelassen.",
   "plan.traceCotesDefault": "{n} von der KI gelesene(s) Maß(e) haben die Innenwände platziert. Die Maße reichen für die Dicken nicht aus: übliche Werte verwendet, bitte prüfen (Außenwände {e} cm, Innenwände {i} cm).",
   "plan.traceCotesNone": "Die KI hat kein verwendbares Maß zwischen zwei Wänden gefunden: Wände nur nach dem Bild gezeichnet.",
+  "plan.traceAiWalls": "Die KI hat {n} Innenwand (Innenwände) erkannt: Nur die passenden Linien des Bildes bleiben erhalten (Möbel, Sanitär und Schränke ausgelassen); zusätzlich erkannte Wände werden hinzugefügt, bitte prüfen.",
   "app.updateReady": "Neue Version von Voltaplan verfügbar.",
   "app.reload": "Neu laden",
   "app.updateLater": "Später",

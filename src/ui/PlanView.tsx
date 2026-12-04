@@ -875,10 +875,10 @@ export function PlanView() {
               if ((page.walls.length || page.openings.length) && !(await askConfirm(t('plan.traceReplace', { n: page.walls.length })))) return;
               setBusy(true);
               try {
-                // Cotes lues par l'IA (si activée et autorisée pour le plan) : position et épaisseur des murs
-                const { readCotes } = await import('../ocr/plan');
-                const read = await readCotes(bg);
-                const r = await tracePlan(bg, read.cotes);
+                // Lecture du plan par l'IA (si activée et autorisée pour le plan) : cotes, murs, ouvertures des façades
+                const { readPlanShape } = await import('../ocr/plan');
+                const read = await readPlanShape(bg);
+                const r = await tracePlan(bg, read.hints);
                 editPage((pg) => ({ ...pg, walls: r.walls, openings: r.openings }));
                 const cm = (mm: number) => String(Math.round(mm / 10));
                 void showMessage(
@@ -888,6 +888,7 @@ export function PlanView() {
                       d: r.openings.filter((o) => o.kind === 'door').length,
                       w: r.openings.filter((o) => o.kind === 'window').length,
                     }),
+                    r.aiWalls ? t('plan.traceAiWalls', { n: r.aiWalls }) : '',
                     r.cotes
                       ? t(r.cotes.fromCotes ? 'plan.traceCotes' : 'plan.traceCotesDefault', { n: r.cotes.used, e: cm(r.cotes.tExt), i: cm(r.cotes.tInt) })
                       : read.ai === 'used'

@@ -720,3 +720,122 @@ export function doorsFromGaps(walls: WallMm[], minGap = 600, maxGap = 1300): { w
   });
   return { walls: ws, doors };
 }
+
+/** Trait fin horizontal ou vertical d'un masque (pixels) : position `c` (centre), étendue from..to, épaisseur. */
+export interface LineSeg {
+  horiz: boolean;
+  c: number;
+  from: number;
+  to: number;
+  thick: number;
+}
+
+/**
+ * Traits fins et longs : plages foncées d'une ligne (ou colonne) d'au moins `minLen` pixels, trous de `maxGap` pixels
+ * au plus, regroupées sur des lignes voisines ; un trait plus épais que `maxThick` (aplat, hachures) n'en est pas un.
+ */
+export function thinLines(mask: Uint8Array, w: number, h: number, minLen: number, maxGap: number, maxThick: number): LineSeg[] {
+  const out: LineSeg[] = [];
+  for (const horiz of [true, false]) {
+    const rows = horiz ? h : w;
+    const cols = horiz ? w : h;
+    const at = (r: number, c: number) => (horiz ? mask[r * w + c] : mask[c * w + r]);
+    type Open = { r0: number; r1: number; from: number; to: number };
+    let open: Open[] = [];
+    const close = (o: Open) => {
+      const thick = o.r1 - o.r0 + 1;
+      if (thick <= maxThick) out.push({ horiz, c: (o.r0 + o.r1) / 2, from: o.from, to: o.to, thick });
+    };
+    for (let r = 0; r < rows; r++) {
+      const segs: [number, number][] = [];
+      let start = -1;
+      let last = -1;
+      for (let c = 0; c < cols; c++) {
+        if (!at(r, c)) continue;
+        if (start >= 0 && c - last - 1 > maxGap) {
+          if (last - start + 1 >= minLen) segs.push([start, last]);
+          start = c;
+        } else if (start < 0) start = c;
+        last = c;
+      }
+      if (start >= 0 && last - start + 1 >= minLen) segs.push([start, last]);
+      const next: Open[] = [];
+      const used = new Set<Open>();
+      for (const [a, b] of segs) {
+        const o = open.find((x) => !used.has(x) && Math.min(b, x.to) - Math.max(a, x.from) >= 0.5 * Math.min(b - a, x.to - x.from));
+        if (o) {
+          used.add(o);
+          next.push({ r0: o.r0, r1: r, from: Math.min(a, o.from), to: Math.max(b, o.to) });
+        } else next.push({ r0: r, r1: r, from: a, to: b });
+      }
+      for (const o of open) if (!used.has(o)) close(o);
+      open = next;
+    }
+    for (const o of open) close(o);
+  }
+  return out;
+}
+
+/**
+ * Cloisons dessinées en double trait : deux traits fins parallèles distants de minSep..maxSep pixels, qui se
+ * recouvrent sur au moins `minOverlap` pixels → mur d'axe médian, d'épaisseur l'écart, sur la longueur commune.
+ */
+export function linePairs(lines: LineSeg[], minSep: number, maxSep: number, minOverlap: number): WallPx[] {
+  const out: WallPx[] = [];
+  for (const horiz of [true, false]) {
+    const ls = lines.filter((l) => l.horiz === horiz).sort((a, b) => a.c - b.c);
+    for (let i = 0; i < ls.length; i++)
+      for (let j = i + 1; j < ls.length; j++) {
+        const sep = ls[j].c - ls[i].c;
+        if (sep > maxSep) break;
+        if (sep < minSep) continue;
+        const from = Math.max(ls[i].from, ls[j].from);
+        const to = Math.min(ls[i].to, ls[j].to);
+        if (to - from < minOverlap) continue;
+        const c = (ls[i].c + ls[j].c) / 2;
+        const thickness = sep + (ls[i].thick + ls[j].thick) / 2;
+        out.push(horiz ? { a: { x: from, y: c }, b: { x: to, y: c }, thickness } : { a: { x: c, y: from }, b: { x: c, y: to }, thickness });
+      }
+  }
+  return out;
+}
+
+/**
+ * Part de la longueur d'un mur où le masque brut ressemble à un mur : en travers de l'axe (à `reach` pixels au plus),
+ * deux traits ou plus (cloison en double trait, hachures) ou une plage foncée d'au moins `minSpan` pixels (aplat).
+ * Un trait seul, même épais (lit, placard, plan de travail, ligne de cote), n'en est pas un. `strict` : les deux traits
+ * doivent couvrir au moins `minSpan` pixels.
+ */
+export function wallLikeShare(mask: Uint8Array, w: number, h: number, wall: WallPx, minSpan: number, reach: number, strict = false): number {
+  const horiz = Math.abs(wall.b.y - wall.a.y) < Math.abs(wall.b.x - wall.a.x);
+  const c = Math.round(horiz ? (wall.a.y + wall.b.y) / 2 : (wall.a.x + wall.b.x) / 2);
+  const lo = Math.round(Math.min(horiz ? wall.a.x : wall.a.y, horiz ? wall.b.x : wall.b.y));
+  const hi = Math.round(Math.max(horiz ? wall.a.x : wall.a.y, horiz ? wall.b.x : wall.b.y));
+  let n = 0;
+  let ok = 0;
+  for (let s = lo; s <= hi; s += 2) {
+    let runs = 0;
+    let longest = 0;
+    let cur = 0;
+    let first = -1;
+    let last = -1;
+    for (let d = -reach; d <= reach + 1; d++) {
+      const x = horiz ? s : c + d;
+      const y = horiz ? c + d : s;
+      const on = d <= reach && x >= 0 && y >= 0 && x < w && y < h && mask[y * w + x] === 1;
+      if (on) {
+        cur++;
+        if (first < 0) first = d;
+        last = d;
+      } else if (cur) {
+        runs++;
+        longest = Math.max(longest, cur);
+        cur = 0;
+      }
+    }
+    n++;
+    // Strict (sans IA) : du foncé sur toute l'épaisseur d'un mur ; sinon deux traits suffisent
+    if (strict ? longest >= minSpan || (runs >= 2 && last - first + 1 >= minSpan) : runs >= 2 || longest >= minSpan) ok++;
+  }
+  return n ? ok / n : 0;
+}

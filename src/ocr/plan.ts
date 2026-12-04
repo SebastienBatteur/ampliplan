@@ -11,7 +11,7 @@ import { ocrImage, photoDataUrl } from './engine';
 import { roomLabels, type RoomLabel } from './parse';
 import { measurePhoto, qualityIssues, type QualityIssue } from './quality';
 import { AI_PROBLEM, type AiUse } from './meter';
-import type { CoteRead } from '../plan/cotes';
+import type { PlanHints } from '../plan/cotes';
 
 type Bg = PlanPage['images'][number];
 
@@ -119,26 +119,35 @@ export async function readPlan(bg: Bg, lang: string, progress?: (f: number) => v
 }
 
 /**
- * Cotes du fond de plan lues par l'IA (si activée et autorisée pour le plan), pour « Tracer les murs ».
- * Sans IA : aucune cote, le tracé se fait sur l'image seule.
+ * Lecture du fond de plan par l'IA (si activée et autorisée pour le plan), pour « Tracer les murs » : cotes, murs
+ * intérieurs et ouvertures des façades, en mm de la page. Sans IA : rien, le tracé se fait sur l'image seule.
  */
-export async function readCotes(bg: Bg): Promise<{ cotes: CoteRead[]; ai: AiUse; aiError?: string }> {
+export async function readPlanShape(bg: Bg): Promise<{ hints: PlanHints; ai: AiUse; aiError?: string }> {
+  const none: PlanHints = { cotes: [], walls: [], doors: [], openings: [] };
   const { aiFor } = await import('../ai/settings');
   const st = aiFor('planFromPhoto');
-  if (st.state !== 'ready') return { cotes: [], ai: st.state };
+  if (st.state !== 'ready') return { hints: none, ai: st.state };
   try {
     const { imageBlob } = await import('../io/projectData');
     const { pxToPage } = await import('../plan/traceImage');
-    const { readCotesAi } = await import('../ai/photoAi');
+    const { readPlanShapeAi } = await import('../ai/photoAi');
     const blob = await imageBlob(bg.href);
     const bmp = await createImageBitmap(blob);
     const ow = bmp.width;
     const oh = bmp.height;
     bmp.close();
-    const r = await readCotesAi(st.config, await photoDataUrl(blob, 2000));
+    const r = await readPlanShapeAi(st.config, await photoDataUrl(blob, 2000));
     const at = (x: number, y: number) => pxToPage(bg, { x: Math.max(0, Math.min(1, x)) * ow, y: Math.max(0, Math.min(1, y)) * oh }, ow, oh);
-    return { cotes: r.cotes.map((k) => ({ text: k.value, a: at(k.x1, k.y1), b: at(k.x2, k.y2) })), ai: 'used' };
+    return {
+      hints: {
+        cotes: r.cotes.map((k) => ({ text: k.value, a: at(k.x1, k.y1), b: at(k.x2, k.y2) })),
+        walls: r.walls.map((w) => ({ a: at(w.x1, w.y1), b: at(w.x2, w.y2) })),
+        doors: r.doors.map((d) => ({ a: at(d.x1, d.y1), b: at(d.x2, d.y2) })),
+        openings: r.openings.map((o) => ({ kind: o.kind, a: at(o.x1, o.y1), b: at(o.x2, o.y2) })),
+      },
+      ai: 'used',
+    };
   } catch (e) {
-    return { cotes: [], ai: 'error', aiError: e instanceof Error ? e.message : String(e) };
+    return { hints: none, ai: 'error', aiError: e instanceof Error ? e.message : String(e) };
   }
 }

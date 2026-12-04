@@ -221,6 +221,7 @@ export const nl: Partial<Dict> = {
   'plan.traceCotes': "{n} maat (maten) gelezen door de AI hebben de binnenmuren geplaatst. Diktes volgens de maten: buitenmuren {e} cm, binnenmuren {i} cm. Lijnen zonder maat die geen muur raken (meubels) zijn weggelaten.",
   'plan.traceCotesDefault': "{n} maat (maten) gelezen door de AI hebben de binnenmuren geplaatst. De maten volstaan niet voor de diktes: gebruikelijke waarden genomen, te controleren (buitenmuren {e} cm, binnenmuren {i} cm).",
   'plan.traceCotesNone': "De AI vond geen bruikbare maat tussen twee muren: muren getekend op basis van de afbeelding alleen.",
+  'plan.traceAiWalls': "De AI herkende {n} binnenmuur (muren): alleen de lijnen op de afbeelding die ermee overeenkomen blijven behouden (meubels, sanitair en kasten weggelaten); muren die ze extra ziet, worden toegevoegd, te controleren.",
   'app.updateReady': "Nieuwe versie van Voltaplan beschikbaar.",
   'app.reload': "Herladen",
   'app.updateLater': "Later",

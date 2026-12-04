@@ -221,6 +221,7 @@ export const en: Partial<Dict> = {
   'plan.traceCotes': "{n} dimension(s) read by the AI placed the partitions. Thicknesses from the dimensions: outer walls {e} cm, partitions {i} cm. Lines without a dimension that touch no wall (furniture) are left out.",
   'plan.traceCotesDefault': "{n} dimension(s) read by the AI placed the partitions. The dimensions are not enough for the thicknesses: usual values used, to check (outer walls {e} cm, partitions {i} cm).",
   'plan.traceCotesNone': "The AI found no usable dimension between two walls: walls traced from the image only.",
+  'plan.traceAiWalls': "The AI recognised {n} interior wall(s): only the lines of the image that match them are kept (furniture, fixtures and cupboards left out); walls it sees in addition are added, to check.",
   'app.updateReady': "A new version of Voltaplan is available.",
   'app.reload': "Reload",
   'app.updateLater': "Later",
