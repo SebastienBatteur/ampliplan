@@ -3,7 +3,7 @@
  * et conversion pixels ↔ millimètres du plan (position, taille et rotation de l'image sur la page).
  */
 import type { PlanPage, Pt } from '../model/types';
-import { bandGaps, darkMask, doorsFromGaps, extractWalls, opening, rectify, toGray, type RGBA } from './trace';
+import { bandGaps, darkMask, doorsFromGaps, extractWalls, opening, orderCorners, quadSize, rectify, rectifyMargins, toGray, type RGBA } from './trace';
 
 type Bg = PlanPage['images'][number];
 
@@ -52,17 +52,20 @@ export function pxToPage(bg: Bg, p: Pt, pw: number, ph: number): Pt {
 }
 
 /**
- * Redresse le fond : `corners` = 4 coins (sur la page) d'un rectangle connu, dans l'ordre
- * haut-gauche, haut-droit, bas-droit, bas-gauche ; `size` = ses dimensions réelles (mm).
- * Le fond devient droit, à l'échelle, et le rectangle est placé à partir du premier coin.
+ * Redresse le fond : `clicked` = 4 coins (sur la page) d'un rectangle du plan, cliqués dans n'importe quel ordre ;
+ * `size` = ses dimensions réelles (mm). Sans dimensions, le rectangle garde ses proportions sur la photo : le fond est
+ * droit mais reste à mettre à l'échelle. Toute la photo est gardée autour du rectangle (rien n'est rogné) ; le
+ * rectangle est placé à partir de son coin haut-gauche.
  */
-export async function rectifyBackground(bg: Bg, corners: Pt[], size: { w: number; h: number }): Promise<Bg> {
+export async function rectifyBackground(bg: Bg, clicked: Pt[], size: { w: number; h: number } | null): Promise<Bg> {
+  const corners = orderCorners(clicked);
   const src = await loadRGBA(bg.href);
   const cpx = corners.map((p) => pageToPx(bg, p, src.w, src.h));
-  // Résolution : environ 2000 px pour le rectangle, marge de 12 % autour (cotes, légende).
-  const k = 2000 / Math.max(size.w, size.h); // px par mm
-  const margin = 0.12 * Math.max(size.w, size.h) * k;
-  const { img, origin } = rectify(src, cpx, { w: size.w * k, h: size.h * k }, margin);
+  const real = size ?? quadSize(corners);
+  const mg = rectifyMargins(cpx, src.w, src.h, real);
+  // Résolution : environ 2000 px pour le rectangle, 4000 px au plus pour l'ensemble
+  const k = Math.min(2000 / Math.max(real.w, real.h), 4000 / Math.max(real.w + mg.l + mg.r, real.h + mg.t + mg.b)); // px par mm
+  const { img, origin } = rectify(src, cpx, { w: real.w * k, h: real.h * k }, { l: mg.l * k, t: mg.t * k, r: mg.r * k, b: mg.b * k });
   const w = img.w / k;
   const h = img.h / k;
   const tl = corners[0];
@@ -73,7 +76,7 @@ export async function rectifyBackground(bg: Bg, corners: Pt[], size: { w: number
     h,
     angle: 0,
     center: { x: tl.x - origin.x / k + w / 2, y: tl.y - origin.y / k + h / 2 },
-    frame: { x: tl.x, y: tl.y, w: size.w, h: size.h },
+    frame: { x: tl.x, y: tl.y, w: real.w, h: real.h },
   };
 }
 

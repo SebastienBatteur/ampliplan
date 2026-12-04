@@ -1,4 +1,4 @@
-import { applyH, bandGaps, darkMask, doorsFromGaps, extractWalls, homography, opening, parseSize, rectify, toGray, type RGBA } from '../src/plan/trace';
+import { applyH, bandGaps, darkMask, doorsFromGaps, extractWalls, homography, opening, orderCorners, parseSize, quadSize, rectify, rectifyMargins, toGray, type RGBA } from '../src/plan/trace';
 
 function blank(w: number, h: number): RGBA {
   return { w, h, data: new Uint8ClampedArray(w * h * 4).fill(230) };
@@ -77,6 +77,52 @@ describe('reconnaissance d’un plan photographié', () => {
     expect(parseSize('13,00 × 8,50 m')).toEqual({ w: 13000, h: 8500 });
     expect(parseSize('1300x850 cm')).toEqual({ w: 13000, h: 8500 });
     expect(parseSize('treize')).toBeNull();
+  });
+
+  it('lit les cotes d’un plan sans unité : centimètres, puis millimètres', () => {
+    expect(parseSize('1000 x 840')).toEqual({ w: 10000, h: 8400 });
+    expect(parseSize('10000 x 8400')).toEqual({ w: 10000, h: 8400 });
+    expect(parseSize('10 x 8,4')).toEqual({ w: 10000, h: 8400 });
+  });
+
+  it('coins cliqués dans n’importe quel ordre : remis dans l’ordre haut-gauche, haut-droit, bas-droit, bas-gauche', () => {
+    const tl = { x: 12, y: 10 };
+    const tr = { x: 110, y: 14 };
+    const br = { x: 104, y: 90 };
+    const bl = { x: 8, y: 86 };
+    expect(orderCorners([br, tl, bl, tr])).toEqual([tl, tr, br, bl]);
+    expect(orderCorners([bl, br, tr, tl])).toEqual([tl, tr, br, bl]);
+  });
+
+  it('sans dimensions : proportions du rectangle sur la photo', () => {
+    expect(quadSize([{ x: 0, y: 0 }, { x: 100, y: 0 }, { x: 100, y: 50 }, { x: 0, y: 50 }])).toEqual({ w: 100, h: 50 });
+  });
+
+  it('redressement : toute la photo est gardée autour du rectangle, rien n’est rogné', () => {
+    // Rectangle choisi = corps principal (moitié haute de la photo) ; le garage dessous reste dans l'image
+    const corners = [
+      { x: 20, y: 20 },
+      { x: 120, y: 20 },
+      { x: 120, y: 100 },
+      { x: 20, y: 100 },
+    ];
+    const mg = rectifyMargins(corners, 140, 200, { w: 100, h: 80 });
+    expect(mg.l).toBeCloseTo(20);
+    expect(mg.t).toBeCloseTo(20);
+    expect(mg.r).toBeCloseTo(20);
+    expect(mg.b).toBeCloseTo(100);
+    const img = blank(140, 200);
+    fill(img, 40, 150, 60, 170, 0); // garage, hors du rectangle
+    const { img: out, origin } = rectify(img, corners, { w: 100, h: 80 }, mg);
+    expect([out.w, out.h]).toEqual([140, 200]);
+    expect(origin.x).toBeCloseTo(20);
+    expect(origin.y).toBeCloseTo(20);
+    expect(out.data[(160 * out.w + 50) * 4]).toBeLessThan(20);
+  });
+
+  it('photo très de biais : marges bornées', () => {
+    const mg = rectifyMargins([{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 9, y: 2 }, { x: 1, y: 2 }], 1000, 1000, { w: 10, h: 10 });
+    for (const v of [mg.l, mg.t, mg.r, mg.b]) expect(v).toBeLessThanOrEqual(15);
   });
 });
 

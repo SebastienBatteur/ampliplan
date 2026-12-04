@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan redressé sans rogner, disjoncteur de branchement lu sur la photo (2026-12-04)
+
+- « Redresser (4 coins) » garde toute la photo autour du rectangle : rien n'est rogné. Le rectangle peut donc être
+  une partie du plan seulement (le corps principal quand un garage dépasse), et ses coins se cliquent dans n'importe
+  quel ordre. Les dimensions se lisent sur les cotes du plan : « 10 x 8,4 » (mètres) ou « 1000 x 840 » (centimètres) ;
+  plus de valeur d'exemple acceptée par mégarde. Laissées vides, le plan est redressé à ses proportions, puis l'outil
+  « Mettre à l'échelle » est proposé.
+
 ### Nouveau projet : documents joints, prise de terre d'un relevé (2026-12-04)
 
 - Nouvelle étape « Documents », juste après le type d'installation, dans « Nouveau projet » et « Nouveau relevé » :

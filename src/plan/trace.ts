@@ -72,20 +72,74 @@ export function invert3(m: Mat3): Mat3 {
   return [A / det, -(b * i - c * h) / det, (b * f - c * e) / det, B / det, (a * i - c * g) / det, -(a * f - c * d) / det, C / det, -(a * h - b * g) / det, (a * e - b * d) / det];
 }
 
+/** Marges autour d'un rectangle (gauche, haut, droite, bas). */
+export interface Margins {
+  l: number;
+  t: number;
+  r: number;
+  b: number;
+}
+
+/**
+ * 4 coins cliqués dans n'importe quel ordre → haut-gauche, haut-droit, bas-droit, bas-gauche (sens des aiguilles d'une
+ * montre à l'écran, en partant du coin le plus en haut à gauche).
+ */
+export function orderCorners(pts: Pt[]): Pt[] {
+  const c = { x: pts.reduce((s, p) => s + p.x, 0) / pts.length, y: pts.reduce((s, p) => s + p.y, 0) / pts.length };
+  const round = [...pts].sort((a, b) => Math.atan2(a.y - c.y, a.x - c.x) - Math.atan2(b.y - c.y, b.x - c.x));
+  const first = round.reduce((best, p, i) => (p.x + p.y < round[best].x + round[best].y ? i : best), 0);
+  return [...round.slice(first), ...round.slice(0, first)];
+}
+
+/** Proportions d'un rectangle vu de biais, faute de dimensions connues : moyenne des côtés opposés. */
+export function quadSize(c: Pt[]): { w: number; h: number } {
+  const d = (a: Pt, b: Pt) => Math.hypot(b.x - a.x, b.y - a.y);
+  return { w: (d(c[0], c[1]) + d(c[3], c[2])) / 2, h: (d(c[0], c[3]) + d(c[1], c[2])) / 2 };
+}
+
+/**
+ * Marges qui gardent toute l'image source autour du rectangle redressé (même unité que `rect`) : le plan n'est pas
+ * rogné au rectangle choisi (un garage, une annexe en dehors restent visibles). Bornées à `max` × le rectangle de
+ * chaque côté, pour une photo très de biais.
+ */
+export function rectifyMargins(corners: Pt[], srcW: number, srcH: number, rect: { w: number; h: number }, max = 1.5): Margins {
+  const fwd = homography(corners, [
+    { x: 0, y: 0 },
+    { x: rect.w, y: 0 },
+    { x: rect.w, y: rect.h },
+    { x: 0, y: rect.h },
+  ]);
+  const ps = [
+    { x: 0, y: 0 },
+    { x: srcW, y: 0 },
+    { x: srcW, y: srcH },
+    { x: 0, y: srcH },
+  ].map((p) => applyH(fwd, p));
+  const clamp = (v: number, lim: number) => (Number.isFinite(v) ? Math.min(lim, Math.max(0, v)) : lim);
+  return {
+    l: clamp(-Math.min(...ps.map((p) => p.x)), max * rect.w),
+    t: clamp(-Math.min(...ps.map((p) => p.y)), max * rect.h),
+    r: clamp(Math.max(...ps.map((p) => p.x)) - rect.w, max * rect.w),
+    b: clamp(Math.max(...ps.map((p) => p.y)) - rect.h, max * rect.h),
+  };
+}
+
 /**
  * Redressement : `corners` = 4 coins dans l'image source (haut-gauche, haut-droit, bas-droit, bas-gauche),
  * `rectPx` = taille voulue du rectangle redressé en pixels. Renvoie l'image redressée (avec une marge
- * autour du rectangle) et la position du coin haut-gauche du rectangle dans cette image.
+ * autour du rectangle, la même de chaque côté ou une par côté) et la position du coin haut-gauche du rectangle.
  */
-export function rectify(src: RGBA, corners: Pt[], rectPx: { w: number; h: number }, marginPx: number): { img: RGBA; origin: Pt } {
-  const W = Math.round(rectPx.w + 2 * marginPx);
-  const H = Math.round(rectPx.h + 2 * marginPx);
-  const m = marginPx;
+export function rectify(src: RGBA, corners: Pt[], rectPx: { w: number; h: number }, marginPx: number | Margins): { img: RGBA; origin: Pt } {
+  const mg = typeof marginPx === 'number' ? { l: marginPx, t: marginPx, r: marginPx, b: marginPx } : marginPx;
+  const W = Math.round(rectPx.w + mg.l + mg.r);
+  const H = Math.round(rectPx.h + mg.t + mg.b);
+  const m = mg.l;
+  const n = mg.t;
   const dst = [
-    { x: m, y: m },
-    { x: m + rectPx.w, y: m },
-    { x: m + rectPx.w, y: m + rectPx.h },
-    { x: m, y: m + rectPx.h },
+    { x: m, y: n },
+    { x: m + rectPx.w, y: n },
+    { x: m + rectPx.w, y: n + rectPx.h },
+    { x: m, y: n + rectPx.h },
   ];
   // Pour chaque pixel de sortie, on cherche le pixel source (homographie inverse) avec interpolation bilinéaire.
   const back = homography(dst, corners);
@@ -115,7 +169,7 @@ export function rectify(src: RGBA, corners: Pt[], rectPx: { w: number; h: number
       out[o + 3] = 255;
     }
   }
-  return { img: { w: W, h: H, data: out }, origin: { x: m, y: m } };
+  return { img: { w: W, h: H, data: out }, origin: { x: m, y: n } };
 }
 
 export function toGray(img: RGBA): Gray {
@@ -360,7 +414,10 @@ export function parseSize(s: string): { w: number; h: number } | null {
     .replace(/,/g, '.')
     .match(/^([0-9]*\.?[0-9]+)\s*(?:m)?\s*[x×*]\s*([0-9]*\.?[0-9]+)\s*(m|cm|mm)?$/);
   if (!m) return null;
-  const u = m[3] ?? 'm';
+  // Sans unité : des mètres pour un bâtiment (13 x 8,5) ; des centimètres pour les cotes d'un plan (1000 x 840) ;
+  // des millimètres au-delà (10000 x 8400)
+  const big = Math.max(parseFloat(m[1]), parseFloat(m[2]));
+  const u = m[3] ?? (big >= 3000 ? 'mm' : big >= 100 ? 'cm' : 'm');
   const k = u === 'mm' ? 1 : u === 'cm' ? 10 : 1000;
   const w = parseFloat(m[1]) * k;
   const h = parseFloat(m[2]) * k;

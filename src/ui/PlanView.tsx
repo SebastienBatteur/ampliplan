@@ -731,22 +731,28 @@ export function PlanView() {
         if (lastPointer.current) setAdding({ at: lastPointer.current, pos: p, actions: [], addForm: true });
         return;
       case 'rectify': {
-        // 4 coins d'un rectangle connu (façades), puis ses dimensions réelles.
+        // 4 coins d'un rectangle du plan (dans n'importe quel ordre), puis ses dimensions réelles si on les connaît.
         const pts = [...scalePts, p];
         if (pts.length < 4) {
           setScalePts(pts);
           return;
         }
         setScalePts([]);
-        const answer = prompt(t('plan.rectifyPrompt'), '13 x 8,5');
-        const size = answer ? parseSize(answer) : null;
+        const answer = prompt(t('plan.rectifyPrompt'), '');
+        // Annuler : rien ; vide : proportions de la photo, à mettre à l'échelle ensuite
+        if (answer === null) return;
+        const size = answer.trim() ? parseSize(answer) : null;
+        if (answer.trim() && !size) {
+          alert(t('plan.rectifyInvalid'));
+          return;
+        }
         const bgImg = page.images.find((i) => i.background);
-        if (!size || !bgImg) return;
+        if (!bgImg) return;
         setBusy(true);
         rectifyBackground(bgImg, pts, size)
           .then((nb) => {
             editPage((pg) => ({ ...pg, images: pg.images.map((i) => (i.background ? nb : i)) }));
-            chooseTool('select');
+            chooseTool(size ? 'select' : 'scale');
           })
           .catch((err) => alert(importErrorText(err, t)))
           .finally(() => setBusy(false));
