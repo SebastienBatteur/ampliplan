@@ -49,9 +49,9 @@ export function mergeRooms<T extends { text: string; pos: Pt }>(ocr: T[], ai: T[
 }
 
 export async function readPlan(bg: Bg, lang: string, progress?: (f: number) => void): Promise<PlanOutcome> {
-  const { resolveImageSrc } = await import('../io/projectData');
+  const { imageBlob } = await import('../io/projectData');
   const { pxToPage } = await import('../plan/traceImage');
-  const blob = await (await fetch(await resolveImageSrc(bg.href))).blob();
+  const blob = await imageBlob(bg.href);
   const bmp = await createImageBitmap(blob);
   const ow = bmp.width;
   const oh = bmp.height;

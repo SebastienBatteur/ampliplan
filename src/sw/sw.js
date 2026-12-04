@@ -88,7 +88,8 @@ async function fromOcrCache(req) {
   const hit = await cache.match(req);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res.ok) await cache.put(req, res.clone());
+  // Cache plein ou refusé (navigation privée, quota) : la lecture continue sans copie locale
+  if (res.ok) await cache.put(req, res.clone()).catch(() => undefined);
   return res;
 }
 

@@ -1517,6 +1517,7 @@ export const fr = {
   'plan.roomsNone': "Aucun nom de pièce reconnu sur ce fond de plan.",
   'ocr.threePhase': "Triphasé lu, tension non lue : avec ou sans neutre ?",
   'ocr.error': "La lecture n'a pas pu être faite : {msg}",
+  'ocr.filesUnavailable': "Lecture locale impossible : les fichiers du moteur de lecture (≈ 10 Mo, téléchargés une seule fois) n'ont pas pu être chargés. Vérifiez la connexion, puis relancez la lecture.",
   'prop.rgie2023': "Tableau fait ou refait",
   'enum.rgie2023.': '(inconnu)',
   'enum.rgie2023.before': "Avant le 1/6/2023",

@@ -22,7 +22,7 @@ import type { Project } from '../model/types';
 import { readArchive, writeArchive, type ArchiveReport, type ArchiveWriteInput, type OpenedArchive } from '../format/archive';
 import { workingStore } from '../format/assetsIdb';
 import { capacityAdvice, currentDevice, deviceLimits } from '../format/limits';
-import { blobToDataUrl, exportV1, extractEmbeddedImages, placeExtractedImages, scanV1, type V1Loss } from '../format/migrateV1';
+import { blobToDataUrl, dataUrlToBlob, exportV1, extractEmbeddedImages, placeExtractedImages, scanV1, type V1Loss } from '../format/migrateV1';
 import { assetShaOf } from '../format/manifest';
 import { mergeSources, projectAssetRefs, splitProject, type AssetRef } from '../format/projectFile';
 import { AssetSession, type DocSource } from '../format/session';
@@ -402,6 +402,19 @@ export async function serializeProject(project: Project, sink?: WritableStream<U
  */
 export function resolveImageSrc(href: string): Promise<string> {
   return assetSession.displayUrl(href);
+}
+
+/**
+ * Image du projet en Blob (image d'affichage pour une référence « asset: »), sans `fetch` : la politique de sécurité
+ * de la page (connect-src) n'autorise ni les URL d'objet « blob: » ni les « data: », un `fetch` de l'une d'elles
+ * échoue (« Failed to fetch »).
+ */
+export async function imageBlob(href: string): Promise<Blob> {
+  const sha = assetShaOf(href);
+  if (sha) return assetSession.displayBlob(sha);
+  const inline = dataUrlToBlob(href);
+  if (inline) return inline;
+  return (await fetch(href)).blob();
 }
 
 /**

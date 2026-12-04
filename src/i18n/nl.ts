@@ -1511,6 +1511,7 @@ export const nl: Partial<Dict> = {
   'plan.roomsNone': "Geen ruimtenaam herkend op deze achtergrond.",
   'ocr.threePhase': "Driefasig gelezen, spanning niet gelezen: met of zonder nulgeleider?",
   'ocr.error': "Lezen mislukt: {msg}",
+  'ocr.filesUnavailable': "Lokale lezing onmogelijk: de bestanden van de leesmotor (≈ 10 MB, één keer gedownload) konden niet worden geladen. Controleer de verbinding en start de lezing opnieuw.",
   'prop.rgie2023': "Bord geplaatst of vernieuwd",
   'enum.rgie2023.': '(onbekend)',
   'enum.rgie2023.before': "Vóór 1/6/2023",

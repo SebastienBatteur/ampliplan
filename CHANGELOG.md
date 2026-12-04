@@ -12,6 +12,10 @@
 - Photo du compteur : le calibre du disjoncteur de branchement, s'il est sur la photo, est lu (lecture locale ; l'IA
   seulement si elle est configurée) et pré-remplit le courant du branchement, à vérifier. Un seul calibre normalisé lu
   en dehors du courant du compteur, sinon rien n'est proposé.
+- Photo du tableau lue sans IA : la lecture n'échoue plus à la fin avec « Erreur de l'IA : Failed to fetch ». La photo
+  était relue par une adresse que la politique de sécurité de la page bloque ; même correction pour « Lire les noms de
+  pièces ». Une lecture locale qui échoue n'est plus présentée comme une erreur de l'IA, et un cache du navigateur
+  plein n'empêche plus de télécharger le moteur de lecture.
 
 ### Nouveau projet : documents joints, prise de terre d'un relevé (2026-12-04)
 

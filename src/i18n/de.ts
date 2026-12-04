@@ -1402,6 +1402,7 @@ export const de: Partial<Dict> = {
   "plan.roomsNone": "Auf diesem Planhintergrund wurde kein Raumname erkannt.",
   "ocr.threePhase": "Dreiphasig gelesen, Spannung nicht gelesen: mit oder ohne Neutralleiter?",
   "ocr.error": "Das Auslesen konnte nicht durchgeführt werden: {msg}",
+  "ocr.filesUnavailable": "Lokale Lesung nicht möglich: Die Dateien der Lese-Engine (≈ 10 MB, einmalig heruntergeladen) konnten nicht geladen werden. Prüfen Sie die Verbindung und starten Sie die Lesung erneut.",
   "prop.rgie2023": "Verteiler erstellt oder erneuert",
   "enum.rgie2023.": "(unbekannt)",
   "enum.rgie2023.before": "Vor dem 1.6.2023",

@@ -33,6 +33,7 @@ import { loadRGBA } from '../plan/traceImage';
 import { toGray } from '../plan/trace';
 import { aiReady, loadAiSettings, getSessionKey, setSessionKey, useAiUnlocked } from '../ai/settings';
 import { AiError, isLocalUrl, PROVIDERS } from '../ai/provider';
+import { ocrErrorText } from '../ocr/errors';
 import { useOnline } from './UpdateBanner';
 import { unseal } from '../ai/secureStore';
 import { composeBoardImage, shrinkPhoto } from '../ai/boardImage';
@@ -499,10 +500,14 @@ export function BoardView() {
       if (!useAi && reading) {
         const seen = reading.rows.flatMap((r) => r.devices);
         if (!seen.length || seen.filter((d) => d.label || d.ratedCurrentA || d.residualCurrentmA).length / seen.length < 0.3) {
-          const { measurePhoto, qualityIssues } = await import('../ocr/quality');
-          const { resolveImageSrc } = await import('../io/projectData');
-          const blob = await (await fetch(await resolveImageSrc(ph.href))).blob();
-          advice = photoAdviceText(qualityIssues(await measurePhoto(blob), true), t);
+          // Conseil pour refaire la photo : facultatif, il ne fait jamais échouer la lecture
+          try {
+            const { measurePhoto, qualityIssues } = await import('../ocr/quality');
+            const { imageBlob } = await import('../io/projectData');
+            advice = photoAdviceText(qualityIssues(await measurePhoto(await imageBlob(ph.href)), true), t);
+          } catch {
+            advice = '';
+          }
         }
       }
       if (draftMode) {
@@ -568,6 +573,7 @@ export function BoardView() {
         notifyUpdate();
         setMsg(t('app.updateReady'));
       } else if (e instanceof AiError) setMsg(e.code === 'refusal' ? t('ai.refused') : t('ai.error.' + e.code, { detail: e.detail }));
+      else if (!useAi) setMsg(ocrErrorText(e, t));
       else setMsg(m === 'refusal' ? t('ai.refused') : t('ai.error', { msg: m }));
     } finally {
       if (tick !== undefined) window.clearInterval(tick);

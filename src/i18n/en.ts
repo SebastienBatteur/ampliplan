@@ -1511,6 +1511,7 @@ export const en: Partial<Dict> = {
   'plan.roomsNone': "No room name recognised on this background.",
   'ocr.threePhase': "Three-phase read, voltage not read: with or without neutral?",
   'ocr.error': "Reading failed: {msg}",
+  'ocr.filesUnavailable': "Local reading impossible: the reading engine's files (≈ 10 MB, downloaded once) could not be loaded. Check the connection, then start the reading again.",
   'prop.rgie2023': "Board installed or redone",
   'enum.rgie2023.': '(unknown)',
   'enum.rgie2023.before': "Before 1/6/2023",
