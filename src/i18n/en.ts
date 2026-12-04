@@ -208,7 +208,7 @@ export const en: Partial<Dict> = {
   'plan.hint.align1': '… then the same point on the drawn plan.',
   'plan.hint.align2': 'Click a 2nd reference point on the photo, far from the first (e.g. the other façade corner)…',
   'plan.hint.align3': '… then the same point on the drawn plan.',
-  'plan.tool.rectify': "Straighten (4 corners)",
+  'plan.tool.rectify': "Straighten (building corners)",
   'plan.tool.trace': "Trace walls",
   'plan.hint.rectify0': "Straighten the photo: click the outer corners of the building one after another, in order around it (4 for a rectangle, 6 for an L…), then click the first one again to finish. The whole photo is kept.",
   'plan.rectifyPrompt': "Real overall size of the building, read from the plan's dimensions (width x depth: 10 x 14 in metres or 1000 x 1400 in centimetres). Leave empty if you don't know it: the plan is straightened, to be scaled afterwards.",

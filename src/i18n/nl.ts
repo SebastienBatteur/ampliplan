@@ -208,7 +208,7 @@ export const nl: Partial<Dict> = {
   'plan.hint.align1': '… en daarna hetzelfde punt op het getekende plan.',
   'plan.hint.align2': 'Klik een 2e referentiepunt op de foto, ver van het eerste (bv. de andere gevelhoek)…',
   'plan.hint.align3': '… en daarna hetzelfde punt op het getekende plan.',
-  'plan.tool.rectify': "Rechtzetten (4 hoeken)",
+  'plan.tool.rectify': "Rechtzetten (hoeken van het gebouw)",
   'plan.tool.trace': "Muren overtrekken",
   'plan.hint.rectify0': "Foto rechtzetten: klik de buitenhoeken van het gebouw één na één, in de volgorde rondom (4 voor een rechthoek, 6 voor een L…), en klik daarna opnieuw op de eerste om te eindigen. De hele foto blijft behouden.",
   'plan.rectifyPrompt': "Echte buitenafmetingen van het gebouw, af te lezen op de maten van het plan (breedte x diepte: 10 x 14 in meter of 1000 x 1400 in centimeter). Laat leeg als u ze niet kent: het plan wordt rechtgezet en moet daarna op schaal gebracht worden.",

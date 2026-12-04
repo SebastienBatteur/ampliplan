@@ -22,6 +22,7 @@
   lisent sur les cotes du plan : « 10 x 14 » (mètres) ou « 1000 x 1400 » (centimètres) ; plus de valeur d'exemple
   acceptée par mégarde. Laissées vides, le plan est redressé à ses proportions, puis « Mettre à l'échelle » est
   proposé.
+- Le bouton s'appelle désormais « Redresser (coins du bâtiment) » ; guide et FAQ du site mis à jour (4 langues).
 - Photo du compteur : le calibre du disjoncteur de branchement, s'il est sur la photo, est lu (lecture locale ; l'IA
   seulement si elle est configurée) et pré-remplit le courant du branchement, à vérifier. Un seul calibre normalisé lu
   en dehors du courant du compteur, sinon rien n'est proposé.

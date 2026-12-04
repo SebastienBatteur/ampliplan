@@ -265,7 +265,7 @@ export const de: Partial<Dict> = {
   "plan.hint.align1": "… dann denselben Referenzpunkt im gezeichneten Lageplan.",
   "plan.hint.align2": "Klicken Sie einen 2. Referenzpunkt auf dem Foto an, weit vom ersten entfernt (z. B. die andere Fassadenecke) …",
   "plan.hint.align3": "… dann denselben Referenzpunkt im gezeichneten Lageplan.",
-  "plan.tool.rectify": "Entzerren (4 Ecken)",
+  "plan.tool.rectify": "Entzerren (Gebäudeecken)",
   "plan.tool.trace": "Wände nachzeichnen",
   "plan.hint.rectify0": "Foto entzerren: Klicken Sie die Außenecken des Gebäudes nacheinander der Reihe nach rundherum an (4 bei einem Rechteck, 6 bei einem L …) und dann erneut die erste, um abzuschließen. Das ganze Foto bleibt erhalten.",
   "plan.rectifyPrompt": "Tatsächliche Außenmaße des Gebäudes, von den Maßangaben des Plans abgelesen (Breite x Tiefe: 10 x 14 in Metern oder 1000 x 1400 in Zentimetern). Leer lassen, wenn Sie sie nicht kennen: Der Plan wird entzerrt und ist danach zu skalieren.",

@@ -207,7 +207,7 @@ export const fr = {
   'plan.hint.align1': '… puis le même repère sur le plan dessiné.',
   'plan.hint.align2': "Cliquez un 2e repère sur la photo, éloigné du premier (ex. l'autre angle de la façade)…",
   'plan.hint.align3': '… puis le même repère sur le plan dessiné.',
-  'plan.tool.rectify': "Redresser (4 coins)",
+  'plan.tool.rectify': "Redresser (coins du bâtiment)",
   'plan.tool.trace': "Tracer les murs",
   'plan.hint.rectify0': "Redresser la photo : cliquez les coins extérieurs du bâtiment l'un après l'autre, dans l'ordre du tour (4 pour un rectangle, 6 pour un L…), puis recliquez le premier pour terminer. Toute la photo est gardée.",
   'plan.rectifyPrompt': "Dimensions réelles hors tout du bâtiment, lues sur les cotes du plan (largeur x profondeur : 10 x 14 en mètres ou 1000 x 1400 en centimètres). Laissez vide si vous ne les connaissez pas : le plan est redressé, à mettre à l'échelle ensuite.",
