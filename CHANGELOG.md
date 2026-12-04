@@ -2,6 +2,16 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Tracer les murs : cotes lues par l'IA (2026-12-04)
+
+- Si l'IA est activée et autorisée pour le plan, « Tracer les murs » lui fait lire les cotes du plan. Leur valeur
+  (pas leur position sur la photo) place les cloisons depuis la face intérieure des façades, cote après cote.
+- Épaisseur des murs tirée des cotes : une chaîne de cotes d'une façade à l'autre donne largeur hors tout = 2 × mur
+  extérieur + cotes + cloisons traversées. Si les cotes ne suffisent pas, valeurs habituelles retenues et signalées à
+  vérifier : 30 cm à l'extérieur, 10 cm pour les cloisons. L'unité du plan (mm, cm ou m) est déduite des longueurs.
+- Un trait relié à une cote est un mur ; un trait sans cote qui ne touche aucun mur (rangée de chaises, table) est
+  écarté. Sans IA, le tracé reste celui de l'image seule.
+
 ### Tracer les murs : façades d'après le contour cliqué, murs hachurés (2026-12-04)
 
 - Les coins cliqués pour « Redresser (coins du bâtiment) » sont gardés avec le fond du plan (champ facultatif
