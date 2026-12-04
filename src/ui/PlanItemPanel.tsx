@@ -8,6 +8,7 @@ import { RoomEquip } from './RoomEquip';
 import { labelRoom, ROOM_TYPE_LIST } from '../plan/roomKit';
 import { detectRoom, interiorPoint, polygonArea } from '../plan/roomZone';
 import type { Room, RoomType } from '../model/types';
+import { askConfirm, showMessage } from './appDialog';
 
 const OPENING_KINDS = ['door', 'doubleDoor', 'frenchDoor', 'slidingDoor', 'window', 'garageDoor', 'stairs'] as const;
 
@@ -120,14 +121,14 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
     if (!r) return null;
     const setR = (patch: Partial<Room>) => editPage((pg) => ({ ...pg, rooms: (pg.rooms ?? []).map((x, i) => (i === sel.index ? { ...x, ...patch } : x)) }));
     // Murs déplacés depuis : le contour est recherché à nouveau depuis le centre de la pièce
-    const redetect = () => {
+    const redetect = async () => {
       const poly = detectRoom(page, interiorPoint(r.polygon));
-      if (!poly) return alert(t('room.redetectFail'));
+      if (!poly) return void showMessage(t('room.redetectFail'));
       // Contour très différent (autre pièce trouvée, mur retiré) : confirmation avant de remplacer
       const before = polygonArea(r.polygon);
       const after = polygonArea(poly);
       const m2 = (a: number) => (a / 1e6).toFixed(1);
-      if ((after > before * 1.5 || after < before / 1.5) && !confirm(t('room.redetectChanged', { before: m2(before), after: m2(after) }))) return;
+      if ((after > before * 1.5 || after < before / 1.5) && !(await askConfirm(t('room.redetectChanged', { before: m2(before), after: m2(after) })))) return;
       setR({ polygon: poly });
     };
     body = (

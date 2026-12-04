@@ -56,6 +56,7 @@ import {
 } from '../ai/boardPhoto';
 import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { MARK } from '../assist/marks';
+import { askText } from './appDialog';
 
 /** Différence de la comparaison qu'une proposition règle. */
 const ISSUE_OF: Record<Proposal['prop'], string> = {
@@ -582,8 +583,8 @@ export function BoardView() {
   };
 
   /** Nouveau tableau (sous-tableau), alimentation inconnue : l'assistant proposera de le rattacher à son circuit. */
-  const addSubBoard = () => {
-    const name = prompt(t('assist.addBoardPrompt'), t('assist.subBoardDefault'));
+  const addSubBoard = async () => {
+    const name = await askText(t('assist.addBoardPrompt'), t('assist.subBoardDefault'));
     if (!name?.trim()) return;
     let id = '';
     applyProject((p) => {

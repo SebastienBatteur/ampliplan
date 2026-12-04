@@ -1,4 +1,5 @@
 import { NumberField } from './NumberField';
+import { askConfirm, askText, showMessage } from './appDialog';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { usePlanGroup } from './nodeGroup';
 import { useStore } from '../store';
@@ -522,7 +523,7 @@ export function PlanView() {
       // Plan déjà dessiné (ex. import Trikker) : on cale la photo dessus ; sinon on la met à l'échelle.
       chooseTool(page.walls.length ? 'align' : img.widthMm ? 'select' : 'scale');
     } catch (err) {
-      alert(err instanceof DxfError ? t(`dxf.${err.code}`) : importErrorText(err, t));
+      void showMessage(err instanceof DxfError ? t(`dxf.${err.code}`) : importErrorText(err, t));
     } finally {
       setBusy(false);
     }
@@ -606,7 +607,7 @@ export function PlanView() {
     const i = roomAt(p);
     if (i >= 0) return { label: t('room.menuOpen', { name: page.rooms![i].name || t('plan.item.room') }), run: () => openRoom(i) };
     const poly = detectRoom(page, p);
-    if (poly) return { label: t('room.menuDefine'), run: () => addRoom(poly) };
+    if (poly) return { label: t('room.menuDefine'), run: () => void addRoom(poly) };
     return {
       label: t('room.menuTrace'),
       run: () => {
@@ -619,7 +620,7 @@ export function PlanView() {
   };
 
   /** Nouvelle pièce : nom (proposé d'après un texte de pièce dans le contour), type reconnu dans le nom. */
-  const addRoom = (pts: Pt[]) => {
+  const addRoom = async (pts: Pt[]) => {
     // Double-clic de fin de tracé : points répétés retirés
     const polygon = clockwise(pts.filter((q, i, a) => i === 0 || dist(q, a[i - 1]) > 1));
     if (polygon.length < 3) return;
@@ -629,12 +630,12 @@ export function PlanView() {
     if (twin >= 0) return openRoom(twin);
     // Points alignés ou contour minuscule : pas une pièce
     if (polygonArea(polygon) < MIN_ROOM_AREA) {
-      alert(t('room.tooSmall'));
+      void showMessage(t('room.tooSmall'));
       setRoomPoly([]);
       return;
     }
     const label = page.labels.find((l) => pointInPolygon(l.pos, polygon) && roomTypeOf(l.text)) ?? page.labels.find((l) => pointInPolygon(l.pos, polygon));
-    const name = prompt(t('room.namePrompt'), label?.text.trim() ?? '');
+    const name = await askText(t('room.namePrompt'), label?.text.trim() ?? '');
     if (name === null) return;
     const type = roomTypeOf(name) ?? undefined;
     const room: Room = { id: uid(), name: name.trim(), polygon, ...(type ? { type } : {}), ...(type === 'bathroom' ? { wetRoom: 'yes' as const } : {}) };
@@ -650,7 +651,7 @@ export function PlanView() {
       case 'room': {
         if (roomPoly) {
           const q = snapPoint(p, page, tol(), roomPoly[roomPoly.length - 1] ?? null);
-          if (roomPoly.length >= 3 && dist(q, roomPoly[0]) < tol() * 1.5) addRoom(roomPoly);
+          if (roomPoly.length >= 3 && dist(q, roomPoly[0]) < tol() * 1.5) void addRoom(roomPoly);
           else setRoomPoly([...roomPoly, q]);
           return;
         }
@@ -658,10 +659,10 @@ export function PlanView() {
         const existing = roomAt(p);
         if (existing >= 0) return openRoom(existing);
         const poly = detectRoom(page, p);
-        if (poly) addRoom(poly);
+        if (poly) void addRoom(poly);
         else {
           // Zone non fermée (pièce ouverte, plan sans murs) : on trace le contour point par point
-          alert(t('room.notClosed'));
+          void showMessage(t('room.notClosed'));
           setRoomPoly([]);
         }
         return;
@@ -683,8 +684,9 @@ export function PlanView() {
         return;
       }
       case 'label': {
-        const text = prompt(t('plan.labelPrompt'));
-        if (text?.trim()) editPage((pg) => ({ ...pg, labels: [...pg.labels, { id: uid(), text: text.trim(), pos: { x: Math.round(p.x), y: Math.round(p.y) }, size: 3 }] }));
+        void askText(t('plan.labelPrompt')).then((text) => {
+          if (text?.trim()) editPage((pg) => ({ ...pg, labels: [...pg.labels, { id: uid(), text: text.trim(), pos: { x: Math.round(p.x), y: Math.round(p.y) }, size: 3 }] }));
+        });
         return;
       }
       case 'scale': {
@@ -692,7 +694,7 @@ export function PlanView() {
         // compris (plan Trikker hors échelle, plan d'un dossier PDF repris avec ses points posés sur le fond).
         const hasBg = page.images.some((i) => i.background);
         if (!hasBg && !page.walls.length) {
-          alert(t('plan.noBackground'));
+          void showMessage(t('plan.noBackground'));
           return;
         }
         const pts = [...scalePts, p];
@@ -701,9 +703,9 @@ export function PlanView() {
           return;
         }
         setScalePts([]);
-        const answer = prompt(t('plan.scalePrompt'));
-        const mm = answer ? parseLength(answer) : null;
-        if (mm) {
+        void askText(t('plan.scalePrompt')).then((answer) => {
+          const mm = answer ? parseLength(answer) : null;
+          if (!mm) return;
           // Murs dessinés à part (à l'échelle) : seul le fond est mis à l'échelle ; murs relevés sur le fond : tout
           if (hasBg && page.walls.length && !page.images.some((i) => i.background && i.linked)) {
             editPage((pg) => scaleBackground(pg, pts[0], pts[1], mm));
@@ -713,7 +715,7 @@ export function PlanView() {
             // Fond de plan à l'échelle : on enchaîne sur le dessin des murs
             chooseTool(hasBg ? 'wall' : 'select');
           }
-        }
+        });
         return;
       }
       case 'furniture': {
@@ -741,27 +743,25 @@ export function PlanView() {
         const pts = scalePts;
         setScalePts([]);
         if (pts.length % 2) {
-          alert(t('plan.rectifyOdd'));
-          return;
-        }
-        const answer = prompt(t('plan.rectifyPrompt'), '');
-        // Annuler : rien ; vide : proportions de la photo, à mettre à l'échelle ensuite
-        if (answer === null) return;
-        const size = answer.trim() ? parseSize(answer) : null;
-        if (answer.trim() && !size) {
-          alert(t('plan.rectifyInvalid'));
+          void showMessage(t('plan.rectifyOdd'));
           return;
         }
         const bgImg = page.images.find((i) => i.background);
         if (!bgImg) return;
-        setBusy(true);
-        rectifyBackground(bgImg, pts, size)
-          .then((nb) => {
-            editPage((pg) => ({ ...pg, images: pg.images.map((i) => (i.background ? nb : i)) }));
-            chooseTool(size ? 'select' : 'scale');
-          })
-          .catch((err) => alert(importErrorText(err, t)))
-          .finally(() => setBusy(false));
+        void askText(t('plan.rectifyPrompt'), '').then((answer) => {
+          // Annuler : rien ; vide : proportions de la photo, à mettre à l'échelle ensuite
+          if (answer === null) return;
+          const size = answer.trim() ? parseSize(answer) : null;
+          if (answer.trim() && !size) return void showMessage(t('plan.rectifyInvalid'));
+          setBusy(true);
+          rectifyBackground(bgImg, pts, size)
+            .then((nb) => {
+              editPage((pg) => ({ ...pg, images: pg.images.map((i) => (i.background ? nb : i)) }));
+              chooseTool(size ? 'select' : 'scale');
+            })
+            .catch((err) => showMessage(importErrorText(err, t)))
+            .finally(() => setBusy(false));
+        });
         return;
       }
       case 'align': {
@@ -872,7 +872,7 @@ export function PlanView() {
             disabled={busy}
             title={t('plan.traceHelp')}
             onClick={async () => {
-              if ((page.walls.length || page.openings.length) && !confirm(t('plan.traceReplace', { n: page.walls.length }))) return;
+              if ((page.walls.length || page.openings.length) && !(await askConfirm(t('plan.traceReplace', { n: page.walls.length })))) return;
               setBusy(true);
               try {
                 // Cotes lues par l'IA (si activée et autorisée pour le plan) : position et épaisseur des murs
@@ -881,7 +881,7 @@ export function PlanView() {
                 const r = await tracePlan(bg, read.cotes);
                 editPage((pg) => ({ ...pg, walls: r.walls, openings: r.openings }));
                 const cm = (mm: number) => String(Math.round(mm / 10));
-                alert(
+                void showMessage(
                   [
                     t('plan.traceDone', {
                       n: r.walls.length,
@@ -899,7 +899,7 @@ export function PlanView() {
                     .join('\n\n'),
                 );
               } catch (err) {
-                alert(String((err as Error).message ?? err));
+                void showMessage(String((err as Error).message ?? err));
               } finally {
                 setBusy(false);
               }
@@ -950,7 +950,7 @@ export function PlanView() {
                   }));
                 const aiNote =
                   out.ai === 'locked' ? t('ocr.aiLocked') : out.ai === 'offline' ? t('ocr.aiOffline') : out.ai === 'error' ? t('ocr.aiError', { msg: out.aiError ?? '' }) : '';
-                alert(
+                void showMessage(
                   [
                     out.rooms.length ? t('plan.roomsDone', { n: fresh.length, skip: out.rooms.length - fresh.length }) : t('plan.roomsNone'),
                     out.ai === 'used' ? t('plan.symbolsDone', { n: nodes.length }) : out.ai === 'off' ? t('plan.symbolsNeedAi') : '',
@@ -961,7 +961,7 @@ export function PlanView() {
                     .join('\n\n'),
                 );
               } catch (err) {
-                alert(t('ocr.error', { msg: String((err as Error).message ?? err) }));
+                void showMessage(t('ocr.error', { msg: String((err as Error).message ?? err) }));
               } finally {
                 setBusy(false);
               }
@@ -1019,8 +1019,8 @@ export function PlanView() {
           </button>
         ))}
         <button
-          onClick={() => {
-            const name = prompt(t('plan.pageName'), t('plan.page') + ' ' + (project_.plan.pages.length + 1));
+          onClick={async () => {
+            const name = await askText(t('plan.pageName'), t('plan.page') + ' ' + (project_.plan.pages.length + 1));
             if (name?.trim()) addPage(name.trim());
           }}
           title={t('plan.addPage')}
@@ -1260,7 +1260,7 @@ export function PlanView() {
         }}
         onDoubleClick={() => {
           setChain(null);
-          if (roomPoly && roomPoly.length >= 3) addRoom(roomPoly);
+          if (roomPoly && roomPoly.length >= 3) void addRoom(roomPoly);
         }}
         onContextMenu={(e) => {
           // Clic droit : sur un élément, le copier, le couper ou le supprimer ; ailleurs, coller, la pièce à cet endroit

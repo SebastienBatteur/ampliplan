@@ -3203,3 +3203,25 @@ body.resizing-h * {
 .project-docs {
   margin-bottom: 12px;
 }
+/* Fenêtres de l'appli à la place de alert / confirm / prompt (src/ui/appDialog.tsx) : au-dessus des autres fenêtres */
+.app-dialog-back {
+  z-index: 200;
+}
+.modal.app-dialog {
+  width: min(460px, 100%);
+}
+.app-dialog-text {
+  white-space: pre-line;
+  margin: 0 0 12px;
+  line-height: 1.4;
+}
+.app-dialog input {
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 16px; /* 16 px : pas de zoom automatique sur iPhone */
+  margin-bottom: 8px;
+}
+.app-dialog .row.end button {
+  min-height: 40px;
+  min-width: 88px;
+}

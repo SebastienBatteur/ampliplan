@@ -68,6 +68,7 @@ import { makeDisplayImage } from './io/background';
 import { setOpenModels } from './format/assetsIdb';
 import { LegalFooter, LegalLinks } from './ui/LegalFooter';
 import { AboutDialog } from './ui/AboutDialog';
+import { AppDialogHost, askConfirm } from './ui/appDialog';
 
 /** Lu une seule fois au chargement (puis retiré de l'adresse) : configuration IA reçue d'un autre appareil. */
 const AI_INCOMING = typeof location !== 'undefined' ? takeAiTransferFromLocation() : null;
@@ -105,10 +106,11 @@ export function App() {
 
   /** Emplacement du projet ouvert : « Enregistrer » y réécrit. */
   const location = useRef<Location>({ kind: 'device' });
-  const confirmDiscard = () => !useStore.getState().dirty || window.confirm(t('file.unsaved'));
+  /** Projet modifié non enregistré : on demande avant de le quitter (fenêtre de l'appli). */
+  const confirmDiscard = async () => !useStore.getState().dirty || (await askConfirm(t('file.unsaved')));
 
   const open = async (accept: string) => {
-    if (!confirmDiscard()) return;
+    if (!(await confirmDiscard())) return;
     try {
       // Bureau : boîte « Ouvrir » du système, qui donne le chemin (Enregistrer réécrit ce fichier, écart O9)
       const opened = isDesktop ? await openDesktopProject() : null;
@@ -171,7 +173,7 @@ export function App() {
   /** Reprise : la dernière version locale de cet emplacement est rouverte, puis envoyée (toujours conditionnel). */
   const resumePending = async (p: PendingSave) => {
     setResume(null);
-    if (!confirmDiscard()) return;
+    if (!(await confirmDiscard())) return;
     try {
       const v = await latestVersion(p.key);
       if (!v) {
@@ -287,7 +289,7 @@ export function App() {
     setDeviceConflict(null);
     const st = useStore.getState();
     try {
-      if (choice === 'overwrite' && !window.confirm(t('save.overwriteConfirm', { name }))) return;
+      if (choice === 'overwrite' && !(await askConfirm(t('save.overwriteConfirm', { name })))) return;
       const saved =
         choice === 'copy'
           ? await saveProject(st.project, st.fileName, true, { suggestedName: conflictName(name || st.fileName || 'projet') })
@@ -474,7 +476,7 @@ export function App() {
   };
 
   const openRecent = async (e: RecentEntry) => {
-    if (!confirmDiscard()) return;
+    if (!(await confirmDiscard())) return;
     if (e.loc.kind === 'browser') {
       try {
         const entry = await browserLoad(e.loc.id);
@@ -514,13 +516,13 @@ export function App() {
             {
               label: t('menu.new'),
               run: () => {
-                if (confirmDiscard()) setWizardKind('new');
+                void confirmDiscard().then((ok) => ok && setWizardKind('new'));
               },
             },
             {
               label: t('menu.newSurvey'),
               run: () => {
-                if (confirmDiscard()) setWizardKind('existing');
+                void confirmDiscard().then((ok) => ok && setWizardKind('existing'));
               },
             },
             { label: t('menu.open'), shortcut: 'Ctrl+O', run: () => setStorage('open') },
@@ -620,6 +622,7 @@ export function App() {
       {printOpen && <PrintDialog onClose={() => setPrintOpen(false)} />}
       {syncOpen && <SyncDialog onClose={() => setSyncOpen(false)} />}
       {aboutOpen && <AboutDialog onClose={() => setAboutOpen(false)} />}
+      <AppDialogHost />
       {storage && (
         <StorageDialog
           mode={storage}
@@ -639,8 +642,8 @@ export function App() {
                 })
                 .catch((e) => setToast({ text: errorText(e, t) }));
           }}
-          onOpened={(p, name, loc) => {
-            if (!confirmDiscard()) return;
+          onOpened={async (p, name, loc) => {
+            if (!(await confirmDiscard())) return;
             s.loadProject(p, name);
             location.current = loc;
             setSaveState(null);
@@ -768,7 +771,7 @@ export function App() {
           canClose={!!s.fileName || s.dirty}
           onClose={() => setHomeOpen(false)}
           onNew={(k) => {
-            if (confirmDiscard()) setWizardKind(k);
+            void confirmDiscard().then((ok) => ok && setWizardKind(k));
           }}
           onOpenFile={() => void open([FILE_EXT, ...LEGACY_EXTS].join(','))}
           onOpenStorage={() => setStorage('open')}

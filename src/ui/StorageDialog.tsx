@@ -50,6 +50,7 @@ import { MIMETYPE } from '../format/manifest';
 import type { ProjectFolder } from '../io/cloudFolder';
 import type { DriveIntent } from '../io/driveOpenWith';
 import { useModalDialog } from './a11y';
+import { askConfirm, showMessage } from './appDialog';
 
 type Tab = 'device' | 'browser' | 'github' | 'cloud';
 
@@ -198,7 +199,7 @@ export function StorageDialog({
                       const r = await exportProjectV1(project, name);
                       if (!r.name) return;
                       setNote(t('storage.exported', { name: r.name }));
-                      if (r.losses.length) window.alert(t('format.exportV1Losses') + '\n\n' + r.losses.map((l) => '• ' + t('format.loss.' + l.kind, { label: l.label })).join('\n'));
+                      if (r.losses.length) void showMessage(t('format.exportV1Losses') + '\n\n' + r.losses.map((l) => '• ' + t('format.loss.' + l.kind, { label: l.label })).join('\n'));
                     })
                   }
                 >
@@ -211,8 +212,8 @@ export function StorageDialog({
                   onClick={() =>
                     run(async () => {
                       const { exportToDirectory } = await import('../io/directoryBackend');
-                      const r = await exportToDirectory(project, name, (f) => window.confirm(t('storage.overwrite', { name: f })));
-                      if (r) window.alert(t('format.exportFolderDone', { n: r.files, folder: r.folder }));
+                      const r = await exportToDirectory(project, name, (f) => askConfirm(t('storage.overwrite', { name: f })));
+                      if (r) void showMessage(t('format.exportFolderDone', { n: r.files, folder: r.folder }));
                     })
                   }
                 >
@@ -236,7 +237,7 @@ export function StorageDialog({
                   run(async () => {
                     const existing = items.find((i) => i.name === name.trim());
                     const id = existing?.id ?? uid();
-                    if (existing && !confirm(t('storage.overwrite', { name: name.trim() }))) return;
+                    if (existing && !(await askConfirm(t('storage.overwrite', { name: name.trim() })))) return;
                     const rev = await browserSave(id, name.trim(), project, 'any');
                     void requestPersistence();
                     onSaved(name.trim(), { kind: 'browser', id, rev });
@@ -272,8 +273,8 @@ export function StorageDialog({
                   <button
                     className="danger small-btn"
                     onClick={() =>
-                      confirm(t('storage.deleteConfirm', { name: i.name })) &&
                       run(async () => {
+                        if (!(await askConfirm(t('storage.deleteConfirm', { name: i.name })))) return;
                         await browserDelete(i.id);
                         await refresh();
                       })
@@ -356,7 +357,7 @@ export function StorageDialog({
                           sha = await githubSave(unlocked, gh, path, project, 'create');
                         } catch (e) {
                           if (!isConflict(e)) throw e;
-                          if (!confirm(t('storage.overwrite', { name: name.trim() }))) return;
+                          if (!(await askConfirm(t('storage.overwrite', { name: name.trim() })))) return;
                           sha = await githubSave(unlocked, gh, path, project, 'overwrite');
                         }
                         onSaved(name.trim(), { kind: 'github', repo: gh.repo, branch: gh.branch, path, sha });
@@ -526,7 +527,7 @@ function CloudTab({
     run(async () => {
       setClientId(svc, cid);
       const existing = (await cloudList(svc)).find((f) => f.name === fileName);
-      if (existing && !confirm(t('storage.overwrite', { name: fileName }))) return;
+      if (existing && !(await askConfirm(t('storage.overwrite', { name: fileName })))) return;
       // Remplacement confirmé ci-dessus, sinon création (refusée si un fichier du même nom apparaît entre-temps)
       const f = await cloudSave(svc, fileName, project, existing ? 'overwrite' : 'create', existing);
       onSaved(name.trim(), { kind: 'cloud', provider: svc, file: f });
@@ -542,7 +543,7 @@ function CloudTab({
       const { safeFolderName } = await import('../io/oneDriveFolder');
       const list = await listProjectFolders(svc);
       const exists = list.some((f) => f.name === safeFolderName(name.trim()));
-      if (exists && !confirm(t('storage.overwrite', { name: safeFolderName(name.trim()) }))) return;
+      if (exists && !(await askConfirm(t('storage.overwrite', { name: safeFolderName(name.trim()) })))) return;
       const { loc } = await prepareProjectFolder(svc, name.trim(), { existing: list });
       const r = await folderSave(loc, project, exists ? 'overwrite' : 'create');
       onSaved(name.trim(), { ...loc, rev: r.rev });
@@ -727,7 +728,7 @@ export function DriveOpenPrompt({
   onClose,
 }: {
   intent: DriveIntent;
-  confirmDiscard: () => boolean;
+  confirmDiscard: () => boolean | Promise<boolean>;
   onOpened: (p: Project, name: string, loc: Location, notes: string[]) => void;
   onCreate: (loc: Location) => void;
   onClose: () => void;
@@ -738,7 +739,7 @@ export function DriveOpenPrompt({
   const others = intent.action === 'open' ? intent.ids.length - 1 : 0;
 
   const go = async () => {
-    if (!confirmDiscard()) return;
+    if (!(await confirmDiscard())) return;
     setBusy(true);
     setMsg(null);
     try {

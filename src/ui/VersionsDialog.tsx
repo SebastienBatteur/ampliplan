@@ -3,6 +3,7 @@ import { useStore } from '../store';
 import { deleteVersion, listVersions, loadVersion, parseProject, VERSIONS_PER_PROJECT, type LocalVersion } from '../io/storage';
 import { errorText } from './errors';
 import { useModalDialog } from './a11y';
+import { askConfirm } from './appDialog';
 
 /**
  * Versions locales : historique gardé dans le navigateur à chaque enregistrement, conflit ou enregistrement en
@@ -28,7 +29,7 @@ export function VersionsDialog({ onClose, onOpened }: { onClose: () => void; onO
   }, []);
 
   const open = async (v: Omit<LocalVersion, 'data'>) => {
-    if (useStore.getState().dirty && !window.confirm(t('file.unsaved'))) return;
+    if (useStore.getState().dirty && !(await askConfirm(t('file.unsaved')))) return;
     try {
       const full = await loadVersion(v.vid);
       if (!full) return;

@@ -113,7 +113,7 @@ export class DirectoryBackend implements FolderBackend {
  * « Exporter en dossier » : choisit un dossier, y crée (ou complète) « <nom du projet>/ ». Un projet déjà présent
  * n'est remplacé qu'après confirmation (`confirmReplace`). Renvoie le nombre de fichiers écrits.
  */
-export async function exportToDirectory(project: Project, name: string, confirmReplace: (folder: string) => boolean = (f) => window.confirm(f)): Promise<{ files: number; folder: string } | null> {
+export async function exportToDirectory(project: Project, name: string, confirmReplace: (folder: string) => boolean | Promise<boolean> = (f) => window.confirm(f)): Promise<{ files: number; folder: string } | null> {
   const picker = (window as Window & { showDirectoryPicker?: (o?: unknown) => Promise<DirHandle> }).showDirectoryPicker;
   if (!picker) return null;
   // Documents vérifiés avant de toucher au disque (MissingAssetsError sinon)
@@ -133,7 +133,7 @@ export async function exportToDirectory(project: Project, name: string, confirmR
   try {
     r = await saveToFolder(b, text, docs, project.meta.title, { expected: null });
   } catch (e) {
-    if (!(e instanceof ConflictError) || !confirmReplace(folder)) throw e;
+    if (!(e instanceof ConflictError) || !(await confirmReplace(folder))) throw e;
     r = await saveToFolder(b, text, docs, project.meta.title, { expected: 'any' });
   }
   return { files: r.uploaded + 1, folder };

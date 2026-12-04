@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Fenêtres de l'appli à la place de celles du navigateur (2026-12-04)
+
+- Les questions, confirmations et messages (dimensions du redressement, échelle, nom d'une pièce ou d'une page,
+  remplacement des murs, projet non enregistré, écrasement d'un fichier…) s'ouvrent dans une fenêtre de l'appli et non
+  plus dans celle du navigateur, bloquée ou mal affichée dans certains navigateurs intégrés, applications installées,
+  iPhone et Android. Entrée valide, Échap annule ; boutons assez grands pour le doigt.
+
 ### Tracer les murs : cotes lues par l'IA (2026-12-04)
 
 - Si l'IA est activée et autorisée pour le plan, « Tracer les murs » lui fait lire les cotes du plan. Leur valeur

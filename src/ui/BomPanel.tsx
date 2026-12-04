@@ -9,6 +9,7 @@ import { safeName } from '../io/storage';
 import { fmtNum } from './labels';
 import { MARK } from '../assist/marks';
 import { circuitCsv, circuitRows } from '../print/circuitList';
+import { showMessage } from './appDialog';
 
 /** Hook : liste du matériel du projet (mémorisée). */
 export function useBom(): BomLine[] {
@@ -121,7 +122,7 @@ export function BomPanel() {
           onClick={() => {
             const r = estimateCableLengths(useStore.getState().project);
             if (r.estimated) useStore.getState().applyProject(() => r.project);
-            alert([t('bom.estimated', { n: r.estimated }), r.notPlaced ? t('sync.cablesNotPlaced', { n: r.notPlaced }) : '', r.noBoard ? t('sync.cablesNoBoard', { n: r.noBoard }) : ''].filter(Boolean).join('\n'));
+            void showMessage([t('bom.estimated', { n: r.estimated }), r.notPlaced ? t('sync.cablesNotPlaced', { n: r.notPlaced }) : '', r.noBoard ? t('sync.cablesNoBoard', { n: r.noBoard }) : ''].filter(Boolean).join('\n'));
           }}
         >
           {t('bom.estimate')}
