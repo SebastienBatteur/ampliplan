@@ -103,3 +103,28 @@ describe('Nouveau projet : documents', () => {
     expect(note).toContain('1 document(s) gardé(s)');
   });
 });
+
+// Tests d'origine de ce fichier (ADR-0010, décision 8) : un relevé créé sans passer par l'étape Alimentation n'a ni
+// réseau ni courant de branchement supposés ; une conception garde les valeurs proposées.
+function createNow(kind: 'new' | 'existing'): Project {
+  let created: Project | undefined;
+  const el = mount(kind, (p) => (created = p));
+  act(() => button(el, 'Créer maintenant').click());
+  return created!;
+}
+
+describe('Assistant nouveau projet : réseau', () => {
+  it('relevé créé tout de suite : réseau et courant du branchement inconnus', () => {
+    const p = createNow('existing');
+    expect(p.meta.installationKind).toBe('existing');
+    expect(p.meta.supply).toBe('');
+    expect(p.meta.mainCurrent).toBeUndefined();
+  });
+
+  it('conception créée tout de suite : valeurs proposées (inchangé)', () => {
+    const p = createNow('new');
+    expect(p.meta.installationKind).toBe('new');
+    expect(p.meta.supply).toMatch(/230V/);
+    expect(p.meta.mainCurrent).toBe(40);
+  });
+});
