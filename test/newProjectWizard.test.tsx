@@ -14,9 +14,9 @@ vi.mock('../src/io/projectData', async (orig) => {
 });
 
 // Lecture du compteur tenue en attente par le test
-let meterDone: ((supply: string) => void) | undefined;
+let meterDone: ((supply: string, breakerA?: number) => void) | undefined;
 vi.mock('../src/ocr/meter', () => ({
-  readMeter: () => new Promise((resolve) => (meterDone = (supply) => resolve({ plate: { supply } }))),
+  readMeter: () => new Promise((resolve) => (meterDone = (supply, breakerA) => resolve({ plate: { supply, breakerA } }))),
 }));
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -146,6 +146,20 @@ describe('Nouveau projet : lectures en cours', () => {
     expect((el.querySelector('select') as HTMLSelectElement).value).toBe('3N x 400V ~ 50Hz');
     await act(async () => button(el, 'Créer le projet').click());
     expect(created!.meta.supply).toBe('3N x 400V ~ 50Hz');
+  });
+
+  it('disjoncteur de branchement lu sur la photo : courant du branchement pré-rempli', async () => {
+    let created: Project | undefined;
+    const el = mount('existing', (p) => (created = p));
+    next(el, 1);
+    drop(el, new File(['x'], 'compteur.jpg', { type: 'image/jpeg' }));
+    await act(async () => undefined);
+    await act(async () => meterDone!('2 x 230V ~ 50Hz', 40));
+    expect(el.textContent).toContain('Disjoncteur de branchement lu : 40 A');
+    next(el, 3);
+    expect(el.textContent).toContain('Disjoncteur de branchement lu sur la photo : 40 A');
+    await act(async () => button(el, 'Créer le projet').click());
+    expect(created!.meta.mainCurrent).toBe(40);
   });
 
   it('assistant fermé pendant la lecture des fichiers : aucun projet créé', async () => {

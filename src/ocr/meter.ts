@@ -48,6 +48,9 @@ export async function readMeter(photo: Blob, lang: string, progress?: (f: number
       ai = 'used';
       const supply = supplyFromAi(r);
       const seen = [r.voltage ? r.voltage + ' V' : '', r.phases ? `${r.phases} ph` : '', r.maxCurrentA ? `${r.baseCurrentA ?? '?'}(${r.maxCurrentA}) A` : ''].filter(Boolean);
+      // Disjoncteur de branchement lu par l'IA : seulement un calibre normalisé, sans remplacer celui de la lecture locale
+      const b = r.mainBreakerA;
+      if (!plate.breakerA && b && [16, 20, 25, 32, 40, 50, 63, 80, 100].includes(b)) plate = { ...plate, breakerA: b, evidence: [...plate.evidence, `${b} A`] };
       if (supply) return { plate: { ...plate, supply, options: undefined, evidence: [...plate.evidence, ...seen] }, source: 'ai', ai, issues: [] };
       if (r.phases === 3 && !plate.options) plate = { ...plate, phases: 3, options: ['3N x 400V ~ 50Hz', '3 x 230V ~ 50Hz'], evidence: [...plate.evidence, ...seen] };
       const p = AI_PROBLEM[r.problem];

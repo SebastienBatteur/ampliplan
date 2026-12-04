@@ -38,6 +38,11 @@ export interface MeterPlate {
   supply?: string;
   /** Triphasé lu (« 3x10(40) A ») sans la tension : avec ou sans neutre, à choisir par l'utilisateur. */
   options?: string[];
+  /**
+   * Calibre du disjoncteur de branchement, s'il est sur la photo (« 40 A », « In 40A », « C40 ») : un seul calibre
+   * normalisé lu en dehors du courant du compteur, sinon rien. Toujours à confirmer par l'utilisateur.
+   */
+  breakerA?: number;
   /** Extraits du texte qui justifient la lecture (affichés à l'utilisateur). */
   evidence: string[];
 }
@@ -78,7 +83,31 @@ export function readMeterPlate(raw: string): MeterPlate {
     if (!out.evidence.includes(delta[0].trim())) out.evidence.push(delta[0].trim());
   } else if (out.phases === 1 && out.voltage) out.supply = '2 x 230V ~ 50Hz';
   else if (out.phases === 3) out.options = ['3N x 400V ~ 50Hz', '3 x 230V ~ 50Hz'];
+  const breaker = readBreaker(cur ? t.replace(cur[0], ' ') : t);
+  if (breaker) {
+    out.breakerA = breaker.a;
+    out.evidence.push(breaker.seen);
+  }
   return out;
+}
+
+/** Calibres possibles d'un disjoncteur de branchement (A). */
+const BREAKER_RATINGS = [16, 20, 25, 32, 40, 50, 63, 80, 100];
+
+/**
+ * Disjoncteur de branchement à côté du compteur : « 40 A », « In = 40 A », « C40 ». Le courant du compteur
+ * (« 10(40) A ») est retiré avant. Plusieurs calibres différents : on ne choisit pas.
+ */
+function readBreaker(t: string): { a: number; seen: string } | undefined {
+  const found = new Map<number, string>();
+  const re = /(?:^|[^0-9(.,A-Za-z])(?:[BCD]\s?(\d{2,3})(?![0-9])|(\d{2,3})\s?A\b(?!\s*\)))/g;
+  for (let m = re.exec(t); m; m = re.exec(t)) {
+    const a = Number(m[1] ?? m[2]);
+    if (BREAKER_RATINGS.includes(a) && !found.has(a)) found.set(a, m[0].trim());
+  }
+  if (found.size !== 1) return undefined;
+  const [[a, seen]] = [...found];
+  return { a, seen };
 }
 
 export interface DeviceText {

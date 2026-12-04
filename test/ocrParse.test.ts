@@ -26,6 +26,18 @@ describe('OCR — plaque de compteur', () => {
   it('rien de reconnaissable : aucune proposition', () => {
     expect(readMeterPlate('kWh 0 7 3 3 6 3 6 T1')).toEqual({ evidence: [] });
   });
+
+  it('disjoncteur de branchement sur la photo : son calibre, pas le courant du compteur', () => {
+    const m = readMeterPlate('230V ~ 50Hz\n5 (60)A\nLegrand\n40 A\n500 mA');
+    expect(m).toMatchObject({ maxA: 60, breakerA: 40 });
+    expect(readMeterPlate('3x230/400V 10(40) A\nIn = 25A').breakerA).toBe(25);
+    expect(readMeterPlate('230V 50Hz C63').breakerA).toBe(63);
+  });
+
+  it('disjoncteur : courant du compteur seul ou calibres contradictoires, rien de proposé', () => {
+    expect(readMeterPlate('AEG\nT2C14G11 NO 40 005\n220/380 V Y 3x10(40) A 50 Hz').breakerA).toBeUndefined();
+    expect(readMeterPlate('230V 5(60)A\n40 A 25 A').breakerA).toBeUndefined();
+  });
 });
 
 describe('OCR — inscriptions des appareils', () => {

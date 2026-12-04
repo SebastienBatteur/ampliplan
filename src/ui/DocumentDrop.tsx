@@ -76,9 +76,20 @@ export function releaseThumbs(items: PendingDoc[]) {
  * Zone où déposer des fichiers (ou les choisir), avec pour chacun son type : plan, photo du tableau, photo du
  * compteur, ancien schéma, autre. La photo du compteur est lue sur place (lecture locale, l'IA seulement si elle est
  * configurée pour cet usage) : le réseau lu est passé à `onSupply` (`chosen` : choisi par l'utilisateur entre deux
- * lectures possibles), jamais appliqué d'office ailleurs.
+ * lectures possibles), le calibre du disjoncteur de branchement, s'il est sur la photo, à `onBreaker` ; jamais appliqués
+ * d'office ailleurs.
  */
-export function DocumentDrop({ items, onChange, onSupply }: { items: PendingDoc[]; onChange: (f: (prev: PendingDoc[]) => PendingDoc[]) => void; onSupply?: (supply: string, chosen?: boolean) => void }) {
+export function DocumentDrop({
+  items,
+  onChange,
+  onSupply,
+  onBreaker,
+}: {
+  items: PendingDoc[];
+  onChange: (f: (prev: PendingDoc[]) => PendingDoc[]) => void;
+  onSupply?: (supply: string, chosen?: boolean) => void;
+  onBreaker?: (amps: number) => void;
+}) {
   const t = useStore((s) => s.t);
   const lang = useStore((s) => s.lang);
   const input = useRef<HTMLInputElement>(null);
@@ -99,6 +110,7 @@ export function DocumentDrop({ items, onChange, onSupply }: { items: PendingDoc[
       if (!current()) return;
       patch({ busy: false, outcome });
       if (outcome.plate.supply) onSupply?.(outcome.plate.supply);
+      if (outcome.plate.breakerA) onBreaker?.(outcome.plate.breakerA);
     } catch (e) {
       if (current()) patch({ busy: false, error: e instanceof Error ? e.message : String(e) });
     }
@@ -185,6 +197,20 @@ export function DocumentDrop({ items, onChange, onSupply }: { items: PendingDoc[
 }
 
 function MeterNote({ m, t, onSupply }: { m: NonNullable<PendingDoc['meter']>; t: T; onSupply?: (supply: string, chosen?: boolean) => void }) {
+  const a = m.outcome?.plate.breakerA;
+  return (
+    <>
+      <SupplyNote m={m} t={t} onSupply={onSupply} />
+      {a && (
+        <p className="small doc-note" role="status">
+          {t(onSupply ? 'docs.breakerRead' : 'docs.breakerReadOnly', { a })}
+        </p>
+      )}
+    </>
+  );
+}
+
+function SupplyNote({ m, t, onSupply }: { m: NonNullable<PendingDoc['meter']>; t: T; onSupply?: (supply: string, chosen?: boolean) => void }) {
   if (m.busy) return <p className="muted small doc-note" role="status">{t('ocr.loading')}</p>;
   if (m.error) return <p className="error-text small doc-note">{t('ocr.error', { msg: m.error })}</p>;
   const plate = m.outcome?.plate;

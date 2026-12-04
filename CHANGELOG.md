@@ -9,6 +9,9 @@
   quel ordre. Les dimensions se lisent sur les cotes du plan : « 10 x 8,4 » (mètres) ou « 1000 x 840 » (centimètres) ;
   plus de valeur d'exemple acceptée par mégarde. Laissées vides, le plan est redressé à ses proportions, puis l'outil
   « Mettre à l'échelle » est proposé.
+- Photo du compteur : le calibre du disjoncteur de branchement, s'il est sur la photo, est lu (lecture locale ; l'IA
+  seulement si elle est configurée) et pré-remplit le courant du branchement, à vérifier. Un seul calibre normalisé lu
+  en dehors du courant du compteur, sinon rien n'est proposé.
 
 ### Nouveau projet : documents joints, prise de terre d'un relevé (2026-12-04)
 

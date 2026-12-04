@@ -55,6 +55,12 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
       releaseThumbs(kept.current);
     };
   }, []);
+  // Calibre du disjoncteur de branchement lu sur la photo : pré-remplit le courant du branchement s'il est encore vide
+  const [breakerRead, setBreakerRead] = useState<number | null>(null);
+  const onBreaker = (a: number) => {
+    setBreakerRead(a);
+    setMainCurrent((prev) => prev ?? String(a));
+  };
   const onSupply = (s: string, chosen = false) => {
     setSupplyRead(s);
     setSupply((prev) => (chosen ? s : (prev ?? s)));
@@ -172,7 +178,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
         {step === 1 && (
           <div className="wizard-body">
             <p className="muted small">{t('wizard.documentsHelp')}</p>
-            <DocumentDrop items={docs} onChange={setDocs} onSupply={onSupply} />
+            <DocumentDrop items={docs} onChange={setDocs} onSupply={onSupply} onBreaker={onBreaker} />
           </div>
         )}
 
@@ -198,6 +204,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
               </select>
             </label>
             {field(t('wizard.mainCurrent'), mainCurrent, setMainCurrent, { inputMode: 'numeric' })}
+            {breakerRead && <p className="small" role="status">{t('wizard.breakerFromMeter', { a: breakerRead })}</p>}
             {kind === 'existing' && (
               <label className="field">
                 <span>{t('wizard.earth')}</span>

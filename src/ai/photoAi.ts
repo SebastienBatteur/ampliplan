@@ -21,6 +21,10 @@ export const MeterAiReading = z.object({
   baseCurrentA: z.number().nullable(),
   maxCurrentA: z.number().nullable().describe('Courant maximal, entre parenthèses sur la plaque (ex. 40 dans « 10(40) A »)'),
   frequencyHz: z.number().nullable(),
+  mainBreakerA: z
+    .number()
+    .nullable()
+    .describe('Calibre du disjoncteur de branchement à côté du compteur, s’il est sur la photo (ex. 40 pour « 40 A ») ; pas le courant du compteur ; null sinon'),
   problem: PROBLEM,
 });
 export type MeterAiReadingT = z.infer<typeof MeterAiReading>;
@@ -28,7 +32,8 @@ export type MeterAiReadingT = z.infer<typeof MeterAiReading>;
 export function meterPrompt(lang: string): string {
   return (
     'Photo of an electricity meter (Belgium). Read ONLY what is printed on its rating plate: voltage, number of phases, ' +
-    'base and maximum current, frequency. Ignore the consumption index (kWh digits). Use null when you cannot read a value. ' +
+    'base and maximum current, frequency. If the main breaker next to the meter is visible, also read its rated current ' +
+    '(e.g. 40 for "40 A"), never the meter current. Ignore the consumption index (kWh digits). Use null when you cannot read a value. ' +
     `If the photo quality prevents reading, set "problem". Language for any text: "${lang}".`
   );
 }

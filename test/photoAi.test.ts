@@ -3,7 +3,7 @@ import { MeterAiReading, PlanAiReading, supplyFromAi, type MeterAiReadingT } fro
 import { mergeRooms } from '../src/ocr/plan';
 import { aiFor, DEFAULT_AI, saveAiSettings, setSessionKey } from '../src/ai/settings';
 
-const meter = (r: Partial<MeterAiReadingT>): MeterAiReadingT => ({ phases: null, voltage: null, neutral: null, baseCurrentA: null, maxCurrentA: null, frequencyHz: null, problem: 'none', ...r });
+const meter = (r: Partial<MeterAiReadingT>): MeterAiReadingT => ({ phases: null, voltage: null, neutral: null, baseCurrentA: null, maxCurrentA: null, frequencyHz: null, mainBreakerA: null, problem: 'none', ...r });
 
 describe('IA après l’OCR — compteur', () => {
   it('alimentation déduite seulement sans ambiguïté', () => {
