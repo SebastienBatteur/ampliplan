@@ -62,8 +62,9 @@ export function docTypeOf(s: SourceDoc, kindOf: (id: string) => string | undefin
 }
 
 /** Range les documents dans le projet ; `planName(n)` : nom d'une nouvelle page de plan. */
-export function placeDocuments(project: Project, docs: ReadDoc[], planName: (n: number) => string, now = new Date().toISOString()): { project: Project; plans: number; boardPhoto: boolean; kept: number } {
+export function placeDocuments(project: Project, docs: ReadDoc[], planName: (n: number) => string, now = new Date().toISOString()): { project: Project; plans: number; boardPhoto: boolean; kept: number; rejected: string[] } {
   let p = project;
+  const rejected: string[] = [];
   let plans = 0;
   let boardPhoto = false;
   const sources: SourceDoc[] = [];
@@ -71,7 +72,11 @@ export function placeDocuments(project: Project, docs: ReadDoc[], planName: (n: 
   const board = nodes.find((n) => n.kind === 'board');
   const meter = nodes.find((n) => n.kind === 'meter');
   const keep = (d: ReadDoc, about?: string, kind: SourceKind = SOURCE_KIND[d.type]) => {
-    if (!d.sha256) return;
+    // Original pas rangé dans le magasin de fichiers : rien à garder, le fichier est signalé non joint
+    if (!d.sha256) {
+      rejected.push(d.name);
+      return;
+    }
     sources.push({
       id: evidenceId('src'),
       sha256: d.sha256,
@@ -114,5 +119,5 @@ export function placeDocuments(project: Project, docs: ReadDoc[], planName: (n: 
     const ev = p.evidence ?? emptyEvidence();
     p = { ...p, evidence: { ...ev, sources: [...ev.sources, ...sources] } };
   }
-  return { project: p, plans, boardPhoto, kept: sources.length };
+  return { project: p, plans, boardPhoto, kept: sources.length, rejected };
 }

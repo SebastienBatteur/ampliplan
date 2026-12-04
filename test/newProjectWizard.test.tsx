@@ -13,7 +13,15 @@ vi.mock('../src/io/projectData', async (orig) => {
   return { ...real, assetSession: { ...real.assetSession, store: { add: async () => ({ sha256: 'c'.repeat(64) }) } } };
 });
 
+// Lecture du compteur tenue en attente par le test
+let meterDone: ((supply: string) => void) | undefined;
+vi.mock('../src/ocr/meter', () => ({
+  readMeter: () => new Promise((resolve) => (meterDone = (supply) => resolve({ plate: { supply } }))),
+}));
+
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
+URL.createObjectURL ??= () => 'blob:aperçu';
+URL.revokeObjectURL ??= () => undefined;
 
 let root: Root | null = null;
 afterEach(() => {
@@ -23,6 +31,7 @@ afterEach(() => {
 });
 
 function mount(kind: 'new' | 'existing', onCreate: (p: Project, note?: string) => void) {
+  meterDone = undefined;
   act(() => useStore.getState().setLang('fr'));
   const host = document.createElement('div');
   document.body.append(host);
@@ -101,6 +110,54 @@ describe('Nouveau projet : documents', () => {
     });
     expect(p.evidence?.sources).toEqual([expect.objectContaining({ kind: 'oldSchema', label: 'ancien.pdf', sha256: 'c'.repeat(64) })]);
     expect(note).toContain('1 document(s) gardé(s)');
+  });
+});
+
+describe('Nouveau projet : lectures en cours', () => {
+  const drop = (el: HTMLElement, file: File) => {
+    const input = el.querySelector('input[type=file]') as HTMLInputElement;
+    Object.defineProperty(input, 'files', { value: [file], configurable: true });
+    act(() => void input.dispatchEvent(new Event('change', { bubbles: true })));
+  };
+
+  it('photo du compteur retirée pendant sa lecture : le réseau lu est ignoré', async () => {
+    let created: Project | undefined;
+    const el = mount('existing', (p) => (created = p));
+    next(el, 3);
+    drop(el, new File(['x'], 'compteur.jpg', { type: 'image/jpeg' }));
+    await act(async () => undefined);
+    expect(meterDone).toBeDefined();
+    act(() => (el.querySelector('button[aria-label="Retirer compteur.jpg"]') as HTMLButtonElement).click());
+    await act(async () => meterDone!('3N x 400V ~ 50Hz'));
+    next(el, 1);
+    await act(async () => button(el, 'Créer le projet').click());
+    expect(created!.meta.supply).toBe('');
+  });
+
+  it('photo du compteur gardée : le réseau lu est proposé', async () => {
+    let created: Project | undefined;
+    const el = mount('existing', (p) => (created = p));
+    next(el, 3);
+    drop(el, new File(['x'], 'compteur.jpg', { type: 'image/jpeg' }));
+    await act(async () => undefined);
+    await act(async () => meterDone!('3N x 400V ~ 50Hz'));
+    next(el, 1);
+    await act(async () => button(el, 'Créer le projet').click());
+    expect(created!.meta.supply).toBe('3N x 400V ~ 50Hz');
+  });
+
+  it('assistant fermé pendant la lecture des fichiers : aucun projet créé', async () => {
+    const onCreate = vi.fn();
+    const el = mount('existing', onCreate);
+    next(el, 3);
+    drop(el, new File(['%PDF-1.4'], 'ancien.pdf', { type: 'application/pdf' }));
+    choose(el.querySelector('select[aria-label="Type du fichier ancien.pdf"]') as HTMLSelectElement, 'oldSchema');
+    next(el, 1);
+    act(() => button(el, 'Créer le projet').click());
+    act(() => root!.unmount());
+    root = null;
+    await act(async () => new Promise((r) => setTimeout(r, 20)));
+    expect(onCreate).not.toHaveBeenCalled();
   });
 });
 

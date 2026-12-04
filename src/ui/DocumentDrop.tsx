@@ -49,10 +49,10 @@ export async function readDocs(items: PendingDoc[], t: T): Promise<{ docs: ReadD
   return { docs, failed };
 }
 
-/** Joint les fichiers au projet : message à afficher (pages de plan, photo du tableau, documents gardés, échecs). */
-export async function attachDocs(project: Project, items: PendingDoc[], t: T): Promise<{ project: Project; note: string }> {
-  const { docs, failed } = await readDocs(items, t);
-  const r = placeDocuments(project, docs, (n) => t('docs.planPage', { n }));
+/** Range dans le projet des fichiers déjà lus : message à afficher (pages de plan, photo du tableau, documents gardés, échecs). */
+export function placeRead(project: Project, read: { docs: ReadDoc[]; failed: string[] }, t: T): { project: Project; note: string } {
+  const r = placeDocuments(project, read.docs, (n) => t('docs.planPage', { n }));
+  const failed = [...read.failed, ...r.rejected];
   const parts = [
     r.plans ? t('docs.donePlans', { n: r.plans }) : '',
     r.boardPhoto ? t('docs.doneBoardPhoto') : '',
@@ -60,6 +60,16 @@ export async function attachDocs(project: Project, items: PendingDoc[], t: T): P
     failed.length ? t('docs.failed', { files: failed.join(', ') }) : '',
   ];
   return { project: r.project, note: parts.filter(Boolean).join(' ') };
+}
+
+/** Lit puis joint les fichiers au projet donné. */
+export async function attachDocs(project: Project, items: PendingDoc[], t: T): Promise<{ project: Project; note: string }> {
+  return placeRead(project, await readDocs(items, t), t);
+}
+
+/** Libère les aperçus : à appeler par le composant qui garde les fichiers, quand il n'en a plus besoin. */
+export function releaseThumbs(items: PendingDoc[]) {
+  for (const it of items) if (it.thumb) URL.revokeObjectURL(it.thumb);
 }
 
 /**
@@ -73,23 +83,24 @@ export function DocumentDrop({ items, onChange, onSupply }: { items: PendingDoc[
   const lang = useStore((s) => s.lang);
   const input = useRef<HTMLInputElement>(null);
   const [over, setOver] = useState(false);
-  const thumbs = useRef(new Set<string>());
-  useEffect(() => {
-    const set = thumbs.current;
-    return () => set.forEach((u) => URL.revokeObjectURL(u));
-  }, []);
+  // Lecture en cours de chaque photo de compteur : une lecture dont le fichier a été retiré ou a changé de type est ignorée
+  const reads = useRef(new Map<string, number>());
 
   const readMeterOf = async (it: PendingDoc) => {
-    const patch = (m: PendingDoc['meter']) => onChange((xs) => xs.map((x) => (x.id === it.id ? { ...x, meter: m } : x)));
+    const token = (reads.current.get(it.id) ?? 0) + 1;
+    reads.current.set(it.id, token);
+    const current = () => reads.current.get(it.id) === token;
+    const patch = (m: PendingDoc['meter']) => onChange((xs) => xs.map((x) => (x.id === it.id && x.type === 'meterPhoto' ? { ...x, meter: m } : x)));
     patch({ busy: true });
     try {
       checkFileSize(it.file, 'image');
       const { readMeter } = await import('../ocr/meter');
       const outcome = await readMeter(it.file, lang);
+      if (!current()) return;
       patch({ busy: false, outcome });
       if (outcome.plate.supply) onSupply?.(outcome.plate.supply);
     } catch (e) {
-      patch({ busy: false, error: e instanceof Error ? e.message : String(e) });
+      if (current()) patch({ busy: false, error: e instanceof Error ? e.message : String(e) });
     }
   };
 
@@ -98,7 +109,6 @@ export function DocumentDrop({ items, onChange, onSupply }: { items: PendingDoc[
     if (!list.length) return;
     const added: PendingDoc[] = list.map((file) => {
       const thumb = file.type.startsWith('image/') ? URL.createObjectURL(file) : undefined;
-      if (thumb) thumbs.current.add(thumb);
       return { id: 'doc' + ++seq, file, type: guessDocType(file.name, file.type) ?? '', thumb };
     });
     onChange((xs) => [...xs, ...added]);
@@ -106,15 +116,14 @@ export function DocumentDrop({ items, onChange, onSupply }: { items: PendingDoc[
   };
 
   const setType = (it: PendingDoc, type: DocType | '') => {
+    if (type !== 'meterPhoto') reads.current.delete(it.id);
     onChange((xs) => xs.map((x) => (x.id === it.id ? { ...x, type, meter: type === 'meterPhoto' ? x.meter : undefined } : x)));
     if (type === 'meterPhoto' && !it.meter && it.file.type.startsWith('image/')) void readMeterOf({ ...it, type });
   };
 
   const remove = (it: PendingDoc) => {
-    if (it.thumb) {
-      URL.revokeObjectURL(it.thumb);
-      thumbs.current.delete(it.thumb);
-    }
+    reads.current.delete(it.id);
+    if (it.thumb) URL.revokeObjectURL(it.thumb);
     onChange((xs) => xs.filter((x) => x.id !== it.id));
   };
 
@@ -179,7 +188,9 @@ function MeterNote({ m, t, onSupply }: { m: NonNullable<PendingDoc['meter']>; t:
   if (m.busy) return <p className="muted small doc-note" role="status">{t('ocr.loading')}</p>;
   if (m.error) return <p className="error-text small doc-note">{t('ocr.error', { msg: m.error })}</p>;
   const plate = m.outcome?.plate;
-  if (plate?.supply) return <p className="small doc-note" role="status">{t('docs.meterRead', { supply: plate.supply })}</p>;
+  // Sans étape Alimentation (assistant de relevé) : la lecture est seulement montrée, rien n'est à choisir ici
+  if (plate?.supply) return <p className="small doc-note" role="status">{t(onSupply ? 'docs.meterRead' : 'docs.meterReadOnly', { supply: plate.supply })}</p>;
+  if (plate?.options?.length && !onSupply) return <p className="small doc-note" role="status">{t('docs.meterOptionsOnly', { supplies: plate.options.join(' / ') })}</p>;
   if (plate?.options?.length)
     return (
       <p className="small doc-note" role="status">
@@ -191,7 +202,7 @@ function MeterNote({ m, t, onSupply }: { m: NonNullable<PendingDoc['meter']>; t:
         ))}
       </p>
     );
-  return <p className="muted small doc-note" role="status">{t('docs.meterUnread')}</p>;
+  return <p className="muted small doc-note" role="status">{t(onSupply ? 'docs.meterUnread' : 'docs.meterUnreadOnly')}</p>;
 }
 
 /** Documents du dossier (ajoutés à la création ou ensuite) : liste, ouverture, et ajout d'autres fichiers. */
@@ -201,6 +212,9 @@ export function ProjectDocuments() {
   const [items, setItems] = useState<PendingDoc[]>([]);
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState('');
+  const kept = useRef(items);
+  kept.current = items;
+  useEffect(() => () => releaseThumbs(kept.current), []);
   const kinds = new Map([...walk(project.roots)].map((x) => [x.node.id, x.node.kind as string]));
   const sources = project.evidence?.sources.filter((s) => s.sha256 && !s.duplicateOf) ?? [];
 
@@ -222,10 +236,20 @@ export function ProjectDocuments() {
   const attach = async () => {
     setBusy(true);
     try {
-      const r = await attachDocs(useStore.getState().project, items, t);
-      useStore.getState().applyProject(() => r.project);
-      setItems([]);
-      setNote(r.note);
+      const sent = items;
+      const read = await readDocs(sent, t);
+      // Rangés dans le projet tel qu'il est à la fin de la lecture : une décision prise pendant ce temps est gardée
+      let msg = '';
+      useStore.getState().applyProject((p) => {
+        const r = placeRead(p, read, t);
+        msg = r.note;
+        return r.project;
+      });
+      // Seuls les fichiers envoyés quittent la liste : ceux choisis pendant la lecture restent à joindre
+      const ids = new Set(sent.map((x) => x.id));
+      releaseThumbs(sent);
+      setItems((xs) => xs.filter((x) => !ids.has(x.id)));
+      setNote(msg);
     } finally {
       setBusy(false);
     }

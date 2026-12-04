@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { createNode, emptyProject, walk } from '../model/tree';
 import { typicalHouseProject } from '../model/templates';
@@ -6,7 +6,7 @@ import { newExistingProject } from '../assist/project';
 import { loadInstallerProfile, saveInstallerProfile } from '../io/recent';
 import type { Project } from '../model/types';
 import { useModalDialog } from './a11y';
-import { attachDocs, DocumentDrop, type PendingDoc } from './DocumentDrop';
+import { attachDocs, DocumentDrop, releaseThumbs, type PendingDoc } from './DocumentDrop';
 
 const SUPPLIES = ['2 x 230V ~ 50Hz', '3 x 230V ~ 50Hz', '3N x 400V ~ 50Hz'];
 
@@ -43,6 +43,17 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
   // Réseau lu sur la photo du compteur : proposé dans l'étape Alimentation, tant que l'utilisateur n'en a pas choisi un
   const [supplyRead, setSupplyRead] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  // Assistant fermé pendant la lecture des fichiers : le projet n'est pas créé ; aperçus libérés à la fermeture
+  const open = useRef(true);
+  const kept = useRef(docs);
+  kept.current = docs;
+  useEffect(() => {
+    open.current = true;
+    return () => {
+      open.current = false;
+      releaseThumbs(kept.current);
+    };
+  }, []);
   const onSupply = (s: string, chosen = false) => {
     setSupplyRead(s);
     setSupply((prev) => (chosen ? s : (prev ?? s)));
@@ -83,7 +94,7 @@ export function NewProjectWizard({ initialKind, onClose, onCreate }: { initialKi
         setBusy(false);
       }
     }
-    onCreate(p, note);
+    if (open.current) onCreate(p, note);
   };
 
   const field = (label: string, value: string, set: (v: string) => void, extra: { placeholder?: string; autoComplete?: string; inputMode?: 'numeric' | 'text' } = {}) => (

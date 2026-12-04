@@ -56,6 +56,8 @@ describe('placeDocuments', () => {
     const r = placeDocuments(emptyProject(), [{ ...doc('other', 'a', false), sha256: '' }], planName);
     expect(r.kept).toBe(0);
     expect(r.project.evidence).toBeUndefined();
+    // Signalé comme non joint, pas écarté sans un mot
+    expect(r.rejected).toEqual(['other.jpg']);
   });
 });
 
