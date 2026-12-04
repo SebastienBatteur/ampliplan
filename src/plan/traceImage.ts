@@ -2,6 +2,7 @@
  * Liaison navigateur de src/plan/trace.ts : lecture de l'image de fond, redressement, détection des murs,
  * et conversion pixels ↔ millimètres du plan (position, taille et rotation de l'image sur la page).
  */
+import { attachedOnly, cotesInMm, fitCotes, joinEnds, type CoteFit, type CoteRead } from './cotes';
 import type { PlanPage, Pt } from '../model/types';
 import { I18nError } from '../i18n/error';
 import { applyH, bandGaps, clipToPolygon, darkMask, density, doorsFromGaps, extractWalls, homography, insetOutline, opening, outlineEdges, outlineQuad, quadSize, rectify, rectifyMargins, squareOutline, toGray, type RGBA } from './trace';
@@ -115,12 +116,19 @@ export function facadeOutline(bg: Bg): Pt[] | null {
  * Fond redressé (contour du bâtiment ou rectangle des façades connu) : les façades sont posées d'après le contour,
  * et la détection se limite à l'intérieur (les cotes et textes autour du plan sont ignorés).
  */
-export async function tracePlan(bg: Bg): Promise<{ walls: PlanPage['walls']; openings: PlanPage['openings'] }> {
-  return traceWalls(await loadRGBA(bg.href), bg);
+/** Résultat du tracé ; `cotes` présent quand des cotes lues ont servi (épaisseurs tirées des cotes ou par défaut). */
+export interface TraceResult {
+  walls: PlanPage['walls'];
+  openings: PlanPage['openings'];
+  cotes?: { used: number; tExt: number; tInt: number; fromCotes: boolean };
+}
+
+export async function tracePlan(bg: Bg, cotes?: CoteRead[]): Promise<TraceResult> {
+  return traceWalls(await loadRGBA(bg.href), bg, cotes);
 }
 
 /** Détection des murs sur l'image du fond déjà chargée (pixels) ; voir `tracePlan`. */
-export function traceWalls(src: RGBA, bg: Bg): { walls: PlanPage['walls']; openings: PlanPage['openings'] } {
+export function traceWalls(src: RGBA, bg: Bg, reads?: CoteRead[]): TraceResult {
   const pxPerMm = src.w / bg.w;
   const px = (mm: number) => Math.max(1, Math.round(mm * pxPerMm));
   const gray = toGray(src);
@@ -150,11 +158,22 @@ export function traceWalls(src: RGBA, bg: Bg): { walls: PlanPage['walls']; openi
   };
   const pieces = walls.filter(facade).map((w) => w.thickness).sort((a, b) => a - b);
   // Épaisseur des façades : mesurée si possible (le remplissage gris des photos est souvent pâle, d'où le minimum de 25 cm).
-  const t = Math.min(500, Math.max(250, pieces.length ? pieces[Math.floor(pieces.length / 2)] : 250));
+  let t = Math.min(500, Math.max(250, pieces.length ? pieces[Math.floor(pieces.length / 2)] : 250));
   walls = walls.filter((w) => !facade(w));
+  // Cotes lues : épaisseurs et cloisons placées d'après leurs valeurs ; murs non cotés gardés s'ils touchent un mur
+  let fit: CoteFit | null = null;
+  const inMm = reads ? cotesInMm(reads) : [];
+  if (inMm.length) {
+    fit = fitCotes(outline, walls, inMm);
+    if (!fit.used) fit = null;
+  }
+  if (fit) t = fit.tExt;
   const axis = insetOutline(outline, t / 2).map((p) => ({ x: q(p.x), y: q(p.y) }));
   const envelope = axis.map((a, i) => ({ a, b: axis[(i + 1) % axis.length], thickness: t }));
-  walls = interiorOnly(walls, envelope);
+  if (fit) {
+    const kept = attachedOnly(fit.walls, fit.confirmed, envelope).filter((w) => w.thickness <= 300);
+    walls = joinEnds(kept, envelope);
+  } else walls = interiorOnly(walls, envelope);
   // Portes intérieures : cloisons interrompues de 60 à 130 cm (y compris face à une façade)
   const found = doorsFromGaps([...envelope, ...walls]);
   walls = found.walls.filter((w) => !envelope.some((e) => same(e, w)));
@@ -198,7 +217,8 @@ export function traceWalls(src: RGBA, bg: Bg): { walls: PlanPage['walls']; openi
       );
     }
   }
-  return { walls: [...envelope, ...walls], openings };
+  const cotes = fit ? { used: fit.used, tExt: fit.tExt, tInt: fit.tInt, fromCotes: fit.fromCotes } : undefined;
+  return { walls: [...envelope, ...walls], openings, cotes };
 }
 
 /**
