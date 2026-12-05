@@ -69,7 +69,7 @@ export function maxProtectionFor(section: number, device: string = 'mcb'): numbe
 }
 
 /** Noms de pièces évoquant un local avec baignoire ou douche : simple indice, à confirmer (propriété wetRoom). */
-export const WET_ROOM = /salle\s*de\s*bain|salle\s*d['’]eau|sdb|douche|badkamer|bathroom|shower|\bbad\b|badezimmer|dusche|wellness|sauna|piscine|zwembad/i;
+export const WET_ROOM = /salle\s*de\s*bain|salle\s*d['’]eau|sdb|\bs\s*\.?\s*d\s*\.?\s*b(?:ains?)?\b|\bs\s*\.\s*de?\s*bains?\b|douche|badkamer|bathroom|shower|\bbad\b|badezimmer|dusche|wellness|sauna|piscine|zwembad/i;
 const OVERCURRENT = new Set(['mcb', 'rcbo', 'fuse']);
 const LOAD_KINDS = new Set(['socket', 'light', 'appliance', 'motor', 'domotic', 'bell', 'solarPanel', 'inverter', 'battery']);
 
@@ -89,6 +89,11 @@ function collect(roots: ElNode[]): Info[] {
   rec(roots, []);
   return out;
 }
+
+/** Matériel dont le volume se vérifie dans une salle de bain. */
+const BATH_KINDS = new Set<string>(['socket', 'light', 'switch', 'pushButton', 'appliance', 'junctionBox', 'detector', 'domotic', 'other']);
+
+const countNodes = (n: ElNode): number => 1 + n.children.reduce((s, c) => s + countNodes(c), 0);
 
 function text(n: ElNode): string {
   return [n.location, n.props.circuitName, n.props.name].filter(Boolean).join(' ');
@@ -499,6 +504,27 @@ function checkRgie(project: Project): Finding[] {
   // Différentiel dessiné sans essai noté : l'essai reste à faire (vérification, jamais bloquant).
   const tests = project.measurements.rcdTests ?? {};
   for (const { node } of infos) if (isRcd(node) && !tests[node.id]) add('R-RCD-TEST', nc, node.id, undefined, { knowledge: 'measureNeeded' });
+  // Lieu contenant une baignoire ou une douche (7.1.5) : le volume de chaque élément n'est pas dessiné, il se vérifie
+  // sur place. Prise : interdite dans les volumes 0 et 1 (hors TBTS), en volume 2 sous 30 mA ou transformateur de
+  // séparation (7.1.5.2 b à d). Autre matériel non indiqué étanche : au moins IPX4 dans les volumes 1 et 2 (AD4,
+  // tableau 7.3 ; tableau 5.4). Indiqué « Local avec baignoire ou douche », ou nom de pièce évocateur (à confirmer).
+  for (const { node } of infos) {
+    if (!BATH_KINDS.has(node.kind)) continue;
+    const byName = node.props.wetRoom !== 'yes' && node.props.wetRoom !== 'no' && WET_ROOM.test(text(node));
+    if (node.props.wetRoom !== 'yes' && !byName) continue;
+    const extra: Extra = { knowledge: 'measureNeeded', ...(byName ? { inferred: true } : {}) };
+    if (node.kind === 'socket') add('R-BATH-SOCKET', nc, node.id, undefined, extra);
+    else if (node.props.splashProof !== true) add('R-BATH-IP', nc, node.id, undefined, extra);
+  }
+  // Prise portant plus d'appareils qu'elle n'a de socles : le schéma ne correspond pas à l'installation.
+  for (const { node } of infos) {
+    if (node.kind !== 'socket') continue;
+    const apps = node.children.filter((c) => c.kind === 'appliance').length;
+    const count = Number(node.props.count) || 1;
+    if (apps > count) add('R-SOCKET-APPLIANCES', 'info', node.id, { apps, count });
+  }
+  // Éléments non raccordés à un circuit : ni numérotés ni contrôlés, le schéma est incomplet (3.1.2.1).
+  for (const n of project.loose ?? []) add('R-DOC-LOOSE', 'info', n.id, { n: countNodes(n) });
   if (re === undefined || (iso === undefined && !allCircuitsMeasured)) add('R-MEAS-MISSING', 'info', undefined, undefined, { knowledge: 'measureNeeded' });
 
   for (const { node, ancestors } of infos) {

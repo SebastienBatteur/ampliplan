@@ -1286,4 +1286,78 @@ export const CASES: RuleCase[] = [
     build: () => prj(circuit('mcb', 16, 2.5, [node('socket')])),
     expect: 'silent',
   },
+  // --- R-DOC-LOOSE : éléments non raccordés, absents du schéma unifilaire (3.1.2.1 a) ---
+  {
+    rule: 'R-DOC-LOOSE',
+    kind: 'missingData',
+    title: 'un va-et-vient (2 interrupteurs et la lampe) pas encore raccordé : schéma incomplet, bloquant en neuf',
+    build: () => {
+      const b = project(circuit('mcb', 16, 2.5));
+      b.p.loose = [node('switch', { switchType: 'twoWay' }, [node('switch', { switchType: 'twoWay' }, [node('light')])])];
+      return b.p;
+    },
+    expect: { status: 'insufficientData', blocking: true, params: { n: 3 } },
+  },
+  { rule: 'R-DOC-LOOSE', kind: 'compliant', title: 'tout est raccordé : rien', build: () => project(circuit('mcb', 16, 2.5)).p, expect: 'silent' },
+
+  // --- R-BATH-SOCKET / R-BATH-IP : volumes de salle de bain non dessinés, à vérifier sur place (7.1.5) ---
+  {
+    rule: 'R-BATH-SOCKET',
+    kind: 'nonCompliant',
+    title: 'prise d’un circuit indiqué « local avec baignoire ou douche » : volume à vérifier sur place',
+    build: () => project(circuit('mcb', 16, 2.5, [node('socket', { wetRoom: 'yes' })])).p,
+    expect: { status: 'manualCheck', blocking: false },
+  },
+  {
+    rule: 'R-BATH-SOCKET',
+    kind: 'missingData',
+    title: 'local non indiqué, emplacement « S.D BAINS » : à vérifier, déduit du nom',
+    build: () => project(circuit('mcb', 16, 2.5, [{ ...node('socket'), location: 'S.D BAINS' }])).p,
+    expect: { status: 'manualCheck', blocking: false },
+  },
+  { rule: 'R-BATH-SOCKET', kind: 'notApplicable', title: 'prise du salon : rien', build: () => project(circuit('mcb', 16, 2.5, [{ ...node('socket'), location: 'Salon' }])).p, expect: 'silent' },
+  {
+    rule: 'R-BATH-SOCKET',
+    kind: 'exception',
+    title: 'nom évocateur mais « non » indiqué : rien',
+    build: () => project(circuit('mcb', 16, 2.5, [{ ...node('socket', { wetRoom: 'no' }), location: 'Salle de bain' }])).p,
+    expect: 'silent',
+  },
+  {
+    rule: 'R-BATH-SOCKET',
+    kind: 'transitional',
+    title: 'installation existante de 2024 (délimitation des volumes du 1/3/2025) : toujours à vérifier sur place',
+    build: () => existing(project(circuit('mcb', 16, 2.5, [node('socket', { wetRoom: 'yes' })])), '2024-01-01').p,
+    expect: { status: 'manualCheck', blocking: false },
+  },
+  {
+    rule: 'R-BATH-IP',
+    kind: 'nonCompliant',
+    title: 'point lumineux non indiqué étanche dans la salle de bain : IP et volume à vérifier',
+    build: () => project(circuit('mcb', 10, 1.5, [node('light', { wetRoom: 'yes' })])).p,
+    expect: { status: 'manualCheck', blocking: false },
+  },
+  {
+    rule: 'R-BATH-IP',
+    kind: 'compliant',
+    title: 'point lumineux indiqué étanche (IP44+) : rien',
+    build: () => project(circuit('mcb', 10, 1.5, [node('light', { wetRoom: 'yes', splashProof: true })])).p,
+    expect: 'silent',
+  },
+
+  // --- R-SOCKET-APPLIANCES : plus d'appareils que de socles (exigence de l'outil) ---
+  {
+    rule: 'R-SOCKET-APPLIANCES',
+    kind: 'nonCompliant',
+    title: 'lave-linge et sèche-linge sous une prise simple : signalé',
+    build: () => project(circuit('mcb', 16, 2.5, [node('socket', {}, [node('appliance', { applianceType: 'washer' }), node('appliance', { applianceType: 'dryer' })])])).p,
+    expect: { status: 'insufficientData', blocking: false, params: { apps: 2, count: 1 } },
+  },
+  {
+    rule: 'R-SOCKET-APPLIANCES',
+    kind: 'compliant',
+    title: 'les deux appareils sous une prise double : rien',
+    build: () => project(circuit('mcb', 16, 2.5, [node('socket', { count: 2 }, [node('appliance'), node('appliance')])])).p,
+    expect: 'silent',
+  },
 ];

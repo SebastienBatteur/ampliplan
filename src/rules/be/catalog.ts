@@ -76,6 +76,8 @@ export const BE_RULES: Record<string, RuleMeta> = Object.fromEntries(
     r('R-DOC-NUMBER', { kind: 'missingData', hazard: 'none', ...DOC }),
     r('R-DOC-QUALITY', { kind: 'missingData', hazard: 'none', ...DOC }),
     // Équipement confirmé présent sur place mais non dessiné : schéma incomplet, pas une non-conformité physique
+    // Éléments non raccordés à un circuit : non numérotés (3.1.2.1), schéma incomplet
+    r('R-DOC-LOOSE', { kind: 'missingData', hazard: 'none', ...DOC }),
     r('R-DOC-NOT-DRAWN', { kind: 'missingData', hazard: 'none', ...DOC }),
     // Terre, isolement, liaisons, essais
     r('R-EARTH-MISSING', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
@@ -120,6 +122,11 @@ export const BE_RULES: Record<string, RuleMeta> = Object.fromEntries(
     r('R-DEDICATED-CIRCUIT', { kind: 'nonCompliance', hazard: 'low', ...PHY }),
     r('R-CIRCUIT-NAME', { kind: 'recommendation', hazard: 'none', ...DOC }),
     r('R-WETROOM-NAME', { kind: 'manualCheck', hazard: 'high', ...PHY }),
+    // Salle de bain : volume de chaque élément à vérifier sur place (7.1.5.1 tableau 7.3, 7.1.5.2 ; 5.3.2.2 tableau 5.4)
+    r('R-BATH-SOCKET', { kind: 'manualCheck', hazard: 'high', ...PHY }),
+    r('R-BATH-IP', { kind: 'manualCheck', hazard: 'medium', ...PHY }),
+    // Cohérence du schéma (exigence de l'outil, pas du RGIE) : plus d'appareils que de socles sur une prise
+    r('R-SOCKET-APPLIANCES', { kind: 'missingData', hazard: 'none', source: undefined, neverBlocking: true, ...DOC }),
     // Installations particulières : vérification manuelle (règles non encore automatisées)
     r('R-EV-MANUAL', { kind: 'manualCheck', hazard: 'medium', ...PHY }),
     r('R-PV-MANUAL', { kind: 'manualCheck', hazard: 'medium', ...PHY }),

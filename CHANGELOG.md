@@ -2,6 +2,19 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Contrôle : quatre erreurs qui n'étaient pas signalées (2026-12-05)
+
+- Éléments pas encore raccordés à un circuit : signalés (« Données à compléter », bloquant en neuf), une fois par
+  groupe avec le nombre d'éléments. Absents de l'unifilaire, ils n'étaient ni numérotés ni contrôlés (RGIE 3.1.2.1 a).
+- Salle de bain : les noms abrégés (« S.D BAINS », « S.D.B », « S. de bain ») sont reconnus.
+- Salle de bain : chaque prise, et tout autre matériel non indiqué étanche (IP44+), demande une vérification sur place
+  du volume. Une prise est interdite dans le volume 0. Dans le volume 1, elle n'est admise qu'en TBTS. Dans le
+  volume 2, elle doit être derrière un différentiel à très haute sensibilité ou un transformateur de séparation
+  ≤ 100 W. Le matériel des volumes 1 et 2 doit être au moins IPX4 (7.1.5, tableaux 7.3 et 5.4). Les volumes ne sont pas
+  dessinés : ce n'est jamais une non-conformité établie.
+- Plus d'appareils que de socles sous une prise (lave-linge et sèche-linge sur une prise simple) : signalé, jamais
+  bloquant. C'est une exigence de cohérence de l'outil, pas du RGIE.
+
 ### Numérotation : appareil branché sur une prise (2026-12-05)
 
 - Un appareil branché sur une prise prend le numéro de sa prise suivi d'un suffixe (prise A1, appareil A1-1, un

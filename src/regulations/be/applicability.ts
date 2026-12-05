@@ -48,6 +48,9 @@ export const CHECKS: Record<string, ApplicabilityCheck> = {
   'BE-RCD-TESTS': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id] !== undefined) },
   'BE-RCD-TRIP-TIME': { applies: (p) => yes(rcds(p).length > 0), hasData: (p) => rcds(p).every((r) => p.measurements.rcdTests?.[r.id]?.tripMs !== undefined) },
   'BE-WETROOM-HINT': { applies: (p) => yes(circuits(p).length > 0), hasData: () => true },
+  'BE-DOC-LOOSE': always,
+  'BE-BATH-VOLUMES': { applies: (p) => yes(has(p, 'socket', 'light', 'switch', 'pushButton', 'appliance', 'junctionBox', 'detector', 'domotic', 'other')), hasData: () => true },
+  'BE-TOOL-SOCKET-APPLIANCES': { applies: (p) => yes(has(p, 'socket')), hasData: () => true },
   // Bornes toutes d'avant le 1/11/2022 : chapitre 7.22 non applicable (7.22.1 ; relecture RGIE, E10)
   'BE-EV-CHARGER': { applies: (p) => evChargerScope(p), hasData: () => true },
   // Hors champ (7.112.1, ≤ 10 kVA) seulement si chaque onduleur photovoltaïque dépasse 10 kVA (audit de clôture, A)
