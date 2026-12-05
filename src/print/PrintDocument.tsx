@@ -16,7 +16,7 @@ import { walk } from '../model/tree';
 import { Walls, PlanSymbol, S, planBounds } from '../ui/PlanView';
 import { DeviceFace, DEV_H, LABEL_H, MARGIN, MOD, ROW_PITCH, rowTop } from '../ui/BoardView';
 import { boardSize, enclosures, placed } from '../board/model';
-import { DRAFT_KEYS, isDocumentary, isPhysicalNonCompliance, needsVerification, type DraftLevel, type Finding } from '../rules';
+import { DRAFT_KEYS, FINDING_GROUPS, findingGroup, isDocumentary, isPhysicalNonCompliance, needsVerification, type DraftLevel, type Finding, type FindingGroup } from '../rules';
 import { evaluateProject, summarize } from '../regulations';
 import { correctionState, proposedCorrections } from '../assist/corrections';
 import { blockingText, derogationText, findingRank, knowledgeText, ruleText } from '../ui/CheckPanel';
@@ -611,8 +611,8 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
   }
 
   if (sec.checks && ctx.findings.length) {
-    // Tous les constats, sur autant de pages que nécessaire : « Exigences de l'installation » puis « Exigences
-    // documentaires » (ADR-0007 : une lacune du dossier n'est jamais présentée comme une non-conformité physique),
+    // Tous les constats, sur autant de pages que nécessaire : travaux, vérifications sur place, informations à
+    // compléter, puis « Exigences documentaires » (ADR-0007 : une lacune du dossier n'est jamais présentée comme une non-conformité physique),
     // bloquants d'abord, puis par statut ; l'état de connaissance (inconnu, déduit, contradictoire…) est indiqué.
     const rows = findingRows(ctx.findings);
     const per = format === 'A3' ? 34 : 22;
@@ -631,7 +631,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
                     <tr key={j}>
                       <td colSpan={4} className="b">
                         {t('requirement.' + r.head)}
-                        {r.head === 'documentary' && <span className="small"> — {t('requirement.documentary.help')}</span>}
+                        <span className="small"> — {t('requirement.' + r.head + '.help')}</span>
                       </td>
                     </tr>
                   ) : (
@@ -659,12 +659,15 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
   return pages;
 }
 
-/** Lignes de la page des constats : titre de groupe (exigences de l'installation / documentaires) puis constats triés. */
-export function findingRows(findings: Finding[]): ({ head: 'physical' | 'documentary'; f?: undefined } | { head?: undefined; f: Finding })[] {
+/**
+ * Lignes de la page des constats : titre de groupe (travaux, vérifications sur place, informations à compléter,
+ * exigences documentaires) puis constats triés.
+ */
+export function findingRows(findings: Finding[]): ({ head: FindingGroup; f?: undefined } | { head?: undefined; f: Finding })[] {
   const sorted = [...findings].sort((a, b) => findingRank(a) - findingRank(b));
-  const out: ({ head: 'physical' | 'documentary'; f?: undefined } | { head?: undefined; f: Finding })[] = [];
-  for (const head of ['physical', 'documentary'] as const) {
-    const list = sorted.filter((f) => isDocumentary(f) === (head === 'documentary'));
+  const out: ({ head: FindingGroup; f?: undefined } | { head?: undefined; f: Finding })[] = [];
+  for (const head of FINDING_GROUPS) {
+    const list = sorted.filter((f) => findingGroup(f) === head);
     if (!list.length) continue;
     out.push({ head });
     for (const f of list) out.push({ f });

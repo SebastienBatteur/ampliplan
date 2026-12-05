@@ -3,6 +3,8 @@ import { evaluateProject, officialText, summarize } from '../regulations';
 import { useStore } from '../store';
 import { useDerived } from './derived';
 import {
+  FINDING_GROUPS,
+  findingGroup,
   findRulePack,
   isDocumentary,
   isPhysicalNonCompliance,
@@ -379,11 +381,9 @@ export function CheckPanel() {
   const nc = findings.filter(isPhysicalNonCompliance).length;
   const verify = findings.filter(needsVerification).length;
   const sorted = [...findings].sort((a, b) => findingRank(a) - findingRank(b));
-  // Exigences de l'installation d'abord, puis exigences documentaires (jamais des non-conformités physiques).
-  const groups = [
-    { key: 'physical', list: sorted.filter((f) => !isDocumentary(f)) },
-    { key: 'documentary', list: sorted.filter(isDocumentary) },
-  ].filter((g) => g.list.length);
+  // Travaux sur l'installation, vérifications sur place, informations à compléter, puis exigences documentaires
+  // (jamais des non-conformités physiques)
+  const groups = FINDING_GROUPS.map((key) => ({ key, list: sorted.filter((f) => findingGroup(f) === key) })).filter((g) => g.list.length);
   const pack = findRulePack(project.meta.ruleset);
   const edition = pack?.editions?.find((e) => e.id === projectContext(project, pack).edition);
   const derogations = project.meta.derogations ?? [];
@@ -419,7 +419,7 @@ export function CheckPanel() {
       {groups.map((g) => (
         <section key={g.key}>
           <h3>{t('requirement.' + g.key)}</h3>
-          {g.key === 'documentary' && <p className="muted small">{t('requirement.documentary.help')}</p>}
+          <p className="muted small">{t('requirement.' + g.key + '.help')}</p>
           {g.list.map((f, i) => (
             <FindingItem key={i} f={f} />
           ))}

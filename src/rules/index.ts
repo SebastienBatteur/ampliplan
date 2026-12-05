@@ -14,7 +14,7 @@ import { hasHistoric } from '../assist/historic';
 
 export type { Derogation, Edition, Finding, FindingStatus, Hazard, Knowledge, Requirement, RuleMeta, RulePack, Severity, SurveyFact } from './types';
 export { severityOf } from './context';
-export { DRAFT_KEYS, draftLevel, isDocumentary, isPhysicalNonCompliance, needsVerification, presence, surveyStatement, SURVEY_FACTS, type DraftLevel } from './knowledge';
+export { DRAFT_KEYS, draftLevel, FINDING_GROUPS, findingGroup, type FindingGroup, isDocumentary, isPhysicalNonCompliance, needsVerification, presence, surveyStatement, SURVEY_FACTS, type DraftLevel } from './knowledge';
 
 export const RULE_PACKS: RulePack[] = [belgium];
 export const DEFAULT_RULE_PACK = belgium.id;

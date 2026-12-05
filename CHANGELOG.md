@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Contrôle : travaux, vérifications sur place et dossier séparés (2026-12-05)
+
+- Les constats de l'onglet Contrôle et de la page « Contrôles » du dossier sont rangés en quatre groupes :
+  « Travaux sur l'installation » (le schéma et le plan changent avec), « Vérifications et mesures sur place » (à
+  noter dans les mesures, rien ne change dans le schéma), « Informations à compléter ou à confirmer » (longueurs,
+  valeurs manquantes : sans travaux) et « Exigences documentaires ».
+
 ### Contrôle : quatre erreurs qui n'étaient pas signalées (2026-12-05)
 
 - Éléments pas encore raccordés à un circuit : signalés (« Données à compléter », bloquant en neuf), une fois par

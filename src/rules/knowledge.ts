@@ -43,6 +43,23 @@ export function isDocumentary(f: Finding): boolean {
   return f.requirement === 'documentary';
 }
 
+/**
+ * Ce que le constat demande de faire, pour le séparer dans le contrôle et le dossier :
+ *  - `works`       : travaux sur l'installation (le schéma et le plan changent avec) ;
+ *  - `onSite`      : vérification ou mesure sur place, à noter dans les mesures (rien ne change dans le schéma) ;
+ *  - `data`        : information à compléter ou à confirmer dans le projet pour pouvoir conclure (pas de travaux) ;
+ *  - `documentary` : exigence du dossier (mentions, schéma incomplet), jamais une non-conformité de l'installation.
+ */
+export type FindingGroup = 'works' | 'onSite' | 'data' | 'documentary';
+export const FINDING_GROUPS: readonly FindingGroup[] = ['works', 'onSite', 'data', 'documentary'];
+
+export function findingGroup(f: Finding): FindingGroup {
+  if (isDocumentary(f)) return 'documentary';
+  if (f.knowledge === 'measureNeeded') return 'onSite';
+  if (f.knowledge === 'unknown' || f.knowledge === 'deduced' || f.knowledge === 'contradictory' || f.status === 'insufficientData' || f.status === 'potential' || f.status === 'contradictory') return 'data';
+  return 'works';
+}
+
 /** Le constat établit-il une non-conformité de l'installation (exigence physique, données connues ou absence confirmée) ? */
 export function isPhysicalNonCompliance(f: Finding): boolean {
   return !isDocumentary(f) && f.status === 'nonCompliant';
