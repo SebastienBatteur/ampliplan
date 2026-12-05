@@ -10,7 +10,7 @@ import type { ElNode } from '../model/types';
 import { circuitAction, networkAction } from './networkUi';
 
 /** `sub` : sous-choix dépliés au clic (voir MenuItems) ; `run` n'est alors pas appelé. */
-export type MenuAction = { label: string; run: () => void; danger?: boolean; sub?: MenuAction[] };
+export type MenuAction = { label: string; run: () => void; danger?: boolean; sub?: MenuAction[]; /** Choix mis en évidence (ex. circuit de la même pièce). */ highlight?: boolean };
 
 /** Clic droit sur une sélection de plusieurs éléments de l'installation : les raccorder à un même circuit, les mettre sur un même différentiel. */
 export function groupActions(ids: string[]): MenuAction[] {

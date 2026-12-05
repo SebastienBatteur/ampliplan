@@ -7,8 +7,8 @@
  * lampe : on remonte tant que le parent est une commande) ; pour un élément pas encore raccordé, tout ce qui a été
  * monté avec lui (le haut de son groupe parmi les éléments non raccordés).
  *
- * Circuits proposés en tête (`sameRoomCircuits`) : ceux qui alimentent déjà un élément de la même pièce. Une simple
- * proposition : rien n'est raccordé d'office.
+ * Circuits proposés (`rankCircuits`) : nommés d'après les pièces qu'ils alimentent, ceux de la même pièce et les plus
+ * proches sur le plan en tête. Une simple proposition : rien n'est raccordé d'office.
  */
 import type { ElNode, Project } from './types';
 import { pointInPolygon } from '../plan/roomZone';
@@ -51,6 +51,8 @@ export function circuitChoices(roots: ElNode[]): ElNode[] {
 }
 
 const norm = (s: string | undefined) => (s ?? '').trim().toLocaleLowerCase();
+/** Pièces d'un emplacement : « Garage - Chambre 2 » en donne deux. */
+const roomsIn = (s: string) => s.split(/\s+[-–—]\s+|[,;/+]/).map(norm).filter(Boolean);
 
 /** Pièce d'un élément : son emplacement, sinon la pièce du plan où son symbole est posé. */
 export function roomOf(project: Project, node: ElNode): string {
@@ -64,20 +66,60 @@ export function roomOf(project: Project, node: ElNode): string {
   return '';
 }
 
+/** Nom d'un circuit pour les listes : son nom, sinon les pièces qu'il alimente (« Garage - Chambre 2 »). */
+export function circuitRooms(project: Project, circuit: ElNode): string {
+  const name = String(circuit.props.circuitName ?? '').trim();
+  if (name) return name;
+  const seen = new Map<string, string>();
+  for (const { node } of walk(circuit.children))
+    if (onLine(node))
+      for (const r of roomOf(project, node).split(/\s+[-–—]\s+|[,;/+]/)) if (r.trim() && !seen.has(norm(r))) seen.set(norm(r), r.trim());
+  return [...seen.values()].join(' - ');
+}
+
+/** Élément (ou groupe) en triphasé : une prise ou un appareil marqué triphasé. */
+const needsThree = (unit: ElNode) => [...walk([unit])].some((x) => x.node.props.threePhase === true);
+/** Disjoncteur triphasé : 3 ou 4 pôles (src/calc/phaseSpread.ts). */
+const isThree = (n: ElNode) => /^[34]/.test(String(n.props.poles ?? ''));
+
+export interface CircuitRank {
+  node: ElNode;
+  /** Alimente déjà un élément de la même pièce. */
+  sameRoom: boolean;
+  /** Distance sur le plan (mm) entre l'élément et le plus proche élément posé du circuit, sur la même page. */
+  distance?: number;
+  /**
+   * Monophasé / triphasé différent de l'élément (prise triphasée sur un disjoncteur 2 pôles, ou l'inverse). Nombre
+   * de pôles inconnu : rien n'est supposé (false).
+   */
+  phaseMismatch: boolean;
+}
+
 /**
- * Circuits qui alimentent déjà un élément de la pièce de `unit` (lui et ce qui bouge avec lui exceptés) ; vide si la
- * pièce n'est pas connue.
+ * Circuits proposés pour `units`, rangés : même monophasé / triphasé d'abord, puis même pièce, puis du plus proche
+ * au plus loin sur le plan, puis ordre de l'unifilaire. Une simple proposition : rien n'est raccordé d'office.
  */
-export function sameRoomCircuits(project: Project, unit: ElNode, choices: ElNode[]): Set<string> {
-  const moving = new Set([...walk([unit])].map((x) => x.node.id));
-  const rooms = new Set([...walk([unit])].map((x) => norm(roomOf(project, x.node))).filter(Boolean));
-  const out = new Set<string>();
-  if (!rooms.size) return out;
-  for (const c of choices)
-    for (const { node } of walk(c.children))
-      if (!moving.has(node.id) && onLine(node) && rooms.has(norm(roomOf(project, node)))) {
-        out.add(c.id);
-        break;
-      }
-  return out;
+export function rankCircuits(project: Project, units: ElNode[]): CircuitRank[] {
+  const choices = circuitChoices(project.roots);
+  const moving = new Set(units.flatMap((u) => [...walk([u])].map((x) => x.node.id)));
+  const rooms = new Set(units.flatMap((u) => [...walk([u])].flatMap((x) => roomsIn(roomOf(project, x.node)))));
+  const three = units.some(needsThree);
+  const placed = project.plan.pages.map((pg) => new Map(pg.symbols.map((s) => [s.nodeId, s.pos])));
+  const mine = placed.map((m) => [...moving].flatMap((id) => (m.has(id) ? [m.get(id)!] : [])));
+  const ranks = choices.map((c, order) => {
+    let sameRoom = false;
+    let distance: number | undefined;
+    for (const { node } of walk(c.children)) {
+      if (moving.has(node.id) || !onLine(node)) continue;
+      if (!sameRoom && roomsIn(roomOf(project, node)).some((r) => rooms.has(r))) sameRoom = true;
+      placed.forEach((m, k) => {
+        const at = m.get(node.id);
+        if (at) for (const q of mine[k]) distance = Math.min(distance ?? Infinity, Math.hypot(at.x - q.x, at.y - q.y));
+      });
+    }
+    const known = String(c.props.poles ?? '').trim() !== '';
+    return { node: c, sameRoom, distance, phaseMismatch: known && isThree(c) !== three, order };
+  });
+  ranks.sort((a, b) => +a.phaseMismatch - +b.phaseMismatch || +b.sameRoom - +a.sameRoom || (a.distance ?? Infinity) - (b.distance ?? Infinity) || a.order - b.order);
+  return ranks.map(({ order: _order, ...r }) => r);
 }

@@ -3305,6 +3305,11 @@ body.resizing-h * {
   padding-left: 22px;
   font-size: 0.95em;
 }
+/* Choix mis en évidence (circuit de la même pièce) */
+.add-menu button.menu-highlight {
+  font-weight: 600;
+  color: var(--accent);
+}
 /* Propriétés : circuit et différentiel de l'élément */
 .circuit-field p,
 .network-field p {

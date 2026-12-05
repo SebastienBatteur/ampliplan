@@ -2,6 +2,16 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Choix du circuit : nom des pièces, plus proches en tête, monophasé / triphasé (2026-12-05)
+
+- Chaque disjoncteur proposé porte le nom des pièces qu'il alimente (« [C] Disjoncteur 16A — Garage - Chambre 2 »),
+  ou son nom de circuit s'il en a un.
+- Rangement : ceux qui alimentent déjà la même pièce en tête (mis en évidence au clic droit), puis du plus proche au
+  plus loin sur le plan (« à 2,5 m »). Un emplacement qui nomme plusieurs pièces (« Garage - Chambre 2 ») compte pour
+  chacune.
+- Un disjoncteur triphasé pour un élément monophasé (ou l'inverse) passe en dernier, marqué « triphasé » ou
+  « monophasé » ; nombre de pôles inconnu : rien n'est supposé. Rien n'est raccordé d'office.
+
 ### Prise, interrupteur, lampe : le circuit se choisit, la même pièce en tête (2026-12-05)
 
 - Pour un élément de ligne (prise, interrupteur, point lumineux…), seul le circuit (disjoncteur) se choisit : le

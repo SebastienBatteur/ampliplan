@@ -71,10 +71,9 @@ function CircuitField({ node }: { node: ElNode }) {
   const unit = circuitUnits(project, [node.id])?.[0];
   if (!unit) return null;
   // Circuits qui alimentent déjà la même pièce en tête (proposition, rien n'est raccordé d'office)
-  const { choices, near, room } = orderedCircuits(project, [unit]);
-  if (!choices.length) return null;
+  const { ranks, labels, room } = orderedCircuits(project, [unit]);
+  if (!ranks.length) return null;
   const current = circuitOf(project.roots, unit.id);
-  const labels = targetLabels(project, choices, []);
   const opt = (c: ElNode) => (
     <option key={c.id} value={c.id}>
       {labels.get(c.id)}
@@ -87,13 +86,13 @@ function CircuitField({ node }: { node: ElNode }) {
         <select value={current?.id ?? ''} onChange={(e) => e.target.value && useStore.getState().attachTo([unit.id], e.target.value)}>
           {!current && <option value="">{t('circuit.none')}</option>}
           {current && !labels.has(current.id) && <option value={current.id}>{labelFn.title(current)}</option>}
-          {near.size ? (
+          {ranks.some((r) => r.sameRoom) ? (
             <>
-              <optgroup label={t('circuit.sameRoom', { room })}>{choices.filter((c) => near.has(c.id)).map(opt)}</optgroup>
-              <optgroup label={t('circuit.others')}>{choices.filter((c) => !near.has(c.id)).map(opt)}</optgroup>
+              <optgroup label={t('circuit.sameRoom', { room })}>{ranks.filter((r) => r.sameRoom).map((r) => opt(r.node))}</optgroup>
+              <optgroup label={t('circuit.others')}>{ranks.filter((r) => !r.sameRoom).map((r) => opt(r.node))}</optgroup>
             </>
           ) : (
-            choices.map(opt)
+            ranks.map((r) => opt(r.node))
           )}
         </select>
       </label>

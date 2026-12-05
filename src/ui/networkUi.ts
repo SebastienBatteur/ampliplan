@@ -5,10 +5,10 @@
 import { useStore } from '../store';
 import { computeNumbering } from '../model/tree';
 import { groupNetwork, isRcdOnly, moveManyToNetwork, networkTargets } from '../model/rcdNetwork';
-import { circuitChoices, circuitOf, circuitUnit, onLine, roomOf, sameRoomCircuits } from '../model/circuitChoice';
+import { circuitOf, circuitRooms, circuitUnit, onLine, rankCircuits, roomOf, type CircuitRank } from '../model/circuitChoice';
 import { ancestors, findNode, walk } from '../model/tree';
 import type { ElNode, Project } from '../model/types';
-import { shortLabel } from './labels';
+import { fmtNum, shortLabel } from './labels';
 import type { MenuAction } from './nodeActions';
 
 /**
@@ -43,13 +43,28 @@ export function circuitUnits(project: Project, ids: string[]): ElNode[] | undefi
 }
 
 /**
- * Circuits proposés pour `units`, ceux qui alimentent déjà la même pièce en tête (`near`), et cette pièce.
+ * Circuits proposés pour `units`, rangés (même pièce, puis du plus proche au plus loin sur le plan ; monophasé ou
+ * triphasé différent en dernier), chacun avec son libellé : repère, disjoncteur, pièces alimentées
+ * (« [C] Disjoncteur 16A — Garage - Chambre 2 ») et ce qui le distingue (« même pièce », « à 2,5 m », « triphasé »).
+ * `room` : la pièce de l'élément.
  */
-export function orderedCircuits(project: Project, units: ElNode[]): { choices: ElNode[]; near: Set<string>; room: string } {
-  const all = circuitChoices(project.roots);
-  const near = new Set(units.flatMap((u) => [...sameRoomCircuits(project, u, all)]));
+export function orderedCircuits(project: Project, units: ElNode[]): { ranks: CircuitRank[]; labels: Map<string, string>; room: string } {
+  const { t, lang } = useStore.getState();
+  const ranks = rankCircuits(project, units);
+  const base = targetLabels(project, ranks.map((r) => r.node), []);
+  const labels = new Map(
+    ranks.map((r) => {
+      const rooms = r.node.props.circuitName ? '' : circuitRooms(project, r.node);
+      const name = rooms.length > 40 ? rooms.slice(0, 39) + '…' : rooms;
+      const marks = [
+        r.sameRoom ? t('circuit.sameRoomMark') : r.distance !== undefined ? t('circuit.distance', { d: fmtNum(Math.round(r.distance / 100) / 10, lang) }) : '',
+        r.phaseMismatch ? t(/^[34]/.test(String(r.node.props.poles ?? '')) ? 'circuit.three' : 'circuit.single') : '',
+      ].filter(Boolean);
+      return [r.node.id, [base.get(r.node.id), name].filter(Boolean).join(' — ') + (marks.length ? ` (${marks.join(', ')})` : '')];
+    }),
+  );
   const room = units.flatMap((u) => [...walk([u])].map((x) => roomOf(project, x.node))).find(Boolean) ?? '';
-  return { choices: [...all.filter((c) => near.has(c.id)), ...all.filter((c) => !near.has(c.id))], near, room };
+  return { ranks, labels, room };
 }
 
 /** Un des éléments est un élément de ligne (prise, interrupteur…) : son différentiel ne se choisit pas, son circuit oui. */
@@ -68,17 +83,17 @@ export function circuitAction(ids: string[]): MenuAction | undefined {
   const { project, t } = st;
   const units = circuitUnits(project, ids);
   if (!units) return undefined;
-  const { choices, near } = orderedCircuits(project, units);
-  if (!choices.length) return undefined;
+  const { ranks, labels } = orderedCircuits(project, units);
+  if (!ranks.length) return undefined;
   const current = new Set(units.map((u) => circuitOf(project.roots, u.id)?.id ?? ''));
-  const labels = targetLabels(project, choices, []);
   const unitIds = units.map((u) => u.id);
   return {
     label: t('action.circuit'),
     run: () => {},
-    sub: choices.map((c) => ({
-      label: (current.size === 1 && current.has(c.id) ? '✓ ' : '') + labels.get(c.id) + (near.has(c.id) ? ` — ${t('circuit.sameRoomMark')}` : ''),
+    sub: ranks.map(({ node: c, sameRoom }) => ({
+      label: (current.size === 1 && current.has(c.id) ? '✓ ' : '') + labels.get(c.id),
       run: () => st.attachTo(unitIds, c.id),
+      highlight: sameRoom,
     })),
   };
 }

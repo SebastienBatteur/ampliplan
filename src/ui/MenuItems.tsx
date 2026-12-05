@@ -7,7 +7,7 @@ import type { MenuAction } from './nodeActions';
  */
 export function MenuItems({ actions, onClose, itemClass = '' }: { actions: MenuAction[]; onClose: () => void; itemClass?: string }) {
   const [open, setOpen] = useState<string | null>(null);
-  const cls = (a: MenuAction, extra = '') => [itemClass, extra, a.danger ? 'danger' : ''].filter(Boolean).join(' ') || undefined;
+  const cls = (a: MenuAction, extra = '') => [itemClass, extra, a.danger ? 'danger' : '', a.highlight ? 'menu-highlight' : ''].filter(Boolean).join(' ') || undefined;
   return (
     <>
       {actions.map((a) => (
