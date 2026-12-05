@@ -2,6 +2,11 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : tout le groupe de commande mis en évidence (2026-12-05)
+
+- Un clic sur n'importe quel élément d'un groupe de commande (ex. va-et-vient : les deux interrupteurs et la lampe)
+  montre tout le groupe et ses traits, depuis la première commande, même quand la lampe et le 2e interrupteur sont
+  tous deux raccordés sous le 1er. La mise en évidence de l'unifilaire et de l'arborescence suit la même règle.
 ### Assistant de relevé : amont d'un différentiel, relecture par l'IA à la demande (2026-12-05)
 
 - « Corriger » d'un différentiel propose aussi son amont : un autre différentiel du tableau (ex. 30 mA sous le

@@ -295,8 +295,13 @@ export function emptyProject(): Project {
   };
 }
 
+/** Commandes : ce qui allume ou coupe ce qui est raccordé dessous (interrupteur, bouton-poussoir, télérupteur…). */
+const COMMAND_KINDS = new Set<string>(['switch', 'pushButton', 'relay', 'detector']);
+
 /**
  * Chaîne d'un élément : tout ce qui l'alimente (jusqu'à l'origine) et tout ce qu'il alimente.
+ * Pour un élément d'un groupe de commande (ex. va-et-vient : 1er interrupteur, 2e interrupteur, lampe), tout le
+ * groupe, depuis la première commande : cliquer l'un des trois montre les trois.
  * Sert à mettre la chaîne en évidence quand on sélectionne un élément.
  */
 export function chainIds(nodes: ElNode[], id: string | null): Set<string> {
@@ -304,7 +309,11 @@ export function chainIds(nodes: ElNode[], id: string | null): Set<string> {
   if (!id) return out;
   const node = findNode(nodes, id);
   if (!node) return out;
-  for (const a of ancestors(nodes, id)) out.add(a.id);
-  for (const { node: n } of walk([node])) out.add(n.id);
+  const up = ancestors(nodes, id);
+  // Première commande du groupe : on remonte tant que le parent est une commande
+  let top = node;
+  for (let i = up.length - 1; i >= 0 && COMMAND_KINDS.has(up[i].kind); i--) top = up[i];
+  for (const a of up) out.add(a.id);
+  for (const { node: n } of walk([top])) out.add(n.id);
   return out;
 }

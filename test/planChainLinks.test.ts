@@ -26,4 +26,23 @@ describe('chainLinks', () => {
     // Prise seule sur son câble : aucun trait
     expect(chainLinks(nodes, page, chainIds(nodes, other.id))).toEqual([]);
   });
+  it('va-et-vient dont le 2e interrupteur et la lampe sont sous le 1er : le groupe entier, quel que soit le clic', () => {
+    const lamp = createNode('light');
+    const s2 = createNode('switch', { switchType: 'twoWay' });
+    const s1 = createNode('switch', { switchType: 'twoWay' });
+    const other = createNode('socket');
+    s1.children.push(s2, lamp);
+    const cable = createNode('cable');
+    cable.children.push(s1, other);
+    const circuit = createNode('protection');
+    circuit.children.push(cable);
+    const nodes = [circuit];
+    const page = { ...emptyPage('P'), symbols: [s1, s2, lamp, other].map((n, i) => ({ nodeId: n.id, pos: { x: i, y: 0 }, rotation: 0 })) };
+    const links = [{ from: s1.id, to: s2.id }, { from: s1.id, to: lamp.id }];
+    for (const id of [s1.id, s2.id, lamp.id]) {
+      expect(chainLinks(nodes, page, chainIds(nodes, id))).toEqual(expect.arrayContaining(links));
+      expect(chainLinks(nodes, page, chainIds(nodes, id))).toHaveLength(2);
+      expect(chainIds(nodes, id).has(other.id)).toBe(false);
+    }
+  });
 });
