@@ -375,6 +375,14 @@ function QuestionRow({ q, ev }: { q: Question; ev: Evidence }) {
       </button>
     </>
   );
+  // Valeur tirée du catalogue d'après la marque et la référence lues (IA) : réponse proposée, jamais appliquée d'office
+  const refOptions = q.kind === 'unknown' && !group ? (q.options ?? []).filter((o) => o.label === 'reference') : [];
+  const refButtons = refOptions.map((o, i) => (
+    <button key={'ref' + i} onClick={() => send(o.value)} title={t('assist.fromReferenceHelp')}>
+      {String(o.value).replace('.', ',')}
+      {unit ? ' ' + unit : ''} <span className="muted small">({q.text.params?.ref ? t('assist.fromReference', { ref: String(q.text.params.ref) }) : t('assist.fromReferenceNoRef')})</span>
+    </button>
+  ));
   let input: React.ReactNode;
   if (q.kind === 'contradiction' && q.options?.length) {
     // Une option par valeur lue, avec ses photos ; ou une autre valeur saisie
@@ -403,6 +411,9 @@ function QuestionRow({ q, ev }: { q: Question; ev: Evidence }) {
         </button>
       </>
     );
+  } else if (prop === 'poles' || prop === 'rcdType') {
+    // Demandés seulement avec une valeur d'après la référence (boutons ci-dessus)
+    input = null;
   } else if (prop === 'ratedCurrent' || prop === 'residualCurrent' || prop === 'section') {
     input = numberInput;
   } else if (prop === 'curve') {
@@ -453,6 +464,7 @@ function QuestionRow({ q, ev }: { q: Question; ev: Evidence }) {
       <div>{label}</div>
       {group && <div className="muted small">{q.members!.map((m) => m.label).filter(Boolean).join(' · ')}</div>}
       <div className="row">
+        {refButtons}
         {input} {unknown}
       </div>
     </li>

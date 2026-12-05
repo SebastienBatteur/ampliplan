@@ -24,7 +24,7 @@ export async function sha256(text: string): Promise<string> {
 }
 
 /** Version de la consigne et du schéma de lecture (entre dans l'empreinte du cache de l'IA). */
-export const BOARD_PROMPT_VERSION = 'board-photo-1';
+export const BOARD_PROMPT_VERSION = 'board-photo-2';
 
 /** Empreinte de l'entrée de l'IA : image envoyée, fournisseur, modèle, consigne (cache des lectures). */
 export const aiInputHash = (image: string, engine: { provider: string; model: string; promptVersion: string }) =>

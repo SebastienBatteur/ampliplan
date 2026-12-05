@@ -11,7 +11,9 @@
  *    contradiction, avec une option sourcée par valeur lue ;
  *  - la structure (quel différentiel protège quel circuit) vient des étiquettes (« A-F ») ; à défaut, de la position
  *    sur le rail, signalée comme déduction incertaine (proposition critique + question) ;
- *  - l'usage d'un circuit vient de son étiquette (« PRISES CUISINE ») ; non reconnu : question, aucun point créé.
+ *  - l'usage d'un circuit vient de son étiquette (« PRISES CUISINE ») ; non reconnu : question, aucun point créé ;
+ *  - une caractéristique illisible que l'IA tire du catalogue d'après la marque et la référence lues (faits « ref:… »)
+ *    n'est jamais proposée : elle devient une réponse à choisir dans la question, marquée « d'après la référence ».
  */
 import type { PropValue } from '../model/types';
 import { circuitRefs, PROTECTION_KINDS, protectionFromReading, type PhotoDeviceT, type PhotoKind, type PhotoReadingT } from '../ai/boardPhoto';
@@ -58,6 +60,23 @@ export const FACT_PROP: Record<string, string> = {
   modules: 'modules',
 };
 const FACTS = Object.keys(FACT_PROP);
+/** Caractéristiques tirées de la référence (catalogue du fabricant, par l'IA) : faits à part, jamais proposés. */
+export const REF_FACTS: Record<string, string> = { 'ref:poles': 'poles', 'ref:ratedCurrent': 'ratedCurrent', 'ref:curve': 'curve', 'ref:residualCurrent': 'residualCurrent', 'ref:rcdType': 'rcdType' };
+const POLES = ['1P', '1P+N', '2P', '3P', '3P+N', '4P'];
+/** Valeurs d'après la référence, ramenées aux valeurs admises (sinon absentes). */
+function refFacts(d: PhotoDeviceT): Record<string, PropValue | null> {
+  const r = d.fromReference;
+  if (!r) return {};
+  const up = (v: string | null) => (v ? v.toUpperCase().replace(/\s/g, '') : null);
+  const pos = (v: number | null) => (typeof v === 'number' && v > 0 ? v : null);
+  return {
+    'ref:poles': POLES.includes(up(r.poles) ?? '') ? up(r.poles) : null,
+    'ref:ratedCurrent': pos(r.ratedCurrentA),
+    'ref:curve': /^[BCD]$/.test(up(r.curve) ?? '') ? up(r.curve) : null,
+    'ref:residualCurrent': pos(r.residualCurrentmA),
+    'ref:rcdType': /^(AC|A|F|B)$/.test(up(r.rcdType) ?? '') ? up(r.rcdType) : null,
+  };
+}
 
 const isRcdOnly = (d: PhotoDeviceT) => d.kind === 'rcd';
 const isCircuitProtection = (d: PhotoDeviceT) => d.kind === 'mcb' || d.kind === 'rcbo' || d.kind === 'fuse';
@@ -113,6 +132,8 @@ export function observeReading(opts: {
           circuitRef: f(d.circuitRef ?? null),
           reference: f([d.brand, d.model].filter(Boolean).join(' ') || null),
           modules: f(d.widthModules),
+          // Déduction d'après la référence : certitude basse, jamais au-dessus d'une valeur lue
+          ...Object.fromEntries(Object.entries(refFacts(d)).map(([k, v]) => [k, { value: v, confidence: v === null ? 0 : CONFIDENCE.low }])),
         },
       });
     }
@@ -195,7 +216,7 @@ export function fuseObservations(observations: Observation[]): FusedDevice[] {
   return clusters.map((c): FusedDevice => {
     const values: Record<string, FusedFact> = {};
     const contradictions: FusedDevice['contradictions'] = [];
-    for (const fact of FACTS) {
+    for (const fact of [...FACTS, ...Object.keys(REF_FACTS)]) {
       const groups = new Map<string, { value: PropValue; observations: string[]; cs: number[] }>();
       for (const o of c.obs) {
         const f = o.facts[fact];
@@ -209,6 +230,7 @@ export function fuseObservations(observations: Observation[]): FusedDevice[] {
       const list = [...groups.values()];
       if (!list.length) values[fact] = { value: null, confidence: 0, observations: [] };
       else if (list.length === 1) values[fact] = { value: list[0].value, confidence: agree(list[0].cs), observations: list[0].observations };
+      else if (fact in REF_FACTS) values[fact] = { value: null, confidence: 0, observations: [] }; // déductions en désaccord : aucune
       else {
         values[fact] = { value: null, confidence: 0, observations: list.flatMap((g) => g.observations) };
         contradictions.push({ fact, options: list.map((g) => ({ value: g.value, observations: g.observations, confidence: Math.max(...g.cs) })) });
@@ -410,10 +432,23 @@ export function draftFromObservations(opts: {
     // Valeurs illisibles partout : questions (jamais de valeur par défaut) ; rien à demander si l'arbre l'a déjà
     const contradicted = new Set(s.f.contradictions.map((c) => FACT_PROP[c.fact]));
     const missing = (p: string) => !contradicted.has(p) && empty(props[p]) && (!s.node || empty(s.node.props[p]));
-    if (isCircuitProtection(s.d) && missing('ratedCurrent')) ask({ kind: 'unknown', about: { ...target, prop: 'ratedCurrent' }, text: { key: 'assist.q.ratedCurrent', params: { label } }, priority: 'high' });
-    if ((s.d.kind === 'mcb' || s.d.kind === 'rcbo') && missing('curve')) ask({ kind: 'unknown', about: { ...target, prop: 'curve' }, text: { key: 'assist.q.curve', params: { label } }, priority: 'normal' });
-    if ((s.d.kind === 'rcd' || s.d.kind === 'rcbo') && missing('residualCurrent'))
-      ask({ kind: 'unknown', about: { ...target, prop: 'residualCurrent' }, text: { key: 'assist.q.residual', params: { label } }, priority: 'high' });
+    // Valeur d'après la référence (catalogue, par l'IA) : réponse proposée, à choisir par l'utilisateur
+    const reference = s.f.values.reference?.value;
+    const fromRef = (p: string): Pick<Question, 'options'> => {
+      const v = s.f.values['ref:' + p];
+      return v && !empty(v.value) ? { options: [{ value: v.value, observations: v.observations, label: 'reference' }] } : {};
+    };
+    const params = { label, ...(reference ? { ref: String(reference) } : {}) };
+    const unknown = (p: string, key: string, priority: Question['priority'], always = true) => {
+      const o = fromRef(p);
+      if (always || o.options) ask({ kind: 'unknown', about: { ...target, prop: p }, text: { key, params }, priority, ...o });
+    };
+    if (isCircuitProtection(s.d) && missing('ratedCurrent')) unknown('ratedCurrent', 'assist.q.ratedCurrent', 'high');
+    if ((s.d.kind === 'mcb' || s.d.kind === 'rcbo') && missing('curve')) unknown('curve', 'assist.q.curve', 'normal');
+    if ((s.d.kind === 'rcd' || s.d.kind === 'rcbo') && missing('residualCurrent')) unknown('residualCurrent', 'assist.q.residual', 'high');
+    // Pôles et type de différentiel illisibles : demandés seulement si la référence en dit quelque chose
+    if (PROTECTION_KINDS.has(s.d.kind) && missing('poles')) unknown('poles', 'assist.q.poles', 'low', false);
+    if ((s.d.kind === 'rcd' || s.d.kind === 'rcbo') && missing('rcdType')) unknown('rcdType', 'assist.q.rcdType', 'normal', false);
   }
 
   // Circuits : câble (un disjoncteur alimente forcément une canalisation) et usage(s) d'après l'étiquette

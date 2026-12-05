@@ -2,6 +2,16 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Assistant de relevé : caractéristiques d'après la marque et la référence (2026-12-05)
+
+- Lecture de la photo du tableau par l'IA : en plus de ce qui est écrit sur l'appareil, l'IA donne à part ce que le
+  catalogue du fabricant indique pour la marque et la référence lues (pôles, calibre, courbe, sensibilité, type de
+  différentiel), seulement pour ce qui n'est pas lisible et pour une référence qu'elle connaît avec certitude.
+- Ces valeurs ne sont jamais proposées ni appliquées d'office : elles apparaissent comme réponse à choisir dans la
+  question de l'assistant, marquées « d'après la référence …, à vérifier ». Une valeur lue sur l'appareil l'emporte
+  toujours. Pôles et type de différentiel ne sont demandés que si la référence en dit quelque chose.
+- Nouvelle version de la consigne : une photo déjà lue par l'IA est relue (nouvel appel) au prochain « Lire ».
+
 ### Assistant de relevé : photo du tableau lue mais « 0 appareils lus » (2026-12-05)
 
 - Une photo du tableau aussi gardée comme document (seconde photo, ou même fichier joint deux fois) était lue, mais

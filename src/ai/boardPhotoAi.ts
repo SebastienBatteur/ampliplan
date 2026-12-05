@@ -29,6 +29,19 @@ export const PhotoDevice = z.object({
     .string()
     .nullable()
     .describe("Repère du circuit marqué sur l'appareil ou sur son volet juste en dessous (une lettre, parfois suivie d'un chiffre : « H », « B2 »)"),
+  fromReference: z
+    .object({
+      poles: z.string().nullable(),
+      ratedCurrentA: z.number().nullable(),
+      curve: z.string().nullable(),
+      residualCurrentmA: z.number().nullable(),
+      rcdType: z.string().nullable(),
+    })
+    .nullable()
+    .describe(
+      'Caractéristiques que donne le catalogue du fabricant pour cette marque et cette référence exactes, quand elles ne sont PAS lisibles ' +
+        'sur l’appareil (null pour ce qui est lisible ou inconnu ; null en entier si la référence n’est pas connue avec certitude)',
+    ),
   confidence: z.enum(['high', 'medium', 'low']),
 });
 
@@ -56,6 +69,9 @@ export function boardPhotoPrompt(opts: { rows: number; perRow: number; lang: str
       `without a breaker toggle. Adjacent devices of the same type are separate devices ` +
       `when a new front face is visible. Report blanking plates as "blank" and skip empty rail. ` +
       `Only report what you can actually read; use null when unsure. ` +
+      `Separately, in fromReference, give the ratings that the manufacturer's catalogue states for that exact brand and reference ` +
+      `(poles, rated current, curve, residual current, RCD type) ONLY for values not readable on the device, and only if you know that ` +
+      `exact reference with certainty; otherwise null. Never put a value in fromReference that you read on the device. ` +
       `Write notes in language "${opts.lang}".`
     : `Photo of a residential electrical distribution board (Belgium) with ${opts.rows} DIN rail row(s) of ${opts.perRow} modules (17.5 mm each). ` +
       `For each row (0 = top), list every modular device from left to right with its start position and width in modules, ` +

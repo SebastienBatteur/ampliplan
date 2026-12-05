@@ -42,6 +42,11 @@ export interface PhotoDeviceT {
   label: string | null;
   /** Repère du circuit marqué sur l'appareil ou juste sous lui (« H », « B2 »), distinct de l'étiquette d'usage. */
   circuitRef?: string | null;
+  /**
+   * Caractéristiques que l'IA tire du catalogue du fabricant pour la marque et la référence lues, quand elles ne sont
+   * pas lisibles sur l'appareil. Jamais appliquées d'office : proposées comme réponse aux questions de l'assistant.
+   */
+  fromReference?: { poles: string | null; ratedCurrentA: number | null; curve: string | null; residualCurrentmA: number | null; rcdType: string | null } | null;
   confidence: 'high' | 'medium' | 'low';
 }
 export interface PhotoReadingT {
