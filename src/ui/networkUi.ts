@@ -5,6 +5,8 @@
 import { useStore } from '../store';
 import { computeNumbering } from '../model/tree';
 import { groupNetwork, isRcdOnly, moveManyToNetwork, networkTargets } from '../model/rcdNetwork';
+import { circuitChoices, circuitOf, circuitUnit, onLine } from '../model/circuitChoice';
+import { ancestors } from '../model/tree';
 import type { ElNode, Project } from '../model/types';
 import { shortLabel } from './labels';
 import type { MenuAction } from './nodeActions';
@@ -28,6 +30,39 @@ export function targetLabels(project: Project, targets: ElNode[], units: ElNode[
       return [n.id, count(raw[i]) > 1 ? `${raw[i]} (${k})` : raw[i]];
     }),
   );
+}
+
+/** Ce qui change de circuit avec les éléments `ids` (sans doublon ni élément compris dans un autre) ; rien si l'un n'est pas un élément de ligne. */
+export function circuitUnits(project: Project, ids: string[]): ElNode[] | undefined {
+  const units = ids.map((id) => circuitUnit(project.roots, project.loose, id));
+  if (!units.length || units.some((u) => !u || !onLine(u))) return undefined;
+  const all = [...new Map((units as ElNode[]).map((u) => [u.id, u])).values()];
+  const set = new Set(all.map((u) => u.id));
+  const up = (u: ElNode) => [...ancestors(project.roots, u.id), ...ancestors(project.loose, u.id)];
+  return all.filter((u) => !up(u).some((a) => set.has(a.id)));
+}
+
+/**
+ * Clic droit : « Raccorder au circuit… », avec un choix par circuit (le circuit actuel coché), aussi pour des
+ * éléments pas encore raccordés. Rien pour autre chose que des éléments de ligne (prise, interrupteur…).
+ */
+export function circuitAction(ids: string[]): MenuAction | undefined {
+  const st = useStore.getState();
+  const { project, t } = st;
+  const units = circuitUnits(project, ids);
+  const choices = circuitChoices(project.roots);
+  if (!units || !choices.length) return undefined;
+  const current = new Set(units.map((u) => circuitOf(project.roots, u.id)?.id ?? ''));
+  const labels = targetLabels(project, choices, []);
+  const unitIds = units.map((u) => u.id);
+  return {
+    label: t('action.circuit'),
+    run: () => {},
+    sub: choices.map((c) => ({
+      label: (current.size === 1 && current.has(c.id) ? '✓ ' : '') + labels.get(c.id),
+      run: () => st.attachTo(unitIds, c.id),
+    })),
+  };
 }
 
 /**

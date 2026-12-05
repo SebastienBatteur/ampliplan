@@ -52,13 +52,13 @@ describe('nodeActions', () => {
     act(() => useStore.getState().loadProject(p, 'x.json'));
     const t = useStore.getState().t;
     // Première prise, posée : voir sur le plan, descendre (pas monter)
-    expect(labels(nodeActions(a, 'unifilar'))).toEqual([t('action.showOnPlan'), t('action.attachUnder'), t('action.network'), '↓ ' + t('action.moveDown'), t('action.duplicate'), t('action.delete')]);
+    expect(labels(nodeActions(a, 'unifilar'))).toEqual([t('action.showOnPlan'), t('action.attachUnder'), t('action.circuit'), t('action.network'), '↓ ' + t('action.moveDown'), t('action.duplicate'), t('action.delete')]);
     // Seconde, pas posée : placer sur le plan, monter
-    expect(labels(nodeActions(b, 'unifilar'))).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.network'), '↑ ' + t('action.moveUp'), t('action.duplicate'), t('action.delete')]);
+    expect(labels(nodeActions(b, 'unifilar'))).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.circuit'), t('action.network'), '↑ ' + t('action.moveUp'), t('action.duplicate'), t('action.delete')]);
     // Sur le plan : voir dans l'unifilaire ; « Supprimer » laissé au menu du plan
-    expect(labels(nodeActions(a, 'plan', { delete: false }))).toEqual([t('action.showOnUnifilar'), t('action.attachUnder'), t('action.network'), '↓ ' + t('action.moveDown'), t('action.duplicate')]);
+    expect(labels(nodeActions(a, 'plan', { delete: false }))).toEqual([t('action.showOnUnifilar'), t('action.attachUnder'), t('action.circuit'), t('action.network'), '↓ ' + t('action.moveDown'), t('action.duplicate')]);
     // Non raccordée : ni monter, ni différentiel, ni descendre, ni dupliquer
-    expect(labels(nodeActions(lamp, 'unifilar'))).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.delete')]);
+    expect(labels(nodeActions(lamp, 'unifilar'))).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.circuit'), t('action.delete')]);
     expect(nodeActions(p.roots[0], 'unifilar')).toEqual([]);
   });
 
@@ -90,7 +90,7 @@ describe('menu du clic droit dans l’arborescence', () => {
     act(() => row.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 })));
     expect(useStore.getState().selectedId).toBe(lamp.id);
     const items = [...el.querySelectorAll<HTMLButtonElement>('.add-menu [role="menuitem"]')].map((b) => b.textContent);
-    expect(items.slice(0, 3)).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.delete')]);
+    expect(items.slice(0, 4)).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.circuit') + ' ▸', t('action.delete')]);
     expect(el.querySelector('.add-menu-title')?.textContent).toBe(t('action.addChild'));
     const attach = [...el.querySelectorAll<HTMLButtonElement>('.add-menu [role="menuitem"]')].find((b) => b.textContent === t('action.attachUnder'))!;
     act(() => attach.click());

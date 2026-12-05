@@ -14,6 +14,17 @@ import { cablesFollow, contextProps } from './model/contextProps';
 import { ALLOWED_CHILDREN } from './model/schema';
 import { attachUnder } from './model/attach';
 
+/** « Raccorder sous… » : sous une protection, câble créé au besoin avec les valeurs du contexte (pas dans un relevé). */
+function attachWithCable(project: Project, id: string, targetId: string) {
+  const target = findNode(project.roots, targetId) ?? findNode(project.loose, targetId);
+  const chain = [...ancestors(project.roots, targetId), ...(target ? [target] : [])];
+  return attachUnder(project, id, targetId, () => {
+    const survey = isSurveyPart(project, chain);
+    const c = createNode('cable', {}, { survey });
+    return survey ? c : { ...c, props: { ...c.props, ...contextProps(project, chain, c) } };
+  });
+}
+
 export type View = 'unifilar' | 'plan' | 'board' | 'bom' | 'project' | 'check';
 
 interface State {
@@ -41,6 +52,11 @@ interface State {
   setPage: (i: number) => void;
   /** Sélectionne un élément ; en mode « Raccorder sous… », raccorde l'élément en attente sous celui-ci. */
   select: (id: string | null) => void;
+  /**
+   * Raccorde les éléments `ids` (avec ce qui est en dessous) sous `targetId`, en une étape d'annulation : sous une
+   * protection, sur le câble du circuit (créé au besoin). Ceux qui ne peuvent pas y aller restent où ils sont.
+   */
+  attachTo: (ids: string[], targetId: string) => void;
   /** Entre dans le mode « Raccorder sous… » (null : en sortir). */
   startLinking: (id: string | null) => void;
   loadProject: (p: Project, fileName: string) => void;
@@ -145,13 +161,8 @@ export const useStore = create<State>((set, get) => {
       if (!selectedId) return set({ linkingId: null, linkNote: null });
       if (selectedId === linkingId) return;
       const target = findNode(project.roots, selectedId) ?? findNode(project.loose, selectedId);
-      const chain = [...ancestors(project.roots, selectedId), ...(target ? [target] : [])];
-      const res = attachUnder(project, linkingId, selectedId, () => {
-        const survey = isSurveyPart(project, chain);
-        const c = createNode('cable', {}, { survey });
-        return survey ? c : { ...c, props: { ...c.props, ...contextProps(project, chain, c) } };
-      });
       const kind = target ? get().t('kind.' + target.kind) : '';
+      const res = attachWithCable(project, linkingId, selectedId);
       if (res.error) {
         // Cible refusée : le mode reste actif pour cliquer sur un autre élément
         set({ linkNote: { key: 'link.error.' + res.error, params: { kind }, error: true } });
@@ -160,6 +171,15 @@ export const useStore = create<State>((set, get) => {
       const next = orderCommandGroup(res.project, linkingId);
       commit(() => next);
       set({ linkingId: null, selectedId: linkingId, linkNote: next !== res.project ? { key: 'chain.ordered' } : { key: 'link.done', params: { kind } } });
+    },
+    attachTo: (ids, targetId) => {
+      const before = get().project;
+      let p = before;
+      for (const id of ids) {
+        const res = attachWithCable(p, id, targetId);
+        if (res.project) p = orderCommandGroup(res.project, id);
+      }
+      if (p !== before) commit(() => p);
     },
     startLinking: (linkingId) => set({ linkingId, linkNote: null }),
     loadProject: (project, fileName) =>

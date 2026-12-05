@@ -17,7 +17,8 @@ import { NodeGroupPanel } from './NodeGroupPanel';
 import { SupplySelect, useSupplyChange } from './SupplyChangeDialog';
 import { shownFor } from './propVisibility';
 import { moveToNetwork, networkOf, networkTargets } from '../model/rcdNetwork';
-import { targetLabels } from './networkUi';
+import { circuitUnits, targetLabels } from './networkUi';
+import { circuitChoices, circuitOf } from '../model/circuitChoice';
 
 /** Arrivée de ligne : réseau d'alimentation du projet (même choix que l'onglet Projet, avec la même fenêtre). */
 function OriginSupply() {
@@ -55,6 +56,38 @@ function PlanGroupProps({ ids }: { ids: string[] }) {
         ))}
       </ul>
       <GroupFields nodes={nodes} />
+    </div>
+  );
+}
+
+/**
+ * Circuit d'un élément de ligne (prise, interrupteur…) : celui qui l'alimente, et le choix d'un autre, aussi pour un
+ * élément pas encore raccordé (le disjoncteur n'est pas sur le plan, « Raccorder sous… » ne permet pas de le cliquer).
+ */
+function CircuitField({ node }: { node: ElNode }) {
+  const t = useStore((s) => s.t);
+  const project = useStore((s) => s.project);
+  const { labelFn } = useDerived();
+  const unit = circuitUnits(project, [node.id])?.[0];
+  const choices = circuitChoices(project.roots);
+  if (!unit || !choices.length) return null;
+  const current = circuitOf(project.roots, unit.id);
+  const labels = targetLabels(project, choices, []);
+  return (
+    <div className="circuit-field">
+      <label className="field">
+        <span>{t('circuit.label')}</span>
+        <select value={current?.id ?? ''} onChange={(e) => e.target.value && useStore.getState().attachTo([unit.id], e.target.value)}>
+          {!current && <option value="">{t('circuit.none')}</option>}
+          {current && !labels.has(current.id) && <option value={current.id}>{labelFn.title(current)}</option>}
+          {choices.map((c) => (
+            <option key={c.id} value={c.id}>
+              {labels.get(c.id)}
+            </option>
+          ))}
+        </select>
+      </label>
+      {unit.id !== node.id && <p className="muted small">{t('circuit.withGroup', { name: [labelFn.ref(unit.id), labelFn.title(unit)].filter(Boolean).join(' ') })}</p>}
     </div>
   );
 }
@@ -239,6 +272,7 @@ export function PropsPanel() {
         </div>
       )}
 
+      {node.kind !== 'origin' && <CircuitField node={node} />}
       {node.kind !== 'origin' && <NetworkField node={node} />}
 
       {showHistoric && (

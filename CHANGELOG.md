@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Circuit d'un élément : choisi dans les propriétés et au clic droit (2026-12-05)
+
+- Les propriétés d'une prise, d'un interrupteur, d'un point lumineux… montrent son circuit (« Circuit ») et
+  permettent d'en choisir un autre dans la liste des disjoncteurs, aussi pour un élément pas encore raccordé : le
+  disjoncteur n'est pas sur le plan, « Raccorder sous… » ne permettait pas de le choisir depuis le plan.
+- Clic droit : « Raccorder au circuit… », pour un élément ou une sélection de plusieurs (une seule étape
+  d'annulation). Un va-et-vient change de circuit en entier (interrupteurs et lampe).
+
 ### Différentiel d'un élément : vu et changé dans les propriétés et au clic droit (2026-12-05)
 
 - Les propriétés d'un élément sous un tableau montrent le différentiel qui le protège, et « Sur le différentiel »

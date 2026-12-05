@@ -110,7 +110,7 @@ describe('réseau d’un élément', () => {
     expect(action.sub?.map((s) => s.label)).toEqual([t('network.board'), expect.stringMatching(/^✓ .*30mA/), expect.stringContaining('Cuisine')]);
     // Sélection : les deux prises (deux circuits) passent ensemble sur le second 30 mA
     expect(groupNetwork(p.roots, [a.socket.id, b.socket.id])?.units.map((u) => u.id)).toEqual([a.mcb.id, b.mcb.id]);
-    const [group] = groupActions([a.socket.id, b.socket.id]);
+    const group = groupActions([a.socket.id, b.socket.id]).find((x) => x.label === t('action.network'))!;
     act(() => group.sub!.find((s) => s.label.includes('Cuisine'))!.run());
     const q = useStore.getState().project;
     expect(findNode(q.roots, group2.id)!.children.map((c) => c.id)).toEqual([a.mcb.id, b.mcb.id]);

@@ -3305,7 +3305,8 @@ body.resizing-h * {
   padding-left: 22px;
   font-size: 0.95em;
 }
-/* Propriétés : différentiel de l'élément */
+/* Propriétés : circuit et différentiel de l'élément */
+.circuit-field p,
 .network-field p {
   margin: 4px 0;
 }

@@ -7,15 +7,14 @@ import { useStore, type View } from '../store';
 import { findParent } from '../model/tree';
 import { orderCommandGroup } from '../plan/commandOrder';
 import type { ElNode } from '../model/types';
-import { networkAction } from './networkUi';
+import { circuitAction, networkAction } from './networkUi';
 
 /** `sub` : sous-choix dépliés au clic (voir MenuItems) ; `run` n'est alors pas appelé. */
 export type MenuAction = { label: string; run: () => void; danger?: boolean; sub?: MenuAction[] };
 
-/** Clic droit sur une sélection de plusieurs éléments de l'installation : les mettre sur un même différentiel. */
+/** Clic droit sur une sélection de plusieurs éléments de l'installation : les raccorder à un même circuit, les mettre sur un même différentiel. */
 export function groupActions(ids: string[]): MenuAction[] {
-  const network = networkAction(ids);
-  return network ? [network] : [];
+  return [circuitAction(ids), networkAction(ids)].filter((a): a is MenuAction => !!a);
 }
 
 export function nodeActions(node: ElNode, view: View, opts: { delete?: boolean } = {}): MenuAction[] {
@@ -41,7 +40,9 @@ export function nodeActions(node: ElNode, view: View, opts: { delete?: boolean }
       st.startLinking(node.id);
     },
   });
-  // Différentiel de l'élément (son circuit entier change de différentiel)
+  // Circuit de l'élément (aussi pour un élément pas encore raccordé), puis son différentiel (tout le circuit)
+  const circuit = circuitAction([node.id]);
+  if (circuit) out.push(circuit);
   const network = networkAction([node.id]);
   if (network) out.push(network);
   // Va-et-vient dans un autre ordre que celui du plan : le ranger (proposé seulement si cela change quelque chose)
