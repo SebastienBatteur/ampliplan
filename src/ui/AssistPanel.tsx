@@ -6,6 +6,7 @@ import {
   answerRowParent,
   answerUsage,
   bulkAcceptable,
+  moveUnder,
   decide,
   deferQuestions,
   needsReview,
@@ -20,7 +21,7 @@ import { boardOfTempKey } from '../assist/boardDraft';
 import { usagesForRating } from '../assist/usageHints';
 import type { Evidence, Proposal, Question } from '../assist/evidence';
 import type { ElNode, Project, PropValue } from '../model/types';
-import { findNode, findParent } from '../model/tree';
+import { ancestors, findNode, findParent, walk } from '../model/tree';
 import { APPLIANCE_TYPES, POLES } from '../model/schema';
 import { useModalDialog } from './a11y';
 import { ProjectDocuments } from './DocumentDrop';
@@ -312,14 +313,19 @@ function AcceptedRow({ p, node, ev, text, onClose }: { p: Proposal; node: ElNode
   const t = useStore((s) => s.t);
   const project = useStore((s) => s.project);
   const [edit, setEdit] = useState<Record<string, PropValue | null> | null>(null);
+  const [upstream, setUpstream] = useState<string | null>(null);
   const device = String(node.props.device ?? '');
+  const choices = upstreamChoices(project, node, t);
+  const parentId = findParent(project.roots, node.id)?.id ?? '';
   const val = (k: string) => (edit && k in edit ? edit[k] : node.props[k]);
   const setProp = (k: string, v: PropValue | null) => setEdit((e) => ({ ...(e ?? {}), [k]: v }));
   const save = () => {
     const patch: Record<string, PropValue> = {};
     for (const [k, v] of Object.entries(edit ?? {})) if (v !== node.props[k]) patch[k] = v === null ? '' : v;
     if (Object.keys(patch).length) useStore.getState().setProps(node.id, patch);
+    if (upstream && upstream !== parentId) useStore.getState().applyProject((x) => moveUnder(x, node.id, upstream));
     setEdit(null);
+    setUpstream(null);
   };
   const up = parentLabel(project, node, t);
   return (
@@ -330,13 +336,25 @@ function AcceptedRow({ p, node, ev, text, onClose }: { p: Proposal; node: ElNode
       {edit && (
         <div className="row">
           <ProtFields device={device} val={val} setProp={setProp} fromRef={(k) => refValue(p, ev, k)} />
+          {choices.length > 1 && (
+            <label className="inline">
+              {t('assist.parentRcd')}{' '}
+              <select value={upstream ?? parentId} onChange={(e) => setUpstream(e.target.value)}>
+                {choices.map((o) => (
+                  <option key={o.id} value={o.id}>
+                    {o.label}
+                  </option>
+                ))}
+              </select>
+            </label>
+          )}
         </div>
       )}
       <div className="row">
         {edit ? (
           <>
             <button onClick={save}>{t('assist.saveEdit')}</button>
-            <button className="link" onClick={() => setEdit(null)}>
+            <button className="link" onClick={() => (setEdit(null), setUpstream(null))}>
               {t('assist.cancelEdit')}
             </button>
           </>
@@ -365,11 +383,29 @@ function nodeShort(project: Project, id: string, t: (k: string) => string): stri
   return [what, p ? rcdLabel(p, node.props) : ''].filter(Boolean).join(' ');
 }
 
-/** Différentiel amont d'un appareil accepté (ou « directement sous le tableau »). */
+/** Texte de « directement sous le tableau » : ligne d'entrée pour un différentiel ou l'appareil de tête. */
+const boardText = (node: ElNode, t: (k: string) => string) =>
+  ['rcd', 'rcbo', 'switch'].includes(String(node.props.device ?? '')) ? t('assist.boardIncoming') : t('assist.rowParentBoard');
+
+/** Amont d'un appareil accepté : différentiel, ou tableau (ligne d'entrée pour un différentiel). */
 function parentLabel(project: Project, node: ElNode, t: (k: string, params?: Record<string, string | number>) => string): string {
-  if (node.props.device === 'rcd' || node.props.device === 'switch') return '';
   const parent = findParent(project.roots, node.id);
-  return parent ? t('assist.upstream', { what: nodeShort(project, parent.id, t) }) : '';
+  if (!parent) return '';
+  return t('assist.upstream', { what: parent.kind === 'board' ? boardText(node, t) : nodeShort(project, parent.id, t) });
+}
+
+/**
+ * Amonts possibles d'un appareil accepté : le tableau où il se trouve, ou un différentiel de ce tableau (jamais
+ * lui-même ni un appareil qu'il alimente).
+ */
+function upstreamChoices(project: Project, node: ElNode, t: (k: string) => string): { id: string; label: string }[] {
+  const board = [...ancestors(project.roots, node.id)].reverse().find((a) => a.kind === 'board');
+  if (!board) return [];
+  const below = new Set([...walk([node])].map((x) => x.node.id));
+  const out = [{ id: board.id, label: boardText(node, t) }];
+  for (const { node: n } of walk(board.children))
+    if (n.kind === 'protection' && n.props.device === 'rcd' && !below.has(n.id)) out.push({ id: n.id, label: nodeShort(project, n.id, t) });
+  return out;
 }
 
 /**

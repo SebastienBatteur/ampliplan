@@ -521,3 +521,21 @@ export function answerRowParent(project: Project, questionId: string, value: Pro
   const questions = e0.questions.map((x) => (x.id === questionId ? { ...x, status: 'answered' as const, answer: value, answeredAt: now } : x));
   return { ...project, roots, evidence: { ...e0, questions, provenance, history } };
 }
+
+/**
+ * Amont d'un appareil corrigé par l'utilisateur (ex. un différentiel 30 mA placé sous le 300 mA, ou sur la ligne
+ * d'entrée du tableau) : l'appareil et tout ce qu'il alimente passent sous `parentId`, raccordement confirmé. Rien
+ * ne change si le déplacement est impossible (lui-même, un de ses descendants, parent interdit) ou inutile.
+ */
+export function moveUnder(project: Project, id: string, parentId: string, now = new Date().toISOString()): Project {
+  const roots = project.roots;
+  const node = findNode(roots, id);
+  const parent = findNode(roots, parentId);
+  if (!node || !parent || parent.id === id || ancestors(roots, parent.id).some((a) => a.id === id) || !ALLOWED_CHILDREN[parent.kind]?.includes(node.kind)) return project;
+  if (parent.children.some((c) => c.id === id)) return project;
+  const e0 = ev(project);
+  const provenance = e0.provenance.filter((x) => !(x.nodeId === id && x.prop === '@parent'));
+  provenance.push({ nodeId: id, prop: '@parent', basis: 'confirmed', observations: [], confidence: 1, at: now });
+  const history: HistoryEntry[] = [...e0.history, { at: now, actor: 'user', action: 'edit', refs: { nodeId: id, prop: '@parent' }, after: parentId }];
+  return { ...project, roots: insertChild(removeNode(roots, id), parentId, node), evidence: { ...e0, provenance, history } };
+}

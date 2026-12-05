@@ -2,6 +2,12 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Assistant de relevé : amont des différentiels acceptés, visible et corrigeable (2026-12-05)
+
+- Chaque appareil accepté montre son amont, différentiels compris : un autre différentiel, ou la « ligne d'entrée
+  du tableau ». « Corriger » permet de le changer sur place (ex. le 30 mA sous le 300 mA) ; l'appareil garde tout
+  ce qu'il alimente, et le raccordement devient confirmé.
+
 ### Plan : rangement du va-et-vient aussi quand il n'est pas encore raccordé (2026-12-05)
 
 - « Ranger automatiquement » et le rangement à la pose valent aussi pour un va-et-vient qui n'est pas encore
