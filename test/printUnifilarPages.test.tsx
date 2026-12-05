@@ -97,6 +97,29 @@ describe('Dossier imprimé : unifilaire sur plusieurs pages', () => {
     });
   }
 
+  it('bloc plus large qu’une page (longue branche) : rien ne disparaît, ce qui chevauche une coupure est sur les deux pages', () => {
+    const { p, circuits } = project(1);
+    const cable = circuits[0].children[0];
+    // Chaîne de 60 points : une seule ligne horizontale, impossible à couper entre deux départs
+    let tail = cable.children[0];
+    for (let i = 0; i < 60; i++) {
+      const next = createNode('socket');
+      tail.children = [next];
+      tail = next;
+    }
+    const ctx = ctxOf(p);
+    const lay = layoutUnifilar(p.roots, ctx.labelFn);
+    const { pages } = unifilarPages(lay.prims, aw, ah);
+    expect(pages.length).toBeGreaterThan(1);
+    for (const q of lay.prims) {
+      if (q.t === 'bus' || (q.t === 'line' && q.join)) continue;
+      const on = pages.filter((pg) => pg.prims.includes(q));
+      expect(on.length).toBeGreaterThan(0);
+      const b = primBox(q);
+      for (const pg of pages) if (b.x0 < pg.to && b.x1 > pg.from) expect(pg.prims).toContain(q);
+    }
+  });
+
   it('chaque page de l’unifilaire a son cartouche et son numéro', () => {
     const { p } = project(22);
     const ctx = ctxOf(p);

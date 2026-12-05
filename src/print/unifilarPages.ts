@@ -113,7 +113,10 @@ function partition(x0: number, x1: number, cuts: number[], n: number): number[] 
   return greedy(hi) ?? [x0, x1];
 }
 
-/** Primitives du morceau [from, to] : symboles et textes selon leur centre, barres raccourcies à [lo, hi]. */
+/**
+ * Primitives du morceau [from, to] : symboles et textes selon leur centre (ceux à cheval sur une coupure sur les deux
+ * pages), barres raccourcies à [lo, hi].
+ */
 function slice(prims: Prim[], from: number, to: number, last: boolean, lo: number, hi: number): Prim[] {
   const out: Prim[] = [];
   for (const p of prims) {
@@ -125,7 +128,9 @@ function slice(prims: Prim[], from: number, to: number, last: boolean, lo: numbe
       continue;
     }
     const c = (b.x0 + b.x1) / 2;
-    if (c >= from && (c < to || (last && c <= to))) out.push(p);
+    // À cheval sur une coupure (forcée dans un bloc plus large qu'une page) : dessiné sur les deux pages
+    const across = (b.x0 < from && b.x1 > from) || (b.x0 < to && b.x1 > to);
+    if ((c >= from && (c < to || (last && c <= to))) || across) out.push(p);
   }
   return out;
 }
