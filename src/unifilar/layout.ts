@@ -15,7 +15,18 @@ import type { ElNode } from '../model/types';
 import { symbolSize } from './symbols';
 
 export type Prim =
-  | { t: 'line'; x1: number; y1: number; x2: number; y2: number; w?: number; /** Élément dont ce fil est l'alimentation. */ n?: string }
+  | {
+      t: 'line';
+      x1: number;
+      y1: number;
+      x2: number;
+      y2: number;
+      w?: number;
+      /** Élément dont ce fil est l'alimentation. */
+      n?: string;
+      /** Barre reliant des départs côte à côte : le dossier imprimé peut couper le schéma à travers elle. */
+      join?: boolean;
+    }
   | { t: 'sym'; node: ElNode; x: number; y: number; orient: 'v' | 'h'; /** Dessin de bas en haut : fil par le bas. */ up?: boolean }
   | { t: 'text'; x: number; y: number; text: string; size?: number; anchor?: 'start' | 'middle' | 'end'; bold?: boolean; nodeId?: string; muted?: boolean }
   | { t: 'bus'; node: ElNode; x1: number; x2: number; y: number };
@@ -138,7 +149,7 @@ export function layoutUnifilar(
     const w = Math.max(0, x - GAP);
     const by = my(busY, h);
     if (busNode) prims.push({ t: 'bus', node: busNode, x1: Math.min(...entries) - 8, x2: Math.max(...entries) + 8, y: by });
-    else prims.push({ t: 'line', x1: entries[0], x2: entries[entries.length - 1], y1: by, y2: by, w: 1.5, n: ownerId });
+    else prims.push({ t: 'line', x1: entries[0], x2: entries[entries.length - 1], y1: by, y2: by, w: 1.5, n: ownerId, join: true });
     return { w, h, entry: (entries[0] + entries[entries.length - 1]) / 2, prims };
   };
 

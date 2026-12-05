@@ -28,6 +28,7 @@ import { BomTable } from '../ui/BomPanel';
 import { QrCode } from '../ui/QrCode';
 import { isHttpsUrl, qrLabelPayload } from './qrLabel';
 import { circuitRows } from './circuitList';
+import { unifilarPages } from './unifilarPages';
 import { EARTH_EXTRA_MEASURES_ABOVE, EARTH_MAX, INSULATION_MIN, RCD_TRIP_MAX } from '../regulations/be/values';
 import { uncertainInputs } from '../regulations/uncertain';
 
@@ -258,23 +259,19 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
   if (sec.unifilar) {
     const lay = layoutUnifilar(project.roots, labelFn, { up: project.meta.unifilarDirection !== 'down' });
-    // Échelle : texte de 10 unités ≥ 2 mm imprimés. Sinon, l'unifilaire est découpé sur plusieurs pages.
-    const minScale = 0.2;
-    const s = Math.min(ah / lay.h, Math.max(minScale, aw / lay.w));
-    const tileW = aw / s;
-    const n = Math.max(1, Math.ceil((lay.w - 1) / tileW));
-    for (let i = 0; i < n; i++) {
-      const x = n === 1 ? 0 : i * tileW;
-      const vb = n === 1 ? { x: 0, y: 0, w: lay.w, h: lay.h } : { x, y: 0, w: tileW, h: ah / s };
+    // Une page si le schéma y tient lisible (texte de 10 unités ≥ 2 mm) ; sinon découpé entre les départs, sur des pages
+    // de largeurs voisines (src/print/unifilarPages.ts).
+    const { pages: tiles } = unifilarPages(lay.prims, aw, ah);
+    tiles.forEach((tile, i) =>
       pages.push({
-        kind: n > 1 ? `${t('print.unifilar')} (${i + 1}/${n})` : t('print.unifilar'),
+        kind: tiles.length > 1 ? `${t('print.unifilar')} (${i + 1}/${tiles.length})` : t('print.unifilar'),
         body: (
-          <Drawing vb={vb} className="unifilar">
-            <UnifilarPrims prims={lay.prims} />
+          <Drawing vb={tile.vb} className="unifilar">
+            <UnifilarPrims prims={tile.prims} />
           </Drawing>
         ),
-      });
-    }
+      }),
+    );
   }
 
   if (sec.plan)
