@@ -2,6 +2,11 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : pas de traits entre le tableau et les éléments (2026-12-05)
+
+- Les traits vers les éléments reliés à la sélection ne partent plus du tableau (ni du compteur) : tous les
+  circuits en partent, ils couvraient le plan. Les traits entre éléments (va-et-vient…) restent.
+
 ### Choix du circuit : nom des pièces, plus proches en tête, monophasé / triphasé (2026-12-05)
 
 - Chaque disjoncteur proposé porte le nom des pièces qu'il alimente (« [C] Disjoncteur 16A — Garage - Chambre 2 »),

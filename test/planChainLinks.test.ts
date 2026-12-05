@@ -45,4 +45,18 @@ describe('chainLinks', () => {
       expect(chainIds(nodes, id).has(other.id)).toBe(false);
     }
   });
+  it('pas de trait depuis le tableau vers les éléments de ses circuits', () => {
+    const lamp = createNode('light');
+    const socket = createNode('socket');
+    const cable = createNode('cable');
+    cable.children.push(lamp, socket);
+    const circuit = createNode('protection');
+    circuit.children.push(cable);
+    const board = createNode('board');
+    board.children.push(circuit);
+    const nodes = [board];
+    const page = { ...emptyPage('P'), symbols: [board, lamp, socket].map((n, i) => ({ nodeId: n.id, pos: { x: i, y: 0 }, rotation: 0 })) };
+    expect(chainLinks(nodes, page, chainIds(nodes, board.id))).toEqual([]);
+    expect(chainLinks(nodes, page, chainIds(nodes, lamp.id))).toEqual([]);
+  });
 });
