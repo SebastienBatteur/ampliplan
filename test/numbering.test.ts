@@ -26,6 +26,19 @@ describe('repérage des circuits (RGIE 3.1.2.1)', () => {
     expect(n.get(light.id)).toBe('B1');
     expect(n.get(sw.id)).toBe('B1');
   });
+
+  it('appareil branché sur une prise : numéro de la prise et suffixe, sans décaler les points suivants', () => {
+    const hood = node('appliance', { name: 'Hotte' });
+    const fridge = node('appliance', { name: 'Frigo' });
+    const oven = node('appliance', { name: 'Four' });
+    const s1 = node('socket', {}, [hood]);
+    const s2 = node('socket', {}, [fridge, oven]);
+    const s3 = node('socket', {});
+    const direct = node('appliance', { name: 'Chauffe-eau' });
+    const c = node('protection', { device: 'mcb', ratedCurrent: 20 }, [node('cable', {}, [s1, s2, s3, direct])]);
+    const n = computeNumbering([node('board', {}, [c])]);
+    expect([s1, hood, s2, fridge, oven, s3, direct].map((x) => n.get(x.id))).toEqual(['A1', 'A1-1', 'A2', 'A2-1', 'A2-2', 'A3', 'A4']);
+  });
 });
 
 describe('numéro du dossier proposé automatiquement (RGIE 3.1.2, donné par l’installateur)', () => {

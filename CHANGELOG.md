@@ -2,6 +2,12 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Numérotation : appareil branché sur une prise (2026-12-05)
+
+- Un appareil branché sur une prise prend le numéro de sa prise suivi d'un suffixe (prise A1, appareil A1-1, un
+  2e appareil A1-2) au lieu d'un numéro de point à lui ; les points suivants ne sont plus décalés. Le RGIE (3.1.2.1)
+  ne numérote que les points lumineux, socles de prise et unités de commande ; ce suffixe est un choix de Voltaplan.
+
 ### Appareil : champ « Nom » (2026-12-05)
 
 - Un appareil (notamment « Autre ») se nomme dans les propriétés (ex. « Hotte ») : le nom devient son titre sur le

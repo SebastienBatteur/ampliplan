@@ -185,18 +185,28 @@ export function computeNumbering(roots: ElNode[]): Map<string, string> {
    * RGIE 3.1.2.1 : chaque point lumineux, socle de prise et unité de commande reçoit un numéro dans l'ordre
    * où on le rencontre depuis la protection. Un interrupteur (ou bouton-poussoir, télérupteur) porte
    * la lettre du circuit et le numéro du point qu'il commande.
+   *
+   * Un appareil branché sur une prise n'est pas un point au sens du RGIE : il prend le numéro de sa prise suivi d'un
+   * suffixe (prise A1, appareil A1-1, un 2e appareil A1-2), sans décaler la numérotation des points (choix de
+   * l'utilisateur, 5/12/2026).
    */
   const numberCircuit = (circuit: ElNode, letter: string) => {
     labels.set(circuit.id, letter);
     const sep = /\d$/.test(letter) ? '.' : '';
     let k = 0;
     const commands: ElNode[] = [];
-    const rec = (list: ElNode[]) => {
+    const sub = new Map<string, number>();
+    const rec = (list: ElNode[], parent?: ElNode) => {
       for (const c of list) {
         if (c.kind === 'board' || (c.kind === 'protection' && c !== circuit && !isSeries(c))) continue; // sous-tableau : numérotation propre
-        if (NUMBERED.has(c.kind)) labels.set(c.id, `${letter}${sep}${++k}`);
+        const socket = c.kind === 'appliance' && parent?.kind === 'socket' ? labels.get(parent.id) : undefined;
+        if (socket) {
+          const j = (sub.get(parent!.id) ?? 0) + 1;
+          sub.set(parent!.id, j);
+          labels.set(c.id, `${socket}-${j}`);
+        } else if (NUMBERED.has(c.kind)) labels.set(c.id, `${letter}${sep}${++k}`);
         else if (COMMANDS.has(c.kind)) commands.push(c);
-        rec(c.children);
+        rec(c.children, c);
       }
     };
     rec(circuit.children);
