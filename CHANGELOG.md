@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Différentiel d'un élément : vu et changé dans les propriétés et au clic droit (2026-12-05)
+
+- Les propriétés d'un élément sous un tableau montrent le différentiel qui le protège, et « Sur le différentiel »
+  permet d'en choisir un autre du même tableau (ou directement le tableau). Un circuit ne se partage pas entre deux
+  différentiels : tout le circuit de l'élément change de différentiel, ce que le panneau indique.
+- Clic droit (plan, unifilaire, arborescence) : « Mettre sur le différentiel… », pour un élément ou une sélection
+  de plusieurs (leurs circuits passent ensemble sur le différentiel choisi, dans son groupe).
+
 ### Assistant de relevé : amont des différentiels acceptés, visible et corrigeable (2026-12-05)
 
 - Chaque appareil accepté montre son amont, différentiels compris : un autre différentiel, ou la « ligne d'entrée

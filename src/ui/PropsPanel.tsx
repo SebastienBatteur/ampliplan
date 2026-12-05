@@ -16,6 +16,8 @@ import { GroupFields } from './GroupFields';
 import { NodeGroupPanel } from './NodeGroupPanel';
 import { SupplySelect, useSupplyChange } from './SupplyChangeDialog';
 import { shownFor } from './propVisibility';
+import { moveToNetwork, networkOf, networkTargets } from '../model/rcdNetwork';
+import { targetLabels } from './networkUi';
 
 /** Arrivée de ligne : réseau d'alimentation du projet (même choix que l'onglet Projet, avec la même fenêtre). */
 function OriginSupply() {
@@ -53,6 +55,43 @@ function PlanGroupProps({ ids }: { ids: string[] }) {
         ))}
       </ul>
       <GroupFields nodes={nodes} />
+    </div>
+  );
+}
+
+/**
+ * Différentiel qui protège l'élément, et son changement : tout le circuit de l'élément passe sous le différentiel
+ * choisi (ou directement sur le tableau). Pas affiché hors d'un tableau.
+ */
+function NetworkField({ node }: { node: ElNode }) {
+  const t = useStore((s) => s.t);
+  const project = useStore((s) => s.project);
+  const { labelFn } = useDerived();
+  const net = networkOf(project.roots, node.id);
+  if (!net) return null;
+  const targets = networkTargets(net.board, [net.unit]);
+  const labels = targetLabels(project, [...targets, ...(net.protectedBy ? [net.protectedBy] : [])], [net.unit]);
+  const by = net.protectedBy ? labels.get(net.protectedBy.id) : t('network.none');
+  return (
+    <div className="network-field">
+      <p className="small">
+        <span className="muted">{t('network.label')} : </span>
+        {by}
+      </p>
+      {targets.length > 1 || (targets.length === 1 && targets[0].id !== net.parent.id) ? (
+        <label className="field">
+          <span>{t('network.under')}</span>
+          <select value={net.parent.id} onChange={(e) => useStore.getState().applyProject((p) => moveToNetwork(p, net.unit.id, e.target.value))}>
+            {!targets.some((x) => x.id === net.parent.id) && <option value={net.parent.id}>{labels.get(net.parent.id) ?? '—'}</option>}
+            {targets.map((x) => (
+              <option key={x.id} value={x.id}>
+                {labels.get(x.id)}
+              </option>
+            ))}
+          </select>
+        </label>
+      ) : null}
+      {net.unit.id !== node.id && <p className="muted small">{t('network.wholeCircuit', { name: [labelFn.ref(net.unit.id), net.unit.props.circuitName].filter(Boolean).join(' ') || labelFn.title(net.unit) })}</p>}
     </div>
   );
 }
@@ -199,6 +238,8 @@ export function PropsPanel() {
           ))}
         </div>
       )}
+
+      {node.kind !== 'origin' && <NetworkField node={node} />}
 
       {showHistoric && (
         <p className="hint props-historic">

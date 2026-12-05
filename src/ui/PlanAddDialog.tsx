@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { useDerived } from './derived';
+import { MenuItems } from './MenuItems';
 import { ALLOWED_CHILDREN } from '../model/schema';
 import { ancestors, createNode, findNode, insertChild, walk } from '../model/tree';
 import { isSurveyPart } from '../rules';
@@ -159,19 +160,7 @@ export function PlanAddDialog({
         if (parent) add();
       }}
     >
-      {actions.map((a) => (
-        <button
-          key={a.label}
-          type="button"
-          className={'room-action' + (a.danger ? ' danger' : '')}
-          onClick={() => {
-            onClose();
-            a.run();
-          }}
-        >
-          {a.label}
-        </button>
-      ))}
+      <MenuItems actions={actions} onClose={onClose} itemClass="room-action" />
       {actions.length > 0 && addForm && <hr />}
       {addForm && (
         <>

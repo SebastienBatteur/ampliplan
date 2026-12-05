@@ -3300,6 +3300,15 @@ body.resizing-h * {
 .add-menu button.danger {
   color: var(--error);
 }
+/* Sous-choix d'une entrée de menu (ex. « Mettre sur le différentiel… ») */
+.add-menu button.menu-sub {
+  padding-left: 22px;
+  font-size: 0.95em;
+}
+/* Propriétés : différentiel de l'élément */
+.network-field p {
+  margin: 4px 0;
+}
 
 /* Assistant de relevé : valeurs lues d'une proposition, visibles sans ouvrir « Corriger » */
 .assist-read {

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AddMenu } from './AddMenu';
-import { nodeActions } from './nodeActions';
+import { groupActions, nodeActions } from './nodeActions';
 import type { ElNode } from '../model/types';
 import { useStore } from '../store';
 import { useChain, useDerived } from './derived';
@@ -25,9 +25,12 @@ export function UnifilarView() {
   const setMeta = useStore((s) => s.setMeta);
   const { labelFn, byNode } = useDerived();
   const chain = useChain();
-  const [adding, setAdding] = useState<{ node: ElNode; at: { x: number; y: number } } | null>(null);
+  const [adding, setAdding] = useState<{ node: ElNode; at: { x: number; y: number }; group?: string[] } | null>(null);
   const openAdd = (e: React.MouseEvent, node: ElNode) => {
     e.preventDefault();
+    // Clic droit sur un élément de la sélection multiple : les actions portent sur tout le groupe
+    const group = useNodeGroup.getState().ids;
+    if (group.length > 1 && group.includes(node.id)) return setAdding({ node, at: { x: e.clientX, y: e.clientY }, group });
     select(node.id);
     setAdding({ node, at: { x: e.clientX, y: e.clientY } });
   };
@@ -66,7 +69,8 @@ export function UnifilarView() {
 
   return (
     <div className="canvas-wrap">
-      {adding && <AddMenu node={adding.node} at={adding.at} actions={nodeActions(adding.node, 'unifilar')} onClose={() => setAdding(null)} />}
+      {adding && <AddMenu node={adding.node} at={adding.at} actions={adding.group ? groupActions(adding.group) : nodeActions(adding.node, 'unifilar')}
+          noAdd={!!adding.group} onClose={() => setAdding(null)} />}
       <div className="canvas-hint">
         {t(coarse ? 'add.hintTouch' : 'add.hint')}
         {/* Valeurs non confirmées marquées « ? » (ADR-0010) */}

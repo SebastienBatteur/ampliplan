@@ -4,6 +4,7 @@ import { focusFirstItem, menuKeyDown, restoreFocus } from './a11y';
 import { ALLOWED_CHILDREN } from '../model/schema';
 import type { ElNode, NodeKind } from '../model/types';
 import type { MenuAction } from './nodeActions';
+import { MenuItems } from './MenuItems';
 
 /** Éléments proposés en premier (les plus courants), le reste ensuite. */
 const COMMON: NodeKind[] = ['protection', 'cable', 'board', 'socket', 'switch', 'light', 'appliance'];
@@ -14,13 +15,13 @@ const COMMON: NodeKind[] = ['protection', 'cable', 'board', 'socket', 'switch', 
  * au doigt) sur l'unifilaire ou l'arborescence ; l'élément ajouté est sélectionné, prêt à être rempli. Au clic
  * droit, les actions sur l'élément (`actions`, voir nodeActions) viennent en tête.
  */
-export function AddMenu({ node, at, onClose, actions = [] }: { node: ElNode; at: { x: number; y: number }; onClose: () => void; actions?: MenuAction[] }) {
+export function AddMenu({ node, at, onClose, actions = [], noAdd = false }: { node: ElNode; at: { x: number; y: number }; onClose: () => void; actions?: MenuAction[]; noAdd?: boolean }) {
   const t = useStore((s) => s.t);
   const addChild = useStore((s) => s.addChild);
   const ref = useRef<HTMLDivElement>(null);
   // Sous une protection : aussi les éléments de ligne, posés sur le câble du circuit (créé au besoin, voir addChild)
   const allowed = node.kind === 'protection' ? [...new Set([...ALLOWED_CHILDREN.protection, ...ALLOWED_CHILDREN.cable])] : ALLOWED_CHILDREN[node.kind];
-  const kinds = [...allowed].sort((a, b) => {
+  const kinds = (noAdd ? [] : [...allowed]).sort((a, b) => {
     const ia = COMMON.indexOf(a);
     const ib = COMMON.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -52,19 +53,7 @@ export function AddMenu({ node, at, onClose, actions = [] }: { node: ElNode; at:
   const style = { left: Math.min(at.x, window.innerWidth - 230), top: Math.max(0, Math.min(at.y, window.innerHeight - 40 - rows * 30)) };
   return (
     <div className="add-menu" ref={ref} style={style} role="menu" onKeyDown={menuKeyDown}>
-      {actions.map((a) => (
-        <button
-          key={a.label}
-          role="menuitem"
-          className={a.danger ? 'danger' : undefined}
-          onClick={() => {
-            onClose();
-            a.run();
-          }}
-        >
-          {a.label}
-        </button>
-      ))}
+      <MenuItems actions={actions} onClose={onClose} />
       {actions.length > 0 && kinds.length > 0 && <hr />}
       {(kinds.length > 0 || actions.length === 0) && <div className="add-menu-title">{t('action.addChild')}</div>}
       {kinds.length === 0 && actions.length === 0 && <div className="muted small">{t('add.none')}</div>}

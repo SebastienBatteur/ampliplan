@@ -30,7 +30,7 @@ import { PlanItemPanel } from './PlanItemPanel';
 import { usePlanUi, type PlanTool } from './planUi';
 import { PlanAddDialog } from './PlanAddDialog';
 import { chainLinks } from '../plan/chainLinks';
-import { nodeActions, type MenuAction } from './nodeActions';
+import { groupActions, nodeActions, type MenuAction } from './nodeActions';
 import { FURNITURE, FurnitureShape } from '../plan/furniture';
 import { FurnitureCatalog } from '../plan/FurnitureCatalog';
 import { DxfError } from '../io/dxf';
@@ -1296,6 +1296,7 @@ export function PlanView() {
               pos,
               addForm: false,
               actions: [
+                ...groupActions([...groupNodes]),
                 { label: t('plan.rotate'), run: () => editPage((pg) => rotateGroup(pg, all.group, 90)) },
                 { label: t('plan.menu.copy'), run: () => copySel(all) },
                 { label: t('plan.menu.cut'), run: () => copySel(all) && deleteTarget(all) },

@@ -1,14 +1,22 @@
 /**
  * Actions sur un élément de l'installation, proposées au clic droit (appui long au doigt) sur le plan, l'unifilaire
  * et l'arborescence : voir l'élément dans l'autre vue ou le placer sur le plan, le raccorder sous un autre, le monter
- * ou le descendre parmi ses voisins, le dupliquer, le supprimer ; ranger un va-et-vient d'après le plan.
+ * ou le descendre parmi ses voisins, le mettre sur un autre différentiel, le dupliquer, le supprimer ; ranger un va-et-vient d'après le plan.
  */
 import { useStore, type View } from '../store';
 import { findParent } from '../model/tree';
 import { orderCommandGroup } from '../plan/commandOrder';
 import type { ElNode } from '../model/types';
+import { networkAction } from './networkUi';
 
-export type MenuAction = { label: string; run: () => void; danger?: boolean };
+/** `sub` : sous-choix dépliés au clic (voir MenuItems) ; `run` n'est alors pas appelé. */
+export type MenuAction = { label: string; run: () => void; danger?: boolean; sub?: MenuAction[] };
+
+/** Clic droit sur une sélection de plusieurs éléments de l'installation : les mettre sur un même différentiel. */
+export function groupActions(ids: string[]): MenuAction[] {
+  const network = networkAction(ids);
+  return network ? [network] : [];
+}
 
 export function nodeActions(node: ElNode, view: View, opts: { delete?: boolean } = {}): MenuAction[] {
   const st = useStore.getState();
@@ -33,6 +41,9 @@ export function nodeActions(node: ElNode, view: View, opts: { delete?: boolean }
       st.startLinking(node.id);
     },
   });
+  // Différentiel de l'élément (son circuit entier change de différentiel)
+  const network = networkAction([node.id]);
+  if (network) out.push(network);
   // Va-et-vient dans un autre ordre que celui du plan : le ranger (proposé seulement si cela change quelque chose)
   if (orderCommandGroup(project, node.id) !== project)
     out.push({
