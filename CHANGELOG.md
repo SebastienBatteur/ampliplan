@@ -9,6 +9,8 @@
 - « Corriger » (avant ou après acceptation) propose aussi le nombre de pôles et le type de différentiel. La valeur
   d'après la référence est signalée dans la liste (« 2P (d'après la référence, à vérifier) ») mais jamais choisie
   d'office ; une fois choisie, la question correspondante n'est plus posée.
+- « Qu'alimente le circuit ? » : les usages fréquents pour le calibre du circuit viennent en tête (ex. 32 A :
+  cuisinière, taque…), d'après la pratique courante et non une règle du RGIE ; rien n'est choisi d'office.
 
 ### Palette : un pictogramme par type d'élément (2026-12-05)
 

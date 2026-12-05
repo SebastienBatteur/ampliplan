@@ -17,6 +17,7 @@ import {
   type ProposalEdit,
 } from '../assist/apply';
 import { boardOfTempKey } from '../assist/boardDraft';
+import { usagesForRating } from '../assist/usageHints';
 import type { Evidence, Proposal, Question } from '../assist/evidence';
 import type { ElNode, Project, PropValue } from '../model/types';
 import { findNode, findParent } from '../model/tree';
@@ -676,18 +677,32 @@ function QuestionRow({ q, ev }: { q: Question; ev: Evidence }) {
       </>
     );
   } else if (prop === '@usage') {
+    // Usages fréquents pour le calibre du circuit en tête (classement seulement, rien n'est choisi d'office)
+    const circuit = q.about.nodeId ? findNode(useStore.getState().project.roots, q.about.nodeId) : undefined;
+    const rated = circuit?.props.ratedCurrent;
+    const likely = usagesForRating(rated);
+    const usageValues = ['socket', 'light', ...APPLIANCE_TYPES.filter((a) => a !== 'other').map((a) => 'appliance:' + a), 'other'];
+    const usageName = (u: string) => (u === 'other' ? t('assist.other') : u.startsWith('appliance:') ? t('enum.applianceType.' + u.slice(10)) : t('kind.' + u));
     input = (
       <>
         <select value={v} onChange={(e) => setV(e.target.value)}>
           <option value="">—</option>
-          <option value="socket">{t('kind.socket')}</option>
-          <option value="light">{t('kind.light')}</option>
-          {APPLIANCE_TYPES.filter((a) => a !== 'other').map((a) => (
-            <option key={a} value={'appliance:' + a}>
-              {t('enum.applianceType.' + a)}
-            </option>
-          ))}
-          <option value="other">{t('assist.other')}</option>
+          {likely.length > 0 && (
+            <optgroup label={t('assist.usageLikely', { a: String(rated) })}>
+              {likely.map((u) => (
+                <option key={u} value={u}>
+                  {usageName(u)}
+                </option>
+              ))}
+            </optgroup>
+          )}
+          <optgroup label={likely.length ? t('assist.usageOthers') : t('assist.usageAll')}>
+            {usageValues.filter((u) => !likely.includes(u)).map((u) => (
+              <option key={u} value={u}>
+                {usageName(u)}
+              </option>
+            ))}
+          </optgroup>
         </select>{' '}
         <input placeholder={t('assist.room')} value={room} onChange={(e) => setRoom(e.target.value)} style={{ width: 120 }} />{' '}
         <button
