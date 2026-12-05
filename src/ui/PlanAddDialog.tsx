@@ -8,7 +8,8 @@ import { orientSymbols } from '../plan/geometry';
 import { isWallMounted } from '../unifilar/symbols';
 import { FAMILIES, PLACEABLE } from './families';
 import { autoPlace } from '../plan/autoPlace';
-import type { ElNode, NodeKind, PlanPage, Pt } from '../model/types';
+import type { ElNode, NodeKind, PlanPage, Project, Pt } from '../model/types';
+import { orderCommandGroup } from '../plan/commandOrder';
 
 /** Valeur « nouveau circuit sous ce tableau » dans la liste des emplacements. */
 const NEW_CIRCUIT = '__circuit:';
@@ -104,6 +105,7 @@ export function PlanAddDialog({
     // Relevé d'une partie existante : pas de valeur par défaut réglementaire (ADR-0010)
     const survey = isSurveyPart(cur, [...ancestors(cur.roots, parentId), ...(parentNode ? [parentNode] : [])]);
     const node = createNode(kind, {}, { survey });
+    let ordered = false;
     useStore.getState().applyProject((p) => {
       let roots = p.roots;
       if (parentId.startsWith(NEW_CIRCUIT)) {
@@ -114,7 +116,7 @@ export function PlanAddDialog({
         prot.children = [cable];
         roots = insertChild(roots, parentId.slice(NEW_CIRCUIT.length), prot);
       } else roots = insertChild(roots, parentId, node, place?.index);
-      return {
+      const placed: Project = {
         ...p,
         roots,
         plan: {
@@ -129,8 +131,13 @@ export function PlanAddDialog({
           ),
         },
       };
+      // Va-et-vient : ordre du câblage d'après le plan (voir commandOrder)
+      const next = orderCommandGroup(placed, node.id);
+      ordered = next !== placed;
+      return next;
     });
     useStore.getState().select(node.id);
+    if (ordered) useStore.setState({ linkNote: { key: 'chain.ordered' } });
     onClose();
   };
 

@@ -987,6 +987,7 @@ export const de: Partial<Dict> = {
   "link.hint": "Klicken Sie auf das übergeordnete Element: im Plan, im Einstrich-Schema oder in der Baumansicht. Esc: abbrechen.",
   "link.cancel": "Abbrechen",
   "link.done": "Angeschlossen unter: {kind}. Strg+Z zum Rückgängigmachen.",
+  "chain.ordered": "Wechselschaltung nach dem Plan geordnet: 1. Schalter → 2. Schalter → Lampe (Einstrich-Schema inbegriffen). Strg+Z zum Rückgängigmachen.",
   "link.error.missing": "Element nicht gefunden.",
   "link.error.self": "Wählen Sie ein anderes Element als dieses.",
   "link.error.descendant": "Nicht möglich: {kind} liegt unter diesem Element. Wählen Sie ein anderes Element.",

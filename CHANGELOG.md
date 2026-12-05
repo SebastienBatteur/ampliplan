@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : ordre du va-et-vient rangé à la pose (2026-12-05)
+
+- Quand un élément d'un va-et-vient est posé sur le plan (ou raccordé avec « Raccorder sous… »), l'ordre du câblage
+  est rangé d'après le plan : 1er interrupteur (le plus proche de l'élément posé en amont, sinon le premier
+  actuel) → permutateurs de proche en proche → 2e interrupteur → lampe(s). L'unifilaire suit le même ordre. Pas le
+  chemin exact des câbles. Rien n'est changé si un interrupteur n'est pas posé ou si le groupe n'est pas un
+  va-et-vient (télérupteur, bouton-poussoir…). Un message le signale ; Ctrl+Z annule.
+
 ### Plan : tout le groupe de commande mis en évidence (2026-12-05)
 
 - Un clic sur n'importe quel élément d'un groupe de commande (ex. va-et-vient : les deux interrupteurs et la lampe)

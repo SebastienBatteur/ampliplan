@@ -935,6 +935,7 @@ export const fr = {
   'link.hint': "Cliquez sur l'élément du dessus : sur le plan, dans l'unifilaire ou dans l'arborescence. Échap : annuler.",
   'link.cancel': "Annuler",
   'link.done': "Raccordé sous : {kind}. Ctrl+Z pour revenir en arrière.",
+  'chain.ordered': "Va-et-vient rangé d'après le plan : 1er interrupteur → 2e interrupteur → lampe (unifilaire compris). Ctrl+Z pour annuler.",
   'link.error.missing': "Élément introuvable.",
   'link.error.self': "Choisissez un autre élément que celui-ci.",
   'link.error.descendant': "Impossible : {kind} est en dessous de cet élément. Choisissez un autre élément.",

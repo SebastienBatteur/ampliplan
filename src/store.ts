@@ -5,6 +5,7 @@ import { ancestors, cloneWithNewIds, createNode, emptyPage, emptyProject, findNo
 import { detectLang, translate, type Lang } from './i18n';
 import { removeWithEmptyCircuit } from './model/cleanup';
 import { orientSymbols } from './plan/geometry';
+import { orderCommandGroup } from './plan/commandOrder';
 import { isWallMounted } from './unifilar/symbols';
 import { isSurveyPart } from './rules';
 import { copyProvenance, noteManualEdit } from './assist/apply';
@@ -155,8 +156,9 @@ export const useStore = create<State>((set, get) => {
         set({ linkNote: { key: 'link.error.' + res.error, params: { kind }, error: true } });
         return;
       }
-      commit(() => res.project);
-      set({ linkingId: null, selectedId: linkingId, linkNote: { key: 'link.done', params: { kind } } });
+      const next = orderCommandGroup(res.project, linkingId);
+      commit(() => next);
+      set({ linkingId: null, selectedId: linkingId, linkNote: next !== res.project ? { key: 'chain.ordered' } : { key: 'link.done', params: { kind } } });
     },
     startLinking: (linkingId) => set({ linkingId, linkNote: null }),
     loadProject: (project, fileName) =>
@@ -251,18 +253,25 @@ export const useStore = create<State>((set, get) => {
     startPlacing: (placingId) => set({ placingId }),
     placeSymbol: (nodeId, pos) => {
       const { pageIndex } = get();
-      commit((p) => ({
-        ...p,
-        plan: {
-          ...p.plan,
-          pages: p.plan.pages.map((pg, i) =>
-            i === pageIndex
-              ? orientSymbols({ ...pg, symbols: [...pg.symbols.filter((s) => s.nodeId !== nodeId), { nodeId, pos, rotation: 0, autoRotate: wallMounted(p, nodeId) || undefined }] })
-              : { ...pg, symbols: pg.symbols.filter((s) => s.nodeId !== nodeId) },
-          ),
-        },
-      }));
-      set({ placingId: null, selectedId: nodeId });
+      let ordered = false;
+      commit((p) => {
+        const placed: Project = {
+          ...p,
+          plan: {
+            ...p.plan,
+            pages: p.plan.pages.map((pg, i) =>
+              i === pageIndex
+                ? orientSymbols({ ...pg, symbols: [...pg.symbols.filter((s) => s.nodeId !== nodeId), { nodeId, pos, rotation: 0, autoRotate: wallMounted(p, nodeId) || undefined }] })
+                : { ...pg, symbols: pg.symbols.filter((s) => s.nodeId !== nodeId) },
+            ),
+          },
+        };
+        // Va-et-vient : ordre du câblage d'après le plan (voir commandOrder)
+        const next = orderCommandGroup(placed, nodeId);
+        ordered = next !== placed;
+        return next;
+      });
+      set({ placingId: null, selectedId: nodeId, linkNote: ordered ? { key: 'chain.ordered' } : null });
     },
     moveSymbol: (nodeId, pos) =>
       commit((p) => ({

@@ -936,6 +936,7 @@ export const nl: Partial<Dict> = {
   'link.hint': "Klik op het bovenliggende element: op het plan, in het eendraadsschema of in de boomstructuur. Esc: annuleren.",
   'link.cancel': "Annuleren",
   'link.done': "Aangesloten onder: {kind}. Ctrl+Z om ongedaan te maken.",
+  'chain.ordered': 'Wisselschakeling geordend volgens het plan: 1e schakelaar → 2e schakelaar → lamp (eendraadschema inbegrepen). Ctrl+Z om te annuleren.',
   'link.error.missing': "Element niet gevonden.",
   'link.error.self': "Kies een ander element dan dit.",
   'link.error.descendant': "Onmogelijk: {kind} hangt onder dit element. Kies een ander element.",

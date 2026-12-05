@@ -936,6 +936,7 @@ export const en: Partial<Dict> = {
   'link.hint': "Click the element above: on the plan, in the single-line diagram or in the tree. Esc: cancel.",
   'link.cancel': "Cancel",
   'link.done': "Connected under: {kind}. Ctrl+Z to undo.",
+  'chain.ordered': 'Two-way switching ordered from the plan: 1st switch → 2nd switch → lamp (single-line diagram included). Ctrl+Z to undo.',
   'link.error.missing': "Element not found.",
   'link.error.self': "Choose an element other than this one.",
   'link.error.descendant': "Not possible: {kind} is below this element. Choose another element.",
