@@ -1651,6 +1651,8 @@ export const fr = {
   'assist.parentRcd': 'Différentiel amont',
   'assist.noRcd': 'Aucun (directement au tableau)',
   'assist.boardIncoming': "Ligne d'entrée du tableau",
+  'assist.fromRefOption': "(d'après la référence, à vérifier)",
+  'assist.saveEdit': 'Enregistrer',
   'assist.acceptEdited': 'Accepter avec ces valeurs',
   'assist.edit': 'Corriger',
   'assist.cancelEdit': 'Annuler la correction',

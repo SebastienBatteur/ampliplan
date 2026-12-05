@@ -1645,6 +1645,8 @@ export const en: Partial<Dict> = {
   'assist.parentRcd': 'Upstream RCD',
   'assist.noRcd': 'None (directly on the board)',
   'assist.boardIncoming': 'Board incoming line',
+  'assist.fromRefOption': '(from the reference, to be checked)',
+  'assist.saveEdit': 'Save',
   'assist.acceptEdited': 'Accept with these values',
   'assist.edit': 'Correct',
   'assist.cancelEdit': 'Cancel correction',

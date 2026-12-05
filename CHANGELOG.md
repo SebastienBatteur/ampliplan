@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Assistant de relevé : appareils acceptés corrigeables sur place, pôles à confirmer (2026-12-05)
+
+- Les appareils acceptés restent listés, ouverts, avec leurs valeurs retenues (la liste repliée paraissait vide) ;
+  « Corriger » les modifie sur place, sans quitter l'assistant.
+- « Corriger » (avant ou après acceptation) propose aussi le nombre de pôles et le type de différentiel. La valeur
+  d'après la référence est signalée dans la liste (« 2P (d'après la référence, à vérifier) ») mais jamais choisie
+  d'office ; une fois choisie, la question correspondante n'est plus posée.
+
 ### Palette : un pictogramme par type d'élément (2026-12-05)
 
 - Les types d'appareil (chauffage électrique, chauffage à accumulation, boiler, chauffe-eau sans accumulation, four,

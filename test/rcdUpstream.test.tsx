@@ -70,7 +70,8 @@ describe('différentiel amont d’un différentiel', () => {
     const btns = (label: string) => [...el.querySelectorAll('button')].filter((b) => b.textContent === label);
     // Différentiel encore à vérifier : proposé mais grisé ; la ligne d'entrée est le choix actuel
     act(() => btns(t('assist.edit'))[0].click());
-    let select = el.querySelector('select') as HTMLSelectElement;
+    const parentSelect = () => [...el.querySelectorAll('select')].find((s) => [...s.options].some((o) => o.textContent === t('assist.boardIncoming')))!;
+    let select = parentSelect();
     expect([...select.options].map((o) => [o.textContent, o.disabled])).toEqual([
       [expect.stringContaining(t('assist.rcdNotAccepted')), true],
       [t('assist.boardIncoming'), false],
@@ -79,7 +80,7 @@ describe('différentiel amont d’un différentiel', () => {
     // Le 300 mA accepté, le 30 mA peut être placé sous lui
     act(() => btns(t('assist.accept'))[0].click());
     act(() => btns(t('assist.edit'))[0].click());
-    select = el.querySelector('select') as HTMLSelectElement;
+    select = parentSelect();
     const first = [...select.options].find((o) => o.textContent?.includes('300 mA'))!;
     expect(first.disabled).toBe(false);
     act(() => {

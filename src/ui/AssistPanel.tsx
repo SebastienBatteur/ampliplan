@@ -20,7 +20,7 @@ import { boardOfTempKey } from '../assist/boardDraft';
 import type { Evidence, Proposal, Question } from '../assist/evidence';
 import type { ElNode, Project, PropValue } from '../model/types';
 import { findNode, findParent } from '../model/tree';
-import { APPLIANCE_TYPES } from '../model/schema';
+import { APPLIANCE_TYPES, POLES } from '../model/schema';
 import { useModalDialog } from './a11y';
 import { ProjectDocuments } from './DocumentDrop';
 
@@ -128,22 +128,16 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
       ) : (
         <p className="muted small">{t('assist.reviewNone')}</p>
       )}
+      {/* Déjà acceptés : toujours visibles (ils ne disparaissent pas à l'acceptation), corrigeables sur place */}
       {accepted.length > 0 && (
-        <details className="assist-accepted">
-          <summary>{t('assist.acceptedCount', { n: accepted.length })}</summary>
+        <div className="assist-accepted">
+          <h4>{t('assist.acceptedCount', { n: accepted.length })}</h4>
           <ul className="assist-list">
             {accepted.map(({ p, node }) => (
-              <li key={p.id}>
-                {text(p)}
-                {parentLabel(project, node, t) && <span className="muted small"> — {parentLabel(project, node, t)}</span>}
-                <div className="assist-read">{readSummary(p, ev, t, node.props)}</div>
-                <button className="link" onClick={() => (useStore.getState().select(node.id), onClose())}>
-                  {t('assist.editInProps')}
-                </button>
-              </li>
+              <AcceptedRow key={p.id} p={p} node={node} ev={ev} text={text(p)} onClose={onClose} />
             ))}
           </ul>
-        </details>
+        </div>
       )}
 
       <h3>3. {t('assist.step.questions')}</h3>
@@ -242,6 +236,120 @@ const rcdLabel = (x: Proposal, props?: Record<string, PropValue>) => {
   return [c.residualCurrent ? `${c.residualCurrent} mA` : '', c.ratedCurrent ? `${c.ratedCurrent} A` : '', at ? `(${at})` : ''].filter(Boolean).join(' ');
 };
 
+/** Valeur d'après la référence (catalogue, par l'IA) dans les lectures d'une proposition ; jamais appliquée d'office. */
+function refValue(p: Proposal, ev: Evidence, k: string): PropValue | undefined {
+  return ev.observations
+    .filter((o) => p.observations.includes(o.id) && o.kind === 'reading')
+    .map((o) => o.facts['ref:' + k]?.value)
+    .find((x): x is PropValue => x !== undefined && x !== null && x !== '');
+}
+
+/**
+ * Caractéristiques d'une protection à corriger ou confirmer : pôles, calibre, courbe, sensibilité, type. Une valeur
+ * d'après la référence est proposée dans la liste (« 2P d'après la référence ») mais jamais choisie d'office.
+ */
+function ProtFields({
+  device,
+  val,
+  setProp,
+  fromRef,
+}: {
+  device: string;
+  val: (k: string) => PropValue | undefined | null;
+  setProp: (k: string, v: PropValue | null) => void;
+  fromRef: (k: string) => PropValue | undefined;
+}) {
+  const t = useStore((s) => s.t);
+  const num = (k: string, unit: string) => (
+    <label className="inline">
+      {t('prop.' + k)}{' '}
+      <input
+        type="number"
+        min={0}
+        inputMode="decimal"
+        style={{ width: 70 }}
+        value={val(k) === undefined || val(k) === null ? '' : String(val(k))}
+        onChange={(e) => setProp(k, e.target.value === '' ? null : Number(e.target.value))}
+      />{' '}
+      {unit}
+    </label>
+  );
+  const choice = (k: string, options: readonly string[]) => {
+    const r = fromRef(k);
+    return (
+      <label className="inline">
+        {t('prop.' + k)}{' '}
+        <select value={String(val(k) ?? '')} onChange={(e) => setProp(k, e.target.value || null)}>
+          <option value="">—</option>
+          {options.map((v) => (
+            <option key={v} value={v}>
+              {v}
+              {r === v ? ' ' + t('assist.fromRefOption') : ''}
+            </option>
+          ))}
+        </select>
+      </label>
+    );
+  };
+  const residual = device === 'rcd' || device === 'rcbo';
+  return (
+    <>
+      {choice('poles', POLES)}
+      {device !== 'switch' && num('ratedCurrent', 'A')}
+      {(device === 'mcb' || device === 'rcbo') && choice('curve', ['B', 'C', 'D'])}
+      {residual && num('residualCurrent', 'mA')}
+      {residual && choice('rcdType', ['AC', 'A', 'F', 'B'])}
+    </>
+  );
+}
+
+/**
+ * Appareil déjà accepté : ses valeurs retenues restent visibles, et se corrigent ou se confirment sur place (même
+ * formulaire qu'avant d'accepter), sans quitter l'assistant.
+ */
+function AcceptedRow({ p, node, ev, text, onClose }: { p: Proposal; node: ElNode; ev: Evidence; text: string; onClose: () => void }) {
+  const t = useStore((s) => s.t);
+  const project = useStore((s) => s.project);
+  const [edit, setEdit] = useState<Record<string, PropValue | null> | null>(null);
+  const device = String(node.props.device ?? '');
+  const val = (k: string) => (edit && k in edit ? edit[k] : node.props[k]);
+  const setProp = (k: string, v: PropValue | null) => setEdit((e) => ({ ...(e ?? {}), [k]: v }));
+  const save = () => {
+    const patch: Record<string, PropValue> = {};
+    for (const [k, v] of Object.entries(edit ?? {})) if (v !== node.props[k]) patch[k] = v === null ? '' : v;
+    if (Object.keys(patch).length) useStore.getState().setProps(node.id, patch);
+    setEdit(null);
+  };
+  const up = parentLabel(project, node, t);
+  return (
+    <li>
+      {text}
+      {up && <span className="muted small"> — {up}</span>}
+      <div className="assist-read">{readSummary(p, ev, t, node.props)}</div>
+      {edit && (
+        <div className="row">
+          <ProtFields device={device} val={val} setProp={setProp} fromRef={(k) => refValue(p, ev, k)} />
+        </div>
+      )}
+      <div className="row">
+        {edit ? (
+          <>
+            <button onClick={save}>{t('assist.saveEdit')}</button>
+            <button className="link" onClick={() => setEdit(null)}>
+              {t('assist.cancelEdit')}
+            </button>
+          </>
+        ) : (
+          <button onClick={() => setEdit({})}>{t('assist.edit')}</button>
+        )}
+        <button className="link" onClick={() => (useStore.getState().select(node.id), onClose())}>
+          {t('assist.editInProps')}
+        </button>
+      </div>
+    </li>
+  );
+}
+
 /**
  * Différentiel (ou tableau) désigné par un nœud de l'arbre, pour l'affichage : « Différentiel 30 mA 40 A (1/3) »
  * d'après ses valeurs actuelles (corrections comprises) et sa place lue sur la photo.
@@ -329,20 +437,6 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
   const device = c.op === 'createNode' ? String(c.props.device ?? '') : '';
   const val = (k: string) => (edit.props && k in edit.props ? edit.props[k] : c.op === 'createNode' ? c.props[k] : undefined);
   const setProp = (k: string, v: PropValue | null) => setEdit((e) => ({ ...e, props: { ...e.props, [k]: v } }));
-  const num = (k: string, unit: string) => (
-    <label className="inline">
-      {t('prop.' + k)}{' '}
-      <input
-        type="number"
-        min={0}
-        inputMode="decimal"
-        style={{ width: 70 }}
-        value={val(k) === undefined || val(k) === null ? '' : String(val(k))}
-        onChange={(e) => setProp(k, e.target.value === '' ? null : Number(e.target.value))}
-      />{' '}
-      {unit}
-    </label>
-  );
   const parentKey = JSON.stringify(edit.parent ?? (c.op === 'createNode' ? c.parent : null));
   // Disjoncteur : le différentiel qui le protège ; différentiel : celui en amont, ou la ligne d'entrée du tableau
   const choices = isProt && (device === 'mcb' || device === 'fuse' || device === 'rcd' || device === 'rcbo') ? rcdChoices(ev, p) : [];
@@ -373,20 +467,7 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
       )}
       {editing && (
         <div className="row">
-          {isProt && device !== 'rcd' && device !== 'switch' && num('ratedCurrent', 'A')}
-          {isProt && (device === 'mcb' || device === 'rcbo') && (
-            <label className="inline">
-              {t('prop.curve')}{' '}
-              <select value={String(val('curve') ?? '')} onChange={(e) => setProp('curve', e.target.value || null)}>
-                <option value="">—</option>
-                {['B', 'C', 'D'].map((v) => (
-                  <option key={v}>{v}</option>
-                ))}
-              </select>
-            </label>
-          )}
-          {isProt && (device === 'rcd' || device === 'rcbo') && num('residualCurrent', 'mA')}
-          {isProt && device === 'rcd' && num('ratedCurrent', 'A')}
+          {isProt && <ProtFields device={device} val={val} setProp={setProp} fromRef={(k) => refValue(p, ev, k)} />}
           {choices.length > 1 && (
             <label className="inline">
               {t('assist.parentRcd')}{' '}

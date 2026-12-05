@@ -1533,6 +1533,8 @@ export const de: Partial<Dict> = {
   "assist.parentRcd": "Vorgeschaltete Differenzstrom-Schutzeinrichtung",
   "assist.noRcd": "Keiner (direkt am Verteiler)",
   "assist.boardIncoming": "Zuleitung des Verteilers",
+  "assist.fromRefOption": "(laut Referenz, zu prüfen)",
+  "assist.saveEdit": "Speichern",
   "assist.acceptEdited": "Mit diesen Werten übernehmen",
   "assist.edit": "Korrigieren",
   "assist.cancelEdit": "Korrektur abbrechen",

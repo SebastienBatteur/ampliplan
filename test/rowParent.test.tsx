@@ -98,7 +98,7 @@ describe('différentiels sur une rangée à part', () => {
     // Accepter le premier différentiel avec « Corriger » : sa position est acceptée avec lui
     const btn = (label: string) => [...el.querySelectorAll('button')].find((b) => b.textContent === label)!;
     act(() => btn(t('assist.edit')).click());
-    const input = el.querySelector('input[type="number"]') as HTMLInputElement;
+    const input = [...el.querySelectorAll('label')].find((l) => l.textContent?.startsWith(t('prop.residualCurrent')))!.querySelector('input') as HTMLInputElement;
     act(() => {
       const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
       set.call(input, '300');

@@ -1645,6 +1645,8 @@ export const nl: Partial<Dict> = {
   'assist.parentRcd': 'Bovenliggend differentieel',
   'assist.noRcd': 'Geen (rechtstreeks op het bord)',
   'assist.boardIncoming': 'Voedingslijn van het bord',
+  'assist.fromRefOption': '(volgens de referentie, te controleren)',
+  'assist.saveEdit': 'Opslaan',
   'assist.acceptEdited': 'Aanvaarden met deze waarden',
   'assist.edit': 'Verbeteren',
   'assist.cancelEdit': 'Verbetering annuleren',
