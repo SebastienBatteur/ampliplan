@@ -3306,3 +3306,15 @@ body.resizing-h * {
   margin: 2px 0 4px;
   font-variant-numeric: tabular-nums;
 }
+
+/* Plan : élément sélectionné relié aux autres (traits vers son amont et son aval posés), le reste estompé */
+.plan-link {
+  stroke: var(--chain);
+  stroke-width: 2;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+.canvas.plan.has-chain .sym:not(.chain):not(.selected),
+.canvas.plan.has-chain .plan-ref:not(.chain):not(.sel-text) {
+  opacity: 0.35;
+}

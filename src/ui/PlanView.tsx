@@ -29,6 +29,7 @@ import {
 import { PlanItemPanel } from './PlanItemPanel';
 import { usePlanUi, type PlanTool } from './planUi';
 import { PlanAddDialog } from './PlanAddDialog';
+import { chainLinks } from '../plan/chainLinks';
 import { nodeActions, type MenuAction } from './nodeActions';
 import { FURNITURE, FurnitureShape } from '../plan/furniture';
 import { FurnitureCatalog } from '../plan/FurnitureCatalog';
@@ -303,6 +304,8 @@ export function PlanView() {
   const cmap = useMemo(() => (colorsOn ? circuitColorMap(project_.roots) : null), [colorsOn, project_.roots]);
 
   const page = project_.plan.pages[Math.min(pageIndex, project_.plan.pages.length - 1)];
+  // Traits vers les éléments reliés à la sélection (amont et aval posés sur cette page)
+  const links = useMemo(() => chainLinks([...project_.roots, ...project_.loose], page, selChain), [project_.roots, project_.loose, page, selChain]);
   const bounds = planBounds(page, project_.plan);
   // Au doigt, l'appui long sur le fond ouvre « Ajouter ici » (comme le clic droit)
   const pz = usePanZoom(bounds, fileName + '|' + page.id, { holdMenu: true });
@@ -1083,7 +1086,7 @@ export function PlanView() {
       )}
       <svg
         ref={pz.svgRef}
-        className={'canvas plan' + (placingId || tool !== 'select' ? ' placing' : '') + (pz.panning ? ' panning' : '')}
+        className={'canvas plan' + (selChain.size > 1 ? ' has-chain' : '') + (placingId || tool !== 'select' ? ' placing' : '') + (pz.panning ? ' panning' : '')}
         viewBox={`${pz.vb.x} ${pz.vb.y} ${pz.vb.w} ${pz.vb.h}`}
         onPointerDown={(e) => {
           if ((placingId || tool !== 'select') && e.button === 0) {
@@ -1352,6 +1355,13 @@ export function PlanView() {
           const b = at(w.b);
           if (!a || !b) return null;
           return <polyline key={'w' + i} points={[a, ...w.pts, b].map((p) => `${p.x},${p.y}`).join(' ')} className={w.auto ? 'plan-wire auto' : 'plan-wire'} />;
+        })}
+        {/* Élément sélectionné : traits vers les éléments posés qui lui sont reliés (amont et aval) */}
+        {links.map((l) => {
+          const at = (id: string) => (dragging?.id === id ? dragging.pos : (preview ?? page).symbols.find((s) => s.nodeId === id)?.pos);
+          const a = at(l.from);
+          const b = at(l.to);
+          return a && b ? <line key={'l' + l.from + l.to} x1={a.x} y1={a.y} x2={b.x} y2={b.y} className="plan-link" vectorEffect="non-scaling-stroke" /> : null;
         })}
         {(preview ?? page).symbols.map((s) => {
           const node = find(s.nodeId);

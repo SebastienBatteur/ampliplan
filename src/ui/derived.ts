@@ -21,9 +21,13 @@ export function useDerived() {
   }, [project, lang, t]);
 }
 
-/** Chaîne de l'élément sélectionné (amont jusqu'à l'origine + tout l'aval), pour la mise en évidence. */
+/**
+ * Chaîne de l'élément sélectionné (amont jusqu'à l'origine + tout l'aval), pour la mise en évidence ; aussi parmi les
+ * éléments non raccordés (ex. va-et-vient monté avant d'être mis sous son circuit).
+ */
 export function useChain(): Set<string> {
   const roots = useStore((s) => s.project.roots);
+  const loose = useStore((s) => s.project.loose);
   const selectedId = useStore((s) => s.selectedId);
-  return useMemo(() => chainIds(roots, selectedId), [roots, selectedId]);
+  return useMemo(() => chainIds([...roots, ...loose], selectedId), [roots, loose, selectedId]);
 }

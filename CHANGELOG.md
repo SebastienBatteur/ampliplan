@@ -2,6 +2,12 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : liaisons de l'élément sélectionné (2026-12-05)
+
+- Sur le plan, l'élément sélectionné est relié par un trait pointillé aux éléments posés de son amont et de son
+  aval (ex. va-et-vient : 1er interrupteur → 2e interrupteur → lampe) ; les autres symboles sont estompés. La mise en
+  évidence vaut aussi pour les éléments pas encore raccordés à un circuit.
+
 ### Assistant de relevé : valeurs lues visibles sur chaque proposition (2026-12-05)
 
 - Chaque différentiel ou disjoncteur proposé montre sur sa ligne ce qui a été lu (pôles, calibre, courbe,
