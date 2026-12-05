@@ -355,6 +355,8 @@ export function draftFromObservations(opts: {
         note: c.fact,
       });
 
+  // Circuits sans différentiel repéré sur leur rangée, alors que le tableau en a ailleurs : par rangée
+  const rowsWithoutRcd = new Map<number, { tempKey: string; label: string }[]>();
   // Protections : création (valeurs lues seulement) et place sur le rail
   for (const s of seen) {
     if (!PROTECTION_KINDS.has(s.d.kind)) continue;
@@ -408,6 +410,11 @@ export function draftFromObservations(opts: {
       }).id;
       // Raccordement deviné : question liée à la proposition (close d'office si l'utilisateur la vérifie une par une)
       if (parent.question) ask({ ...parent.question, about: { tempKey: s.tempKey, prop: '@parent', proposalId: createId } });
+      if (parent.byRow) {
+        const members = rowsWithoutRcd.get(s.row) ?? [];
+        members.push({ tempKey: s.tempKey, label });
+        rowsWithoutRcd.set(s.row, members);
+      }
       prop({
         change: { op: 'place', target: { tempKey: s.tempKey }, boardId: B, row: s.row, col: s.d.startModule },
         basis: 'observed',
@@ -520,6 +527,24 @@ export function draftFromObservations(opts: {
       });
     });
   }
+  // Différentiel amont d'une rangée entière : au choix parmi les différentiels du tableau, ou aucun (directement sous
+  // le tableau) ; jamais deviné. Les circuits corrigés un par un avant d'être acceptés ne sont pas déplacés.
+  const rcdOptions = seen
+    .filter((x) => isRcdOnly(x.d) && x.tempKey)
+    .map((x) => ({ value: x.node ? x.node.id : x.tempKey!, observations: x.obsIds, label: 'rcd' }));
+  for (const [row, all] of [...rowsWithoutRcd].sort((a, b) => a[0] - b[0])) {
+    const members = all.filter((m) => !asked(m, '@rowParent'));
+    if (members.length)
+      ask({
+        kind: 'choice',
+        about: { prop: '@rowParent' },
+        members,
+        text: { key: 'assist.q.rowParent', params: { row: row + 1, n: members.length } },
+        options: [...rcdOptions, { value: B, observations: [], label: 'board' }],
+        priority: 'high',
+      });
+  }
+
   // Questions de section : groupées dès que deux circuits ont le même usage
   for (const g of sectionGroups.values()) {
     if (g.members.length >= 2 && g.usage)
@@ -582,15 +607,24 @@ export function boardDraft(opts: {
  * Parent d'une protection dans l'arbre :
  *  - différentiel, disjoncteur différentiel ou interrupteur général : le tableau ;
  *  - disjoncteur : le différentiel dont l'étiquette cite son repère (« A-F ») ; à défaut, le différentiel le plus
- *    proche à sa gauche sur la même rangée (déduction de position, incertaine) ; à défaut, le tableau avec une
- *    question « quel différentiel protège ce circuit ? ».
+ *    proche à sa gauche sur la même rangée (déduction de position, incertaine) ; à défaut, le tableau, avec une
+ *    question par rangée « quel différentiel protège la rangée ? » si le tableau a des différentiels ailleurs (rangée
+ *    à part), sinon une question « aucun différentiel au-dessus de ce circuit : exact ? ».
  * Un différentiel déjà créé par une lecture précédente est désigné par son nœud.
  */
 function structureParent(
   s: Seen,
   all: Seen[],
   boardId: string,
-): { ref: { tempKey: string } | { nodeId: string }; confidence: number; critical: boolean; observations: string[]; question?: Omit<Question, 'id' | 'status' | 'about'> } {
+): {
+  ref: { tempKey: string } | { nodeId: string };
+  confidence: number;
+  critical: boolean;
+  observations: string[];
+  question?: Omit<Question, 'id' | 'status' | 'about'>;
+  /** Différentiel amont à demander pour toute la rangée */
+  byRow?: boolean;
+} {
   const board = { nodeId: boardId };
   if (!isCircuitProtection(s.d) || s.d.kind === 'rcbo') return { ref: board, confidence: 1, critical: false, observations: [] };
   const rcds = all.filter((x) => isRcdOnly(x.d) && x.tempKey);
@@ -610,6 +644,9 @@ function structureParent(
       observations: left.obsIds,
       question: { kind: 'confirm', text: { key: 'assist.q.parentByPosition', params: { label, rcd: left.d.label ?? where(left.row, left.d.startModule) } }, priority: 'high' },
     };
+  // Différentiels ailleurs dans le tableau (souvent une rangée à part, au-dessus des disjoncteurs) : rien ne dit
+  // lequel protège ce circuit ; une seule question pour toute la rangée (voir draftFromObservations)
+  if (rcds.length) return { ref: board, confidence: 0.3, critical: true, observations: [], byRow: true };
   return {
     ref: board,
     confidence: 0.3,

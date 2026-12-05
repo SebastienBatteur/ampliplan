@@ -2,6 +2,20 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Assistant de relevé : différentiels sur une rangée à part, valeurs gardées visibles (2026-12-05)
+
+- Différentiels sur une rangée à part (ex. rangée 1), disjoncteurs sur les rangées suivantes : une question par
+  rangée « quel différentiel la protège ? », au choix parmi les différentiels du tableau (valeurs actuelles) ou
+  aucun, au lieu de « aucun différentiel au-dessus du circuit … : est-ce exact ? » pour chaque circuit. Rien n'est
+  deviné ; un circuit dont le différentiel a été choisi avec « Corriger » n'est pas déplacé.
+- Une valeur donnée avec « Corriger » avant d'accepter (ex. sensibilité d'un différentiel) règle la question qui la
+  demandait ; une valeur déjà remplie dans les propriétés n'est plus demandée.
+- Les appareils déjà acceptés restent listés avec leurs valeurs retenues et leur différentiel amont (« Déjà
+  acceptés »), avec un lien vers leurs propriétés pour les corriger.
+- Accepter un appareil accepte aussi sa position sur le rail ; une position seule montre l'appareil et ses valeurs,
+  et peut être corrigée (rangée, module).
+- Plus de liste vide sous « Accepter ce qui est sûr ».
+
 ### Plan : liaisons de l'élément sélectionné (2026-12-05)
 
 - Sur le plan, l'élément sélectionné est relié par un trait pointillé aux éléments posés de son amont et de son

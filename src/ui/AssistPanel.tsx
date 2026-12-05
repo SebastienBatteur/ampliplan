@@ -3,12 +3,14 @@ import { useStore } from '../store';
 import {
   answer,
   answerGroup,
+  answerRowParent,
   answerUsage,
   bulkAcceptable,
   decide,
   deferQuestions,
   needsReview,
   questionReady,
+  rowParentTarget,
   snapshotSurvey,
   splitGroup,
   surveyFrozen,
@@ -16,7 +18,8 @@ import {
 } from '../assist/apply';
 import { boardOfTempKey } from '../assist/boardDraft';
 import type { Evidence, Proposal, Question } from '../assist/evidence';
-import type { PropValue } from '../model/types';
+import type { ElNode, Project, PropValue } from '../model/types';
+import { findNode, findParent } from '../model/tree';
 import { APPLIANCE_TYPES } from '../model/schema';
 import { useModalDialog } from './a11y';
 import { ProjectDocuments } from './DocumentDrop';
@@ -41,7 +44,14 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
   const probable = review.filter((p) => !p.critical && p.confidence >= 0.5);
   const pendingTotal = ev?.proposals.filter((p) => p.status === 'pending').length ?? 0;
   const pendingIds = new Set(ev?.proposals.filter((p) => p.status === 'pending').map((p) => p.id));
-  const open = (ev?.questions ?? []).filter((q) => q.status === 'open');
+  // Valeur déjà donnée ailleurs (propriétés, correction) : la question n'est plus posée
+  const filled = (q: Question) => {
+    const prop = q.about.prop;
+    if (q.kind !== 'unknown' || q.members || !prop || prop.startsWith('@') || !q.about.nodeId) return false;
+    const v = findNode(project.roots, q.about.nodeId)?.props[prop];
+    return v !== undefined && v !== null && v !== '';
+  };
+  const open = (ev?.questions ?? []).filter((q) => q.status === 'open' && !filled(q));
   const deferred = open.filter((q) => q.deferred);
   // Question liée à une proposition encore à vérifier : réglée par cette vérification, pas posée deux fois
   const answerable = open
@@ -52,6 +62,12 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
 
   const tr = useTr();
   const text = (p: Proposal) => tr(p.text.key, p.text.params);
+  const bulkRead = ev ? bulk.map((p) => ({ p, read: readSummary(p, ev, t) })).filter((x) => x.read) : [];
+  // Appareils déjà acceptés : leurs valeurs (celles de l'arbre, corrections comprises) restent visibles
+  const accepted = (ev?.proposals ?? [])
+    .filter((p) => p.status === 'accepted' && p.change.op === 'createNode' && p.change.kind === 'protection' && p.createdNodeId)
+    .map((p) => ({ p, node: findNode(project.roots, p.createdNodeId!) }))
+    .filter((x): x is { p: Proposal; node: ElNode } => !!x.node);
 
   if (!ev || (!pendingTotal && !open.length && frozen)) {
     return (
@@ -81,17 +97,16 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
               {t('assist.acceptAll', { n: bulk.length })}
             </button>
           </p>
-          {/* Ce qui a été lu pour les appareils acceptés d'un coup : visible avant d'accepter */}
-          <ul className="assist-list assist-bulk">
-            {bulk
-              .map((p) => ({ p, read: readSummary(p, ev, t) }))
-              .filter((x) => x.read)
-              .map(({ p, read }) => (
+          {/* Ce qui a été lu pour les appareils acceptés d'un coup : visible avant d'accepter (rien : pas de liste) */}
+          {bulkRead.length > 0 && (
+            <ul className="assist-list assist-bulk">
+              {bulkRead.map(({ p, read }) => (
                 <li key={p.id}>
                   {text(p)} <div className="assist-read">{read}</div>
                 </li>
               ))}
-          </ul>
+            </ul>
+          )}
         </>
       ) : (
         <p className="muted small">{review.length ? t('assist.bulkAfterReview') : t('assist.bulkNone')}</p>
@@ -112,6 +127,23 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
         </ul>
       ) : (
         <p className="muted small">{t('assist.reviewNone')}</p>
+      )}
+      {accepted.length > 0 && (
+        <details className="assist-accepted">
+          <summary>{t('assist.acceptedCount', { n: accepted.length })}</summary>
+          <ul className="assist-list">
+            {accepted.map(({ p, node }) => (
+              <li key={p.id}>
+                {text(p)}
+                {parentLabel(project, node, t) && <span className="muted small"> — {parentLabel(project, node, t)}</span>}
+                <div className="assist-read">{readSummary(p, ev, t, node.props)}</div>
+                <button className="link" onClick={() => (useStore.getState().select(node.id), onClose())}>
+                  {t('assist.editInProps')}
+                </button>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
 
       <h3>3. {t('assist.step.questions')}</h3>
@@ -200,21 +232,48 @@ function rcdChoices(ev: Evidence, p: Proposal): { ref: { tempKey: string } | { n
   if (board) out.push({ ref: { nodeId: board }, label: '' });
   return out;
 }
-const rcdLabel = (x: Proposal) => {
+const rcdLabel = (x: Proposal, props?: Record<string, PropValue>) => {
   if (x.change.op !== 'createNode') return '';
-  const c = x.change.props;
+  const c = props ?? x.change.props;
   const at = x.text.params?.where ?? '';
   return [c.residualCurrent ? `${c.residualCurrent} mA` : '', c.ratedCurrent ? `${c.ratedCurrent} A` : '', at ? `(${at})` : ''].filter(Boolean).join(' ');
 };
 
 /**
+ * Différentiel (ou tableau) désigné par un nœud de l'arbre, pour l'affichage : « Différentiel 30 mA 40 A (1/3) »
+ * d'après ses valeurs actuelles (corrections comprises) et sa place lue sur la photo.
+ */
+function nodeShort(project: Project, id: string, t: (k: string) => string): string {
+  const node = findNode(project.roots, id);
+  if (!node) return '';
+  if (node.kind === 'board') return t('assist.rowParentBoard');
+  const p = project.evidence?.proposals.find((x) => x.createdNodeId === id);
+  const device = String(node.props.device ?? '');
+  const what = DEVICES.includes(device) ? t('enum.device.' + device) : t('kind.' + node.kind);
+  return [what, p ? rcdLabel(p, node.props) : ''].filter(Boolean).join(' ');
+}
+
+/** Différentiel amont d'un appareil accepté (ou « directement sous le tableau »). */
+function parentLabel(project: Project, node: ElNode, t: (k: string, params?: Record<string, string | number>) => string): string {
+  if (node.props.device === 'rcd' || node.props.device === 'switch') return '';
+  const parent = findParent(project.roots, node.id);
+  return parent ? t('assist.upstream', { what: nodeShort(project, parent.id, t) }) : '';
+}
+
+/**
  * Ce qui a été lu pour une protection proposée, sur une ligne (pour accepter ou corriger sans ouvrir « Corriger ») :
  * pôles, calibre, courbe, sensibilité, type, référence, étiquette, lettre. Une valeur attendue mais illisible est
- * marquée « ? » (une question suivra), avec la valeur d'après la référence quand l'IA en donne une.
+ * marquée « ? » (une question suivra), avec la valeur d'après la référence quand l'IA en donne une. `props` : les
+ * valeurs actuelles de l'appareil une fois accepté (corrections comprises), à la place de celles proposées.
  */
-export function readSummary(p: Proposal, ev: Evidence, t: (k: string, params?: Record<string, string | number>) => string): string {
+export function readSummary(
+  p: Proposal,
+  ev: Evidence,
+  t: (k: string, params?: Record<string, string | number>) => string,
+  props?: Record<string, PropValue>,
+): string {
   if (p.change.op !== 'createNode' || p.change.kind !== 'protection') return '';
-  const v = p.change.props;
+  const v = props ?? p.change.props;
   const d = String(v.device ?? '');
   const has = (k: string) => v[k] !== undefined && v[k] !== null && v[k] !== '';
   // Valeur d'après la référence (catalogue, par l'IA) dans les lectures de cette proposition
@@ -253,10 +312,17 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
   const [edit, setEdit] = useState<ProposalEdit>({});
   const c = p.change;
   const src = sourcesOf(ev, p.observations);
-  const summary = readSummary(p, ev, t);
+  const tr = useTr();
+  // Position sur le rail : l'appareil placé (son texte et ses valeurs) est montré avec la position
+  const owner =
+    c.op === 'place' && 'tempKey' in c.target ? ev.proposals.find((x) => x.change.op === 'createNode' && 'tempKey' in c.target && x.change.tempKey === c.target.tempKey) : undefined;
+  const ownerNode = owner?.createdNodeId ? findNode(useStore.getState().project.roots, owner.createdNodeId) : undefined;
+  const summary = owner ? [tr(owner.text.key, owner.text.params), readSummary(owner, ev, t, ownerNode?.props)].filter(Boolean).join(' · ') : readSummary(p, ev, t);
   const isProt = c.op === 'createNode' && c.kind === 'protection';
   const isUse = c.op === 'createNode' && c.kind !== 'protection' && c.kind !== 'cable';
-  const editable = isProt || isUse || c.op === 'setProp';
+  const editable = isProt || isUse || c.op === 'setProp' || c.op === 'place';
+  // Accepter un appareil accepte aussi sa position sur le rail (lue sur la même photo)
+  const places = c.op === 'createNode' ? ev.proposals.filter((x) => x.status === 'pending' && x.change.op === 'place' && 'tempKey' in x.change.target && x.change.target.tempKey === c.tempKey).map((x) => x.id) : [];
   const device = c.op === 'createNode' ? String(c.props.device ?? '') : '';
   const val = (k: string) => (edit.props && k in edit.props ? edit.props[k] : c.op === 'createNode' ? c.props[k] : undefined);
   const setProp = (k: string, v: PropValue | null) => setEdit((e) => ({ ...e, props: { ...e.props, [k]: v } }));
@@ -280,7 +346,7 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
     applyProject((x) =>
       c.op === 'setProp' && edit.props && 'value' in edit.props
         ? decide(x, { accept: [p.id], values: { [p.id]: edit.props.value ?? undefined } })
-        : decide(x, { accept: [p.id], confirm: [p.id], ...(editing && Object.keys(edit).length ? { edits: { [p.id]: edit } } : {}) }),
+        : decide(x, { accept: [p.id, ...places], confirm: [p.id], ...(editing && Object.keys(edit).length ? { edits: { [p.id]: edit } } : {}) }),
     );
   return (
     <li>
@@ -359,6 +425,22 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
               style={{ width: 130 }}
             />
           )}
+          {c.op === 'place' &&
+            (['row', 'col'] as const).map((k) => (
+              <label key={k} className="inline">
+                {t(k === 'row' ? 'assist.placeRow' : 'assist.placeModule')}{' '}
+                <input
+                  type="number"
+                  min={1}
+                  style={{ width: 60 }}
+                  value={(edit.place ?? { row: c.row, col: c.col })[k] + 1}
+                  onChange={(e) => {
+                    const n = Math.max(1, Math.round(Number(e.target.value) || 1)) - 1;
+                    setEdit((x) => ({ ...x, place: { ...(x.place ?? { row: c.row, col: c.col }), [k]: n } }));
+                  }}
+                />
+              </label>
+            ))}
           {c.op === 'setProp' && (
             <input
               value={String(edit.props && 'value' in edit.props ? (edit.props.value ?? '') : (c.value ?? ''))}
@@ -411,8 +493,9 @@ function QuestionRow({ q, ev }: { q: Question; ev: Evidence }) {
   const [v, setV] = useState('');
   const [room, setRoom] = useState('');
   const group = !!q.members;
-  const send = (value: PropValue | null) => applyProject((p) => (group ? answerGroup(p, q.id, value) : answer(p, q.id, value)));
   const prop = q.about.prop ?? '';
+  const send = (value: PropValue | null) =>
+    applyProject((p) => (prop === '@rowParent' ? answerRowParent(p, q.id, value) : group ? answerGroup(p, q.id, value) : answer(p, q.id, value)));
   const label = tr(q.text.key, q.text.params);
   const unit = prop === 'section' ? 'mm²' : prop === 'ratedCurrent' ? 'A' : prop === 'residualCurrent' ? 'mA' : '';
   const unknown = (
@@ -450,6 +533,20 @@ function QuestionRow({ q, ev }: { q: Question; ev: Evidence }) {
         {(unit || prop === 'modules') && numberInput}
       </>
     );
+  } else if (prop === '@rowParent') {
+    // Un bouton par différentiel du tableau (valeurs actuelles), ou « aucun » ; un différentiel encore à vérifier
+    // (étape 2) doit être accepté d'abord
+    const project = useStore.getState().project;
+    input = (q.options ?? []).map((o, i) => {
+      const id = rowParentTarget(project, o.value);
+      const pending = ev.proposals.find((x) => x.status === 'pending' && x.change.op === 'createNode' && x.change.tempKey === o.value);
+      if (!id && !pending) return null;
+      return (
+        <button key={i} disabled={!id} title={id ? undefined : t('assist.rcdNotAccepted')} onClick={() => send(o.value)}>
+          {id ? nodeShort(project, id, t) : `${t('enum.device.rcd')} ${rcdLabel(pending!)}`}
+        </button>
+      );
+    });
   } else if (group) {
     input = (
       <>

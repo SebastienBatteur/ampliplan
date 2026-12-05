@@ -36,6 +36,8 @@ export interface ProposalEdit {
   kind?: string;
   location?: string | null;
   parent?: { nodeId: string } | { tempKey: string };
+  /** Position dans le tableau (rangée, module) corrigée */
+  place?: { row: number; col: number };
 }
 
 /**
@@ -90,6 +92,7 @@ export function decide(
   // Parents acceptés dans ce même lot mais restés en attente (leur propre parent attend) : leurs enfants attendent
   // aussi, au lieu d'être abandonnés (ordre du dossier : un parent est toujours traité avant ses enfants)
   const deferred = new Set<string>();
+  const createdNow = new Set<string>(); // nœuds créés par cette décision
   const waiting = (t: { nodeId: string } | { tempKey: string }) =>
     'tempKey' in t &&
     !temp.has(t.tempKey) &&
@@ -136,6 +139,7 @@ export function decide(
       const node: ElNode = { id: uid(), kind, props, children: [], ...(location ? { location } : {}) };
       roots = insertChild(roots, parentId, node);
       temp.set(c.tempKey, node.id);
+      createdNow.add(node.id);
       setProv(node.id, '@node', basis, p);
       // Raccordement (quel différentiel protège ce circuit) : incertain si la proposition est critique
       setProv(node.id, '@parent', basis === 'confirmed' ? basis : p.critical ? 'deduced' : basis, p);
@@ -183,8 +187,11 @@ export function decide(
     const id = resolve(c.target);
     if (!id || !findNode(roots, id)) return { ...p, status: 'superseded', decidedAt: now };
     const layout: BoardLayout = boards?.[c.boardId] ?? { slots: {} };
-    boards = { ...(boards ?? {}), [c.boardId]: { ...layout, slots: { ...layout.slots, [id]: { row: c.row, col: c.col } } } };
+    const at = edit?.place ?? { row: c.row, col: c.col };
+    boards = { ...(boards ?? {}), [c.boardId]: { ...layout, slots: { ...layout.slots, [id]: at } } };
     history.push({ at: now, actor: 'user', action: 'accept', refs: { proposal: p.id, nodeId: id, batch: p.batch } });
+    if (at.row !== c.row || at.col !== c.col)
+      history.push({ at: now, actor: 'user', action: 'edit', refs: { proposal: p.id, nodeId: id, prop: '@place' }, before: `${c.row}/${c.col}`, after: `${at.row}/${at.col}` });
     return { ...p, status: 'accepted', decidedAt: now };
   });
 
@@ -200,6 +207,14 @@ export function decide(
     if (linked?.status === 'rejected' || linked?.status === 'superseded') q = { ...q, status: 'dismissed', answeredAt: now };
     else if (linked?.status === 'accepted' && (confirm.has(linked.id) || opts.edits?.[linked.id] || Object.prototype.hasOwnProperty.call(opts.values ?? {}, linked.id)))
       q = { ...q, status: 'answered', answer: true, answeredAt: now };
+    // Valeur demandée (sensibilité, calibre…) donnée par l'utilisateur en corrigeant la proposition avant de
+    // l'accepter : la question est réglée par cette correction, elle n'est pas posée une seconde fois
+    const prop = q.about.prop;
+    const created = q.about.tempKey && !q.members ? temp.get(q.about.tempKey) : undefined;
+    if (q.status === 'open' && prop && !prop.startsWith('@') && created && q.about.nodeId === created && createdNow.has(created)) {
+      const value = findNode(roots, created)?.props[prop];
+      if (value !== undefined && value !== null && value !== '') q = { ...q, status: 'answered', answer: value, answeredAt: now };
+    }
     return q;
   });
   return { ...project, roots, ...(boards ? { boards } : {}), evidence: { ...e0, proposals, questions, provenance, history } };
@@ -461,4 +476,48 @@ export function deferQuestions(project: Project, resume = false, now = new Date(
   if (!n) return project;
   const history: HistoryEntry[] = [...e0.history, { at: now, actor: 'user', action: 'dismiss', refs: {}, note: `${resume ? 'reprise' : 'report'} de ${n} question(s)` }];
   return { ...project, evidence: { ...e0, questions, history } };
+}
+
+/**
+ * Nœud désigné par une option de « quel différentiel protège la rangée ? » : nœud existant, ou différentiel proposé
+ * puis accepté (clé temporaire). `undefined` : pas (encore) dans l'arbre.
+ */
+export function rowParentTarget(project: Project, value: PropValue | undefined): string | undefined {
+  if (typeof value !== 'string' || !value) return undefined;
+  if (findNode(project.roots, value)) return value;
+  const p = project.evidence?.proposals.find((x) => x.status === 'accepted' && x.change.op === 'createNode' && x.change.tempKey === value);
+  return p?.createdNodeId && findNode(project.roots, p.createdNodeId) ? p.createdNodeId : undefined;
+}
+
+/**
+ * Réponse à « quel différentiel protège la rangée ? » : chaque circuit de la rangée (déjà dans l'arbre) passe sous le
+ * différentiel choisi (ou reste sous le tableau), raccordement confirmé. Un circuit dont l'utilisateur a déjà choisi
+ * le différentiel (« Corriger » avant d'accepter) n'est pas déplacé. `null` : je ne sais pas.
+ */
+export function answerRowParent(project: Project, questionId: string, value: PropValue | null, now = new Date().toISOString()): Project {
+  const e0 = ev(project);
+  const q = e0.questions.find((x) => x.id === questionId);
+  if (!q || q.status !== 'open' || !q.members) return project;
+  const targetId = value === null ? undefined : rowParentTarget(project, value);
+  if (value === null) return answer(project, questionId, null, now);
+  if (!targetId) return project; // différentiel pas encore accepté : rien à faire pour l'instant
+  let roots = project.roots;
+  const provenance = [...e0.provenance];
+  const history: HistoryEntry[] = [...e0.history];
+  for (const m of liveMembers(project, q)) {
+    const id = m.nodeId!;
+    // Différentiel choisi à la main pour ce circuit (« Corriger » avant d'accepter) : gardé
+    if (e0.history.some((h) => h.action === 'edit' && h.refs.nodeId === id && h.refs.prop === '@parent')) continue;
+    const prov = provenance.findIndex((x) => x.nodeId === id && x.prop === '@parent');
+    const node = findNode(roots, id);
+    const parent = findNode(roots, targetId);
+    if (!node || !parent || parent.id === id || ancestors(roots, parent.id).some((a) => a.id === id) || !ALLOWED_CHILDREN[parent.kind]?.includes(node.kind)) continue;
+    if (!parent.children.some((c) => c.id === id)) roots = insertChild(removeNode(roots, id), parent.id, node);
+    const entry: Provenance = { nodeId: id, prop: '@parent', basis: 'confirmed', observations: [], confidence: 1, at: now };
+    if (prov >= 0) provenance[prov] = entry;
+    else provenance.push(entry);
+    history.push({ at: now, actor: 'user', action: 'answer', refs: { question: questionId, nodeId: id, prop: '@parent' }, after: targetId });
+  }
+  const questions = e0.questions.map((x) => (x.id === questionId ? { ...x, status: 'answered' as const, answer: value, answeredAt: now } : x));
+  return { ...project, roots, evidence: { ...e0, questions, provenance, history } };
 }
