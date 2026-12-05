@@ -1,10 +1,11 @@
 /**
  * Actions sur un élément de l'installation, proposées au clic droit (appui long au doigt) sur le plan, l'unifilaire
  * et l'arborescence : voir l'élément dans l'autre vue ou le placer sur le plan, le raccorder sous un autre, le monter
- * ou le descendre parmi ses voisins, le dupliquer, le supprimer.
+ * ou le descendre parmi ses voisins, le dupliquer, le supprimer ; ranger un va-et-vient d'après le plan.
  */
 import { useStore, type View } from '../store';
 import { findParent } from '../model/tree';
+import { orderCommandGroup } from '../plan/commandOrder';
 import type { ElNode } from '../model/types';
 
 export type MenuAction = { label: string; run: () => void; danger?: boolean };
@@ -32,6 +33,15 @@ export function nodeActions(node: ElNode, view: View, opts: { delete?: boolean }
       st.startLinking(node.id);
     },
   });
+  // Va-et-vient dans un autre ordre que celui du plan : le ranger (proposé seulement si cela change quelque chose)
+  if (orderCommandGroup(project, node.id) !== project)
+    out.push({
+      label: t('action.autoOrder'),
+      run: () => {
+        st.applyProject((p) => orderCommandGroup(p, node.id));
+        useStore.setState({ linkNote: { key: 'chain.ordered' } });
+      },
+    });
   // Monter et descendre : seulement s'il y a un voisin de ce côté (dans l'installation, pas parmi les non raccordés)
   const siblings = findParent(project.roots, node.id)?.children ?? [];
   const i = siblings.findIndex((c) => c.id === node.id);

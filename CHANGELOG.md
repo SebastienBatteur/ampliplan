@@ -9,6 +9,8 @@
   actuel) → permutateurs de proche en proche → 2e interrupteur → lampe(s). L'unifilaire suit le même ordre. Pas le
   chemin exact des câbles. Rien n'est changé si un interrupteur n'est pas posé ou si le groupe n'est pas un
   va-et-vient (télérupteur, bouton-poussoir…). Un message le signale ; Ctrl+Z annule.
+- Clic droit sur un élément d'un va-et-vient : « Ranger automatiquement », proposé seulement quand l'ordre du
+  plan diffère de celui de l'arborescence (ex. après avoir déplacé un interrupteur).
 
 ### Plan : tout le groupe de commande mis en évidence (2026-12-05)
 

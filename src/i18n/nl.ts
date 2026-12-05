@@ -931,6 +931,7 @@ export const nl: Partial<Dict> = {
   'palette.noCircuit': "Buiten stroombaan",
   'palette.added': "Toegevoegd onder {parent}: {kind}.",
   'action.attachUnder': "Aansluiten onder…",
+  'action.autoOrder': 'Automatisch ordenen',
   'action.attachUnderHelp': "Verplaatst dit element, met wat eronder hangt, onder een ander element: stroombaan, schakelaar, lichtpunt… Wisselschakeling: de 2e schakelaar onder de 1e, daarna het lichtpunt onder de 2e.",
   'props.menuHint': "Omhoog, omlaag, dupliceren, aansluiten onder…, verwijderen: rechtsklik op het element (lang indrukken met de vinger), op het plan, het eendraadsschema of de boomstructuur.",
   'link.hint': "Klik op het bovenliggende element: op het plan, in het eendraadsschema of in de boomstructuur. Esc: annuleren.",

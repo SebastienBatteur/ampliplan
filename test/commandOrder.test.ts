@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { orderCommandGroup } from '../src/plan/commandOrder';
 import { createNode, emptyPage, emptyProject, findNode, findParent } from '../src/model/tree';
 import type { ElNode, Project, Pt } from '../src/model/types';
+import { useStore } from '../src/store';
+import { nodeActions } from '../src/ui/nodeActions';
 
 function setup(place: Record<string, Pt>) {
   const lamp = createNode('light');
@@ -68,5 +70,19 @@ describe('orderCommandGroup', () => {
     expect(findParent(q.roots, mid.id)?.id).toBe(door.id);
     expect(findParent(q.roots, bed.id)?.id).toBe(mid.id);
     expect(findParent(q.roots, lamp.id)?.id).toBe(bed.id);
+  });
+  it('clic droit : « Ranger automatiquement » seulement si l’ordre change', () => {
+    const { p, lamp, door, bed } = setup({ box: { x: 0, y: 0 }, door: { x: 100, y: 0 }, bed: { x: 900, y: 0 }, lamp: { x: 500, y: 500 } });
+    useStore.getState().setLang('fr');
+    useStore.getState().loadProject(p, 'x.json');
+    const label = useStore.getState().t('action.autoOrder');
+    const action = nodeActions(findNode(p.roots, lamp.id)!, 'plan').find((a) => a.label === label)!;
+    expect(action).toBeTruthy();
+    action.run();
+    const q = useStore.getState().project;
+    expect(findParent(q.roots, bed.id)?.id).toBe(door.id);
+    expect(findParent(q.roots, lamp.id)?.id).toBe(bed.id);
+    expect(useStore.getState().linkNote?.key).toBe('chain.ordered');
+    expect(nodeActions(findNode(q.roots, lamp.id)!, 'plan').some((a) => a.label === label)).toBe(false);
   });
 });
