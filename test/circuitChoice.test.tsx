@@ -99,4 +99,29 @@ describe('circuit d’un élément', () => {
     expect(circuitOf(q.roots, loneSocket.id)?.id).toBe(garage.id);
     expect(useStore.getState().past.length).toBe(1);
   });
+  it('circuits de la même pièce proposés en tête, sans rien raccorder', () => {
+    const { p, salon, garage, loneSocket } = setup();
+    // Une prise du Garage déjà sur le circuit « Garage » ; la prise non raccordée est aussi au Garage
+    const there = { ...createNode('socket'), location: 'Garage' };
+    const cable = { ...createNode('cable'), children: [there] };
+    const fix = (n: ElNode): ElNode => (n.id === garage.id ? { ...n, children: [cable] } : { ...n, children: n.children.map(fix) });
+    const q: Project = { ...p, roots: p.roots.map(fix), loose: p.loose.map((n) => (n.id === loneSocket.id ? { ...n, location: 'garage ' } : n)) };
+    act(() => useStore.getState().setLang('fr'));
+    const t = useStore.getState().t;
+    act(() => useStore.getState().loadProject(q, 'x.json'));
+    const action = nodeActions(findNode(q.loose, loneSocket.id)!, 'plan').find((a) => a.label === t('action.circuit'))!;
+    expect(action.sub!.map((s) => s.label)).toEqual([expect.stringMatching(/Garage — même pièce$/), expect.stringContaining('Salon')]);
+    act(() => useStore.getState().select(loneSocket.id));
+    const el = document.createElement('div');
+    document.body.appendChild(el);
+    root = createRoot(el);
+    act(() => root!.render(<PropsPanel />));
+    const groups = [...el.querySelectorAll('.circuit-field optgroup')].map((g) => [g.getAttribute('label'), [...g.querySelectorAll('option')].map((o) => o.getAttribute('value'))]);
+    expect(groups).toEqual([
+      [t('circuit.sameRoom', { room: 'garage' }), [garage.id]],
+      [t('circuit.others'), [salon.id]],
+    ]);
+    // Rien n'est raccordé d'office
+    expect(useStore.getState().project.loose.some((n) => n.id === loneSocket.id)).toBe(true);
+  });
 });

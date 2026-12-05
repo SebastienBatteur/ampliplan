@@ -77,7 +77,7 @@ describe('réseau d’un élément', () => {
     expect(moveToNetwork(q, a.mcb.id, rcd2.id)).toBe(q);
   });
 
-  it('propriétés : différentiel affiché et changé', () => {
+  it('propriétés : différentiel du disjoncteur affiché et changé ; pour une prise, seulement affiché', () => {
     const { p, rcd2, group2, a } = setup();
     act(() => useStore.getState().setLang('fr'));
     const t = useStore.getState().t;
@@ -87,10 +87,12 @@ describe('réseau d’un élément', () => {
     document.body.appendChild(el);
     root = createRoot(el);
     act(() => root!.render(<PropsPanel />));
+    expect(el.querySelector('.network-field')!.textContent).toContain('30mA');
+    expect(el.querySelector('.network-field select')).toBeNull();
+    act(() => useStore.getState().select(a.mcb.id));
     const box = el.querySelector('.network-field')!;
     expect(box.textContent).toContain(t('network.label'));
     expect(box.textContent).toContain('30mA');
-    expect(box.textContent).toContain('Salon');
     const select = box.querySelector('select')!;
     expect(select.options.length).toBe(3);
     act(() => {
@@ -106,11 +108,14 @@ describe('réseau d’un élément', () => {
     act(() => useStore.getState().setLang('fr'));
     const t = useStore.getState().t;
     act(() => useStore.getState().loadProject(p, 'x.json'));
-    const action = nodeActions(findNode(p.roots, a.socket.id)!, 'unifilar').find((x) => x.label === t('action.network'))!;
+    // Une prise : son circuit se choisit, pas son différentiel
+    expect(nodeActions(findNode(p.roots, a.socket.id)!, 'unifilar').some((x) => x.label === t('action.network'))).toBe(false);
+    const action = nodeActions(findNode(p.roots, a.mcb.id)!, 'unifilar').find((x) => x.label === t('action.network'))!;
     expect(action.sub?.map((s) => s.label)).toEqual([t('network.board'), expect.stringMatching(/^✓ .*30mA/), expect.stringContaining('Cuisine')]);
-    // Sélection : les deux prises (deux circuits) passent ensemble sur le second 30 mA
+    // Sélection : les deux circuits passent ensemble sur le second 30 mA
     expect(groupNetwork(p.roots, [a.socket.id, b.socket.id])?.units.map((u) => u.id)).toEqual([a.mcb.id, b.mcb.id]);
-    const group = groupActions([a.socket.id, b.socket.id]).find((x) => x.label === t('action.network'))!;
+    expect(groupActions([a.socket.id, b.socket.id]).some((x) => x.label === t('action.network'))).toBe(false);
+    const group = groupActions([a.mcb.id, b.mcb.id]).find((x) => x.label === t('action.network'))!;
     act(() => group.sub!.find((s) => s.label.includes('Cuisine'))!.run());
     const q = useStore.getState().project;
     expect(findNode(q.roots, group2.id)!.children.map((c) => c.id)).toEqual([a.mcb.id, b.mcb.id]);

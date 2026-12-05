@@ -5,8 +5,8 @@
 import { useStore } from '../store';
 import { computeNumbering } from '../model/tree';
 import { groupNetwork, isRcdOnly, moveManyToNetwork, networkTargets } from '../model/rcdNetwork';
-import { circuitChoices, circuitOf, circuitUnit, onLine } from '../model/circuitChoice';
-import { ancestors } from '../model/tree';
+import { circuitChoices, circuitOf, circuitUnit, onLine, roomOf, sameRoomCircuits } from '../model/circuitChoice';
+import { ancestors, findNode, walk } from '../model/tree';
 import type { ElNode, Project } from '../model/types';
 import { shortLabel } from './labels';
 import type { MenuAction } from './nodeActions';
@@ -43,6 +43,23 @@ export function circuitUnits(project: Project, ids: string[]): ElNode[] | undefi
 }
 
 /**
+ * Circuits proposés pour `units`, ceux qui alimentent déjà la même pièce en tête (`near`), et cette pièce.
+ */
+export function orderedCircuits(project: Project, units: ElNode[]): { choices: ElNode[]; near: Set<string>; room: string } {
+  const all = circuitChoices(project.roots);
+  const near = new Set(units.flatMap((u) => [...sameRoomCircuits(project, u, all)]));
+  const room = units.flatMap((u) => [...walk([u])].map((x) => roomOf(project, x.node))).find(Boolean) ?? '';
+  return { choices: [...all.filter((c) => near.has(c.id)), ...all.filter((c) => !near.has(c.id))], near, room };
+}
+
+/** Un des éléments est un élément de ligne (prise, interrupteur…) : son différentiel ne se choisit pas, son circuit oui. */
+export const anyOnLine = (project: Project, ids: string[]) =>
+  ids.some((id) => {
+    const n = findNode(project.roots, id) ?? findNode(project.loose, id);
+    return !!n && onLine(n);
+  });
+
+/**
  * Clic droit : « Raccorder au circuit… », avec un choix par circuit (le circuit actuel coché), aussi pour des
  * éléments pas encore raccordés. Rien pour autre chose que des éléments de ligne (prise, interrupteur…).
  */
@@ -50,8 +67,9 @@ export function circuitAction(ids: string[]): MenuAction | undefined {
   const st = useStore.getState();
   const { project, t } = st;
   const units = circuitUnits(project, ids);
-  const choices = circuitChoices(project.roots);
-  if (!units || !choices.length) return undefined;
+  if (!units) return undefined;
+  const { choices, near } = orderedCircuits(project, units);
+  if (!choices.length) return undefined;
   const current = new Set(units.map((u) => circuitOf(project.roots, u.id)?.id ?? ''));
   const labels = targetLabels(project, choices, []);
   const unitIds = units.map((u) => u.id);
@@ -59,7 +77,7 @@ export function circuitAction(ids: string[]): MenuAction | undefined {
     label: t('action.circuit'),
     run: () => {},
     sub: choices.map((c) => ({
-      label: (current.size === 1 && current.has(c.id) ? '✓ ' : '') + labels.get(c.id),
+      label: (current.size === 1 && current.has(c.id) ? '✓ ' : '') + labels.get(c.id) + (near.has(c.id) ? ` — ${t('circuit.sameRoomMark')}` : ''),
       run: () => st.attachTo(unitIds, c.id),
     })),
   };
@@ -72,6 +90,8 @@ export function circuitAction(ids: string[]): MenuAction | undefined {
 export function networkAction(ids: string[]): MenuAction | undefined {
   const st = useStore.getState();
   const { project, t } = st;
+  // Prise, interrupteur, lampe… : on choisit leur circuit (disjoncteur), pas leur différentiel
+  if (anyOnLine(project, ids)) return undefined;
   const g = groupNetwork(project.roots, ids);
   if (!g || !g.units.length) return undefined;
   const targets = networkTargets(g.board, g.units);

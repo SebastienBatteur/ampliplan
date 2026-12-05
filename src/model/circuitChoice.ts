@@ -6,8 +6,12 @@
  * Ce qui change de circuit (`circuitUnit`) : un groupe de commande entier (interrupteurs d'un va-et-vient et leur
  * lampe : on remonte tant que le parent est une commande) ; pour un élément pas encore raccordé, tout ce qui a été
  * monté avec lui (le haut de son groupe parmi les éléments non raccordés).
+ *
+ * Circuits proposés en tête (`sameRoomCircuits`) : ceux qui alimentent déjà un élément de la même pièce. Une simple
+ * proposition : rien n'est raccordé d'office.
  */
-import type { ElNode } from './types';
+import type { ElNode, Project } from './types';
+import { pointInPolygon } from '../plan/roomZone';
 import { ALLOWED_CHILDREN } from './schema';
 import { ancestors, findNode, walk } from './tree';
 import { isRcdOnly } from './rcdNetwork';
@@ -43,5 +47,37 @@ export function circuitChoices(roots: ElNode[]): ElNode[] {
   const out: ElNode[] = [];
   for (const { node } of walk(roots))
     if (node.kind === 'protection' && !isRcdOnly(node) && !node.children.some((c) => c.kind === 'protection' || c.kind === 'board')) out.push(node);
+  return out;
+}
+
+const norm = (s: string | undefined) => (s ?? '').trim().toLocaleLowerCase();
+
+/** Pièce d'un élément : son emplacement, sinon la pièce du plan où son symbole est posé. */
+export function roomOf(project: Project, node: ElNode): string {
+  if (node.location?.trim()) return node.location.trim();
+  for (const page of project.plan.pages) {
+    const at = page.symbols.find((s) => s.nodeId === node.id)?.pos;
+    if (!at) continue;
+    const room = (page.rooms ?? []).find((r) => r.polygon.length >= 3 && pointInPolygon(at, r.polygon));
+    if (room?.name?.trim()) return room.name.trim();
+  }
+  return '';
+}
+
+/**
+ * Circuits qui alimentent déjà un élément de la pièce de `unit` (lui et ce qui bouge avec lui exceptés) ; vide si la
+ * pièce n'est pas connue.
+ */
+export function sameRoomCircuits(project: Project, unit: ElNode, choices: ElNode[]): Set<string> {
+  const moving = new Set([...walk([unit])].map((x) => x.node.id));
+  const rooms = new Set([...walk([unit])].map((x) => norm(roomOf(project, x.node))).filter(Boolean));
+  const out = new Set<string>();
+  if (!rooms.size) return out;
+  for (const c of choices)
+    for (const { node } of walk(c.children))
+      if (!moving.has(node.id) && onLine(node) && rooms.has(norm(roomOf(project, node)))) {
+        out.add(c.id);
+        break;
+      }
   return out;
 }

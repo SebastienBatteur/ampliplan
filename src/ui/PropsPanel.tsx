@@ -17,8 +17,8 @@ import { NodeGroupPanel } from './NodeGroupPanel';
 import { SupplySelect, useSupplyChange } from './SupplyChangeDialog';
 import { shownFor } from './propVisibility';
 import { moveToNetwork, networkOf, networkTargets } from '../model/rcdNetwork';
-import { circuitUnits, targetLabels } from './networkUi';
-import { circuitChoices, circuitOf } from '../model/circuitChoice';
+import { circuitUnits, orderedCircuits, targetLabels } from './networkUi';
+import { circuitOf, onLine } from '../model/circuitChoice';
 
 /** Arrivée de ligne : réseau d'alimentation du projet (même choix que l'onglet Projet, avec la même fenêtre). */
 function OriginSupply() {
@@ -69,10 +69,17 @@ function CircuitField({ node }: { node: ElNode }) {
   const project = useStore((s) => s.project);
   const { labelFn } = useDerived();
   const unit = circuitUnits(project, [node.id])?.[0];
-  const choices = circuitChoices(project.roots);
-  if (!unit || !choices.length) return null;
+  if (!unit) return null;
+  // Circuits qui alimentent déjà la même pièce en tête (proposition, rien n'est raccordé d'office)
+  const { choices, near, room } = orderedCircuits(project, [unit]);
+  if (!choices.length) return null;
   const current = circuitOf(project.roots, unit.id);
   const labels = targetLabels(project, choices, []);
+  const opt = (c: ElNode) => (
+    <option key={c.id} value={c.id}>
+      {labels.get(c.id)}
+    </option>
+  );
   return (
     <div className="circuit-field">
       <label className="field">
@@ -80,11 +87,14 @@ function CircuitField({ node }: { node: ElNode }) {
         <select value={current?.id ?? ''} onChange={(e) => e.target.value && useStore.getState().attachTo([unit.id], e.target.value)}>
           {!current && <option value="">{t('circuit.none')}</option>}
           {current && !labels.has(current.id) && <option value={current.id}>{labelFn.title(current)}</option>}
-          {choices.map((c) => (
-            <option key={c.id} value={c.id}>
-              {labels.get(c.id)}
-            </option>
-          ))}
+          {near.size ? (
+            <>
+              <optgroup label={t('circuit.sameRoom', { room })}>{choices.filter((c) => near.has(c.id)).map(opt)}</optgroup>
+              <optgroup label={t('circuit.others')}>{choices.filter((c) => !near.has(c.id)).map(opt)}</optgroup>
+            </>
+          ) : (
+            choices.map(opt)
+          )}
         </select>
       </label>
       {unit.id !== node.id && <p className="muted small">{t('circuit.withGroup', { name: [labelFn.ref(unit.id), labelFn.title(unit)].filter(Boolean).join(' ') })}</p>}
@@ -94,7 +104,8 @@ function CircuitField({ node }: { node: ElNode }) {
 
 /**
  * Différentiel qui protège l'élément, et son changement : tout le circuit de l'élément passe sous le différentiel
- * choisi (ou directement sur le tableau). Pas affiché hors d'un tableau.
+ * choisi (ou directement sur le tableau). Pas affiché hors d'un tableau. Pour une prise, un interrupteur, une
+ * lampe… le différentiel est seulement montré : c'est leur circuit (disjoncteur) qui se choisit.
  */
 function NetworkField({ node }: { node: ElNode }) {
   const t = useStore((s) => s.t);
@@ -111,7 +122,7 @@ function NetworkField({ node }: { node: ElNode }) {
         <span className="muted">{t('network.label')} : </span>
         {by}
       </p>
-      {targets.length > 1 || (targets.length === 1 && targets[0].id !== net.parent.id) ? (
+      {!onLine(node) && (targets.length > 1 || (targets.length === 1 && targets[0].id !== net.parent.id)) ? (
         <label className="field">
           <span>{t('network.under')}</span>
           <select value={net.parent.id} onChange={(e) => useStore.getState().applyProject((p) => moveToNetwork(p, net.unit.id, e.target.value))}>
@@ -124,7 +135,7 @@ function NetworkField({ node }: { node: ElNode }) {
           </select>
         </label>
       ) : null}
-      {net.unit.id !== node.id && <p className="muted small">{t('network.wholeCircuit', { name: [labelFn.ref(net.unit.id), net.unit.props.circuitName].filter(Boolean).join(' ') || labelFn.title(net.unit) })}</p>}
+      {net.unit.id !== node.id && !onLine(node) && <p className="muted small">{t('network.wholeCircuit', { name: [labelFn.ref(net.unit.id), net.unit.props.circuitName].filter(Boolean).join(' ') || labelFn.title(net.unit) })}</p>}
     </div>
   );
 }

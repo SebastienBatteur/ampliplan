@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Prise, interrupteur, lampe : le circuit se choisit, la même pièce en tête (2026-12-05)
+
+- Pour un élément de ligne (prise, interrupteur, point lumineux…), seul le circuit (disjoncteur) se choisit : le
+  différentiel est montré, sans choix (il se change sur le disjoncteur ou le différentiel).
+- Les circuits qui alimentent déjà un élément de la même pièce (emplacement, ou pièce du plan) sont proposés en
+  tête, dans les propriétés (« Même pièce (Garage) ») et au clic droit (« — même pièce ») ; rien n'est raccordé
+  d'office.
+
 ### Circuit d'un élément : choisi dans les propriétés et au clic droit (2026-12-05)
 
 - Les propriétés d'une prise, d'un interrupteur, d'un point lumineux… montrent son circuit (« Circuit ») et
