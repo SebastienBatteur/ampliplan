@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Assistant de relevé : amont d'un différentiel, relecture par l'IA à la demande (2026-12-05)
+
+- « Corriger » d'un différentiel propose aussi son amont : un autre différentiel du tableau (ex. 30 mA sous le
+  300 mA) ou la ligne d'entrée du tableau. Un différentiel encore à vérifier est grisé (à accepter d'abord). L'amont
+  retenu est affiché sous chaque proposition.
+- « Lire avec l'IA » sur une photo déjà lue avec le même calage : une fenêtre demande s'il faut relire (nouvel appel
+  à l'IA, qui remplace la lecture précédente) ou reprendre la lecture précédente, sans nouvel appel.
+
 ### Assistant de relevé : différentiels sur une rangée à part, valeurs gardées visibles (2026-12-05)
 
 - Différentiels sur une rangée à part (ex. rangée 1), disjoncteurs sur les rangées suivantes : une question par

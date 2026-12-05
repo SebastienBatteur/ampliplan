@@ -63,6 +63,8 @@ export async function draftFromReading(opts: {
   method?: Observation['method'];
   calibration?: string;
   offset?: { row: number; module: number };
+  /** Relecture demandée malgré le cache (voir addBoardReading). */
+  force?: boolean;
 }): Promise<ReadingResult> {
   const hash = opts.photoSha ?? (await sha256(opts.photoHref));
   const st = useStore.getState();
@@ -80,6 +82,7 @@ export async function draftFromReading(opts: {
         reading: opts.reading,
         engine: opts.engine,
         method: opts.method,
+        force: opts.force,
       },
       registerOriginal,
     );

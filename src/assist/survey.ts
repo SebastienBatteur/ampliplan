@@ -29,6 +29,8 @@ export interface ReadingInput {
   offset?: { row: number; module: number };
   /** Lecture faite ; absente : réutiliser la lecture en cache (même `engine.inputHash`). */
   reading?: PhotoReadingT;
+  /** Nouvelle lecture demandée par l'utilisateur alors que la même lecture est en cache : elle remplace la précédente. */
+  force?: boolean;
   engine?: Observation['engine'];
   method?: Observation['method'];
   now?: string;
@@ -44,11 +46,14 @@ export interface ReadingResult {
   cached: boolean;
 }
 
-/** Lecture déjà faite pour cette photo et cette entrée de l'IA (cache) : horodatage de la lecture, sinon undefined. */
+/** Lecture déjà faite pour cette photo et cette entrée de l'IA (cache) : horodatage de la dernière lecture, sinon undefined. */
 export function cachedRun(e: Evidence | undefined, sha256: string, inputHash: string | undefined, boardId?: string): string | undefined {
   if (!e || !sha256 || !inputHash) return undefined;
   const ids = new Set(e.sources.filter((s) => s.sha256 === sha256 && (!boardId || s.about?.nodeId === boardId)).map((s) => s.id));
-  return e.observations.find((o) => o.kind === 'reading' && ids.has(o.region.sourceId) && o.engine?.inputHash === inputHash)?.at;
+  // La plus récente (une relecture demandée remplace la précédente)
+  return e.observations
+    .filter((o) => o.kind === 'reading' && ids.has(o.region.sourceId) && o.engine?.inputHash === inputHash)
+    .reduce<string | undefined>((last, o) => (!last || o.at > last ? o.at : last), undefined);
 }
 
 /** Signature d'une lecture : positions et valeurs lues, sans les identifiants ni les certitudes. */
@@ -145,7 +150,7 @@ export function addBoardReading(project: Project, input: ReadingInput, registerO
   let added: Observation[] = [];
   let cached = false;
   const hit = cachedRun(e0, input.sha256, engine?.inputHash, B);
-  if (!input.reading || hit) {
+  if (!input.reading || (hit && !input.force)) {
     if (!hit) throw new Error('no cached reading');
     cached = true;
     source = { ...source, runAt: hit };

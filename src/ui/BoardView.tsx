@@ -56,7 +56,7 @@ import {
 } from '../ai/boardPhoto';
 import { matchesNow, SHORT_LANDSCAPE_QUERY } from './PropsSheet';
 import { MARK } from '../assist/marks';
-import { askText } from './appDialog';
+import { askConfirm, askText } from './appDialog';
 
 /** Différence de la comparaison qu'une proposition règle. */
 const ISSUE_OF: Record<Proposal['prop'], string> = {
@@ -482,8 +482,11 @@ export function BoardView() {
       const image = useAi ? (calibrated ? await composeBoardImage(ph.href, phRows, size.perRow) : await shrinkPhoto(ph.href)) : photoSha + '|' + calibrationKey(phRows);
       const engine = useAi ? { provider: ai.provider, model: ai.model, promptVersion: BOARD_PROMPT_VERSION } : { provider: 'local', model: 'tesseract.js ' + OCR_VERSION, promptVersion: 'ocr-1' };
       const inputHash = await aiInputHash(image, engine);
-      // Même photo, même image (même calage), même moteur : lecture déjà faite, aucune nouvelle lecture (cache)
-      const cached = draftMode && hasCachedReading(photoSha, inputHash, enc.board.id);
+      // Même photo, même image (même calage), même moteur : lecture déjà faite, reprise sans nouvel appel (cache).
+      // Par l'IA, l'utilisateur peut demander une nouvelle lecture (un nouvel appel, à ses frais).
+      const inCache = draftMode && hasCachedReading(photoSha, inputHash, enc.board.id);
+      const force = inCache && useAi && (await askConfirm(t('assist.rereadConfirm')));
+      const cached = inCache && !force;
       const reading = cached
         ? undefined
         : useAi
@@ -523,6 +526,7 @@ export function BoardView() {
           method: useAi ? 'ai' : 'deterministic',
           calibration: calibrationKey(phRows),
           offset: { row: phFirst, module: 0 },
+          force,
         });
         if (r.duplicateOf) {
           const dup = useStore.getState().project.evidence?.sources.find((x) => x.id === r.duplicateOf);

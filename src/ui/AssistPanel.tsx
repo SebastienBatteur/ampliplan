@@ -222,10 +222,13 @@ function sourcesOf(ev: Evidence, obsIds: string[]): string {
 /** Différentiels du même tableau vers lesquels un circuit peut être déplacé (proposés ou déjà acceptés). */
 function rcdChoices(ev: Evidence, p: Proposal): { ref: { tempKey: string } | { nodeId: string }; label: string }[] {
   if (p.change.op !== 'createNode') return [];
-  const board = boardOfTempKey(p.change.tempKey);
+  const self = p.change.tempKey;
+  const board = boardOfTempKey(self);
   const out: { ref: { tempKey: string } | { nodeId: string }; label: string }[] = [];
   for (const x of ev.proposals) {
     if (x.change.op !== 'createNode' || x.change.kind !== 'protection' || x.change.props.device !== 'rcd' || boardOfTempKey(x.change.tempKey) !== board) continue;
+    // Pour un différentiel : jamais lui-même, ni un différentiel déjà placé sous lui (boucle)
+    if (x.change.tempKey === self || ('tempKey' in x.change.parent && x.change.parent.tempKey === self)) continue;
     if (x.status === 'pending') out.push({ ref: { tempKey: x.change.tempKey }, label: rcdLabel(x) });
     else if (x.status === 'accepted' && x.createdNodeId) out.push({ ref: { nodeId: x.createdNodeId }, label: rcdLabel(x) });
   }
@@ -340,8 +343,11 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
       {unit}
     </label>
   );
-  const choices = isProt && (device === 'mcb' || device === 'fuse') ? rcdChoices(ev, p) : [];
   const parentKey = JSON.stringify(edit.parent ?? (c.op === 'createNode' ? c.parent : null));
+  // Disjoncteur : le différentiel qui le protège ; différentiel : celui en amont, ou la ligne d'entrée du tableau
+  const choices = isProt && (device === 'mcb' || device === 'fuse' || device === 'rcd' || device === 'rcbo') ? rcdChoices(ev, p) : [];
+  const noRcd = device === 'rcd' || device === 'rcbo' ? t('assist.boardIncoming') : t('assist.noRcd');
+  const current = choices.find((o) => JSON.stringify(o.ref) === parentKey);
   const accept = () =>
     applyProject((x) =>
       c.op === 'setProp' && edit.props && 'value' in edit.props
@@ -360,6 +366,11 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
         {src ? ` · ${src}` : ''}
       </span>
       {summary && <div className="assist-read">{summary}</div>}
+      {current && choices.length > 1 && !editing && (
+        <div className="muted small">
+          {t('assist.parentRcd')} : {current.label ? `${t('enum.device.rcd')} ${current.label}` : noRcd}
+        </div>
+      )}
       {editing && (
         <div className="row">
           {isProt && device !== 'rcd' && device !== 'switch' && num('ratedCurrent', 'A')}
@@ -381,8 +392,10 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
               {t('assist.parentRcd')}{' '}
               <select value={parentKey} onChange={(e) => setEdit((x) => ({ ...x, parent: JSON.parse(e.target.value) }))}>
                 {choices.map((o) => (
-                  <option key={JSON.stringify(o.ref)} value={JSON.stringify(o.ref)}>
-                    {o.label ? `${t('enum.device.rcd')} ${o.label}` : t('assist.noRcd')}
+                  // Différentiel encore à vérifier : à accepter d'abord (sinon l'acceptation attendrait sans rien dire)
+                  <option key={JSON.stringify(o.ref)} value={JSON.stringify(o.ref)} disabled={'tempKey' in o.ref && JSON.stringify(o.ref) !== parentKey}>
+                    {o.label ? `${t('enum.device.rcd')} ${o.label}` : noRcd}
+                    {'tempKey' in o.ref && JSON.stringify(o.ref) !== parentKey ? ` (${t('assist.rcdNotAccepted')})` : ''}
                   </option>
                 ))}
               </select>
