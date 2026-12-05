@@ -218,6 +218,8 @@ export const PROP_SCHEMAS: Partial<Record<NodeKind, PropDef[]>> = {
   ],
   appliance: [
     { key: 'applianceType', type: 'enum', options: [...APPLIANCE_TYPES], default: 'other' },
+    // Nom libre (ex. « Hotte », « Pompe de la citerne ») : titre de l'appareil, abrégé sur l'unifilaire pour « Autre »
+    { key: 'name', type: 'text' },
     { key: 'power', type: 'number', unit: 'W' },
     { key: 'wetRoom', type: 'enum', options: WET_ROOM_OPTIONS },
     { key: 'cosPhi', type: 'number' },

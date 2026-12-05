@@ -2,6 +2,11 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Appareil : champ « Nom » (2026-12-05)
+
+- Un appareil (notamment « Autre ») se nomme dans les propriétés (ex. « Hotte ») : le nom devient son titre sur le
+  plan, dans les listes et (abrégé) sur l'unifilaire. Le nom existait déjà (imports) mais ne se saisissait pas.
+
 ### Plan : pas de traits entre le tableau et les éléments (2026-12-05)
 
 - Les traits vers les éléments reliés à la sélection ne partent plus du tableau (ni du compteur) : tous les
