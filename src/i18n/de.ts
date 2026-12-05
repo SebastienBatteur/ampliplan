@@ -968,6 +968,7 @@ export const de: Partial<Dict> = {
   "palette.added": "Hinzugefügt unter {parent}: {kind}.",
   "action.attachUnder": "Anschließen unter…",
   "action.attachUnderHelp": "Verschiebt dieses Element mit allem, was darunter liegt, unter ein anderes Element: Stromkreis, Schalter, Lichtpunkt… Wechselschaltung: der 2. Schalter unter den 1., dann der Lichtpunkt unter den 2.",
+  "props.menuHint": "Nach oben, nach unten, duplizieren, anschließen unter…, löschen: Rechtsklick auf das Element (langes Drücken mit dem Finger), im Plan, im Einstrich-Schema oder in der Baumansicht.",
   "link.hint": "Klicken Sie auf das übergeordnete Element: im Plan, im Einstrich-Schema oder in der Baumansicht. Esc: abbrechen.",
   "link.cancel": "Abbrechen",
   "link.done": "Angeschlossen unter: {kind}. Strg+Z zum Rückgängigmachen.",

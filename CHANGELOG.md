@@ -2,6 +2,15 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Actions d'un élément au clic droit (2026-12-05)
+
+- Monter, descendre, dupliquer, « Raccorder sous… », supprimer et voir l'élément dans l'autre vue (ou le placer sur
+  le plan) passent du panneau des propriétés au menu du clic droit (appui long au doigt) sur le plan, l'unifilaire et
+  l'arborescence. Dans l'arborescence, la touche Menu ou Maj+F10 l'ouvre aussi au clavier.
+- Le menu ne propose que ce qui est possible : pas de « Monter » pour le premier élément, ni de « Dupliquer » pour un
+  élément non raccordé. Le panneau des propriétés garde « Protection en série » et « Placer sur le plan », et
+  rappelle où sont passées les autres actions.
+
 ### Raccorder un élément existant sous un autre (2026-12-04)
 
 - Nouveau bouton « Raccorder sous… » dans les propriétés d'un élément : cliquer ensuite sur l'élément du dessus, sur

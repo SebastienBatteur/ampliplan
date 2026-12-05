@@ -29,6 +29,7 @@ import {
 import { PlanItemPanel } from './PlanItemPanel';
 import { usePlanUi, type PlanTool } from './planUi';
 import { PlanAddDialog } from './PlanAddDialog';
+import { nodeActions, type MenuAction } from './nodeActions';
 import { FURNITURE, FurnitureShape } from '../plan/furniture';
 import { FurnitureCatalog } from '../plan/FurnitureCatalog';
 import { DxfError } from '../io/dxf';
@@ -355,7 +356,6 @@ export function PlanView() {
   }, [catalogOpen]);
   const [preview, setPreview] = useState<PlanPage | null>(null);
   /** Ajout d'un élément de l'unifilaire à cet endroit du plan (clic droit, ou outil « Élément »). */
-  type MenuAction = { label: string; run: () => void; danger?: boolean };
   const [adding, setAdding] = useState<{ at: { x: number; y: number }; pos: Pt; actions: MenuAction[]; addForm: boolean } | null>(null);
   // Dernière position du pointeur sur le plan : là où Ctrl+V colle
   const hover = useRef<Pt | null>(null);
@@ -1310,11 +1310,14 @@ export function PlanView() {
               select(null);
             }
             const one = { node: target.nodeId, item: target.item };
+            // Élément de l'installation : ses actions (voir dans l'unifilaire, raccorder sous…, dupliquer) en tête
+            const el = target.nodeId ? find(target.nodeId) : undefined;
             setAdding({
               at,
               pos,
               addForm: false,
               actions: [
+                ...(el ? nodeActions(el, 'plan', { delete: false }) : []),
                 { label: t('plan.menu.copy'), run: () => copySel(one) },
                 { label: t('plan.menu.cut'), run: () => copySel(one) && deleteTarget(one) },
                 { label: t('plan.menu.delete'), run: () => deleteTarget(one), danger: true },

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { AddMenu } from './AddMenu';
+import { nodeActions } from './nodeActions';
 import type { ElNode } from '../model/types';
 import { useStore } from '../store';
 import { useChain, useDerived } from './derived';
@@ -65,7 +66,7 @@ export function UnifilarView() {
 
   return (
     <div className="canvas-wrap">
-      {adding && <AddMenu node={adding.node} at={adding.at} onClose={() => setAdding(null)} />}
+      {adding && <AddMenu node={adding.node} at={adding.at} actions={nodeActions(adding.node, 'unifilar')} onClose={() => setAdding(null)} />}
       <div className="canvas-hint">
         {t(coarse ? 'add.hintTouch' : 'add.hint')}
         {/* Valeurs non confirmées marquées « ? » (ADR-0010) */}

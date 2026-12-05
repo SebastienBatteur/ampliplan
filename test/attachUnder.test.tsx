@@ -116,7 +116,7 @@ describe('« Raccorder sous… » dans le store et le panneau', () => {
     expect(parentOf(st().project, s2.id)).toBeNull();
   });
 
-  it('bouton du panneau : consigne, puis Échap pour annuler', () => {
+  it('panneau : consigne pendant le choix, puis Échap pour annuler', () => {
     const { p, lamp } = setup();
     act(() => useStore.getState().loadProject(p, 'x.json'));
     act(() => useStore.getState().select(lamp.id));
@@ -125,9 +125,7 @@ describe('« Raccorder sous… » dans le store et le panneau', () => {
     root = createRoot(el);
     act(() => root!.render(<PropsPanel />));
     const t = useStore.getState().t;
-    const btn = [...el.querySelectorAll('button')].find((b) => b.textContent === t('action.attachUnder'))!;
-    act(() => btn.click());
-    expect(useStore.getState().linkingId).toBe(lamp.id);
+    act(() => useStore.getState().startLinking(lamp.id));
     expect(el.textContent).toContain(t('link.hint'));
     act(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })));
     expect(useStore.getState().linkingId).toBeNull();

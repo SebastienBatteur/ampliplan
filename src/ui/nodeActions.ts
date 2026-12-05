@@ -1,0 +1,43 @@
+/**
+ * Actions sur un élément de l'installation, proposées au clic droit (appui long au doigt) sur le plan, l'unifilaire
+ * et l'arborescence : voir l'élément dans l'autre vue ou le placer sur le plan, le raccorder sous un autre, le monter
+ * ou le descendre parmi ses voisins, le dupliquer, le supprimer.
+ */
+import { useStore, type View } from '../store';
+import { findParent } from '../model/tree';
+import type { ElNode } from '../model/types';
+
+export type MenuAction = { label: string; run: () => void; danger?: boolean };
+
+export function nodeActions(node: ElNode, view: View, opts: { delete?: boolean } = {}): MenuAction[] {
+  const st = useStore.getState();
+  const { t, project } = st;
+  if (node.kind === 'origin') return [];
+  const out: MenuAction[] = [];
+  const placed = project.plan.pages.some((p) => p.symbols.some((s) => s.nodeId === node.id));
+  if (view === 'plan') out.push({ label: t('action.showOnUnifilar'), run: () => st.setView('unifilar') });
+  else if (placed) out.push({ label: t('action.showOnPlan'), run: () => st.setView('plan') });
+  else if (node.kind !== 'cable')
+    out.push({
+      label: t('action.placeOnPlan'),
+      run: () => {
+        st.setView('plan');
+        st.startPlacing(node.id);
+      },
+    });
+  out.push({
+    label: t('action.attachUnder'),
+    run: () => {
+      st.select(node.id);
+      st.startLinking(node.id);
+    },
+  });
+  // Monter et descendre : seulement s'il y a un voisin de ce côté (dans l'installation, pas parmi les non raccordés)
+  const siblings = findParent(project.roots, node.id)?.children ?? [];
+  const i = siblings.findIndex((c) => c.id === node.id);
+  if (i > 0) out.push({ label: '↑ ' + t('action.moveUp'), run: () => st.move(node.id, -1) });
+  if (i >= 0 && i < siblings.length - 1) out.push({ label: '↓ ' + t('action.moveDown'), run: () => st.move(node.id, 1) });
+  if (i >= 0) out.push({ label: t('action.duplicate'), run: () => st.duplicate(node.id) });
+  if (opts.delete !== false) out.push({ label: t('action.delete'), run: () => st.remove(node.id), danger: true });
+  return out;
+}

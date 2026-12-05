@@ -152,8 +152,7 @@ export function PropsPanel() {
   const project = useStore((s) => s.project);
   const t = useStore((s) => s.t);
   const view = useStore((s) => s.view);
-  const { setLocation, remove, duplicate, move, setView, startPlacing, insertSeries, applyProject, startLinking } = useStore.getState();
-  const linking = useStore((s) => s.linkingId);
+  const { setLocation, setView, startPlacing, insertSeries, applyProject } = useStore.getState();
   const { find, numbering, byNode, labelFn } = useDerived();
   const node = selectedId ? find(selectedId) : undefined;
   const [adding, setAdding] = useState<{ x: number; y: number } | null>(null);
@@ -233,53 +232,28 @@ export function PropsPanel() {
       )}
 
       <div className="props-actions">
-        <div className="row">
-          <button onClick={() => move(node.id, -1)} title={t('action.moveUp')}>
-            ↑
-          </button>
-          <button onClick={() => move(node.id, 1)} title={t('action.moveDown')}>
-            ↓
-          </button>
-          {node.kind !== 'origin' && <button onClick={() => duplicate(node.id)}>{t('action.duplicate')}</button>}
-          {node.kind !== 'origin' && (
-            <button className={linking === node.id ? 'active' : ''} aria-pressed={linking === node.id} onClick={() => startLinking(linking === node.id ? null : node.id)} title={t('action.attachUnderHelp')}>
-              {t('action.attachUnder')}
-            </button>
-          )}
-          {node.kind === 'protection' && (
+        {node.kind === 'protection' && (
+          <div className="row">
             <button onClick={() => insertSeries(node.id)} title={t('action.insertSeriesHelp')}>
               {t('action.insertSeries')}
             </button>
-          )}
-          {node.kind !== 'origin' && (
-            <button className="danger" onClick={() => remove(node.id)}>
-              {t('action.delete')}
-            </button>
-          )}
-        </div>
-        {canHaveSymbol && (
-          <div className="row">
-            {placed ? (
-              view !== 'plan' ? (
-                <button onClick={() => setView('plan')}>{t('action.showOnPlan')}</button>
-              ) : (
-                <button onClick={() => setView('unifilar')}>{t('action.showOnUnifilar')}</button>
-              )
-            ) : (
-              <>
-                <span className="muted small">{t('plan.notPlaced')}</span>
-                <button
-                  onClick={() => {
-                    setView('plan');
-                    startPlacing(node.id);
-                  }}
-                >
-                  {t('action.placeOnPlan')}
-                </button>
-              </>
-            )}
           </div>
         )}
+        {canHaveSymbol && !placed && (
+          <div className="row">
+            <span className="muted small">{t('plan.notPlaced')}</span>
+            <button
+              onClick={() => {
+                setView('plan');
+                startPlacing(node.id);
+              }}
+            >
+              {t('action.placeOnPlan')}
+            </button>
+          </div>
+        )}
+        {/* Monter, descendre, dupliquer, raccorder sous…, supprimer, voir dans l'autre vue : clic droit (nodeActions) */}
+        {node.kind !== 'origin' && <p className="muted small">{t('props.menuHint')}</p>}
       </div>
     </div>
   );

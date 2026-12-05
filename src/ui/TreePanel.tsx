@@ -1,4 +1,5 @@
 import { AddMenu } from './AddMenu';
+import { nodeActions } from './nodeActions';
 import { ALLOWED_CHILDREN } from '../model/schema';
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useStore } from '../store';
@@ -36,6 +37,7 @@ function TreeIcon({ node }: { node: ElNode }) {
 export function TreePanel() {
   const project = useStore((s) => s.project);
   const selectedId = useStore((s) => s.selectedId);
+  const view = useStore((s) => s.view);
   const chain = useChain();
   const select = useStore((s) => s.select);
   const lang = useStore((s) => s.lang);
@@ -43,7 +45,8 @@ export function TreePanel() {
   const { numbering, byNode } = useDerived();
   const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
   const listRef = useRef<HTMLDivElement>(null);
-  const [adding, setAdding] = useState<{ node: ElNode; at: { x: number; y: number } } | null>(null);
+  /** Menu ouvert sur une ligne ; `actions` : clic droit ou touche Menu (actions sur l'élément en tête). */
+  const [adding, setAdding] = useState<{ node: ElNode; at: { x: number; y: number }; actions?: boolean } | null>(null);
 
   // Déplier les ancêtres de l'élément sélectionné et le rendre visible
   useEffect(() => {
@@ -75,11 +78,11 @@ export function TreePanel() {
     if (!useStore.getState().linkingId) select(id);
     requestAnimationFrame(() => rows().find((r) => r.dataset.id === id)?.focus());
   };
-  const openAdd = (n: ElNode, el: HTMLElement) => {
-    if (!ALLOWED_CHILDREN[n.kind].length) return;
+  const openAdd = (n: ElNode, el: HTMLElement, actions = false) => {
+    if (!actions && !ALLOWED_CHILDREN[n.kind].length) return;
     select(n.id);
     const r = el.getBoundingClientRect();
-    setAdding({ node: n, at: { x: r.right + 4, y: r.top } });
+    setAdding({ node: n, at: { x: r.right + 4, y: r.top }, actions });
   };
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     const el = (e.target as HTMLElement).closest<HTMLElement>('[role="treeitem"]');
@@ -121,6 +124,15 @@ export function TreePanel() {
       case ' ':
         select(n.id);
         break;
+      case 'ContextMenu':
+        e.preventDefault();
+        openAdd(n, el, true);
+        break;
+      case 'F10':
+        if (!e.shiftKey) return;
+        e.preventDefault();
+        openAdd(n, el, true);
+        break;
       case '+':
       case 'Insert':
         openAdd(n, el);
@@ -152,6 +164,11 @@ export function TreePanel() {
           aria-keyshortcuts={ALLOWED_CHILDREN[n.kind].length ? '+ Insert' : undefined}
           tabIndex={(tabStop ? n.id === tabStop : isFirst) ? 0 : -1}
           onClick={() => select(n.id)}
+          onContextMenu={(e) => {
+            e.preventDefault();
+            select(n.id);
+            setAdding({ node: n, at: { x: e.clientX, y: e.clientY }, actions: true });
+          }}
         >
           <span
             className="twisty"
@@ -193,7 +210,7 @@ export function TreePanel() {
       <span id="tree-keys" className="sr-only">
         {t('tree.keys')}
       </span>
-      {adding && <AddMenu node={adding.node} at={adding.at} onClose={() => setAdding(null)} />}
+      {adding && <AddMenu node={adding.node} at={adding.at} actions={adding.actions ? nodeActions(adding.node, view) : undefined} onClose={() => setAdding(null)} />}
       {project.roots.map((r) => row(r, 0))}
       {project.loose.length > 0 && (
         <>

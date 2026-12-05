@@ -917,6 +917,7 @@ export const en: Partial<Dict> = {
   'palette.added': "Added under {parent}: {kind}.",
   'action.attachUnder': "Connect under…",
   'action.attachUnderHelp': "Moves this element, with everything below it, under another element: circuit, switch, light point… Two-way switching: the 2nd switch under the 1st, then the light point under the 2nd.",
+  'props.menuHint': "Move up, move down, duplicate, connect under…, delete: right-click the element (long press with a finger), on the plan, the single-line diagram or the tree.",
   'link.hint': "Click the element above: on the plan, in the single-line diagram or in the tree. Esc: cancel.",
   'link.cancel': "Cancel",
   'link.done': "Connected under: {kind}. Ctrl+Z to undo.",

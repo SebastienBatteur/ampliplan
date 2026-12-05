@@ -3291,3 +3291,12 @@ body.resizing-h * {
 .link-banner p {
   margin: 2px 0;
 }
+/* Menu du clic droit : actions sur l'élément, puis « Ajouter dans » */
+.add-menu hr {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 4px 0;
+}
+.add-menu button.danger {
+  color: var(--error);
+}
