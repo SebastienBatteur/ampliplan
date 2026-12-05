@@ -119,7 +119,11 @@ export function addBoardReading(project: Project, input: ReadingInput, registerO
   const e0 = project.evidence ?? emptyEvidence();
   const B = input.boardId;
   // 1. Source : même empreinte = même photo
-  const same = input.sha256 ? e0.sources.find((s) => s.sha256 === input.sha256 && s.about?.nodeId === B) : undefined;
+  // Même photo déjà gardée comme simple document du tableau (seconde photo jointe au projet, ou même fichier joint
+  // deux fois) : elle devient la photo lue, sinon ses lectures seraient ignorées par le brouillon (boardSources)
+  const sameAny = input.sha256 ? e0.sources.filter((s) => s.sha256 === input.sha256 && s.about?.nodeId === B) : [];
+  const found = sameAny.find((s) => s.kind === 'boardPhoto') ?? sameAny[0];
+  const same = found && found.kind !== 'boardPhoto' ? { ...found, kind: 'boardPhoto' as const } : found;
   const n = e0.sources.filter((s) => s.kind === 'boardPhoto' && s.about?.nodeId === B && !s.duplicateOf).length;
   let source: SourceDoc = same ?? {
     id: evidenceId('src'),

@@ -222,6 +222,7 @@ export const de: Partial<Dict> = {
   "docs.donePlans": "{n} Plan/Pläne als Hintergrund des Lageplans, noch zu skalieren.",
   "docs.doneBoardPhoto": "Verteilerfoto hinzugefügt: Richten Sie die Reihen in der Ansicht Verteiler aus.",
   "docs.doneKept": "{n} Dokument(e) mit der Akte aufbewahrt.",
+  "docs.already": "Bereits angehängt, nicht erneut hinzugefügt: {files}.",
   "docs.failed": "Nicht beigefügt: {files}.",
   "docs.open": "Öffnen",
   "docs.attach": "{n} Datei(en) beifügen",

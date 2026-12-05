@@ -143,6 +143,7 @@ export const fr = {
   'docs.donePlans': "{n} plan(s) en fond du plan, à mettre à l'échelle.",
   'docs.doneBoardPhoto': "Photo du tableau ajoutée : calez les rangées dans la vue Tableau.",
   'docs.doneKept': "{n} document(s) gardé(s) avec le dossier.",
+  'docs.already': "Déjà joint, pas ajouté une seconde fois : {files}.",
   'docs.failed': "Non joint(s) : {files}.",
   'docs.open': "Ouvrir",
   'docs.attach': "Joindre {n} fichier(s)",

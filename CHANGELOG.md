@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Assistant de relevé : photo du tableau lue mais « 0 appareils lus » (2026-12-05)
+
+- Une photo du tableau aussi gardée comme document (seconde photo, ou même fichier joint deux fois) était lue, mais
+  la lecture était rangée sous ce document et le brouillon l'ignorait : « 0 appareils lus ». Elle devient la photo
+  lue du tableau. Dans un projet déjà touché, relancer la lecture suffit : la lecture déjà faite est reprise, sans
+  nouvel appel à l'IA.
+- Un fichier déjà joint au projet (même contenu) n'est plus ajouté une seconde fois ; le message le signale.
+
 ### Actions d'un élément au clic droit (2026-12-05)
 
 - Monter, descendre, dupliquer, « Raccorder sous… », supprimer et voir l'élément dans l'autre vue (ou le placer sur

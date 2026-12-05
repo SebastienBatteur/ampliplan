@@ -57,6 +57,7 @@ export function placeRead(project: Project, read: { docs: ReadDoc[]; failed: str
     r.plans ? t('docs.donePlans', { n: r.plans }) : '',
     r.boardPhoto ? t('docs.doneBoardPhoto') : '',
     r.kept ? t('docs.doneKept', { n: r.kept }) : '',
+    r.already.length ? t('docs.already', { files: r.already.join(', ') }) : '',
     failed.length ? t('docs.failed', { files: failed.join(', ') }) : '',
   ];
   return { project: r.project, note: parts.filter(Boolean).join(' ') };

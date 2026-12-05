@@ -144,6 +144,7 @@ export const en: Partial<Dict> = {
   'docs.donePlans': "{n} plan(s) set as plan background, to scale.",
   'docs.doneBoardPhoto': "Board photo added: align the rows in the Board view.",
   'docs.doneKept': "{n} document(s) kept with the file.",
+  'docs.already': "Already attached, not added again: {files}.",
   'docs.failed': "Not attached: {files}.",
   'docs.open': "Open",
   'docs.attach': "Attach {n} file(s)",

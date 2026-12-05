@@ -144,6 +144,7 @@ export const nl: Partial<Dict> = {
   'docs.donePlans': "{n} plan(nen) als achtergrond van het situatieschema, op schaal te brengen.",
   'docs.doneBoardPhoto': "Foto van de verdeelkast toegevoegd: lijn de rijen uit in de weergave Verdeelbord.",
   'docs.doneKept': "{n} document(en) bij het dossier bewaard.",
+  'docs.already': "Al toegevoegd, niet nog eens toegevoegd: {files}.",
   'docs.failed': "Niet toegevoegd: {files}.",
   'docs.open': "Openen",
   'docs.attach': "{n} bestand(en) toevoegen",

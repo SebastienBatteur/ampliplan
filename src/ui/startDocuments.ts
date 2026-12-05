@@ -14,6 +14,7 @@ import { emptyPage, walk } from '../model/tree';
 import { emptyEvidence, evidenceId, type SourceDoc, type SourceKind } from '../assist/evidence';
 import { boardSize } from '../board/model';
 import { MARGIN, MOD, rowTop } from './BoardView';
+import { assetShaOf } from '../format/manifest';
 
 export const DOC_TYPES = ['plan', 'boardPhoto', 'meterPhoto', 'oldSchema', 'other'] as const;
 export type DocType = (typeof DOC_TYPES)[number];
@@ -62,9 +63,17 @@ export function docTypeOf(s: SourceDoc, kindOf: (id: string) => string | undefin
 }
 
 /** Range les documents dans le projet ; `planName(n)` : nom d'une nouvelle page de plan. */
-export function placeDocuments(project: Project, docs: ReadDoc[], planName: (n: number) => string, now = new Date().toISOString()): { project: Project; plans: number; boardPhoto: boolean; kept: number; rejected: string[] } {
+export function placeDocuments(
+  project: Project,
+  docs: ReadDoc[],
+  planName: (n: number) => string,
+  now = new Date().toISOString(),
+): { project: Project; plans: number; boardPhoto: boolean; kept: number; rejected: string[]; already: string[] } {
   let p = project;
   const rejected: string[] = [];
+  // Fichier déjà joint (même empreinte : document gardé ou photo d'un tableau) : pas ajouté une seconde fois
+  const already: string[] = [];
+  const known = new Set([...(p.evidence?.sources ?? []).map((s) => s.sha256), ...Object.values(p.boards ?? {}).map((b) => assetShaOf(b.photo?.href))].filter(Boolean));
   let plans = 0;
   let boardPhoto = false;
   const sources: SourceDoc[] = [];
@@ -89,6 +98,13 @@ export function placeDocuments(project: Project, docs: ReadDoc[], planName: (n: 
     });
   };
   for (const d of docs) {
+    if (d.type !== 'plan' && d.sha256) {
+      if (known.has(d.sha256)) {
+        already.push(d.name);
+        continue;
+      }
+      known.add(d.sha256);
+    }
     if (d.type === 'plan' && d.w && d.h) {
       const w = d.widthMm ?? BG_DEFAULT_W;
       const h = (d.h / d.w) * w;
@@ -119,5 +135,5 @@ export function placeDocuments(project: Project, docs: ReadDoc[], planName: (n: 
     const ev = p.evidence ?? emptyEvidence();
     p = { ...p, evidence: { ...ev, sources: [...ev.sources, ...sources] } };
   }
-  return { project: p, plans, boardPhoto, kept: sources.length, rejected };
+  return { project: p, plans, boardPhoto, kept: sources.length, rejected, already };
 }
