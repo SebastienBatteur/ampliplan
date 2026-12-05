@@ -71,6 +71,8 @@ interface PageDef {
   body: ReactNode;
   /** Page à découper et coller (étiquettes QR) : pas de filigrane. */
   noWatermark?: boolean;
+  /** Page en portrait (dessin plus haut que large : tableau, plan) ; paysage sinon. */
+  portrait?: boolean;
 }
 
 function addr(a?: { street?: string; number?: string; box?: string; postalCode?: string; city?: string }): string {
@@ -256,6 +258,8 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
   const aw = paper.w - 2 * PAD; // mm
   const ah = paper.h - 2 * PAD - CART_H - 4;
   const pages: PageDef[] = [];
+  /** Portrait si le dessin (w × h) y est imprimé plus grand qu'en paysage : tableau de plusieurs rangées, plan plus haut que large. */
+  const portraitFor = (w: number, h: number) => Math.min((paper.h - 2 * PAD) / w, (paper.w - 2 * PAD - CART_H - 4) / h) > Math.min(aw / w, ah / h);
 
   if (sec.unifilar) {
     const lay = layoutUnifilar(project.roots, labelFn, { up: project.meta.unifilarDirection !== 'down' });
@@ -280,6 +284,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       const b = planBounds(pg, project.plan);
       pages.push({
         kind: `${t('print.plan')} — ${pg.name}`,
+        portrait: portraitFor(b.w, b.h),
         body: (
           <Drawing vb={b} className="plan">
             <Walls page={{ ...pg, images: pg.images.filter((im) => !im.background) }} sel={null} />
@@ -315,6 +320,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       const H = rowTop(size.rows - 1) + DEV_H + MARGIN;
       pages.push({
         kind: `${t('print.board')} — ${labelFn.title(enc.board)}`,
+        portrait: portraitFor(W, H),
         body: (
           <Drawing vb={{ x: 0, y: 0, w: W, h: H }} className="board">
             <rect x={MARGIN - 12} y={rowTop(0) - LABEL_H - 22} width={size.perRow * MOD + 24} height={size.rows * ROW_PITCH} rx={6} className="board-frame" />
@@ -713,11 +719,12 @@ function fit(s: string, max: number) {
 export function PrintDocument({ ctx, format, sections }: { ctx: Ctx; format: PaperFormat; sections: PrintSections }) {
   const paper = PAPER[format];
   const pages = buildPages(ctx, format, sections);
-  const pageStyle: CSSProperties = { width: paper.w + 'mm', height: paper.h + 'mm', padding: PAD + 'mm' };
+  const landscape: CSSProperties = { width: paper.w + 'mm', height: paper.h + 'mm', padding: PAD + 'mm' };
+  const portrait: CSSProperties = { ...landscape, width: paper.h + 'mm', height: paper.w + 'mm' };
   return (
     <div className="print-doc">
       {pages.map((pg, i) => (
-        <section key={i} className="print-page" style={pageStyle}>
+        <section key={i} className={'print-page' + (pg.portrait ? ' portrait' : '')} style={pg.portrait ? portrait : landscape}>
           <div className="print-body">{pg.body}</div>
           {pg.noWatermark ? null : ctx.draft !== 'none' ? (
             <div className={'watermark' + (ctx.draft === 'nonCompliant' ? '' : ' light')}>{ctx.t(DRAFT_KEYS[ctx.draft])}</div>

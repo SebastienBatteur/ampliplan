@@ -1385,6 +1385,10 @@ button.link {
   break-after: page;
   page-break-after: always;
 }
+/* Page portrait (tableau, plan plus haut que large) : page nommée, format défini à l'impression (PrintDialog) */
+.print-page.portrait {
+  page: portrait;
+}
 .print-body {
   flex: 1;
   min-height: 0;

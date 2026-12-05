@@ -49,7 +49,8 @@ export function PrintDialog({ onClose }: { onClose: () => void }) {
   useEffect(() => {
     if (!printing) return;
     const style = document.createElement('style');
-    style.textContent = `@page { size: ${format} landscape; margin: 0; }`;
+    // Pages en paysage ; celles d'un dessin plus haut que large (tableau, plan) en portrait (page nommée, styles.css)
+    style.textContent = `@page { size: ${format} landscape; margin: 0; } @page portrait { size: ${format} portrait; margin: 0; }`;
     document.head.appendChild(style);
     const done = () => setPrinting(false);
     window.addEventListener('afterprint', done);
