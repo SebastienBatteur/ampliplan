@@ -705,6 +705,7 @@ export const de: Partial<Dict> = {
   "assist.q.rcdType": "Typ der Differenzstrom-Schutzeinrichtung „{label}“ (AC, A, F, B)?",
   "assist.fromReference": "laut Referenz {ref}, zu prüfen",
   "assist.fromReferenceNoRef": "laut Referenz, zu prüfen",
+  "assist.fromRefShort": "{value} laut Referenz",
   "assist.fromReferenceHelp": "Wert, den die KI aus dem Herstellerkatalog für die auf dem Gerät gelesene Marke und Referenz entnimmt: Er steht nicht auf dem Gerät. Prüfen Sie ihn (Datenblatt), bevor Sie ihn wählen.",
   "assist.q.section": "Querschnitt des Kabels des Stromkreises „{label}“ (mm²)?",
   "assist.q.usage": "Was versorgt der Stromkreis „{label}“?",

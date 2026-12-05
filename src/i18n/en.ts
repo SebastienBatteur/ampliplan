@@ -652,6 +652,7 @@ export const en: Partial<Dict> = {
   'assist.q.rcdType': "Type of the RCD “{label}” (AC, A, F, B)?",
   'assist.fromReference': "from reference {ref}, to be checked",
   'assist.fromReferenceNoRef': "from the reference, to be checked",
+  'assist.fromRefShort': "{value} from the reference",
   'assist.fromReferenceHelp': "Value given by the AI from the manufacturer's catalogue for the brand and reference read on the device: it is not printed on the device. Check it (datasheet) before choosing it.",
   'assist.q.section': 'Cable section of circuit “{label}” (mm²)?',
   'assist.q.usage': 'What does circuit “{label}” supply?',

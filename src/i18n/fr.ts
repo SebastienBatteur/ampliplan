@@ -651,6 +651,7 @@ export const fr = {
   'assist.q.rcdType': "Type du différentiel « {label} » (AC, A, F, B) ?",
   'assist.fromReference': "d'après la référence {ref}, à vérifier",
   'assist.fromReferenceNoRef': "d'après la référence, à vérifier",
+  'assist.fromRefShort': "{value} d'après la référence",
   'assist.fromReferenceHelp': "Valeur donnée par l'IA d'après le catalogue du fabricant pour la marque et la référence lues sur l'appareil : elle n'est pas écrite sur l'appareil. Vérifiez-la (fiche technique) avant de la choisir.",
   'assist.q.section': 'Section du câble du circuit « {label} » (mm²) ?',
   'assist.q.usage': 'Qu’alimente le circuit « {label} » ?',

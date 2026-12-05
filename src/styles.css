@@ -3300,3 +3300,9 @@ body.resizing-h * {
 .add-menu button.danger {
   color: var(--error);
 }
+
+/* Assistant de relevé : valeurs lues d'une proposition, visibles sans ouvrir « Corriger » */
+.assist-read {
+  margin: 2px 0 4px;
+  font-variant-numeric: tabular-nums;
+}

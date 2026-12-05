@@ -652,6 +652,7 @@ export const nl: Partial<Dict> = {
   'assist.q.rcdType': "Type van differentieel « {label} » (AC, A, F, B)?",
   'assist.fromReference': "volgens referentie {ref}, na te kijken",
   'assist.fromReferenceNoRef': "volgens de referentie, na te kijken",
+  'assist.fromRefShort': "{value} volgens de referentie",
   'assist.fromReferenceHelp': "Waarde die de AI haalt uit de catalogus van de fabrikant voor het merk en de referentie op het toestel: ze staat niet op het toestel zelf. Kijk ze na (technische fiche) voor u ze kiest.",
   'assist.q.section': "Doorsnede van de kabel van stroombaan « {label} » (mm²)?",
   'assist.q.usage': "Wat voedt stroombaan « {label} »?",

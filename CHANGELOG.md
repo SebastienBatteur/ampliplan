@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Assistant de relevé : valeurs lues visibles sur chaque proposition (2026-12-05)
+
+- Chaque différentiel ou disjoncteur proposé montre sur sa ligne ce qui a été lu (pôles, calibre, courbe,
+  sensibilité, type, référence, étiquette, lettre), sans devoir cliquer sur « Corriger ». Une valeur attendue mais
+  illisible est marquée « ? », avec la valeur d'après la référence quand l'IA en donne une.
+- Même liste sous « Accepter ce qui est sûr », pour voir ce qui sera accepté d'un coup.
+
 ### Assistant de relevé : caractéristiques d'après la marque et la référence (2026-12-05)
 
 - Lecture de la photo du tableau par l'IA : en plus de ce qui est écrit sur l'appareil, l'IA donne à part ce que le

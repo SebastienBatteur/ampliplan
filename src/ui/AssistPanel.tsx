@@ -74,12 +74,25 @@ export function AssistPanel({ onClose }: { onClose: () => void }) {
 
       <h3>1. {t('assist.step.bulk')}</h3>
       {bulk.length ? (
-        <p>
-          {t('assist.bulkCount', { n: bulk.length })}{' '}
-          <button className="primary" onClick={() => applyProject((p) => decide(p, { accept: bulk.map((x) => x.id) }))}>
-            {t('assist.acceptAll', { n: bulk.length })}
-          </button>
-        </p>
+        <>
+          <p>
+            {t('assist.bulkCount', { n: bulk.length })}{' '}
+            <button className="primary" onClick={() => applyProject((p) => decide(p, { accept: bulk.map((x) => x.id) }))}>
+              {t('assist.acceptAll', { n: bulk.length })}
+            </button>
+          </p>
+          {/* Ce qui a été lu pour les appareils acceptés d'un coup : visible avant d'accepter */}
+          <ul className="assist-list assist-bulk">
+            {bulk
+              .map((p) => ({ p, read: readSummary(p, ev, t) }))
+              .filter((x) => x.read)
+              .map(({ p, read }) => (
+                <li key={p.id}>
+                  {text(p)} <div className="assist-read">{read}</div>
+                </li>
+              ))}
+          </ul>
+        </>
       ) : (
         <p className="muted small">{review.length ? t('assist.bulkAfterReview') : t('assist.bulkNone')}</p>
       )}
@@ -194,6 +207,44 @@ const rcdLabel = (x: Proposal) => {
   return [c.residualCurrent ? `${c.residualCurrent} mA` : '', c.ratedCurrent ? `${c.ratedCurrent} A` : '', at ? `(${at})` : ''].filter(Boolean).join(' ');
 };
 
+/**
+ * Ce qui a été lu pour une protection proposée, sur une ligne (pour accepter ou corriger sans ouvrir « Corriger ») :
+ * pôles, calibre, courbe, sensibilité, type, référence, étiquette, lettre. Une valeur attendue mais illisible est
+ * marquée « ? » (une question suivra), avec la valeur d'après la référence quand l'IA en donne une.
+ */
+export function readSummary(p: Proposal, ev: Evidence, t: (k: string, params?: Record<string, string | number>) => string): string {
+  if (p.change.op !== 'createNode' || p.change.kind !== 'protection') return '';
+  const v = p.change.props;
+  const d = String(v.device ?? '');
+  const has = (k: string) => v[k] !== undefined && v[k] !== null && v[k] !== '';
+  // Valeur d'après la référence (catalogue, par l'IA) dans les lectures de cette proposition
+  const obs = ev.observations.filter((o) => p.observations.includes(o.id) && o.kind === 'reading');
+  const fromRef = (k: string): PropValue | undefined => obs.map((o) => o.facts['ref:' + k]?.value).find((x): x is PropValue => x !== undefined && x !== null && x !== '');
+  const missing = (k: string, show: (x: PropValue) => string) => {
+    const r = fromRef(k);
+    return r === undefined ? t('prop.' + k) + ' ?' : t('prop.' + k) + ' ? (' + t('assist.fromRefShort', { value: show(r) }) + ')';
+  };
+  const amps = (x: PropValue) => `${x} A`;
+  const mA = (x: PropValue) => `${x} mA`;
+  const out: string[] = [];
+  if (has('poles')) out.push(String(v.poles));
+  else if (fromRef('poles') !== undefined) out.push(missing('poles', String));
+  if (has('ratedCurrent')) out.push(amps(v.ratedCurrent));
+  else if (d !== 'switch') out.push(missing('ratedCurrent', amps));
+  if (d === 'mcb' || d === 'rcbo') out.push(has('curve') ? `${t('prop.curve')} ${v.curve}` : missing('curve', String));
+  if (d === 'rcd' || d === 'rcbo') {
+    out.push(has('residualCurrent') ? mA(v.residualCurrent) : missing('residualCurrent', mA));
+    if (has('rcdType')) out.push(`${t('prop.rcdType')} ${v.rcdType}`);
+    else if (fromRef('rcdType') !== undefined) out.push(missing('rcdType', String));
+  }
+  if (has('reference')) out.push(String(v.reference));
+  // Étiquette : nom du circuit ; pour un différentiel, les circuits protégés lus sur l'étiquette (« A-C »)
+  const label = has('circuitName') ? v.circuitName : obs.map((o) => o.facts.label?.value).find((x) => typeof x === 'string' && x.trim());
+  if (label) out.push(`« ${label} »`);
+  if (has('fixedLetter')) out.push(`${t('prop.fixedLetter')} ${v.fixedLetter}`);
+  return out.join(' · ');
+}
+
 /** Une proposition à vérifier : accepter tel quel, corriger puis accepter, ou refuser. */
 function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string }) {
   const t = useStore((s) => s.t);
@@ -202,6 +253,7 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
   const [edit, setEdit] = useState<ProposalEdit>({});
   const c = p.change;
   const src = sourcesOf(ev, p.observations);
+  const summary = readSummary(p, ev, t);
   const isProt = c.op === 'createNode' && c.kind === 'protection';
   const isUse = c.op === 'createNode' && c.kind !== 'protection' && c.kind !== 'cable';
   const editable = isProt || isUse || c.op === 'setProp';
@@ -241,6 +293,7 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
         — {t('assist.confidence.' + (p.confidence >= 0.8 ? 'high' : p.confidence >= 0.5 ? 'medium' : 'low'))}
         {src ? ` · ${src}` : ''}
       </span>
+      {summary && <div className="assist-read">{summary}</div>}
       {editing && (
         <div className="row">
           {isProt && device !== 'rcd' && device !== 'switch' && num('ratedCurrent', 'A')}
