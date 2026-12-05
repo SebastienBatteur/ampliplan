@@ -930,6 +930,7 @@ export const nl: Partial<Dict> = {
   'palette.noUnplaced': "Alles staat op het plan.",
   'palette.noCircuit': "Buiten stroombaan",
   'palette.added': "Toegevoegd onder {parent}: {kind}.",
+  'palette.variants': "{kind}: types",
   'action.attachUnder': "Aansluiten onder…",
   'action.autoOrder': 'Automatisch ordenen',
   'action.attachUnderHelp': "Verplaatst dit element, met wat eronder hangt, onder een ander element: stroombaan, schakelaar, lichtpunt… Wisselschakeling: de 2e schakelaar onder de 1e, daarna het lichtpunt onder de 2e.",

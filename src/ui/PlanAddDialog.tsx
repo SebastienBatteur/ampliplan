@@ -10,6 +10,7 @@ import { FAMILIES, PLACEABLE } from './families';
 import { autoPlace } from '../plan/autoPlace';
 import type { ElNode, NodeKind, PlanPage, Project, Pt } from '../model/types';
 import { orderCommandGroup } from '../plan/commandOrder';
+import { variantProps, type Variant } from './paletteVariants';
 
 /** Valeur « nouveau circuit sous ce tableau » dans la liste des emplacements. */
 const NEW_CIRCUIT = '__circuit:';
@@ -26,6 +27,7 @@ export function PlanAddDialog({
   pos,
   page,
   initialKind,
+  initialVariant = null,
   onClose,
   actions = [],
   addForm = true,
@@ -34,6 +36,8 @@ export function PlanAddDialog({
   pos: Pt;
   page: PlanPage;
   initialKind: NodeKind | null;
+  /** Variante choisie dans la palette (type d'appareil, d'éclairage…) : gardée tant que l'élément n'est pas changé. */
+  initialVariant?: Variant | null;
   onClose: () => void;
   /** Actions en tête du menu : copier, couper, supprimer, coller, pièce à cet endroit… */
   actions?: { label: string; run: () => void; danger?: boolean }[];
@@ -104,7 +108,7 @@ export function PlanAddDialog({
     const parentNode = findNode(cur.roots, parentId);
     // Relevé d'une partie existante : pas de valeur par défaut réglementaire (ADR-0010)
     const survey = isSurveyPart(cur, [...ancestors(cur.roots, parentId), ...(parentNode ? [parentNode] : [])]);
-    const node = createNode(kind, {}, { survey });
+    const node = createNode(kind, initialVariant?.kind === kind ? variantProps(initialVariant) : {}, { survey });
     let ordered = false;
     useStore.getState().applyProject((p) => {
       let roots = p.roots;
@@ -194,6 +198,7 @@ export function PlanAddDialog({
               ))}
             </select>
           </label>
+          {initialVariant?.kind === kind && <p className="muted small">{t(`enum.${initialVariant.prop}.${initialVariant.value}`)}</p>}
           <label className="field">
             <span>{t('plan.addWhere')}</span>
             <select value={parent} onChange={(e) => setParent(e.target.value)}>

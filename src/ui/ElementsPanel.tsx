@@ -5,7 +5,8 @@ import { ALLOWED_CHILDREN } from '../model/schema';
 import { ancestors, boardGroups, createNode, walk } from '../model/tree';
 import { isWallMounted, Symbol, symbolSize } from '../unifilar/symbols';
 import { FurnitureCatalog } from '../plan/FurnitureCatalog';
-import { kindKeywords, matches, normalize, searchFurniture } from './paletteSearch';
+import { kindKeywords, matches, normalize, searchFurniture, variantKeywords } from './paletteSearch';
+import { variantKey, variantProps, variantsOf, type Variant } from './paletteVariants';
 import { FAMILIES, PLACEABLE } from './families';
 import { usePlanUi } from './planUi';
 import type { ElNode, NodeKind } from '../model/types';
@@ -41,14 +42,21 @@ export function ElementsPanel() {
   const tool = usePlanUi((u) => u.tool);
   const furnKind = usePlanUi((u) => u.furnKind);
   const elementKind = usePlanUi((u) => u.elementKind);
+  const elementVariant = usePlanUi((u) => u.elementVariant);
   const [msg, setMsg] = useState<string | null>(null);
   const onPlan = view === 'plan';
   const selected = selectedId ? find(selectedId) : undefined;
   const [query, setQuery] = useState('');
   const keywords = useMemo(() => new Map(FAMILIES.flatMap((f) => f.kinds).map((k) => [k, kindKeywords(k)] as const)), []);
   const furnitureHits = useMemo(() => searchFurniture(query), [query]);
-  const noHit =
-    (!onPlan || furnitureHits.size === 0) && !FAMILIES.some((f) => f.kinds.some((k) => (!onPlan || PLACEABLE.has(k)) && matches(query, keywords.get(k) ?? '')));
+  /** Variantes de chaque élément (types d'appareil, d'éclairage…), avec leurs mots-clés et leur pictogramme. */
+  const variants = useMemo(
+    () => new Map(FAMILIES.flatMap((f) => f.kinds).map((k) => [k, variantsOf(k).map((v) => ({ v, words: variantKeywords(v), sample: createNode(k, variantProps(v)) }))] as const)),
+    [],
+  );
+  const kindShown = (k: NodeKind) => (!onPlan || PLACEABLE.has(k)) && matches(query, keywords.get(k) ?? '');
+  const variantsShown = (k: NodeKind) => ((!onPlan || PLACEABLE.has(k)) ? (variants.get(k) ?? []).filter((x) => matches(query, x.words)) : []);
+  const noHit = (!onPlan || furnitureHits.size === 0) && !FAMILIES.some((f) => f.kinds.some((k) => kindShown(k) || variantsShown(k).length > 0));
 
   /** Un exemplaire de chaque type, pour dessiner son pictogramme. */
   const samples = useMemo(() => {
@@ -75,10 +83,10 @@ export function ElementsPanel() {
     return [...groups.values()];
   }, [onPlan, project, numbering, labelFn, t, query, keywords]);
 
-  const clickKind = (k: NodeKind) => {
+  const clickKind = (k: NodeKind, v: Variant | null = null) => {
     setMsg(null);
     if (onPlan) {
-      usePlanUi.getState().pickElement(k);
+      usePlanUi.getState().pickElement(k, v);
       return;
     }
     if (!selected) {
@@ -90,8 +98,8 @@ export function ElementsPanel() {
       return;
     }
     const parentName = [numbering.get(selected.id), labelFn.title(selected)].filter(Boolean).join(' ');
-    addChild(selected.id, k);
-    setMsg(t('palette.added', { kind: t('kind.' + k), parent: parentName }));
+    addChild(selected.id, k, variantProps(v));
+    setMsg(t('palette.added', { kind: v ? t(`enum.${v.prop}.${v.value}`) : t('kind.' + k), parent: parentName }));
   };
 
   return (
@@ -117,29 +125,37 @@ export function ElementsPanel() {
         {t('palette.unifilar')}
       </div>
       {FAMILIES.map((f) => {
-        const kinds = f.kinds.filter((k) => (!onPlan || PLACEABLE.has(k)) && matches(query, keywords.get(k) ?? ''));
-        if (!kinds.length) return null;
+        const kinds = f.kinds.filter(kindShown);
+        const withVariants = f.kinds.map((k) => ({ k, list: variantsShown(k) })).filter((x) => x.list.length);
+        if (!kinds.length && !withVariants.length) return null;
+        const button = (k: NodeKind, v: Variant | null, sample: ElNode, name: string) => {
+          const ok = onPlan || (selected ? ALLOWED_CHILDREN[selected.kind].includes(k) : false);
+          const title = onPlan
+            ? t('palette.placeHelp')
+            : !selected
+              ? t('palette.selectFirst')
+              : ok
+                ? t('palette.addHelp', { name: [numbering.get(selected.id), labelFn.title(selected)].filter(Boolean).join(' ') })
+                : t('palette.notHere', { kind: t('kind.' + k) });
+          const active = onPlan && tool === 'element' && elementKind === k && (v ? !!elementVariant && variantKey(elementVariant) === variantKey(v) : !elementVariant);
+          return (
+            <button key={v ? variantKey(v) : k} className={(ok ? '' : 'dim ') + (active ? 'active' : '')} title={title} onClick={() => clickKind(k, v)}>
+              <KindIcon node={sample} />
+              <span>{name}</span>
+            </button>
+          );
+        };
         return (
           <details key={f.key + (query ? '-q' : '')} className="palette-group" open={!!query.trim() || f.key === 'lighting' || f.key === 'outlets' || f.key === 'controls'}>
             <summary>{t('family.' + f.key)}</summary>
-            <div className="palette-items icons">
-              {kinds.map((k) => {
-                const ok = onPlan || (selected ? ALLOWED_CHILDREN[selected.kind].includes(k) : false);
-                const title = onPlan
-                  ? t('palette.placeHelp')
-                  : !selected
-                    ? t('palette.selectFirst')
-                    : ok
-                      ? t('palette.addHelp', { name: [numbering.get(selected.id), labelFn.title(selected)].filter(Boolean).join(' ') })
-                      : t('palette.notHere', { kind: t('kind.' + k) });
-                return (
-                  <button key={k} className={(ok ? '' : 'dim ') + (onPlan && tool === 'element' && elementKind === k ? 'active' : '')} title={title} onClick={() => clickKind(k)}>
-                    <KindIcon node={samples.get(k)!} />
-                    <span>{t('kind.' + k)}</span>
-                  </button>
-                );
-              })}
-            </div>
+            {kinds.length > 0 && <div className="palette-items icons">{kinds.map((k) => button(k, null, samples.get(k)!, t('kind.' + k)))}</div>}
+            {/* Un pictogramme par type (chauffage électrique, boiler, applique…) : ajouté avec ce type déjà choisi */}
+            {withVariants.map(({ k, list }) => (
+              <details key={k + (query ? '-q' : '')} className="palette-sub" open>
+                <summary>{t('palette.variants', { kind: t('kind.' + k) })}</summary>
+                <div className="palette-items icons">{list.map((x) => button(k, x.v, x.sample, t(`enum.${x.v.prop}.${x.v.value}`)))}</div>
+              </details>
+            ))}
           </details>
         );
       })}

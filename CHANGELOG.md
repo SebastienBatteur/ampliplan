@@ -2,6 +2,12 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Palette : un pictogramme par type d'élément (2026-12-05)
+
+- Les types d'appareil (chauffage électrique, chauffage à accumulation, boiler, chauffe-eau sans accumulation, four,
+  pompe à chaleur…), d'éclairage, d'interrupteur, de détecteur, de sonnerie, de relais et d'élément « autre » ont
+  chacun leur pictogramme dans la palette, sous l'élément de base (« Appareil : types »). Un clic l'ajoute avec ce
+  type déjà choisi, dans l'unifilaire comme sur le plan ; la recherche les trouve par leur nom, dans les 4 langues.
 ### Plan : ordre du va-et-vient rangé à la pose (2026-12-05)
 
 - Quand un élément d'un va-et-vient est posé sur le plan (ou raccordé avec « Raccorder sous… »), l'ordre du câblage

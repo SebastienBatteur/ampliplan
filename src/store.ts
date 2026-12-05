@@ -49,7 +49,8 @@ interface State {
   setProps: (id: string, patch: Record<string, PropValue>) => void;
   setPropsMany: (ids: string[], patch: Record<string, PropValue>) => void;
   setLocation: (id: string, location: string) => void;
-  addChild: (parentId: string, kind: NodeKind) => void;
+  /** Ajoute un élément sous `parentId` ; `props` : variante choisie dans la palette (type d'appareil, d'éclairage…). */
+  addChild: (parentId: string, kind: NodeKind, props?: ElNode['props']) => void;
   /** Protection en série sous une protection (même circuit) : reprend les câbles en dessous. */
   insertSeries: (protectionId: string, props?: ElNode['props']) => string;
   remove: (id: string) => void;
@@ -177,7 +178,7 @@ export const useStore = create<State>((set, get) => {
         const upd = (list: ElNode[]) => updateNode(list, id, (n) => ({ ...n, location: location || undefined }));
         return { ...p, roots: upd(p.roots), loose: upd(p.loose) };
       }),
-    addChild: (parentId, kind) => {
+    addChild: (parentId, kind, extra = {}) => {
       const project = get().project;
       const { roots } = project;
       const parent = findNode(roots, parentId);
@@ -193,15 +194,16 @@ export const useStore = create<State>((set, get) => {
       const onLine = parent?.kind === 'protection' && !ALLOWED_CHILDREN.protection.includes(kind) && ALLOWED_CHILDREN.cable.includes(kind);
       const lineCable = onLine ? parent!.children.find((c) => c.kind === 'cable') : undefined;
       let node: ElNode;
+      const own = (n: ElNode) => (Object.keys(extra).length ? { ...n, props: { ...n.props, ...extra } } : n);
       if (onLine && lineCable) {
-        node = make(kind, [...chain, lineCable]);
+        node = own(make(kind, [...chain, lineCable]));
         commit((p) => ({ ...p, roots: insertChild(p.roots, lineCable.id, node) }));
       } else if (onLine) {
         const cable = make('cable', chain);
-        node = make(kind, [...chain, cable]);
+        node = own(make(kind, [...chain, cable]));
         commit((p) => ({ ...p, roots: insertChild(p.roots, parentId, { ...cable, children: [node] }) }));
       } else {
-        node = make(kind, chain);
+        node = own(make(kind, chain));
         commit((p) => ({ ...p, roots: insertChild(p.roots, parentId, node) }));
       }
       set({ selectedId: node.id });

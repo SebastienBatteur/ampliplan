@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import type { NodeKind } from '../model/types';
+import type { Variant } from './paletteVariants';
 import type { FurnitureKind } from '../plan/furniture';
 
 /** Outils du plan. */
@@ -14,16 +15,19 @@ interface PlanUi {
   furnKind: FurnitureKind | null;
   /** Élément de l'unifilaire à ajouter au prochain clic sur le plan (outil « element »). */
   elementKind: NodeKind | null;
+  /** Variante choisie dans la palette (type d'appareil, d'éclairage…), avec `elementKind`. */
+  elementVariant: Variant | null;
   setTool: (tool: PlanTool) => void;
   pickFurniture: (k: FurnitureKind) => void;
-  pickElement: (k: NodeKind) => void;
+  pickElement: (k: NodeKind, variant?: Variant | null) => void;
 }
 
 export const usePlanUi = create<PlanUi>((set) => ({
   tool: 'select',
   furnKind: null,
   elementKind: null,
-  setTool: (tool) => set({ tool, ...(tool !== 'furniture' ? { furnKind: null } : {}), ...(tool !== 'element' ? { elementKind: null } : {}) }),
-  pickFurniture: (furnKind) => set({ tool: 'furniture', furnKind, elementKind: null }),
-  pickElement: (elementKind) => set({ tool: 'element', elementKind, furnKind: null }),
+  elementVariant: null,
+  setTool: (tool) => set({ tool, ...(tool !== 'furniture' ? { furnKind: null } : {}), ...(tool !== 'element' ? { elementKind: null, elementVariant: null } : {}) }),
+  pickFurniture: (furnKind) => set({ tool: 'furniture', furnKind, elementKind: null, elementVariant: null }),
+  pickElement: (elementKind, elementVariant = null) => set({ tool: 'element', elementKind, elementVariant, furnKind: null }),
 }));

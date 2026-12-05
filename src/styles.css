@@ -3318,3 +3318,14 @@ body.resizing-h * {
 .canvas.plan.has-chain .plan-ref:not(.chain):not(.sel-text) {
   opacity: 0.35;
 }
+
+/* Palette : types d'un élément (chauffage électrique, boiler, applique…), un pictogramme chacun */
+.palette-sub {
+  margin-left: 8px;
+}
+.palette-sub summary {
+  cursor: pointer;
+  font-size: 11px;
+  color: var(--muted);
+  padding: 2px 0;
+}

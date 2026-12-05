@@ -322,6 +322,7 @@ export function PlanView() {
   const setTool = usePlanUi((u) => u.setTool);
   const furnKind = usePlanUi((u) => u.furnKind);
   const elementKind = usePlanUi((u) => u.elementKind);
+  const elementVariant = usePlanUi((u) => u.elementVariant);
   const [chain, setChain] = useState<Pt | null>(null);
   const [cursor, setCursor] = useState<Pt | null>(null);
   const [scalePts, setScalePts] = useState<Pt[]>([]);
@@ -803,7 +804,7 @@ export function PlanView() {
     tool === 'furniture'
       ? t('plan.hint.furniture', { name: furnKind ? t('furniture.' + furnKind) : '' })
       : tool === 'element'
-      ? t(coarse ? 'plan.hint.elementTouch' : 'plan.hint.element', { name: elementKind ? t('kind.' + elementKind) : '' })
+      ? t(coarse ? 'plan.hint.elementTouch' : 'plan.hint.element', { name: elementVariant ? t(`enum.${elementVariant.prop}.${elementVariant.value}`) : elementKind ? t('kind.' + elementKind) : '' })
       : tool === 'room' && roomPoly
       ? t(roomPoly.length >= 3 ? 'plan.hint.roomClose' : 'plan.hint.roomTrace')
       : tool === 'align'
@@ -1076,6 +1077,7 @@ export function PlanView() {
           pos={adding.pos}
           page={page}
           initialKind={elementKind}
+          initialVariant={elementVariant}
           actions={adding.actions}
           addForm={adding.addForm}
           onClose={() => {

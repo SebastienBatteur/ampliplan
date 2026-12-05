@@ -48,6 +48,11 @@ export function kindKeywords(kind: NodeKind): string {
   return normalize(words.join(' '));
 }
 
+/** Mots-clés d'une variante de la palette (« chauffage à accumulation », « boiler ») : son nom et celui de l'élément. */
+export function variantKeywords(v: { kind: NodeKind; prop: string; value: string }): string {
+  return normalize([...inAllLangs(`enum.${v.prop}.${v.value}`), ...inAllLangs('kind.' + v.kind), ...(SYNONYMS[v.kind] ?? [])].join(' '));
+}
+
 export const furnitureKeywords = (k: FurnitureKind) => normalize(inAllLangs('furniture.' + k).join(' '));
 
 /** Tous les mots de la recherche se retrouvent dans les mots-clés (début de mot, pour « lave » → « lave-linge »). */

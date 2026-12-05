@@ -930,6 +930,7 @@ export const en: Partial<Dict> = {
   'palette.noUnplaced': "Everything is on the plan.",
   'palette.noCircuit': "No circuit",
   'palette.added': "Added under {parent}: {kind}.",
+  'palette.variants': "{kind}: types",
   'action.attachUnder': "Connect under…",
   'action.autoOrder': 'Arrange automatically',
   'action.attachUnderHelp': "Moves this element, with everything below it, under another element: circuit, switch, light point… Two-way switching: the 2nd switch under the 1st, then the light point under the 2nd.",

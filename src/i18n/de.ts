@@ -981,6 +981,7 @@ export const de: Partial<Dict> = {
   "palette.noUnplaced": "Alles ist im Plan platziert.",
   "palette.noCircuit": "Ohne Stromkreis",
   "palette.added": "Hinzugefügt unter {parent}: {kind}.",
+  "palette.variants": "{kind}: Typen",
   "action.attachUnder": "Anschließen unter…",
   "action.autoOrder": "Automatisch ordnen",
   "action.attachUnderHelp": "Verschiebt dieses Element mit allem, was darunter liegt, unter ein anderes Element: Stromkreis, Schalter, Lichtpunkt… Wechselschaltung: der 2. Schalter unter den 1., dann der Lichtpunkt unter den 2.",

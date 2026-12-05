@@ -929,6 +929,7 @@ export const fr = {
   'palette.noUnplaced': "Tout est placé sur le plan.",
   'palette.noCircuit': "Hors circuit",
   'palette.added': "Ajouté sous {parent} : {kind}.",
+  'palette.variants': "{kind} : types",
   'action.attachUnder': "Raccorder sous…",
   'action.autoOrder': 'Ranger automatiquement',
   'action.attachUnderHelp': "Déplace cet élément, avec ce qui est en dessous, sous un autre élément : circuit, interrupteur, point lumineux… Va-et-vient : le 2e interrupteur sous le 1er, puis le point lumineux sous le 2e.",
