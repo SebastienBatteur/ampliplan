@@ -2,6 +2,10 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : rangement du va-et-vient aussi quand il n'est pas encore raccordé (2026-12-05)
+
+- « Ranger automatiquement » et le rangement à la pose valent aussi pour un va-et-vient qui n'est pas encore
+  raccordé à un circuit (éléments « non raccordés ») : il n'était pas proposé.
 ### Assistant de relevé : appareils acceptés corrigeables sur place, pôles à confirmer (2026-12-05)
 
 - Les appareils acceptés restent listés, ouverts, avec leurs valeurs retenues (la liste repliée paraissait vide) ;

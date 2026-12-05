@@ -3,7 +3,8 @@
  * câbles) : 1er interrupteur → (interrupteurs permutateurs) → 2e interrupteur → lampe(s). L'unifilaire suit l'ordre
  * de l'arborescence, donc le même.
  *
- * Appelé quand un élément est posé sur le plan ou raccordé (« Raccorder sous… »). Rien n'est changé quand l'ordre
+ * Appelé quand un élément est posé sur le plan ou raccordé (« Raccorder sous… »), ou au clic droit « Ranger
+ * automatiquement ». Vaut aussi pour un va-et-vient pas encore raccordé à un circuit. Rien n'est changé quand l'ordre
  * ne peut pas se déduire du plan : un interrupteur pas posé (ou sur une autre page), un groupe qui n'est pas un
  * va-et-vient (deux interrupteurs va-et-vient, des permutateurs entre eux), ou un autre type de commande dans le
  * groupe (télérupteur, bouton-poussoir…).
@@ -22,7 +23,9 @@ const dist = (a: Pt, b: Pt) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** Projet avec le va-et-vient de `nodeId` rangé ; le même objet si rien ne change. */
 export function orderCommandGroup(project: Project, nodeId: string): Project {
-  const roots = project.roots;
+  // Installation raccordée, ou éléments pas encore raccordés à un circuit (« non raccordés »)
+  const inLoose = !findNode(project.roots, nodeId);
+  const roots = inLoose ? (project.loose ?? []) : project.roots;
   const node = findNode(roots, nodeId);
   if (!node) return project;
   const up = ancestors(roots, nodeId);
@@ -75,5 +78,6 @@ export function orderCommandGroup(project: Project, nodeId: string): Project {
   // Nouvelle chaîne, à la place de l'ancienne première commande
   let chain: ElNode = { ...order[order.length - 1], children: loads };
   for (let k = order.length - 2; k >= 0; k--) chain = { ...order[k], children: [chain] };
-  return { ...project, roots: updateNode(roots, top.id, () => chain) };
+  const next = updateNode(roots, top.id, () => chain);
+  return inLoose ? { ...project, loose: next } : { ...project, roots: next };
 }

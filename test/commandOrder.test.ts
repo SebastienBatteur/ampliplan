@@ -85,4 +85,20 @@ describe('orderCommandGroup', () => {
     expect(useStore.getState().linkNote?.key).toBe('chain.ordered');
     expect(nodeActions(findNode(q.roots, lamp.id)!, 'plan').some((a) => a.label === label)).toBe(false);
   });
+  it('va-et-vient pas encore raccordé à un circuit (non raccordés) : rangé aussi', () => {
+    const lamp = createNode('light');
+    const door = createNode('switch', { switchType: 'twoWay' });
+    const bed = createNode('switch', { switchType: 'twoWay' });
+    door.children.push(bed, lamp);
+    const p0 = emptyProject();
+    const page = { ...emptyPage('P'), symbols: [door, bed, lamp].map((n, i) => ({ nodeId: n.id, pos: { x: i * 100, y: 0 }, rotation: 0 })) };
+    const p: Project = { ...p0, loose: [door], plan: { ...p0.plan, pages: [page] } };
+    const q = orderCommandGroup(p, door.id);
+    expect(q.roots).toBe(p.roots);
+    expect(findParent(q.loose, bed.id)?.id).toBe(door.id);
+    expect(findParent(q.loose, lamp.id)?.id).toBe(bed.id);
+    useStore.getState().loadProject(p, 'x.json');
+    const label = useStore.getState().t('action.autoOrder');
+    expect(nodeActions(door, 'plan').some((a) => a.label === label)).toBe(true);
+  });
 });
