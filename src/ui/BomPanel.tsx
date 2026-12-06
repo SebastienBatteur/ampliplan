@@ -27,7 +27,7 @@ export function BomTable({ lines, compact, cols }: { lines: BomLine[]; compact?:
   const t = useStore((s) => s.t);
   const lang = useStore((s) => s.lang);
   return (
-    <table className={compact ? 'print-table' : 'bom-table'}>
+    <table className={compact ? 'print-table' + (cols ? ' bom-print' : '') : 'bom-table'}>
       {/* Largeurs fixes à l'impression : la répartition des lignes sur les pages les estime */}
       {cols && (
         <colgroup>

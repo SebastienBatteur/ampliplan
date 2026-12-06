@@ -56,6 +56,7 @@ describe('Dossier imprimé : pages de la liste du matériel', () => {
     expect(html.map(rows).reduce((a, b) => a + b, 0)).toBe(lines.length);
     for (const h of html) expect(h).toMatch(/<tbody><tr class="bom-cat">/);
     expect(html.filter((h) => h.includes(t('bom.help', { country: 'BE' }).slice(0, 40))).length).toBe(1);
-    expect(html[0]).toContain('<colgroup>');
+    // Largeurs de colonnes tenues à l'impression (styles.css : table-layout fixe, longueur de câble à la ligne)
+    expect(html[0]).toContain('<table class="print-table bom-print"><colgroup>');
   });
 });

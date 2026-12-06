@@ -1694,6 +1694,17 @@ button.link {
   text-align: right;
   white-space: nowrap;
 }
+/* Liste du matériel imprimée : largeurs de colonnes tenues et longueur de câble à la ligne dans sa colonne, comme
+   l'estimation qui répartit les lignes sur les pages (PrintDocument, BOM_COLS) */
+.print-table.bom-print {
+  table-layout: fixed;
+}
+.print-table.bom-print td {
+  overflow-wrap: anywhere;
+}
+.print-table.bom-print .num .small {
+  white-space: normal;
+}
 .bom-table .refs {
   color: var(--muted);
   font-size: 12px;
