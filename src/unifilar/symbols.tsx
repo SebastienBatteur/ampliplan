@@ -19,6 +19,15 @@ export function symbolSize(n: ElNode, orient: 'v' | 'h'): { w: number; h: number
   return s;
 }
 
+/**
+ * Hauteur du symbole au-dessus de son axe : la moitié de sa hauteur, sauf l'interrupteur ou le socle dans un cadre
+ * (tableau 2.23), dont la partie supérieure (types de commande domotique) dépasse vers le haut.
+ */
+export function symbolTop(n: ElNode, orient: 'v' | 'h'): number {
+  if (orient === 'h' && framed(n)) return baseSymbolSize(n, 'h').h / 2 + (domoticControls(n).length ? 12 : 2);
+  return symbolSize(n, orient).h / 2;
+}
+
 function baseSymbolSize(n: ElNode, orient: 'v' | 'h'): { w: number; h: number } {
   if (orient === 'v') {
     switch (n.kind) {

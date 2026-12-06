@@ -8,7 +8,7 @@ import { FindingItem } from './CheckPanel';
 import { getRulePack, isSurveyPart } from '../rules';
 import { ancestors } from '../model/tree';
 import { confirmHistoric, historicProps } from '../assist/apply';
-import { isModularInBoard } from '../board/model';
+import { inBoardChecked } from '../board/model';
 import { PV_STUDY_URL } from '../brand';
 import { MARK } from '../assist/marks';
 import { useNodeGroup, usePlanGroup } from './nodeGroup';
@@ -150,7 +150,7 @@ function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain
   switch (def.type) {
     case 'bool':
       // « Dans le tableau » : valeur réellement utilisée (par défaut selon le type d'élément si absente)
-      input = <input type="checkbox" checked={def.key === 'inBoard' ? isModularInBoard(node) : value === true} onChange={(e) => set(e.target.checked)} />;
+      input = <input type="checkbox" checked={def.key === 'inBoard' ? inBoardChecked(node) : value === true} onChange={(e) => set(e.target.checked)} />;
       break;
     case 'number':
       input = (

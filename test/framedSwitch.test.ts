@@ -1,0 +1,45 @@
+/**
+ * Interrupteur dans un cadre (tableau 2.23 E/F et J) : case « Dans le tableau » qui montre la propriété, repère
+ * dessiné au-dessus de la partie supérieure (types de commande domotique).
+ */
+import { describe, expect, it } from 'vitest';
+import { inBoardChecked } from '../src/board/model';
+import { createNode } from '../src/model/tree';
+import type { ElNode } from '../src/model/types';
+import { layoutUnifilar, type LabelFn } from '../src/unifilar/layout';
+import { symbolSize, symbolTop } from '../src/unifilar/symbols';
+
+describe('case « Dans le tableau »', () => {
+  it('interrupteur et prise : la propriété ; éléments sur rail : la valeur par défaut selon le type', () => {
+    expect(inBoardChecked(createNode('switch', { inBoard: true }))).toBe(true);
+    expect(inBoardChecked(createNode('switch', {}))).toBe(false);
+    expect(inBoardChecked(createNode('socket', { inBoard: true }))).toBe(true);
+    const relay = createNode('relay', {});
+    delete relay.props.inBoard;
+    expect(inBoardChecked(relay)).toBe(true);
+    expect(inBoardChecked(createNode('relay', { inBoard: false }))).toBe(false);
+    expect(inBoardChecked(createNode('domotic', { inBoard: true }))).toBe(true);
+  });
+});
+
+describe('repère d’une unité de commande domotique', () => {
+  const L: LabelFn = { ref: (id) => (id === sw.id ? 'O1' : undefined), protection: () => [], cable: () => 'XVB 3G1,5', title: (n) => n.kind };
+  const sw: ElNode = createNode('switch', { ctlPush: true, ctlWireless: true, ctlTimer: true, inBoard: true });
+
+  it('au-dessus du cadre, pas sur les types de commande', () => {
+    sw.children = [createNode('light')];
+    const cable = createNode('cable');
+    cable.children = [sw];
+    const prot = createNode('protection', { device: 'mcb', ratedCurrent: 16 });
+    prot.children = [cable];
+    const board = createNode('board');
+    board.children = [prot];
+    const { prims } = layoutUnifilar([board], L);
+    const sym = prims.find((p) => p.t === 'sym' && p.node.id === sw.id);
+    const label = prims.find((p) => p.t === 'text' && p.nodeId === sw.id && p.text === 'O1');
+    if (sym?.t !== 'sym' || label?.t !== 'text') throw new Error('symbole ou repère absent');
+    const frameTop = sym.y - symbolTop(sw, 'h');
+    expect(symbolTop(sw, 'h')).toBeGreaterThan(symbolSize(sw, 'h').h / 2);
+    expect(label.y).toBeLessThanOrEqual(frameTop - 3);
+  });
+});

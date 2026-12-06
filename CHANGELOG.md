@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Interrupteur dans le tableau, unité de commande domotique (2026-12-06)
+
+- La case « Dans le tableau » d'un interrupteur ou d'une prise montre enfin la valeur choisie (elle restait
+  décochée alors que le double trait était dessiné, et ne pouvait plus être décochée).
+- Unité de commande domotique (RGIE tableau 2.23 J) : le repère est dessiné au-dessus du cadre au lieu de
+  recouvrir les types de commande.
+
 ### Unifilaire : glisser-déposer, couper, copier, coller (2026-12-06)
 
 - Glisser un élément (souris ou stylet) le déplace avec tout ce qu'il alimente : au milieu d'un élément, dessous ;

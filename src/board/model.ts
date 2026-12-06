@@ -59,6 +59,14 @@ export function isModularInBoard(n: ElNode): boolean {
 }
 
 /**
+ * Case « Dans le tableau » telle qu'affichée : pour les éléments montés sur rail, la valeur réellement utilisée
+ * (`isModularInBoard`) ; pour les autres (interrupteur, prise : cadre à double trait du tableau 2.23 E/F), la propriété.
+ */
+export function inBoardChecked(n: ElNode): boolean {
+  return BOARD_EXTRA_KINDS.has(n.kind) ? isModularInBoard(n) : n.props.inBoard === true;
+}
+
+/**
  * Éléments de l'unifilaire de ce tableau qui pourraient être sur le rail mais n'y sont pas comptés
  * (case « Dans le tableau » décochée) : candidats pour un appareil vu sur la photo et absent du projet.
  * Les tableaux divisionnaires (autres enveloppes) ne sont pas parcourus.

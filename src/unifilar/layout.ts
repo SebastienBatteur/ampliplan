@@ -12,7 +12,7 @@
  * Fonction pure : (arbre) → primitives positionnées + position de chaque nœud.
  */
 import type { ElNode } from '../model/types';
-import { symbolSize } from './symbols';
+import { symbolSize, symbolTop } from './symbols';
 
 export type Prim =
   | {
@@ -298,14 +298,16 @@ export function layoutUnifilar(
     const prims: Prim[] = [];
     const ref = (L.ref(node.id) ?? '') + (L.flag?.(node) ?? '') || undefined;
     let { w: SW } = symbolSize(node, 'h');
-    const cy = 16; // y de l'axe dans la ligne
+    // y de l'axe dans la ligne, abaissé quand le symbole dépasse vers le haut (cadre domotique) : le repère au-dessus
+    const top = symbolTop(node, 'h');
+    const cy = 16 + Math.max(0, top - symbolSize(node, 'h').h / 2);
     if (node.kind === 'cable') SW = Math.max(44, textWidth(L.cable(node), 9) + 8);
     const loc = node.location ? wrap(node.location, 18, 2) : [];
     const ownW = Math.max(SW, ...loc.map((s) => textWidth(s, 9)));
     prims.push({ t: 'sym', node, x: 0, y: cy, orient: 'h' });
     if (node.kind === 'cable') prims.push({ t: 'text', x: SW / 2, y: cy - 6, text: L.cable(node), size: 9, anchor: 'middle', muted: true, nodeId: node.id });
     else if (ref)
-      prims.push({ t: 'text', x: SW / 2, y: cy - symbolSize(node, 'h').h / 2 - 3, text: ref, size: 9, anchor: 'middle', bold: true, nodeId: node.id });
+      prims.push({ t: 'text', x: SW / 2, y: cy - top - 3, text: ref, size: 9, anchor: 'middle', bold: true, nodeId: node.id });
     loc.forEach((s, i) =>
       prims.push({ t: 'text', x: SW / 2, y: cy + symbolSize(node, 'h').h / 2 + 11 + i * 10, text: s, size: 9, anchor: 'middle', muted: true, nodeId: node.id }),
     );
