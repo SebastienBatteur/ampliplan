@@ -129,6 +129,8 @@ export const useStore = create<State>((set, get) => {
     set({ project: next, past: [...past.slice(-HISTORY + 1), project], future: [], dirty: true });
   };
   const lang = detectLang();
+  // Langue de la page dès le premier affichage (lecteurs d'écran), pas seulement après un changement de langue
+  if (typeof document !== 'undefined') document.documentElement.lang = lang;
 
   return {
     project: emptyProject(),
