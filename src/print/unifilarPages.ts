@@ -121,10 +121,14 @@ function slice(prims: Prim[], from: number, to: number, last: boolean, lo: numbe
   const out: Prim[] = [];
   for (const p of prims) {
     const b = primBox(p);
-    if (crossable(p)) {
+    if (p.t === 'bus' || (p.t === 'line' && p.join === true)) {
       if (b.x1 < from || b.x0 > to) continue;
-      if (p.t === 'bus') out.push({ ...p, x1: Math.max(lo, Math.min(p.x1, p.x2)), x2: Math.min(hi, Math.max(p.x1, p.x2)) });
-      else if (p.t === 'line') out.push({ ...p, x1: Math.max(lo, Math.min(p.x1, p.x2)), x2: Math.min(hi, Math.max(p.x1, p.x2)) });
+      // Une barre qui continue sur la page voisine va jusqu'au bord ; sinon elle s'arrête où elle s'arrête (pas de
+      // morceau de la page voisine qui commencerait dans le vide)
+      const x1 = Math.min(p.x1, p.x2) < from ? lo : Math.min(p.x1, p.x2);
+      const x2 = Math.max(p.x1, p.x2) > to ? hi : Math.max(p.x1, p.x2);
+      if (p.t === 'bus') out.push({ ...p, x1, x2 });
+      else if (p.t === 'line') out.push({ ...p, x1, x2 });
       continue;
     }
     const c = (b.x0 + b.x1) / 2;

@@ -89,6 +89,16 @@ describe('Dossier imprimé : unifilaire sur plusieurs pages', () => {
           expect(b.y1).toBeLessThan(pg.vb.y + pg.vb.h);
         }
 
+      // Une barre commence sur sa page ou au bord (suite de la page voisine), jamais dans le vide
+      for (const pg of pages)
+        for (const q of pg.prims)
+          if (q.t === 'bus' || (q.t === 'line' && q.join)) {
+            const x0 = Math.min(q.x1, q.x2);
+            const x1 = Math.max(q.x1, q.x2);
+            expect(x0 >= pg.from || x0 === pg.vb.x).toBe(true);
+            expect(x1 <= pg.to || x1 === pg.vb.x + pg.vb.w).toBe(true);
+          }
+
       // Pas de page presque vide : les circuits sont répartis
       const perPage = pages.map((pg) => circuits.filter((c) => pageOf.get(c.id) === pages.indexOf(pg)).length);
       expect(Math.min(...perPage)).toBeGreaterThanOrEqual(Math.floor(n / pages.length) - 2);
