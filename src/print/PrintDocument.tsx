@@ -562,19 +562,28 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
   if (sec.bom) {
     const lines = billOfMaterials(project, numbering, ctx.lang, t, getRulePack(project.meta.ruleset).equivalents);
-    // Même nombre de lignes qu'en paysage : la page portrait est plus haute mais plus étroite (lignes sur deux lignes)
-    const perPage = format === 'A3' ? 26 : 16;
-    for (let i = 0; i < Math.max(1, Math.ceil(lines.length / perPage)); i++)
+    // Lignes par page selon leur hauteur estimée dans les colonnes portrait (désignation et repères sur plusieurs
+    // lignes, longueur sous la quantité d'un câble), titre de catégorie compris : pas de page presque vide à la fin.
+    const cell = (s: string, c: number) => textLines(s, BOM_COLS[c] * (pw - 4));
+    const heights = lines.map((l, i) => {
+      const len = l.cat === 'cable' ? [l.length ? (l.estimated ? '≈ ' : '') + Math.round(l.length * 10) / 10 + ' m' : '', l.missingLength ? '+ ' + t('bom.noLength', { n: l.missingLength }) : ''].join(' ').trim() : '';
+      const row = Math.max(1 + (len ? cell(len, 0) : 0), cell(l.desc, 1), cell(l.std, 2), cell(l.reference, 3), cell(l.refs.join(' '), 4));
+      return row + (i === 0 || lines[i - 1].cat !== l.cat ? BOM_CAT_LINES : 0);
+    });
+    // Titre de catégorie répété en haut d'une page qui commence au milieu d'une catégorie
+    const starts = paginate(heights, ph - BOM_HEAD_H - BOM_CAT_LINES * TABLE_LINE_H);
+    starts.forEach((from, i) =>
       pages.push({
         kind: t('print.bom'),
         portrait: true,
         body: (
           <div>
-            <BomTable lines={lines.slice(i * perPage, (i + 1) * perPage)} compact />
+            <BomTable lines={lines.slice(from, starts[i + 1] ?? lines.length)} compact cols={BOM_COLS} />
             {i === 0 && <p className="legend-note">{t('bom.help', { country: getRulePack(project.meta.ruleset).country })}</p>}
           </div>
         ),
-      });
+      }),
+    );
   }
 
   if (sec.checks) {
@@ -763,6 +772,12 @@ const SUMMARY_GAP_H = 12;
 /** Liste des travaux de la synthèse : largeur des colonnes (repère, travail, règle, date). */
 const CORRECTION_COLS = [0.08, 0.62, 0.16, 0.14];
 const CIRCUIT_HEAD_H = 16;
+/** Liste du matériel : largeur des colonnes (quantité, désignation, norme, référence, repères). */
+const BOM_COLS = [0.09, 0.3, 0.2, 0.15, 0.26];
+/** Liste du matériel : en-tête du tableau (deux lignes), note et légende des « ? » sous le tableau (mm). */
+const BOM_HEAD_H = 26;
+/** Titre de catégorie de la liste du matériel (marge haute comprise), en lignes de texte. */
+const BOM_CAT_LINES = 1.8;
 
 /** Début de chaque page pour des lignes de tableau de `lines` lignes de texte, dans une hauteur de `height` mm. */
 export function paginate(lines: number[], height: number): number[] {
