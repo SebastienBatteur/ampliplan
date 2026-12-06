@@ -4,7 +4,7 @@
  * Sources :
  *  - RGIE Livre 1 (installations à basse et très basse tension) : arrêté royal du 8 septembre 2019,
  *    en vigueur depuis le 1er juin 2020 (texte officiel : Moniteur belge, SPF Économie) ; modifications
- *    en vigueur le 1er juin 2023.
+ *    en vigueur le 1er juin 2023. Texte de référence des règles : version 07 (src/regulations/be/source.ts).
  *  - Ancien RGIE : arrêté royal du 10 mars 1981 (installations domestiques), remplacé le 1er juin 2020.
  *  - Installations antérieures au 1er octobre 1981 : « parties anciennes », régime propre aux installations existantes.
  *
@@ -15,8 +15,10 @@
  */
 import type { Edition, RuleMeta } from '../types';
 import { DATES } from '../../regulations/be/values';
+import { RGIE_L1_V07 } from '../../regulations/be/source';
 
-const LIVRE1 = 'RGIE Livre 1 — AR du 8 septembre 2019 (SPF Économie)';
+// Source de chaque règle : le texte de référence du registre (version 07), pas l'arrêté de 2019 qui l'a introduit
+const LIVRE1 = `RGIE Livre 1, version ${RGIE_L1_V07.version} — ${RGIE_L1_V07.legal}`;
 
 export const BE_EDITIONS: Edition[] = [
   {
@@ -88,7 +90,8 @@ export const BE_RULES: Record<string, RuleMeta> = Object.fromEntries(
     r('R-BONDING', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
     r('R-BONDING-SUPP', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
     r('R-RCD-TEST', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
-    r('R-RCD-TRIP', { kind: 'nonCompliance', hazard: 'high', ...PHY }),
+    // Valeurs des normes de produit, non retrouvées dans le RGIE (registre BE-RCD-TRIP-TIME) : avertissement
+    r('R-RCD-TRIP', { kind: 'warning', hazard: 'high', ...PHY }),
     r('R-MEAS-MISSING', { kind: 'manualCheck', hazard: 'none', ...PHY }),
     // Protections. Valeur non renseignée : le schéma est incomplet (documentaire) ; les règles physiques qui en
     // dépendent signalent, elles, une vérification nécessaire (R-RCD-MAIN, R-RCD30, R-CABLE-PROT en relevé).
