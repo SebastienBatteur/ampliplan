@@ -7,7 +7,7 @@ import type { ElNode, PropValue } from '../model/types';
 import { FindingItem } from './CheckPanel';
 import { getRulePack, isSurveyPart } from '../rules';
 import { ancestors } from '../model/tree';
-import { confirmHistoric, historicProps } from '../assist/apply';
+import { confirmHistoric, confirmNodeValues, historicProps, unconfirmedProps } from '../assist/apply';
 import { isModularInBoard } from '../board/model';
 import { PV_STUDY_URL } from '../brand';
 import { MARK } from '../assist/marks';
@@ -252,6 +252,8 @@ export function PropsPanel() {
   // Valeurs reprises d'un ancien enregistrement (relevé) : à confirmer sur place, par l'utilisateur seulement (ADR-0010)
   const historic = historicProps(project, node.id);
   const showHistoric = historic.length > 0 && isSurveyPart(project, [...ancestors(project.roots, node.id), node]);
+  // Valeurs d'une photo, d'un document ou d'un import (« ? ») : confirmées d'un clic après vérification sur place
+  const pending = unconfirmedProps(project, node.id);
 
   return (
     <div className="props">
@@ -289,6 +291,14 @@ export function PropsPanel() {
         <p className="hint props-historic">
           {t('props.historic', { props: historic.map((k) => t('prop.' + k)).join(', ') })}{' '}
           <button type="button" onClick={() => applyProject((p) => confirmHistoric(p, node.id))}>
+            {t('props.historic.confirm')}
+          </button>
+        </p>
+      )}
+      {pending.length > 0 && (
+        <p className="hint props-historic props-unconfirmed">
+          {t('props.unconfirmed', { props: pending.map((k) => t('prop.' + k)).join(', ') })}{' '}
+          <button type="button" onClick={() => applyProject((p) => confirmNodeValues(p, node.id))}>
             {t('props.historic.confirm')}
           </button>
         </p>

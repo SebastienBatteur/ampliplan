@@ -311,6 +311,25 @@ export function confirmValue(project: Project, nodeId: string, prop: string, now
   return { ...project, evidence: { ...e0, provenance, history: [...e0.history, { at: now, actor: 'user', action: 'edit', refs: { nodeId, prop }, note: 'confirmé' }] } };
 }
 
+/** Propriétés d'un élément issues d'une photo, d'un document, d'une déduction ou d'un import, pas encore confirmées. */
+export function unconfirmedProps(project: Project, nodeId: string): string[] {
+  return [...new Set(unconfirmed(project).filter((p) => p.nodeId === nodeId && !p.prop.startsWith('@')).map((p) => p.prop))];
+}
+
+/**
+ * L'utilisateur confirme, après vérification sur place, toutes les valeurs non confirmées d'un élément (photo,
+ * document, import) : leur origine devient « confirmée » (l'ancienne reste lisible), une entrée d'historique par valeur.
+ */
+export function confirmNodeValues(project: Project, nodeId: string, now = new Date().toISOString()): Project {
+  const props = unconfirmedProps(project, nodeId);
+  if (!props.length) return project;
+  const e0 = ev(project);
+  const by = confirmer(project);
+  const provenance = e0.provenance.map((p) => (p.nodeId === nodeId && props.includes(p.prop) && UNCONFIRMED_BASES.has(p.basis) ? confirmedEntry(p, now, by) : p));
+  const history: HistoryEntry[] = [...e0.history, ...props.map((prop): HistoryEntry => ({ at: now, actor: 'user', action: 'edit', refs: { nodeId, prop }, note: 'confirmé' }))];
+  return { ...project, evidence: { ...e0, provenance, history } };
+}
+
 /** Propriétés d'un élément reprises d'un ancien enregistrement et pas encore confirmées (`evidence.historic`). */
 export function historicProps(project: Project, nodeId: string): string[] {
   return (project.evidence?.historic ?? []).filter((p) => p.nodeId === nodeId).map((p) => p.prop);

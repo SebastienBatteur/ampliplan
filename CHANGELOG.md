@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Valeurs « ? » : bouton « Vérifié sur place » (2026-12-06)
+
+- Un élément dont des valeurs viennent d'une photo, d'un document ou d'un import (marque « ? ») montre dans ses
+  propriétés la liste de ces valeurs et un bouton « Vérifié sur place » : un clic les confirme toutes (origine gardée,
+  date et installateur dans l'historique), en une étape d'annulation. Une valeur juste n'avait jusqu'ici aucun moyen
+  d'être confirmée.
+
 ### Transformateur : sortie en courant continu (2026-12-06)
 
 - Nouvelle case « Sortie en courant continu (alimentation AC → DC) » sur le transformateur, pour une alimentation à

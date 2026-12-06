@@ -698,6 +698,7 @@ export const fr = {
   'advice.R-HISTORIC': 'Vérifiez ces valeurs sur place, puis confirmez-les dans les propriétés de chaque élément (ou corrigez-les). Une non-conformité constatée sur ces valeurs reste signalée ; l’absence de constat n’est pas une preuve de conformité.',
   'props.historic': 'Valeurs reprises d’un enregistrement antérieur, à confirmer sur place : {props}.',
   'props.historic.confirm': 'Vérifié sur place',
+  'props.unconfirmed': 'Valeurs reprises d’une photo, d’un document ou d’un import (« ? »), à confirmer sur place : {props}.',
   'file.evidenceUnreadable': 'Le dossier de l’assistant de ce fichier est illisible par cette version : il est conservé tel quel, mais pas utilisé.',
   'app.needsNetwork': 'Nécessite une connexion Internet (service en ligne). Hors ligne, le reste de Voltaplan fonctionne normalement ; un modèle d’IA local (sur cet ordinateur) reste utilisable.',
   'save.needsAuth': 'Connexion à {where} à refaire (session expirée). Votre version est gardée dans ce navigateur : cliquez sur « Enregistrer » pour vous reconnecter et l’envoyer.',

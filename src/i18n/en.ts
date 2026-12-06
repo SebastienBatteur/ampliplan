@@ -699,6 +699,7 @@ export const en: Partial<Dict> = {
   'advice.R-HISTORIC': 'Check these values on site, then confirm them in each element’s properties (or correct them). A non-compliance found on these values is still reported; the absence of a finding is not proof of compliance.',
   'props.historic': 'Values carried over from an earlier save, to confirm on site: {props}.',
   'props.historic.confirm': 'Checked on site',
+  'props.unconfirmed': 'Values taken from a photo, a document or an import (“?”), to confirm on site: {props}.',
   'file.evidenceUnreadable': 'This file’s assistant data cannot be read by this version: it is kept as is, but not used.',
   'app.needsNetwork': 'Requires an Internet connection (online service). Offline, the rest of Voltaplan works normally; a local AI model (on this computer) remains usable.',
   'save.needsAuth': 'Reconnect to {where} (session expired). Your version is kept in this browser: click “Save” to reconnect and upload it.',

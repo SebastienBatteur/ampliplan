@@ -699,6 +699,7 @@ export const nl: Partial<Dict> = {
   'advice.R-HISTORIC': 'Controleer deze waarden ter plaatse en bevestig ze daarna in de eigenschappen van elk element (of verbeter ze). Een vastgestelde non-conformiteit op deze waarden blijft gemeld; het ontbreken van een vaststelling is geen bewijs van conformiteit.',
   'props.historic': 'Waarden overgenomen uit een eerdere opslag, ter plaatse te bevestigen: {props}.',
   'props.historic.confirm': 'Ter plaatse gecontroleerd',
+  'props.unconfirmed': 'Waarden overgenomen uit een foto, een document of een import (« ? »), ter plaatse te bevestigen: {props}.',
   'file.evidenceUnreadable': 'Het assistentdossier van dit bestand is onleesbaar voor deze versie: het blijft bewaard, maar wordt niet gebruikt.',
   'app.needsNetwork': 'Vereist een internetverbinding (onlinedienst). Offline werkt de rest van Voltaplan normaal; een lokaal AI-model (op deze computer) blijft bruikbaar.',
   'save.needsAuth': 'Opnieuw verbinden met {where} (sessie verlopen). Uw versie blijft in deze browser bewaard: klik op « Opslaan » om opnieuw te verbinden en ze te verzenden.',

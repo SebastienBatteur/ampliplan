@@ -752,6 +752,7 @@ export const de: Partial<Dict> = {
   "advice.R-HISTORIC": "Prüfen Sie diese Werte vor Ort und bestätigen Sie sie dann in den Eigenschaften jedes Elements (oder korrigieren Sie sie). Eine auf diesen Werten festgestellte Nichtkonformität bleibt gemeldet; das Fehlen einer Feststellung ist kein Nachweis der Konformität.",
   "props.historic": "Aus einer früheren Speicherung übernommene Werte, vor Ort zu bestätigen: {props}.",
   "props.historic.confirm": "Vor Ort geprüft",
+  "props.unconfirmed": "Aus einem Foto, einem Dokument oder einem Import übernommene Werte („?“), vor Ort zu bestätigen: {props}.",
   "file.evidenceUnreadable": "Die Assistentenunterlagen dieser Datei sind für diese Version nicht lesbar: Sie bleiben unverändert erhalten, werden aber nicht verwendet.",
   "app.needsNetwork": "Erfordert eine Internetverbindung (Online-Dienst). Offline funktioniert der Rest von Voltaplan normal; ein lokales KI-Modell (auf diesem Computer) bleibt nutzbar.",
   "save.needsAuth": "Anmeldung bei {where} erneut erforderlich (Sitzung abgelaufen). Ihre Version ist in diesem Browser gespeichert: Klicken Sie auf „Speichern“, um sich erneut anzumelden und sie zu senden.",
