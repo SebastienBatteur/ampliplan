@@ -13,6 +13,7 @@
  *
  * Chute de tension, méthode conservative (toujours calculée)
  *    ΔU = b · Σ(ρ·L/S) · I, avec I = calibre de la protection (cas le plus défavorable, cos φ = 1),
+ *    L = longueur jusqu'au point le plus éloigné si elle est estimée d'après le plan (`calcLength`),
  *    b = 2 en monophasé (230 V phase-neutre, ou entre deux phases d'un réseau 3 × 230 V), b = √3 en
  *    triphasé ; ΔU % = 100 · ΔU / U. Trajet retenu : celui qui a la plus grande somme ρ·L/S.
  *
@@ -115,6 +116,16 @@ export interface CircuitCalc {
 function num(v: unknown): number | undefined {
   const x = typeof v === 'number' ? v : parseFloat(String(v ?? ''));
   return Number.isFinite(x) && x > 0 ? x : undefined;
+}
+
+/**
+ * Longueur d'un câble pour les calculs (chute de tension, court-circuit en bout) : le trajet jusqu'au point le plus
+ * éloigné quand la longueur est estimée d'après le plan (`farthestLength`, src/calc/cableLength.ts), sinon la longueur
+ * saisie (tout le câble : prudent).
+ */
+export function calcLength(cable: ElNode): number | undefined {
+  const far = cable.props.lengthEstimated === true ? num(cable.props.farthestLength) : undefined;
+  return far ?? num(cable.props.length);
 }
 
 /** Résistivité d'un câble selon sa matière ; `assumed` vrai si la matière n'est pas renseignée. */
@@ -226,7 +237,7 @@ function detailedDrop(
   const worst = (n: ElNode): number => {
     let here = 0;
     if (n.kind === 'cable') {
-      const L = num(n.props.length) ?? 0;
+      const L = calcLength(n) ?? 0;
       const S = num(n.props.section) ?? Infinity;
       const { ia, ir } = down(n);
       here = b * L * ((cableRho(n).rho / S) * ia + LAMBDA * ir);
@@ -255,7 +266,7 @@ function upstream(circuit: ElNode, project: Project, assumptions: Set<CalcAssump
   chain.forEach((n, i) => {
     if (n.kind !== 'cable' || i < start) return;
     cables++;
-    const L = num(n.props.length);
+    const L = calcLength(n);
     const S = num(n.props.section);
     const { rho, assumed } = cableRho(n);
     if (assumed) assumptions.add('copperAssumed');
@@ -315,7 +326,7 @@ export function calcCircuit(circuit: ElNode, project: Project): CircuitCalc {
     let rl = 0;
     let len = 0;
     for (const c of p) {
-      const L = num(c.props.length) ?? 0;
+      const L = calcLength(c) ?? 0;
       const S = num(c.props.section);
       if (!S) return finish();
       const { rho } = cableRho(c);

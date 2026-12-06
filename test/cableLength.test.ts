@@ -3,6 +3,8 @@ import { autoWires, estimateCableLengths } from '../src/calc/cableLength';
 import { createNode, walk, emptyPage, emptyProject, findNode } from '../src/model/tree';
 import type { ElNode, Project } from '../src/model/types';
 import { syncProject } from '../src/model/sync';
+import { calcCircuit } from '../src/calc/electrical';
+import { useStore } from '../src/store';
 
 /** Tableau posé en (0,0) ; circuit A : prise en (3000,0), interrupteur en (3000,2000) → point lumineux en (5000,2000). */
 function sample(length?: number, estimated?: boolean): { p: Project; cable: ElNode } {
@@ -26,10 +28,62 @@ describe('longueur des câbles estimée d’après le plan', () => {
     const { p, cable } = sample();
     const r = estimateCableLengths(p);
     expect(r.estimated).toBe(1);
-    // Horizontal : 3 + 2 + 2 m ; vertical : tableau 1,5 + prise basse 2 × 0,25 + interrupteur à hauteur de main 2 × 1,5
-    // (plafond 2,60 m, interrupteur 1,10 m) + point lumineux au plafond 0,3 ; × 1,1
-    const expected = Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 3000 + 300) * 1.1) / 1000);
+    // Horizontal : 3 + 2 + 2 m ; vertical : tableau 1,5 + prise basse 2 × 0,25 + interrupteur à hauteur de main 2 × 1,3
+    // (plafond 2,40 m supposé, interrupteur 1,10 m) + point lumineux au plafond 0,3 ; × 1,1
+    const expected = Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 2600 + 300) * 1.1) / 1000);
     expect(findNode(r.project.roots, cable.id)!.props).toMatchObject({ length: expected, lengthEstimated: true });
+  });
+
+  it('trajet jusqu’au point le plus éloigné : pour la chute de tension, sans le retour de l’interrupteur sur la ligne', () => {
+    const { p, cable } = sample();
+    const props = findNode(estimateCableLengths(p).project.roots, cable.id)!.props;
+    // Tableau 1,5 → prise 3 + 0,25 (descente) ; remontée 0,25 ; → interrupteur 2 + 1,3 ; remontée commutée 1,3 ;
+    // → point lumineux 2 + 0,15 = 11,75 m ; × 1,1 → 13 m (tout le câble : 14 m)
+    expect(props).toMatchObject({ length: 14, farthestLength: Math.ceil((11750 * 1.1) / 1000) });
+  });
+
+  it('hauteur sous plafond de la pièce où le point est posé (2,40 m supposés sinon)', () => {
+    const { p, cable } = sample();
+    const room = { id: 'r', name: 'Séjour', polygon: [{ x: -100, y: -100 }, { x: 6000, y: -100 }, { x: 6000, y: 3000 }, { x: -100, y: 3000 }], ceilingHeight: 3000 };
+    const q = { ...p, plan: { ...p.plan, pages: [{ ...p.plan.pages[0], rooms: [room] }] } };
+    // Interrupteur : 2 × (3,00 − 1,10) = 3,8 m au lieu de 2,6
+    expect(findNode(estimateCableLengths(q).project.roots, cable.id)!.props.length).toBe(Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 3800 + 300) * 1.1) / 1000));
+  });
+
+  it('points d’un même départ du plus proche au suivant, pas dans l’ordre du schéma', () => {
+    const p = emptyProject();
+    const board = p.roots[0].children[0].children[0].children[0];
+    const far = createNode('socket');
+    const near = createNode('socket');
+    const cable = createNode('cable');
+    cable.children = [far, near]; // ordre du schéma : la plus loin d'abord
+    const mcb = createNode('protection', { device: 'mcb' });
+    mcb.children = [cable];
+    board.children.push(mcb);
+    const at = [
+      { id: board.id, pos: { x: 0, y: 0 } },
+      { id: far.id, pos: { x: 10000, y: 0 } },
+      { id: near.id, pos: { x: 2000, y: 0 } },
+    ];
+    const page = { ...emptyPage('Rez'), symbols: at.map((x) => ({ nodeId: x.id, pos: x.pos, rotation: 0 })) };
+    const r = estimateCableLengths({ ...p, plan: { ...p.plan, pages: [page] } });
+    // Tableau → prise proche (2 m) → prise loin (8 m), et non 10 + 8 m ; descentes 2 × 0,5 m
+    expect(findNode(r.project.roots, cable.id)!.props.length).toBe(Math.ceil(((1500 + 2000 + 500 + 8000 + 500) * 1.1) / 1000));
+  });
+
+  it('calcul : trajet le plus éloigné pour une longueur estimée, longueur saisie sinon', () => {
+    const mk = (props: Record<string, number | boolean>) => {
+      const cable = createNode('cable', { section: 2.5, ...props });
+      cable.children = [createNode('socket')];
+      const mcb = createNode('protection', { device: 'mcb', ratedCurrent: 16, curve: 'C' });
+      mcb.children = [cable];
+      const p = emptyProject();
+      p.roots[0].children[0].children[0].children[0].children.push(mcb);
+      return calcCircuit(mcb, p).length;
+    };
+    expect(mk({ length: 40, lengthEstimated: true, farthestLength: 20 })).toBe(20);
+    expect(mk({ length: 40, farthestLength: 20 })).toBe(40);
+    expect(mk({ length: 40, lengthEstimated: true })).toBe(40);
   });
 
   it('circuit dans le groupe « 30 mA » (sans place sur le plan) : le trajet part du tableau posé', () => {
@@ -40,7 +94,7 @@ describe('longueur des câbles estimée d’après le plan', () => {
     group.children.push(mcb);
     const r = estimateCableLengths(p);
     expect(r.noBoard).toBe(0);
-    expect(findNode(r.project.roots, cable.id)!.props.length).toBe(Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 3000 + 300) * 1.1) / 1000));
+    expect(findNode(r.project.roots, cable.id)!.props.length).toBe(Math.ceil(((3000 + 2000 + 2000 + 1500 + 500 + 2600 + 300) * 1.1) / 1000));
   });
 
   it('tableau rangé dans la colonne « à placer », hors des murs : pas un départ, signalé', () => {
@@ -60,7 +114,7 @@ describe('longueur des câbles estimée d’après le plan', () => {
     const pages = [{ ...p.plan.pages[0], wires: [{ a: light.id, b: sw.id, pts: [{ x: 4000, y: 4000 }] }] }];
     const r = estimateCableLengths({ ...p, plan: { ...p.plan, pages } });
     expect(r.traced).toBe(1);
-    const expected = Math.ceil(((3000 + 2000 + 2 * Math.hypot(1000, 2000) + 1500 + 500 + 3000 + 300) * 1.1) / 1000);
+    const expected = Math.ceil(((3000 + 2000 + 2 * Math.hypot(1000, 2000) + 1500 + 500 + 2600 + 300) * 1.1) / 1000);
     expect(findNode(r.project.roots, cable.id)!.props.length).toBe(expected);
   });
 
@@ -88,6 +142,13 @@ describe('longueur des câbles estimée d’après le plan', () => {
     const r = estimateCableLengths(est.p);
     expect(r.estimated).toBe(1);
     expect(findNode(r.project.roots, est.cable.id)!.props.length).not.toBe(42);
+    // Longueur saisie ensuite à la main : plus une estimation, le trajet estimé est oublié
+    useStore.getState().loadProject(r.project, 'x.json');
+    useStore.getState().setProps(est.cable.id, { length: 30 });
+    const after = findNode(useStore.getState().project.roots, est.cable.id)!.props;
+    expect(after).toMatchObject({ length: 30 });
+    expect(after.lengthEstimated).toBeUndefined();
+    expect(after.farthestLength).toBeUndefined();
   });
 
   it('points pas encore posés : pas d’estimation, signalé', () => {

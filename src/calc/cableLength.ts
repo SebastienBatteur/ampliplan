@@ -6,6 +6,14 @@
  * Les tracés de câbles dessinés entre deux points (`page.wires`, repris de Condui) sont suivis à la place du trajet à
  * angles droits ; le départ du tableau, rarement tracé, reste estimé.
  *
+ * Trajet : chaque point est relié au point qui le précède dans le schéma (sa commande, l'élément dont il dépend) ; les
+ * points d'un même départ sont enchaînés du plus proche au suivant le plus proche (pas dans l'ordre du schéma, qui peut
+ * faire des allers-retours). Hauteurs de pose comptées avec la hauteur sous plafond de la pièce du point (2,40 m
+ * supposés si elle n'est pas indiquée).
+ *
+ * Deux longueurs : `length`, tout le câble du circuit (liste du matériel), et `farthestLength`, le trajet du tableau
+ * jusqu'au point le plus éloigné (chute de tension et court-circuit en bout de circuit, src/calc/electrical.ts).
+ *
  * La longueur obtenue est marquée « estimée » (`lengthEstimated`) : une longueur saisie à la main n'est jamais
  * remplacée, et la saisie d'une longueur enlève la marque. Le RGIE n'exige pas la longueur des canalisations sur le
  * schéma d'une installation domestique (3.1.2.2 a) ; elle sert au calcul de la chute de tension et à la liste du
@@ -13,21 +21,19 @@
  */
 import { ancestors, circuitContent, isCircuit, walk } from '../model/tree';
 import type { ElNode, PlanPage, Project, Pt } from '../model/types';
-
-/** Hauteur sous plafond (mm). */
-const CEILING = 2600;
+import { DEFAULT_CEILING_MM, roomAt } from '../plan/bathVolumes';
 
 /**
  * Montée et descente (mm) jusqu'au point, aller et retour, selon sa hauteur de pose courante : un interrupteur à
  * hauteur de main (1,10 m) est alimenté par le plafond, un interrupteur à tirette est en haut près du plafond, une
  * prise basse (0,25 m) est reliée par le bas, un point lumineux au plafond n'ajoute que son raccordement.
  */
-function vertical(n: ElNode): number {
-  const fromCeiling = (h: number) => 2 * Math.max(0, CEILING - h);
+function vertical(n: ElNode, ceiling = DEFAULT_CEILING_MM): number {
+  const fromCeiling = (h: number) => 2 * Math.max(0, ceiling - h);
   const fromFloor = (h: number) => 2 * h;
   switch (n.kind) {
     case 'switch':
-      return n.props.switchType === 'pullCord' ? fromCeiling(2300) : fromCeiling(1100);
+      return n.props.switchType === 'pullCord' ? fromCeiling(Math.min(2300, ceiling)) : fromCeiling(1100);
     case 'pushButton':
       return fromCeiling(1100);
     case 'socket':
@@ -36,11 +42,11 @@ function vertical(n: ElNode): number {
       // Applique murale (≈ 1,90 m) ; point au plafond : raccordement dans la boîte
       return n.props.lightType === 'wall' ? fromCeiling(1900) : 300;
     case 'detector':
-      return fromCeiling(2400);
+      return fromCeiling(Math.min(2400, ceiling));
     case 'bell':
       return fromCeiling(2000);
     case 'motor':
-      return fromCeiling(2300); // volet, porte : moteur en haut
+      return fromCeiling(Math.min(2300, ceiling)); // volet, porte : moteur en haut
     case 'appliance':
       return fromFloor(600);
     default:
@@ -48,6 +54,8 @@ function vertical(n: ElNode): number {
   }
 }
 const BOARD_RISE = 1500;
+/** Commandes : le courant des points qu'elles commandent passe par elles (descente et remontée). */
+const COMMANDS = new Set<string>(['switch', 'pushButton', 'detector', 'relay']);
 /** Changement d'étage (hauteur d'étage, montée comprise). */
 const FLOOR = 3000;
 /** Marge de raccordement et de cheminement. */
@@ -180,7 +188,12 @@ export function estimateCableLengths(project: Project): LengthEstimate {
     }
   });
   let traced = 0;
-  const lengths = new Map<string, number>();
+  const lengths = new Map<string, { total: number; farthest?: number }>();
+  // Hauteur sous plafond de la pièce où le point est posé (2,40 m supposés)
+  const ceilingAt = (id: string) => {
+    const w = where.get(id);
+    return (w && roomAt(project.plan.pages[w.page], w.pos)?.ceilingHeight) || DEFAULT_CEILING_MM;
+  };
   let notPlaced = 0;
   let noBoard = 0;
   for (const { cable, board, points: pts } of cableRuns(project, (id) => !!where.get(id) && insideWalls(project.plan.pages[where.get(id)!.page], where.get(id)!.pos))) {
@@ -208,19 +221,60 @@ export function estimateCableLengths(project: Project): LengthEstimate {
       let cur = start ?? where.get(placed[0].id)!;
       if (start) mm += BOARD_RISE;
       else noBoard++;
-      for (const p of placed) {
-        const w = where.get(p.id)!;
-        const g = up(p.id);
-        // Premier point d'un groupe tracé : on y va (angles droits), puis tout le groupe suit son tracé
-        if (!reached.has(g)) {
-          mm += w.page === cur.page ? manhattan(cur.pos, w.pos) : FLOOR * Math.abs(w.page - cur.page) + manhattan(cur.pos, w.pos);
-          mm += tracedOf.get(g) ?? 0;
-          reached.add(g);
+      if (mine.length) {
+        // Tracés repris (Condui) : chaque groupe tracé suit son tracé ; trajet le plus éloigné inconnu (longueur totale)
+        for (const p of placed) {
+          const w = where.get(p.id)!;
+          const g = up(p.id);
+          // Premier point d'un groupe tracé : on y va (angles droits), puis tout le groupe suit son tracé
+          if (!reached.has(g)) {
+            mm += w.page === cur.page ? manhattan(cur.pos, w.pos) : FLOOR * Math.abs(w.page - cur.page) + manhattan(cur.pos, w.pos);
+            mm += tracedOf.get(g) ?? 0;
+            reached.add(g);
+          }
+          mm += vertical(p, ceilingAt(p.id));
+          cur = w;
         }
-        mm += vertical(p);
-        cur = w;
+        lengths.set(cable.id, { total: Math.max(1, Math.ceil((mm * MARGIN) / 1000)) });
+        continue;
       }
-      lengths.set(cable.id, Math.max(1, Math.ceil((mm * MARGIN) / 1000)));
+      // Points posés qui dépendent directement de `list` (un élément non posé laisse passer ses enfants)
+      const placedIn = (list: ElNode[]): ElNode[] =>
+        list.flatMap((c) => (c.kind === 'board' || c.kind === 'protection' || c.kind === 'cable' ? [] : where.has(c.id) ? [c] : placedIn(c.children)));
+      let far = 0;
+      // Enchaîne un groupe de points depuis `from` : du plus proche au suivant le plus proche. `leave` : câble parcouru
+      // depuis le tableau par le courant de ces points (par l'interrupteur pour les points qu'il commande) ; `trunk` :
+      // par l'alimentation permanente (boîte au plafond), d'où partent les groupes suivants. Descente vers chaque
+      // point, remontée pour continuer ; une commande renvoie le courant commuté vers ses points, pas vers la suite.
+      const chain = (from: PlacedAt, leave: number, trunk: number, group: ElNode[]) => {
+        let at = from;
+        const rest = [...group];
+        while (rest.length) {
+          let k = 0;
+          rest.forEach((n, m) => {
+            if (runMm(at, where.get(n.id)!) < runMm(at, where.get(rest[k].id)!)) k = m;
+          });
+          const n = rest.splice(k, 1)[0];
+          const w = where.get(n.id)!;
+          const v = vertical(n, ceilingAt(n.id));
+          const run = runMm(at, w);
+          mm += run + v;
+          const reach = leave + run + v / 2;
+          far = Math.max(far, reach);
+          if (COMMANDS.has(n.kind)) {
+            chain(w, reach + v / 2, trunk + run, placedIn(n.children));
+            leave = trunk = trunk + run;
+          } else {
+            const out = trunk + run + v;
+            chain(w, out, out, placedIn(n.children));
+            leave = trunk = out;
+          }
+          at = w;
+        }
+      };
+      chain(cur, mm, mm, placedIn(cable.children));
+      const m = (x: number) => Math.max(1, Math.ceil((x * MARGIN) / 1000));
+      lengths.set(cable.id, { total: m(mm), farthest: Math.min(m(mm), m(far)) });
     }
   }
   if (!lengths.size) return { project, estimated: 0, notPlaced, noBoard, traced };
@@ -232,7 +286,9 @@ export function estimateCableLengths(project: Project): LengthEstimate {
       const L = lengths.get(n.id);
       if (L === undefined && kids === n.children) return n;
       changed = true;
-      return { ...n, props: L === undefined ? n.props : { ...n.props, length: L, lengthEstimated: true }, children: kids };
+      if (L === undefined) return { ...n, children: kids };
+      const { farthestLength: _old, ...rest } = n.props;
+      return { ...n, props: { ...rest, length: L.total, lengthEstimated: true, ...(L.farthest !== undefined ? { farthestLength: L.farthest } : {}) }, children: kids };
     });
     return changed ? out : list;
   };

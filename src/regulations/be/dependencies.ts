@@ -33,7 +33,7 @@ const RCD = ['device', 'residualCurrent'];
 const CIRCUIT = ['device', 'residualCurrent', 'series'];
 /** Entrées du calcul de chute de tension et de court-circuit (src/calc/electrical.ts). */
 const CALC_CIRCUIT = ['device', 'ratedCurrent', 'curve', 'poles', 'series', 'residualCurrent'];
-const CALC_LOADS = ['length', 'section', 'material', 'power', 'cosPhi', 'count', 'series', 'device'];
+const CALC_LOADS = ['length', 'lengthEstimated', 'farthestLength', 'section', 'material', 'power', 'cosPhi', 'count', 'series', 'device'];
 
 const d = (x: Partial<RuleDependencies>): RuleDependencies => ({ node: [], upstream: [], downstream: [], circuit: [], tree: [], meta: [], measurements: [], hints: [], ...x });
 

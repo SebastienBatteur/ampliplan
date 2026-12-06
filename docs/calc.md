@@ -146,15 +146,24 @@ Les calculs ci-dessus ont besoin de la longueur L de chaque câble. Quand elle n
 `estimateCableLengths` l'estime d'après le plan de position (« ⟳ Mettre à jour » et bouton « Estimer les
 longueurs » de l'onglet Matériel) :
 
-- trajet : du tableau du circuit (s'il est posé sur le plan) aux points du câble, dans l'ordre du schéma, à
-  **angles droits** (|Δx| + |Δy|, le long des murs plutôt qu'à vol d'oiseau) ;
-- montée et descente aller-retour selon la hauteur de pose (plafond à 2,60 m) : interrupteur et bouton-poussoir à
-  1,10 m alimentés par le plafond, interrupteur à tirette à 2,30 m, prise basse à 0,25 m reliée par le bas,
-  applique à 1,90 m, point lumineux au plafond 0,30 m de raccordement ; départ du tableau 1,50 m ; changement
-  d'étage 3 m par page ;
+- trajet : du tableau du circuit (s'il est posé sur le plan) aux points du câble, à **angles droits**
+  (|Δx| + |Δy|, le long des murs plutôt qu'à vol d'oiseau), chaque point relié au **plus proche** des points
+  restants (ordre géographique, pas l'ordre du schéma) ;
+- les points commandés par un interrupteur (bouton-poussoir, détecteur, relais) partent de l'interrupteur, mais la
+  descente vers l'interrupteur n'allonge pas le trajet vers les points suivants du câble ;
+- montée et descente aller-retour selon la hauteur de pose et la **hauteur sous plafond de la pièce** où se trouve
+  le point (`ceilingHeight`, 2,40 m supposés si elle n'est pas indiquée) : interrupteur et bouton-poussoir à 1,10 m
+  alimentés par le plafond, interrupteur à tirette à 2,30 m, prise basse à 0,25 m reliée par le bas, applique à
+  1,90 m, point lumineux au plafond 0,30 m de raccordement ; départ du tableau 1,50 m ; changement d'étage 3 m par
+  page ;
 - tracés de câbles dessinés entre deux points (`plan.pages[].wires`, repris de Condui) : suivis par leurs points de
   passage au lieu du trajet à angles droits ; le départ du tableau, que Condui ne trace pas, reste estimé ;
 - marge de raccordement et de cheminement : + 10 % ; résultat arrondi au mètre supérieur.
+
+Deux longueurs sont gardées : la **longueur totale** de câble (`length`, liste du matériel) et la longueur du tableau
+au **point le plus éloigné** (`farthestLength`). La chute de tension (§ 1 à 4) et la longueur protégée contre les
+courts-circuits (§ 5) utilisent la seconde : le courant ne parcourt pas tout le câble pour atteindre le dernier
+point. Une longueur saisie à la main sert aux deux.
 
 La longueur obtenue est marquée « estimée » (`lengthEstimated`, « ≈ » dans la liste du matériel) ; une longueur
 saisie n'est jamais remplacée, et la saisir enlève la marque. Câble sans point posé : pas d'estimation ; tableau

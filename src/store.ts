@@ -106,7 +106,10 @@ function patchProps(p: Project, id: string, patch: Record<string, PropValue>): P
     updateNode(list, id, (n) => {
       const props = { ...n.props, ...patch };
       // Longueur saisie à la main : ce n'est plus une estimation d'après le plan
-      if ('length' in patch && !('lengthEstimated' in patch)) delete props.lengthEstimated;
+      if ('length' in patch && !('lengthEstimated' in patch)) {
+        delete props.lengthEstimated;
+        delete props.farthestLength;
+      }
       for (const k of Object.keys(props)) if (props[k] === undefined || props[k] === '') delete props[k];
       // Pôles ou calibre d'une protection changés : le câble qui en part suit (conducteurs, section), sauf dans un relevé
       if (n.kind === 'protection' && ('poles' in patch || 'ratedCurrent' in patch || 'device' in patch) && !isSurveyPart(p, [...ancestors(p.roots, id), n]))

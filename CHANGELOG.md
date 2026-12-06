@@ -2,6 +2,18 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Longueurs de câble estimées : trajet le plus éloigné, hauteur de la pièce (2026-12-06)
+
+- La chute de tension et la longueur protégée contre les courts-circuits utilisent la longueur estimée du tableau au
+  point le plus éloigné, plus la longueur totale du câble (gardée pour la liste du matériel). Une longueur saisie à
+  la main prime toujours.
+- Les points d'un même câble sont reliés du plus proche au suivant le plus proche, plus dans l'ordre du schéma ; la
+  descente vers un interrupteur n'allonge plus le trajet vers les points suivants.
+- Montées et descentes selon la hauteur sous plafond de la pièce (2,40 m supposés si elle n'est pas indiquée) au lieu
+  de 2,60 m fixes.
+- Rappel : le RGIE (5.2.5) demande de limiter les chutes de tension « aux valeurs décrites dans les règles de l'art »
+  sans chiffre ; les 3 % / 5 % viennent de la CEI 60364-5-52 (annexe G) et restent un avertissement.
+
 ### Salle de bain : volumes sur le plan (2026-12-06)
 
 - Une baignoire ou une douche dessinée (mobilier) montre ses volumes sur le plan (RGIE 7.1.3.2, vue de dessus) :
