@@ -615,8 +615,28 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     // compléter, puis « Exigences documentaires » (ADR-0007 : une lacune du dossier n'est jamais présentée comme une non-conformité physique),
     // bloquants d'abord, puis par statut ; l'état de connaissance (inconnu, déduit, contradictoire…) est indiqué.
     const rows = findingRows(ctx.findings);
-    const per = format === 'A3' ? 34 : 22;
-    for (let i = 0; i < rows.length; i += per)
+    // Pages remplies selon la hauteur estimée des lignes (un constat long prend plusieurs lignes de texte), pas selon un
+    // nombre fixe de constats : la page ne déborde plus.
+    const lines = (r: (typeof rows)[number]) =>
+      r.head
+        ? 2
+        : Math.max(
+            textLines(t('status.' + (r.f.status ?? 'warning')) + blockingText(r.f, t) + ' ' + (knowledgeText(r.f, t) ?? ''), CHECK_COLS[0] * (aw - 4)),
+            textLines(ruleText(r.f, t) + (r.f.derogation ? ' — ' + derogationText(r.f.derogation, t) : ''), CHECK_COLS[2] * (aw - 4)),
+            textLines(r.f.ruleId, CHECK_COLS[3] * (aw - 4)),
+          );
+    const budget = (ah - CHECK_NOTE_H) / CHECK_LINE_H;
+    const starts: number[] = [];
+    for (let i = 0, used = Infinity; i < rows.length; i++) {
+      const h = lines(rows[i]) + CHECK_ROW_PAD;
+      if (used + h > budget) {
+        starts.push(i);
+        used = 0;
+      }
+      used += h;
+    }
+    starts.forEach((i, k) => {
+      const end = starts[k + 1] ?? rows.length;
       pages.push({
         kind: t('print.checks'),
         body: (
@@ -624,9 +644,14 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
             <p className="print-note">
               {t('check.disclaimer')} {t('check.liability')}
             </p>
-            <table className="print-table">
+            <table className="print-table checks-table">
+              <colgroup>
+                {CHECK_COLS.map((w, c) => (
+                  <col key={c} style={{ width: w * 100 + '%' }} />
+                ))}
+              </colgroup>
               <tbody>
-                {rows.slice(i, i + per).map((r, j) =>
+                {rows.slice(i, end).map((r, j) =>
                   r.head ? (
                     <tr key={j}>
                       <td colSpan={4} className="b">
@@ -655,8 +680,31 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
           </>
         ),
       });
+    });
   }
   return pages;
+}
+
+/** Page des constats : largeur des colonnes (statut, repère, constat, règle), fractions de la largeur du tableau. */
+const CHECK_COLS = [0.2, 0.06, 0.6, 0.14];
+/** Hauteur d'une ligne de texte du tableau (police de 3 mm), de la note en tête de page, marge d'une ligne (mm, lignes). */
+const CHECK_LINE_H = 3.6;
+const CHECK_NOTE_H = 12;
+const CHECK_ROW_PAD = 0.6;
+
+/** Nombre de lignes estimé d'un texte de 3 mm dans une colonne de `width` mm (marges de cellule déduites, mots entiers). */
+export function textLines(text: string, width: number): number {
+  const perLine = Math.max(8, Math.floor((width - 3) / (3 * 0.55)));
+  let n = 1;
+  let len = 0;
+  for (const w of text.split(/\s+/).filter(Boolean)) {
+    const l = Math.min(w.length, perLine);
+    if (len && len + 1 + l > perLine) {
+      n++;
+      len = l;
+    } else len += (len ? 1 : 0) + l;
+  }
+  return n;
 }
 
 /**
