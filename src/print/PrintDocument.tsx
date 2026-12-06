@@ -621,8 +621,14 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       r.head
         ? 2
         : Math.max(
-            textLines(t('status.' + (r.f.status ?? 'warning')) + blockingText(r.f, t) + ' ' + (knowledgeText(r.f, t) ?? ''), CHECK_COLS[0] * (aw - 4)),
-            textLines(ruleText(r.f, t) + (r.f.derogation ? ' — ' + derogationText(r.f.derogation, t) : ''), CHECK_COLS[2] * (aw - 4)),
+            // État de connaissance : bloc à part sous le statut
+            textLines(t('status.' + (r.f.status ?? 'warning')) + blockingText(r.f, t), CHECK_COLS[0] * (aw - 4)) +
+              (knowledgeText(r.f, t) ? textLines(knowledgeText(r.f, t), CHECK_COLS[0] * (aw - 4)) : 0),
+            // Même texte que la cellule, mention « Dérogation : » comprise
+            textLines(
+              ruleText(r.f, t) + (r.f.derogation ? ' — ' + t('status.derogation') + t('punct.colon') + ' ' + derogationText(r.f.derogation, t) : ''),
+              CHECK_COLS[2] * (aw - 4),
+            ),
             textLines(r.f.ruleId, CHECK_COLS[3] * (aw - 4)),
           );
     const budget = (ah - CHECK_NOTE_H) / CHECK_LINE_H;
