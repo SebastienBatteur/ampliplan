@@ -634,7 +634,13 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     );
     // Hauteur estimée (mm) : note, paragraphes (police de 3,7 mm, interligne 1,4, marges), liste des travaux
     const para = (text: string, font: number) => textLines(text, ((pw - 4) * 3) / font) * font * 1.4 + font;
-    const correctionLines = chunks[0].map((c) => textLines(t(c.text.key, c.text.params), CORRECTION_COLS[1] * (pw - 4)) + (correctionState(project, c, ctx.findings).ok ? 0 : 1) + TABLE_ROW_PAD);
+    const correctionLines = chunks[0].map((c) => {
+      const state = correctionState(project, c, ctx.findings);
+      const w = CORRECTION_COLS[1] * (pw - 4);
+      // Raison d'un travail périmé : texte « small » (12 px ≈ 3,2 mm) sous le travail, avec ses propres lignes
+      const stale = state.ok ? 0 : textLines(t('correction.stale', { reason: t('correction.stale.' + state.reason) }), (w * 3) / 3.2);
+      return textLines(t(c.text.key, c.text.params), w) + stale + TABLE_ROW_PAD;
+    });
     const height =
       para(t('check.disclaimer') + ' ' + t('check.liability'), 2.6) +
       para(requirements, 3.7) +
