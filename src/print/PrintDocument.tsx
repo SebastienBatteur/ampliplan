@@ -258,6 +258,8 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
   const aw = paper.w - 2 * PAD; // mm
   const ah = paper.h - 2 * PAD - CART_H - 4;
   const pages: PageDef[] = [];
+  /** Page de synthèse (une seule page) : position, contenu et hauteur estimée, pour y ajouter les constats s'ils tiennent. */
+  let summary: { index: number; body: ReactNode; height: number } | null = null;
   /** Portrait si le dessin (w × h) y est imprimé plus grand qu'en paysage : tableau de plusieurs rangées, plan plus haut que large. */
   // Zone de dessin d'une page portrait
   const pw = paper.h - 2 * PAD;
@@ -592,6 +594,11 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
         <>
           <p className="b">{k === 0 ? t('print.corrections', { n: corrections.length }) : t('print.correctionsMore', { n: corrections.length })}</p>
           <table className="print-table">
+            <colgroup>
+              {CORRECTION_COLS.map((w, c) => (
+                <col key={c} style={{ width: w * 100 + '%' }} />
+              ))}
+            </colgroup>
             <tbody>
               {list.map((c) => {
                 const state = correctionState(project, c, ctx.findings);
@@ -611,24 +618,32 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
           </table>
         </>
       );
-    pages.push({
-      kind: t('print.summary'),
-      portrait: true,
-      body: (
-        <div className="print-summary">
-          <p className="print-note">
-            {t('check.disclaimer')} {t('check.liability')}
-          </p>
-          <p>
-            {t('check.requirements', { ok: counts.satisfied, nok: counts.notSatisfied, na: counts.notApplicable, pending: counts.insufficientData + counts.toVerify, rec: counts.recommendation })}
-          </p>
-          <p>{t('check.counts', { nc: ctx.findings.filter(isPhysicalNonCompliance).length, verify: ctx.findings.filter(needsVerification).length, doc: ctx.findings.filter(isDocumentary).length })}</p>
-          {!ctx.findings.length && <p className="b">{t('check.ok')}</p>}
-          {labelFn.marked && <p className="legend-note">{t('marks.legend')}</p>}
-          {correctionTable(chunks[0], 0)}
-        </div>
-      ),
-    });
+    const requirements = t('check.requirements', { ok: counts.satisfied, nok: counts.notSatisfied, na: counts.notApplicable, pending: counts.insufficientData + counts.toVerify, rec: counts.recommendation });
+    const countsText = t('check.counts', { nc: ctx.findings.filter(isPhysicalNonCompliance).length, verify: ctx.findings.filter(needsVerification).length, doc: ctx.findings.filter(isDocumentary).length });
+    const summaryBody = (
+      <div className="print-summary">
+        <p className="print-note">
+          {t('check.disclaimer')} {t('check.liability')}
+        </p>
+        <p>{requirements}</p>
+        <p>{countsText}</p>
+        {!ctx.findings.length && <p className="b">{t('check.ok')}</p>}
+        {labelFn.marked && <p className="legend-note">{t('marks.legend')}</p>}
+        {correctionTable(chunks[0], 0)}
+      </div>
+    );
+    // Hauteur estimée (mm) : note, paragraphes (police de 3,7 mm, interligne 1,4, marges), liste des travaux
+    const para = (text: string, font: number) => textLines(text, ((pw - 4) * 3) / font) * font * 1.4 + font;
+    const correctionLines = chunks[0].map((c) => textLines(t(c.text.key, c.text.params), CORRECTION_COLS[1] * (pw - 4)) + (correctionState(project, c, ctx.findings).ok ? 0 : 1) + TABLE_ROW_PAD);
+    const height =
+      para(t('check.disclaimer') + ' ' + t('check.liability'), 2.6) +
+      para(requirements, 3.7) +
+      para(countsText, 3.7) +
+      (ctx.findings.length ? 0 : para(t('check.ok'), 3.7)) +
+      (labelFn.marked ? para(t('marks.legend'), 2.4) : 0) +
+      (chunks[0].length ? para(t('print.corrections', { n: corrections.length }), 3.7) + correctionLines.reduce((a, b) => a + b, 0) * TABLE_LINE_H : 0);
+    if (chunks.length === 1) summary = { index: pages.length, body: summaryBody, height };
+    pages.push({ kind: t('print.summary'), portrait: true, body: summaryBody });
     for (let k = 1; k < chunks.length; k++) pages.push({ kind: t('print.summary'), portrait: true, body: <div className="print-summary">{correctionTable(chunks[k], k)}</div> });
   }
 
@@ -653,50 +668,72 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
             ),
             textLines(r.f.ruleId, CHECK_COLS[3] * (pw - 4)),
           );
-    const starts = paginate(rows.map(lines), ph - CHECK_NOTE_H);
+    const heights = rows.map(lines);
+    const starts = paginate(heights, ph - CHECK_NOTE_H);
+    const table = (from: number, to: number) => (
+      <table className="print-table checks-table">
+        <colgroup>
+          {CHECK_COLS.map((w, c) => (
+            <col key={c} style={{ width: w * 100 + '%' }} />
+          ))}
+        </colgroup>
+        <tbody>
+          {rows.slice(from, to).map((r, j) =>
+            r.head ? (
+              <tr key={j}>
+                <td colSpan={4} className="b">
+                  {t('requirement.' + r.head)}
+                  <span className="small"> — {t('requirement.' + r.head + '.help')}</span>
+                </td>
+              </tr>
+            ) : (
+              <tr key={j}>
+                <td className="b">
+                  {t('status.' + (r.f.status ?? 'warning'))}
+                  {blockingText(r.f, t)}
+                  {knowledgeText(r.f, t) && <div className="small">{knowledgeText(r.f, t)}</div>}
+                </td>
+                <td>{r.f.nodeId ? numbering.get(r.f.nodeId) ?? '' : ''}</td>
+                <td>
+                  {ruleText(r.f, t)}
+                  {r.f.derogation ? ' — ' + t('status.derogation') + t('punct.colon') + ' ' + derogationText(r.f.derogation, t) : ''}
+                </td>
+                <td className="small">{r.f.ruleId}</td>
+              </tr>
+            ),
+          )}
+        </tbody>
+      </table>
+    );
+    const note = (
+      <p className="print-note">
+        {t('check.disclaimer')} {t('check.liability')}
+      </p>
+    );
+    // Synthèse et premiers constats sur la même page quand ils y tiennent (la synthèse porte déjà la note)
+    const firstEnd = starts[1] ?? rows.length;
+    const firstH = heights.slice(0, firstEnd).reduce((a, b) => a + b + TABLE_ROW_PAD, 0) * TABLE_LINE_H;
+    const merged = summary !== null && summary.height + SUMMARY_GAP_H + firstH <= ph;
+    if (merged && summary)
+      pages[summary.index] = {
+        kind: t('print.checks'),
+        portrait: true,
+        body: (
+          <>
+            {summary.body}
+            {table(0, firstEnd)}
+          </>
+        ),
+      };
     starts.forEach((i, k) => {
-      const end = starts[k + 1] ?? rows.length;
+      if (merged && k === 0) return;
       pages.push({
         kind: t('print.checks'),
         portrait: true,
         body: (
           <>
-            <p className="print-note">
-              {t('check.disclaimer')} {t('check.liability')}
-            </p>
-            <table className="print-table checks-table">
-              <colgroup>
-                {CHECK_COLS.map((w, c) => (
-                  <col key={c} style={{ width: w * 100 + '%' }} />
-                ))}
-              </colgroup>
-              <tbody>
-                {rows.slice(i, end).map((r, j) =>
-                  r.head ? (
-                    <tr key={j}>
-                      <td colSpan={4} className="b">
-                        {t('requirement.' + r.head)}
-                        <span className="small"> — {t('requirement.' + r.head + '.help')}</span>
-                      </td>
-                    </tr>
-                  ) : (
-                    <tr key={j}>
-                      <td className="b">
-                        {t('status.' + (r.f.status ?? 'warning'))}
-                        {blockingText(r.f, t)}
-                        {knowledgeText(r.f, t) && <div className="small">{knowledgeText(r.f, t)}</div>}
-                      </td>
-                      <td>{r.f.nodeId ? numbering.get(r.f.nodeId) ?? '' : ''}</td>
-                      <td>
-                        {ruleText(r.f, t)}
-                        {r.f.derogation ? ' — ' + t('status.derogation') + t('punct.colon') + ' ' + derogationText(r.f.derogation, t) : ''}
-                      </td>
-                      <td className="small">{r.f.ruleId}</td>
-                    </tr>
-                  ),
-                )}
-              </tbody>
-            </table>
+            {note}
+            {table(i, starts[k + 1] ?? rows.length)}
           </>
         ),
       });
@@ -715,6 +752,10 @@ const TABLE_LINE_H = 3.6;
 const TABLE_ROW_PAD = 0.6;
 /** Note en tête de la page des constats ; en-tête et note de la liste des circuits (mm). */
 const CHECK_NOTE_H = 12;
+/** Marge de sécurité entre la synthèse et les constats placés sur la même page (mm). */
+const SUMMARY_GAP_H = 12;
+/** Liste des travaux de la synthèse : largeur des colonnes (repère, travail, règle, date). */
+const CORRECTION_COLS = [0.08, 0.62, 0.16, 0.14];
 const CIRCUIT_HEAD_H = 16;
 
 /** Début de chaque page pour des lignes de tableau de `lines` lignes de texte, dans une hauteur de `height` mm. */

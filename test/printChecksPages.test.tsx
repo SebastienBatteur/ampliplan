@@ -13,6 +13,13 @@ import type { Finding } from '../src/rules/types';
 const t = (k: string, p?: Record<string, string | number>) => translate('fr', k, p);
 const SECTIONS: PrintSections = { unifilar: false, plan: false, board: false, circuits: false, legend: false, labels: false, checks: true, measures: false, bom: false };
 
+function allPages(findings: Finding[]) {
+  const p = emptyProject();
+  const numbering = computeNumbering(p.roots);
+  const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings, draft: 'none' as const, lang: 'fr' as const };
+  return buildPages(ctx, 'A4', SECTIONS).map((pg) => ({ kind: pg.kind, html: renderToStaticMarkup(<>{pg.body}</>) }));
+}
+
 function checkPages(findings: Finding[]) {
   const p = emptyProject();
   const numbering = computeNumbering(p.roots);
@@ -44,6 +51,23 @@ describe('Dossier imprimé : pages des constats', () => {
     expect(total).toBeGreaterThanOrEqual(60);
     expect(total).toBeLessThanOrEqual(60 + pages.length);
     for (const h of pages) expect(h.indexOf('print-note')).toBeLessThan(h.indexOf('<table'));
+  });
+
+  it('peu de constats : synthèse et constats sur la même page, avertissement une seule fois', () => {
+    const pages = allPages(Array.from({ length: 8 }, (_, i) => finding(i, 'R-DEDICATED-CIRCUIT')));
+    expect(pages.map((pg) => pg.kind)).toEqual([t('print.checks')]);
+    const html = pages[0].html;
+    expect(html).toContain('class="print-summary"');
+    expect(rows(html)).toBeGreaterThanOrEqual(8);
+    expect(html.split('class="print-note"').length - 1).toBe(1);
+    expect(html.indexOf('print-summary')).toBeLessThan(html.indexOf('checks-table'));
+  });
+
+  it('constats sur toute une page : la synthèse reste seule sur sa page', () => {
+    const pages = allPages(Array.from({ length: 60 }, (_, i) => finding(i, 'R-DEDICATED-CIRCUIT')));
+    expect(pages[0].kind).toBe(t('print.summary'));
+    expect(pages[0].html).not.toContain('checks-table');
+    expect(pages.slice(1).every((pg) => pg.kind === t('print.checks') && pg.html.includes('checks-table'))).toBe(true);
   });
 
   it('constats courts : une seule page', () => {

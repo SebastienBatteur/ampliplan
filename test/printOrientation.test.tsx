@@ -54,14 +54,15 @@ describe('Dossier imprimé : orientation des pages', () => {
     expect(orientation(project(2, 12000, 6000), t('print.plan'))).toBe('paysage');
   });
 
-  it('pages de texte en portrait (circuits, légende, mesures, métré, synthèse, constats) ; étiquettes 1:1 en paysage', () => {
+  // La synthèse est ici sur la page des constats (test/printChecksPages.test.tsx)
+  it('pages de texte en portrait (circuits, légende, mesures, métré, synthèse et constats) ; étiquettes 1:1 en paysage', () => {
     const p = project(2, 12000, 6000);
     const numbering = computeNumbering(p.roots);
     const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: checkProject(p), draft: 'none' as const, lang: 'fr' as const };
     const all: PrintSections = { unifilar: true, plan: true, board: true, circuits: true, legend: true, labels: true, checks: true, measures: true, bom: true, qrLabel: true };
     const pages = buildPages(ctx, 'A4', all);
     const orient = (kind: string) => pages.filter((pg) => pg.kind.startsWith(kind)).map((pg) => !!pg.portrait);
-    for (const k of ['print.circuits', 'print.legend', 'print.measures', 'print.bom', 'print.summary', 'print.checks', 'print.qrLabel']) {
+    for (const k of ['print.circuits', 'print.legend', 'print.measures', 'print.bom', 'print.checks', 'print.qrLabel']) {
       expect(orient(t(k)).length, k).toBeGreaterThan(0);
       expect(orient(t(k)).every(Boolean), k).toBe(true);
     }
