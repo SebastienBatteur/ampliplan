@@ -9,6 +9,7 @@
  * - Les données sont envoyées par morceaux (`save_begin`, `save_chunk`, `save_commit`) : une archive de plusieurs
  *   centaines de Mo n'est jamais entière en mémoire, ni côté page ni côté Rust, et chaque requête IPC reste bornée.
  */
+import { I18nError } from '../i18n/error';
 
 /** État d'un fichier : date de modification (ms) et taille. */
 export interface DesktopFileState {
@@ -185,7 +186,7 @@ export function desktopWritable(
     await started?.catch(() => undefined);
     await upload?.abort();
     upload = null;
-    rejectDone(reason ?? new Error('Enregistrement interrompu.'));
+    rejectDone(reason ?? new I18nError('desktop.saveInterrupted', undefined, 'Enregistrement interrompu.'));
   };
   return { stream, done, cancel };
 }

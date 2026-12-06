@@ -6,6 +6,7 @@ import { useStore } from '../store';
 import { loadAiSettings, saveAiSettings, getSessionKey, setSessionKey, type AiPermissions, type AiSettings } from '../ai/settings';
 import { maskKey, seal, unseal } from '../ai/secureStore';
 import { useModalDialog } from './a11y';
+import { errorText } from './errors';
 
 const PERMS: (keyof AiPermissions)[] = ['meterFromPhoto', 'planFromPhoto', 'boardFromPhoto', 'unifilarFromDocument', 'fixSuggestions'];
 
@@ -73,7 +74,7 @@ export function AiSettingsDialog({ onClose, incoming }: { onClose: () => void; i
     try {
       await fn();
     } catch (e) {
-      setMsg({ ok: false, text: String((e as Error).message ?? e) });
+      setMsg({ ok: false, text: errorText(e, t) });
     } finally {
       setBusy(false);
     }

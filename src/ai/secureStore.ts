@@ -11,6 +11,8 @@
  * ou, si l'utilisateur le demande, dans un fichier de configuration à part.
  */
 
+import { I18nError } from '../i18n/error';
+
 export interface SealedSecret {
   v: 1;
   alg: 'AES-GCM/PBKDF2-SHA256';
@@ -39,7 +41,7 @@ async function derive(passphrase: string, salt: BufferSource, iter: number): Pro
 }
 
 export async function seal(secret: string, passphrase: string, iter = ITER): Promise<SealedSecret> {
-  if (passphrase.length < 8) throw new Error('La phrase secrète doit contenir au moins 8 caractères.');
+  if (passphrase.length < 8) throw new I18nError('secret.tooShort', undefined, 'La phrase secrète doit contenir au moins 8 caractères.');
   const salt = crypto.getRandomValues(new Uint8Array(16));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const key = await derive(passphrase, salt, iter);
@@ -54,7 +56,7 @@ export async function unseal(sealed: SealedSecret, passphrase: string): Promise<
     const plain = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(sealed.iv) }, key, unb64(sealed.data));
     return new TextDecoder().decode(plain);
   } catch {
-    throw new Error('Phrase secrète incorrecte.');
+    throw new I18nError('secret.wrong', undefined, 'Phrase secrète incorrecte.');
   }
 }
 

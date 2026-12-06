@@ -12,6 +12,7 @@ import type { SealedSecret } from '../ai/secureStore';
 import type { CloudFile, CloudId } from './cloud';
 import { checkTextSize } from './limits';
 import { sanitizeProjectImages } from './sanitize';
+import { I18nError } from '../i18n/error';
 import { AuthError, ConflictError, FileTooLargeError, isQuotaError } from './conflict';
 import type { SaveMode } from './cloud';
 
@@ -121,7 +122,7 @@ export function openDb(): Promise<IDBDatabase> {
     // (l'enregistrement du brouillon ne doit pas bloquer « Enregistrer »). Nouvel essai au prochain appel.
     req.onblocked = () => {
       dbPromise = null;
-      const e = new Error('Base de données bloquée par un autre onglet de Voltaplan : fermez-le.');
+      const e = new I18nError('storage.dbBlocked', undefined, 'Base de données bloquée par un autre onglet de Voltaplan : fermez-le.');
       e.name = 'BlockedError';
       reject(e);
     };
