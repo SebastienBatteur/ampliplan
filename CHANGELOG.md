@@ -2,6 +2,19 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Unifilaire : glisser-déposer, couper, copier, coller (2026-12-06)
+
+- Glisser un élément (souris ou stylet) le déplace avec tout ce qu'il alimente : au milieu d'un élément, dessous ;
+  sur son bord, juste avant ou juste après lui. Un cadre ou un trait vert montre où il ira ; rouge, avec la raison,
+  si les règles d'ajout le refusent (pas de prise sous un tableau, rien sous ce qu'il alimente). La sélection
+  multiple suit d'un bloc. Échap abandonne. Glisser le fond, le clic milieu ou l'appui long déplacent la vue ; au
+  doigt, glisser déplace toujours la vue.
+- Couper, copier, coller : Ctrl+X, Ctrl+C, Ctrl+V et clic droit (appui long au doigt). Collé sous l'élément
+  sélectionné, sinon juste après lui. Une copie prend de nouveaux identifiants ; des éléments coupés sont déplacés au
+  collage et gardent leur symbole sur le plan, leurs mesures et leurs dérogations. Échap oublie une coupe.
+- Chaque déplacement ou collage est une seule étape d'annulation ; numéros, plan et contrôle RGIE suivent. Un
+  appareil qui change de tableau y apparaît parmi les non placés.
+
 ### Avant publication : corrections de la revue de release (2026-12-06)
 
 - Erreur d'affichage : un écran de secours remplace la page blanche ; les modifications non enregistrées sont gardées
