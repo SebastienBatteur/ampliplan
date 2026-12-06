@@ -7,6 +7,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import { checkProject } from '../src/rules';
+import { emptyPage } from '../src/model/tree';
 import { WET_ROOM } from '../src/rules/be/rgie';
 import { circuit, node, project } from './rule-cases/fixtures';
 
@@ -46,5 +47,26 @@ describe('contrôles manquants', () => {
     expect(f?.params).toMatchObject({ apps: 2, count: 1 });
     expect(f?.blocking).toBe(false);
     expect(ids(project(circuit('mcb', 16, 2.5, [node('socket', { count: 2 }, two())])).p)).not.toContain('R-SOCKET-APPLIANCES');
+  });
+  it('pièce tracée sur le plan : elle prime sur le nom (« S.D bain » posé dans le hall n’est pas signalé)', () => {
+    const inHall = { ...node('switch'), location: 'S.D bain' };
+    const inBath = node('light');
+    const b = project(circuit('mcb', 10, 1.5, [inHall, inBath]));
+    const square = (x: number) => [{ x, y: 0 }, { x: x + 1000, y: 0 }, { x: x + 1000, y: 1000 }, { x, y: 1000 }];
+    b.p.plan.pages = [
+      {
+        ...emptyPage('P'),
+        rooms: [
+          { id: 'r1', name: 'Hall', polygon: square(0) },
+          { id: 'r2', name: 'Salle de bain', polygon: square(2000) },
+        ],
+        symbols: [
+          { nodeId: inHall.id, pos: { x: 500, y: 500 }, rotation: 0 },
+          { nodeId: inBath.id, pos: { x: 2500, y: 500 }, rotation: 0 },
+        ],
+      },
+    ];
+    const bath = checkProject(b.p).filter((x) => x.ruleId === 'R-BATH-IP');
+    expect(bath.map((x) => x.nodeId)).toEqual([inBath.id]);
   });
 });

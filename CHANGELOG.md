@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Salle de bain : la pièce du plan prime sur le nom (2026-12-06)
+
+- Un élément posé sur le plan dans une pièce tracée est jugé selon cette pièce : un interrupteur nommé « S.D bain »
+  mais posé dans le hall n'est plus signalé, une lampe posée dans la salle de bain l'est même sans nom. Le nom ou
+  l'emplacement ne sert que pour un élément posé hors de toute pièce tracée ; « Local avec baignoire ou douche »
+  (oui / non) reste prioritaire.
+
 ### Contrôle : travaux, vérifications sur place et dossier séparés (2026-12-05)
 
 - Les constats de l'onglet Contrôle et de la page « Contrôles » du dossier sont rangés en quatre groupes :
