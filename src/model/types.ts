@@ -181,6 +181,11 @@ export interface Furniture {
   h: number;
   /** Rotation en degrés. */
   angle: number;
+  /**
+   * Douche : centre de l'arrivée d'eau fixe, dans le repère du meuble (mm depuis son centre, sans rotation ; y négatif
+   * = dos). Absent : supposé au milieu du dos (volumes de salle de bain, src/plan/bathVolumes.ts).
+   */
+  inlet?: Pt;
 }
 
 /** Types de pièce reconnus (équipement type : src/plan/roomKit.ts). */
@@ -210,6 +215,8 @@ export interface Room {
   polygon: Pt[];
   /** Local contenant une baignoire ou une douche : repris sur les éléments ajoutés (propriété wetRoom). */
   wetRoom?: 'yes' | 'no';
+  /** Hauteur sous plafond (mm). Absente : 2,40 m supposés, à confirmer (volumes de salle de bain). */
+  ceilingHeight?: number;
   /**
    * Ce que « Équiper la pièce » a ajouté (ids) : pour enregistrer un changement d'équipement et, à la suppression de
    * la pièce, retirer ce qui y est encore. Absent : pièce jamais équipée.

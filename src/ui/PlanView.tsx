@@ -32,6 +32,7 @@ import { PlanAddDialog } from './PlanAddDialog';
 import { chainLinks } from '../plan/chainLinks';
 import { groupActions, nodeActions, type MenuAction } from './nodeActions';
 import { FURNITURE, FurnitureShape } from '../plan/furniture';
+import { BATH_V2_MM, fixturesIn, inletOf, SHOWER_V1_MM, toLocal, toWorld, volumePaths } from '../plan/bathVolumes';
 import { FurnitureCatalog } from '../plan/FurnitureCatalog';
 import { DxfError } from '../io/dxf';
 import { readBackground } from '../io/background';
@@ -73,7 +74,7 @@ type Tool = PlanTool;
 export type PlanSel = { type: 'wall' | 'opening' | 'label' | 'image' | 'furniture' | 'room'; index: number } | null;
 /** Glisser d'un élément du plan : la page d'origine est gardée pour annuler en une étape. */
 // handle : extrémité d'un mur ('a', 'b') ou coin d'une pièce (rang dans le contour)
-type ItemDrag = { sel: NonNullable<PlanSel>; handle?: 'a' | 'b' | number; start: Pt; orig: PlanPage; moved: boolean };
+type ItemDrag = { sel: NonNullable<PlanSel>; handle?: 'a' | 'b' | 'inlet' | number; start: Pt; orig: PlanPage; moved: boolean };
 
 export function PlanSymbol({ node, selected, sev, chain }: { node: ElNode; selected: boolean; sev: string | null; chain?: boolean }) {
   // Tous les éléments ont un symbole de plan (tableau 2.23), sauf la protection : simple étiquette.
@@ -98,7 +99,67 @@ export function PlanSymbol({ node, selected, sev, chain }: { node: ElNode; selec
   );
 }
 
-export function Walls({ page, sel, multi }: { page: PlanPage; sel: PlanSel; multi?: Set<string> }) {
+/**
+ * Volumes de la salle de bain (RGIE 7.1.3.2, vue de dessus) d'après la baignoire ou la douche dessinée, limités aux
+ * murs de la pièce : volumes 0 et 1 plus foncés, volume 2 (baignoire) plus clair ; point de l'arrivée d'eau d'une
+ * douche (pointillé : supposé au milieu du dos). À l'écran seulement.
+ */
+function BathVolumes({ page }: { page: PlanPage }) {
+  const t = useStore((s) => s.t);
+  return (
+    <g className="bath-volumes">
+      {(page.rooms ?? []).map((r) => {
+        const fx = r.polygon.length >= 3 ? fixturesIn(page, r) : [];
+        if (!fx.length) return null;
+        const clip = 'bv-' + r.id;
+        return (
+          <g key={r.id}>
+            <clipPath id={clip}>
+              <polygon points={r.polygon.map((p) => `${p.x},${p.y}`).join(' ')} />
+            </clipPath>
+            <g clipPath={`url(#${clip})`}>
+              {(({ v01, v2 }) => (
+                <>
+                  <path d={v2} className="bath-v2" />
+                  <path d={v01} className="bath-v1" />
+                </>
+              ))(volumePaths(page, r))}
+            </g>
+            {fx.map((f) => {
+              const label = (q: Pt, text: string, key: string) => {
+                const w = toWorld(f, q);
+                return (
+                  <text key={key} x={w.x} y={w.y} fontSize={160} textAnchor="middle" className="bath-label">
+                    {text}
+                  </text>
+                );
+              };
+              if (f.kind === 'bathtub')
+                return (
+                  <g key={'l' + f.id}>
+                    {label({ x: 0, y: 60 }, t('bath.v01'), 'a')}
+                    {label({ x: 0, y: f.h / 2 + BATH_V2_MM / 2 + 60 }, t('bath.v2'), 'b')}
+                  </g>
+                );
+              const inlet = inletOf(f);
+              const w = toWorld(f, inlet.at);
+              return (
+                <g key={'l' + f.id}>
+                  {label({ x: inlet.at.x, y: inlet.at.y + (inlet.at.y < 0 ? 1 : -1) * SHOWER_V1_MM * 0.6 }, t('bath.v01'), 'a')}
+                  <circle cx={w.x} cy={w.y} r={70} className={'bath-inlet' + (inlet.assumed ? ' assumed' : '')}>
+                    <title>{t(inlet.assumed ? 'bath.inletAssumed' : 'bath.inlet')}</title>
+                  </circle>
+                </g>
+              );
+            })}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+export function Walls({ page, sel, multi, volumes }: { page: PlanPage; sel: PlanSel; multi?: Set<string>; volumes?: boolean }) {
   // Élément sélectionné seul, ou dans une sélection multiple (clés de src/plan/planGroup.ts)
   const on = (type: NonNullable<PlanSel>['type'], i: number) => (sel?.type === type && sel.index === i) || !!multi?.has(type + ':' + i);
   return (
@@ -140,6 +201,7 @@ export function Walls({ page, sel, multi }: { page: PlanPage; sel: PlanSel; mult
           );
         })}
       </g>
+      {volumes && <BathVolumes page={page} />}
       <g className="furniture">
         {(page.furniture ?? []).map((f, i) => (
           <g
@@ -1136,6 +1198,15 @@ export function PlanView() {
                   return;
                 }
             }
+            // Arrivée d'eau de la douche sélectionnée : la glisser déplace les volumes
+            if (sel?.type === 'furniture') {
+              const f = (page.furniture ?? [])[sel.index];
+              if (f?.kind === 'shower' && dist(toWorld(f, inletOf(f).at), p) < tol() * 1.2) {
+                setItemDrag({ sel, handle: 'inlet', start: p, orig: page, moved: false });
+                (e.currentTarget as Element).setPointerCapture(e.pointerId);
+                return;
+              }
+            }
             // Coin de la pièce sélectionnée : le glisser change la forme de la pièce
             if (sel?.type === 'room') {
               const poly = (page.rooms ?? [])[sel.index]?.polygon ?? [];
@@ -1200,6 +1271,16 @@ export function PlanView() {
               const k = itemDrag.handle;
               const q = snapPoint(p, o, tol());
               next = { ...o, rooms: (o.rooms ?? []).map((r, j) => (j === i ? { ...r, polygon: r.polygon.map((v, m) => (m === k ? { x: Math.round(q.x), y: Math.round(q.y) } : v)) } : r)) };
+            } else if (itemDrag.handle === 'inlet') {
+              // Arrivée d'eau : dans le repère du meuble (suit la douche quand elle bouge ou tourne), au cm
+              next = {
+                ...o,
+                furniture: (o.furniture ?? []).map((f, k) => {
+                  if (k !== i) return f;
+                  const q = toLocal(f, p);
+                  return { ...f, inlet: { x: Math.round(q.x / 10) * 10, y: Math.round(q.y / 10) * 10 } };
+                }),
+              };
             } else if (itemDrag.handle) {
               // Accroche aux extrémités des autres murs et à la grille (pas d'angle droit forcé : on peut biaiser un mur)
               const from = o.walls[i][itemDrag.handle];
@@ -1336,7 +1417,16 @@ export function PlanView() {
         }}
       >
         <rect data-bg="1" x={pz.vb.x - 1e6} y={pz.vb.y - 1e6} width={2e6 + pz.vb.w} height={2e6 + pz.vb.h} className="canvas-bg" />
-        <Walls page={preview ?? page} sel={sel} multi={groupKeys} />
+        <Walls page={preview ?? page} sel={sel} multi={groupKeys} volumes />
+        {/* Arrivée d'eau de la douche sélectionnée : poignée à glisser */}
+        {tool === 'select' &&
+          sel?.type === 'furniture' &&
+          (() => {
+            const f = ((preview ?? page).furniture ?? [])[sel.index];
+            if (f?.kind !== 'shower') return null;
+            const q = toWorld(f, inletOf(f).at);
+            return <circle cx={q.x} cy={q.y} r={tol() * 0.7} className="handle inlet-handle" />;
+          })()}
         {/* Poignées d'extrémité du mur sélectionné */}
         {tool === 'select' &&
           sel?.type === 'wall' &&

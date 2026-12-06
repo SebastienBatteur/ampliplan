@@ -2,6 +2,18 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Salle de bain : volumes sur le plan (2026-12-06)
+
+- Une baignoire ou une douche dessinée (mobilier) montre ses volumes sur le plan (RGIE 7.1.3.2, vue de dessus) :
+  baignoire, volumes 0 et 1 dans son contour et volume 2 jusqu'à 0,60 m ; douche, volumes 0 et 1 jusqu'à 1,20 m de
+  l'arrivée d'eau fixe (point à glisser sur la robinetterie ; supposé au milieu du dos tant qu'il n'est pas placé),
+  pas de volume 2. Les volumes s'arrêtent aux murs de la pièce et contournent les parois fixes dessinées avec l'outil
+  Mur (paroi de cabine, porte de douche jointive au sol) : le passage laissé libre les laisse passer (7.1.3.1, 2 a).
+- Le contrôle dit dans quel volume l'élément est posé et ce que le RGIE y exige ; hors des volumes, plus de constat
+  (sauf arrivée d'eau supposée : « à confirmer »). La hauteur n'est pas dessinée : toujours à vérifier sur place.
+- Pièce : « Hauteur sous plafond » ; 2,40 m supposés (à confirmer) si elle n'est pas indiquée. Un point lumineux au
+  plafond au-dessus d'un volume rappelle la règle des 2,25 m avec cette hauteur.
+
 ### Salle de bain : la pièce du plan prime sur le nom (2026-12-06)
 
 - Un élément posé sur le plan dans une pièce tracée est jugé selon cette pièce : un interrupteur nommé « S.D bain »

@@ -4,6 +4,7 @@ import type { PlanPage } from '../model/types';
 import { dist, setOpeningWidth, setWallLength } from '../plan/geometry';
 import type { PlanSel } from './PlanView';
 import { FURNITURE, type FurnitureKind } from '../plan/furniture';
+import { DEFAULT_CEILING_MM } from '../plan/bathVolumes';
 import { RoomEquip } from './RoomEquip';
 import { labelRoom, ROOM_TYPE_LIST } from '../plan/roomKit';
 import { detectRoom, interiorPoint, polygonArea } from '../plan/roomZone';
@@ -163,6 +164,11 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
             <option value="no">{t('room.wetNo')}</option>
           </select>
         </label>
+        <label className="field">
+          <span>{t('room.ceiling')}</span>
+          <NumberField min={150} max={1000} value={cm(r.ceilingHeight ?? DEFAULT_CEILING_MM)} onCommit={(n) => setR({ ceilingHeight: n * 10 })} />
+        </label>
+        {r.ceilingHeight === undefined && <p className="muted small">{t('room.ceilingAssumed')}</p>}
         <p className="small">{t('room.area', { area: (polygonArea(r.polygon) / 1e6).toFixed(1).replace('.', ',') })}</p>
         <div className="row">
           <button onClick={redetect} title={t('room.redetectHelp')}>
@@ -223,6 +229,12 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
           </button>
         </div>
         <p className="muted small">{t('plan.item.furnitureHelp')}</p>
+        {(f.kind === 'shower' || f.kind === 'bathtub') && <p className="muted small">{t(f.kind === 'shower' ? 'bath.showerHelp' : 'bath.bathtubHelp')}</p>}
+        {f.kind === 'shower' && f.inlet && (
+          <div className="row">
+            <button onClick={() => setF({ inlet: undefined })}>{t('bath.inletReset')}</button>
+          </div>
+        )}
       </>
     );
   } else if (sel.type === 'image' && page.images[sel.index] && !page.images[sel.index].background) {

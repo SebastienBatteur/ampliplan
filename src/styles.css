@@ -666,6 +666,36 @@ main {
   stroke-width: 40;
   stroke-dasharray: none;
 }
+/* Volumes de salle de bain (RGIE 7.1.3.2) : 0 et 1 plus foncés, 2 plus clair ; sous le mobilier, sans gêner les clics */
+.canvas.plan .bath-volumes {
+  pointer-events: none;
+}
+.canvas.plan .bath-v1 {
+  fill: #2f8fd8;
+  fill-opacity: 0.32;
+}
+.canvas.plan .bath-v2 {
+  fill: #2f8fd8;
+  fill-opacity: 0.14;
+}
+.canvas.plan .bath-label {
+  fill: #2f8fd8;
+  font-weight: 700;
+}
+.canvas.plan .bath-inlet {
+  fill: #2f8fd8;
+  stroke: #fff;
+  stroke-width: 20;
+}
+.canvas.plan .bath-inlet.assumed {
+  fill: none;
+  stroke: #2f8fd8;
+  stroke-dasharray: 40 30;
+}
+.canvas.plan .handle.inlet-handle {
+  fill: #2f8fd8;
+  fill-opacity: 0.5;
+}
 .canvas.plan .room-area {
   fill: var(--muted);
 }

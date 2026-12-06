@@ -84,7 +84,7 @@ export const BE_DEPENDENCIES: Record<string, RuleDependencies> = {
   'R-CIRCUIT-NAME': d({ node: CIRCUIT, hints: ['circuitName'] }),
   'R-WETROOM-NAME': d({ node: [...CIRCUIT, 'wetRoom', 'applianceType'], upstream: RCD, downstream: ['wetRoom', 'applianceType', 'power', 'series'], hints: ['circuitName', 'name'] }),
   'R-BATH-SOCKET': d({ node: ['wetRoom'], hints: ['location', 'circuitName', 'name'] }),
-  'R-BATH-IP': d({ node: ['wetRoom', 'splashProof'], hints: ['location', 'circuitName', 'name'] }),
+  'R-BATH-IP': d({ node: ['wetRoom', 'splashProof', 'lightType'], hints: ['location', 'circuitName', 'name'] }),
   'R-SOCKET-APPLIANCES': d({ node: ['count'], downstream: ['@parent'] }),
   'R-EV-MANUAL': d({ node: ['applianceType', ...DATED], upstream: DATED }),
   'R-PV-MANUAL': d({ node: ['inverterType'], tree: ['inverterType', 'power'] }),

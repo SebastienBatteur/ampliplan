@@ -26,7 +26,7 @@ import { calcProject, roundTo } from '../../calc/electrical';
 import { derogationsFor, DEROGATIONS } from '../../regulations/be/derogations';
 import { BE_DEPENDENCIES } from '../../regulations/be/dependencies';
 import { isSelectiveRcd } from '../../model/rcd';
-import { pointInPolygon } from '../../plan/roomZone';
+import { placedZone } from '../../plan/bathVolumes';
 import {
   CIRCUITS_PER_RCD30_MAX,
   DATES,
@@ -93,17 +93,6 @@ function collect(roots: ElNode[]): Info[] {
 
 /** Matériel dont le volume se vérifie dans une salle de bain. */
 const BATH_KINDS = new Set<string>(['socket', 'light', 'switch', 'pushButton', 'appliance', 'junctionBox', 'detector', 'domotic', 'other']);
-
-/** Nom de la pièce du plan où le symbole de l'élément est posé ; rien s'il n'est posé dans aucune pièce tracée. */
-function planRoom(project: Project, id: string): string | undefined {
-  for (const page of project.plan?.pages ?? []) {
-    const at = page.symbols.find((x) => x.nodeId === id)?.pos;
-    if (!at) continue;
-    const room = (page.rooms ?? []).find((r) => r.polygon.length >= 3 && pointInPolygon(at, r.polygon));
-    if (room) return room.name ?? '';
-  }
-  return undefined;
-}
 
 const countNodes = (n: ElNode): number => 1 + n.children.reduce((s, c) => s + countNodes(c), 0);
 
@@ -516,20 +505,42 @@ function checkRgie(project: Project): Finding[] {
   // Différentiel dessiné sans essai noté : l'essai reste à faire (vérification, jamais bloquant).
   const tests = project.measurements.rcdTests ?? {};
   for (const { node } of infos) if (isRcd(node) && !tests[node.id]) add('R-RCD-TEST', nc, node.id, undefined, { knowledge: 'measureNeeded' });
-  // Lieu contenant une baignoire ou une douche (7.1.5) : le volume de chaque élément n'est pas dessiné, il se vérifie
-  // sur place. Prise : interdite dans les volumes 0 et 1 (hors TBTS), en volume 2 sous 30 mA ou transformateur de
-  // séparation (7.1.5.2 b à d). Autre matériel non indiqué étanche : au moins IPX4 dans les volumes 1 et 2 (AD4,
-  // tableau 7.3 ; tableau 5.4). Indiqué « Local avec baignoire ou douche », sinon déduit (à confirmer) : de la pièce du
-  // plan où le symbole est posé si elle est tracée, sinon du nom ou de l'emplacement (un interrupteur « S.D bain » posé
-  // dans le hall n'est pas dans la salle de bain).
+  // Lieu contenant une baignoire ou une douche (7.1.5). Prise : interdite dans les volumes 0 et 1 (hors TBTS), en
+  // volume 2 sous différentiel à très haute sensibilité ou transformateur de séparation (7.1.5.2 b à d). Autre matériel
+  // non indiqué étanche : au moins IPX4 dans les volumes 1 et 2 (AD4, tableau 7.3 ; tableau 5.4).
+  // Local : indiqué sur l'élément, sinon par la pièce du plan où son symbole est posé (indiquée, ou avec une baignoire
+  // ou une douche dessinée, ou nom évocateur), sinon par le nom ou l'emplacement de l'élément (indice à confirmer).
+  // Volume : d'après la baignoire ou la douche dessinée dans la pièce (src/plan/bathVolumes.ts) ; hors de tout volume,
+  // rien ; sans meuble dessiné, volume inconnu. La hauteur (2,25 m) n'est pas dessinée : toujours à vérifier sur place.
   for (const { node } of infos) {
-    if (!BATH_KINDS.has(node.kind)) continue;
-    const room = planRoom(project, node.id);
-    const byName = node.props.wetRoom !== 'yes' && node.props.wetRoom !== 'no' && WET_ROOM.test(room ?? text(node));
-    if (node.props.wetRoom !== 'yes' && !byName) continue;
-    const extra: Extra = { knowledge: 'measureNeeded', ...(byName ? { inferred: true } : {}) };
-    if (node.kind === 'socket') add('R-BATH-SOCKET', nc, node.id, undefined, extra);
-    else if (node.props.splashProof !== true) add('R-BATH-IP', nc, node.id, undefined, extra);
+    if (!BATH_KINDS.has(node.kind) || node.props.wetRoom === 'no') continue;
+    const placed = placedZone(project.plan?.pages ?? [], node.id);
+    const room = placed?.room;
+    let inferred = false;
+    if (node.props.wetRoom !== 'yes') {
+      if (room) {
+        if (room.wetRoom === 'no') continue;
+        if (room.wetRoom !== 'yes' && !placed.hasFixtures) {
+          if (!WET_ROOM.test(room.name ?? '')) continue;
+          inferred = true;
+        }
+      } else {
+        if (!WET_ROOM.test(text(node))) continue;
+        inferred = true;
+      }
+    }
+    // Hors des volumes : rien, sauf si cela repose sur une arrivée d'eau de douche supposée (à placer pour conclure)
+    if (placed?.hasFixtures && !placed.zone && !placed.assumed) continue;
+    const zone = placed?.hasFixtures ? placed.zone : undefined;
+    const outAssumed = !!placed?.hasFixtures && !zone;
+    const v = zone === '0-1' ? '01' : zone === '2' ? '2' : '';
+    // Point lumineux au plafond : la hauteur sous plafond dit s'il est au-dessus des volumes (à confirmer)
+    const ceiling = !!zone && node.kind === 'light' && String(node.props.lightType ?? 'standard') !== 'wall';
+    const params = v ? { variant: (ceiling ? 'ceiling' : 'v') + v, ...(ceiling ? { h: placed!.ceiling / 1000 } : {}) } : outAssumed ? { variant: 'outAssumed' } : undefined;
+    const guess = inferred || (!!placed?.hasFixtures && placed.assumed) || (ceiling && placed!.ceilingAssumed);
+    const extra: Extra = { knowledge: 'measureNeeded', ...(guess ? { inferred: true } : {}) };
+    if (node.kind === 'socket') add('R-BATH-SOCKET', nc, node.id, params, extra);
+    else if (node.props.splashProof !== true) add('R-BATH-IP', nc, node.id, params, extra);
   }
   // Prise portant plus d'appareils qu'elle n'a de socles : le schéma ne correspond pas à l'installation.
   for (const { node } of infos) {
