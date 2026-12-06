@@ -227,8 +227,12 @@ export function computeNumbering(roots: ElNode[]): Map<string, string> {
     }
   };
   for (const { node } of walk(roots)) {
-    if (!isCircuit(node)) continue;
     const fl = String(node.props.fixedLetter ?? '').trim().toUpperCase();
+    // Départ vers un sous-tableau (pas un circuit terminal) : seulement la lettre imposée, sans points numérotés
+    if (!isCircuit(node)) {
+      if (fl && node.kind === 'protection' && !isSeries(node)) labels.set(node.id, fl);
+      continue;
+    }
     let letter = fl;
     if (!letter) {
       do letter = letterFor(next++);

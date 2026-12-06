@@ -53,17 +53,11 @@ export function enclosures(roots: ElNode[]): Enclosure[] {
  */
 export const BOARD_EXTRA_KINDS = new Set(['relay', 'transformer', 'meter', 'domotic', 'other']);
 export function isModularInBoard(n: ElNode): boolean {
+  // Interrupteur ou prise modulaire (unité de commande domotique sur rail, prise sur rail) : seulement si coché
+  if (n.kind === 'switch' || n.kind === 'socket') return n.props.inBoard === true;
   if (!BOARD_EXTRA_KINDS.has(n.kind)) return false;
   if (typeof n.props.inBoard === 'boolean') return n.props.inBoard;
   return n.kind === 'relay' || n.kind === 'meter';
-}
-
-/**
- * Case « Dans le tableau » telle qu'affichée : pour les éléments montés sur rail, la valeur réellement utilisée
- * (`isModularInBoard`) ; pour les autres (interrupteur, prise : cadre à double trait du tableau 2.23 E/F), la propriété.
- */
-export function inBoardChecked(n: ElNode): boolean {
-  return BOARD_EXTRA_KINDS.has(n.kind) ? isModularInBoard(n) : n.props.inBoard === true;
 }
 
 /**

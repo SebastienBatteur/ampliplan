@@ -9,7 +9,7 @@ import { useStore } from '../store';
 import { PROP_SCHEMAS, type PropDef } from '../model/schema';
 import type { ElNode, PropValue } from '../model/types';
 import { getRulePack } from '../rules';
-import { inBoardChecked } from '../board/model';
+import { isModularInBoard } from '../board/model';
 import { shownFor } from './propVisibility';
 
 addMessages({
@@ -30,7 +30,7 @@ export function commonDefs(nodes: ElNode[]): PropDef[] {
 }
 
 /** Valeur réellement utilisée (« Dans le tableau » : selon le type d'élément si absente). */
-const valueOf = (d: PropDef, n: ElNode): PropValue => (d.key === 'inBoard' ? inBoardChecked(n) : d.type === 'bool' ? n.props[d.key] === true : n.props[d.key]);
+const valueOf = (d: PropDef, n: ElNode): PropValue => (d.key === 'inBoard' ? isModularInBoard(n) : d.type === 'bool' ? n.props[d.key] === true : n.props[d.key]);
 const same = (a: PropValue, b: PropValue) => (a === undefined || a === '' ? '' : String(a)) === (b === undefined || b === '' ? '' : String(b));
 
 function GroupField({ def, nodes }: { def: PropDef; nodes: ElNode[] }) {

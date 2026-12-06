@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Tableau : lettre d'un départ, unités domotiques sur le rail (2026-12-06)
+
+- Une lettre imposée sur la protection d'un départ vers un sous-tableau devient son repère : elle apparaît sur
+  l'appareil dans la vue du tableau et sur l'unifilaire. Sans lettre imposée, rien ne change (pas de lettre
+  automatique pour un départ).
+- Un interrupteur ou une prise cochés « Dans le tableau » (unité de commande domotique sur rail, prise modulaire)
+  deviennent un module du tableau où arrive leur circuit (1 module par défaut).
+
 ### Interrupteur dans le tableau, unité de commande domotique (2026-12-06)
 
 - La case « Dans le tableau » d'un interrupteur ou d'une prise montre enfin la valeur choisie (elle restait
