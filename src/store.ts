@@ -1,7 +1,8 @@
 import { STORAGE_PREFIX } from './brand';
 import { create } from 'zustand';
 import type { BoardLayout, ElNode, NodeKind, Project, ProjectMeta, Measurements, PlanPage, Pt, PropValue } from './model/types';
-import { ancestors, cloneWithNewIds, createNode, emptyPage, emptyProject, findNode, findParent, insertChild, insertInSeries, moveSibling, updateNode, autoDocNumber } from './model/tree';
+import { ancestors, cloneWithNewIds, createNode, dropCheck, emptyPage, emptyProject, findNode, findParent, insertAt, insertChild, insertInSeries, moveNodes, moveSibling, topLevelIds, updateNode, walk, autoDocNumber, type DropRefusal, type DropWhere } from './model/tree';
+import { enclosures } from './board/model';
 import { detectLang, translate, type Lang } from './i18n';
 import { removeWithEmptyCircuit } from './model/cleanup';
 import { orientSymbols } from './plan/geometry';
@@ -25,6 +26,32 @@ function attachWithCable(project: Project, id: string, targetId: string) {
   });
 }
 
+/** Presse-papiers interne : copie des éléments copiés, ou éléments coupés (déplacés au collage). */
+export type Clipboard = { mode: 'copy'; nodes: ElNode[] } | { mode: 'cut'; ids: string[] };
+
+/**
+ * Après un déplacement : un appareil qui a quitté un tableau y perd sa place (il apparaît dans les « non placés » de
+ * son nouveau tableau) ; resté dans le même tableau, il la garde.
+ */
+function dropStaleSlots(p: Project, moved: ElNode[]): Project {
+  if (!p.boards) return p;
+  const ids = new Set<string>();
+  for (const { node } of walk(moved)) ids.add(node.id);
+  const inBoard = new Map(enclosures(p.roots).map((e) => [e.board.id, new Set(e.devices.map((d) => d.id))]));
+  const keep = (here: Set<string>) => ([id]: [string, unknown]) => !ids.has(id) || here.has(id);
+  let changed = false;
+  const boards: NonNullable<Project['boards']> = {};
+  for (const [boardId, layout] of Object.entries(p.boards)) {
+    const here = inBoard.get(boardId) ?? new Set<string>();
+    const slots = Object.fromEntries(Object.entries(layout.slots ?? {}).filter(keep(here)));
+    const checks = layout.checks && Object.fromEntries(Object.entries(layout.checks).filter(keep(here)));
+    const same = Object.keys(slots).length === Object.keys(layout.slots ?? {}).length && (!checks || Object.keys(checks).length === Object.keys(layout.checks!).length);
+    changed ||= !same;
+    boards[boardId] = same ? layout : { ...layout, slots, ...(checks ? { checks } : {}) };
+  }
+  return changed ? { ...p, boards } : p;
+}
+
 export type View = 'unifilar' | 'plan' | 'board' | 'bom' | 'project' | 'check';
 
 interface State {
@@ -43,6 +70,10 @@ interface State {
   linkingId: string | null;
   /** Résultat du dernier raccordement (clé de texte et paramètres), affiché dans le panneau des propriétés. */
   linkNote: { key: string; params?: Record<string, string>; error?: boolean } | null;
+  /** Presse-papiers de l'unifilaire (Ctrl+C, Ctrl+X, Ctrl+V). */
+  clipboard: Clipboard | null;
+  /** Raison du dernier dépôt ou collage refusé, affichée sur l'unifilaire. */
+  dropNote: DropRefusal | null;
   past: Project[];
   future: Project[];
 
@@ -72,6 +103,20 @@ interface State {
   remove: (id: string) => void;
   duplicate: (id: string) => void;
   move: (id: string, delta: number) => void;
+  /**
+   * Déplace des éléments (avec ce qui est en dessous) sous une cible ou juste avant / après elle, en une étape
+   * d'annulation. Renvoie la raison d'un refus (rien n'est changé), sinon null.
+   */
+  moveTo: (ids: string[], targetId: string, where: DropWhere) => DropRefusal | null;
+  copyNodes: (ids: string[]) => void;
+  cutNodes: (ids: string[]) => void;
+  /** Oublie une coupe en attente (Échap). */
+  cancelCut: () => void;
+  /**
+   * Colle sous `targetId` si c'est permis, sinon juste après lui : une copie (nouveaux identifiants), ou les éléments
+   * coupés déplacés. Renvoie les éléments collés, ou la raison d'un refus.
+   */
+  paste: (targetId: string) => { ids: string[] } | { refusal: DropRefusal };
   setMeta: (patch: Partial<ProjectMeta>) => void;
   setMeasurements: (patch: Partial<Measurements>) => void;
   startPlacing: (id: string | null) => void;
@@ -144,6 +189,8 @@ export const useStore = create<State>((set, get) => {
     placingId: null,
     linkingId: null,
     linkNote: null,
+    clipboard: null,
+    dropNote: null,
     past: [],
     future: [],
 
@@ -192,7 +239,9 @@ export const useStore = create<State>((set, get) => {
         // Projet sans numéro de dossier (fichier ancien, import) : numéro proposé, sans marquer le projet modifié
         project: project.meta.docNumber?.trim() ? project : { ...project, meta: { ...project.meta, docNumber: autoDocNumber(project.meta.date) } },
         fileName,
-        loadSeq: get().loadSeq + 1, dirty: false, selectedId: null, past: [], future: [], pageIndex: 0, placingId: null, linkingId: null, linkNote: null }),
+        loadSeq: get().loadSeq + 1, dirty: false, selectedId: null, past: [], future: [], pageIndex: 0, placingId: null, linkingId: null, linkNote: null, dropNote: null,
+        // Une coupe vise les éléments du projet fermé ; une copie peut se coller dans un autre projet
+        clipboard: get().clipboard?.mode === 'cut' ? null : get().clipboard }),
     markSaved: (fileName) => set((s) => ({ dirty: false, fileName: fileName ?? s.fileName })),
 
     setProps: (id, patch) => commit((p) => patchProps(p, id, patch)),
@@ -274,6 +323,63 @@ export const useStore = create<State>((set, get) => {
       set({ selectedId: copy.id });
     },
     move: (id, delta) => commit((p) => ({ ...p, roots: moveSibling(p.roots, id, delta) })),
+    moveTo: (ids, targetId, where) => {
+      const { roots } = get().project;
+      const top = topLevelIds(roots, ids);
+      const nodes = top.map((id) => findNode(roots, id)!);
+      const { refusal } = dropCheck(roots, nodes.map((n) => n.kind), targetId, where, top);
+      set({ dropNote: refusal });
+      if (refusal) return refusal;
+      commit((p) => {
+        const next = moveNodes(p.roots, top, targetId, where);
+        // Déposé à sa propre place : rien ne change, pas d'étape d'annulation
+        if (JSON.stringify(next) === JSON.stringify(p.roots)) return p;
+        return dropStaleSlots({ ...p, roots: next }, nodes);
+      });
+      return null;
+    },
+    copyNodes: (ids) => {
+      const { roots } = get().project;
+      const nodes = topLevelIds(roots, ids).map((id) => findNode(roots, id)!);
+      if (nodes.length) set({ clipboard: { mode: 'copy', nodes }, dropNote: null });
+    },
+    cutNodes: (ids) => {
+      const { roots } = get().project;
+      // L'origine ne se déplace pas
+      const top = topLevelIds(roots, ids).filter((id) => findParent(roots, id));
+      if (top.length) set({ clipboard: { mode: 'cut', ids: top }, dropNote: null });
+    },
+    cancelCut: () => {
+      if (get().clipboard?.mode === 'cut') set({ clipboard: null });
+    },
+    paste: (targetId) => {
+      const { clipboard, project } = get();
+      const roots = project.roots;
+      const ids = clipboard?.mode === 'cut' ? topLevelIds(roots, clipboard.ids) : [];
+      const nodes = clipboard?.mode === 'cut' ? ids.map((id) => findNode(roots, id)!) : (clipboard?.nodes ?? []);
+      const kinds = nodes.map((n) => n.kind);
+      // Sous l'élément visé si c'est permis, sinon juste après lui
+      const inside = dropCheck(roots, kinds, targetId, 'in', ids);
+      const where: DropWhere = inside.refusal ? 'after' : 'in';
+      const refusal = inside.refusal && dropCheck(roots, kinds, targetId, 'after', ids).refusal;
+      // Refus : la raison la plus parlante (« une prise ne va pas sous un tableau » plutôt que « pas à côté de l'origine »)
+      if (refusal) {
+        const why = inside.refusal!.key === 'drop.kind' && refusal.key === 'drop.root' ? inside.refusal! : refusal;
+        set({ dropNote: why });
+        return { refusal: why };
+      }
+      if (clipboard?.mode === 'cut') {
+        get().moveTo(ids, targetId, where);
+        set({ clipboard: null });
+        return { ids };
+      }
+      const map = new Map<string, string>();
+      const copies = nodes.map((n) => cloneWithNewIds(n, map));
+      // Comme « Dupliquer » : la copie garde l'origine des valeurs copiées
+      commit((p) => copyProvenance({ ...p, roots: insertAt(p.roots, copies, targetId, where) }, map));
+      set({ dropNote: null });
+      return { ids: copies.map((c) => c.id) };
+    },
     // Saisie de l'utilisateur : la valeur n'est plus « importée » (audit de clôture RGIE, D)
     setMeta: (patch) => commit((p) => clearProjectFields({ ...p, meta: { ...p.meta, ...patch } }, Object.keys(patch).map((k) => 'meta.' + k))),
     setMeasurements: (patch) => commit((p) => clearProjectFields({ ...p, measurements: { ...p.measurements, ...patch } }, Object.keys(patch).map((k) => 'measurements.' + k))),

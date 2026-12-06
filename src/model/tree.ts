@@ -1,6 +1,6 @@
 import { FILE_FORMAT } from '../brand';
 import type { ElNode, NodeKind, PlanPage, Project } from './types';
-import { defaultProps } from './schema';
+import { ALLOWED_CHILDREN, defaultProps } from './schema';
 
 export function uid(): string {
   if (typeof crypto !== 'undefined' && 'randomUUID' in crypto) return crypto.randomUUID();
@@ -326,4 +326,85 @@ export function chainIds(nodes: ElNode[], id: string | null): Set<string> {
   for (const a of up) out.add(a.id);
   for (const { node: n } of walk([top])) out.add(n.id);
   return out;
+}
+
+/** Où déposer des éléments par rapport à une cible : sous elle (dernier enfant), juste avant ou juste après elle. */
+export type DropWhere = 'in' | 'before' | 'after';
+
+/**
+ * Éléments de `ids` sans ceux dont un ancêtre est aussi dans `ids` (un descendant sélectionné suit son parent), dans
+ * l'ordre de l'arbre.
+ */
+export function topLevelIds(nodes: ElNode[], ids: Iterable<string>): string[] {
+  const set = new Set(ids);
+  const out: string[] = [];
+  const rec = (list: ElNode[]) => {
+    for (const n of list) {
+      if (set.has(n.id)) out.push(n.id);
+      else rec(n.children);
+    }
+  };
+  rec(nodes);
+  return out;
+}
+
+/** Raison d'un dépôt refusé (clé de traduction et paramètres), ou null s'il est permis. */
+export interface DropRefusal {
+  key: 'drop.self' | 'drop.root' | 'drop.kind' | 'drop.none';
+  child?: NodeKind;
+  parent?: NodeKind;
+}
+
+/**
+ * Dépôt de `kinds` (types des éléments déplacés ou collés) par rapport à `targetId` : parent qui les recevra et
+ * raison d'un refus. `moved` : éléments déplacés (un élément ne va ni dans lui-même ni dans ses descendants).
+ */
+export function dropCheck(
+  nodes: ElNode[],
+  kinds: NodeKind[],
+  targetId: string,
+  where: DropWhere,
+  moved: string[] = [],
+): { parent: ElNode | null; refusal: DropRefusal | null } {
+  if (!kinds.length) return { parent: null, refusal: { key: 'drop.none' } };
+  const target = findNode(nodes, targetId);
+  if (!target) return { parent: null, refusal: { key: 'drop.none' } };
+  const parent = where === 'in' ? target : findParent(nodes, targetId);
+  if (!parent) return { parent: null, refusal: { key: 'drop.root' } };
+  for (const id of moved) {
+    const m = findNode(nodes, id);
+    if (!m) continue;
+    if (!findParent(nodes, id)) return { parent, refusal: { key: 'drop.root' } };
+    // Ni dans lui-même ni dans un de ses descendants (ni à côté de lui-même)
+    if (findNode([m], parent.id) || (where !== 'in' && id === targetId)) return { parent, refusal: { key: 'drop.self' } };
+  }
+  const bad = kinds.find((k) => !ALLOWED_CHILDREN[parent.kind].includes(k));
+  if (bad) return { parent, refusal: { key: 'drop.kind', child: bad, parent: parent.kind } };
+  return { parent, refusal: null };
+}
+
+/**
+ * Déplace les éléments `ids` (dans l'ordre de l'arbre, sous-arbres entiers) sous la cible ou à côté d'elle. Les
+ * vérifications sont celles de `dropCheck` (faites avant) ; ici, seulement le déplacement.
+ */
+export function moveNodes(nodes: ElNode[], ids: string[], targetId: string, where: DropWhere): ElNode[] {
+  const top = topLevelIds(nodes, ids);
+  const moving = top.map((id) => findNode(nodes, id)).filter((n): n is ElNode => !!n);
+  if (!moving.length) return nodes;
+  let rest = nodes;
+  for (const n of moving) rest = removeNode(rest, n.id);
+  return insertAt(rest, moving, targetId, where);
+}
+
+/** Insère `items` sous la cible (en dernier) ou juste avant / après elle. */
+export function insertAt(nodes: ElNode[], items: ElNode[], targetId: string, where: DropWhere): ElNode[] {
+  if (where === 'in') return updateNode(nodes, targetId, (p) => ({ ...p, children: [...p.children, ...items] }));
+  const parent = findParent(nodes, targetId);
+  if (!parent) return nodes;
+  return updateNode(nodes, parent.id, (p) => {
+    const children = [...p.children];
+    const i = children.findIndex((c) => c.id === targetId);
+    children.splice(where === 'before' ? i : i + 1, 0, ...items);
+    return { ...p, children };
+  });
 }
