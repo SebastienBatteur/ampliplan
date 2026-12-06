@@ -1,5 +1,6 @@
 import { NumberField } from './NumberField';
 import { askConfirm, askText, showMessage } from './appDialog';
+import { AddMenu } from './AddMenu';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { usePlanGroup } from './nodeGroup';
 import { useStore } from '../store';
@@ -358,7 +359,7 @@ export function PlanView() {
   const selChain = useChain();
   const select = useStore((s) => s.select);
   const placingId = useStore((s) => s.placingId);
-  const { placeSymbol, moveSymbol, startPlacing, rotateSymbol, unplaceSymbol, editPage, addPage } = useStore.getState();
+  const { placeSymbol, moveSymbol, startPlacing, rotateSymbol, unplaceSymbol, editPage, addPage, renamePage, deletePage } = useStore.getState();
   const fileName = useStore((s) => s.fileName);
   const t = useStore((s) => s.t);
   const { find, numbering, byNode, labelFn } = useDerived();
@@ -392,6 +393,18 @@ export function PlanView() {
   const [roomPoly, setRoomPoly] = useState<Pt[] | null>(null);
   const roomStart = useRef<Pt | null>(null);
   const [sel, setSel] = useState<PlanSel>(null);
+  // Menu d'un onglet de page (clic droit ou double-clic) : renommer, supprimer
+  const [pageMenu, setPageMenu] = useState<{ index: number; x: number; y: number } | null>(null);
+  // Largeur des onglets de pages et boutons de droite : la barre d'outils s'arrête avant (pas de chevauchement)
+  const toolsRef = useRef<HTMLDivElement>(null);
+  const [toolsW, setToolsW] = useState(0);
+  useEffect(() => {
+    const el = toolsRef.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() => setToolsW(Math.ceil(el.getBoundingClientRect().width)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
   /** Sélection multiple (Ctrl, Cmd ou Maj + clic, cadre) : vide hors sélection multiple. */
   const [group, setGroup] = useState<PlanPick[]>([]);
   /** Cadre de sélection en cours (Ctrl ou Maj + glisser depuis une zone vide) ; `base` : sélection avant le cadre. */
@@ -885,7 +898,7 @@ export function PlanView() {
   const empty = !page.walls.length && !page.symbols.length && !page.images.length;
 
   return (
-    <div className="canvas-wrap stacked">
+    <div className="canvas-wrap stacked" style={toolsW ? ({ '--plan-tools-w': `${toolsW + 16}px` } as React.CSSProperties) : undefined}>
       <button className="stack-toggle narrow-only" aria-expanded={toolsOpen} onClick={() => setToolsOpen((v) => !v)}>
         <span className="twisty">{toolsOpen ? '▾' : '▸'}</span> {t('plan.tools')}
       </button>
@@ -1072,26 +1085,46 @@ export function PlanView() {
           </button>
         )}
         </span>
-        {selSymbol && (
-          <>
-            {isWallNode(selSymbol.nodeId) && !selSymbol.autoRotate && (
-              <button
-                onClick={() => editPage((pg) => ({ ...pg, symbols: pg.symbols.map((x) => (x.nodeId === selSymbol.nodeId ? { ...x, autoRotate: true } : x)) }))}
-              >
-                {t('plan.faceWall')}
-              </button>
-            )}
-            <button onClick={() => rotateSymbol(selSymbol.nodeId, 90)}>{t('plan.rotate')}</button>
-            <button onClick={() => unplaceSymbol(selSymbol.nodeId)}>{t('plan.unplace')}</button>
-          </>
-        )}
       </div>
-      <div className="canvas-tools">
-        {project_.plan.pages.map((p, i) => (
-          <button key={p.id} className={i === pageIndex ? 'active' : ''} onClick={() => setPage(i)}>
-            {p.name}
-          </button>
-        ))}
+      <div className="canvas-tools" ref={toolsRef}>
+        {project_.plan.pages.map((p, i) => {
+          const menu = (e: React.MouseEvent) => {
+            e.preventDefault();
+            setPage(i);
+            setPageMenu({ index: i, x: e.clientX, y: e.clientY });
+          };
+          return (
+            <button key={p.id} className={i === pageIndex ? 'active' : ''} onClick={() => setPage(i)} onContextMenu={menu} onDoubleClick={menu} title={t('plan.pageMenuHelp')}>
+              {p.name}
+            </button>
+          );
+        })}
+        {pageMenu && project_.plan.pages[pageMenu.index] && (
+          <AddMenu
+            at={{ x: pageMenu.x, y: pageMenu.y }}
+            onClose={() => setPageMenu(null)}
+            noAdd
+            actions={[
+              {
+                label: t('plan.renamePage'),
+                run: () => {
+                  const i = pageMenu.index;
+                  void askText(t('plan.pageName'), project_.plan.pages[i].name).then((name) => name?.trim() && renamePage(i, name.trim()));
+                },
+              },
+              {
+                label: t('plan.deletePage'),
+                danger: true,
+                run: () => {
+                  const i = pageMenu.index;
+                  const pg = project_.plan.pages[i];
+                  if (project_.plan.pages.length <= 1) return void showMessage(t('plan.deleteLastPage'));
+                  void askConfirm(t('plan.deletePageConfirm', { name: pg.name, n: pg.symbols.length })).then((ok) => ok && deletePage(i));
+                },
+              },
+            ]}
+          />
+        )}
         <button
           onClick={async () => {
             const name = await askText(t('plan.pageName'), t('plan.page') + ' ' + (project_.plan.pages.length + 1));
@@ -1118,6 +1151,29 @@ export function PlanView() {
       {traceStep && <BusyBar label={t('plan.traceStep.' + traceStep)} />}
       {empty && tool === 'select' && <div className="empty-hint">{t('plan.empty')}</div>}
       {sel && tool === 'select' && <PlanItemPanel page={page} sel={sel} onDelete={deleteSel} />}
+      {/* Symbole de l'installation sélectionné : même panneau qu'un meuble (pivoter, orienter vers le mur, retirer) */}
+      {!sel && selSymbol && tool === 'select' && !placingNode && (
+        <div className="plan-item-panel plan-symbol-panel">
+          <strong>{[numbering.get(selSymbol.nodeId), find(selSymbol.nodeId) ? labelFn.title(find(selSymbol.nodeId)!) : ''].filter(Boolean).join(' ')}</strong>
+          <div className="row">
+            <button onClick={() => rotateSymbol(selSymbol.nodeId, 270)} title="-90°">
+              ⟲ 90°
+            </button>
+            <button onClick={() => rotateSymbol(selSymbol.nodeId, 90)} title="+90°">
+              ⟳ 90°
+            </button>
+          </div>
+          {isWallNode(selSymbol.nodeId) && !selSymbol.autoRotate && (
+            <button onClick={() => editPage((pg) => ({ ...pg, symbols: pg.symbols.map((x) => (x.nodeId === selSymbol.nodeId ? { ...x, autoRotate: true } : x)) }))}>
+              {t('plan.faceWall')}
+            </button>
+          )}
+          <p className="muted small">{t('plan.symbolHelp')}</p>
+          <button className="danger" onClick={() => unplaceSymbol(selSymbol.nodeId)}>
+            {t('plan.unplace')}
+          </button>
+        </div>
+      )}
       {groupNow.length > 1 && tool === 'select' && (
         <div className="plan-item-panel plan-group-panel">
           <strong>{t('plan.group.count', { n: groupNow.length })}</strong>

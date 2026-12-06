@@ -2,6 +2,16 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Plan : pages, barre d'outils, panneau des symboles (2026-12-06)
+
+- Clic droit ou double-clic sur l'onglet d'une page : « Renommer la page », « Supprimer la page » (confirmation ; les
+  éléments posés dessus redeviennent « pas encore placés » et restent dans l'unifilaire ; Ctrl+Z annule ; la dernière
+  page ne se supprime pas).
+- La barre d'outils du plan s'arrête avant les onglets de pages et les boutons de droite (largeur mesurée) : plus de
+  boutons cachés quand il y a plusieurs pages.
+- Un symbole de l'installation sélectionné sur le plan ouvre le même panneau qu'un meuble : ⟲ 90°, ⟳ 90°, « Orienter
+  vers le mur », « Retirer du plan » (au lieu de boutons ajoutés à la barre d'outils).
+
 ### Valeurs « ? » : bouton « Vérifié sur place » (2026-12-06)
 
 - Un élément dont des valeurs viennent d'une photo, d'un document ou d'un import (marque « ? ») montre dans ses

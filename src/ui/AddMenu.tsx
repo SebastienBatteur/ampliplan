@@ -15,13 +15,14 @@ const COMMON: NodeKind[] = ['protection', 'cable', 'board', 'socket', 'switch', 
  * au doigt) sur l'unifilaire ou l'arborescence ; l'élément ajouté est sélectionné, prêt à être rempli. Au clic
  * droit, les actions sur l'élément (`actions`, voir nodeActions) viennent en tête.
  */
-export function AddMenu({ node, at, onClose, actions = [], noAdd = false }: { node: ElNode; at: { x: number; y: number }; onClose: () => void; actions?: MenuAction[]; noAdd?: boolean }) {
+export function AddMenu({ node, at, onClose, actions = [], noAdd = false }: { node?: ElNode; at: { x: number; y: number }; onClose: () => void; actions?: MenuAction[]; noAdd?: boolean }) {
   const t = useStore((s) => s.t);
   const addChild = useStore((s) => s.addChild);
   const ref = useRef<HTMLDivElement>(null);
   // Sous une protection : aussi les éléments de ligne, posés sur le câble du circuit (créé au besoin, voir addChild)
-  const allowed = node.kind === 'protection' ? [...new Set([...ALLOWED_CHILDREN.protection, ...ALLOWED_CHILDREN.cable])] : ALLOWED_CHILDREN[node.kind];
-  const kinds = (noAdd ? [] : [...allowed]).sort((a, b) => {
+  // Sans élément (menu d'un onglet de page…) : seulement les actions
+  const allowed = !node ? [] : node.kind === 'protection' ? [...new Set([...ALLOWED_CHILDREN.protection, ...ALLOWED_CHILDREN.cable])] : ALLOWED_CHILDREN[node.kind];
+  const kinds = (noAdd || !node ? [] : [...allowed]).sort((a, b) => {
     const ia = COMMON.indexOf(a);
     const ib = COMMON.indexOf(b);
     return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib);
@@ -62,7 +63,7 @@ export function AddMenu({ node, at, onClose, actions = [], noAdd = false }: { no
           key={k}
           role="menuitem"
           onClick={() => {
-            addChild(node.id, k);
+            if (node) addChild(node.id, k);
             onClose();
           }}
         >

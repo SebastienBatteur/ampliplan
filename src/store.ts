@@ -128,6 +128,10 @@ interface State {
   /** Modifie la page de plan affichée (murs, ouvertures, textes, fond de plan). */
   editPage: (fn: (page: PlanPage) => PlanPage) => void;
   addPage: (name: string) => void;
+  /** Renomme la page `index` du plan. */
+  renamePage: (index: number, name: string) => void;
+  /** Supprime la page `index` (jamais la dernière) : ses éléments redeviennent « pas encore placés ». */
+  deletePage: (index: number) => void;
   /** Disposition d'un tableau (id du nœud tableau). */
   setBoardLayout: (boardId: string, layout: BoardLayout) => void;
   /** Modification globale du projet (une seule étape d'annulation). */
@@ -430,6 +434,16 @@ export const useStore = create<State>((set, get) => {
     addPage: (name) => {
       commit((p) => ({ ...p, plan: { ...p.plan, pages: [...p.plan.pages, emptyPage(name)] } }));
       set({ pageIndex: get().project.plan.pages.length - 1 });
+    },
+    renamePage: (index, name) => {
+      commit((p) => ({ ...p, plan: { ...p.plan, pages: p.plan.pages.map((pg, i) => (i === index ? { ...pg, name } : pg)) } }));
+    },
+    deletePage: (index) => {
+      const { project, pageIndex } = get();
+      if (project.plan.pages.length <= 1 || !project.plan.pages[index]) return;
+      commit((p) => ({ ...p, plan: { ...p.plan, pages: p.plan.pages.filter((_, i) => i !== index) } }));
+      // La page affichée reste la même si elle est après ; sinon la précédente
+      set({ pageIndex: Math.max(0, pageIndex > index || pageIndex === project.plan.pages.length - 1 ? pageIndex - 1 : pageIndex) });
     },
     applyProject: (fn) => commit(fn),
     undo: () => {

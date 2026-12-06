@@ -979,7 +979,8 @@ main {
   position: absolute;
   top: 8px;
   left: 8px;
-  right: 220px;
+  /* Avant les onglets de pages et boutons de droite (.canvas-tools), dont la largeur est mesurée */
+  right: var(--plan-tools-w, 220px);
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
