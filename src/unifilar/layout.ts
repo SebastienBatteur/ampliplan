@@ -329,16 +329,19 @@ export function layoutUnifilar(
     prims.push({ t: 'line', x1: ownW, y1: cy, x2: rx, y2: cy, n: node.id });
     let y = 0;
     let w = 0;
+    let firstY = cy;
     let lastY = cy;
     kids.forEach((k, i) => {
       const ty = y + k.entry;
+      firstY = Math.min(firstY, ty);
       prims.push({ t: 'line', x1: rx, y1: ty, x2: rx + 10, y2: ty, n: node.children[i].id });
       prims.push(...shift(k.prims, rx + 10, y));
       lastY = ty;
       y += k.h + ROW_GAP;
       w = Math.max(w, rx + 10 + k.w);
     });
-    prims.push({ t: 'line', x1: rx, y1: cy, x2: rx, y2: lastY, n: node.id });
+    // De la première à la dernière branche, axe compris (l'axe est abaissé sous un cadre domotique)
+    prims.push({ t: 'line', x1: rx, y1: firstY, x2: rx, y2: Math.max(cy, lastY), n: node.id });
     return { w, h: Math.max(ownH, y - ROW_GAP), entry: cy, prims };
   };
 

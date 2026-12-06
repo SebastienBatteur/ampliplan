@@ -42,4 +42,20 @@ describe('repère d’une unité de commande domotique', () => {
     expect(symbolTop(sw, 'h')).toBeGreaterThan(symbolSize(sw, 'h').h / 2);
     expect(label.y).toBeLessThanOrEqual(frameTop - 3);
   });
+
+  it('deux lampes sous le cadre : la colonne de dérivation relie les deux branches', () => {
+    const two = createNode('switch', { ctlPush: true });
+    const a = createNode('light');
+    const b = createNode('light');
+    two.children = [a, b];
+    const cable = createNode('cable');
+    cable.children = [two];
+    const { prims } = layoutUnifilar([cable], L);
+    const stubs = prims.filter((p) => p.t === 'line' && p.y1 === p.y2 && (p.n === a.id || p.n === b.id));
+    const column = prims.find((p) => p.t === 'line' && p.x1 === p.x2 && p.n === two.id);
+    if (column?.t !== 'line' || stubs.length !== 2) throw new Error('colonne ou branches absentes');
+    const top = Math.min(column.y1, column.y2);
+    const bottom = Math.max(column.y1, column.y2);
+    for (const st of stubs) if (st.t === 'line') expect(st.y1 >= top && st.y1 <= bottom).toBe(true);
+  });
 });
