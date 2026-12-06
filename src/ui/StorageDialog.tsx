@@ -272,6 +272,8 @@ export function StorageDialog({
                   </span>
                   <button
                     className="danger small-btn"
+                    aria-label={`${t('action.delete')} ${i.name}`}
+                    title={t('action.delete')}
                     onClick={() =>
                       run(async () => {
                         if (!(await askConfirm(t('storage.deleteConfirm', { name: i.name })))) return;

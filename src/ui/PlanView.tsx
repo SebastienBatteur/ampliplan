@@ -1108,7 +1108,9 @@ export function PlanView() {
       {placingNode ? (
         <div className="hint">
           {t('plan.placeHint', { name: [numbering.get(placingNode.id), labelFn.title(placingNode)].filter(Boolean).join(' ') })}{' '}
-          <button onClick={() => startPlacing(null)}>✕</button>
+          <button onClick={() => startPlacing(null)} aria-label={t('action.cancel')} title={t('action.cancel')}>
+            ✕
+          </button>
         </div>
       ) : (
         hint && <div className="hint">{hint}</div>

@@ -857,7 +857,7 @@ export function BoardView() {
                 <button type="submit" className="primary" disabled={!unlock}>
                   {t('ai.unlock')}
                 </button>
-                <button type="button" onClick={() => setUnlock(null)}>
+                <button type="button" onClick={() => setUnlock(null)} aria-label={t('action.cancel')} title={t('action.cancel')}>
                   ✕
                 </button>
               </form>
