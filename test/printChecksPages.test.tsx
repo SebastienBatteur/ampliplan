@@ -34,14 +34,15 @@ describe('Dossier imprimé : pages des constats', () => {
 
   it('constats longs : moins de constats par page, aucun perdu, note au-dessus du tableau', () => {
     // Texte réel d'un constat sur plusieurs lignes (circuit dédié)
-    const long = Array.from({ length: 30 }, (_, i) => finding(i, 'R-DEDICATED-CIRCUIT'));
+    const long = Array.from({ length: 60 }, (_, i) => finding(i, 'R-DEDICATED-CIRCUIT'));
     expect(t('rule.R-DEDICATED-CIRCUIT').length).toBeGreaterThan(80);
     const pages = checkPages(long);
-    expect(pages.length).toBeGreaterThan(Math.ceil(30 / 22));
+    // Plus de pages qu'à nombre fixe de constats (34 par page portrait)
+    expect(pages.length).toBeGreaterThan(Math.ceil(60 / 34));
     // Chaque constat une fois (plus un titre de groupe par page au plus)
     const total = pages.reduce((n, h) => n + rows(h), 0);
-    expect(total).toBeGreaterThanOrEqual(30);
-    expect(total).toBeLessThanOrEqual(30 + pages.length);
+    expect(total).toBeGreaterThanOrEqual(60);
+    expect(total).toBeLessThanOrEqual(60 + pages.length);
     for (const h of pages) expect(h.indexOf('print-note')).toBeLessThan(h.indexOf('<table'));
   });
 

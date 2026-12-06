@@ -259,7 +259,12 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
   const ah = paper.h - 2 * PAD - CART_H - 4;
   const pages: PageDef[] = [];
   /** Portrait si le dessin (w × h) y est imprimé plus grand qu'en paysage : tableau de plusieurs rangées, plan plus haut que large. */
-  const portraitFor = (w: number, h: number) => Math.min((paper.h - 2 * PAD) / w, (paper.w - 2 * PAD - CART_H - 4) / h) > Math.min(aw / w, ah / h);
+  // Zone de dessin d'une page portrait
+  const pw = paper.h - 2 * PAD;
+  const ph = paper.w - 2 * PAD - CART_H - 4;
+  const portraitFor = (w: number, h: number) => Math.min(pw / w, ph / h) > Math.min(aw / w, ah / h);
+  /** Pages de texte et tableaux (après le tableau, sauf les étiquettes 1:1) en portrait : lignes par page à la hauteur. */
+  const rowsFor = (landscapeRows: number) => Math.floor((landscapeRows * ph) / ah);
 
   if (sec.unifilar) {
     const lay = layoutUnifilar(project.roots, labelFn, { up: project.meta.unifilarDirection !== 'down' });
@@ -345,10 +350,11 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
   if (sec.circuits) {
     const rows = circuitRows(project, numbering, labelFn);
-    const perPage = format === 'A3' ? 30 : 20;
+    const perPage = rowsFor(format === 'A3' ? 30 : 20);
     for (let i = 0; i < Math.max(1, Math.ceil(rows.length / perPage)); i++) {
       pages.push({
         kind: t('print.circuits'),
+        portrait: true,
         body: (
           <>
             <table className="print-table">
@@ -386,6 +392,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     const items = legendItems(project, t);
     pages.push({
       kind: t('print.legend'),
+      portrait: true,
       body: (
         <div className="legend-grid">
           {[...items.filter((x) => !x.offTable), ...items.filter((x) => x.offTable)].map((it, i, all) => {
@@ -455,6 +462,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     // 4 étiquettes de 90 × 55 mm (format carte de visite, à découper et coller dans la porte du coffret)
     pages.push({
       kind: t('print.qrLabel'),
+      portrait: true,
       noWatermark: true,
       body: (
         <div className="qr-labels">
@@ -510,6 +518,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     }
     pages.push({
       kind: t('print.measures'),
+      portrait: true,
       body: (
         <div style={{ width: '100%', alignSelf: 'flex-start' }}>
           <table className="print-table">
@@ -542,10 +551,11 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
   if (sec.bom) {
     const lines = billOfMaterials(project, numbering, ctx.lang, t, getRulePack(project.meta.ruleset).equivalents);
-    const perPage = format === 'A3' ? 26 : 16;
+    const perPage = rowsFor(format === 'A3' ? 26 : 16);
     for (let i = 0; i < Math.max(1, Math.ceil(lines.length / perPage)); i++)
       pages.push({
         kind: t('print.bom'),
+        portrait: true,
         body: (
           <div>
             <BomTable lines={lines.slice(i * perPage, (i + 1) * perPage)} compact />
@@ -562,8 +572,8 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     const corrections = proposedCorrections(project);
     // Liste des travaux sur plusieurs pages (revue du 29/11/2026, point 10) : quelques lignes sous la synthèse, la suite
     // sur des pages « Synthèse » de même format.
-    const first = format === 'A3' ? 14 : 8;
-    const next = format === 'A3' ? 34 : 22;
+    const first = rowsFor(format === 'A3' ? 14 : 8);
+    const next = rowsFor(format === 'A3' ? 34 : 22);
     const chunks: (typeof corrections)[] = [corrections.slice(0, first)];
     for (let i = first; i < corrections.length; i += next) chunks.push(corrections.slice(i, i + next));
     const correctionTable = (list: typeof corrections, k: number) =>
@@ -592,6 +602,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       );
     pages.push({
       kind: t('print.summary'),
+      portrait: true,
       body: (
         <div className="print-summary">
           <p className="print-note">
@@ -607,7 +618,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
         </div>
       ),
     });
-    for (let k = 1; k < chunks.length; k++) pages.push({ kind: t('print.summary'), body: <div className="print-summary">{correctionTable(chunks[k], k)}</div> });
+    for (let k = 1; k < chunks.length; k++) pages.push({ kind: t('print.summary'), portrait: true, body: <div className="print-summary">{correctionTable(chunks[k], k)}</div> });
   }
 
   if (sec.checks && ctx.findings.length) {
@@ -622,16 +633,16 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
         ? 2
         : Math.max(
             // État de connaissance : bloc à part sous le statut
-            textLines(t('status.' + (r.f.status ?? 'warning')) + blockingText(r.f, t), CHECK_COLS[0] * (aw - 4)) +
-              (knowledgeText(r.f, t) ? textLines(knowledgeText(r.f, t), CHECK_COLS[0] * (aw - 4)) : 0),
+            textLines(t('status.' + (r.f.status ?? 'warning')) + blockingText(r.f, t), CHECK_COLS[0] * (pw - 4)) +
+              (knowledgeText(r.f, t) ? textLines(knowledgeText(r.f, t), CHECK_COLS[0] * (pw - 4)) : 0),
             // Même texte que la cellule, mention « Dérogation : » comprise
             textLines(
               ruleText(r.f, t) + (r.f.derogation ? ' — ' + t('status.derogation') + t('punct.colon') + ' ' + derogationText(r.f.derogation, t) : ''),
-              CHECK_COLS[2] * (aw - 4),
+              CHECK_COLS[2] * (pw - 4),
             ),
-            textLines(r.f.ruleId, CHECK_COLS[3] * (aw - 4)),
+            textLines(r.f.ruleId, CHECK_COLS[3] * (pw - 4)),
           );
-    const budget = (ah - CHECK_NOTE_H) / CHECK_LINE_H;
+    const budget = (ph - CHECK_NOTE_H) / CHECK_LINE_H;
     const starts: number[] = [];
     for (let i = 0, used = Infinity; i < rows.length; i++) {
       const h = lines(rows[i]) + CHECK_ROW_PAD;
@@ -645,6 +656,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       const end = starts[k + 1] ?? rows.length;
       pages.push({
         kind: t('print.checks'),
+        portrait: true,
         body: (
           <>
             <p className="print-note">

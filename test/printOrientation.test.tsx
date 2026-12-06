@@ -1,13 +1,14 @@
 /**
  * Dossier imprimé : tableau et plan en portrait quand le dessin y est imprimé plus grand (retour d'usage du
- * 5/12/2026) ; les autres pages restent en paysage.
+ * 5/12/2026) ; pages de texte en portrait (6/12/2026) ; unifilaire et étiquettes 1:1 en paysage.
  */
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { makeLabelFn } from '../src/ui/labels';
 import { buildPages, PrintDocument, type PrintSections } from '../src/print/PrintDocument';
 import { enclosures } from '../src/board/model';
-import { computeNumbering, emptyProject } from '../src/model/tree';
+import { computeNumbering, createNode, emptyProject } from '../src/model/tree';
+import { checkProject } from '../src/rules';
 import { translate } from '../src/i18n';
 import type { Project } from '../src/model/types';
 
@@ -51,6 +52,32 @@ describe('Dossier imprimé : orientation des pages', () => {
   it('plan plus haut que large en portrait, plus large que haut en paysage', () => {
     expect(orientation(project(2, 6000, 12000), t('print.plan'))).toBe('portrait');
     expect(orientation(project(2, 12000, 6000), t('print.plan'))).toBe('paysage');
+  });
+
+  it('pages de texte en portrait (circuits, légende, mesures, métré, synthèse, constats) ; étiquettes 1:1 en paysage', () => {
+    const p = project(2, 12000, 6000);
+    const numbering = computeNumbering(p.roots);
+    const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: checkProject(p), draft: 'none' as const, lang: 'fr' as const };
+    const all: PrintSections = { unifilar: true, plan: true, board: true, circuits: true, legend: true, labels: true, checks: true, measures: true, bom: true, qrLabel: true };
+    const pages = buildPages(ctx, 'A4', all);
+    const orient = (kind: string) => pages.filter((pg) => pg.kind.startsWith(kind)).map((pg) => !!pg.portrait);
+    for (const k of ['print.circuits', 'print.legend', 'print.measures', 'print.bom', 'print.summary', 'print.checks', 'print.qrLabel']) {
+      expect(orient(t(k)).length, k).toBeGreaterThan(0);
+      expect(orient(t(k)).every(Boolean), k).toBe(true);
+    }
+    expect(orient(t('print.labels') + ' —')).toEqual([false]);
+    expect(orient(t('print.unifilar')).some(Boolean)).toBe(false);
+  });
+
+  it('liste des circuits en portrait : plus de lignes par page qu’en paysage', () => {
+    const p = project(2, 12000, 6000);
+    const board30 = p.roots[0].children[0].children[0].children[0].children.find((c) => c.kind === 'protection')!.children[0];
+    for (let i = 0; i < 30; i++) board30.children.push(createNode('protection', { device: 'mcb', ratedCurrent: 16, circuitName: 'C' + i }));
+    const numbering = computeNumbering(p.roots);
+    const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: [], draft: 'none' as const, lang: 'fr' as const };
+    const pages = buildPages(ctx, 'A4', { ...SECTIONS, unifilar: false, plan: false, board: false, circuits: true });
+    // 30 circuits : deux pages en paysage (20 par page), une seule en portrait
+    expect(pages.filter((pg) => pg.kind === t('print.circuits'))).toHaveLength(1);
   });
 
   it('l’unifilaire reste en paysage', () => {

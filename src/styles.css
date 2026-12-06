@@ -1419,6 +1419,13 @@ button.link {
 .print-page.portrait {
   page: portrait;
 }
+/* Portrait : légende sur deux colonnes, filigrane réduit pour tenir dans la largeur */
+.print-page.portrait .legend-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+.print-page.portrait .watermark {
+  font-size: 10mm;
+}
 .print-body {
   flex: 1;
   min-height: 0;
