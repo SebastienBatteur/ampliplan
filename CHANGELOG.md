@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Transformateur : sortie en courant continu (2026-12-06)
+
+- Nouvelle case « Sortie en courant continu (alimentation AC → DC) » sur le transformateur, pour une alimentation à
+  découpage sur rail (ex. 230 V → 24 V continu) : signe du courant continu « ═ » au-dessus du secondaire sur
+  l'unifilaire, « sortie continue » dans la liste du matériel (sans la norme EN 61558-2-6, propre au transformateur
+  de sécurité).
+
 ### Tableau : lettre d'un départ, unités domotiques sur le rail (2026-12-06)
 
 - Une lettre imposée sur la protection d'un départ vers un sous-tableau devient son repère : elle apparaît sur

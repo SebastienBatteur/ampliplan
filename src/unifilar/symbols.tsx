@@ -777,6 +777,13 @@ function Horizontal({ n, bare }: { n: ElNode; bare?: boolean }) {
           {lead(4)}
           <circle cx={12} cy={0} r={7} className="nofill" />
           <circle cx={21} cy={0} r={7} className="nofill" />
+          {/* Sortie en courant continu (alimentation AC → DC) : « ═ » au-dessus du secondaire, trait plein sur trait interrompu */}
+          {n.props.dcOutput === true && (
+            <>
+              <path d="M17.5 -11 h7" className="nofill" />
+              <path d="M17.5 -9 h7" className="nofill" strokeDasharray="2 1" />
+            </>
+          )}
           {bare === undefined && <SourceNote lines={[n.props.uPrimary && n.props.uSecondary ? `${n.props.uPrimary}/${n.props.uSecondary} V` : '', n.props.power ? `${n.props.power} VA` : '']} />}
         </g>
       );

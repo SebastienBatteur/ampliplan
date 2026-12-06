@@ -124,7 +124,12 @@ function describe(n: ElNode, lang: Lang, t: T, eq: Record<string, string>): { de
     case 'relay':
       return { desc: t('enum.relayType.' + String(p.relayType ?? 'relay')), std: '', qty: 1 };
     case 'transformer':
-      return { desc: [t('kind.transformer'), ...flag(p.safety, t('bom.safetyTransformer'))].join(' · '), std: p.safety === true ? 'EN 61558-2-6' : '', qty: 1 };
+      // Sortie continue : alimentation AC → DC ; la norme du transformateur de sécurité (61558-2-6) ne s'applique pas d'office
+      return {
+        desc: [t('kind.transformer'), ...flag(p.safety, t('bom.safetyTransformer')), ...flag(p.dcOutput, t('bom.dcOutput'))].join(' · '),
+        std: p.safety === true && p.dcOutput !== true ? 'EN 61558-2-6' : '',
+        qty: 1,
+      };
     case 'solarPanel':
       return { desc: [t('kind.solarPanel'), p.name ? String(p.name) : ''].filter(Boolean).join(' · '), std: '', qty: Math.max(1, Number(p.count) || 1) };
     case 'inverter':

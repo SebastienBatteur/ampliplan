@@ -257,6 +257,8 @@ export const PROP_SCHEMAS: Partial<Record<NodeKind, PropDef[]>> = {
     // Tableau 2.23 H : caractéristiques des sources (Uprim/Usec, Pn), sur le schéma ou dans le dossier
     { key: 'uPrimary', type: 'number', unit: 'V' },
     { key: 'uSecondary', type: 'number', unit: 'V' },
+    // Alimentation à découpage AC → DC sur rail (ex. 230 V → 24 V continu) : sortie en courant continu
+    { key: 'dcOutput', type: 'bool', default: false },
     { key: 'power', type: 'number', unit: 'VA' },
     { key: 'inBoard', type: 'bool', default: false },
     { key: 'modules', type: 'number', unit: 'mod' },
