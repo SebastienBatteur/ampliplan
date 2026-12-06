@@ -439,9 +439,21 @@ export function App() {
       .catch(() => undefined);
     // Enregistrements restés en attente à la fermeture (pas de réseau, reconnexion) : proposés à la reprise
     setResume(listPending()[0] ?? null);
+    // Échec (stockage plein, navigation privée) : signalé une fois, de nouveau seulement après un brouillon réussi
+    let draftWarned = false;
     const keepDraft = () => {
       const st = useStore.getState();
-      if (st.dirty) void browserSave(draftId(), st.fileName || st.project.meta.title, st.project, 'any').catch(() => undefined);
+      if (!st.dirty) return;
+      browserSave(draftId(), st.fileName || st.project.meta.title, st.project, 'any').then(
+        () => {
+          draftWarned = false;
+        },
+        (e: unknown) => {
+          if (draftWarned) return;
+          draftWarned = true;
+          setToast({ text: st.t('draft.saveFailed', { reason: errorText(e, st.t) }) });
+        },
+      );
     };
     const id = setInterval(keepDraft, 20000);
     const onHide = () => document.visibilityState === 'hidden' && keepDraft();

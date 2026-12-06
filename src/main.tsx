@@ -6,6 +6,7 @@ import { useStore } from './store';
 import { importTrikker } from './import/trikker';
 import { registerServiceWorker, watchStaleChunks } from './appUpdate';
 import { persistIfDataStored } from './io/persist';
+import { CrashGuard } from './ui/CrashGuard';
 
 // Nouvelle version en ligne pendant que la page est ouverte : proposer de recharger
 watchStaleChunks();
@@ -26,6 +27,8 @@ if (!('__TAURI_INTERNALS__' in window)) void persistIfDataStored();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <App />
+    <CrashGuard>
+      <App />
+    </CrashGuard>
   </StrictMode>,
 );

@@ -3394,3 +3394,18 @@ body.resizing-h * {
   color: var(--muted);
   padding: 2px 0;
 }
+/* Erreur d'affichage : écran de secours (src/ui/CrashGuard.tsx) */
+.crash-screen {
+  max-width: 560px;
+  margin: 15vh auto;
+  padding: 0 20px;
+  line-height: 1.5;
+}
+.crash-screen h1 {
+  font-size: 20px;
+}
+.crash-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
