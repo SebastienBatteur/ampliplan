@@ -2,6 +2,12 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Chute de tension : conseil selon la méthode de calcul (2026-12-06)
+
+- Calcul au calibre de la protection : le conseil invite d'abord à indiquer la puissance de toutes les charges du
+  circuit, pour obtenir la chute au courant réel. Calcul avec les puissances saisies : le conseil ne parle plus du
+  calibre.
+
 ### Longueurs de câble estimées : trajet le plus éloigné, hauteur de la pièce (2026-12-06)
 
 - La chute de tension et la longueur protégée contre les courts-circuits utilisent la longueur estimée du tableau au

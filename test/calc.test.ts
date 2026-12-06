@@ -1,4 +1,5 @@
 import { calcCircuit, cableRho, RHO_AL, RHO_CU } from '../src/calc/electrical';
+import { fr } from '../src/i18n/fr';
 import { balanceProject, imbalance } from '../src/calc/balance';
 import { checkProject } from '../src/rules';
 import { createNode, emptyProject } from '../src/model/tree';
@@ -200,6 +201,22 @@ describe('méthode détaillée (puissances connues)', () => {
     const without = make();
     expect(without).toContain('R-VDROP');
     expect(without).not.toContain('R-VDROP-RATING');
+  });
+  it('conseil : au calibre, indiquer les puissances ; avec les puissances, variante « detailed »', () => {
+    // 2,5 mm² 40 m, C20 : au calibre 6,26 % ; avec 4000 W (17,4 A) : 5,44 %, toujours au-delà de 5 %
+    const make = (power?: number) => {
+      const proj = emptyProject();
+      const p = createNode('protection', { device: 'mcb', ratedCurrent: 20, curve: 'C', poles: '1P+N' });
+      const c = createNode('cable', { section: 2.5, length: 40 });
+      c.children = [createNode('appliance', power ? { power } : {})];
+      p.children = [c];
+      mainBoard(proj).children.push(p);
+      return checkProject(proj).find((f) => f.nodeId === p.id && f.ruleId === 'R-VDROP');
+    };
+    expect(make()?.params?.variant).toBeUndefined();
+    expect(make(4000)?.params?.variant).toBe('detailed');
+    expect(fr['advice.R-VDROP']).toContain('puissance de toutes les charges');
+    expect(fr['advice.R-VDROP.detailed']).toContain('puissances saisies');
   });
 });
 

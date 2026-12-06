@@ -859,7 +859,7 @@ function checkRgie(project: Project): Finding[] {
   for (const c of calcs) {
     const len = roundTo(c.length, 1) ?? 0;
     if (c.checkDropPct !== undefined && c.checkDropPct > c.dropLimit)
-      add('R-VDROP', 'warning', c.circuitId, { value: roundTo(c.checkDropPct, 2)!, max: c.dropLimit, length: len });
+      add('R-VDROP', 'warning', c.circuitId, { value: roundTo(c.checkDropPct, 2)!, max: c.dropLimit, length: len, ...(c.method === 'detailed' ? { variant: 'detailed' } : {}) });
     else if (c.method === 'detailed') {
       const conservative = c.totalDropPct ?? c.dropPct;
       if (conservative !== undefined && conservative > c.dropLimit)
