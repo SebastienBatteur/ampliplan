@@ -2,6 +2,19 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Avant publication : corrections de la revue de release (2026-12-06)
+
+- Erreur d'affichage : un écran de secours remplace la page blanche ; les modifications non enregistrées sont gardées
+  comme brouillon et le projet peut être téléchargé avant de recharger.
+- Brouillon automatique impossible à enregistrer (stockage plein, navigation privée) : signalé une fois.
+- Langue de la page juste dès le premier affichage (lecteurs d'écran) ; boutons ✕ nommés.
+- Messages traduits : phrase secrète trop courte ou fausse, base bloquée par un autre onglet, enregistrement
+  interrompu.
+- Règle R-RCD-TRIP cataloguée en avertissement, comme son exigence (valeur non retrouvée dans le RGIE) ; source des
+  règles citée en version 07 du Livre 1.
+- Confidentialité : domaines OneDrive listés ; lien de simulation photovoltaïque présenté comme celui de l'entreprise
+  de l'auteur.
+
 ### Chute de tension : conseil selon la méthode de calcul (2026-12-06)
 
 - Calcul au calibre de la protection : le conseil invite d'abord à indiquer la puissance de toutes les charges du
