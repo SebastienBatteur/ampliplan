@@ -3420,3 +3420,33 @@ body.resizing-h * {
   gap: 8px;
   margin-top: 16px;
 }
+/* Unifilaire : éléments coupés (en attente de collage) ou en cours de déplacement */
+.canvas .hit.cut {
+  opacity: 0.4;
+}
+.canvas.unifilar.dragging,
+.canvas.unifilar.dragging .hit {
+  cursor: grabbing;
+}
+.canvas.unifilar.no-drop,
+.canvas.unifilar.no-drop .hit {
+  cursor: not-allowed;
+}
+/* Indicateur de dépôt : cadre (dessous) ou trait (avant, après) ; rouge si refusé */
+.canvas .drop-mark {
+  fill: color-mix(in srgb, var(--ok) 12%, transparent);
+  stroke: var(--ok);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+  pointer-events: none;
+}
+.canvas .drop-mark.line {
+  stroke-width: 3;
+}
+.canvas .drop-mark.bad {
+  fill: color-mix(in srgb, var(--error) 12%, transparent);
+  stroke: var(--error);
+}
+.canvas-hint .drop-note {
+  color: var(--error);
+}

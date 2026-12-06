@@ -56,6 +56,7 @@ import { FileMenu } from './ui/FileMenu';
 import { TreePanel } from './ui/TreePanel';
 import { PropsPanel } from './ui/PropsPanel';
 import { useNodeGroup } from './ui/nodeGroup';
+import { copyNow, cutNow, pasteNow } from './ui/clip';
 import { removeMany } from './model/cleanup';
 import { ProjectPanel } from './ui/ProjectPanel';
 import { CheckPanel } from './ui/CheckPanel';
@@ -353,6 +354,13 @@ export function App() {
       } else if (mod && key === 'o') {
         e.preventDefault();
         open([FILE_EXT, ...LEGACY_EXTS, '.json', '.trik', '.vschema', '.eds', '.draadwijs', '.zip'].join(','));
+      } else if (mod && (key === 'c' || key === 'x' || key === 'v') && !typing && s.view === 'unifilar' && !window.getSelection()?.toString()) {
+        // Couper, copier, coller des éléments de l'unifilaire (presse-papiers interne, voir src/ui/clip.ts)
+        e.preventDefault();
+        if (key === 'c') copyNow();
+        else if (key === 'x') cutNow();
+        else if (s.clipboard) pasteNow();
+        else useStore.setState({ dropNote: { key: 'drop.none' } });
       } else if (e.key === 'Delete' && !typing && s.selectedId) s.remove(s.selectedId);
       else if (e.key === 'Delete' && !typing && group.length > 1 && (s.view === 'unifilar' || s.view === 'board')) {
         // Sélection multiple de l'unifilaire ou du tableau (le plan traite la sienne) : une étape d'annulation
@@ -361,6 +369,7 @@ export function App() {
         useNodeGroup.getState().clear();
       } else if (e.key === 'Escape') {
         s.startPlacing(null);
+        s.cancelCut();
         useNodeGroup.getState().clear();
       }
     };
