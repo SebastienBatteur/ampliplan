@@ -263,8 +263,6 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
   const pw = paper.h - 2 * PAD;
   const ph = paper.w - 2 * PAD - CART_H - 4;
   const portraitFor = (w: number, h: number) => Math.min(pw / w, ph / h) > Math.min(aw / w, ah / h);
-  /** Pages de texte et tableaux (après le tableau, sauf les étiquettes 1:1) en portrait : lignes par page à la hauteur. */
-  const rowsFor = (landscapeRows: number) => Math.floor((landscapeRows * ph) / ah);
 
   if (sec.unifilar) {
     const lay = layoutUnifilar(project.roots, labelFn, { up: project.meta.unifilarDirection !== 'down' });
@@ -350,14 +348,25 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
   if (sec.circuits) {
     const rows = circuitRows(project, numbering, labelFn);
-    const perPage = rowsFor(format === 'A3' ? 30 : 20);
-    for (let i = 0; i < Math.max(1, Math.ceil(rows.length / perPage)); i++) {
+    // Lignes par page selon leur hauteur estimée dans les colonnes portrait (un nom long passe sur deux lignes)
+    const cell = (s: string, c: number) => textLines(s, CIRCUIT_COLS[c] * (pw - 4));
+    const starts = paginate(
+      rows.map((r) => Math.max(cell(r.letter, 0), cell(r.name, 1), cell(r.protection, 2), cell(r.rcd || '—', 3), cell(r.cable || '—', 4))),
+      ph - CIRCUIT_HEAD_H,
+    );
+    starts.forEach((i, k) => {
+      const end = starts[k + 1] ?? rows.length;
       pages.push({
         kind: t('print.circuits'),
         portrait: true,
         body: (
           <>
             <table className="print-table">
+              <colgroup>
+                {CIRCUIT_COLS.map((w, c) => (
+                  <col key={c} style={{ width: w * 100 + '%' }} />
+                ))}
+              </colgroup>
               <thead>
                 <tr>
                   <th>{t('print.col.circuit')}</th>
@@ -369,7 +378,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
                 </tr>
               </thead>
               <tbody>
-                {rows.slice(i * perPage, (i + 1) * perPage).map((r) => (
+                {rows.slice(i, end).map((r) => (
                   <tr key={r.id}>
                     <td className="b">{r.letter}</td>
                     <td>{r.name}</td>
@@ -385,7 +394,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
           </>
         ),
       });
-    }
+    });
   }
 
   if (sec.legend) {
@@ -551,7 +560,8 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
   if (sec.bom) {
     const lines = billOfMaterials(project, numbering, ctx.lang, t, getRulePack(project.meta.ruleset).equivalents);
-    const perPage = rowsFor(format === 'A3' ? 26 : 16);
+    // Même nombre de lignes qu'en paysage : la page portrait est plus haute mais plus étroite (lignes sur deux lignes)
+    const perPage = format === 'A3' ? 26 : 16;
     for (let i = 0; i < Math.max(1, Math.ceil(lines.length / perPage)); i++)
       pages.push({
         kind: t('print.bom'),
@@ -572,8 +582,9 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     const corrections = proposedCorrections(project);
     // Liste des travaux sur plusieurs pages (revue du 29/11/2026, point 10) : quelques lignes sous la synthèse, la suite
     // sur des pages « Synthèse » de même format.
-    const first = rowsFor(format === 'A3' ? 14 : 8);
-    const next = rowsFor(format === 'A3' ? 34 : 22);
+    // Même nombre de lignes qu'en paysage : la page portrait est plus haute mais plus étroite (lignes sur deux lignes)
+    const first = format === 'A3' ? 14 : 8;
+    const next = format === 'A3' ? 34 : 22;
     const chunks: (typeof corrections)[] = [corrections.slice(0, first)];
     for (let i = first; i < corrections.length; i += next) chunks.push(corrections.slice(i, i + next));
     const correctionTable = (list: typeof corrections, k: number) =>
@@ -642,16 +653,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
             ),
             textLines(r.f.ruleId, CHECK_COLS[3] * (pw - 4)),
           );
-    const budget = (ph - CHECK_NOTE_H) / CHECK_LINE_H;
-    const starts: number[] = [];
-    for (let i = 0, used = Infinity; i < rows.length; i++) {
-      const h = lines(rows[i]) + CHECK_ROW_PAD;
-      if (used + h > budget) {
-        starts.push(i);
-        used = 0;
-      }
-      used += h;
-    }
+    const starts = paginate(rows.map(lines), ph - CHECK_NOTE_H);
     starts.forEach((i, k) => {
       const end = starts[k + 1] ?? rows.length;
       pages.push({
@@ -705,10 +707,30 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
 
 /** Page des constats : largeur des colonnes (statut, repère, constat, règle), fractions de la largeur du tableau. */
 const CHECK_COLS = [0.2, 0.06, 0.6, 0.14];
-/** Hauteur d'une ligne de texte du tableau (police de 3 mm), de la note en tête de page, marge d'une ligne (mm, lignes). */
-const CHECK_LINE_H = 3.6;
+/** Liste des circuits : largeur des colonnes (circuit, usage, protection, différentiel, canalisation, points). */
+const CIRCUIT_COLS = [0.08, 0.32, 0.2, 0.16, 0.14, 0.1];
+/** Hauteur d'une ligne de texte des tableaux imprimés (police de 3 mm, interligne 1,2 : styles.css), en mm. */
+const TABLE_LINE_H = 3.6;
+/** Marges et bordures d'une ligne de tableau, en lignes de texte. */
+const TABLE_ROW_PAD = 0.6;
+/** Note en tête de la page des constats ; en-tête et note de la liste des circuits (mm). */
 const CHECK_NOTE_H = 12;
-const CHECK_ROW_PAD = 0.6;
+const CIRCUIT_HEAD_H = 16;
+
+/** Début de chaque page pour des lignes de tableau de `lines` lignes de texte, dans une hauteur de `height` mm. */
+export function paginate(lines: number[], height: number): number[] {
+  const budget = height / TABLE_LINE_H;
+  const starts: number[] = [];
+  for (let i = 0, used = Infinity; i < lines.length; i++) {
+    const h = lines[i] + TABLE_ROW_PAD;
+    if (used + h > budget && used > 0) {
+      starts.push(i);
+      used = 0;
+    }
+    used += h;
+  }
+  return starts.length ? starts : [0];
+}
 
 /** Nombre de lignes estimé d'un texte de 3 mm dans une colonne de `width` mm (marges de cellule déduites, mots entiers). */
 export function textLines(text: string, width: number): number {

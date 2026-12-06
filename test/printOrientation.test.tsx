@@ -5,7 +5,7 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import { makeLabelFn } from '../src/ui/labels';
-import { buildPages, PrintDocument, type PrintSections } from '../src/print/PrintDocument';
+import { buildPages, paginate, PrintDocument, type PrintSections } from '../src/print/PrintDocument';
 import { enclosures } from '../src/board/model';
 import { computeNumbering, createNode, emptyProject } from '../src/model/tree';
 import { checkProject } from '../src/rules';
@@ -72,12 +72,39 @@ describe('Dossier imprimé : orientation des pages', () => {
   it('liste des circuits en portrait : plus de lignes par page qu’en paysage', () => {
     const p = project(2, 12000, 6000);
     const board30 = p.roots[0].children[0].children[0].children[0].children.find((c) => c.kind === 'protection')!.children[0];
-    for (let i = 0; i < 30; i++) board30.children.push(createNode('protection', { device: 'mcb', ratedCurrent: 16, circuitName: 'C' + i }));
+    for (let i = 0; i < 30; i++) board30.children.push({ ...createNode('protection', { device: 'mcb', ratedCurrent: 16, circuitName: 'C' + i }), children: [{ ...createNode('cable'), children: [createNode('socket')] }] });
     const numbering = computeNumbering(p.roots);
     const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: [], draft: 'none' as const, lang: 'fr' as const };
     const pages = buildPages(ctx, 'A4', { ...SECTIONS, unifilar: false, plan: false, board: false, circuits: true });
     // 30 circuits : deux pages en paysage (20 par page), une seule en portrait
-    expect(pages.filter((pg) => pg.kind === t('print.circuits'))).toHaveLength(1);
+    const list = pages.filter((pg) => pg.kind === t('print.circuits'));
+    expect(list).toHaveLength(1);
+    expect((renderToStaticMarkup(<>{list[0].body}</>).match(/<tr>/g) ?? []).length - 1).toBe(30);
+  });
+
+  it('liste des circuits : noms longs sur deux lignes, moins de circuits par page, aucun perdu', () => {
+    const p = project(2, 12000, 6000);
+    const board30 = p.roots[0].children[0].children[0].children[0].children.find((c) => c.kind === 'protection')!.children[0];
+    const name = 'Prises de la cuisine, plan de travail côté fenêtre et îlot central';
+    for (let i = 0; i < 40; i++) board30.children.push({ ...createNode('protection', { device: 'mcb', ratedCurrent: 16, circuitName: name + ' ' + i }), children: [{ ...createNode('cable'), children: [createNode('socket')] }] });
+    const numbering = computeNumbering(p.roots);
+    const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: [], draft: 'none' as const, lang: 'fr' as const };
+    const pages = buildPages(ctx, 'A4', { ...SECTIONS, unifilar: false, plan: false, board: false, circuits: true }).filter((pg) => pg.kind === t('print.circuits'));
+    const html = pages.map((pg) => renderToStaticMarkup(<>{pg.body}</>));
+    const counts = html.map((h) => (h.match(/<tr>/g) ?? []).length - 1);
+    // Deux lignes de texte par circuit : moins de circuits par page qu'avec des noms courts (39), tous imprimés
+    expect(Math.max(...counts)).toBeLessThan(39);
+    expect(counts.reduce((a, b) => a + b, 0)).toBe(40);
+    for (let i = 0; i < 40; i++) expect(html.filter((h) => h.includes(name + ' ' + i + '<')).length).toBe(1);
+  });
+
+  it('répartition par hauteur : une page tant que ça tient, jamais de page vide', () => {
+    expect(paginate([], 100)).toEqual([0]);
+    expect(paginate([1, 1, 1], 100)).toEqual([0]);
+    // 100 mm = 27,7 lignes de texte ; lignes de 4 lignes + marge : 6 par page
+    expect(paginate(Array(13).fill(4), 100)).toEqual([0, 6, 12]);
+    // Une ligne plus haute que la page reste seule sur sa page
+    expect(paginate([1, 50, 1], 100)).toEqual([0, 1, 2]);
   });
 
   it('l’unifilaire reste en paysage', () => {

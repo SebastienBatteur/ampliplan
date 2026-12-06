@@ -1528,6 +1528,8 @@ button.link {
   width: 100%;
   border-collapse: collapse;
   font-size: 3mm;
+  /* Interligne fixé : la répartition des lignes sur les pages l'estime (PrintDocument, TABLE_LINE_H) */
+  line-height: 1.2;
   align-self: flex-start;
 }
 .print-table th,
