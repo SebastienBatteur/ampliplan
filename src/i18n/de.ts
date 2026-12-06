@@ -9,7 +9,7 @@ export const de: Partial<Dict> = {
   'menu.save': 'Speichern',
   'menu.saveAs': 'Speichern unter…',
   'menu.saveAsShortcut': 'Ctrl+Umschalt+S',
-  'pv.study': "PV-Simulation anfragen (SBG Energy)",
+  'pv.study': "PV-Simulation anfragen (SBG Energy, Unternehmen des Autors)",
   'pv.studyHelp': "Formular auf einer externen Website, in einem neuen Tab. Es werden keine Projektdaten automatisch übertragen.",
   'pv.requestSoon': "Demnächst: Voltaplan kann die Anfrage vorausfüllen (Module, Wechselrichter, Batterie, Wärmepumpe, Boiler, Heizung, Ladestation), mit Ihrer Zustimmung.",
   'palette.search': "Symbol suchen…",

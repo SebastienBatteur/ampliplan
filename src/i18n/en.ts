@@ -7,7 +7,7 @@ export const en: Partial<Dict> = {
   'menu.open': 'Open…',
   "menu.import": "Import from other software…",
   'menu.save': 'Save',
-  'pv.study': "Request a solar PV simulation (SBG Energy)",
+  'pv.study': "Request a solar PV simulation (SBG Energy, the author's company)",
   'pv.studyHelp': "Form on an external website, opened in a new tab. No project data is sent automatically.",
   'pv.requestSoon': "Coming soon: Voltaplan will be able to prefill the request (panels, inverter, battery, heat pump, water heater, heating, EV charger), with your consent.",
   'palette.search': "Search for a symbol…",

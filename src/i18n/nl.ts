@@ -7,7 +7,7 @@ export const nl: Partial<Dict> = {
   'menu.open': 'Openen…',
   "menu.import": "Importeren uit ander programma…",
   'menu.save': 'Opslaan',
-  'pv.study': "PV-simulatie aanvragen (SBG Energy)",
+  'pv.study': "PV-simulatie aanvragen (SBG Energy, bedrijf van de auteur)",
   'pv.studyHelp': "Formulier op een externe website, in een nieuw tabblad. Er worden geen projectgegevens automatisch doorgegeven.",
   'pv.requestSoon': "Binnenkort: Voltaplan kan de aanvraag vooraf invullen (panelen, omvormer, batterij, warmtepomp, boiler, verwarming, laadinrichting), na uw akkoord.",
   'palette.search': "Symbool zoeken…",

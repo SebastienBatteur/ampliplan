@@ -6,7 +6,7 @@ export const fr = {
   'menu.open': 'Ouvrir…',
   "menu.import": "Importer d'un autre logiciel…",
   'menu.save': 'Enregistrer',
-  'pv.study': "Demander une simulation photovoltaïque (SBG Energy)",
+  'pv.study': "Demander une simulation photovoltaïque (SBG Energy, entreprise de l'auteur)",
   'pv.studyHelp': "Formulaire sur un site externe, ouvert dans un nouvel onglet. Aucune donnée du projet n'est transmise automatiquement.",
   'pv.requestSoon': "Bientôt : Voltaplan pourra préremplir la demande (panneaux, onduleur, batterie, pompe à chaleur, chauffe-eau, chauffage, borne), après votre accord.",
   'palette.search': "Rechercher un pictogramme…",
