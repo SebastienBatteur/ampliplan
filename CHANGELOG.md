@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Charte graphique Ampliplan, première partie (2026-12-07)
+
+- Nouveau logo (pièce vue en plan avec une prise) : favicon, icônes de la PWA et de l'application de bureau, en-tête.
+- Palette émeraude et citron dans l'application et sur le site, en thème clair et sombre ; contrastes WCAG AA
+  recalculés. Les couleurs des conducteurs et du dessin ne changent pas.
+- Reste à faire : polices Inter et IBM Plex Mono, icônes Lucide, pastilles de résultat, échelle typographique.
+
 ### Voltaplan devient Ampliplan (2026-12-07)
 
 - Nouveau nom partout : application, site (`ampliplan.org`), guides, documentation, application de bureau.
