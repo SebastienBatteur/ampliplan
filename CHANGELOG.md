@@ -2,6 +2,13 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Voltaplan devient Ampliplan (2026-12-07)
+
+- Nouveau nom partout : application, site (`ampliplan.org`), guides, documentation, application de bureau.
+- Les projets sont enregistrés en `.ampliplan` (format `ampliplan`, type `application/vnd.ampliplan+zip`). Les
+  fichiers `.voltaplan` (et `.openrgie`) s'ouvrent toujours, sur le web et sur le bureau.
+- Noms internes invisibles gardés pour ne rien migrer : base du navigateur, réglages, marqueur Google Drive.
+
 ### Site derrière Cloudflare : statistiques de visite annoncées (2026-12-07)
 
 - `voltaplan.org` passe désormais par Cloudflare, qui compte les visites côté serveur (sans cookie ni script ajouté).
