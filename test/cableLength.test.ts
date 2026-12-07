@@ -71,6 +71,30 @@ describe('longueur des câbles estimée d’après le plan', () => {
     expect(findNode(r.project.roots, cable.id)!.props.length).toBe(Math.ceil(((1500 + 2000 + 500 + 8000 + 500) * 1.1) / 1000));
   });
 
+  it('point le plus éloigné : par la boîte la plus proche, sans faire le tour des autres points', () => {
+    // Tableau au centre ; trois lampes au plafond : 1 m à l'est, 2 m au sud, 7 m au nord (comme l'éclairage d'un garage)
+    const p = emptyProject();
+    const board = p.roots[0].children[0].children[0].children[0];
+    const lamps = [createNode('light'), createNode('light'), createNode('light')];
+    const cable = createNode('cable');
+    cable.children = lamps;
+    const mcb = createNode('protection', { device: 'mcb' });
+    mcb.children = [cable];
+    board.children.push(mcb);
+    const at = [
+      { id: board.id, pos: { x: 0, y: 0 } },
+      { id: lamps[0].id, pos: { x: 1000, y: 0 } },
+      { id: lamps[1].id, pos: { x: 1000, y: 2000 } },
+      { id: lamps[2].id, pos: { x: 0, y: -7000 } },
+    ];
+    const page = { ...emptyPage('Rez'), symbols: at.map((x) => ({ nodeId: x.id, pos: x.pos, rotation: 0 })) };
+    const props = findNode(estimateCableLengths({ ...p, plan: { ...p.plan, pages: [page] } }).project.roots, cable.id)!.props;
+    // Enchaînement (longueur totale) : 1 + 2 + 10 m, raccordements 3 × 0,3 m ; point le plus loin : tableau → lampe du
+    // nord, 7 m + 0,15 m, et non le tour par les deux autres (1 + 2 + 10 m)
+    expect(props.length).toBe(Math.ceil(((1500 + 1000 + 2000 + 10000 + 900) * 1.1) / 1000));
+    expect(props.farthestLength).toBe(Math.ceil(((1500 + 7000 + 150) * 1.1) / 1000));
+  });
+
   it('calcul : trajet le plus éloigné pour une longueur estimée, longueur saisie sinon', () => {
     const mk = (props: Record<string, number | boolean>) => {
       const cable = createNode('cable', { section: 2.5, ...props });

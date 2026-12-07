@@ -165,6 +165,19 @@ au **point le plus éloigné** (`farthestLength`). La chute de tension (§ 1 à 
 courts-circuits (§ 5) utilisent la seconde : le courant ne parcourt pas tout le câble pour atteindre le dernier
 point. Une longueur saisie à la main sert aux deux.
 
+Le point le plus éloigné est cherché sur deux trajets, et le plus court est gardé :
+
+- l'enchaînement qui sert à la longueur totale ;
+- un **arbre** : chaque point est raccordé au plus proche des points déjà atteints (le tableau, ou la boîte au
+  plafond d'un point déjà desservi), comme par des boîtes de dérivation.
+
+Sans l'arbre, le dernier point de l'enchaînement « payait » le tour de tous les autres : trois lampes dans des
+directions opposées donnaient un point le plus éloigné bien plus loin que la lampe la plus éloignée du tableau.
+
+Le trajet part du tableau qui contient la protection du circuit : pour un sous-tableau, ses circuits partent du
+sous-tableau. Le câble qui alimente le sous-tableau est compté à part, du tableau principal au sous-tableau, et sa
+chute s'ajoute (§ 2 et 4).
+
 La longueur obtenue est marquée « estimée » (`lengthEstimated`, « ≈ » dans la liste du matériel) ; une longueur
 saisie n'est jamais remplacée, et la saisir enlève la marque. Câble sans point posé : pas d'estimation ; tableau
 absent du plan : trajet compté depuis le premier point (trop court, signalé).

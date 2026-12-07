@@ -172,6 +172,48 @@ export function autoWires(project: Project): { project: Project; added: number }
   return { project: { ...project, plan: { ...project.plan, pages } }, added: n };
 }
 
+/**
+ * Trajet (mm, sans la marge) du tableau au point le plus éloigné, le long d'un arbre : chaque point est raccordé au plus
+ * proche des points déjà atteints (le tableau, ou la boîte au-dessus d'un point déjà desservi), comme par des boîtes de
+ * dérivation. Le point le plus éloigné ne paie donc pas le tour des autres points, comme dans l'enchaînement qui sert à
+ * la longueur totale. Les points commandés partent de leur commande (descente et remontée) ; une commande laisse
+ * passer l'alimentation permanente au plafond, un autre point la renvoie par lui (descente et remontée).
+ */
+function farthestReach(
+  from: PlacedAt,
+  start: number,
+  group: ElNode[],
+  placedIn: (list: ElNode[]) => ElNode[],
+  at: (id: string) => PlacedAt,
+  ceilingAt: (id: string) => number,
+): number {
+  let far = 0;
+  // Points d'attache d'un groupe : position et trajet déjà parcouru jusqu'à la boîte au plafond
+  const grow = (seeds: { at: PlacedAt; trunk: number }[], pending: ElNode[]) => {
+    const rest = [...pending];
+    const later: { seed: { at: PlacedAt; trunk: number }; group: ElNode[] }[] = [];
+    while (rest.length) {
+      let best = { k: 0, s: seeds[0], run: Infinity };
+      rest.forEach((n, k) => {
+        for (const s of seeds) {
+          const run = runMm(s.at, at(n.id));
+          if (run < best.run) best = { k, s, run };
+        }
+      });
+      const n = rest.splice(best.k, 1)[0];
+      const w = at(n.id);
+      const v = vertical(n, ceilingAt(n.id));
+      const box = best.s.trunk + best.run;
+      far = Math.max(far, box + v / 2);
+      seeds.push({ at: w, trunk: COMMANDS.has(n.kind) ? box : box + v });
+      later.push({ seed: { at: w, trunk: box + v }, group: placedIn(n.children) });
+    }
+    for (const l of later) if (l.group.length) grow([l.seed], l.group);
+  };
+  grow([{ at: from, trunk: start }], group);
+  return far;
+}
+
 /** Estime la longueur des câbles des circuits dont les points sont posés sur le plan (sans toucher aux saisies). */
 export function estimateCableLengths(project: Project): LengthEstimate {
   const where = new Map<string, { page: number; pos: Pt }>();
@@ -241,7 +283,7 @@ export function estimateCableLengths(project: Project): LengthEstimate {
       // Points posés qui dépendent directement de `list` (un élément non posé laisse passer ses enfants)
       const placedIn = (list: ElNode[]): ElNode[] =>
         list.flatMap((c) => (c.kind === 'board' || c.kind === 'protection' || c.kind === 'cable' ? [] : where.has(c.id) ? [c] : placedIn(c.children)));
-      let far = 0;
+      let chainFar = 0;
       // Enchaîne un groupe de points depuis `from` : du plus proche au suivant le plus proche. `leave` : câble parcouru
       // depuis le tableau par le courant de ces points (par l'interrupteur pour les points qu'il commande) ; `trunk` :
       // par l'alimentation permanente (boîte au plafond), d'où partent les groupes suivants. Descente vers chaque
@@ -260,7 +302,7 @@ export function estimateCableLengths(project: Project): LengthEstimate {
           const run = runMm(at, w);
           mm += run + v;
           const reach = leave + run + v / 2;
-          far = Math.max(far, reach);
+          chainFar = Math.max(chainFar, reach);
           if (COMMANDS.has(n.kind)) {
             chain(w, reach + v / 2, trunk + run, placedIn(n.children));
             leave = trunk = trunk + run;
@@ -272,7 +314,10 @@ export function estimateCableLengths(project: Project): LengthEstimate {
           at = w;
         }
       };
+      const tree = farthestReach(cur, mm, placedIn(cable.children), placedIn, (id) => where.get(id)!, ceilingAt);
       chain(cur, mm, mm, placedIn(cable.children));
+      // Point le plus éloigné : le plus court des deux trajets possibles, enchaînement ou arbre (farthestReach)
+      const far = Math.min(chainFar, tree);
       const m = (x: number) => Math.max(1, Math.ceil((x * MARGIN) / 1000));
       lengths.set(cable.id, { total: m(mm), farthest: Math.min(m(mm), m(far)) });
     }
