@@ -557,7 +557,7 @@ export const nl: Partial<Dict> = {
   'print.qrLabelScanText': "Scan om de gegevens te lezen",
   'print.boardLabel.earthing': "Aardingsstelsel",
   'print.boardLabel.icc': "Icc",
-  'print.boardLabel.iccFeeder': "(onderbrekingsvermogen van de automaat stroomopwaarts)",
+  'print.boardLabel.iccUpstream': "(Icc van het bord stroomopwaarts)",
   'print.boardLabel.supply': "Voeding",
   'print.boardLabel.mono': "eenfasig 230 V",
   'print.boardLabel.board': "Bord",

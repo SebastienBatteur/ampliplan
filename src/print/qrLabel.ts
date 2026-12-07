@@ -49,14 +49,14 @@ export function boardSupply(project: Project, board: ElNode, main: boolean, t: T
 }
 
 /**
- * Pouvoir de coupure (kA) du disjoncteur qui alimente un sous-tableau : la protection la plus proche en amont dont il
- * est renseigné. L'Icc présumé au sous-tableau ne le dépasse pas (pouvoir de coupure ≥ Icc à l'emplacement du
- * disjoncteur, puis le câble le réduit) : une borne haute, jamais l'Icc lui-même.
+ * Icc présumé (kA) saisi au tableau le plus proche en amont d'un sous-tableau. L'Icc au sous-tableau ne le dépasse pas
+ * (le câble entre les deux ne fait que le réduire) : une borne haute, jamais l'Icc lui-même. Le pouvoir de coupure du
+ * disjoncteur d'arrivée n'en est pas une (filiation admise par le RGIE 4.4.1.3, disjoncteur sous-dimensionné).
  */
-export function feederBreakingCapacity(project: Project, board: ElNode): number | undefined {
+export function upstreamBoardIcc(project: Project, board: ElNode): number | undefined {
   for (const n of ancestors(project.roots, board.id).reverse()) {
-    const ka = n.kind === 'protection' ? n.props.breakingCapacity : undefined;
-    if (typeof ka === 'number' && Number.isFinite(ka) && ka > 0) return ka;
+    const icc = n.kind === 'board' ? n.props.icc : undefined;
+    if (typeof icc === 'number' && Number.isFinite(icc) && icc >= 0) return icc;
   }
   return undefined;
 }

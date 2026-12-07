@@ -3138,7 +3138,7 @@ body.resizing-h * {
   white-space: nowrap;
   margin-right: 2mm;
 }
-/* Origine d'une valeur déduite (Icc borné par le disjoncteur amont) */
+/* Origine d'une valeur déduite (Icc borné par celui du tableau amont) */
 .qr-label-note {
   font-size: 0.8em;
   color: #444;
