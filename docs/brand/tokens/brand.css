@@ -1,0 +1,64 @@
+/*
+ * Jetons de la charte Ampliplan (BRAND-GUIDELINES.md § 6), tels qu'appliqués dans l'application
+ * (src/styles.css) et le site (site/style.css). Les noms de l'application diffèrent par endroits ;
+ * la correspondance est indiquée en commentaire.
+ */
+:root {
+  color-scheme: light;
+  --brand-emerald: #0b795f;
+  --brand-lime: #d3d93e;
+  --brand-white: #ffffff;
+  --bg: #f7f9f8;
+  --surface: #ffffff; /* app : --panel */
+  --text: #14251f;
+  --text-muted: #58665e; /* app : --muted */
+  --border: #dce5e1;
+  --control-border: #7c8c84;
+  --primary: #0b795f; /* app : --accent */
+  --on-primary: #ffffff; /* app : --on-accent */
+  --primary-hover: #055d45; /* app : --accent-hover */
+  --accent: #d3d93e;
+  --on-accent: #14251f;
+  --selection: #eaf5f0; /* app : --accent-bg */
+  --focus: #055d45;
+  --success: #136335; /* app : --ok */
+  --warning: #93420f;
+  --danger: #ba2423; /* app : --error */
+  --info: #2953a1;
+  --neutral: #475566;
+  --success-bg: #dcfce7;
+  --warning-bg: #fef3c7;
+  --danger-bg: #fee2e2;
+  --info-bg: #dbeafe;
+  --neutral-bg: #f1f5f9;
+  --font-ui: 'Inter Variable', Inter, system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --radius-field: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #101c18;
+  --surface: #192b24;
+  --text: #f1f7f3;
+  --text-muted: #a9bdb3;
+  --border: #3b5147;
+  --control-border: #82998d;
+  --primary: #34b48b;
+  --on-primary: #14251f;
+  --primary-hover: #3dbe94;
+  --accent: #d3d93e;
+  --on-accent: #14251f;
+  /* Charte : #23483a ; assombri dans l'application pour un texte émeraude lisible dessus (4,7:1 au lieu de 3,9:1) */
+  --selection: #1d3a2f;
+  --focus: #d3d93e;
+  --success: #86efac;
+  --warning: #fcd34d;
+  --danger: #fca5a5;
+  --info: #93c5fd;
+  --neutral: #cbd5e1;
+  /* Fonds de pastille : couleur d'état à 14 % (12 % pour le neutre) sur --surface */
+}

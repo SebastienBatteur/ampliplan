@@ -1,0 +1,39 @@
+<!doctype html>
+<!--
+  Source de l'image de partage (site/social.png, 1280 × 640 px, aussi « Social preview » du dépôt GitHub).
+  Pour la régénérer après `npm ci`, depuis ce dossier (Chrome ou Edge) :
+    chrome --headless=new --hide-scrollbars --allow-file-access-from-files --window-size=1280,640 \
+      --screenshot=../../../site/social.png social-preview.html
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face {
+  font-family: 'Inter Variable';
+  src: url('../../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2-variations');
+  font-weight: 100 900;
+}
+html, body { margin: 0; width: 1280px; height: 640px; overflow: hidden; }
+body {
+  background: #f7f9f8;
+  font-family: 'Inter Variable';
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+  position: relative;
+}
+img { width: 760px; display: block; }
+.url { font-size: 40px; font-weight: 500; color: #58665e; letter-spacing: -0.01em; }
+.bar { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; background: #0b795f; }
+.bar::after { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 180px; background: #d3d93e; }
+</style>
+</head>
+<body>
+<img src="../logo/ampliplan-horizontal-light.svg" alt="Ampliplan">
+<div class="url">ampliplan.org</div>
+<div class="bar"></div>
+</body>
+</html>
