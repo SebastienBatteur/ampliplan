@@ -2870,9 +2870,12 @@ body.resizing-h * {
   background: var(--panel);
   white-space: normal;
 }
-.home-card.primary {
+.home-card.primary,
+.home-card.primary:hover:not(:disabled) {
   border-color: var(--accent);
   background: var(--accent-bg);
+  /* La carte porte aussi la classe « primary » des boutons : garder le texte normal sur le fond clair */
+  color: var(--text);
 }
 .home-card.selected {
   border-color: var(--accent);
