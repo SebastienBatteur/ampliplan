@@ -1000,6 +1000,7 @@ export const nl: Partial<Dict> = {
   'plan.unplace': "Van het plan halen",
   'plan.removeAsk': "Dit element uit de installatie verwijderen, of alleen van het plan halen? Van het plan gehaald, blijft het in het eendraadschema, « nog niet geplaatst ».",
   'plan.removeAskMany': "Deze {n} elementen uit de installatie verwijderen, of alleen van het plan halen? Van het plan gehaald, blijven ze in het eendraadschema, « nog niet geplaatst ».",
+  'plan.removeAskMixed': "De {total} geselecteerde elementen verwijderen, waarvan {n} uit de installatie? Of alleen deze {n} elementen van de installatie van het plan halen (ze blijven in het eendraadschema, de tekening verandert niet)?",
   'plan.addPage': "Pagina (verdieping) toevoegen",
   'plan.symbolHelp': "Sleep om te verplaatsen. Van het plan halen verwijdert het element niet: het blijft in het eendraadschema, « nog niet geplaatst ».",
   'plan.pageMenuHelp': "Rechtsklik of dubbelklik: pagina hernoemen, verwijderen",

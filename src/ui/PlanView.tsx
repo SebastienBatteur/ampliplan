@@ -579,6 +579,12 @@ export function PlanView() {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+      // Fenêtre ouverte (question « retirer ou supprimer »…) : Échap est à elle ; Suppr ne fait rien, ni ici ni dans
+      // l'appli (pas de seconde question, pas de suppression de l'élément sélectionné derrière la fenêtre)
+      if ((e.target as Element).closest?.('[aria-modal="true"]')) {
+        if (e.key === 'Delete' || e.key === 'Backspace') e.stopImmediatePropagation();
+        return;
+      }
       if (e.key === 'Escape' && detachEnd) {
         e.stopImmediatePropagation();
         setDetachEnd(null);
@@ -680,10 +686,16 @@ export function PlanView() {
    */
   const removeOrUnplace = async (tg: { node?: string; group?: PlanPick[] }) => {
     const n = tg.group ? groupNodes.size : 1;
-    const choice = await askChoice(t(n > 1 ? 'plan.removeAskMany' : 'plan.removeAsk', { n }), [
+    const total = tg.group?.length ?? 1;
+    // Groupe avec aussi des éléments de dessin : Supprimer les efface aussi, Retirer ne touche qu'à l'installation
+    const text = total > n ? t('plan.removeAskMixed', { n, total }) : t(n > 1 ? 'plan.removeAskMany' : 'plan.removeAsk', { n });
+    const before = useStore.getState().project;
+    const choice = await askChoice(text, [
       { value: 'unplace', label: t('plan.unplace') },
       { value: 'delete', label: t('action.delete'), danger: true },
     ]);
+    // Projet changé pendant la question (annulation, autre version chargée) : la sélection ne vaut plus, rien n'est fait
+    if (useStore.getState().project !== before) return;
     if (choice === 'unplace') {
       if (tg.group) editPage((pg) => unplaceGroup(pg, tg.group!));
       else if (tg.node) unplaceSymbol(tg.node);

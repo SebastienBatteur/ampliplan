@@ -1000,6 +1000,7 @@ export const en: Partial<Dict> = {
   'plan.unplace': "Remove from plan",
   'plan.removeAsk': "Delete this element from the installation, or only remove it from the plan? Removed, it stays in the single-line diagram, “not placed yet”.",
   'plan.removeAskMany': "Delete these {n} elements from the installation, or only remove them from the plan? Removed, they stay in the single-line diagram, “not placed yet”.",
+  'plan.removeAskMixed': "Delete the {total} selected elements, {n} of them from the installation? Or only remove these {n} installation elements from the plan (they stay in the single-line diagram, the drawing does not change)?",
   'plan.addPage': "Add a page (floor)",
   'plan.symbolHelp': "Drag to move. Removing from the plan does not delete the item: it stays in the single-line diagram, “not yet placed”.",
   'plan.pageMenuHelp': "Right-click or double-click: rename, delete the page",

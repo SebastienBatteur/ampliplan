@@ -1051,6 +1051,7 @@ export const de: Partial<Dict> = {
   "plan.unplace": "Aus dem Plan entfernen",
   "plan.removeAsk": "Dieses Element aus der Installation löschen oder nur aus dem Plan entfernen? Aus dem Plan entfernt, bleibt es im Einstrich-Schema, „noch nicht platziert“.",
   "plan.removeAskMany": "Diese {n} Elemente aus der Installation löschen oder nur aus dem Plan entfernen? Aus dem Plan entfernt, bleiben sie im Einstrich-Schema, „noch nicht platziert“.",
+  "plan.removeAskMixed": "Die {total} ausgewählten Elemente löschen, davon {n} aus der Installation? Oder nur diese {n} Elemente der Installation aus dem Plan entfernen (sie bleiben im Einstrich-Schema, die Zeichnung ändert sich nicht)?",
   "plan.addPage": "Seite hinzufügen (Etage)",
   "plan.symbolHelp": "Ziehen zum Verschieben. Vom Plan entfernen löscht das Element nicht: Es bleibt im Einstrich-Schema, „noch nicht platziert“.",
   "plan.pageMenuHelp": "Rechtsklick oder Doppelklick: Seite umbenennen, löschen",

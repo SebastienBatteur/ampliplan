@@ -151,7 +151,32 @@ describe('symbole sélectionné sur le plan', () => {
     act(() => useStore.getState().select(a));
     // Suppr, puis « Supprimer » : l'élément quitte l'installation
     press('Delete');
+    // Suppr et Échap dans la fenêtre : pas de seconde question, pas de suppression ; Échap ferme la fenêtre
+    const btn = dialogButtons()[1];
+    act(() => {
+      btn.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true, cancelable: true }));
+    });
+    expect(document.querySelectorAll('.app-dialog')).toHaveLength(1);
+    expect(useStore.getState().project.loose.some((n) => n.id === a)).toBe(true);
+    press('Delete');
     await act(async () => dialogButtons()[2].click());
     expect(useStore.getState().project.loose.some((n) => n.id === a)).toBe(false);
+  });
+
+  it('projet changé pendant la question (annulation) : le choix n’est pas appliqué', async () => {
+    useStore.getState().setLang('fr');
+    const { p, a } = sample();
+    useStore.getState().loadProject(p, 'test.json');
+    act(() => useStore.getState().setPage(0));
+    act(() => useStore.getState().renamePage(0, 'RDC'));
+    act(() => useStore.getState().select(a));
+    mount();
+    act(() => {
+      document.body.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true, cancelable: true }));
+    });
+    act(() => useStore.getState().undo());
+    const del = [...document.querySelectorAll('.app-dialog button')].find((x) => x.textContent === 'Supprimer') as HTMLButtonElement;
+    await act(async () => del.click());
+    expect(useStore.getState().project.loose.some((n) => n.id === a)).toBe(true);
   });
 });
