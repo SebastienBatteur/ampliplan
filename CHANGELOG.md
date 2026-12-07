@@ -2,6 +2,12 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Site derrière Cloudflare : statistiques de visite annoncées (2026-12-07)
+
+- `voltaplan.org` passe désormais par Cloudflare, qui compte les visites côté serveur (sans cookie ni script ajouté).
+  Confidentialité (PRIVACY.md et pages du site FR/NL/EN/DE), FAQ, carte d'accueil « Sans pistage » et phrase de
+  l'écran d'accueil de l'application mises à jour : « aucune mesure d'audience » n'était plus exact.
+
 ### Plan : pages, barre d'outils, panneau des symboles (2026-12-06)
 
 - Clic droit ou double-clic sur l'onglet d'une page : « Renommer la page », « Supprimer la page » (confirmation ; les
