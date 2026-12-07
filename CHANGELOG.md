@@ -2,12 +2,26 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Charte graphique Ampliplan, deuxième partie (2026-12-08)
+
+- Polices de la charte servies par Ampliplan lui-même, sans service externe : Inter pour l'interface, IBM Plex Mono
+  pour les références et les valeurs ; chiffres alignés dans les tableaux. Gardées pour le hors-ligne.
+- Icônes Lucide à la place des caractères Unicode de l'interface (accueil, barre, menus, fermetures, rotations).
+  Les symboles électriques du dessin ne changent pas.
+- Contrôle RGIE : pastilles de résultat avec une forme par résultat, lisibles sans la couleur (croix dans un
+  octogone pour une non-conformité, point d'interrogation pour une information manquante, tiret pour une règle non
+  évaluée, coche quand aucun constat n'est relevé parmi les règles vérifiées).
+- Thème clair, sombre ou comme le système, au choix (barre d'outils, ou menu ⋯ sur téléphone).
+- Contour des champs plus visible, focus clavier marqué ; couleur « information » bleue distincte du neutre.
+- Site : mêmes polices, image de partage pour les réseaux sociaux. Charte, logos (dont le logo vertical) et jetons
+  dans `docs/brand/`.
+
 ### Charte graphique Ampliplan, première partie (2026-12-07)
 
 - Nouveau logo (pièce vue en plan avec une prise) : favicon, icônes de la PWA et de l'application de bureau, en-tête.
 - Palette émeraude et citron dans l'application et sur le site, en thème clair et sombre ; contrastes WCAG AA
   recalculés. Les couleurs des conducteurs et du dessin ne changent pas.
-- Reste à faire : polices Inter et IBM Plex Mono, icônes Lucide, pastilles de résultat, échelle typographique.
+- Polices, icônes, pastilles : voir la deuxième partie.
 
 ### Voltaplan devient Ampliplan (2026-12-07)
 
