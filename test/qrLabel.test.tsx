@@ -1,8 +1,16 @@
-/** Étiquette QR du coffret : lien du dossier (https) ou texte hors ligne ; QR encodé en UTF-8. */
+/**
+ * Étiquettes de porte des tableaux : lien du dossier (https) ou texte hors ligne, QR encodé en UTF-8 ; informations du
+ * tableau et pictogramme (retour d'usage du 7/12/2026).
+ */
 import { describe, expect, it } from 'vitest';
 import qrcode from 'qrcode-generator';
+import { renderToStaticMarkup } from 'react-dom/server';
 import { isHttpsUrl, qrLabelPayload } from '../src/print/qrLabel';
-import { emptyProject } from '../src/model/tree';
+import { buildPages, type PrintSections } from '../src/print/PrintDocument';
+import { enclosures } from '../src/board/model';
+import { makeLabelFn } from '../src/ui/labels';
+import { computeNumbering, createNode, emptyProject } from '../src/model/tree';
+import type { Project } from '../src/model/types';
 import { translate } from '../src/i18n';
 
 const t = (k: string, p?: Record<string, string | number>) => translate('fr', k, p);
@@ -31,5 +39,56 @@ describe('étiquette QR du coffret', () => {
     q.addData(String.fromCharCode(...bytes), 'Byte');
     q.make();
     expect(q.getModuleCount()).toBeGreaterThan(0);
+  });
+});
+
+describe('étiquettes de porte des tableaux', () => {
+  const SECTIONS: PrintSections = { unifilar: false, plan: false, board: false, circuits: false, legend: false, labels: false, checks: false, measures: false, bom: false, qrLabel: true };
+
+  /** Tableau principal et un sous-tableau « Garage » alimenté par une canalisation. */
+  function project(): Project {
+    const p = emptyProject();
+    p.meta.supply = '3N x 400V ~ 50Hz';
+    const main = enclosures(p.roots)[0].board;
+    const sub = createNode('board', { name: 'Garage' });
+    main.children.push({ ...createNode('protection', { device: 'mcb', ratedCurrent: 32 }), children: [{ ...createNode('cable'), children: [sub] }] });
+    return p;
+  }
+
+  function cards(p: Project) {
+    const numbering = computeNumbering(p.roots);
+    const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: [], draft: 'none' as const, lang: 'fr' as const };
+    const html = buildPages(ctx, 'A4', SECTIONS)
+      .filter((pg) => pg.kind === t('print.qrLabel'))
+      .map((pg) => renderToStaticMarkup(<>{pg.body}</>).replace(/<!-- -->/g, ''))
+      .join('');
+    return html.split('<div class="qr-label board-label').slice(1);
+  }
+
+  it('une étiquette par tableau en deux exemplaires : pictogramme, nom, alimentation, Icc, schéma de mise à la terre', () => {
+    const p = project();
+    const [main] = enclosures(p.roots);
+    main.board.props.icc = 6;
+    const c = cards(p);
+    expect(c).toHaveLength(4);
+    // Tableau principal en grand, sous-tableau en petit
+    expect(c.filter((h) => h.startsWith('"'))).toHaveLength(2);
+    expect(c.filter((h) => h.startsWith(' sub"'))).toHaveLength(2);
+    for (const h of c) {
+      expect(h).toContain('class="hazard-sign"');
+      expect(h).toContain('Alimentation : 3N x 400V ~ 50Hz');
+      expect(h).toContain('Schéma de mise à la terre : TT');
+    }
+    expect(c[0]).toContain('Icc : 6 kA');
+    expect(c[2]).toContain('Tableau : Garage');
+    // Icc du sous-tableau non saisi : ligne à compléter, jamais une valeur supposée
+    expect(c[2]).toContain('Icc : <span class="blank short"></span> kA');
+  });
+
+  it('schéma de mise à la terre inconnu : cases à cocher', () => {
+    const p = project();
+    delete p.meta.earthing;
+    const c = cards(p);
+    expect(c[0]).toContain('Schéma de mise à la terre : <span class="opt">☐ TT</span><span class="opt">☐ TN</span><span class="opt">☐ IT</span>');
   });
 });

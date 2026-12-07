@@ -131,6 +131,8 @@ export const PROP_SCHEMAS: Partial<Record<NodeKind, PropDef[]>> = {
   board: [
     { key: 'name', type: 'text' },
     { key: 'fixedLetter', type: 'text' },
+    // Courant de court-circuit présumé au tableau, pour son étiquette (jamais supposé : à compléter à la main sinon)
+    { key: 'icc', type: 'number', unit: 'kA' },
     { key: 'rows', type: 'number', default: 2 },
     { key: 'modulesPerRow', type: 'number', default: 13 },
     // Rangée principale (général, circuits hors 30 mA) en haut ou en bas du tableau : rangement automatique

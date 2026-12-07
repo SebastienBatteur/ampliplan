@@ -26,6 +26,7 @@ import { billOfMaterials } from '../bom/bom';
 import { getRulePack } from '../rules';
 import { BomTable } from '../ui/BomPanel';
 import { QrCode } from '../ui/QrCode';
+import { fmtNum } from '../ui/labels';
 import { isHttpsUrl, qrLabelPayload } from './qrLabel';
 import { circuitRows } from './circuitList';
 import { unifilarPages } from './unifilarPages';
@@ -476,35 +477,77 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     const payload = qrLabelPayload(m, t);
     const linked = isHttpsUrl(m.dossierUrl);
     const site = [[m.site?.street, m.site?.number].filter(Boolean).join(' '), [m.site?.postalCode, m.site?.city].filter(Boolean).join(' ')].filter(Boolean).join(', ');
-    // 4 étiquettes de 90 × 55 mm (format carte de visite, à découper et coller dans la porte du coffret)
-    pages.push({
-      kind: t('print.qrLabel'),
-      portrait: true,
-      noWatermark: true,
-      body: (
-        <div className="qr-labels">
-          <p className="legend-note">{t(linked ? 'print.qrLabelHelpLink' : 'print.qrLabelHelpText')}</p>
-          <div className="qr-grid">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="qr-label">
-                <div className="qr-label-code">
-                  <QrCode text={payload} size="100%" label={t('print.qrLabel')} />
-                </div>
-                <div className="qr-label-text">
-                  <strong>{t('print.qrLabelTitle')}</strong>
-                  <div>{site || '—'}</div>
-                  <div>
-                    {t('print.docNumber')} {m.docNumber?.trim() || '—'}
-                  </div>
-                  <div>{[m.installer?.name, m.installer?.phone].filter(Boolean).join(' — ') || '—'}</div>
-                  <div className="qr-label-scan">{t(linked ? 'print.qrLabelScanLink' : 'print.qrLabelScanText')}</div>
-                </div>
+    // Une étiquette par tableau, en deux exemplaires (une de réserve), à coller dans la porte : pictogramme de danger
+    // électrique, nom du tableau, alimentation, Icc et schéma de mise à la terre ; une valeur inconnue reste à compléter
+    // à la main (jamais supposée). Tableau principal : 90 × 60 mm, avec les coordonnées ; sous-tableau : 70 × 45 mm.
+    const boards = encs.length ? encs.map((e) => e.board) : [null];
+    const card = (b: ElNode | null, main: boolean, k: string) => {
+      const icc = typeof b?.props.icc === 'number' && b.props.icc > 0 ? b.props.icc : undefined;
+      return (
+        <div key={k} className={'qr-label board-label' + (main ? '' : ' sub')}>
+          <div className="qr-label-code">
+            <ElectricHazard label={t('print.boardLabel.hazard')} />
+            <QrCode text={payload} size="100%" label={t('print.qrLabel')} />
+          </div>
+          <div className="qr-label-text">
+            <strong>
+              {t('print.boardLabel.board')}
+              {t('punct.colon')} {b ? labelFn.title(b) : <span className="blank" />}
+            </strong>
+            <div>
+              {t('print.boardLabel.supply')}
+              {t('punct.colon')} {m.supply?.trim() || <span className="blank" />}
+            </div>
+            <div>
+              {t('print.boardLabel.icc')}
+              {t('punct.colon')} {icc !== undefined ? fmtNum(icc, ctx.lang) : <span className="blank short" />} kA
+            </div>
+            <div>
+              {t('print.boardLabel.earthing')}
+              {t('punct.colon')} {m.earthing ??
+                EARTHINGS.map((e) => (
+                  <span key={e} className="opt">
+                    ☐ {e}
+                  </span>
+                ))}
+            </div>
+            <div className="qr-label-contact">
+              {main && <div>{site || '—'}</div>}
+              <div>
+                {t('print.docNumber')} {m.docNumber?.trim() || '—'}
+                {main ? '' : ' — ' + t('print.qrLabelTitle')}
               </div>
-            ))}
+              {main && <div>{[m.installer?.name, m.installer?.phone].filter(Boolean).join(' — ') || '—'}</div>}
+              {main && <div className="qr-label-scan">{t(linked ? 'print.qrLabelScanLink' : 'print.qrLabelScanText')}</div>}
+            </div>
           </div>
         </div>
-      ),
-    });
+      );
+    };
+    // Rangées de deux étiquettes, réparties sur autant de pages que nécessaire
+    const rows = boards.map((b, i) => ({ h: (i === 0 ? BOARD_LABEL_H : SUB_LABEL_H) + LABEL_GAP, cards: [0, 1].map((c) => card(b, i === 0, i + '-' + c)) }));
+    const pageRows: (typeof rows)[] = [[]];
+    let used = QR_NOTE_H;
+    for (const r of rows) {
+      if (used + r.h > ph && pageRows[pageRows.length - 1].length) {
+        pageRows.push([]);
+        used = QR_NOTE_H;
+      }
+      pageRows[pageRows.length - 1].push(r);
+      used += r.h;
+    }
+    for (const [i, rs] of pageRows.entries())
+      pages.push({
+        kind: t('print.qrLabel'),
+        portrait: true,
+        noWatermark: true,
+        body: (
+          <div className="qr-labels">
+            {i === 0 && <p className="legend-note">{t(linked ? 'print.qrLabelHelpLink' : 'print.qrLabelHelpText')}</p>}
+            <div className="qr-grid">{rs.flatMap((r) => r.cards)}</div>
+          </div>
+        ),
+      });
   }
 
   if (sec.measures) {
@@ -778,6 +821,29 @@ const SUMMARY_GAP_H = 12;
 /** Liste des travaux de la synthèse : largeur des colonnes (repère, travail, règle, date). */
 const CORRECTION_COLS = [0.08, 0.62, 0.16, 0.14];
 const CIRCUIT_HEAD_H = 16;
+/** Étiquettes des tableaux : hauteur (tableau principal, sous-tableau), espace entre deux rangées, note (mm). */
+const BOARD_LABEL_H = 60;
+const SUB_LABEL_H = 45;
+const LABEL_GAP = 6;
+const QR_NOTE_H = 10;
+/** Schémas de mise à la terre proposés à cocher quand il n'est pas connu. */
+const EARTHINGS = ['TT', 'TN', 'IT'] as const;
+
+/**
+ * Pictogramme officiel de danger électrique (ISO 7010 W012, signal de danger de la directive 92/58/CEE) : triangle
+ * jaune à bord noir aux coins arrondis, éclair noir terminé par une flèche.
+ */
+function ElectricHazard({ label }: { label: string }) {
+  return (
+    <svg className="hazard-sign" viewBox="0 0 100 88" role="img" aria-label={label}>
+      <path d="M50 5 L95 83 L5 83 Z" fill="#000" stroke="#000" strokeWidth="8" strokeLinejoin="round" />
+      <path d="M50 17 L85 77 L15 77 Z" fill="#f9a800" />
+      <path d="M58 30 L45 52 L56 50 L47.5 66" fill="none" stroke="#000" strokeWidth="4.2" strokeLinejoin="miter" />
+      <path d="M41.5 76 L43 62.5 L52 67.5 Z" fill="#000" />
+    </svg>
+  );
+}
+
 /** Liste du matériel : largeur des colonnes (quantité, désignation, norme, référence, repères). */
 const BOM_COLS = [0.09, 0.3, 0.2, 0.15, 0.26];
 /** Liste du matériel : en-tête du tableau (deux lignes), note et légende des « ? » sous le tableau (mm). */
