@@ -559,14 +559,16 @@ export function PlanView() {
   const groupWallThickness = (pg: PlanPage, picks: PlanPick[]) => {
     const walls = groupWalls(picks).flatMap((i) => (pg.walls[i] ? [pg.walls[i]] : []));
     if (!walls.length) return null;
-    const cms = [...new Set(walls.map((w) => Math.round(w.thickness / 10)))];
+    // Comparées en mm (195 et 200 mm diffèrent), montrées en cm avec décimales
+    const mms = [...new Set(walls.map((w) => w.thickness))].sort((x, y) => x - y);
+    const cm = (mm: number) => Math.round(mm) / 10;
     return (
       <>
         <label className="field">
           <span>{t('plan.group.wallThickness', { n: walls.length })}</span>
-          <NumberField min={3} max={80} value={cms[0]} mixed={cms.length > 1} onCommit={(n) => editPage((p) => setGroupWallThickness(p, picks, n * 10))} />
+          <NumberField min={3} max={80} value={cm(mms[0])} mixed={mms.length > 1} onCommit={(n) => editPage((p) => setGroupWallThickness(p, picks, Math.round(n * 10)))} />
         </label>
-        {cms.length > 1 && <p className="muted small">{t('plan.group.thicknessMixed', { list: cms.sort((x, y) => x - y).join(', ') })}</p>}
+        {mms.length > 1 && <p className="muted small">{t('plan.group.thicknessMixed', { list: mms.map((x) => String(cm(x)).replace('.', ',')).join(' ; ') })}</p>}
       </>
     );
   };

@@ -140,6 +140,29 @@ describe('plan : sélection multiple', () => {
 });
 
 describe('plan : épaisseur de plusieurs murs', () => {
+  it('épaisseurs proches (195 et 200 mm) : différentes, la même valeur en cm les uniformise', () => {
+    const { p } = sample();
+    p.plan.pages[0].walls.push({ a: { x: 0, y: 4000 }, b: { x: 8000, y: 4000 }, thickness: 195 });
+    act(() => {
+      useStore.getState().setLang('fr');
+      useStore.getState().loadProject(p, 't.voltaplan');
+    });
+    const svg = mount();
+    const bg = host!.querySelector('[data-bg]')!;
+    click(bg, svg, { x: 5000, y: 0 }, { ctrlKey: true });
+    click(bg, svg, { x: 5000, y: 4000 }, { ctrlKey: true });
+    const input = panel()!.querySelector('input') as HTMLInputElement;
+    expect(input.value).toBe('');
+    expect(panel()?.textContent).toContain('19,5 ; 20 cm');
+    act(() => {
+      input.focus();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, '20');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    act(() => input.blur());
+    expect(useStore.getState().project.plan.pages[0].walls.map((w) => w.thickness)).toEqual([200, 200]);
+  });
+
   it('Ctrl + clic sur deux murs : un champ pour leur épaisseur, vide s’ils diffèrent ; une étape d’annulation', () => {
     const { p } = sample();
     const page = p.plan.pages[0];
@@ -155,15 +178,23 @@ describe('plan : épaisseur de plusieurs murs', () => {
     expect(panel()?.textContent).toContain('Épaisseur des 2 murs (cm)');
     const input = panel()!.querySelector('input') as HTMLInputElement;
     expect(input.value).toBe('');
-    expect(panel()?.textContent).toContain('10, 20 cm');
+    expect(panel()?.textContent).toContain('10 ; 20 cm');
     const steps = useStore.getState().past.length;
-    act(() => {
-      input.focus();
-      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, '20');
-      input.dispatchEvent(new Event('input', { bubbles: true }));
-    });
-    expect(useStore.getState().project.plan.pages[0].walls.map((w) => w.thickness)).toEqual([200, 200, 300]);
+    const type = (v: string) =>
+      act(() => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, v);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+      });
+    act(() => input.focus());
+    // Valeurs différentes : rien n'est appliqué pendant la frappe, tout l'est en quittant le champ
+    type('3');
+    type('30');
+    expect(useStore.getState().project.plan.pages[0].walls[0].thickness).toBe(200);
+    act(() => input.blur());
+    expect(useStore.getState().project.plan.pages[0].walls.map((w) => w.thickness)).toEqual([300, 300, 300]);
     expect(useStore.getState().past.length).toBe(steps + 1);
+    act(() => useStore.getState().undo());
+    expect(useStore.getState().project.plan.pages[0].walls.map((w) => w.thickness)).toEqual([200, 100, 300]);
   });
 });
 
