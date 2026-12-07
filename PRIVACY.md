@@ -54,4 +54,8 @@ Vous restez responsable des données de vos clients : n'enregistrez un dossier d
 
 ## Contact
 
-Question ou problème de confidentialité : ouvrir un ticket sur le dépôt, ou, pour une faille, suivre [SECURITY.md](SECURITY.md).
+- **Question confidentielle** (vos données, une demande au titre du RGPD, un dossier client concerné) : utilisez le
+  [signalement privé de GitHub](https://github.com/SebastienBatteur/voltaplan/security/advisories/new) (onglet *Security* → *Report a vulnerability*). Seul le mainteneur le
+  voit ; précisez « Confidentialité » dans le titre. Un compte GitHub est nécessaire.
+- **Question générale** : [ticket public](https://github.com/SebastienBatteur/voltaplan/issues), sans aucune donnée de client.
+- **Faille de sécurité** : suivre [SECURITY.md](SECURITY.md).
