@@ -29,14 +29,15 @@ use std::time::{SystemTime, UNIX_EPOCH};
 use tauri_plugin_dialog::DialogExt;
 
 /// Extensions que l'application écrit sur le bureau (src/io/files.ts, `saveProject` et `download`) : projet
-/// et copie v1 (`.voltaplan`), export Trikker (`.trik`), export Eendraadschema (`.eds`), nomenclature (`.csv`),
+/// et copie v1 (`.ampliplan`), export Trikker (`.trik`), export Eendraadschema (`.eds`), nomenclature (`.csv`),
 /// image du tableau composée pour l'IA (`.jpg`, src/ui/BoardView.tsx).
-pub const ALLOWED_EXTS: &[&str] = &["voltaplan", "trik", "eds", "csv", "jpg"];
+pub const ALLOWED_EXTS: &[&str] = &["ampliplan", "voltaplan", "trik", "eds", "csv", "jpg"];
 /// Seuls les projets gardent une copie de la version précédente (`<nom>.bak`), et seulement si la page le demande
 /// (enregistrement du projet, pas la copie v1).
-const BACKUP_EXT: &str = "voltaplan";
-/// Marque des fichiers temporaires : `.<nom>.voltaplan-tmp-<pid>-<horodatage>-<compteur>`.
-pub const TMP_MARK: &str = ".voltaplan-tmp-";
+/// `.voltaplan` : ancien nom de l'application, toujours accepté.
+const BACKUP_EXTS: &[&str] = &["ampliplan", "voltaplan"];
+/// Marque des fichiers temporaires : `.<nom>.ampliplan-tmp-<pid>-<horodatage>-<compteur>`.
+pub const TMP_MARK: &str = ".ampliplan-tmp-";
 /// Taille de lecture pour la vérification.
 const READ_BUF: usize = 1 << 20;
 
@@ -256,7 +257,7 @@ impl Upload {
         }
         // 3. Copie de la version précédente. Un échec n'empêche pas l'enregistrement (signalé par `backup: false`).
         let backup = self.keep_backup
-            && allowed_ext(&target).as_deref() == Some(BACKUP_EXT)
+            && allowed_ext(&target).is_some_and(|e| BACKUP_EXTS.contains(&e.as_str()))
             && fs::metadata(&target).map(|m| m.is_file()).unwrap_or(false)
             && fs::copy(&target, backup_path(&target)).is_ok();
         // 4. Remplacement atomique.
@@ -397,7 +398,7 @@ pub async fn pick_save_path(
 }
 
 /// Début d'un enregistrement : crée le fichier temporaire, renvoie l'identifiant de l'écriture.
-/// `backup` : garder la version précédente en `<nom>.bak` (projets `.voltaplan` seulement).
+/// `backup` : garder la version précédente en `<nom>.bak` (projets `.ampliplan` seulement).
 #[tauri::command]
 pub async fn save_begin(
     granted: tauri::State<'_, Granted>,
@@ -477,9 +478,9 @@ pub async fn file_state(granted: tauri::State<'_, Granted>, path: String) -> Res
     state_of(&target).map(|o| o.map(|s| (s.mtime_ms, s.size))).map_err(|e| e.to_string())
 }
 
-/// Fichiers que la page peut OUVRIR (lecture) : projets (`.voltaplan`, ancien `.openrgie`, JSON v1) et imports
+/// Fichiers que la page peut OUVRIR (lecture) : projets (`.ampliplan`, ancien `.openrgie`, JSON v1) et imports
 /// d'autres logiciels (Trikker, Volter, Eendraadschema, Draadwijs, PlanElec `.json`, Condui `.zip`, dossier PDF).
-pub const READ_EXTS: &[&str] = &["voltaplan", "openrgie", "json", "trik", "vschema", "eds", "draadwijs", "zip", "pdf"];
+pub const READ_EXTS: &[&str] = &["ampliplan", "voltaplan", "openrgie", "json", "trik", "vschema", "eds", "draadwijs", "zip", "pdf"];
 /// Taille maximale lue d'un coup (les archives v2 sont plafonnées plus bas par la page).
 pub const READ_MAX: u64 = 1 << 30;
 
@@ -508,7 +509,7 @@ impl Readable {
 
 /// Boîte « Ouvrir » du système (écart O9 de l'essai réel du 2026-11-25 : la page ne connaissait pas le chemin du
 /// fichier ouvert, et « Enregistrer » redemandait l'emplacement). Le chemin choisi devient lisible (`read_file`) ;
-/// un projet `.voltaplan` devient aussi une cible d'enregistrement (mêmes droits que « Enregistrer sous »).
+/// un projet `.ampliplan` devient aussi une cible d'enregistrement (mêmes droits que « Enregistrer sous »).
 #[tauri::command]
 pub async fn pick_open_path(
     window: tauri::Window,
@@ -537,7 +538,7 @@ pub async fn pick_open_path(
         return Err("Extension de fichier non autorisée.".into());
     }
     readable.grant(path.clone());
-    if allowed_ext(&path).as_deref() == Some(BACKUP_EXT) {
+    if allowed_ext(&path).is_some_and(|e| BACKUP_EXTS.contains(&e.as_str())) {
         granted.grant(path.clone());
     }
     path.into_os_string()
@@ -567,7 +568,7 @@ mod tests {
 
     /// Dossier de test neuf sous le dossier temporaire du système.
     fn scratch(name: &str) -> PathBuf {
-        let d = std::env::temp_dir().join(format!("voltaplan-test-{}-{}-{}", name, std::process::id(), COUNTER.fetch_add(1, Ordering::Relaxed)));
+        let d = std::env::temp_dir().join(format!("ampliplan-test-{}-{}-{}", name, std::process::id(), COUNTER.fetch_add(1, Ordering::Relaxed)));
         let _ = fs::remove_dir_all(&d);
         fs::create_dir_all(&d).unwrap();
         d
@@ -584,11 +585,12 @@ mod tests {
     #[test]
     fn extensions() {
         assert_eq!(normalize_ext(".CSV").as_deref(), Some("csv"));
+        assert_eq!(normalize_ext("ampliplan").as_deref(), Some("ampliplan"));
         assert_eq!(normalize_ext("voltaplan").as_deref(), Some("voltaplan"));
         assert_eq!(normalize_ext("jpg").as_deref(), Some("jpg"));
         assert_eq!(normalize_ext("exe"), None);
         assert_eq!(normalize_ext(""), None);
-        assert_eq!(allowed_ext(Path::new("/a/maison.Voltaplan")).as_deref(), Some("voltaplan"));
+        assert_eq!(allowed_ext(Path::new("/a/maison.Ampliplan")).as_deref(), Some("ampliplan"));
         assert_eq!(allowed_ext(Path::new("/a/maison.sh")), None);
         assert_eq!(allowed_ext(Path::new("/a/maison")), None);
         assert_eq!(with_ext(PathBuf::from("/a/m.csv"), "csv"), PathBuf::from("/a/m.csv"));
@@ -599,7 +601,8 @@ mod tests {
 
     #[test]
     fn readable_extensions_and_grants() {
-        assert_eq!(readable_ext(Path::new("/a/m.VOLTAPLAN")).as_deref(), Some("voltaplan"));
+        assert_eq!(readable_ext(Path::new("/a/m.AMPLIPLAN")).as_deref(), Some("ampliplan"));
+        assert_eq!(readable_ext(Path::new("/a/m.voltaplan")).as_deref(), Some("voltaplan"));
         assert_eq!(readable_ext(Path::new("/a/m.openrgie")).as_deref(), Some("openrgie"));
         assert_eq!(readable_ext(Path::new("/a/m.trik")).as_deref(), Some("trik"));
         assert_eq!(readable_ext(Path::new("/a/m.eds")).as_deref(), Some("eds"));
@@ -612,21 +615,21 @@ mod tests {
         assert_eq!(readable_ext(Path::new("/a/m")), None);
         // Seuls les chemins choisis dans la boîte « Ouvrir » sont lisibles
         let r = Readable::default();
-        r.grant(PathBuf::from("/a/m.voltaplan"));
-        assert!(r.contains(Path::new("/a/m.voltaplan")));
-        assert!(!r.contains(Path::new("/a/autre.voltaplan")));
+        r.grant(PathBuf::from("/a/m.ampliplan"));
+        assert!(r.contains(Path::new("/a/m.ampliplan")));
+        assert!(!r.contains(Path::new("/a/autre.ampliplan")));
     }
 
     #[test]
     fn temp_name_same_dir_unique() {
-        let t = Path::new("dossier").join("maison.voltaplan");
+        let t = Path::new("dossier").join("maison.ampliplan");
         let a = temp_path(&t).unwrap();
         let b = temp_path(&t).unwrap();
         assert_ne!(a, b);
         assert_eq!(a.parent(), t.parent());
         let name = a.file_name().unwrap().to_str().unwrap();
-        assert!(name.starts_with(".maison.voltaplan.voltaplan-tmp-"), "{name}");
-        assert_eq!(backup_path(&t), Path::new("dossier").join("maison.voltaplan.bak"));
+        assert!(name.starts_with(".maison.ampliplan.ampliplan-tmp-"), "{name}");
+        assert_eq!(backup_path(&t), Path::new("dossier").join("maison.ampliplan.bak"));
     }
 
     #[test]
@@ -650,18 +653,18 @@ mod tests {
     #[test]
     fn granted_paths_only() {
         let g = Granted::default();
-        assert!(check_target(&g, "/a/m.voltaplan").is_err());
-        g.grant(PathBuf::from("/a/m.voltaplan"));
+        assert!(check_target(&g, "/a/m.ampliplan").is_err());
+        g.grant(PathBuf::from("/a/m.ampliplan"));
         g.grant(PathBuf::from("/a/m.exe"));
-        assert_eq!(check_target(&g, "/a/m.voltaplan").unwrap().1, "voltaplan");
-        assert!(check_target(&g, "/a/autre.voltaplan").is_err());
+        assert_eq!(check_target(&g, "/a/m.ampliplan").unwrap().1, "ampliplan");
+        assert!(check_target(&g, "/a/autre.ampliplan").is_err());
         assert!(check_target(&g, "/a/m.exe").is_err()); // autorisé mais extension refusée
     }
 
     #[test]
     fn new_file_then_replace_with_backup() {
         let d = scratch("replace");
-        let t = d.join("maison.voltaplan");
+        let t = d.join("maison.ampliplan");
         let w = write_atomic(&t, b"version 1", true).unwrap();
         assert_eq!(fs::read(&t).unwrap(), b"version 1");
         assert!(!w.backup); // rien à garder
@@ -689,7 +692,7 @@ mod tests {
         assert!(!w.backup);
         assert!(!backup_path(&t).exists());
         // Copie v1 d'un projet : pas de .bak (non demandé).
-        let v1 = d.join("maison (v1).voltaplan");
+        let v1 = d.join("maison (v1).ampliplan");
         write_atomic(&v1, b"{}", false).unwrap();
         assert!(!write_atomic(&v1, b"{ }", false).unwrap().backup);
         assert!(!backup_path(&v1).exists());
@@ -699,7 +702,7 @@ mod tests {
     #[test]
     fn chunks_then_commit() {
         let d = scratch("chunks");
-        let t = d.join("gros.voltaplan");
+        let t = d.join("gros.ampliplan");
         fs::write(&t, b"ancien").unwrap();
         let mut up = Upload::begin(&t, true).unwrap();
         let data: Vec<u8> = (0..=255u8).cycle().take(3 * READ_BUF + 17).collect();
@@ -721,7 +724,7 @@ mod tests {
     #[test]
     fn abort_and_drop_leave_original() {
         let d = scratch("abort");
-        let t = d.join("m.voltaplan");
+        let t = d.join("m.ampliplan");
         fs::write(&t, b"intact").unwrap();
         let mut up = Upload::begin(&t, true).unwrap();
         up.append(b"partiel").unwrap();
@@ -740,7 +743,7 @@ mod tests {
     #[test]
     fn verify_detects_altered_temp() {
         let d = scratch("verify");
-        let t = d.join("m.voltaplan");
+        let t = d.join("m.ampliplan");
         fs::write(&t, b"intact").unwrap();
         let mut up = Upload::begin(&t, true).unwrap();
         up.append(b"donnees").unwrap();
@@ -760,12 +763,12 @@ mod tests {
     fn failure_leaves_no_temp_and_original_intact() {
         let d = scratch("fail");
         // La cible est un dossier : refus, rien n'est écrit.
-        let dir_target = d.join("dossier.voltaplan");
+        let dir_target = d.join("dossier.ampliplan");
         fs::create_dir(&dir_target).unwrap();
         assert!(write_atomic(&dir_target, b"x", true).is_err());
         assert!(dir_target.is_dir());
         // Dossier parent inexistant : échec à la création du temporaire, aucun reste.
-        let missing = d.join("absent").join("m.voltaplan");
+        let missing = d.join("absent").join("m.ampliplan");
         assert!(write_atomic(&missing, b"x", true).is_err());
         assert!(leftovers(&d).is_empty());
         let _ = fs::remove_dir_all(&d);

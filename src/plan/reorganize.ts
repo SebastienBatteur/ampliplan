@@ -18,7 +18,7 @@
  *       demande : le RGIE ne fixe pas de nombre de points d'éclairage et ce calcul au calibre multiplie les circuits ;
  *     - une pièce n'est partagée entre deux circuits que si elle ne tient pas dans un seul (plus de 8 points, chute) :
  *       quitte à ajouter un circuit ;
- *     - les prises d'un local humide restent sur un circuit à lui (choix de Voltaplan, comme l'équipement des pièces).
+ *     - les prises d'un local humide restent sur un circuit à lui (choix d’Ampliplan, comme l'équipement des pièces).
  *  3. les disjoncteurs existants sont repris (celui qui contenait déjà le plus de points du nouveau circuit), les vides
  *     retirés ; un nouveau circuit va sous un 30 mA qui en protège moins de 8 (4.2.4.3 b), sinon sous un nouveau 30 mA ;
  *  4. un appareil qui demande un circuit dédié (5.2.1.2) et qui partageait un circuit en reçoit un ;

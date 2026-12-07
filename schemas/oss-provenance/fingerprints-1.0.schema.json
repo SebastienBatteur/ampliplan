@@ -254,6 +254,6 @@
     "similarity"
   ],
   "additionalProperties": false,
-  "$id": "https://voltaplan.org/schemas/oss-provenance/fingerprints-1.0.schema.json",
+  "$id": "https://ampliplan.org/schemas/oss-provenance/fingerprints-1.0.schema.json",
   "title": "oss-provenance fingerprints-1.0"
 }

@@ -3,7 +3,7 @@
  * une version précédente (copié dans un arbre de travail temporaire de celle-ci). N'utilise donc que des fonctions
  * présentes dans les deux : ouverture, enregistrement, contrôle.
  *
- *   vite-node tools/compat/reader.ts <fichier.voltaplan> <ids.json> <rapport.json>
+ *   vite-node tools/compat/reader.ts <fichier.ampliplan> <ids.json> <rapport.json>
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { AssetStore, MemoryAssetBackend } from '../../src/format/assets';
@@ -54,13 +54,13 @@ async function main() {
   const report: Record<string, unknown> = {};
   try {
     const blob = new Blob([readFileSync(file)]);
-    const first = await openProjectData(blob, 'compat.voltaplan', session(), { background: false });
+    const first = await openProjectData(blob, 'compat.ampliplan', session(), { background: false });
     report.opened = true;
     report.warnings = first.warnings.map((w) => (typeof w === 'string' ? w : w.key));
     report.read = describe(first.project);
     // Enregistré par cette version, puis rouvert : ce que la version garde du fichier
     const again = (await serializeProject(first.project, undefined, session()))!;
-    const second = await openProjectData(again, 'compat.voltaplan', session(), { background: false });
+    const second = await openProjectData(again, 'compat.ampliplan', session(), { background: false });
     report.resaved = describe(second.project);
     writeFileSync(file + '.resaved', Buffer.from(await again.arrayBuffer()));
   } catch (e) {

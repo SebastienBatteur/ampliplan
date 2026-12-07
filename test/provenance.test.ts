@@ -25,19 +25,19 @@ import { sourceUrl, technicalInfo } from '../src/buildInfo';
 const ROOT = process.cwd();
 const id = identityOf(readCodeMeta(ROOT));
 const SHA = 'a'.repeat(40);
-const cleanGit: GitInfo = { commit: SHA, commitDate: '2026-11-25T10:00:00+01:00', dirty: false, remote: 'https://github.com/SebastienBatteur/voltaplan.git' };
+const cleanGit: GitInfo = { commit: SHA, commitDate: '2026-11-25T10:00:00+01:00', dirty: false, remote: 'https://github.com/SebastienBatteur/ampliplan.git' };
 const noGit: GitInfo = { commit: null, commitDate: null, dirty: null, remote: null };
 const gha = (repo: string) => ({ GITHUB_ACTIONS: 'true', GITHUB_SHA: SHA, GITHUB_REPOSITORY: repo, GITHUB_SERVER_URL: 'https://github.com', GITHUB_RUN_ID: '42', GITHUB_RUN_ATTEMPT: '1', GITHUB_WORKFLOW_REF: `${repo}/.github/workflows/pages.yml@refs/heads/main` });
 const info = (e: ReturnType<typeof embeddedBuild>, env: Record<string, string> = {}) => buildInfo(e, id, env, { timestamp: '2026-11-25T10:00:00.000Z', buildId: 'sha256:' + 'b'.repeat(64), artifacts: {} });
 
 describe('identité permanente du projet', () => {
-  it('codemeta.json : urn:uuid indépendant du nom, du dépôt et du domaine ; alias org.voltaplan', () => {
+  it('codemeta.json : urn:uuid indépendant du nom, du dépôt et du domaine ; alias org.ampliplan', () => {
     expect(id.upstreamId).toBe('urn:uuid:55b25e7a-c2a4-4787-bebc-42ecee353f9e');
     expect(id.projectId).toBe(id.upstreamId);
-    expect(id.aliases).toEqual(['org.voltaplan']);
+    expect(id.aliases).toEqual(['org.ampliplan']);
     expect(id.upstreamId).not.toMatch(/voltaplan|github/i);
     expect(id.spdx).toBe('AGPL-3.0-only');
-    expect(id.copyright).toBe('Copyright (C) 2026 Sébastien Batteur and Voltaplan contributors');
+    expect(id.copyright).toBe('Copyright (C) 2026 Sébastien Batteur and Ampliplan contributors');
   });
   it('licence identique partout (package.json, Cargo.toml, tauri.conf.json, REUSE.toml, codemeta.json)', () => {
     const pkg = JSON.parse(readFileSync('package.json', 'utf8'));
@@ -58,7 +58,7 @@ describe('identité permanente du projet', () => {
 
 describe('adresse de dépôt publiable', () => {
   it.each([
-    ['https://github.com/SebastienBatteur/voltaplan.git', 'https://github.com/SebastienBatteur/voltaplan'],
+    ['https://github.com/SebastienBatteur/ampliplan.git', 'https://github.com/SebastienBatteur/ampliplan'],
     ['git@github.com:someone/fork.git', 'https://github.com/someone/fork'],
     ['https://user:ghp_secret@github.com/a/b', 'https://github.com/a/b'],
     ['https://gitlab.example.org/group/sub/proj', 'https://gitlab.example.org/group/sub/proj'],
@@ -84,13 +84,13 @@ describe('métadonnées de compilation', () => {
     expect(buildInfoSchema.parse(info(e)).build.status).toBe('modified');
   });
   it('GitHub Actions, dépôt d’origine : commit et dépôt de l’exécution, lien vers le run', () => {
-    const env = gha('SebastienBatteur/voltaplan');
+    const env = gha('SebastienBatteur/ampliplan');
     const e = embeddedBuild(id, '0.1.0', { ...cleanGit, commit: 'c'.repeat(40) }, env);
     expect(e.commit).toBe(SHA);
     expect(e.environment).toBe('ci');
     const bi = buildInfoSchema.parse(info(e, env));
-    expect(bi.build.ci).toMatchObject({ provider: 'github-actions', runId: '42', runUrl: 'https://github.com/SebastienBatteur/voltaplan/actions/runs/42' });
-    expect(bi.source.archive).toBe(`https://github.com/SebastienBatteur/voltaplan/archive/${SHA}.tar.gz`);
+    expect(bi.build.ci).toMatchObject({ provider: 'github-actions', runId: '42', runUrl: 'https://github.com/SebastienBatteur/ampliplan/actions/runs/42' });
+    expect(bi.source.archive).toBe(`https://github.com/SebastienBatteur/ampliplan/archive/${SHA}.tar.gz`);
   });
   it('fork compilé sur GitHub : dérivé, code source = le fork (jamais le dépôt d’origine), filiation gardée', () => {
     const env = gha('someone/voltaplan-fork');
@@ -142,7 +142,7 @@ describe('schémas JSON (oss-provenance 1.0)', () => {
       expect(JSON.parse(readFileSync(`schemas/oss-provenance/${n}.schema.json`, 'utf8'))).toEqual(jsonSchemaOf(n));
     }
   });
-  it('génériques : aucun champ propre à Voltaplan dans les schémas', () => {
+  it('génériques : aucun champ propre à Ampliplan dans les schémas', () => {
     for (const n of Object.keys(SCHEMAS) as (keyof typeof SCHEMAS)[]) {
       const props = JSON.stringify(jsonSchemaOf(n).properties);
       expect(props).not.toMatch(/voltaplan|rgie/i);
@@ -208,7 +208,7 @@ describe('empreintes exactes et intégrité', () => {
   });
   it('fingerprints.json conforme ; intégrité, sources et similarité séparées ; avertissement explicite', () => {
     const doc = fingerprintsDoc({
-      build: { projectId: id.projectId, name: 'Voltaplan', version: '0.1.0', commit: SHA },
+      build: { projectId: id.projectId, name: 'Ampliplan', version: '0.1.0', commit: SHA },
       kind: 'build',
       dist: files,
       sources: [{ path: 'src/rules/x.ts', content: 'export const rule = "Article 86.08 RGIE contrôle"; export function check(a: number) { return a > 30 }' }],
@@ -225,7 +225,7 @@ describe('empreintes exactes et intégrité', () => {
 
 describe('releases officielles', () => {
   const ok = async () => true;
-  const bi = (git: GitInfo, env: Record<string, string> = gha('SebastienBatteur/voltaplan')) => buildInfoSchema.parse(info(embeddedBuild(id, '0.1.0', git, env), env));
+  const bi = (git: GitInfo, env: Record<string, string> = gha('SebastienBatteur/ampliplan')) => buildInfoSchema.parse(info(embeddedBuild(id, '0.1.0', git, env), env));
   it('propre, commit attendu, source accessible : acceptée', async () => {
     expect(await verifyRelease(bi(cleanGit), { commit: SHA, version: '0.1.0', checkUrl: ok })).toEqual([]);
   });
@@ -275,7 +275,7 @@ describe('licences tierces', () => {
     const r = readThirdParty(join(ROOT, 'node_modules', 'react'))!;
     expect(r).toMatchObject({ name: 'react', license: 'MIT' });
     expect(r.licenseText).toMatch(/Permission is hereby granted/);
-    const txt = thirdPartyText('Voltaplan', [r, { ...r, name: 'x', noticeText: 'NOTICE de x' }]);
+    const txt = thirdPartyText('Ampliplan', [r, { ...r, name: 'x', noticeText: 'NOTICE de x' }]);
     expect(txt).toContain('--- NOTICE ---\nNOTICE de x');
   });
 });
@@ -327,7 +327,7 @@ describe('aucun appel réseau ajouté', () => {
       expect(readFileSync(f, 'utf8')).not.toMatch(/\bfetch\(|XMLHttpRequest|sendBeacon|WebSocket|EventSource|import\(\s*['"]https?:/);
     }
   });
-  it('CSP : aucun hôte de suivi ou de signalement (voltaplan.org, GitHub Pages) autorisé en connexion', () => {
+  it('CSP : aucun hôte de suivi ou de signalement (ampliplan.org, GitHub Pages) autorisé en connexion', () => {
     expect(CONNECT_HOSTS.some((h) => /voltaplan|github\.io/.test(h))).toBe(false);
   });
 });

@@ -8,12 +8,12 @@ const draadwijs = JSON.stringify({ id: 'x', version: 3, project: { naam: 'Essai'
 const planelec = JSON.stringify({ format: 'planelec-sketch', version: 2, singleLine: { root: {} } });
 
 describe('un seul « Importer » : source reconnue d’après le contenu, quelle que soit l’extension', () => {
-  it('JSON : PlanElec, Volter, Draadwijs, sinon projet Voltaplan v1', async () => {
+  it('JSON : PlanElec, Volter, Draadwijs, sinon projet Ampliplan v1', async () => {
     expect(await sniffFormat(blob(planelec), 'export.json')).toBe('planelec');
     expect(await sniffFormat(blob(volter), 'sauvegarde.json')).toBe('vschema');
     expect(await sniffFormat(blob(draadwijs), 'projet.txt')).toBe('draadwijs');
     expect(await sniffFormat(blob('﻿' + volter), 'sans-extension')).toBe('vschema');
-    expect(await sniffFormat(blob(JSON.stringify({ format: 'voltaplan', roots: [] })), 'maison.voltaplan')).toBe('v1');
+    expect(await sniffFormat(blob(JSON.stringify({ format: 'voltaplan', roots: [] })), 'maison.ampliplan')).toBe('v1');
   });
 
   it('signatures : PDF, Trikker (XML), Eendraadschema', async () => {
@@ -23,12 +23,12 @@ describe('un seul « Importer » : source reconnue d’après le contenu, quelle
     expect(await sniffFormat(blob('EDS0040000eJw'), 'schema')).toBe('eds');
   });
 
-  it('archive : export Condui (manifeste) ou archive Voltaplan', async () => {
+  it('archive : export Condui (manifeste) ou archive Ampliplan', async () => {
     const condui = (await writeZip([
       { path: 'manifest.json', data: JSON.stringify({ version: '1', projectId: 'demo', projectName: 'Essai', format: 'project-with-assets' }), store: false },
       { path: 'project.json', data: '{}', store: false },
     ]))!;
-    expect(await sniffFormat(condui, 'telechargement.voltaplan')).toBe('condui');
+    expect(await sniffFormat(condui, 'telechargement.ampliplan')).toBe('condui');
     const other = (await writeZip([{ path: 'project.json', data: '{}', store: false }]))!;
     expect(await sniffFormat(other, 'export.zip')).toBe('v2');
   });

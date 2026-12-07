@@ -1,5 +1,5 @@
 /**
- * Raccordement des éléments ajoutés à une pièce (fonctions pures, testées) : Voltaplan propose pour chaque élément du
+ * Raccordement des éléments ajoutés à une pièce (fonctions pures, testées) : Ampliplan propose pour chaque élément du
  * kit un circuit existant, un nouveau circuit ou « non raccordé », l'utilisateur relit et change, puis on applique.
  *
  * Règles suivies, toutes référencées dans src/regulations/be/values.ts et contrôlées ensuite par le moteur RGIE :
@@ -19,7 +19,7 @@
  *    dépasserait la limite avec les nouveaux points n'est pas proposé, et un dépassement est signalé avant d'appliquer.
  *
  * Le RGIE ne fixe pas de nombre de points pour l'éclairage : aucune limite n'est appliquée. Un circuit propre au local
- * humide est un choix de Voltaplan, pas une exigence.
+ * humide est un choix d’Ampliplan, pas une exigence.
  */
 import { completeCreated } from '../model/contextProps';
 import { ancestors, createNode, findNode, isCircuit, isRcd, uid } from '../model/tree';

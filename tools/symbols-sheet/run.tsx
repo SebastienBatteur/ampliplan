@@ -60,7 +60,7 @@ function Cell({ label, n }: { label: string; n: ElNode }) {
 function Sheet() {
   return (
     <div className="sheet">
-      <h1>Voltaplan — planche des symboles</h1>
+      <h1>Ampliplan — planche des symboles</h1>
       <p>
         Pour chaque élément : forme <strong>unifilaire</strong> (à gauche) et <strong>plan de position</strong> (à droite), puis une variante par
         propriété qui change le dessin. À comparer au tableau 2.23 du RGIE ; à ouvrir sur chaque appareil pour vérifier que le rendu est identique.
@@ -86,7 +86,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Voltaplan — planche des symboles</title>
+<title>Ampliplan — planche des symboles</title>
 <style>
 ${css}
 /* Planche : toujours en clair, comme à l'impression */

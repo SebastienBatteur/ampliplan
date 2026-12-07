@@ -220,7 +220,7 @@ describe('import Volter (.vschema)', () => {
     expect(byId(project, 'c-up')!.node.props.fixedLetter).toBe('E-A');
     expect(byId(project, 'feed')!.node.props.fixedLetter).toBe('C');
     // Le bouton de l'étage rejoint le circuit et le groupe du télérupteur du rez (un seul bouton peut porter le
-    // télérupteur dans Voltaplan : les autres restent des points du même circuit)
+    // télérupteur dans Ampliplan : les autres restent des points du même circuit)
     const cableIds = [...walk(byId(project, 'c-light')!.node.children)].map((x) => x.node.id);
     expect(cableIds).toContain('b9');
     expect(byId(project, 't1')!.parent?.kind).toBe('pushButton');

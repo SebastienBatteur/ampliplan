@@ -4,7 +4,7 @@
  * Chaque emplacement mémorise, à l'ouverture et après chaque enregistrement, l'identifiant de version du fichier
  * (eTag OneDrive, rev Dropbox, version Google Drive, sha GitHub, date de modification d'un fichier local,
  * révision IndexedDB). L'enregistrement suivant est conditionnel : si le fichier a changé entre-temps, le
- * fournisseur refuse (ou la comparaison échoue) et une `ConflictError` est levée. Voltaplan enregistre alors la
+ * fournisseur refuse (ou la comparaison échoue) et une `ConflictError` est levée. Ampliplan enregistre alors la
  * version en cours sous un autre nom (copie de conflit) : les deux versions sont conservées, l'utilisateur choisit.
  * Aucune fusion automatique.
  */
@@ -110,7 +110,7 @@ export function isNetworkError(e: unknown): boolean {
 const pad = (n: number) => String(n).padStart(2, '0');
 
 /**
- * Nom de la copie de conflit, dans le même dossier : « Maison (conflit 2026-11-24 14h02).voltaplan ».
+ * Nom de la copie de conflit, dans le même dossier : « Maison (conflit 2026-11-24 14h02).ampliplan ».
  * L'extension est conservée ; un suffixe de conflit précédent est remplacé (pas d'empilement).
  */
 export function conflictName(name: string, date = new Date(), label = 'conflit'): string {

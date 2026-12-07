@@ -144,7 +144,7 @@ async function main() {
     }
     const project = model(docs);
     const projectText = JSON.stringify(project);
-    const archivePath = join(DIR, `projet-${target}.voltaplan`);
+    const archivePath = join(DIR, `projet-${target}.ampliplan`);
     const originals: ArchiveOriginal[] = docs.map((d) => ({ sha256: d.sha256, mime: d.mime, size: d.size, blob: () => openAsBlob(d.path, { type: d.mime }) }));
 
     const save = await measure(async () => {
@@ -213,7 +213,7 @@ async function main() {
   const v1Text = JSON.stringify(v1);
   const migrate = await measure(async () => {
     const session = new AssetSession(() => new AssetStore(new MemoryAssetBackend()));
-    return openProjectData(new Blob([v1Text]), 'v1.voltaplan', session, { background: false });
+    return openProjectData(new Blob([v1Text]), 'v1.ampliplan', session, { background: false });
   });
 
   console.log('\n## Résultats (mesures Node sur ordinateur, pas mobile)\n');

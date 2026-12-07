@@ -53,7 +53,7 @@ describe('ligne « Dérogation » traduite', () => {
   it('panneau en néerlandais : « Afwijking: AREI », « Advies: » sans espace avant les deux-points', () => {
     act(() => {
       useStore.getState().setLang('nl');
-      useStore.getState().loadProject(pre1981(), 'oud.voltaplan');
+      useStore.getState().loadProject(pre1981(), 'oud.ampliplan');
     });
     host = document.createElement('div');
     document.body.append(host);

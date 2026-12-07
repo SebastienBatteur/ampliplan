@@ -271,7 +271,7 @@ describe('Dropbox : détails de l’API', () => {
 });
 
 describe('Google Drive : détails de l’API', () => {
-  it('dossiers créés par Voltaplan (marqués) ; sous-dossier « assets » marqué ; modèle en application/json', async () => {
+  it('dossiers créés par Ampliplan (marqués) ; sous-dossier « assets » marqué ; modèle en application/json', async () => {
     const fake = new FakeDrive();
     fake.addFile('Autre dossier', '', ['root'], 'application/vnd.google-apps.folder');
     const f = await createDriveProjectFolder('tok', 'Maison', undefined, fake.fetch);
@@ -446,15 +446,15 @@ describe('saveFlow : fichier à créer (« Nouveau » depuis Google Drive)', () 
     const loc: Location = { kind: 'cloud', provider: 'gdrive', file: { id: '', name: '', parentId: folder.id } };
     const out = await saveAt(loc, p, '', deps);
     expect(out.status).toBe('saved');
-    const created = fake.byName('Maison Dupont.voltaplan')[0];
-    expect(created).toMatchObject({ parents: [folder.id], mimeType: 'application/vnd.voltaplan+zip' });
+    const created = fake.byName('Maison Dupont.ampliplan')[0];
+    expect(created).toMatchObject({ parents: [folder.id], mimeType: 'application/vnd.ampliplan+zip' });
     const next = (out as { loc: Location }).loc;
     expect(next).toMatchObject({ kind: 'cloud', file: { id: created.id, parentId: folder.id } });
     expect((next as { file: { rev?: string } }).file.rev).toMatch(/\|/);
     // Enregistrement suivant : mise à jour du même fichier (aucun doublon)
     const again = await saveAt(next, p, '', deps);
     expect(again.status).toBe('saved');
-    expect(fake.byName('Maison Dupont.voltaplan')).toHaveLength(1);
+    expect(fake.byName('Maison Dupont.ampliplan')).toHaveLength(1);
     expect(PROVIDERS.gdrive.label).toBe('Google Drive');
   });
 });

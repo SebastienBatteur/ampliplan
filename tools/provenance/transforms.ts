@@ -15,7 +15,7 @@ export function dropStatements(js: string, every: number, offset = 0): string {
 
 /** Renomme le projet dans les chaînes et le code (nouveau nom commercial). */
 export function renameProject(js: string, to = 'Wattmap'): string {
-  return js.replace(/Voltaplan/g, to).replace(/VoltaPlan/g, to).replace(/voltaplan/g, to.toLowerCase());
+  return js.replace(/Ampliplan/g, to).replace(/VoltaPlan/g, to).replace(/voltaplan/g, to.toLowerCase());
 }
 
 /** Retire les commentaires légaux et les métadonnées d'identification (bandeau « /*! … *\/ », balises). */

@@ -1,7 +1,7 @@
 /**
  * Section « Apprendre l'électricité » du site : pages produites à partir des sources de learn/ (articles, rubriques,
  * lexique) et des exercices de tools/learn/exercices/. Le schéma unifilaire de chaque exercice est dessiné par le
- * moteur de Voltaplan lui-même (src/unifilar), comme dans l'application.
+ * moteur d’Ampliplan lui-même (src/unifilar), comme dans l'application.
  *
  *   npm run learn:build   → site/apprendre/*.html (pages versionnées ; test/learn.test.ts vérifie qu'elles sont à jour)
  */
@@ -17,7 +17,7 @@ import type { ElNode } from '../../src/model/types';
 import type { ArticleMeta, ExerciseModule, LexEntry, MakeNode, Rubrique } from './types';
 import { TRANSPARENCY_FILE, transparencyBody } from './transparency';
 
-export const BASE = 'https://voltaplan.org/apprendre/';
+export const BASE = 'https://ampliplan.org/apprendre/';
 const LANG = 'fr';
 
 export interface Article extends ArticleMeta {
@@ -143,7 +143,7 @@ function page(o: { file: string; title: string; description: string; body: strin
 <link rel="canonical" href="${url}">
 ${ld}
 <meta property="og:type" content="${o.type ?? 'website'}">
-<meta property="og:site_name" content="Voltaplan">
+<meta property="og:site_name" content="Ampliplan">
 <meta property="og:title" content="${esc(o.title)}">
 <meta property="og:description" content="${esc(o.description)}">
 <meta property="og:url" content="${url}">
@@ -154,19 +154,19 @@ ${ld}
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="../"><img src="../icon.svg" alt="">Voltaplan</a>
+  <a class="brand" href="../"><img src="../icon.svg" alt="">Ampliplan</a>
   <nav class="links">
     <a href="../guide.html">Guide</a>
     <a href="./"${o.file === 'index.html' ? ' aria-current="page"' : ''}>Apprendre</a>
     <a href="../faq.html">FAQ</a>
     <a class="repo-link" href="#">Code source</a>
-    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Soutenir Voltaplan sur GitHub Sponsors (facultatif)">${SPONSOR_ICON}<span>Soutenir</span></a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Soutenir Ampliplan sur GitHub Sponsors (facultatif)">${SPONSOR_ICON}<span>Soutenir</span></a>
     <a class="btn primary" href="../app/">Ouvrir l'application</a>
     <details class="lang"><summary aria-label="Langue : Français">${GLOBE}FR</summary><div class="lang-menu"><a href="./" aria-current="true" lang="fr">Français</a><a href="../nl/" lang="nl" hreflang="nl" title="Deze rubriek bestaat alleen in het Frans">Nederlands</a><a href="../en/" lang="en" hreflang="en" title="This section is only available in French">English</a><a href="../de/" lang="de" hreflang="de" title="Diese Rubrik gibt es nur auf Französisch">Deutsch</a></div></details>
   </nav>
 </div></header>
 ${o.body}
-<footer>Voltaplan — gratuit et open source — <a href="./">Apprendre l'électricité</a> — <a href="lexique.html">Lexique</a> — <a href="regles-rgie.html">Ce que Voltaplan vérifie du RGIE</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Confidentialité</a> — <a href="../terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/voltaplan">code source</a></footer>
+<footer>Ampliplan — gratuit et open source — <a href="./">Apprendre l'électricité</a> — <a href="lexique.html">Lexique</a> — <a href="regles-rgie.html">Ce qu’Ampliplan vérifie du RGIE</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Confidentialité</a> — <a href="../terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">code source</a></footer>
 <script src="../site.js"></script>
 ${(o.scripts ?? []).map((s) => `<script src="${s}"></script>`).join('\n')}
 </body>
@@ -174,7 +174,7 @@ ${(o.scripts ?? []).map((s) => `<script src="${s}"></script>`).join('\n')}
 `;
 }
 
-const PUBLISHER = { '@type': 'Organization', name: 'Voltaplan', url: 'https://voltaplan.org/' };
+const PUBLISHER = { '@type': 'Organization', name: 'Ampliplan', url: 'https://ampliplan.org/' };
 const crumbs = (items: { name: string; url: string }[]) => ({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -205,7 +205,7 @@ function articlePage(a: Article, all: Article[], rubs: Rubrique[], ex: Map<strin
     <div class="exo"><script type="application/json">${json}</script><p class="muted">L’exercice interactif demande JavaScript. La solution est décrite dans l’article ci-dessus.</p></div>
     <h3 id="unifilaire">Le même circuit dans un schéma unifilaire</h3>
     <figure class="uni-fig">${unifilarSvg(mod)}<figcaption>${mod.unifilarCaption}</figcaption></figure>
-    <p><a class="btn" href="../app/">Dessiner ce circuit dans Voltaplan</a></p>
+    <p><a class="btn" href="../app/">Dessiner ce circuit dans Ampliplan</a></p>
   </section>`;
     scripts.push('cablage-sim.js', 'cablage.js');
   }
@@ -235,7 +235,7 @@ function articlePage(a: Article, all: Article[], rubs: Rubrique[], ex: Map<strin
   const url = BASE + a.slug + '.html';
   return page({
     file: a.slug + '.html',
-    title: a.pageTitle ?? `${plain(a.title)} — Voltaplan`,
+    title: a.pageTitle ?? `${plain(a.title)} — Ampliplan`,
     description: a.description,
     type: 'article',
     body,
@@ -253,7 +253,7 @@ function articlePage(a: Article, all: Article[], rubs: Rubrique[], ex: Map<strin
         publisher: PUBLISHER,
       },
       crumbs([
-        { name: 'Accueil', url: 'https://voltaplan.org/' },
+        { name: 'Accueil', url: 'https://ampliplan.org/' },
         { name: 'Apprendre', url: BASE },
         { name: plain(a.title), url },
       ]),
@@ -281,13 +281,13 @@ ${sections}
 </main>`;
   return page({
     file: 'index.html',
-    title: 'Apprendre l’électricité de la maison — Voltaplan',
+    title: 'Apprendre l’électricité de la maison — Ampliplan',
     description: 'Cours gratuits sur l’électricité domestique en Belgique : bases, câbles, protections, contrôles, câblages avec exercices interactifs, volets et domotique.',
     body,
     ld: [
       { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Apprendre l’électricité de la maison', url: BASE, inLanguage: 'fr', publisher: PUBLISHER },
       crumbs([
-        { name: 'Accueil', url: 'https://voltaplan.org/' },
+        { name: 'Accueil', url: 'https://ampliplan.org/' },
         { name: 'Apprendre', url: BASE },
       ]),
     ],
@@ -329,7 +329,7 @@ ${groups}
 </main>`;
   return page({
     file: 'lexique.html',
-    title: 'Lexique de l’électricité domestique — Voltaplan',
+    title: 'Lexique de l’électricité domestique — Ampliplan',
     description: `Lexique de l’électricité de la maison : ${lex.length} mots expliqués simplement, de l’ampère à la domotique, avec un lien vers l’article de chaque notion.`,
     body,
     scripts: ['lexique.js'],
@@ -343,7 +343,7 @@ ${groups}
         hasDefinedTerm: sorted.map((e) => ({ '@type': 'DefinedTerm', name: plain(e.term), description: plain(e.def), url: BASE + 'lexique.html#' + e.id })),
       },
       crumbs([
-        { name: 'Accueil', url: 'https://voltaplan.org/' },
+        { name: 'Accueil', url: 'https://ampliplan.org/' },
         { name: 'Apprendre', url: BASE },
         { name: 'Lexique', url: BASE + 'lexique.html' },
       ]),
@@ -356,14 +356,14 @@ function transparencyPage(all: Article[]): string {
   const bySlug = new Map(all.map((a) => [a.slug, plain(a.title)]));
   return page({
     file: TRANSPARENCY_FILE,
-    title: 'Ce que Voltaplan vérifie du RGIE — Voltaplan',
-    description: 'Version du RGIE, méthode, exigences contrôlées et leurs références, limites et validations en attente. Voltaplan aide à vérifier, il ne certifie pas.',
+    title: 'Ce qu’Ampliplan vérifie du RGIE — Ampliplan',
+    description: 'Version du RGIE, méthode, exigences contrôlées et leurs références, limites et validations en attente. Ampliplan aide à vérifier, il ne certifie pas.',
     body: transparencyBody((slug) => bySlug.get(slug)),
     ld: [
       crumbs([
-        { name: 'Accueil', url: 'https://voltaplan.org/' },
+        { name: 'Accueil', url: 'https://ampliplan.org/' },
         { name: 'Apprendre', url: BASE },
-        { name: 'Ce que Voltaplan vérifie du RGIE', url: BASE + TRANSPARENCY_FILE },
+        { name: 'Ce qu’Ampliplan vérifie du RGIE', url: BASE + TRANSPARENCY_FILE },
       ]),
     ],
   });

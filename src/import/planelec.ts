@@ -1,6 +1,6 @@
 /**
  * Import des projets PlanElec Sketch (export « .planelec.json », « format » planelec-sketch, « version » 2), établi
- * sur trois projets d'essai exportés de sketch.planelec.be. Schéma en arbre proche de celui de Voltaplan
+ * sur trois projets d'essai exportés de sketch.planelec.be. Schéma en arbre proche de celui d’Ampliplan
  * (raccordement → compteur → différentiels → groupes → disjoncteurs → câble → points) ; plan en mètres (nœuds et
  * murs, ouvertures, pièces, escaliers, textes, formes et meubles) ; symboles posés sur une feuille en mm à
  * l'échelle 1:`scale`. Un type inconnu devient « autre » avec un avertissement ; les données d'origine de chaque
@@ -54,7 +54,7 @@ const APPLIANCES: Record<string, string> = {
   'ev-charger': 'evCharger',
 };
 const METHODS: Record<string, string> = { 'in-wall': 'inWall', 'on-wall': 'onWall', underground: 'underground', air: 'air' };
-/** Réseau PlanElec (« supply ») → libellé Voltaplan. */
+/** Réseau PlanElec (« supply ») → libellé Ampliplan. */
 export function planelecSupply(s: unknown): string | undefined {
   const v = typeof s === 'string' ? s.replace(/\s/g, '').toLowerCase() : '';
   if (/^3x400(v)?\+?n|^3n/.test(v)) return '3N x 400V ~ 50Hz';
@@ -62,7 +62,7 @@ export function planelecSupply(s: unknown): string | undefined {
   if (/^(2x230|1x230)/.test(v)) return '2 x 230V ~ 50Hz';
   return undefined;
 }
-/** Meubles (« clipart ») → catalogue Voltaplan. */
+/** Meubles (« clipart ») → catalogue Ampliplan. */
 const FURNITURE: Record<string, string> = {
   bathtub: 'bathtub',
   shower: 'shower',
@@ -84,7 +84,7 @@ const FURNITURE: Record<string, string> = {
   fridge: 'fridge',
   car: 'car',
 };
-/** Symboles libres du plan (« elements ») : préfixe de `symbolId` → élément Voltaplan non raccordé. */
+/** Symboles libres du plan (« elements ») : préfixe de `symbolId` → élément Ampliplan non raccordé. */
 const ELEMENTS: [RegExp, NodeKind, string?][] = [
   [/^junction/, 'junctionBox'],
   [/^domotics/, 'domotic'],
@@ -183,7 +183,7 @@ export function importPlanelec(text: string, fileName = 'Projet PlanElec'): Plan
           ratedCurrent: num(p.ratedCurrent),
           poles: POLES[String(p.poles ?? '')],
           curve: device === 'mcb' || device === 'rcbo' ? str(p.curve) : undefined,
-          // Pouvoir de coupure : en A dans PlanElec (« 3000 ») ou en kA ; Voltaplan : kA
+          // Pouvoir de coupure : en A dans PlanElec (« 3000 ») ou en kA ; Ampliplan : kA
           breakingCapacity: num(p.breakingCapacity) !== undefined ? (num(p.breakingCapacity)! >= 100 ? num(p.breakingCapacity)! / 1000 : num(p.breakingCapacity)) : undefined,
           // Disjoncteur simple : PlanElec y recopie la sensibilité du différentiel en amont, sans signification
           residualCurrent: residual ? num(p.residualCurrent) : undefined,
@@ -297,7 +297,7 @@ export function importPlanelec(text: string, fileName = 'Projet PlanElec'): Plan
       grow(a);
       grow(b);
       // Ouvertures : « positionRatio » = milieu de l'ouverture sur le mur ; « width » en m. Sens des portes :
-      // INWARD = battant du côté -y local du mur (Voltaplan : hinge 'left'), OUTWARD = côté +y ; RIGHT = charnière au
+      // INWARD = battant du côté -y local du mur (Ampliplan : hinge 'left'), OUTWARD = côté +y ; RIGHT = charnière au
       // bout d'arrivée du mur (mirrored). Vérifié sur cinq portes du plan affiché par PlanElec (projet d'essai 3).
       const len = Math.hypot(b.x - a.x, b.y - a.y) || 1;
       const ux = (b.x - a.x) / len;
@@ -314,7 +314,7 @@ export function importPlanelec(text: string, fileName = 'Projet PlanElec'): Plan
         else if (type === 'GARAGE_DOOR') page.openings.push({ kind: 'garageDoor', a: oa, b: ob, width: thickness });
         else if (type === 'DOOR') {
           if (variant === 'PASSAGE') {
-            // Baie libre (sans porte) : Voltaplan n'a pas d'ouverture vide ; dessinée comme une baie (trait pointillé)
+            // Baie libre (sans porte) : Ampliplan n'a pas d'ouverture vide ; dessinée comme une baie (trait pointillé)
             page.openings.push({ kind: 'garageDoor', a: oa, b: ob, width: thickness });
             continue;
           }
@@ -366,7 +366,7 @@ export function importPlanelec(text: string, fileName = 'Projet PlanElec'): Plan
       } else if (k === 'rectangle' && isObj(sh.center)) {
         page.rects.push({ center: m(sh.center.x, sh.center.y), w: Math.round((num(sh.width) ?? 1) * 1000), h: Math.round((num(sh.height) ?? 1) * 1000), angle: num(sh.rotation) ?? 0 });
       } else if (k === 'area' || k === 'line') {
-        // Voltaplan n'a pas de polyligne : surface → rectangle englobant ; trait → ignoré
+        // Ampliplan n'a pas de polyligne : surface → rectangle englobant ; trait → ignoré
         const pts = arr(sh.points).map((q) => m(q.x, q.y));
         if (k === 'area' && pts.length > 1) {
           const xs = pts.map((q) => q.x);

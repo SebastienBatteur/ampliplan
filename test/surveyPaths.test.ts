@@ -41,7 +41,7 @@ const unsetOn = (n: ElNode | undefined) => (SURVEY_UNSET[n!.kind] ?? []).filter(
 describe('Relevé : une donnée inconnue reste inconnue sur chaque chemin', () => {
   it('duplication (magasin) : la copie n’a pas plus de valeurs que l’original', () => {
     const { p, prot } = survey();
-    act(() => useStore.getState().loadProject(p, 'releve.voltaplan'));
+    act(() => useStore.getState().loadProject(p, 'releve.ampliplan'));
     act(() => useStore.getState().duplicate(prot.id));
     const q = useStore.getState().project;
     const copies = [...walk(q.roots)].map((x) => x.node).filter((n) => n.kind === 'protection' && n.props.circuitName === 'Prises');

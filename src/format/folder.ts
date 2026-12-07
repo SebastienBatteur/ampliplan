@@ -5,7 +5,7 @@
  *                         écrit en dernier et de façon conditionnelle (conflits : src/io/conflict.ts) ;
  *   assets/<sha256>.<ext> documents originaux, immuables, envoyés une seule fois ;
  *   README.txt            explication en clair : écrit s'il manque ou si son texte a changé (titre, version de
- *                         Voltaplan), une seule vérification par dossier et par session (voir syncReadme).
+ *                         Ampliplan), une seule vérification par dossier et par session (voir syncReadme).
  *
  * Différence avec l'archive : pas de manifest.json ni de sources.json séparés, car ce seraient des fichiers
  * modifiables de plus, impossibles à écrire en même temps que le modèle de façon atomique. Les documents se

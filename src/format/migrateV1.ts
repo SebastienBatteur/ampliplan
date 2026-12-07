@@ -8,7 +8,7 @@
  * Les petites images non « fond de plan » (meubles importés de Trikker) restent intégrées : l'export Trikker les
  * lit en base64.
  *
- * v2 → v1 (« Exporter au format v1 », pour une ancienne version de Voltaplan) : les images sont réintégrées en
+ * v2 → v1 (« Exporter au format v1 », pour une ancienne version d’Ampliplan) : les images sont réintégrées en
  * base64 ; ce qui ne peut pas l'être est listé clairement (originaux PDF, documents sources de l'assistant,
  * documents manquants, fichier trop gros pour les anciennes versions).
  */
@@ -378,7 +378,7 @@ export interface V1Loss {
   label: string;
 }
 
-/** Types qu'une ancienne version de Voltaplan affiche directement (image intégrée). */
+/** Types qu'une ancienne version d’Ampliplan affiche directement (image intégrée). */
 const V1_IMAGE = /^image\/(jpeg|png|webp|gif)$/;
 
 export interface V1Deps {

@@ -14,7 +14,7 @@ import type { AiPermissions, AiSettings } from './settings';
 import type { SealedSecret } from './secureStore';
 
 /** Adresse publique de l'application web (lien lisible par l'appareil photo d'un téléphone). */
-export const PUBLIC_APP_URL = 'https://voltaplan.org/app/';
+export const PUBLIC_APP_URL = 'https://ampliplan.org/app/';
 const PREFIX = 'ia=';
 
 const toB64Url = (s: string) => {
@@ -54,7 +54,7 @@ const isStr = (x: unknown): x is string => typeof x === 'string';
 
 /**
  * Lit un lien complet, un fragment « #ia=… » ou le code seul. Lève une erreur si le contenu n'est pas une
- * configuration Voltaplan valide.
+ * configuration Ampliplan valide.
  */
 export function decodeAiTransfer(text: string): Omit<AiSettings, 'enabled'> {
   const t = text.trim();

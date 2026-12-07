@@ -7,8 +7,8 @@ import { REGISTRY_REVIEWED_ON, REQUIREMENTS, RGIE_L1_V07 } from '../../src/regul
 import type { RegRequirement, RequirementNature } from '../../src/regulations';
 
 export const TRANSPARENCY_FILE = 'regles-rgie.html';
-export const ISSUE_URL = 'https://github.com/SebastienBatteur/voltaplan/issues/new?template=regle-rgie.yml';
-export const REGISTRY_URL = 'https://github.com/SebastienBatteur/voltaplan/blob/main/src/regulations/be/requirements.ts';
+export const ISSUE_URL = 'https://github.com/SebastienBatteur/ampliplan/issues/new?template=regle-rgie.yml';
+export const REGISTRY_URL = 'https://github.com/SebastienBatteur/ampliplan/blob/main/src/regulations/be/requirements.ts';
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const date = (iso: string) => iso.split('-').reverse().join('/');
@@ -17,7 +17,7 @@ export const NATURE_LABEL: Record<RequirementNature, string> = {
   rgie: 'Exigence du RGIE (référence vérifiée)',
   normative: 'Exigence d’une norme',
   goodPractice: 'Bonne pratique (pas d’obligation trouvée)',
-  recommendation: 'Recommandation de Voltaplan',
+  recommendation: 'Recommandation d’Ampliplan',
   needsExpert: 'Interprétation à confirmer par un spécialiste',
   insufficientlyDocumented: 'Source insuffisante',
   tool: 'Fonctionnement de l’outil',
@@ -36,18 +36,18 @@ const HUMAN_LABEL: Record<RegRequirement['humanValidation'], string> = {
 };
 
 /**
- * Exigences et situations que Voltaplan ne vérifie pas (ou seulement en partie). Liste tenue à jour avec le rapport
+ * Exigences et situations qu’Ampliplan ne vérifie pas (ou seulement en partie). Liste tenue à jour avec le rapport
  * docs/audit/REGISTRE-RGIE-2026.md ; elle n'est pas exhaustive : tout ce qui n'est pas dans le tableau ci-dessous
  * n'est pas vérifié.
  */
 export const NOT_COVERED = [
   'Installations non domestiques : le contrôle suppose une installation domestique (logement).',
   'Locaux et emplacements particuliers (partie 7 du RGIE) : seuls quelques rappels sont donnés (salle de bain par le nom du circuit, borne de recharge, panneaux photovoltaïques). Les volumes de la salle de bain, piscines, saunas, chantiers et autres ne sont pas vérifiés.',
-  'Mesures sur place : Voltaplan contrôle les valeurs saisies (terre, isolement, essais des différentiels), il ne les mesure pas. Une seule résistance d’isolement est saisie pour tout le projet.',
+  'Mesures sur place : Ampliplan contrôle les valeurs saisies (terre, isolement, essais des différentiels), il ne les mesure pas. Une seule résistance d’isolement est saisie pour tout le projet.',
   'Liaisons équipotentielles : une seule réponse (présentes ou non) ; la liaison supplémentaire de la salle de bain n’est pas vérifiée à part.',
   'Prise de terre commune à plusieurs logements, sectionneur de terre, boucle à fond de fouille : non représentés.',
   'Choix des canalisations (mode de pose, groupement, température), au-delà du tableau 4.11 et des sections minimales : à vérifier par l’installateur (le contrôle le signale au-delà de 35 mm²).',
-  'Examen de conformité, procès-verbal et visite de contrôle de l’organisme agréé : Voltaplan prépare le dossier, il ne remplace pas le contrôle.',
+  'Examen de conformité, procès-verbal et visite de contrôle de l’organisme agréé : Ampliplan prépare le dossier, il ne remplace pas le contrôle.',
   'Modification ou extension « importante » d’une installation existante : la notion n’est pas modélisée, l’époque de chaque partie l’est.',
 ];
 
@@ -74,14 +74,14 @@ export function transparencyBody(titleOf: (slug: string) => string | undefined):
   const rules = REQUIREMENTS.reduce((s, r) => s + r.rules.length, 0);
   return `<main class="learn transparence">
   <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › <a href="./">Apprendre</a></nav>
-  <h1>Ce que Voltaplan vérifie du RGIE</h1>
-  <p class="lead">Voltaplan est une aide à la conception et à la vérification. Il n’est <strong>ni certifié ni validé</strong> par le SPF Économie, un organisme agréé ou un spécialiste du RGIE, et un contrôle sans remarque n’est pas une attestation de conformité. Seul le contrôle d’un organisme agréé l’établit.</p>
+  <h1>Ce qu’Ampliplan vérifie du RGIE</h1>
+  <p class="lead">Ampliplan est une aide à la conception et à la vérification. Il n’est <strong>ni certifié ni validé</strong> par le SPF Économie, un organisme agréé ou un spécialiste du RGIE, et un contrôle sans remarque n’est pas une attestation de conformité. Seul le contrôle d’un organisme agréé l’établit.</p>
 
   <h2>Texte de référence</h2>
   <ul>
     <li><strong>${esc(RGIE_L1_V07.title)}</strong>, version ${esc(RGIE_L1_V07.version)} du ${date(RGIE_L1_V07.publishedOn)}, applicable depuis le ${date(RGIE_L1_V07.appliesFrom)} (${esc(RGIE_L1_V07.legal)}).</li>
     <li>Texte officiel : <a href="${RGIE_L1_V07.url}" rel="noopener">publication du SPF Économie (PDF)</a>.</li>
-    <li>Versions officielles dans les autres langues nationales : <a href="${RGIE_L1_V07.translations!.nl!.url}" rel="noopener">AREI, Boek 1 (néerlandais, version ${esc(RGIE_L1_V07.translations!.nl!.version)} du ${date(RGIE_L1_V07.translations!.nl!.publishedOn)})</a> ; <a href="${RGIE_L1_V07.translations!.de!.url}" rel="noopener">Allgemeine Ordnung für elektrische Anlagen, Buch 1 (allemand, version ${esc(RGIE_L1_V07.translations!.de!.version)} du ${date(RGIE_L1_V07.translations!.de!.publishedOn)}, traduction plus ancienne que la version française)</a>. Voltaplan affiche dans le panneau Contrôle le texte de la langue choisie.</li>
+    <li>Versions officielles dans les autres langues nationales : <a href="${RGIE_L1_V07.translations!.nl!.url}" rel="noopener">AREI, Boek 1 (néerlandais, version ${esc(RGIE_L1_V07.translations!.nl!.version)} du ${date(RGIE_L1_V07.translations!.nl!.publishedOn)})</a> ; <a href="${RGIE_L1_V07.translations!.de!.url}" rel="noopener">Allgemeine Ordnung für elektrische Anlagen, Buch 1 (allemand, version ${esc(RGIE_L1_V07.translations!.de!.version)} du ${date(RGIE_L1_V07.translations!.de!.publishedOn)}, traduction plus ancienne que la version française)</a>. Ampliplan affiche dans le panneau Contrôle le texte de la langue choisie.</li>
     <li>Dernière révision du registre : ${date(REGISTRY_REVIEWED_ON)}.</li>
     <li>Champ : installations électriques domestiques à basse tension en Belgique, neuves ou existantes (avec l’époque de chaque partie : avant le 1/10/1981, ancien RGIE, Livre 1).</li>
   </ul>
@@ -109,7 +109,7 @@ ${rows}
 ${pending.map((r) => `    <li><a href="#${r.id}">${esc(r.title)}</a> — ${esc(NATURE_LABEL[r.nature])}</li>`).join('\n')}
   </ul>
 
-  <h2>Ce que Voltaplan ne vérifie pas</h2>
+  <h2>Ce qu’Ampliplan ne vérifie pas</h2>
   <ul>
 ${NOT_COVERED.map((x) => `    <li>${esc(x)}</li>`).join('\n')}
   </ul>

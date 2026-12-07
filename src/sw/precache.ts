@@ -52,7 +52,7 @@ export function buildPrecacheManifest(files: BuiltFile[]): PrecacheManifest {
 }
 
 /** Marque remplacée, dans src/sw/sw.js, par la liste des fichiers. */
-export const PRECACHE_PLACEHOLDER = '/*__VOLTAPLAN_PRECACHE__*/ null';
+export const PRECACHE_PLACEHOLDER = '/*__AMPLIPLAN_PRECACHE__*/ null';
 
 /** Service worker final : le modèle avec la liste et la version insérées. */
 export function renderServiceWorker(template: string, manifest: PrecacheManifest): string {

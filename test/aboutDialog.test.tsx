@@ -22,8 +22,8 @@ const base: EmbeddedBuild = {
   dirty: false,
   status: 'clean',
   derived: false,
-  repository: 'https://github.com/SebastienBatteur/voltaplan',
-  correspondingSource: `https://github.com/SebastienBatteur/voltaplan/tree/${SHA}`,
+  repository: 'https://github.com/SebastienBatteur/ampliplan',
+  correspondingSource: `https://github.com/SebastienBatteur/ampliplan/tree/${SHA}`,
 };
 
 let root: Root | null = null;
@@ -49,7 +49,7 @@ describe('À propos', () => {
     expect(h.textContent).toContain('0.1.0');
     expect(h.textContent).toContain(SHA.slice(0, 12));
     expect(h.textContent).toContain('AGPL-3.0-only');
-    expect(h.textContent).toContain('Copyright (C) 2026 Sébastien Batteur and Voltaplan contributors');
+    expect(h.textContent).toContain('Copyright (C) 2026 Sébastien Batteur and Ampliplan contributors');
     expect(h.querySelector<HTMLAnchorElement>('a.about-source')!.href).toBe(base.correspondingSource);
     expect(h.querySelector('a[href="./THIRD-PARTY-LICENSES.txt"]')).not.toBeNull();
     expect(h.querySelector('[data-testid="about-status"]')!.textContent).toMatch(/commit publié/);
@@ -93,7 +93,7 @@ describe('À propos', () => {
       }
       expect(seen.size).toBe(keys.length);
     }
-    expect(translate('nl', 'about.menu')).toBe('Over Voltaplan');
-    expect(translate('de', 'about.menu')).toBe('Über Voltaplan');
+    expect(translate('nl', 'about.menu')).toBe('Over Ampliplan');
+    expect(translate('de', 'about.menu')).toBe('Über Ampliplan');
   });
 });

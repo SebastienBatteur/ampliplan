@@ -34,7 +34,7 @@ export interface PdfOpening {
   a: Pt;
   b: Pt;
   width: number;
-  /** Porte : battant du côté +y local du segment a→b (Voltaplan : hinge 'right'). */
+  /** Porte : battant du côté +y local du segment a→b (Ampliplan : hinge 'right'). */
   plusY?: boolean;
   /** Porte : charnière en b. */
   hingeAtB?: boolean;

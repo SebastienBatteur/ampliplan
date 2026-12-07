@@ -61,7 +61,7 @@ describe('Store : ajout et mise en série dans un relevé', () => {
   it('ajout d’une protection dans un relevé : calibre, pôles, courbe inconnus', async () => {
     const { useStore } = await import('../src/store');
     const p = existingProject();
-    useStore.getState().loadProject(p, 'releve.voltaplan');
+    useStore.getState().loadProject(p, 'releve.ampliplan');
     const board = boardOf(useStore.getState().project);
     useStore.getState().addChild(board.id, 'protection');
     const id = useStore.getState().selectedId!;
@@ -73,7 +73,7 @@ describe('Store : ajout et mise en série dans un relevé', () => {
 
   it('ajout d’une protection en conception : valeurs proposées (inchangé)', async () => {
     const { useStore } = await import('../src/store');
-    useStore.getState().loadProject(emptyProject(), 'neuf.voltaplan');
+    useStore.getState().loadProject(emptyProject(), 'neuf.ampliplan');
     const board = boardOf(useStore.getState().project);
     useStore.getState().addChild(board.id, 'protection');
     const n = findNode(useStore.getState().project.roots, useStore.getState().selectedId!)!;
@@ -86,7 +86,7 @@ describe('Store : ajout et mise en série dans un relevé', () => {
     const board = boardOf(p);
     const up = createNode('protection', { device: 'mcb', ratedCurrent: 32, curve: 'C', poles: '1P+N', circuitName: 'A' });
     board.children.push(up);
-    useStore.getState().loadProject(p, 'releve.voltaplan');
+    useStore.getState().loadProject(p, 'releve.ampliplan');
     const id = useStore.getState().insertSeries(up.id);
     const n = findNode(useStore.getState().project.roots, id)!;
     expect(n.props.ratedCurrent).toBeUndefined();
@@ -185,7 +185,7 @@ describe('Imports : seulement ce que dit le fichier (ADR-0010)', () => {
   });
 });
 
-describe('Aller-retour .voltaplan : une donnée inconnue reste inconnue', () => {
+describe('Aller-retour .ampliplan : une donnée inconnue reste inconnue', () => {
   it('protection et prise de relevé sans valeurs : rien n’apparaît après enregistrement et relecture', async () => {
     const { AssetStore, MemoryAssetBackend } = await import('../src/format/assets');
     const { AssetSession } = await import('../src/format/session');
@@ -195,7 +195,7 @@ describe('Aller-retour .voltaplan : une donnée inconnue reste inconnue', () => 
       return new AssetSession(() => store);
     };
     const buildArchive = async (pr: Project) => (await serializeProject(pr, undefined, session()))!;
-    const readArchive = async (b: Blob) => (await openProjectData(b, 'releve.voltaplan', session(), { background: false })).project;
+    const readArchive = async (b: Blob) => (await openProjectData(b, 'releve.ampliplan', session(), { background: false })).project;
     const p = existingProject();
     const prot = createNode('protection', { circuitName: 'P' }, { survey: true });
     const cable = createNode('cable', {}, { survey: true });
@@ -345,7 +345,7 @@ describe('Store : correction à la main et duplication gardent une provenance ju
   it('valeur historique corrigée à la main : « manuelle » ; les autres restent à confirmer', async () => {
     const { useStore } = await import('../src/store');
     const { p, prot } = oldSurvey();
-    useStore.getState().loadProject(parseProjectText(JSON.stringify(p)).project, 'ancien.voltaplan');
+    useStore.getState().loadProject(parseProjectText(JSON.stringify(p)).project, 'ancien.ampliplan');
     useStore.getState().setProps(prot.id, { ratedCurrent: 20 });
     const project = useStore.getState().project;
     expect(hist(project, prot.id)).not.toContain('ratedCurrent');
@@ -356,7 +356,7 @@ describe('Store : correction à la main et duplication gardent une provenance ju
   it('même valeur réécrite : rien ne change (pas de confirmation implicite)', async () => {
     const { useStore } = await import('../src/store');
     const { p, prot } = oldSurvey();
-    useStore.getState().loadProject(parseProjectText(JSON.stringify(p)).project, 'ancien.voltaplan');
+    useStore.getState().loadProject(parseProjectText(JSON.stringify(p)).project, 'ancien.ampliplan');
     useStore.getState().setProps(prot.id, { ratedCurrent: 16 });
     expect(hist(useStore.getState().project, prot.id)).toContain('ratedCurrent');
   });
@@ -364,7 +364,7 @@ describe('Store : correction à la main et duplication gardent une provenance ju
   it('duplication : la copie garde l’origine des valeurs copiées (une valeur non confirmée le reste)', async () => {
     const { useStore } = await import('../src/store');
     const { p, prot, sock } = oldSurvey();
-    useStore.getState().loadProject(parseProjectText(JSON.stringify(p)).project, 'ancien.voltaplan');
+    useStore.getState().loadProject(parseProjectText(JSON.stringify(p)).project, 'ancien.ampliplan');
     useStore.getState().duplicate(prot.id);
     const project = useStore.getState().project;
     const copyId = useStore.getState().selectedId!;
@@ -380,7 +380,7 @@ describe('Store : correction à la main et duplication gardent une provenance ju
   });
 });
 
-describe('Aller-retour .voltaplan : provenance historique et marqueur conservés', () => {
+describe('Aller-retour .ampliplan : provenance historique et marqueur conservés', () => {
   it('ancien projet ouvert, enregistré, rouvert : mêmes entrées, pas de nouveau marquage', async () => {
     const { AssetStore, MemoryAssetBackend } = await import('../src/format/assets');
     const { AssetSession } = await import('../src/format/session');
@@ -389,7 +389,7 @@ describe('Aller-retour .voltaplan : provenance historique et marqueur conservés
     const { p } = oldSurvey();
     const opened = parseProjectText(JSON.stringify(p)).project;
     const blob = (await serializeProject(opened, undefined, session()))!;
-    const back = await openProjectData(blob, 'ancien.voltaplan', session(), { background: false });
+    const back = await openProjectData(blob, 'ancien.ampliplan', session(), { background: false });
     expect(back.project.meta.provenanceSince).toBe(opened.meta.provenanceSince);
     const key = (e: { nodeId: string; prop: string }) => `${e.nodeId}|${e.prop}`;
     expect(back.project.evidence!.historic!.map(key).sort()).toEqual(opened.evidence!.historic!.map(key).sort());

@@ -24,10 +24,10 @@ const headers = (c: Call) => (c.init.headers ?? {}) as Record<string, string>;
 afterEach(() => vi.unstubAllGlobals());
 
 describe('OneDrive : If-Match sur l’eTag', () => {
-  const file: CloudFile = { id: 'ID1', name: 'Maison.voltaplan', rev: '"etag-1"' };
+  const file: CloudFile = { id: 'ID1', name: 'Maison.ampliplan', rev: '"etag-1"' };
 
   it('mise à jour conditionnelle, nouvelle version renvoyée', async () => {
-    const calls = mockFetch(() => json({ id: 'ID1', name: 'Maison.voltaplan', size: 10, eTag: '"etag-2"' }));
+    const calls = mockFetch(() => json({ id: 'ID1', name: 'Maison.ampliplan', size: 10, eTag: '"etag-2"' }));
     const r = await PROVIDERS.onedrive.save('tok', file.name, '{}', 'update', file);
     expect(calls[0].url).toBe('https://graph.microsoft.com/v1.0/me/drive/items/ID1/content');
     expect(headers(calls[0])['If-Match']).toBe('"etag-1"');
@@ -61,10 +61,10 @@ describe('OneDrive : If-Match sur l’eTag', () => {
 });
 
 describe('Dropbox : mode update avec la révision', () => {
-  const file: CloudFile = { id: '/maison.voltaplan', name: 'Maison.voltaplan', rev: 'r1' };
+  const file: CloudFile = { id: '/maison.ampliplan', name: 'Maison.ampliplan', rev: 'r1' };
 
   it('envoie mode {update: rev} sans renommage automatique', async () => {
-    const calls = mockFetch(() => json({ path_lower: '/maison.voltaplan', name: 'Maison.voltaplan', size: 2, rev: 'r2' }));
+    const calls = mockFetch(() => json({ path_lower: '/maison.ampliplan', name: 'Maison.ampliplan', size: 2, rev: 'r2' }));
     const r = await PROVIDERS.dropbox.save('tok', file.name, '{}', 'update', file);
     const arg = JSON.parse(headers(calls[0])['Dropbox-API-Arg']);
     expect(arg.mode).toEqual({ '.tag': 'update', update: 'r1' });
@@ -88,7 +88,7 @@ describe('Dropbox : mode update avec la révision', () => {
 });
 
 describe('Google Drive : contrôle avant et après l’envoi', () => {
-  const file: CloudFile = { id: 'F1', name: 'Maison.voltaplan', rev: '7|r7' };
+  const file: CloudFile = { id: 'F1', name: 'Maison.ampliplan', rev: '7|r7' };
 
   it('version changée : conflit, aucun envoi', async () => {
     const calls = mockFetch(() => json({ version: '9', headRevisionId: 'r9' }));
@@ -145,7 +145,7 @@ describe('Google Drive : contrôle avant et après l’envoi', () => {
       return json({ version: '7', headRevisionId: 'r7' });
     });
     const r = await PROVIDERS.gdrive.save('tok', file.name, '{}', 'update', file);
-    expect(r.concurrentCopy).toMatch(/^Maison \(conflit .*\)\.voltaplan$/);
+    expect(r.concurrentCopy).toMatch(/^Maison \(conflit .*\)\.ampliplan$/);
     const post = calls.find((c) => c.init.method === 'POST')!;
     expect(await (post.init.body as Blob).text()).toContain('{"autre":true}');
   });
@@ -225,19 +225,19 @@ describe('GitHub : SHA mémorisé à l’ouverture', () => {
 
   it('update : envoie le SHA mémorisé (pas celui relu), 409 → conflit', async () => {
     const calls = mockFetch(() => json({ message: 'is at abc but expected old' }, 409));
-    await expect(githubSave('tok', gh, 'v/M.voltaplan', emptyProject(), 'update', 'old')).rejects.toBeInstanceOf(ConflictError);
+    await expect(githubSave('tok', gh, 'v/M.ampliplan', emptyProject(), 'update', 'old')).rejects.toBeInstanceOf(ConflictError);
     expect(calls).toHaveLength(1);
     expect(JSON.parse(String(calls[0].init.body)).sha).toBe('old');
   });
 
   it('create sur un nom pris (422 « sha ») : conflit', async () => {
     mockFetch(() => json({ message: '"sha" wasn\'t supplied.' }, 422));
-    await expect(githubSave('tok', gh, 'v/M.voltaplan', emptyProject(), 'create')).rejects.toBeInstanceOf(ConflictError);
+    await expect(githubSave('tok', gh, 'v/M.ampliplan', emptyProject(), 'create')).rejects.toBeInstanceOf(ConflictError);
   });
 
   it('renvoie le nouveau SHA', async () => {
     mockFetch(() => json({ content: { sha: 'new' } }));
-    expect(await githubSave('tok', gh, 'v/M.voltaplan', emptyProject(), 'update', 'old')).toBe('new');
+    expect(await githubSave('tok', gh, 'v/M.ampliplan', emptyProject(), 'update', 'old')).toBe('new');
   });
 });
 
@@ -251,7 +251,7 @@ describe('saveAt : orchestration', () => {
       githubSave: async () => 'sha2',
       githubToken: () => 'tok',
       githubSettings: () => ({ repo: 'me/d', branch: 'main', folder: 'v' }),
-      deviceSave: async (_p, n) => n || 'projet.voltaplan',
+      deviceSave: async (_p, n) => n || 'projet.ampliplan',
       addVersion: async (key, _n, _p, reason) => void versions.push({ key, reason }),
       setPending: (x) => void pending.push(`set:${x.reason}:${x.key}`),
       clearPending: (k) => void pending.push(`clear:${k}`),
@@ -262,11 +262,11 @@ describe('saveAt : orchestration', () => {
     return { d, versions, pending };
   }
   const p = emptyProject();
-  const cloudLoc = { kind: 'cloud' as const, provider: 'onedrive' as const, file: { id: 'ID1', name: 'Maison.voltaplan', rev: 'e1' } };
+  const cloudLoc = { kind: 'cloud' as const, provider: 'onedrive' as const, file: { id: 'ID1', name: 'Maison.ampliplan', rev: 'e1' } };
 
   it('succès : nouvelle version mémorisée et version locale gardée', async () => {
-    const { d, versions } = deps({ cloudSave: async () => ({ id: 'ID1', name: 'Maison.voltaplan', rev: 'e2' }) });
-    const r = await saveAt(cloudLoc, p, 'Maison.voltaplan', d);
+    const { d, versions } = deps({ cloudSave: async () => ({ id: 'ID1', name: 'Maison.ampliplan', rev: 'e2' }) });
+    const r = await saveAt(cloudLoc, p, 'Maison.ampliplan', d);
     expect(r.status).toBe('saved');
     expect(r.status === 'saved' && r.loc.kind === 'cloud' && r.loc.file.rev).toBe('e2');
     expect(versions).toEqual([{ key: 'cloud:onedrive:ID1', reason: 'save' }]);
@@ -281,11 +281,11 @@ describe('saveAt : orchestration', () => {
         return { id: 'ID2', name, rev: 'c1' };
       },
     });
-    const r = await saveAt(cloudLoc, p, 'Maison.voltaplan', d);
+    const r = await saveAt(cloudLoc, p, 'Maison.ampliplan', d);
     expect(modes).toEqual(['update', 'create']);
     expect(r.status).toBe('conflictCopy');
     if (r.status !== 'conflictCopy') return;
-    expect(r.copyName).toBe('Maison (conflit 2026-11-24 14h02).voltaplan');
+    expect(r.copyName).toBe('Maison (conflit 2026-11-24 14h02).ampliplan');
     expect(r.loc.kind === 'cloud' && r.loc.file.id).toBe('ID2');
     expect(versions[0].reason).toBe('conflict');
   });
@@ -299,8 +299,8 @@ describe('saveAt : orchestration', () => {
         return 'sha-copy';
       },
     });
-    const r = await saveAt({ kind: 'github', repo: 'me/d', branch: 'main', path: 'v/M.voltaplan', sha: 's1' }, p, '', d);
-    expect(paths).toEqual(['update:v/M.voltaplan', 'create:v/M (conflit 2026-11-24 14h02).voltaplan']);
+    const r = await saveAt({ kind: 'github', repo: 'me/d', branch: 'main', path: 'v/M.ampliplan', sha: 's1' }, p, '', d);
+    expect(paths).toEqual(['update:v/M.ampliplan', 'create:v/M (conflit 2026-11-24 14h02).ampliplan']);
     expect(r.status === 'conflictCopy' && r.loc.kind === 'github' && r.loc.sha).toBe('sha-copy');
   });
 
@@ -328,20 +328,20 @@ describe('saveAt : orchestration', () => {
   });
 
   it('succès : reprise effacée ; copie faite par Drive pendant l’envoi signalée, hors de l’emplacement', async () => {
-    const { d, pending } = deps({ cloudSave: async () => ({ id: 'ID1', name: 'Maison.voltaplan', rev: 'e2', concurrentCopy: 'Maison (conflit).voltaplan' }) });
+    const { d, pending } = deps({ cloudSave: async () => ({ id: 'ID1', name: 'Maison.ampliplan', rev: 'e2', concurrentCopy: 'Maison (conflit).ampliplan' }) });
     const r = await saveAt(cloudLoc, p, '', d);
     expect(pending).toEqual(['clear:cloud:onedrive:ID1']);
-    expect(r.status === 'saved' && r.concurrentCopy).toBe('Maison (conflit).voltaplan');
+    expect(r.status === 'saved' && r.concurrentCopy).toBe('Maison (conflit).ampliplan');
     expect(r.status === 'saved' && r.loc.kind === 'cloud' && 'concurrentCopy' in r.loc.file).toBe(false);
   });
 
   it('fichier de l’appareil modifié ailleurs : décision de l’utilisateur', async () => {
     const { d } = deps({
       deviceSave: async () => {
-        throw new ConflictError('M.voltaplan');
+        throw new ConflictError('M.ampliplan');
       },
     });
-    expect((await saveAt({ kind: 'device' }, p, 'M.voltaplan', d)).status).toBe('deviceConflict');
+    expect((await saveAt({ kind: 'device' }, p, 'M.ampliplan', d)).status).toBe('deviceConflict');
   });
 
   it('GitHub verrouillé : demande de connexion ; boîte annulée : rien', async () => {
@@ -362,15 +362,15 @@ describe('saveAt : orchestration', () => {
 
   it('clés d’emplacement stables', () => {
     expect(locationKey({ kind: 'browser', id: 'a' }, '')).toBe('browser:a');
-    expect(locationKey({ kind: 'device' }, 'M.voltaplan')).toBe('device:M.voltaplan');
+    expect(locationKey({ kind: 'device' }, 'M.ampliplan')).toBe('device:M.ampliplan');
   });
 });
 
 describe('outils', () => {
   it('nom de copie de conflit : extension gardée, pas d’empilement', () => {
     const d = new Date(2026, 0, 5, 9, 7);
-    expect(conflictName('Maison.voltaplan', d)).toBe('Maison (conflit 2026-01-05 09h07).voltaplan');
-    expect(conflictName('Maison (conflit 2025-12-01 10h00).voltaplan', d)).toBe('Maison (conflit 2026-01-05 09h07).voltaplan');
+    expect(conflictName('Maison.ampliplan', d)).toBe('Maison (conflit 2026-01-05 09h07).ampliplan');
+    expect(conflictName('Maison (conflit 2025-12-01 10h00).ampliplan', d)).toBe('Maison (conflit 2026-01-05 09h07).ampliplan');
     expect(conflictName('sans extension', d)).toBe('sans extension (conflit 2026-01-05 09h07)');
   });
 

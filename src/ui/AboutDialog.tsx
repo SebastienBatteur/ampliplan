@@ -1,5 +1,5 @@
 /**
- * « À propos de Voltaplan » : version, commit, licence, dépôts, code source correspondant (AGPL §13), licences
+ * « À propos d’Ampliplan » : version, commit, licence, dépôts, code source correspondant (AGPL §13), licences
  * tierces. Tout vient des constantes de compilation (src/buildInfo.ts) : aucun appel réseau, fonctionne hors ligne.
  */
 import { useState } from 'react';
@@ -11,7 +11,7 @@ import { useModalDialog } from './a11y';
 
 addMessages({
   fr: {
-    'about.menu': 'À propos de Voltaplan',
+    'about.menu': 'À propos d’Ampliplan',
     'about.title': 'À propos de {name}',
     'about.version': 'Version',
     'about.commit': 'Commit',
@@ -36,7 +36,7 @@ addMessages({
     'about.notAuthenticated': 'Informations déclaratives : elles n’authentifient pas une version officielle.',
   },
   nl: {
-    'about.menu': 'Over Voltaplan',
+    'about.menu': 'Over Ampliplan',
     'about.title': 'Over {name}',
     'about.version': 'Versie',
     'about.commit': 'Commit',
@@ -61,7 +61,7 @@ addMessages({
     'about.notAuthenticated': 'Declaratieve gegevens: ze bewijzen niet dat dit een officiële versie is.',
   },
   en: {
-    'about.menu': 'About Voltaplan',
+    'about.menu': 'About Ampliplan',
     'about.title': 'About {name}',
     'about.version': 'Version',
     'about.commit': 'Commit',
@@ -86,7 +86,7 @@ addMessages({
     'about.notAuthenticated': 'Declarative information: it does not authenticate an official version.',
   },
   de: {
-    'about.menu': 'Über Voltaplan',
+    'about.menu': 'Über Ampliplan',
     'about.title': 'Über {name}',
     'about.version': 'Version',
     'about.commit': 'Commit',
@@ -141,7 +141,7 @@ export function AboutDialog({ onClose, build = BUILD }: { onClose: () => void; b
         </h2>
         <p className={`about-status about-${b.status}`} data-testid="about-status">
           {t('about.status.' + b.status)}
-          {b.derived && <> {t('about.derived', { name: 'Voltaplan' })}</>}
+          {b.derived && <> {t('about.derived', { name: 'Ampliplan' })}</>}
         </p>
         <dl className="about-list">
           <dt>{t('about.version')}</dt>

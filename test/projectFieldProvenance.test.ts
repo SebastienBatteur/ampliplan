@@ -51,7 +51,7 @@ describe('D — champs du projet lus automatiquement', () => {
   it('saisie de l’utilisateur (panneau Projet) : la valeur n’est plus « importée »', () => {
     const p = project(circuit('mcb', 16, 2.5)).p;
     markProjectFields(p, ['measurements.earthResistanceOhm', 'meta.installationDate'], 'pdf');
-    useStore.getState().loadProject(p, 'x.voltaplan');
+    useStore.getState().loadProject(p, 'x.ampliplan');
     useStore.getState().setMeasurements({ earthResistanceOhm: 12 });
     useStore.getState().setMeta({ installationDate: '2022-01-01' });
     const q = useStore.getState().project;

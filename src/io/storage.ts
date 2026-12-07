@@ -7,7 +7,7 @@
  */
 import { parseProjectText } from '../model/migrate';
 import type { Project } from '../model/types';
-import { FILE_EXT, STORAGE_PREFIX } from '../brand';
+import { FILE_EXT, LEGACY_EXTS, STORAGE_PREFIX } from '../brand';
 import type { SealedSecret } from '../ai/secureStore';
 import type { CloudFile, CloudId } from './cloud';
 import { checkTextSize } from './limits';
@@ -118,11 +118,11 @@ export function openDb(): Promise<IDBDatabase> {
       dbPromise = null;
       reject(req.error);
     };
-    // Un autre onglet (ancienne version de Voltaplan) garde la base ouverte : on n'attend pas indéfiniment
+    // Un autre onglet (ancienne version d’Ampliplan) garde la base ouverte : on n'attend pas indéfiniment
     // (l'enregistrement du brouillon ne doit pas bloquer « Enregistrer »). Nouvel essai au prochain appel.
     req.onblocked = () => {
       dbPromise = null;
-      const e = new I18nError('storage.dbBlocked', undefined, 'Base de données bloquée par un autre onglet de Voltaplan : fermez-le.');
+      const e = new I18nError('storage.dbBlocked', undefined, 'Base de données bloquée par un autre onglet d’Ampliplan : fermez-le.');
       e.name = 'BlockedError';
       reject(e);
     };
@@ -389,9 +389,9 @@ export interface GithubSettings {
 const GH_KEY = STORAGE_PREFIX + 'github';
 export function loadGithubSettings(): GithubSettings {
   try {
-    return { repo: '', branch: 'main', folder: 'voltaplan', ...JSON.parse(localStorage.getItem(GH_KEY) ?? '{}') };
+    return { repo: '', branch: 'main', folder: 'ampliplan', ...JSON.parse(localStorage.getItem(GH_KEY) ?? '{}') };
   } catch {
-    return { repo: '', branch: 'main', folder: 'voltaplan' };
+    return { repo: '', branch: 'main', folder: 'ampliplan' };
   }
 }
 export function saveGithubSettings(s: GithubSettings) {
@@ -447,7 +447,7 @@ export async function githubList(token: string, s: GithubSettings): Promise<{ na
   if (r.status === 404) return [];
   if (!r.ok) throw await ghError(r);
   const items = (await r.json()) as { name: string; path: string; size: number; type: string }[];
-  return items.filter((i) => i.type === 'file' && (i.name.endsWith(FILE_EXT) || i.name.endsWith('.openrgie'))).map(({ name, path, size }) => ({ name, path, size }));
+  return items.filter((i) => i.type === 'file' && (i.name.endsWith(FILE_EXT) || LEGACY_EXTS.some((e) => i.name.endsWith(e)))).map(({ name, path, size }) => ({ name, path, size }));
 }
 
 /** SHA actuel du fichier (undefined s'il n'existe pas). */
@@ -489,7 +489,7 @@ export async function githubSave(token: string, s: GithubSettings, path: string,
   if (archive.size > GITHUB_MAX_FILE) throw new FileTooLargeError('GitHub', archive.size, GITHUB_MAX_FILE);
   const sha = mode === 'update' ? expectedSha : mode === 'overwrite' ? await githubSha(token, s, path) : undefined;
   const body = {
-    message: `Voltaplan : ${project.meta.title || path}`,
+    message: `Ampliplan : ${project.meta.title || path}`,
     content: bytesToBase64(await (await import('../format/sha256')).blobBytes(archive)),
     branch: s.branch,
     ...(sha ? { sha } : {}),

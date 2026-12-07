@@ -1,7 +1,7 @@
 /**
  * Répertoire local comme dossier de projet (F8), avec File System Access (`showDirectoryPicker`, Chrome et Edge
  * sur ordinateur ; Tauri plus tard). Même contenu logique qu'un dossier cloud (src/format/folder.ts) : le dossier
- * exporté se relit sans Voltaplan (fichiers ordinaires) et peut être rouvert ou importé dans un service.
+ * exporté se relit sans Ampliplan (fichiers ordinaires) et peut être rouvert ou importé dans un service.
  */
 import { ConflictError } from './conflict';
 import { saveToFolder } from '../format/folder';

@@ -1,5 +1,5 @@
 /**
- * « Équiper la pièce » (fonction pure, testée) : à partir du nom d'une pièce posé sur le plan, Voltaplan propose
+ * « Équiper la pièce » (fonction pure, testée) : à partir du nom d'une pièce posé sur le plan, Ampliplan propose
  * l'équipement habituel de ce type de pièce (point lumineux et sa commande, prises, appareils) et, si on le veut,
  * le mobilier type. Les points sont posés à leur place logique : le luminaire au centre, l'interrupteur à côté de
  * la porte (côté poignée), les prises le long des murs, les prises de chevet de part et d'autre du lit.
@@ -107,7 +107,7 @@ const appliance = (applianceType: string, viaSocket = false, slot: Slot = 'wall'
     : { key: 'app.' + applianceType, qty: 1, spec: { kind: 'appliance', props: { applianceType }, slot } };
 const other = (otherType: string): KitItem => ({ key: 'other.' + otherType, qty: 1, spec: { kind: 'other', props: { otherType }, slot: 'wall' } });
 
-/** Équipement habituel par type de pièce (suggestion de Voltaplan, à adapter ; pas une exigence du RGIE). */
+/** Équipement habituel par type de pièce (suggestion d’Ampliplan, à adapter ; pas une exigence du RGIE). */
 export const ROOM_KITS: Record<RoomType, KitItem[]> = {
   bedroom: [lightSwitch(), sockets('bedside', 2, 2, 'bedside'), sockets('socket', 1, 1)],
   living: [lightSwitch(), sockets('socketDouble', 4, 2), other('tvOutlet'), other('dataOutlet')],
@@ -432,7 +432,7 @@ function placeFurniture(type: RoomType, sh: Shape, main: number, kinds: Furnitur
     return out;
   }
   for (const k0 of kinds) {
-    // Petite chambre (moins de 9 m², ou lit double qui ne tient pas) : lit simple. Seuil choisi par Voltaplan, pas
+    // Petite chambre (moins de 9 m², ou lit double qui ne tient pas) : lit simple. Seuil choisi par Ampliplan, pas
     // une exigence du RGIE.
     const k: FurnitureKind = k0 === 'bedDouble' && (polygonArea(sh.poly) < SMALL_BEDROOM || !fits('bedDouble', main)) ? 'bedSingle' : k0;
     if (k === 'coffeeTable') {

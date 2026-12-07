@@ -44,7 +44,7 @@ export interface ProjectFolder {
   modified?: string;
 }
 
-/** Dossiers de projet du service (dossier de l'application ; Drive : dossiers créés par Voltaplan). */
+/** Dossiers de projet du service (dossier de l'application ; Drive : dossiers créés par Ampliplan). */
 export async function listProjectFolders(provider: CloudId): Promise<ProjectFolder[]> {
   const list = await withToken(provider, async (token): Promise<ProjectFolder[]> => {
     if (provider === 'onedrive') return listOneDriveFolders(token);
@@ -112,7 +112,7 @@ export async function folderOpen(loc: Omit<FolderLocation, 'rev'>, run = default
 }
 
 /**
- * Import d'une archive `.voltaplan` dans un dossier (nouveau projet en dossier) : documents envoyés une fois,
+ * Import d'une archive `.ampliplan` dans un dossier (nouveau projet en dossier) : documents envoyés une fois,
  * vérifiés, modèle créé en dernier (jamais par-dessus un projet existant).
  */
 export async function importArchiveToFolder(archive: Blob, to: FolderBackend, title: string): Promise<FolderSaveResult> {
@@ -131,7 +131,7 @@ export async function transferFolder(from: FolderBackend, to: FolderBackend, tit
 }
 
 /**
- * Import d'un fichier `.voltaplan` (archive v2) dans un NOUVEAU dossier de projet du service : dossier préparé
+ * Import d'un fichier `.ampliplan` (archive v2) dans un NOUVEAU dossier de projet du service : dossier préparé
  * (Drive : créé), documents envoyés et vérifiés, modèle créé en dernier. Un dossier de même nom qui existe déjà
  * n'est jamais complété ni remplacé : ConflictError (choisir un autre nom).
  */

@@ -26,5 +26,5 @@ pub fn run() {
             close_guard::set_close_warning
         ])
         .run(tauri::generate_context!())
-        .expect("erreur au démarrage de Voltaplan");
+        .expect("erreur au démarrage d’Ampliplan");
 }

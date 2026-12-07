@@ -63,7 +63,7 @@ export const RCD_HEAD_MIN_RATING = p(40, 'A', 'RGIE 5.3.5.3 a, p. 168');
 export const PV_7112_MAX = p(10000, 'VA', 'RGIE 7.112.1, p. 270');
 
 /** Temps de déclenchement maximal utilisé pour les essais (normes de produit EN 61008/61009, non consultées). */
-export const RCD_TRIP_MAX = p({ general: 300, selective: 500 }, 'ms', 'Normes de produit (non consultées) — choix Voltaplan, non bloquant');
+export const RCD_TRIP_MAX = p({ general: 300, selective: 500 }, 'ms', 'Normes de produit (non consultées) — choix Ampliplan, non bloquant');
 
 /** Dates d'application (dispositions transitoires). */
 export const DATES = p(

@@ -37,7 +37,7 @@ const check = (ok: boolean, label: string) => {
 };
 
 try {
-  const file = join(work, 'essai.voltaplan');
+  const file = join(work, 'essai.ampliplan');
   const ids = join(work, 'ids.json');
   viteNode(root, 'tools/compat/fixture.ts', file, ids);
   const sha = execFileSync('git', ['rev-parse', '--short', ref], { cwd: root }).toString().trim();
@@ -49,8 +49,8 @@ try {
   copyFileSync(file, file + '.cur');
   viteNode(root, 'tools/compat/reader.ts', file + '.cur', ids, join(work, 'cur.json'));
   // Fichier réenregistré par la version précédente, rouvert par la version courante
-  copyFileSync(file + '.resaved', join(work, 'retour.voltaplan'));
-  viteNode(root, 'tools/compat/reader.ts', join(work, 'retour.voltaplan'), ids, join(work, 'back.json'));
+  copyFileSync(file + '.resaved', join(work, 'retour.ampliplan'));
+  viteNode(root, 'tools/compat/reader.ts', join(work, 'retour.ampliplan'), ids, join(work, 'back.json'));
 
   const old = read(join(work, 'prev.json'));
   const cur = read(join(work, 'cur.json'));

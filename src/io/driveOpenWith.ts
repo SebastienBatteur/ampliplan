@@ -1,7 +1,7 @@
 /**
- * « Ouvrir avec Voltaplan » et « Nouveau → Voltaplan » depuis Google Drive (intégration à l'interface de Drive).
+ * « Ouvrir avec Ampliplan » et « Nouveau → Ampliplan » depuis Google Drive (intégration à l'interface de Drive).
  *
- * Drive ouvre l'adresse configurée dans la console Google Cloud (`https://voltaplan.org/app/`) avec un paramètre
+ * Drive ouvre l'adresse configurée dans la console Google Cloud (`https://ampliplan.org/app/`) avec un paramètre
  * `state` : JSON encodé dans l'adresse (documentation « Integrate with the Drive UI », consultée le 2026-11-24) :
  *   ouvrir : {"ids":["…"],"action":"open","userId":"…","resourceKeys":{"<id>":"<clé>"}}
  *   créer  : {"action":"create","folderId":"…","folderResourceKey":"…","userId":"…"}
@@ -162,7 +162,7 @@ export function resourceKeysHeader(keys: [id: string, key: string | undefined][]
 export type DriveOpened =
   /** Fichier de projet (archive v2 ou JSON v1, reconnu ensuite par sa signature). */
   | { kind: 'file'; data: Blob; file: CloudFile; canEdit: boolean }
-  /** `project.json` d'un dossier de projet créé par Voltaplan : ouvert comme dossier. */
+  /** `project.json` d'un dossier de projet créé par Ampliplan : ouvert comme dossier. */
   | { kind: 'folder'; loc: FolderLocation };
 
 /** Fichier non pris en charge (dossier, document Google, fichier inaccessible…). */
@@ -190,7 +190,7 @@ export async function fetchDriveFile(token: string, id: string, resourceKey?: st
   if (meta.mimeType === DRIVE_FOLDER_MIME) throw new DriveOpenError('folder');
   if (meta.mimeType?.startsWith('application/vnd.google-apps.')) throw new DriveOpenError('workspace');
   const parent = meta.parents?.[0];
-  // project.json d'un dossier de projet Voltaplan : ouvert comme dossier (documents à la demande)
+  // project.json d'un dossier de projet Ampliplan : ouvert comme dossier (documents à la demande)
   if (meta.name.toLowerCase().endsWith('.json') && parent && ID.safeParse(parent).success) {
     const folder = await driveGet(c, parent, 'id,name,appProperties').catch(() => null);
     if (folder?.appProperties?.[DRIVE_APP_PROP] === 'project') return { kind: 'folder', loc: { kind: 'folder', provider: 'gdrive', folder: folder.name, folderId: folder.id, modelPath: meta.name } };
@@ -208,7 +208,7 @@ export async function fetchDriveFile(token: string, id: string, resourceKey?: st
   return { kind: 'file', data, file, canEdit: meta.capabilities?.canEdit !== false };
 }
 
-/** Emplacement d'un nouveau projet créé par « Nouveau → Voltaplan » : fichier à créer dans le dossier choisi. */
+/** Emplacement d'un nouveau projet créé par « Nouveau → Ampliplan » : fichier à créer dans le dossier choisi. */
 export function createLocationFile(intent: Extract<DriveIntent, { action: 'create' }>): CloudFile {
   return { id: '', name: '', parentId: intent.folderId, resourceKeys: intent.folderId ? resourceKeysHeader([[intent.folderId, intent.folderResourceKey]]) : undefined };
 }

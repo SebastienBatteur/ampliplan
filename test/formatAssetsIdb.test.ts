@@ -19,7 +19,7 @@ const jpeg = (seed: number) => {
 
 describe('magasin IndexedDB', () => {
   it('met à niveau une base v2 existante sans rien perdre', async () => {
-    // Base telle que l'écrit la version précédente de Voltaplan
+    // Base telle que l'écrit la version précédente d’Ampliplan
     await new Promise<void>((resolve, reject) => {
       const r = indexedDB.open('voltaplan', 2);
       r.onupgradeneeded = () => {

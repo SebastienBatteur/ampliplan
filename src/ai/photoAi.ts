@@ -53,7 +53,7 @@ export function supplyFromAi(r: MeterAiReadingT): string | undefined {
   return undefined;
 }
 
-/** Pictogrammes repérés sur un plan (sous-ensemble des éléments de Voltaplan placés sur le plan). */
+/** Pictogrammes repérés sur un plan (sous-ensemble des éléments d’Ampliplan placés sur le plan). */
 export const PLAN_SYMBOLS = ['socket', 'switch', 'light', 'pushButton', 'board', 'appliance', 'detector', 'bell'] as const;
 
 export const PlanAiReading = z.object({
@@ -104,7 +104,7 @@ const SWING = {
   intoY: z.number().nullable(),
 };
 
-/** Ouvertures des façades reconnues par l'IA (types du plan de Voltaplan). */
+/** Ouvertures des façades reconnues par l'IA (types du plan d’Ampliplan). */
 export const FACADE_OPENINGS = ['window', 'door', 'frenchDoor', 'slidingDoor', 'garageDoor'] as const;
 
 /**

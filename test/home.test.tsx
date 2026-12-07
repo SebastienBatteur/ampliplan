@@ -26,17 +26,17 @@ describe('projets récents', () => {
     p.meta.client.name = 'Jean Dupont';
     p.meta.site.city = 'Tournai';
     p.meta.status = 'ready';
-    rememberRecent(p, 'maison.voltaplan', { kind: 'device' }, new Date('2026-11-26T08:00:00Z'), s.read, s.write);
+    rememberRecent(p, 'maison.ampliplan', { kind: 'device' }, new Date('2026-11-26T08:00:00Z'), s.read, s.write);
     const raw = s.m.get('voltaplan.recent')!;
     expect(raw).not.toContain('roots');
     expect(listRecent(s.read)[0]).toMatchObject({ title: 'Maison Test', client: 'Jean Dupont', city: 'Tournai', status: 'ready', loc: { kind: 'device' } });
-    rememberRecent(p, 'maison.voltaplan', { kind: 'device' }, new Date('2026-11-26T09:00:00Z'), s.read, s.write);
+    rememberRecent(p, 'maison.ampliplan', { kind: 'device' }, new Date('2026-11-26T09:00:00Z'), s.read, s.write);
     expect(listRecent(s.read)).toHaveLength(1);
-    for (let i = 0; i < RECENT_MAX + 3; i++) rememberRecent(p, `p${i}.voltaplan`, { kind: 'device' }, new Date(), s.read, s.write);
+    for (let i = 0; i < RECENT_MAX + 3; i++) rememberRecent(p, `p${i}.ampliplan`, { kind: 'device' }, new Date(), s.read, s.write);
     expect(listRecent(s.read)).toHaveLength(RECENT_MAX);
-    expect(listRecent(s.read)[0].name).toBe(`p${RECENT_MAX + 2}.voltaplan`);
-    forgetRecent(recentKey({ kind: 'device' }, `p${RECENT_MAX + 2}.voltaplan`), s.read, s.write);
-    expect(listRecent(s.read)[0].name).toBe(`p${RECENT_MAX + 1}.voltaplan`);
+    expect(listRecent(s.read)[0].name).toBe(`p${RECENT_MAX + 2}.ampliplan`);
+    forgetRecent(recentKey({ kind: 'device' }, `p${RECENT_MAX + 2}.ampliplan`), s.read, s.write);
+    expect(listRecent(s.read)[0].name).toBe(`p${RECENT_MAX + 1}.ampliplan`);
   });
 
   it('projet jamais enregistré ni ouvert (sans nom) : pas de fiche ; liste illisible : vide', () => {

@@ -21,7 +21,7 @@ import { ROOM_TYPES, type Project } from './types';
  *  - 1 : images intégrées (`data:image/…`) uniquement ;
  *  - 2 : format de projet v2 : fonds de plan et photos de tableau peuvent être des références
  *    « asset:<sha256> » vers des documents rangés à part (archive, dossier, stockage de travail).
- * Une version plus ancienne de Voltaplan refuse donc un modèle v2 (« mettez à jour ») au lieu d'en retirer en
+ * Une version plus ancienne d’Ampliplan refuse donc un modèle v2 (« mettez à jour ») au lieu d'en retirer en
  * silence les images qu'elle ne sait pas lire.
  */
 export const CURRENT_VERSION = 2;

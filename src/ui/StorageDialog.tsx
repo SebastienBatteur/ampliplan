@@ -485,7 +485,7 @@ function cloudErrorText(e: unknown, t: (k: string, p?: Record<string, string | n
 /**
  * Google Drive, OneDrive, Dropbox : identifiant d'application (une fois), connexion, liste, ouvrir, enregistrer.
  * Deux formes au choix, pour chaque service : dossier de projet (documents envoyés une fois, modèle seul renvoyé)
- * ou fichier unique `.voltaplan` (archive complète renvoyée à chaque enregistrement).
+ * ou fichier unique `.ampliplan` (archive complète renvoyée à chaque enregistrement).
  */
 function CloudTab({
   mode,
@@ -642,7 +642,7 @@ function CloudTab({
             onClick={() =>
               run(async () => {
                 setClientId(svc, cid);
-                // Portée drive.install demandée pour cette connexion seulement : Voltaplan apparaît dans « Ouvrir avec »
+                // Portée drive.install demandée pour cette connexion seulement : Ampliplan apparaît dans « Ouvrir avec »
                 await cloudConnect('gdrive', { extraScope: DRIVE_INSTALL_SCOPE });
                 setNote(t('driveOpen.installDone'));
               })
@@ -717,7 +717,7 @@ function CloudTab({
 }
 
 /**
- * « Ouvrir avec Voltaplan » / « Nouveau → Voltaplan » depuis Google Drive (src/io/driveOpenWith.ts) : rien n'est
+ * « Ouvrir avec Ampliplan » / « Nouveau → Ampliplan » depuis Google Drive (src/io/driveOpenWith.ts) : rien n'est
  * lu avant le clic de l'utilisateur, qui autorise aussi la fenêtre de connexion (compte suggéré : celui de Drive).
  * Le fichier ouvert garde son identifiant et sa version (enregistrement prudent au même endroit) ; un fichier en
  * lecture seule ou converti (v1) est enregistré dans un NOUVEAU fichier, jamais par-dessus l'original.

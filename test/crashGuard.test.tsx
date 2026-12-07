@@ -42,7 +42,7 @@ describe('filet en cas d’erreur d’affichage', () => {
   it('affiche un écran de secours avec téléchargement et rechargement', async () => {
     const { host, save } = await mount(false);
     const alert = host.querySelector('[role="alert"]')!;
-    expect(alert.textContent).toContain("Voltaplan a rencontré une erreur d'affichage.");
+    expect(alert.textContent).toContain("Ampliplan a rencontré une erreur d'affichage.");
     expect([...alert.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Télécharger le projet', 'Recharger']);
     // Rien à garder : pas de brouillon
     expect(save).not.toHaveBeenCalled();
@@ -54,8 +54,8 @@ describe('filet en cas d’erreur d’affichage', () => {
     expect(host.textContent).toContain('gardées comme brouillon');
   });
 
-  it('nom du fichier téléchargé : celui du projet avec l’extension de Voltaplan', () => {
-    expect(crashFileName('maison.voltaplan', '')).toBe('maison.voltaplan');
+  it('nom du fichier téléchargé : celui du projet avec l’extension d’Ampliplan', () => {
+    expect(crashFileName('maison.ampliplan', '')).toBe('maison.ampliplan');
     expect(crashFileName('', 'Maison Dupont')).toMatch(/^Maison Dupont\./);
   });
 });

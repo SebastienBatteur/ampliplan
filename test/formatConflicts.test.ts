@@ -178,13 +178,13 @@ describe('archive chez chaque service : deux appareils, chacun sa photo', () => 
         newId: () => 'x',
         now: () => NOW,
       };
-      if (c.provider === 'github') loc = { kind: 'github', repo: 'me/d', branch: 'main', path: 'v/Maison.voltaplan', sha: 'def' };
+      if (c.provider === 'github') loc = { kind: 'github', repo: 'me/d', branch: 'main', path: 'v/Maison.ampliplan', sha: 'def' };
       else {
         setCloudTokenForTest(c.provider, 'tok');
-        loc = { kind: 'cloud', provider: c.provider, file: { id: c.provider === 'dropbox' ? '/maison.voltaplan' : 'ID1', name: 'Maison.voltaplan', rev: c.provider === 'gdrive' ? '5|h5' : 'r1' } };
+        loc = { kind: 'cloud', provider: c.provider, file: { id: c.provider === 'dropbox' ? '/maison.ampliplan' : 'ID1', name: 'Maison.ampliplan', rev: c.provider === 'gdrive' ? '5|h5' : 'r1' } };
       }
-      const r = await saveAt(loc, project, 'Maison.voltaplan', deps);
-      expect(r).toMatchObject({ status: 'conflictCopy', copyName: 'Maison (conflit 2026-11-24 14h02).voltaplan' });
+      const r = await saveAt(loc, project, 'Maison.ampliplan', deps);
+      expect(r).toMatchObject({ status: 'conflictCopy', copyName: 'Maison (conflit 2026-11-24 14h02).ampliplan' });
       // Une seule écriture réussie : la copie, jamais l'original
       expect(writes).toHaveLength(1);
       const a = await readArchive(new Blob([await archiveBytes(captured, c.provider)]));

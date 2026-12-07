@@ -28,7 +28,7 @@ describe('affichette d’avant 1981 visible', () => {
   it('panneau Contrôle : le constat en dérogation rappelle l’affichette', () => {
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(pre1981(), 'ancien.voltaplan');
+      useStore.getState().loadProject(pre1981(), 'ancien.ampliplan');
     });
     host = document.createElement('div');
     document.body.append(host);

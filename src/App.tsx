@@ -119,14 +119,14 @@ export function App() {
       if (!opened && !file) return;
       const r = opened ?? (await readProjectFile(file!));
       s.loadProject(r.project, r.fileName);
-      // Import (Trikker, Volter) ou ancien format converti : aucun fichier Voltaplan n'existe encore sous ce nom.
+      // Import (Trikker, Volter) ou ancien format converti : aucun fichier Ampliplan n'existe encore sous ce nom.
       // Non enregistré tant que l'utilisateur ne l'a pas fait (sinon « Projets récents » renverrait à un fichier absent)
       if (r.needsNewFile) useStore.setState({ dirty: true });
       location.current = { kind: 'device' };
       setSaveState(null);
       const nodes = [...walk(r.project.roots)].length;
       const symbols = r.project.plan.pages.reduce((a, p) => a + p.symbols.length, 0);
-      // Fichier Trikker, Volter ou Eendraadschema : import ; projet Voltaplan : simple ouverture
+      // Fichier Trikker, Volter ou Eendraadschema : import ; projet Ampliplan : simple ouverture
       setToast({ text: t(r.imported ? 'import.done' : 'open.done', { nodes, symbols }), warnings: r.warnings.map((w) => (typeof w === 'string' ? w : t(w.key, w.params))) });
     } catch (e) {
       setToast({ text: errorText(e, t) });
@@ -145,7 +145,7 @@ export function App() {
   >(null);
   /** Un envoi est en cours (clic ou reprise automatique) : jamais deux à la fois. */
   const sending = useRef(false);
-  /** « Ouvrir avec Voltaplan » / « Nouveau » depuis Google Drive (paramètre `state` de l'adresse). */
+  /** « Ouvrir avec Ampliplan » / « Nouveau » depuis Google Drive (paramètre `state` de l'adresse). */
   const [driveIntent, setDriveIntent] = useState<DriveIntent | null>(null);
   // Page d'accueil « Mes projets » : au lancement quand rien n'est ouvert (pas un lien Drive ni un transfert IA)
   const [homeOpen, setHomeOpen] = useState(
@@ -414,7 +414,7 @@ export function App() {
   const [storage, setStorage] = useState<'open' | 'save' | null>(null);
   const [recover, setRecover] = useState<{ id: string; name: string; updated: string; data: string; others: number } | null>(null);
 
-  // Google Drive → Voltaplan : demande lue une fois au démarrage, retirée de l'adresse, traitée après un clic
+  // Google Drive → Ampliplan : demande lue une fois au démarrage, retirée de l'adresse, traitée après un clic
   useEffect(() => {
     const inUrl = /[?&]state=/.test(window.location.search);
     // Demande encore sans réponse dans cet onglet (rechargement, ex. « Recharger » d'une mise à jour : écart S10)

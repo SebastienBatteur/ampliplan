@@ -54,7 +54,7 @@ function sample(): { p: Project; prot: string[]; cables: string[]; sockets: stri
 function load(p: Project) {
   act(() => {
     useStore.getState().setLang('fr');
-    useStore.getState().loadProject(p, 't.voltaplan');
+    useStore.getState().loadProject(p, 't.ampliplan');
     useStore.getState().setView('unifilar');
   });
 }

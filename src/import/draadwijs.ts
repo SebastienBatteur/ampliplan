@@ -13,7 +13,7 @@ import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
 import { splitRcdType } from '../model/rcd';
 
-/** Unité Draadwijs : 1 = 1 cm ; Voltaplan : mm. */
+/** Unité Draadwijs : 1 = 1 cm ; Ampliplan : mm. */
 const CM = 10;
 
 type Obj = Record<string, unknown>;
@@ -70,14 +70,14 @@ const APPLIANCES: Record<string, string> = {
   Ketel: 'boiler',
   Verwarmingsketel: 'boiler',
 };
-/** Lieux de pose (« plaatsing ») → mode de pose Voltaplan. */
+/** Lieux de pose (« plaatsing ») → mode de pose Ampliplan. */
 const METHODS: [RegExp, string][] = [
   [/in de wand|ingewerkt/i, 'inWall'],
   [/op de wand|opbouw/i, 'onWall'],
   [/ondergronds|in de grond/i, 'underground'],
   [/in de lucht|luchtlijn/i, 'air'],
 ];
-/** Réseau Draadwijs (« net ») → libellé Voltaplan. */
+/** Réseau Draadwijs (« net ») → libellé Ampliplan. */
 export function draadwijsSupply(net: unknown): string | undefined {
   const v = typeof net === 'string' ? net.replace(/\s/g, '').toUpperCase() : '';
   if (/^4P400/.test(v)) return '3N x 400V ~ 50Hz';
@@ -85,7 +85,7 @@ export function draadwijsSupply(net: unknown): string | undefined {
   if (/^2P230/.test(v)) return '2 x 230V ~ 50Hz';
   return undefined;
 }
-/** Meubles Draadwijs → catalogue Voltaplan. */
+/** Meubles Draadwijs → catalogue Ampliplan. */
 const FURNITURE: Record<string, string> = {
   bed1: 'bedSingle',
   bed2: 'bedDouble',
@@ -377,9 +377,9 @@ export function importDraadwijs(text: string, fileName = 'Projet Draadwijs'): Dr
       grow(a);
       grow(b);
     }
-    // Ouvertures : « t » = milieu de l'ouverture en fraction du mur ; « breedte » = largeur (cm). Voltaplan : `width`
+    // Ouvertures : « t » = milieu de l'ouverture en fraction du mur ; « breedte » = largeur (cm). Ampliplan : `width`
     // = épaisseur du mur percé. Sens vérifié sur le plan affiché par Draadwijs (habitation d'exemple) : « kant » faux =
-    // battant du côté +y local du mur (Voltaplan : hinge 'right'), vrai = côté -y ; « flip » : charnière à l'autre bout.
+    // battant du côté +y local du mur (Ampliplan : hinge 'right'), vrai = côté -y ; « flip » : charnière à l'autre bout.
     for (const o of arr(f.openings)) {
       const w = walls.get(str(o.wallId) ?? '');
       if (!w) continue;

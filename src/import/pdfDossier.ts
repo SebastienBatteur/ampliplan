@@ -244,7 +244,7 @@ export interface PdfDossierResult {
   project: Project;
   warnings: MigrationWarning[];
   circuits: number;
-  /** Fonds de plan à rendre : page Voltaplan (index) ← page du PDF (1…). L'image de fond y est déjà, sans contenu. */
+  /** Fonds de plan à rendre : page Ampliplan (index) ← page du PDF (1…). L'image de fond y est déjà, sans contenu. */
   backgrounds: { pageIndex: number; pdfPage: number }[];
 }
 
@@ -306,7 +306,7 @@ export function findPlanPages(items: PdfText[], pages: PdfPageSize[]): PdfPlanPa
   return out;
 }
 
-/** Projet Voltaplan à partir du texte d'un dossier PDF. */
+/** Projet Ampliplan à partir du texte d'un dossier PDF. */
 export function importPdfDossier(items: PdfText[], pages: PdfPageSize[], fileName = 'Dossier PDF', shapes: PdfShape[][] = []): PdfDossierResult {
   const rows = readCircuitTables(items, pages);
   if (!rows.length) {
@@ -573,7 +573,7 @@ function outsideZones(shapes: PdfShape[], zones: Rect[]): PdfShape[] {
 const WALL_KINDS = new Set(['socket', 'switch', 'pushButton']);
 
 /**
- * Plans : une page Voltaplan par étage (pages du PDF de même nom regroupées), avec le fond de plan à rendre, et
+ * Plans : une page Ampliplan par étage (pages du PDF de même nom regroupées), avec le fond de plan à rendre, et
  * chaque point posé à côté de son repère (« A1 » : point n° 1 du circuit A). Les repères d'une page « Étage -
  * Tableau » appartiennent à ce tableau (un « A » de sous-tableau n'est pas le « A » du tableau principal).
  */

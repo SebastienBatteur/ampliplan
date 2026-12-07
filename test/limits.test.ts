@@ -17,7 +17,7 @@ describe('taille maximale des fichiers importés', () => {
     expect(importKind({ name: 'x', type: 'application/pdf' })).toBe('pdf');
     expect(importKind({ name: 'photo.jpg' })).toBe('image');
     expect(importKind({ name: 'x', type: 'image/png' })).toBe('image');
-    expect(importKind({ name: 'maison.voltaplan' })).toBe('project');
+    expect(importKind({ name: 'maison.ampliplan' })).toBe('project');
   });
 
   it('limites raisonnables par genre', () => {
@@ -32,7 +32,7 @@ describe('taille maximale des fichiers importés', () => {
   });
 
   it('refuse un projet ou un .trik trop gros avant de le lire', async () => {
-    await expect(readProjectFile(sized('gros.voltaplan', 51 * MB))).rejects.toBeInstanceOf(FileTooLargeError);
+    await expect(readProjectFile(sized('gros.ampliplan', 51 * MB))).rejects.toBeInstanceOf(FileTooLargeError);
     await expect(readProjectFile(sized('gros.trik', 21 * MB))).rejects.toBeInstanceOf(FileTooLargeError);
     await expect(readProjectFile(sized('gros.eds', 21 * MB))).rejects.toBeInstanceOf(FileTooLargeError);
   });
@@ -59,6 +59,6 @@ describe('taille maximale des fichiers importés', () => {
   });
 
   it('un projet distant trop gros est refusé', () => {
-    expect(() => parseProject('x'.repeat(50 * MB + 1), 'gros.voltaplan')).toThrow(FileTooLargeError);
+    expect(() => parseProject('x'.repeat(50 * MB + 1), 'gros.ampliplan')).toThrow(FileTooLargeError);
   });
 });

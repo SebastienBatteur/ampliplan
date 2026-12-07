@@ -34,7 +34,7 @@ const clean = (o: Props): Props => {
 /** Manifeste d'un export Condui ? */
 export const isConduiManifest = (text: string) => /"format"\s*:\s*"project-with-assets"/.test(text) && /"projectId"/.test(text);
 
-/** Réseau Condui (`nominalVoltage`) → libellé Voltaplan. */
+/** Réseau Condui (`nominalVoltage`) → libellé Ampliplan. */
 export function conduiSupply(v: unknown): string | undefined {
   if (!isObj(v)) return undefined;
   const sys = String(v.system ?? '');
@@ -91,7 +91,7 @@ const LIGHTS: Record<string, string> = {
   light_led: 'led',
   light_fluorescent: 'fluo',
 };
-/** Meubles du plan (« building.graphic.* ») → catalogue Voltaplan. */
+/** Meubles du plan (« building.graphic.* ») → catalogue Ampliplan. */
 const FURNITURE: Record<string, string> = {
   car: 'car',
   bathtub: 'bathtub',
@@ -638,8 +638,8 @@ export function importCondui(text: string, fileName = 'Projet Condui'): ConduiIm
       else {
         // Sens d'ouverture, relevé sur le plan PDF de Condui (projet de démonstration) : « out » = vers l'extérieur
         // de la plus petite pièce fermée dont le mur porte la porte ; sur une cloison seule (mur ouvert), à droite
-        // du sens de tracé du mur (côté +y local de Voltaplan). « in » : l'inverse. « swing » : right = charnière au
-        // bout d'arrivée du segment (Voltaplan : mirrored).
+        // du sens de tracé du mur (côté +y local d’Ampliplan). « in » : l'inverse. « swing » : right = charnière au
+        // bout d'arrivée du segment (Ampliplan : mirrored).
         const mid = { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 };
         const plusY = { x: mid.x - uy * 300, y: mid.y + ux * 300 };
         const host = (rooms.get(str(e.floorId) ?? '') ?? []).filter((r) => onOutline(r.pts, mid, seg.th / 2 + 20)).sort((r, q) => r.area - q.area)[0];

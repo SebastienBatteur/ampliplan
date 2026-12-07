@@ -55,12 +55,12 @@ describe('numéro du dossier proposé automatiquement (RGIE 3.1.2, donné par l�
     const p = emptyProject();
     p.meta.date = '2025-03-04';
     delete p.meta.docNumber;
-    useStore.getState().loadProject(p, 'ancien.voltaplan');
+    useStore.getState().loadProject(p, 'ancien.ampliplan');
     expect(useStore.getState().project.meta.docNumber).toMatch(/^2025-03-04-[A-Z2-9]{3}$/);
     expect(useStore.getState().dirty).toBe(false);
     const q = emptyProject();
     q.meta.docNumber = 'D-42';
-    useStore.getState().loadProject(q, 'x.voltaplan');
+    useStore.getState().loadProject(q, 'x.ampliplan');
     expect(useStore.getState().project.meta.docNumber).toBe('D-42');
   });
 });

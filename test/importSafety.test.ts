@@ -79,7 +79,7 @@ describe('images d’un projet ouvert : data:image uniquement', () => {
     const p = emptyProject();
     p.plan.pages = [{ id: 'p', name: 'P', walls: [], openings: [], rects: [], images: [image('javascript:alert(1)')], symbols: [], labels: [] }];
     expect(parseProject(JSON.stringify(p)).plan.pages[0].images).toEqual([]);
-    const r = await readProjectFile(new NodeFile([JSON.stringify(p)], 'x.voltaplan') as unknown as File);
+    const r = await readProjectFile(new NodeFile([JSON.stringify(p)], 'x.ampliplan') as unknown as File);
     expect(r.project.plan.pages[0].images).toEqual([]);
     expect(r.warnings).toContainEqual({ key: 'file.imagesRemoved', params: { n: 1 } });
   });

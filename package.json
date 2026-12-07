@@ -1,8 +1,8 @@
 {
-  "name": "voltaplan",
+  "name": "ampliplan",
   "version": "0.1.0",
   "private": true,
-  "description": "Voltaplan : schémas unifilaires, plans de position et tableaux électriques, avec contrôle des règles nationales (RGIE en Belgique). Open source.",
+  "description": "Ampliplan : schémas unifilaires, plans de position et tableaux électriques, avec contrôle des règles nationales (RGIE en Belgique). Open source.",
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {

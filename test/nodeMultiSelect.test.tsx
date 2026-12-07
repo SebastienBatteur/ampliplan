@@ -71,7 +71,7 @@ const node = (id: string) => host!.querySelector(`[data-node="${id}"]`)!;
 function load(p: Project) {
   act(() => {
     useStore.getState().setLang('fr');
-    useStore.getState().loadProject(p, 't.voltaplan');
+    useStore.getState().loadProject(p, 't.ampliplan');
   });
 }
 

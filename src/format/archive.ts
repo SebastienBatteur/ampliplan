@@ -1,5 +1,5 @@
 /**
- * Lecture, validation et écriture de l'archive `.voltaplan` v2 (SPEC-FORMAT-V2 § 4 et 5).
+ * Lecture, validation et écriture de l'archive `.ampliplan` v2 (SPEC-FORMAT-V2 § 4 et 5).
  *
  * Lecture sélective : seuls le répertoire central, manifest.json, project.json et sources.json sont lus à
  * l'ouverture. Les documents stockés sans compression deviennent des tranches du fichier (aucune copie) et ne sont
@@ -25,6 +25,7 @@ import {
   extForMime,
   ManifestError,
   MIMETYPE,
+  isArchiveMimetype,
   parseManifest,
   PATH_MANIFEST,
   PATH_MIMETYPE,
@@ -80,7 +81,7 @@ export interface ArchiveReport {
   totalSize: number;
 }
 
-export type ArchiveErrorCode = 'notZip' | 'noProject' | 'newerVersion' | 'notVoltaplan' | 'tooManyEntries' | 'tooLarge' | 'corruptModel' | 'ambiguous' | 'unreadable';
+export type ArchiveErrorCode = 'notZip' | 'noProject' | 'newerVersion' | 'notAmpliplan' | 'tooManyEntries' | 'tooLarge' | 'corruptModel' | 'ambiguous' | 'unreadable';
 
 /** Archive inutilisable (rien n'est ouvert à moitié). Clé de traduction : `format.error.<code>`. */
 export class ArchiveError extends Error {
@@ -88,7 +89,7 @@ export class ArchiveError extends Error {
     readonly code: ArchiveErrorCode,
     readonly detail = '',
   ) {
-    super(`Archive Voltaplan : ${code}${detail ? ' (' + detail + ')' : ''}`);
+    super(`Archive Ampliplan : ${code}${detail ? ' (' + detail + ')' : ''}`);
     this.name = 'ArchiveError';
   }
 }
@@ -288,7 +289,7 @@ export async function readArchive(blob: Blob, opts: { limits?: ArchiveLimits } =
   // mimetype : premier, stocké, contenu exact (identification sans tout lire). Absent après une recompression
   // par un outil du système : simple remarque.
   const mt = fixed.get('mimetype');
-  if (!mt || zip.entries[0] !== mt || mt.method !== METHOD_STORED || text((await readFixed('mimetype', 1024)) ?? new Uint8Array()) !== MIMETYPE) report.warnings.push('mimetype');
+  if (!mt || zip.entries[0] !== mt || mt.method !== METHOD_STORED || !isArchiveMimetype(text((await readFixed('mimetype', 1024)) ?? new Uint8Array()))) report.warnings.push('mimetype');
 
   // Manifest : version et liste des fichiers. Absent ou illisible : récupération (le modèle reste lisible).
   let manifest: Manifest | null = null;
@@ -298,7 +299,7 @@ export async function readArchive(blob: Blob, opts: { limits?: ArchiveLimits } =
       manifest = parseManifest(text(mBytes));
     } catch (e) {
       if (e instanceof ManifestError && e.code === 'newerVersion') throw new ArchiveError('newerVersion', e.detail);
-      if (e instanceof ManifestError && e.code === 'notVoltaplan') throw new ArchiveError('notVoltaplan', e.detail);
+      if (e instanceof ManifestError && e.code === 'notAmpliplan') throw new ArchiveError('notAmpliplan', e.detail);
       report.warnings.push('manifestInvalid');
       report.recovered = true;
     }
@@ -613,7 +614,7 @@ export async function writeArchive(input: ArchiveWriteInput, sink?: WritableStre
       };
     }
   }
-  // Type propre à Voltaplan (comme l'entrée « mimetype ») : téléchargement, Drive « Ouvrir avec »
+  // Type propre à Ampliplan (comme l'entrée « mimetype ») : téléchargement, Drive « Ouvrir avec »
   const blob = await writeZip(entries(), sink, signal, MIMETYPE);
   return { blob, manifest };
 }

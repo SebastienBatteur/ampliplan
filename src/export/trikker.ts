@@ -2,8 +2,8 @@
  * Export vers Trikker (.trik, XML en néerlandais, testé sur le format 1.5.17).
  *
  * - Les éléments importés de Trikker repartent de leurs attributs d'origine (rien n'est perdu), mis à jour
- *   avec les valeurs modifiées dans Voltaplan.
- * - Les éléments créés dans Voltaplan reçoivent les attributs Trikker correspondants.
+ *   avec les valeurs modifiées dans Ampliplan.
+ * - Les éléments créés dans Ampliplan reçoivent les attributs Trikker correspondants.
  * - Le fichier est écrit comme Trikker l'écrit : Windows-1252, sans déclaration d'encodage.
  * Ce qui n'existe pas dans Trikker (mobilier vectoriel, disposition du tableau, mesures, IA) n'est pas exporté.
  */
@@ -34,7 +34,7 @@ const ja = (b: boolean) => (b ? 'Ja' : 'Nee');
 const dec = (v: unknown) => String(v).replace('.', ',');
 const n = (v: unknown) => (v === undefined || v === null || v === '' ? undefined : Number(v));
 
-/** Attributs Trikker d'un nœud : attributs d'origine + valeurs Voltaplan (une valeur vide retire l'attribut). */
+/** Attributs Trikker d'un nœud : attributs d'origine + valeurs Ampliplan (une valeur vide retire l'attribut). */
 function attributes(node: ElNode): { tag: string; attrs: Record<string, string> } {
   const p = node.props;
   const src = node.source?.format === 'trikker' ? node.source : undefined;
@@ -182,7 +182,7 @@ function writePage(x: Xml, pg: PlanPage, depth: number) {
       attrs.Gespiegeld = 'Nee';
     }
     if (tag === 'Garagepoort') attrs.Gespiegeld = ja(!!o.mirrored);
-    // Charnière en b dans Voltaplan : on inverse les points pour Trikker (charnière au point de départ)
+    // Charnière en b dans Ampliplan : on inverse les points pour Trikker (charnière au point de départ)
     const [a, b] = tag === 'Deur' && o.mirrored ? [o.b, o.a] : [o.a, o.b];
     x.open(tag, attrs, e);
     pt('P1', a, e + 1);

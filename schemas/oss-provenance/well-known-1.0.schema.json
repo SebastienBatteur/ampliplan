@@ -81,6 +81,6 @@
     "projects"
   ],
   "additionalProperties": false,
-  "$id": "https://voltaplan.org/schemas/oss-provenance/well-known-1.0.schema.json",
+  "$id": "https://ampliplan.org/schemas/oss-provenance/well-known-1.0.schema.json",
   "title": "oss-provenance well-known-1.0"
 }

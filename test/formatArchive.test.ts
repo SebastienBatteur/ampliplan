@@ -5,7 +5,7 @@
 import { describe, expect, it } from 'vitest';
 import { ArchiveError, AssetIntegrityError, crc32, readArchive, verifyArchive, writeArchive, type ArchiveWriteInput } from '../src/format/archive';
 import { DEFAULT_LIMITS, capacityAdvice, deviceLimits } from '../src/format/limits';
-import { buildManifest, classifyPath, ManifestError, MIMETYPE, parseManifest, sniffType, typeMatches, assetShaOf } from '../src/format/manifest';
+import { buildManifest, classifyPath, ManifestError, MIMETYPE, isArchiveMimetype, parseManifest, sniffType, typeMatches, assetShaOf } from '../src/format/manifest';
 import { Sha256, sha256Hex } from '../src/format/sha256';
 import { loadZipLib } from '../src/format/zip';
 
@@ -133,7 +133,12 @@ describe('manifest et liste blanche', () => {
     expect(parseManifest(JSON.stringify(m)).formatVersion).toBe(2);
     expect(() => parseManifest('{')).toThrow(ManifestError);
     expect(() => parseManifest(JSON.stringify({ ...m, minReaderVersion: 3 }))).toThrow(/newerVersion/);
-    expect(() => parseManifest(JSON.stringify({ ...m, format: 'autre' }))).toThrow(/notVoltaplan/);
+    expect(() => parseManifest(JSON.stringify({ ...m, format: 'autre' }))).toThrow(/notAmpliplan/);
+    // Ancien nom de l'application (Voltaplan, avant le 7 décembre 2026) : toujours lisible.
+    expect(parseManifest(JSON.stringify({ ...m, format: 'voltaplan' })).format).toBe('voltaplan');
+    expect(MIMETYPE).toBe('application/vnd.ampliplan+zip');
+    expect(isArchiveMimetype('application/vnd.voltaplan+zip')).toBe(true);
+    expect(isArchiveMimetype('application/zip')).toBe(false);
     expect(() => parseManifest(JSON.stringify({ ...m, files: [{ path: 'x', size: -1, sha256: 'z', role: 'model' }] }))).toThrow(ManifestError);
     // Version future compatible (ajouts facultatifs) : lisible
     expect(parseManifest(JSON.stringify({ ...m, formatVersion: 3, minReaderVersion: 2, extra: 1 })).formatVersion).toBe(3);

@@ -10,7 +10,7 @@ declare const __OSP_BUILD__: EmbeddedBuild | undefined;
 const FALLBACK: EmbeddedBuild = {
   projectId: 'urn:uuid:55b25e7a-c2a4-4787-bebc-42ecee353f9e',
   upstreamId: 'urn:uuid:55b25e7a-c2a4-4787-bebc-42ecee353f9e',
-  name: 'Voltaplan',
+  name: 'Ampliplan',
   version: '0.0.0',
   commit: null,
   commitDate: null,
@@ -18,13 +18,13 @@ const FALLBACK: EmbeddedBuild = {
   status: 'unknown',
   derived: false,
   repository: null,
-  upstreamRepository: 'https://github.com/SebastienBatteur/voltaplan',
+  upstreamRepository: 'https://github.com/SebastienBatteur/ampliplan',
   correspondingSource: null,
   sourceDeclared: false,
   spdx: 'AGPL-3.0-only',
   licenseUrl: 'https://www.gnu.org/licenses/agpl-3.0.html',
-  copyright: 'Copyright (C) 2026 Sébastien Batteur and Voltaplan contributors',
-  homepage: 'https://voltaplan.org/',
+  copyright: 'Copyright (C) 2026 Sébastien Batteur and Ampliplan contributors',
+  homepage: 'https://ampliplan.org/',
   environment: 'local',
 };
 

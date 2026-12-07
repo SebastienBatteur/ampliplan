@@ -1,5 +1,5 @@
 /**
- * Schémas « oss-provenance » 1.0 : génériques (aucun champ propre à Voltaplan), versionnés, publiés en JSON Schema
+ * Schémas « oss-provenance » 1.0 : génériques (aucun champ propre à Ampliplan), versionnés, publiés en JSON Schema
  * (schemas/oss-provenance/*.schema.json, générés depuis ces définitions : `npm run provenance:schemas`).
  *
  *  - build-info : une compilation (projet permanent, projet d'origine, dépôt, commit, licence, code source
@@ -112,5 +112,5 @@ export const SCHEMAS = { 'build-info-1.0': buildInfoSchema, 'well-known-1.0': we
 /** JSON Schema (draft 2020-12) publié pour les scanners. */
 export function jsonSchemaOf(name: keyof typeof SCHEMAS): Record<string, unknown> {
   const s = z.toJSONSchema(SCHEMAS[name], { target: 'draft-2020-12' }) as Record<string, unknown>;
-  return { ...s, $id: `https://voltaplan.org/schemas/oss-provenance/${name}.schema.json`, title: `oss-provenance ${name}` };
+  return { ...s, $id: `https://ampliplan.org/schemas/oss-provenance/${name}.schema.json`, title: `oss-provenance ${name}` };
 }

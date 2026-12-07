@@ -21,11 +21,11 @@ describe('enregistrement GitHub', () => {
     try {
       const p = emptyProject();
       p.meta.title = 'Maison';
-      await githubSave('tok', { repo: 'me/dossiers', branch: 'main', folder: 'voltaplan' }, 'voltaplan/Maison.voltaplan', p);
+      await githubSave('tok', { repo: 'me/dossiers', branch: 'main', folder: 'voltaplan' }, 'voltaplan/Maison.ampliplan', p);
     } finally {
       globalThis.fetch = orig;
     }
-    expect(calls[0].url).toBe('https://api.github.com/repos/me/dossiers/contents/voltaplan/Maison.voltaplan?ref=main');
+    expect(calls[0].url).toBe('https://api.github.com/repos/me/dossiers/contents/voltaplan/Maison.ampliplan?ref=main');
     expect(calls[1].init?.method).toBe('PUT');
     const body = JSON.parse(String(calls[1].init?.body));
     expect(body.sha).toBe('abc123');
@@ -33,7 +33,7 @@ describe('enregistrement GitHub', () => {
     // Archive v2 : relue par la chaîne habituelle (signature PK)
     const bytes = Uint8Array.from(atob(body.content), (c) => c.charCodeAt(0));
     expect([...bytes.subarray(0, 2)]).toEqual([0x50, 0x4b]);
-    expect((await openProjectData(new Blob([bytes]), 'Maison.voltaplan')).project.meta.title).toBe('Maison');
+    expect((await openProjectData(new Blob([bytes]), 'Maison.ampliplan')).project.meta.title).toBe('Maison');
     expect((calls[1].init?.headers as Record<string, string>).Authorization).toBe('Bearer tok');
   });
 });

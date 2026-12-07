@@ -4,7 +4,7 @@
  * historique) avec une correction proposée (relevé non modifié, ADR-0010 décision 3), une protection de relevé sans
  * valeurs, réseau inconnu. Aucune donnée réelle.
  *
- *   vite-node tools/compat/fixture.ts <fichier.voltaplan> <ids.json>
+ *   vite-node tools/compat/fixture.ts <fichier.ampliplan> <ids.json>
  */
 import { writeFileSync } from 'node:fs';
 import { AssetStore, MemoryAssetBackend } from '../../src/format/assets';

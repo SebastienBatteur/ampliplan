@@ -159,7 +159,7 @@ describe('Correction d’un constat sur une partie relevée', () => {
   });
 });
 
-describe('Aller-retour .voltaplan : corrections proposées conservées', () => {
+describe('Aller-retour .ampliplan : corrections proposées conservées', () => {
   it('une correction proposée survit à l’enregistrement et à la relecture', async () => {
     const { AssetStore, MemoryAssetBackend } = await import('../src/format/assets');
     const { AssetSession } = await import('../src/format/session');
@@ -172,7 +172,7 @@ describe('Aller-retour .voltaplan : corrections proposées conservées', () => {
     const f = finding(p, 'R-SOCKET-EARTH', socket.id)!;
     const q = proposeCorrection(p, f, fixesFor(f, p)[0], NOW);
     const blob = (await serializeProject(q, undefined, session()))!;
-    const back = (await openProjectData(blob, 'releve.voltaplan', session(), { background: false })).project;
+    const back = (await openProjectData(blob, 'releve.ampliplan', session(), { background: false })).project;
     expect(back.evidence!.corrections).toEqual(q.evidence!.corrections);
     expect(node(back, socket.id)!.props.earth).toBe(false);
     expect(finding(back, 'R-SOCKET-EARTH', socket.id)).toBeDefined();

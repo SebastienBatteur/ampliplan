@@ -75,7 +75,7 @@ describe('plan : sélection multiple', () => {
     const { p, a, b } = sample();
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(p, 't.voltaplan');
+      useStore.getState().loadProject(p, 't.ampliplan');
       useStore.getState().setView('plan');
     });
     const svg = mount();
@@ -100,7 +100,7 @@ describe('plan : sélection multiple', () => {
     const { p, a, b } = sample();
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(p, 't.voltaplan');
+      useStore.getState().loadProject(p, 't.ampliplan');
     });
     const svg = mount();
     const bg = host!.querySelector('[data-bg]')!;
@@ -123,7 +123,7 @@ describe('plan : sélection multiple', () => {
     const { p, a, b } = sample();
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(p, 't.voltaplan');
+      useStore.getState().loadProject(p, 't.ampliplan');
     });
     const svg = mount();
     const dlg = document.createElement('div');
@@ -155,7 +155,7 @@ describe('plan : épaisseur de plusieurs murs', () => {
     p.plan.pages[0].walls.push({ a: { x: 0, y: 4000 }, b: { x: 8000, y: 4000 }, thickness: 195 });
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(p, 't.voltaplan');
+      useStore.getState().loadProject(p, 't.ampliplan');
     });
     const svg = mount();
     const bg = host!.querySelector('[data-bg]')!;
@@ -179,7 +179,7 @@ describe('plan : épaisseur de plusieurs murs', () => {
     page.walls.push({ a: { x: 0, y: 4000 }, b: { x: 8000, y: 4000 }, thickness: 100 }, { a: { x: 0, y: 6000 }, b: { x: 8000, y: 6000 }, thickness: 300 });
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(p, 't.voltaplan');
+      useStore.getState().loadProject(p, 't.ampliplan');
     });
     const svg = mount();
     const bg = host!.querySelector('[data-bg]')!;
@@ -232,7 +232,7 @@ describe('plan : détacher une extrémité de mur', () => {
   it('sans touche : le mur raccordé suit ; Alt + glisser : seul ce mur bouge', () => {
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(corner(), 't.voltaplan');
+      useStore.getState().loadProject(corner(), 't.ampliplan');
     });
     const svg = mount();
     click(host!.querySelector('[data-bg]')!, svg, { x: 4000, y: 0 });
@@ -247,7 +247,7 @@ describe('plan : détacher une extrémité de mur', () => {
   it('clic droit « Détacher cette extrémité » : le glissement suivant ne déplace que ce mur, une fois', () => {
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(corner(), 't.voltaplan');
+      useStore.getState().loadProject(corner(), 't.ampliplan');
     });
     const svg = mount();
     const bg = host!.querySelector('[data-bg]')!;

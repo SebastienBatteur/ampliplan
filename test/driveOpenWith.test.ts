@@ -1,6 +1,6 @@
 // @vitest-environment node
 /**
- * « Ouvrir avec Voltaplan » / « Nouveau → Voltaplan » depuis Google Drive : lecture du paramètre `state`
+ * « Ouvrir avec Ampliplan » / « Nouveau → Ampliplan » depuis Google Drive : lecture du paramètre `state`
  * (valide, invalide, malveillant), nettoyage de l'adresse, ouverture par la chaîne habituelle avec Drive SIMULÉ
  * (test/cloudFakes.ts) : version mémorisée, lecture seule, fichier v1, dossier de projet, création.
  */
@@ -77,16 +77,16 @@ describe('paramètre state de Drive', () => {
 
   it('adresse nettoyée (replaceState) : `state` retiré, autres paramètres gardés ; rien sans `state`', () => {
     const replace = vi.fn();
-    const href = `https://voltaplan.org/app/${q({ action: 'open', ids: [ID] })}&lang=nl#x`;
+    const href = `https://ampliplan.org/app/${q({ action: 'open', ids: [ID] })}&lang=nl#x`;
     const intent = takeDriveIntent({ href, search: new URL(href).search }, { replaceState: replace, state: null });
     expect(intent).toMatchObject({ action: 'open', ids: [ID] });
     expect(replace).toHaveBeenCalledWith(null, '', '/app/?lang=nl#x');
     // Paramètre invalide : retiré aussi, sans effet
     const replace2 = vi.fn();
-    expect(takeDriveIntent({ href: 'https://voltaplan.org/app/?state=%3Cscript%3E', search: '?state=%3Cscript%3E' }, { replaceState: replace2, state: null })).toBeNull();
+    expect(takeDriveIntent({ href: 'https://ampliplan.org/app/?state=%3Cscript%3E', search: '?state=%3Cscript%3E' }, { replaceState: replace2, state: null })).toBeNull();
     expect(replace2).toHaveBeenCalledWith(null, '', '/app/');
     const replace3 = vi.fn();
-    expect(takeDriveIntent({ href: 'https://voltaplan.org/app/?lang=fr', search: '?lang=fr' }, { replaceState: replace3, state: null })).toBeNull();
+    expect(takeDriveIntent({ href: 'https://ampliplan.org/app/?lang=fr', search: '?lang=fr' }, { replaceState: replace3, state: null })).toBeNull();
     expect(replace3).not.toHaveBeenCalled();
   });
 
@@ -96,8 +96,8 @@ describe('paramètre state de Drive', () => {
       return { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v), removeItem: (k: string) => void m.delete(k), m };
     };
     const noop = { replaceState: () => undefined, state: null };
-    const href = `https://voltaplan.org/app/${q({ action: 'create', folderId: ID, folderResourceKey: '' })}`;
-    const clean = { href: 'https://voltaplan.org/app/', search: '' };
+    const href = `https://ampliplan.org/app/${q({ action: 'create', folderId: ID, folderResourceKey: '' })}`;
+    const clean = { href: 'https://ampliplan.org/app/', search: '' };
 
     it('lue dans l’adresse, gardée ; retrouvée au rechargement (adresse sans state), jusqu’à la réponse', () => {
       const store = memory();
@@ -130,7 +130,7 @@ describe('paramètre state de Drive', () => {
 
     it('demande invalide dans l’adresse : rien n’est gardé', () => {
       const store = memory();
-      expect(takeDriveIntent({ href: 'https://voltaplan.org/app/?state=%3Cscript%3E', search: '?state=%3Cscript%3E' }, noop, store, 0)).toBeNull();
+      expect(takeDriveIntent({ href: 'https://ampliplan.org/app/?state=%3Cscript%3E', search: '?state=%3Cscript%3E' }, noop, store, 0)).toBeNull();
       expect(store.m.size).toBe(0);
     });
 
@@ -160,7 +160,7 @@ describe('ouverture depuis Drive (service simulé)', () => {
     p.meta.title = 'Maison';
     const bytes = new Uint8Array(await (await serializeProject(p))!.arrayBuffer());
     const parent = fake.addFile('Chantiers', '', ['root'], 'application/vnd.google-apps.folder');
-    const f = fake.addFile('Maison.voltaplan', bytes, [parent.id], 'application/vnd.voltaplan+zip');
+    const f = fake.addFile('Maison.ampliplan', bytes, [parent.id], 'application/vnd.ampliplan+zip');
     const hints: (string | undefined)[] = [];
     const intent: DriveIntent = { action: 'open', ids: [f.id, 'F99999999999'], userId: '42', resourceKeys: new Map([[f.id, 'rk1']]) };
     const r = await runDriveIntent(intent, deps(fake, hints));
@@ -171,7 +171,7 @@ describe('ouverture depuis Drive (service simulé)', () => {
     expect(r.loc).toEqual({
       kind: 'cloud',
       provider: 'gdrive',
-      file: { id: f.id, name: 'Maison.voltaplan', size: bytes.length, rev: `${f.version}|${f.revisions[0].id}`, parentId: parent.id, resourceKeys: `${f.id}/rk1` },
+      file: { id: f.id, name: 'Maison.ampliplan', size: bytes.length, rev: `${f.version}|${f.revisions[0].id}`, parentId: parent.id, resourceKeys: `${f.id}/rk1` },
     });
     expect(r.notes).toContainEqual({ key: 'driveOpen.others', params: { n: 1 } });
     // Clé de ressource transmise ; identifiant encodé dans le chemin ; jamais d'autre hôte
@@ -183,7 +183,7 @@ describe('ouverture depuis Drive (service simulé)', () => {
     const fake = new FakeDrive();
     const parent = fake.addFile('Chantiers', '', ['root'], 'application/vnd.google-apps.folder');
     const v1 = { ...emptyProject(), version: 1 };
-    const f = fake.addFile('Ancien.voltaplan', JSON.stringify(v1), [parent.id], 'application/json');
+    const f = fake.addFile('Ancien.ampliplan', JSON.stringify(v1), [parent.id], 'application/json');
     const r = await runDriveIntent({ action: 'open', ids: [f.id], resourceKeys: new Map() }, deps(fake));
     expect(r).toMatchObject({ kind: 'opened', loc: { kind: 'cloud', provider: 'gdrive', file: { id: '', name: '', parentId: parent.id } }, notes: expect.arrayContaining([{ key: 'driveOpen.converted' }]) });
   });
@@ -191,7 +191,7 @@ describe('ouverture depuis Drive (service simulé)', () => {
   it('lecture seule : nouveau fichier dans « Mon Drive », jamais par-dessus l’original', async () => {
     const fake = new FakeDrive();
     const bytes = new Uint8Array(await (await serializeProject(emptyProject()))!.arrayBuffer());
-    const f = fake.addFile('Partagé.voltaplan', bytes, ['root'], 'application/vnd.voltaplan+zip');
+    const f = fake.addFile('Partagé.ampliplan', bytes, ['root'], 'application/vnd.ampliplan+zip');
     const handle = fake.handle;
     fake.handle = async (url, init) => {
       const r = await handle(url, init);
@@ -203,7 +203,7 @@ describe('ouverture depuis Drive (service simulé)', () => {
     expect(r).toMatchObject({ kind: 'opened', loc: { file: { id: '', parentId: undefined } }, notes: [{ key: 'driveOpen.readOnly' }] });
   });
 
-  it('project.json d’un dossier de projet Voltaplan : ouvert comme dossier (documents à la demande)', async () => {
+  it('project.json d’un dossier de projet Ampliplan : ouvert comme dossier (documents à la demande)', async () => {
     assetSession.resetForTests();
     const fake = new FakeDrive();
     const folder = await createDriveProjectFolder('tok', 'Maison', undefined, fake.fetch);

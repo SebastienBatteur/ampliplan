@@ -54,7 +54,7 @@ export function historicFingerprints(root: string, ref: string, bg: { bg: Backgr
     .filter((p) => /\.tsx?$/.test(p));
   const sources: FileEntry[] = paths.map((p) => ({ path: p, content: git(root, 'show', `${commit}:${p}`) }));
   let version = '0.0.0';
-  let name = 'Voltaplan';
+  let name = 'Ampliplan';
   try {
     const pj = JSON.parse(git(root, 'show', `${commit}:package.json`)) as { version: string };
     version = pj.version;

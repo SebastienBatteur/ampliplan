@@ -3,14 +3,14 @@ import { useStore } from '../store';
 import { BUILD, sourceUrl } from '../buildInfo';
 
 /** Pages légales publiées sur le site (FR à la racine, autres langues sous /en/ et /nl/). */
-const SITE = 'https://voltaplan.org/';
+const SITE = 'https://ampliplan.org/';
 const PREFIX: Record<Lang, string> = { fr: '', nl: 'nl/', en: 'en/', de: 'de/' };
 
 addMessages({
-  fr: { 'legal.privacy': 'Confidentialité', 'legal.terms': 'Conditions d’utilisation', 'legal.source': 'Code source', 'legal.sponsor': 'Soutenir', 'legal.sponsorHelp': 'Soutenir Voltaplan sur GitHub Sponsors (facultatif, ne débloque rien)' },
-  nl: { 'legal.privacy': 'Privacy', 'legal.terms': 'Gebruiksvoorwaarden', 'legal.source': 'Broncode', 'legal.sponsor': 'Steunen', 'legal.sponsorHelp': 'Voltaplan steunen via GitHub Sponsors (vrijblijvend, ontgrendelt niets)' },
-  en: { 'legal.privacy': 'Privacy', 'legal.terms': 'Terms of use', 'legal.source': 'Source code', 'legal.sponsor': 'Sponsor', 'legal.sponsorHelp': 'Sponsor Voltaplan on GitHub Sponsors (optional, unlocks nothing)' },
-  de: { 'legal.privacy': 'Datenschutz', 'legal.terms': 'Nutzungsbedingungen', 'legal.source': 'Quellcode', 'legal.sponsor': 'Unterstützen', 'legal.sponsorHelp': 'Voltaplan über GitHub Sponsors unterstützen (freiwillig, schaltet nichts frei)' },
+  fr: { 'legal.privacy': 'Confidentialité', 'legal.terms': 'Conditions d’utilisation', 'legal.source': 'Code source', 'legal.sponsor': 'Soutenir', 'legal.sponsorHelp': 'Soutenir Ampliplan sur GitHub Sponsors (facultatif, ne débloque rien)' },
+  nl: { 'legal.privacy': 'Privacy', 'legal.terms': 'Gebruiksvoorwaarden', 'legal.source': 'Broncode', 'legal.sponsor': 'Steunen', 'legal.sponsorHelp': 'Ampliplan steunen via GitHub Sponsors (vrijblijvend, ontgrendelt niets)' },
+  en: { 'legal.privacy': 'Privacy', 'legal.terms': 'Terms of use', 'legal.source': 'Source code', 'legal.sponsor': 'Sponsor', 'legal.sponsorHelp': 'Sponsor Ampliplan on GitHub Sponsors (optional, unlocks nothing)' },
+  de: { 'legal.privacy': 'Datenschutz', 'legal.terms': 'Nutzungsbedingungen', 'legal.source': 'Quellcode', 'legal.sponsor': 'Unterstützen', 'legal.sponsorHelp': 'Ampliplan über GitHub Sponsors unterstützen (freiwillig, schaltet nichts frei)' },
 });
 
 export function legalUrls(lang: Lang) {

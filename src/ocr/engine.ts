@@ -1,6 +1,6 @@
 /**
  * Moteur OCR local (Tesseract en WebAssembly, tesseract.js), entièrement dans le navigateur ou l'application :
- * fichiers servis par Voltaplan (`ocr/<version>/`, voir tools/ocr/plugin.ts), aucune image envoyée, aucun service
+ * fichiers servis par Ampliplan (`ocr/<version>/`, voir tools/ocr/plugin.ts), aucune image envoyée, aucun service
  * tiers, fonctionne hors ligne après une première lecture. Chargé seulement quand on lance une lecture.
  */
 import type { OcrWord } from './parse';

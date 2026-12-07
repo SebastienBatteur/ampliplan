@@ -1,5 +1,5 @@
 /**
- * Fichiers du moteur OCR local (Tesseract compilé en WebAssembly), servis par Voltaplan lui-même : aucun
+ * Fichiers du moteur OCR local (Tesseract compilé en WebAssembly), servis par Ampliplan lui-même : aucun
  * téléchargement depuis un service tiers, fonctionne hors ligne, aucune image ne quitte l'appareil.
  *
  * Publiés sous `ocr/<version de tesseract.js>/` (le nom change à chaque version : pas de mélange de fichiers) :

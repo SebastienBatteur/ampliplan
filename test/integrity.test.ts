@@ -94,8 +94,15 @@ describe('lecture et migration des fichiers', () => {
   it('ancien format OpenRGIE : ouvert et converti, signalé', () => {
     const { p } = referenced();
     const r = migrateProject({ ...JSON.parse(JSON.stringify(p)), format: 'openrgie', loose: undefined });
-    expect(r.project.format).toBe('voltaplan');
+    expect(r.project.format).toBe('ampliplan');
     expect(r.project.loose).toEqual([]);
+    expect(r.warnings.map((w) => w.key)).toContain('file.legacyFormat');
+  });
+
+  it('ancien nom Voltaplan : ouvert, converti au format Ampliplan, signalé', () => {
+    const { p } = referenced();
+    const r = migrateProject({ ...JSON.parse(JSON.stringify(p)), format: 'voltaplan' });
+    expect(r.project.format).toBe('ampliplan');
     expect(r.warnings.map((w) => w.key)).toContain('file.legacyFormat');
   });
 

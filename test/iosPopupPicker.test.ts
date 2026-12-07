@@ -2,7 +2,7 @@
  * Écarts S1 et S2 de la séance réelle du 2026-11-25 (docs/tests-cloud-reels.md), sur iPhone :
  * - S1 : la fenêtre de connexion Dropbox / OneDrive doit s'ouvrir AVANT le calcul PKCE asynchrone (sinon Safari la
  *   bloque) ;
- * - S2 : le sélecteur de fichiers ne doit pas filtrer par une extension inconnue d'iOS (.voltaplan grisé).
+ * - S2 : le sélecteur de fichiers ne doit pas filtrer par une extension inconnue d'iOS (.ampliplan grisé).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cloudConnect, setClientId } from '../src/io/cloud';
@@ -21,8 +21,8 @@ describe('S2 : filtre du sélecteur de fichiers', () => {
   });
 
   it('sur iPhone ou iPad, aucun filtre dès qu’une extension est inconnue d’iOS', () => {
-    expect(pickerAccept('.voltaplan,.openrgie,.json,.trik', true)).toBe('');
-    expect(pickerAccept('.voltaplan,application/vnd.voltaplan+zip', true)).toBe('');
+    expect(pickerAccept('.ampliplan,.openrgie,.json,.trik', true)).toBe('');
+    expect(pickerAccept('.ampliplan,application/vnd.ampliplan+zip', true)).toBe('');
     expect(pickerAccept('.trik', true)).toBe('');
   });
 
@@ -32,7 +32,7 @@ describe('S2 : filtre du sélecteur de fichiers', () => {
   });
 
   it('ailleurs, le filtre est inchangé', () => {
-    expect(pickerAccept('.voltaplan,.openrgie,.json,.trik', false)).toBe('.voltaplan,.openrgie,.json,.trik');
+    expect(pickerAccept('.ampliplan,.openrgie,.json,.trik', false)).toBe('.ampliplan,.openrgie,.json,.trik');
   });
 });
 

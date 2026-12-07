@@ -1,5 +1,5 @@
 /**
- * Contenu du QR code de l'étiquette du coffret, sans serveur Voltaplan :
+ * Contenu du QR code de l'étiquette du coffret, sans serveur Ampliplan :
  *  - le lien vers le dossier PDF partagé par l'installateur depuis son propre cloud, s'il est renseigné (https) ;
  *  - sinon un court texte lisible hors ligne par n'importe quel lecteur de QR code : dossier, adresse, installateur,
  *    téléphone.

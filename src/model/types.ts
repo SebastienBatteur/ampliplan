@@ -1,5 +1,5 @@
 /**
- * Modèle de données Voltaplan.
+ * Modèle de données Ampliplan.
  *
  * L'installation est un arbre de nœuds (comme Trikker / Eendraadschema) :
  *   origine → compteur → différentiel → tableau → disjoncteurs → câbles → points (prises, lampes…)

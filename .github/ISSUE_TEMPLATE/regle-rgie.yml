@@ -42,7 +42,7 @@ body:
     id: cas
     attributes:
       label: Cas concret
-      description: Installation neuve ou existante, local, appareil, calibre, section… et ce que Voltaplan affiche.
+      description: Installation neuve ou existante, local, appareil, calibre, section… et ce qu'Ampliplan affiche.
     validations:
       required: true
   - type: textarea

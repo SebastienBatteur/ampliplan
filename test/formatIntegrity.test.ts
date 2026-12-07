@@ -72,7 +72,7 @@ describe('interruption pendant l’enregistrement', () => {
     // Le fichier d'origine n'est remplacé qu'à la fermeture (close) du fichier temporaire de createWritable()
     let sink: ReturnType<typeof sinkStream> | null = null;
     const handle = {
-      name: 'Maison.voltaplan',
+      name: 'Maison.ampliplan',
       getFile: async () => ({ lastModified: 1, size: 8 }),
       createWritable: async () => {
         sink = sinkStream({ failAfter: 6000, error: quota });
@@ -82,7 +82,7 @@ describe('interruption pendant l’enregistrement', () => {
     vi.stubGlobal('window', { showSaveFilePicker: async () => handle });
     const { saveProject, resetHandle } = await import('../src/io/files');
     resetHandle();
-    const e = await saveProject(project, 'Maison.voltaplan', true).catch((x) => x);
+    const e = await saveProject(project, 'Maison.ampliplan', true).catch((x) => x);
     // Disque plein pendant write() : erreur typée, message propre au disque (pas « navigateur plein »)
     expect(e).toBeInstanceOf(StorageFullError);
     expect((e as StorageFullError).where).toBe('device');
@@ -102,10 +102,10 @@ describe('interruption pendant l’enregistrement', () => {
     // 1er document lu normalement, 2e disparu (stockage effacé, fichier source déplacé…)
     const spy = vi.spyOn(store, 'get').mockImplementation(async (sha) => (++calls >= 2 ? undefined : real(sha)));
     const sink = sinkStream();
-    vi.stubGlobal('window', { showSaveFilePicker: async () => ({ name: 'y.voltaplan', createWritable: async () => sink.stream }) });
+    vi.stubGlobal('window', { showSaveFilePicker: async () => ({ name: 'y.ampliplan', createWritable: async () => sink.stream }) });
     const { saveProject, resetHandle } = await import('../src/io/files');
     resetHandle();
-    const e = await saveProject(project, 'y.voltaplan', true).catch((x) => x);
+    const e = await saveProject(project, 'y.ampliplan', true).catch((x) => x);
     spy.mockRestore();
     expect(e).toMatchObject({ name: 'AssetUnavailableError' });
     expect(errorText(e, t)).not.toBe(String(e));
@@ -115,10 +115,10 @@ describe('interruption pendant l’enregistrement', () => {
   it('fichier de l’appareil : autre erreur (support retiré) → remontée telle quelle, rien n’est publié', async () => {
     const project = await projectWithPhotos([4]);
     const sink = sinkStream({ failAfter: 100 });
-    vi.stubGlobal('window', { showSaveFilePicker: async () => ({ name: 'x.voltaplan', createWritable: async () => sink.stream }) });
+    vi.stubGlobal('window', { showSaveFilePicker: async () => ({ name: 'x.ampliplan', createWritable: async () => sink.stream }) });
     const { saveProject, resetHandle } = await import('../src/io/files');
     resetHandle();
-    await expect(saveProject(project, 'x.voltaplan', true)).rejects.toThrow(/écriture impossible/);
+    await expect(saveProject(project, 'x.ampliplan', true)).rejects.toThrow(/écriture impossible/);
     expect(sink.state.closed).toBe(false);
   });
 
@@ -327,10 +327,10 @@ describe('stockage plein (appareil, navigateur)', () => {
       now: () => new Date(2026, 10, 24),
     };
     const p = emptyProject();
-    const cloud = { kind: 'cloud' as const, provider: 'onedrive' as const, file: { id: 'F', name: 'M.voltaplan', rev: 'e1' } };
+    const cloud = { kind: 'cloud' as const, provider: 'onedrive' as const, file: { id: 'F', name: 'M.ampliplan', rev: 'e1' } };
     await expect(saveAt(cloud, p, '', deps)).rejects.toBeInstanceOf(StorageFullError);
-    await expect(saveAt({ kind: 'github', repo: 'me/d', branch: 'main', path: 'v/M.voltaplan', sha: 's' }, p, '', deps)).rejects.toBeInstanceOf(FileTooLargeError);
-    await expect(saveAt({ kind: 'device' }, p, 'M.voltaplan', deps)).rejects.toBeInstanceOf(StorageFullError);
+    await expect(saveAt({ kind: 'github', repo: 'me/d', branch: 'main', path: 'v/M.ampliplan', sha: 's' }, p, '', deps)).rejects.toBeInstanceOf(FileTooLargeError);
+    await expect(saveAt({ kind: 'device' }, p, 'M.ampliplan', deps)).rejects.toBeInstanceOf(StorageFullError);
     expect(versions).toEqual(['pending', 'pending', 'pending']);
     expect(pending).toEqual([]);
     expect(errorText(new StorageFullError('OneDrive'), t)).toMatch(/Espace OneDrive plein.*gardée dans ce navigateur/);
@@ -348,7 +348,7 @@ describe('espace du service épuisé (réponses simulées) [à vérifier avec de
     });
     return calls;
   }
-  const file: CloudFile = { id: 'ID1', name: 'M.voltaplan', rev: 'r1' };
+  const file: CloudFile = { id: 'ID1', name: 'M.ampliplan', rev: 'r1' };
 
   it('reconnaissance : 507, quotaLimitReached, insufficient_space, storageQuotaExceeded ; pas les autres', () => {
     expect(cloudQuotaReached(507, '')).toBe(true);
@@ -361,21 +361,21 @@ describe('espace du service épuisé (réponses simulées) [à vérifier avec de
 
   it('OneDrive : 507 quotaLimitReached → StorageFullError', async () => {
     mockFetch(() => json({ error: { code: 'quotaLimitReached', message: 'Insufficient Space Available' } }, 507));
-    const e = await PROVIDERS.onedrive.save('tok', 'M.voltaplan', new Blob(['x']), 'update', { ...file, rev: '"e1"' }).catch((x) => x);
+    const e = await PROVIDERS.onedrive.save('tok', 'M.ampliplan', new Blob(['x']), 'update', { ...file, rev: '"e1"' }).catch((x) => x);
     expect(e).toBeInstanceOf(StorageFullError);
     expect(e.where).toBe('OneDrive');
   });
 
   it('Dropbox : 409 path/insufficient_space → StorageFullError (un 409 conflict reste un conflit)', async () => {
     mockFetch(() => json({ error_summary: 'path/insufficient_space/...', error: { '.tag': 'path', reason: { '.tag': 'insufficient_space' } } }, 409));
-    const e = await PROVIDERS.dropbox.save('tok', 'M.voltaplan', new Blob(['x']), 'update', file).catch((x) => x);
+    const e = await PROVIDERS.dropbox.save('tok', 'M.ampliplan', new Blob(['x']), 'update', file).catch((x) => x);
     expect(e).toBeInstanceOf(StorageFullError);
     expect(e.where).toBe('Dropbox');
   });
 
   it('Google Drive : 403 storageQuotaExceeded à la création → StorageFullError', async () => {
     mockFetch(() => json({ error: { code: 403, errors: [{ domain: 'usageLimits', reason: 'storageQuotaExceeded' }], message: 'The user’s Drive storage quota has been exceeded.' } }, 403));
-    const e = await PROVIDERS.gdrive.save('tok', 'M.voltaplan', new Blob(['x']), 'create').catch((x) => x);
+    const e = await PROVIDERS.gdrive.save('tok', 'M.ampliplan', new Blob(['x']), 'create').catch((x) => x);
     expect(e).toBeInstanceOf(StorageFullError);
     expect(e.where).toBe('Google Drive');
   });
@@ -384,11 +384,11 @@ describe('espace du service épuisé (réponses simulées) [à vérifier avec de
     const project = await projectWithPhotos([30]);
     const s = { repo: 'me/d', branch: 'main', folder: 'v' };
     mockFetch(() => json({ message: 'File is too large (max 100 MB)' }, 422));
-    await expect(githubSave('tok', s, 'v/M.voltaplan', project, 'update', 'sha1')).rejects.toBeInstanceOf(FileTooLargeError);
+    await expect(githubSave('tok', s, 'v/M.ampliplan', project, 'update', 'sha1')).rejects.toBeInstanceOf(FileTooLargeError);
     mockFetch(() => new Response('', { status: 413 }));
-    await expect(githubSave('tok', s, 'v/M.voltaplan', project, 'update', 'sha1')).rejects.toBeInstanceOf(FileTooLargeError);
+    await expect(githubSave('tok', s, 'v/M.ampliplan', project, 'update', 'sha1')).rejects.toBeInstanceOf(FileTooLargeError);
     mockFetch(() => json({ message: 'Invalid request. "sha" wasn’t supplied.' }, 422));
-    await expect(githubSave('tok', s, 'v/M.voltaplan', project, 'create')).rejects.toMatchObject({ name: 'ConflictError' });
+    await expect(githubSave('tok', s, 'v/M.ampliplan', project, 'create')).rejects.toMatchObject({ name: 'ConflictError' });
   });
 
   it('dossier OneDrive : espace épuisé au 2e document → rien de publié ; place libérée → reprise sans renvoi', async () => {

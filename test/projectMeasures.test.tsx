@@ -32,7 +32,7 @@ function project(): { p: Project; circuitId: string } {
 function mount(p: Project) {
   act(() => {
     useStore.getState().setLang('fr');
-    useStore.getState().loadProject(p, 'essai.voltaplan');
+    useStore.getState().loadProject(p, 'essai.ampliplan');
   });
   host = document.createElement('div');
   document.body.append(host);

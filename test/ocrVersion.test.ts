@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 import { OCR_VERSION } from '../src/ocr/engine';
 import { ocrFiles } from '../tools/ocr/plugin';
 
-describe('moteur OCR livré avec Voltaplan', () => {
+describe('moteur OCR livré avec Ampliplan', () => {
   it('version du dossier publié = version de tesseract.js installée', () => {
     expect(JSON.parse(readFileSync('node_modules/tesseract.js/package.json', 'utf8')).version).toBe(OCR_VERSION);
   });

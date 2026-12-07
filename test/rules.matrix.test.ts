@@ -2,7 +2,7 @@
  * Matrice réglementaire (interprétation du RGIE) : cas conformes, non conformes, limites, installations existantes,
  * parties anciennes, dérogations, données manquantes, réseaux 230 V / 3 × 230 V / 3N × 400 V.
  *
- * Ces tests décrivent l'interprétation retenue par Voltaplan (src/rules/be/catalog.ts, toutes les règles
+ * Ces tests décrivent l'interprétation retenue par Ampliplan (src/rules/be/catalog.ts, toutes les règles
  * `needsReview`). Les tests techniques du moteur (contexte, classement) sont dans test/rulesEngine.test.ts.
  *
  * États de connaissance (ADR-0007, « inconnu ≠ absent ») : présent / absent / inconnu / déduit / contradictoire /

@@ -1,5 +1,5 @@
 /**
- * Dossier de projet Dropbox (F8), dans le dossier de l'application (« Applications/Voltaplan/<projet>/ »), avec
+ * Dossier de projet Dropbox (F8), dans le dossier de l'application (« Applications/Ampliplan/<projet>/ »), avec
  * les autorisations déjà demandées (files.metadata.read, files.content.read, files.content.write).
  *
  *  - documents : envoi en mode `add` sans renommage automatique (jamais de remplacement ; conflit = déjà présent) ;

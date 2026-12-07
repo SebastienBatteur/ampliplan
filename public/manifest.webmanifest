@@ -1,6 +1,6 @@
 {
-  "name": "Voltaplan",
-  "short_name": "Voltaplan",
+  "name": "Ampliplan",
+  "short_name": "Ampliplan",
   "description": "Schémas unifilaires, plans de position et tableaux électriques, avec contrôle du RGIE.",
   "start_url": "./",
   "scope": "./",
@@ -14,6 +14,6 @@
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
   ],
   "file_handlers": [
-    { "action": "./", "accept": { "application/vnd.voltaplan+zip": [".voltaplan"], "application/json": [".voltaplan", ".openrgie"] } }
+    { "action": "./", "accept": { "application/vnd.ampliplan+zip": [".ampliplan"], "application/vnd.voltaplan+zip": [".voltaplan"], "application/json": [".ampliplan", ".voltaplan", ".openrgie"] } }
   ]
 }

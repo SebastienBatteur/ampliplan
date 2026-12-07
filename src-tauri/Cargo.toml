@@ -1,12 +1,12 @@
 [package]
-name = "voltaplan"
+name = "ampliplan"
 version = "0.1.0"
-description = "Voltaplan : schémas unifilaires et plans de position électriques"
+description = "Ampliplan : schémas unifilaires et plans de position électriques"
 edition = "2021"
 license = "AGPL-3.0-only"
 
 [lib]
-name = "voltaplan_lib"
+name = "ampliplan_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]

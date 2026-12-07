@@ -1,7 +1,7 @@
 /**
- * Dossier de projet Google Drive (F8), portée `drive.file` : Voltaplan crée le dossier de projet (marqué
- * `appProperties.voltaplan = project`), son sous-dossier `assets` et ses fichiers ; il les voit donc toujours. Un
- * dossier qu'il n'a pas créé n'est visible que si l'utilisateur l'a ouvert avec Voltaplan [à vérifier].
+ * Dossier de projet Google Drive (F8), portée `drive.file` : Ampliplan crée le dossier de projet (marqué
+ * `appProperties.ampliplan = project`), son sous-dossier `assets` et ses fichiers ; il les voit donc toujours. Un
+ * dossier qu'il n'a pas créé n'est visible que si l'utilisateur l'a ouvert avec Ampliplan [à vérifier].
  *
  *  - documents (`assets/<sha256>.<ext>`) : recherchés par nom (et taille) avant tout envoi, créés une seule fois,
  *    jamais remplacés ; envoi « multipart » jusqu'à 5 Mo, « resumable » au-delà, avec reprise après coupure ;
@@ -18,7 +18,7 @@ import { DRIVE_FOLDER_MIME, driveCreate, driveCreateFolder, driveFind, driveGet,
 import type { FolderBackend, FolderEntry } from '../format/storageBackend';
 import { FOLDER_MODEL } from '../format/folder';
 
-/** Marque des dossiers créés par Voltaplan (recherche des dossiers de projet). */
+/** Marque des dossiers créés par Ampliplan (recherche des dossiers de projet). */
 export const DRIVE_APP_PROP = 'voltaplan';
 
 export class DriveFolderBackend implements FolderBackend {
@@ -138,7 +138,7 @@ export class DriveFolderBackend implements FolderBackend {
   }
 }
 
-/** Dossiers de projet créés par Voltaplan (marqués), du plus récent au plus ancien. */
+/** Dossiers de projet créés par Ampliplan (marqués), du plus récent au plus ancien. */
 export async function listDriveFolders(token: string, fetchFn?: Fetch): Promise<{ id: string; name: string; modified?: string }[]> {
   const items = await driveFind(
     { token, fetch: fetchFn },

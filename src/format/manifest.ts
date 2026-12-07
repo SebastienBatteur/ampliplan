@@ -1,28 +1,30 @@
 /**
- * Format de projet v2 : contenu logique commun à l'archive `.voltaplan` (ZIP) et au dossier de projet (cloud ou
+ * Format de projet v2 : contenu logique commun à l'archive `.ampliplan` (ZIP) et au dossier de projet (cloud ou
  * répertoire local). Spécification : docs/strategie/SPEC-FORMAT-V2.md ; décision : docs/adr/0004 et 0006.
  *
- *   mimetype                      « application/vnd.voltaplan+zip » (archive seulement, premier, non compressé)
+ *   mimetype                      « application/vnd.ampliplan+zip » (archive seulement, premier, non compressé)
  *   manifest.json                 format, versions, liste des fichiers (taille, SHA-256, rôle)
  *   project.json                  modèle électrique (images : références « asset:<sha256> »)
  *   sources.json                  dossier de preuves de l'assistant (facultatif)
- *   README.txt                    explication en clair (FR, NL, EN) pour une récupération sans Voltaplan
+ *   README.txt                    explication en clair (FR, NL, EN) pour une récupération sans Ampliplan
  *   assets/<sha256>.<ext>         documents originaux, immuables, nommés par leur empreinte
  *   derived/<sha256>-<rôle>.<ext> images d'affichage régénérables (jamais la seule copie d'un document)
  *
  * Tout autre chemin est ignoré (liste blanche) et signalé.
  */
 import { z } from 'zod';
-import { APP_NAME, FILE_FORMAT } from '../brand';
+import { APP_NAME, ARCHIVE_MIMETYPE, FILE_FORMAT, LEGACY_ARCHIVE_MIMETYPES, LEGACY_FORMATS } from '../brand';
 import { isSha256Hex } from './sha256';
 
-export const MIMETYPE = 'application/vnd.voltaplan+zip';
+export const MIMETYPE = ARCHIVE_MIMETYPE;
 /** Version du conteneur (archive ou dossier). */
 export const FORMAT_VERSION = 2;
-/** Version minimale de Voltaplan capable de lire ce que nous écrivons (ajouts facultatifs : inchangée). */
+/** Version minimale d’Ampliplan capable de lire ce que nous écrivons (ajouts facultatifs : inchangée). */
 export const MIN_READER_VERSION = 2;
 
 export const PATH_MIMETYPE = 'mimetype';
+/** Type MIME d'une archive Ampliplan, ou de l'ancien nom (Voltaplan). */
+export const isArchiveMimetype = (t: string) => t === MIMETYPE || LEGACY_ARCHIVE_MIMETYPES.includes(t);
 export const PATH_MANIFEST = 'manifest.json';
 export const PATH_PROJECT = 'project.json';
 export const PATH_SOURCES = 'sources.json';
@@ -188,7 +190,7 @@ const manifestSchema = z.looseObject({
 
 export class ManifestError extends Error {
   constructor(
-    readonly code: 'invalid' | 'notVoltaplan' | 'newerVersion',
+    readonly code: 'invalid' | 'notAmpliplan' | 'newerVersion',
     readonly detail = '',
   ) {
     super(`manifest.json : ${code}${detail ? ' (' + detail + ')' : ''}`);
@@ -210,7 +212,7 @@ export function parseManifest(text: string): Manifest {
     throw new ManifestError('invalid', `${i.path.join('.')} : ${i.message}`);
   }
   const m = r.data as unknown as Manifest;
-  if (m.format !== FILE_FORMAT) throw new ManifestError('notVoltaplan', m.format);
+  if (m.format !== FILE_FORMAT && !LEGACY_FORMATS.includes(m.format)) throw new ManifestError('notAmpliplan', m.format);
   if (m.minReaderVersion > FORMAT_VERSION) throw new ManifestError('newerVersion', String(m.formatVersion));
   return m;
 }
@@ -227,40 +229,40 @@ export function buildManifest(files: ManifestFile[], appVersion: string, created
   };
 }
 
-/** README.txt d'un DOSSIER de projet (pas une archive) : récupération sans Voltaplan (FR, NL, EN). */
+/** README.txt d'un DOSSIER de projet (pas une archive) : récupération sans Ampliplan (FR, NL, EN). */
 export function folderReadmeText(title: string): string {
   const t = title.replace(/[\r\n]+/g, ' ').slice(0, 200);
   return [
     `${APP_NAME} — ${t || 'projet'}`,
     '',
-    '[FR] Ce dossier est un projet Voltaplan. Vos données restent lisibles sans Voltaplan :',
+    '[FR] Ce dossier est un projet Ampliplan. Vos données restent lisibles sans Ampliplan :',
     '  - project.json : le projet (installation, plan, tableaux), en JSON lisible ;',
     '  - assets/ : les documents originaux (photos, PDF), nommés par leur empreinte SHA-256 ;',
     '  - « project (conflit …).json » : une autre version enregistrée en même temps ailleurs (rien n’est écrasé).',
     'Ne renommez ni ne déplacez les fichiers de assets/ : project.json les désigne par leur nom.',
     '',
-    '[NL] Deze map is een Voltaplan-project. Uw gegevens blijven leesbaar zonder Voltaplan: project.json (het',
+    '[NL] Deze map is een Ampliplan-project. Uw gegevens blijven leesbaar zonder Ampliplan: project.json (het',
     'project, leesbare JSON), assets/ (originele foto’s en PDF’s, genoemd naar hun SHA-256), « project (conflit …).json »',
     '(een andere versie die tegelijk elders werd opgeslagen; niets wordt overschreven). Hernoem of verplaats de',
     'bestanden in assets/ niet: project.json verwijst ernaar met hun naam.',
     '',
-    '[EN] This folder is a Voltaplan project. Your data stays readable without Voltaplan: project.json (the project,',
+    '[EN] This folder is a Ampliplan project. Your data stays readable without Ampliplan: project.json (the project,',
     'readable JSON), assets/ (original photos and PDFs, named by SHA-256), "project (conflit …).json" (another version',
     'saved elsewhere at the same time; nothing is overwritten). Do not rename or move the files in assets/:',
     'project.json refers to them by name.',
     '',
-    'Format : voltaplan v2, dossier (documentation : docs/file-format.md du dépôt Voltaplan).',
+    'Format : ampliplan v2, dossier (documentation : docs/file-format.md du dépôt Ampliplan).',
     '',
   ].join('\r\n');
 }
 
-/** README.txt : récupération des données sans Voltaplan (FR, NL, EN). */
+/** README.txt : récupération des données sans Ampliplan (FR, NL, EN). */
 export function readmeText(title: string): string {
   const t = title.replace(/[\r\n]+/g, ' ').slice(0, 200);
   return [
     `${APP_NAME} — ${t || 'projet'}`,
     '',
-    '[FR] Ce fichier est une archive ZIP ordinaire. Pour récupérer vos données sans Voltaplan, renommez-le en',
+    '[FR] Ce fichier est une archive ZIP ordinaire. Pour récupérer vos données sans Ampliplan, renommez-le en',
     '.zip (ou ouvrez-le avec un outil ZIP) :',
     '  - project.json : le projet (installation, plan, tableaux), en JSON lisible ;',
     '  - sources.json : les documents sources et leur nom d’origine ;',
@@ -268,17 +270,17 @@ export function readmeText(title: string): string {
     '  - derived/ : des images réduites pour l’affichage, régénérables ;',
     '  - manifest.json : la liste des fichiers avec leur taille et leur empreinte (vérification d’intégrité).',
     '',
-    '[NL] Dit bestand is een gewoon ZIP-archief. Om uw gegevens zonder Voltaplan terug te halen, hernoem het naar',
+    '[NL] Dit bestand is een gewoon ZIP-archief. Om uw gegevens zonder Ampliplan terug te halen, hernoem het naar',
     '.zip (of open het met een ZIP-programma): project.json (het project), sources.json (bronnen en hun',
     'oorspronkelijke naam), assets/ (originele foto’s en PDF’s, genoemd naar hun SHA-256), derived/ (verkleinde',
     'afbeeldingen, opnieuw aan te maken), manifest.json (lijst van bestanden met grootte en vingerafdruk).',
     '',
-    '[EN] This file is a regular ZIP archive. To recover your data without Voltaplan, rename it to .zip (or open',
+    '[EN] This file is a regular ZIP archive. To recover your data without Ampliplan, rename it to .zip (or open',
     'it with any ZIP tool): project.json (the project), sources.json (source documents and their original',
     'names), assets/ (original photos and PDFs, named by SHA-256), derived/ (reduced display images, can be',
     'regenerated), manifest.json (file list with sizes and checksums).',
     '',
-    'Format : voltaplan v2 (documentation : docs/file-format.md du dépôt Voltaplan).',
+    'Format : ampliplan v2 (documentation : docs/file-format.md du dépôt Ampliplan).',
     '',
   ].join('\r\n');
 }

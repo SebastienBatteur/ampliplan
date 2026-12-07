@@ -1,6 +1,6 @@
 /**
  * Dossier de projet OneDrive (F8), via Microsoft Graph, dans le dossier de l'application
- * (« Applications/Voltaplan/<projet>/ », autorisation Files.ReadWrite.AppFolder déjà demandée par cloud.ts).
+ * (« Applications/Ampliplan/<projet>/ », autorisation Files.ReadWrite.AppFolder déjà demandée par cloud.ts).
  *
  *  - documents : créés avec `conflictBehavior=fail` (jamais de remplacement), par envoi simple (PUT sur
  *    graph.microsoft.com, seule adresse autorisée par la CSP) ; si le service le refuse (413, ou au-delà de 250 Mo),

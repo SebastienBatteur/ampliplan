@@ -39,7 +39,7 @@ export interface GroundTruth {
   format: typeof TRUTH_FORMAT;
   /** Image (chemin relatif au fichier de vérité). */
   image: string;
-  /** Image composée par Voltaplan (bouton « Image pour l'IA ») ; sinon photo brute. */
+  /** Image composée par Ampliplan (bouton « Image pour l'IA ») ; sinon photo brute. */
   composed: boolean;
   rows: number;
   perRow: number;

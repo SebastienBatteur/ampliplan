@@ -25,7 +25,7 @@ describe.each(fixtures)('export Trikker %s (aller-retour)', (name) => {
   });
 });
 
-it('exporte un projet créé dans Voltaplan', () => {
+it('exporte un projet créé dans Ampliplan', () => {
   const p = emptyProject();
   const board = [...walk(p.roots)].find((w) => w.node.kind === 'board')!.node;
   const mcb = createNode('protection', { device: 'mcb', ratedCurrent: 16, curve: 'C', circuitName: 'Éclairage' });

@@ -20,7 +20,7 @@ import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 export const SCHEMA_VERSION = '1.0';
-export const SCHEMA_BASE = 'https://voltaplan.org/schemas/oss-provenance/';
+export const SCHEMA_BASE = 'https://ampliplan.org/schemas/oss-provenance/';
 export const LICENSE_URLS: Record<string, string> = {
   'AGPL-3.0-only': 'https://www.gnu.org/licenses/agpl-3.0.html',
   'AGPL-3.0-or-later': 'https://www.gnu.org/licenses/agpl-3.0.html',

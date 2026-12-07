@@ -84,7 +84,7 @@ describe('migration v1 → v2', () => {
     const s = newSession();
     const text = JSON.stringify(v1Project());
     const original = new Blob([text]);
-    const r = await openProjectData(original, 'maison.voltaplan', s, { background: false });
+    const r = await openProjectData(original, 'maison.ampliplan', s, { background: false });
     expect(r.format).toBe('v1');
     expect(r.needsNewFile).toBe(true);
     expect(r.warnings).toContainEqual({ key: 'format.v1Converted' });
@@ -95,12 +95,12 @@ describe('migration v1 → v2', () => {
 
   it('aller-retour v1 → archive v2 → réouverture sur un autre « appareil »', async () => {
     const s1 = newSession();
-    const opened = await openProjectData(JSON.stringify(v1Project()), 'maison.voltaplan', s1, { background: false });
+    const opened = await openProjectData(JSON.stringify(v1Project()), 'maison.ampliplan', s1, { background: false });
     opened.project.evidence = { version: 1, sources: [{ id: 'src_1', sha256: '0'.repeat(64), kind: 'boardPhoto', label: 'Photo', addedAt: '' }], observations: [], proposals: [], questions: [], provenance: [], history: [] } as unknown as Project['evidence'];
     const archive = (await serializeProject(opened.project, undefined, s1))!;
     // Autre appareil : stockage de travail vide
     const s2 = newSession();
-    const r = await openProjectData(archive, 'maison.voltaplan', s2, { background: false });
+    const r = await openProjectData(archive, 'maison.ampliplan', s2, { background: false });
     expect(r.format).toBe('v2');
     expect(r.needsNewFile).toBe(false);
     expect(r.report?.invalid).toEqual([]);
@@ -198,7 +198,7 @@ describe('fichier déplacé ou modifié pendant la session (F3)', () => {
       }
     }
     const s = newSession();
-    const r = await openProjectData(new Fragile([blob!]), 'p.voltaplan', s, { background: false });
+    const r = await openProjectData(new Fragile([blob!]), 'p.ampliplan', s, { background: false });
     expect(r.format).toBe('v2');
     await s.blob(shaA); // affiché, donc copié
     moved = true;
@@ -215,7 +215,7 @@ describe('fichier déplacé ou modifié pendant la session (F3)', () => {
     p.boards = { x: { slots: {}, photo: { href: 'asset:' + sha, x: 0, y: 0, w: 1, h: 1 } } } as Project['boards'];
     const { blob } = await writeArchive({ projectText: JSON.stringify(p), title: 't', appVersion: '0', originals: [{ sha256: sha, mime: 'image/jpeg', size: a.length, blob: async () => new Blob([a]) }] });
     const s = newSession();
-    await openProjectData(blob!, 'p.voltaplan', s, { background: false });
+    await openProjectData(blob!, 'p.ampliplan', s, { background: false });
     expect(s.hasSource(sha)).toBe(true);
     let progress = '';
     await s.copyInBackground((d, t) => (progress = `${d}/${t}`));

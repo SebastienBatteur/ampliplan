@@ -1,10 +1,10 @@
 /**
  * Google Drive (API v3), appels communs au fichier unique (cloud.ts), au dossier de projet (driveFolder.ts) et à
- * « Ouvrir avec Voltaplan » (driveOpenWith.ts). Tout part du navigateur, avec la portée `drive.file` : Voltaplan
+ * « Ouvrir avec Ampliplan » (driveOpenWith.ts). Tout part du navigateur, avec la portée `drive.file` : Ampliplan
  * ne voit que ce qu'il a créé ou ce que l'utilisateur lui a ouvert.
  *
  * L'API v3 n'a pas d'écriture conditionnelle (pas d'If-Match). Stratégie prudente pour tout fichier modifiable
- * (fichier `.voltaplan` ou `project.json` d'un dossier), voir docs/google-drive.md :
+ * (fichier `.ampliplan` ou `project.json` d'un dossier), voir docs/google-drive.md :
  *  1. avant l'envoi : version et révision de tête relues, comparées à celles de l'ouverture (sinon conflit) ;
  *  2. la révision remplacée est marquée « à conserver indéfiniment » (keepForever), notre envoi aussi ;
  *  3. après l'envoi : une révision intercalée entre l'ouverture et la nôtre est recopiée en copie de conflit ;
@@ -225,7 +225,7 @@ export interface DriveCreateOptions {
 
 /**
  * Création d'un fichier (jamais de remplacement : Drive admet plusieurs fichiers de même nom). Archive v2 :
- * type `application/vnd.voltaplan+zip` ; texte (JSON v1, project.json) : `application/json`.
+ * type `application/vnd.ampliplan+zip` ; texte (JSON v1, project.json) : `application/json`.
  */
 export async function driveCreate(c: DriveCtx, name: string, data: Blob | string, opts: DriveCreateOptions = {}): Promise<CloudFile> {
   const type = opts.mimeType ?? (typeof data === 'string' ? 'application/json' : MIMETYPE);
@@ -249,7 +249,7 @@ export async function driveCreate(c: DriveCtx, name: string, data: Blob | string
   return driveFile((await r.json()) as DriveItem);
 }
 
-/** Dossier créé par Voltaplan (portée drive.file : il reste visible pour Voltaplan). */
+/** Dossier créé par Ampliplan (portée drive.file : il reste visible pour Ampliplan). */
 export async function driveCreateFolder(c: DriveCtx, name: string, parents?: string[], appProperties?: Record<string, string>): Promise<DriveItem> {
   const r = await call(c, `${DRIVE_API}/files?supportsAllDrives=true&fields=id,name,createdTime`, {
     method: 'POST',

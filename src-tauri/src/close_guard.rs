@@ -93,7 +93,7 @@ mod tests {
 
     fn warning() -> CloseWarning {
         CloseWarning {
-            title: "Voltaplan".into(),
+            title: "Ampliplan".into(),
             message: "Fermer quand même ?".into(),
             close: "Fermer".into(),
             cancel: "Annuler".into(),

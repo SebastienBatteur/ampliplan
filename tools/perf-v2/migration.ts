@@ -29,7 +29,7 @@ const DIR = mkdtempSync(join(tmpdir(), 'voltaplan-perf-migration-'));
 const gc = () => (globalThis as { gc?: () => void }).gc?.();
 
 async function main() {
-  const path = join(DIR, 'v1.voltaplan');
+  const path = join(DIR, 'v1.ampliplan');
   let photos = 0;
   {
     // Fichier v1 écrit sur le disque, puis toutes les chaînes libérées avant la mesure
@@ -61,7 +61,7 @@ async function main() {
   const t0 = performance.now();
   const session = new AssetSession(() => store);
   const store = new AssetStore(new MemoryAssetBackend());
-  const r = await openProjectData(file, 'v1.voltaplan', session, { background: false });
+  const r = await openProjectData(file, 'v1.ampliplan', session, { background: false });
   const ms = performance.now() - t0;
   clearInterval(timer);
   const m = process.memoryUsage();

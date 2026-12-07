@@ -4,9 +4,9 @@ import { emptyProject } from '../src/model/tree';
 import { FILE_FORMAT } from '../src/brand';
 
 describe('fichiers de projet', () => {
-  it('un nouveau projet porte le format Voltaplan', () => {
+  it('un nouveau projet porte le format Ampliplan', () => {
     expect(emptyProject().format).toBe(FILE_FORMAT);
-    expect(FILE_FORMAT).toBe('voltaplan');
+    expect(FILE_FORMAT).toBe('ampliplan');
   });
 
   it('les fichiers .openrgie des premières versions s’ouvrent toujours', async () => {

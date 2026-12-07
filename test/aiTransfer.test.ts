@@ -27,8 +27,8 @@ describe('transfert de la configuration IA', () => {
 
   it('lien : partie « # », adresse publique depuis le bureau ou un serveur local', async () => {
     const s = await settings();
-    const web = aiTransferLink(s, { protocol: 'https:', hostname: 'voltaplan.org', origin: 'https://voltaplan.org', pathname: '/app/' });
-    expect(web.startsWith('https://voltaplan.org/app/#ia=')).toBe(true);
+    const web = aiTransferLink(s, { protocol: 'https:', hostname: 'ampliplan.org', origin: 'https://ampliplan.org', pathname: '/app/' });
+    expect(web.startsWith('https://ampliplan.org/app/#ia=')).toBe(true);
     const desk = aiTransferLink(s, { protocol: 'http:', hostname: 'tauri.localhost', origin: 'http://tauri.localhost', pathname: '/' });
     expect(desk.startsWith(PUBLIC_APP_URL + '#ia=')).toBe(true);
     // Lien complet, fragment ou code seul : même résultat

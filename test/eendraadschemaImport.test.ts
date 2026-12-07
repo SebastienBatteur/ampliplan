@@ -1,5 +1,5 @@
 /**
- * Import Eendraadschema (.eds). Tous les fichiers sont fabriqués ici (export Voltaplan ou JSON écrit à la main) :
+ * Import Eendraadschema (.eds). Tous les fichiers sont fabriqués ici (export Ampliplan ou JSON écrit à la main) :
  * aucun fichier réel de client.
  */
 import { existsSync, readFileSync } from 'node:fs';
@@ -62,7 +62,7 @@ function sample(): Project {
 
 const byKind = (p: Project, kind: string) => [...walk(p.roots)].map((x) => x.node).filter((n) => n.kind === kind);
 
-describe('import Eendraadschema : aller-retour avec l’export de Voltaplan', () => {
+describe('import Eendraadschema : aller-retour avec l’export d’Ampliplan', () => {
   const txt = exportEendraadschema(sample(), 'essai.eds');
 
   it('fichier non compressé (TXT0040000)', async () => {

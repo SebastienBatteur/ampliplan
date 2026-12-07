@@ -1,15 +1,15 @@
 /**
- * Google Drive, OneDrive et Dropbox, directement depuis le navigateur (aucun serveur Voltaplan).
+ * Google Drive, OneDrive et Dropbox, directement depuis le navigateur (aucun serveur Ampliplan).
  *
  * Chaque service demande d'enregistrer l'application une fois (identifiant client OAuth, public, pas de secret) :
  *  - Dropbox : https://www.dropbox.com/developers/apps → « Scoped access », « App folder »,
- *    autorisations files.metadata.read + files.content.read + files.content.write, Redirect URI = <adresse de Voltaplan>/oauth.html ;
+ *    autorisations files.metadata.read + files.content.read + files.content.write, Redirect URI = <adresse d’Ampliplan>/oauth.html ;
  *  - OneDrive : https://entra.microsoft.com → Inscriptions d'applications → plateforme « Application monopage (SPA) »,
  *    URI de redirection = <adresse>/oauth.html, comptes personnels et professionnels, autorisation Files.ReadWrite.AppFolder ;
  *  - Google Drive : https://console.cloud.google.com → Identifiants → « ID client OAuth » de type Application Web,
  *    origine JavaScript autorisée = <adresse>, URI de redirection = <adresse>/oauth.html, API Google Drive activée,
- *    portée drive.file (Voltaplan ne voit que les fichiers qu'il a créés ou qu'on lui ouvre).
- * L'identifiant est saisi dans Voltaplan (Enregistrer sous… → Drive, OneDrive, Dropbox) ou fixé à la compilation
+ *    portée drive.file (Ampliplan ne voit que les fichiers qu'il a créés ou qu'on lui ouvre).
+ * L'identifiant est saisi dans Ampliplan (Enregistrer sous… → Drive, OneDrive, Dropbox) ou fixé à la compilation
  * (variables VITE_DROPBOX_CLIENT_ID, VITE_ONEDRIVE_CLIENT_ID, VITE_GOOGLE_CLIENT_ID) pour une version publiée.
  *
  * Connexion : fenêtre du service (OAuth 2, PKCE pour Dropbox et OneDrive ; jeton direct pour Google, dont le
@@ -20,7 +20,7 @@
  * lecture ; l'enregistrement suivant est conditionnel et lève une ConflictError si le fichier a changé ailleurs.
  */
 import type { Project } from '../model/types';
-import { FILE_EXT, STORAGE_PREFIX } from '../brand';
+import { FILE_EXT, LEGACY_EXTS, STORAGE_PREFIX } from '../brand';
 import { AuthError, cloudQuotaReached, ConflictError, StorageFullError } from './conflict';
 import { driveCreate, driveMedia, driveUpdate, driveVersion } from './drive';
 
@@ -39,9 +39,9 @@ export {
   type DriveRevision,
 } from './drive';
 
-/** Portée Google : fichiers créés par Voltaplan ou ouverts avec lui. */
+/** Portée Google : fichiers créés par Ampliplan ou ouverts avec lui. */
 export const DRIVE_FILE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
-/** Portée Google facultative : Voltaplan proposé dans « Ouvrir avec » et « Nouveau » de Drive (aucun accès aux fichiers). */
+/** Portée Google facultative : Ampliplan proposé dans « Ouvrir avec » et « Nouveau » de Drive (aucun accès aux fichiers). */
 export const DRIVE_INSTALL_SCOPE = 'https://www.googleapis.com/auth/drive.install';
 
 /** Contenu envoyé : archive v2 (Blob) ; texte accepté pour les tests et les anciens appels. */
@@ -138,7 +138,7 @@ async function check(r: Response, where = 'service'): Promise<Response> {
   return r;
 }
 
-const isProjectName = (n: string) => n.endsWith(FILE_EXT) || n.endsWith('.openrgie');
+const isProjectName = (n: string) => n.endsWith(FILE_EXT) || LEGACY_EXTS.some((e) => n.endsWith(e));
 
 /** Dropbox : un conflit est une erreur 409 dont le résumé contient « conflict ». */
 async function dropboxCheck(r: Response, name: string): Promise<Response> {

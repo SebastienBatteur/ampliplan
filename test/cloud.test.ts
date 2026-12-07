@@ -7,6 +7,6 @@ describe('stockage en ligne (Drive, OneDrive, Dropbox)', () => {
     expect(challenge).toMatch(/^[A-Za-z0-9_-]{43}$/);
   });
   it('en-tête Dropbox en ASCII', () => {
-    expect(asciiJson({ path: '/Électricité.voltaplan' })).toBe(String.raw`{"path":"/\u00c9lectricit\u00e9.voltaplan"}`);
+    expect(asciiJson({ path: '/Électricité.ampliplan' })).toBe(String.raw`{"path":"/\u00c9lectricit\u00e9.ampliplan"}`);
   });
 });

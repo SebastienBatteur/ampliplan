@@ -52,7 +52,7 @@ import {
  * Calibre maximal de la protection selon la section du conducteur, pour les installations domestiques :
  * RGIE Livre 1, sous-section 4.4.1.4, tableau 4.11 (version 07, 15/09/2026, p. 116-117). Deux colonnes : coupe-circuit
  * à fusible et disjoncteur. Ce sont des maxima : le courant admissible IZ (mode de pose, groupement, température)
- * peut imposer moins (4.4.1.4) ; Voltaplan ne le calcule pas.
+ * peut imposer moins (4.4.1.4) ; Ampliplan ne le calcule pas.
  * [section mm², fusible A, disjoncteur A]
  */
 export const TABLE_4_11 = TABLE_4_11_PARAM.value;
@@ -707,7 +707,7 @@ function checkRgie(project: Project): Finding[] {
       if (surveyPart && node.props.earth === undefined && node.props.socketKind !== 'shaver') add('R-SOCKET-EARTH', nc, node.id, undefined, { knowledge: 'unknown' });
       // Depuis le 1/3/2025 (RGIE 5.3.5.2 a) : socles ≤ 16 A / 250 V au moins IPXX-D (obturateurs), sauf socle réservé à
       // un ou plusieurs appareils d'un usage spécifique (prise d'un appareil dessiné sous elle). Avant cette date, la
-      // vérification de Voltaplan reste celle d'avant (prise sans sécurité enfant signalée).
+      // vérification d’Ampliplan reste celle d'avant (prise sans sécurité enfant signalée).
       // Dérogations de 5.3.5.2 a : socle réservé à des appareils d'un usage spécifique, placé dans ou sur un tableau, ou
       // muni d'un verrouillage qui met le socle hors tension après le retrait de la fiche.
       const reserved = node.children.some((c) => c.kind === 'appliance') || node.props.inBoard === true || node.props.socketKind === 'switchedLocked';

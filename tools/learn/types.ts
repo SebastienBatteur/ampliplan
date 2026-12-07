@@ -62,7 +62,7 @@ export type MakeNode = (kind: ElNode['kind'], props?: ElNode['props'], children?
 
 export interface ExerciseModule {
   exercise: Exercise;
-  /** Le même circuit dans Voltaplan (arbre sous le tableau : protection → câble → points). */
+  /** Le même circuit dans Ampliplan (arbre sous le tableau : protection → câble → points). */
   unifilar: (node: MakeNode) => ElNode[];
   /** Légende de l'unifilaire. */
   unifilarCaption: string;
@@ -71,7 +71,7 @@ export interface ExerciseModule {
 /** En-tête JSON d'un article (commentaire au début de learn/fr/<slug>.html). */
 export interface ArticleMeta {
   title: string;
-  /** Titre de l'onglet si différent (≤ 70 caractères avec « — Voltaplan »). */
+  /** Titre de l'onglet si différent (≤ 70 caractères avec « — Ampliplan »). */
   pageTitle?: string;
   /** 70 à 160 caractères. */
   description: string;

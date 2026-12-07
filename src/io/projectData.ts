@@ -54,7 +54,7 @@ export function detectFormat(head: Uint8Array): DataFormat | null {
   return null;
 }
 
-/** Extensions des fichiers reconnus (projets Voltaplan et imports), pour les boîtes « Ouvrir ». */
+/** Extensions des fichiers reconnus (projets Ampliplan et imports), pour les boîtes « Ouvrir ». */
 export const IMPORT_EXTS = ['.trik', '.vschema', '.eds', '.draadwijs', '.json', '.zip', '.pdf'];
 
 /** Format d'après l'extension seule (repli quand le contenu ne suffit pas). */
@@ -76,8 +76,8 @@ const SNIFF_JSON_MAX = 32 << 20;
 
 /**
  * Source d'un fichier d'après son contenu (signature, structure), quelle que soit son extension : PDF, export
- * Condui (.zip avec manifeste) ou archive Voltaplan, Eendraadschema, Trikker (XML), JSON PlanElec, Volter,
- * Draadwijs ou projet Voltaplan v1. Repli sur l'extension, `null` si rien n'est reconnu.
+ * Condui (.zip avec manifeste) ou archive Ampliplan, Eendraadschema, Trikker (XML), JSON PlanElec, Volter,
+ * Draadwijs ou projet Ampliplan v1. Repli sur l'extension, `null` si rien n'est reconnu.
  */
 export async function sniffFormat(blob: Blob, name: string): Promise<DataFormat | 'zip' | null> {
   const head = await blobBytes(blob.slice(0, 64));
@@ -88,10 +88,10 @@ export async function sniffFormat(blob: Blob, name: string): Promise<DataFormat 
       const zip = await openZip(blob);
       const man = zip.entries.find((e) => e.path === 'manifest.json');
       if (man && zip.entries.some((e) => e.path === 'project.json') && isConduiManifest(decodeText(await zip.readBytes(man, 1 << 20)))) return 'condui';
-      // Ni archive Voltaplan (mimetype, project.json) ni export Condui : simple emballage, voir zipCandidates
+      // Ni archive Ampliplan (mimetype, project.json) ni export Condui : simple emballage, voir zipCandidates
       if (!zip.entries.some((e) => e.path === 'mimetype' || e.path === 'project.json')) return 'zip';
     } catch {
-      // Archive illisible ici : la lecture de l'archive Voltaplan dira pourquoi
+      // Archive illisible ici : la lecture de l'archive Ampliplan dira pourquoi
     }
     return 'v2';
   }
@@ -124,14 +124,14 @@ export async function sniffFormat(blob: Blob, name: string): Promise<DataFormat 
 }
 
 /** Fichiers d'une archive inconnue qui peuvent être un schéma (extensions), les plus probables d'abord. */
-const ZIP_KNOWN = /\.(trik|vschema|eds|draadwijs|voltaplan|openrgie|planelec\.json)$/i;
+const ZIP_KNOWN = /\.(trik|vschema|eds|draadwijs|ampliplan|voltaplan|openrgie|planelec\.json)$/i;
 const ZIP_MAYBE = /\.(json|xml|zip|pdf)$/i;
 /** Au plus : fichiers essayés, taille d'un fichier (le test reste léger). */
 const ZIP_TRIES = 6;
 const ZIP_ENTRY_MAX = 32 << 20;
 
 /**
- * Archive .zip qui n'est ni un projet Voltaplan ni un export Condui (fichier envoyé zippé, dossier exporté) : le
+ * Archive .zip qui n'est ni un projet Ampliplan ni un export Condui (fichier envoyé zippé, dossier exporté) : le
  * fichier de schéma qu'elle contient. Seul le sommaire est lu, puis au plus quelques fichiers candidats.
  */
 async function zipCandidates(blob: Blob): Promise<{ path: string; data: Blob }[]> {
@@ -152,8 +152,8 @@ async function unknownFileError(blob: Blob, name: string): Promise<Error> {
     electric ? 'imp.file.unknownElectric' : 'imp.file.unknown',
     { name },
     electric
-      ? `« ${name} » ressemble à un schéma électrique d'un logiciel que Voltaplan ne connaît pas encore : rien n'a été importé. Fichiers reconnus : projet Voltaplan, Trikker, Volter, Eendraadschema, Draadwijs, PlanElec Sketch, Condui (export .zip) et dossier PDF d'un autre logiciel.`
-      : `« ${name} » n'est pas un fichier de schéma électrique reconnu. Fichiers reconnus : projet Voltaplan, Trikker, Volter, Eendraadschema, Draadwijs, PlanElec Sketch, Condui (export .zip) et dossier PDF d'un autre logiciel.`,
+      ? `« ${name} » ressemble à un schéma électrique d'un logiciel qu’Ampliplan ne connaît pas encore : rien n'a été importé. Fichiers reconnus : projet Ampliplan, Trikker, Volter, Eendraadschema, Draadwijs, PlanElec Sketch, Condui (export .zip) et dossier PDF d'un autre logiciel.`
+      : `« ${name} » n'est pas un fichier de schéma électrique reconnu. Fichiers reconnus : projet Ampliplan, Trikker, Volter, Eendraadschema, Draadwijs, PlanElec Sketch, Condui (export .zip) et dossier PDF d'un autre logiciel.`,
   );
 }
 
@@ -241,7 +241,7 @@ async function openProjectFile(data: Blob | string, name: string, session: Asset
       }
       if (last) throw last;
     }
-    throw new I18nError('imp.file.zipEmpty', { name }, `L'archive « ${name} » ne contient aucun fichier de schéma reconnu (projet Voltaplan, Trikker, Volter, Eendraadschema, Draadwijs, PlanElec, Condui, dossier PDF).`);
+    throw new I18nError('imp.file.zipEmpty', { name }, `L'archive « ${name} » ne contient aucun fichier de schéma reconnu (projet Ampliplan, Trikker, Volter, Eendraadschema, Draadwijs, PlanElec, Condui, dossier PDF).`);
   }
   if (!fmt) {
     // Fichier non reconnu : même plafond que les imports texte, puis seul le début est lu
@@ -286,7 +286,7 @@ async function openProjectFile(data: Blob | string, name: string, session: Asset
     }
     return { project, format: 'pdf', warnings, needsNewFile: true };
   }
-  // Export Condui (.zip : manifest « project-with-assets » + project.json) ; une archive Voltaplan n'en a pas
+  // Export Condui (.zip : manifest « project-with-assets » + project.json) ; une archive Ampliplan n'en a pas
   if (fmt === 'condui') {
     checkFileSize({ name, size: blob.size }, 'project');
     const zip = await openZip(blob);
@@ -427,7 +427,7 @@ export async function imageAsDataUrl(href: string): Promise<string> {
   return blobToDataUrl(await assetSession.displayBlob(sha), 'image/jpeg');
 }
 
-/** Copie au format v1 (anciennes versions de Voltaplan) et liste de ce qui n'a pas pu être gardé. */
+/** Copie au format v1 (anciennes versions d’Ampliplan) et liste de ce qui n'a pas pu être gardé. */
 export async function projectToV1(project: Project, session: AssetSession = assetSession): Promise<{ json: string; losses: V1Loss[] }> {
   return exportV1(project, {
     original: (sha) => session.blob(sha),

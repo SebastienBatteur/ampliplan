@@ -1,7 +1,7 @@
 /**
  * Import des fichiers Eendraadschema (.eds) — https://eendraadschema.goethals-jacobs.be, logiciel libre belge.
  *
- * Lecteur écrit pour Voltaplan d'après la description du format (aucun code d'Eendraadschema n'est repris).
+ * Lecteur écrit pour Ampliplan d'après la description du format (aucun code d'Eendraadschema n'est repris).
  * Format, tel qu'il ressort du code source public (src/importExport/importExport.ts, src/List_Item/*) :
  *  - « EDS » + version sur 3 chiffres + « 0000 », puis le JSON compressé (deflate, en-tête zlib) en base64 ;
  *  - « TXT » + version + « 0000 », puis le JSON en clair ;
@@ -239,7 +239,7 @@ function node(kind: NodeKind, props: Record<string, PropValue>, type?: string, r
 }
 
 // ---------------------------------------------------------------------------------------------------------------
-// Correspondance Eendraadschema → Voltaplan
+// Correspondance Eendraadschema → Ampliplan
 
 const DEVICE: Record<string, string> = {
   automatisch: 'mcb',
@@ -268,7 +268,7 @@ const APPLIANCE: Record<string, string> = {
   Ventilator: 'fan',
   Verwarmingstoestel: 'heater',
 };
-/** Appareils sans équivalent dans la liste de Voltaplan : appareil « autre » nommé comme dans Eendraadschema. */
+/** Appareils sans équivalent dans la liste d’Ampliplan : appareil « autre » nommé comme dans Eendraadschema. */
 const NAMED_APPLIANCES = new Set(['Stoomoven', 'USB lader']);
 /** Symboles gardés comme élément « autre », nommé comme dans Eendraadschema. */
 const NAMED_OTHERS = new Set(['Batterij', 'Media', 'Overspanningsbeveiliging', 'Aardingsonderbreker', 'Zeldzame symbolen']);
@@ -413,7 +413,7 @@ function switchChain(p: Raw, type: string, location: string | undefined, ctx: Ct
       chain.push(node('relay', { relayType: 'timer' }, type, p, location));
       break;
     case 'driepolig':
-      // Pas d'interrupteur tripolaire dans Voltaplan : type laissé vide
+      // Pas d'interrupteur tripolaire dans Ampliplan : type laissé vide
       chain.push(sw(undefined));
       ctx.ignored.add('Schakelaars: driepolig');
       break;
@@ -489,7 +489,7 @@ const COMMANDS = new Set<NodeKind>(['switch', 'relay', 'pushButton', 'detector']
 /**
  * « Meerdere verbruikers » : Eendraadschema dessine ses éléments en série sur une ligne. Une commande sans
  * enfant (interrupteur, télérupteur…) commande ce qui la suit : les éléments suivants deviennent ses enfants,
- * tant que Voltaplan les accepte sous une commande (une prise commandée reste à côté de l'interrupteur).
+ * tant qu’Ampliplan les accepte sous une commande (une prise commandée reste à côté de l'interrupteur).
  */
 function inSeries(nodes: ElNode[]): ElNode[] {
   const out: ElNode[] = [];
@@ -728,7 +728,7 @@ export interface EdsImportResult {
   warnings: MigrationWarning[];
 }
 
-/** Projet Voltaplan à partir du JSON d'Eendraadschema (déjà décompressé) et de sa version. */
+/** Projet Ampliplan à partir du JSON d'Eendraadschema (déjà décompressé) et de sa version. */
 export function parseEdsJson(json: string, version: number, fileName = 'Eendraadschema'): EdsImportResult {
   let doc: Raw;
   try {

@@ -2,7 +2,7 @@
  * Modèle de départ « maison type » : un tableau déjà garni des circuits les plus courants d'une habitation
  * (éclairage, prises, salle de bain et lave-linge sous deux différentiels 30 mA, cuisinière, terre), pour qu'un
  * débutant parte d'un exemple au lieu d'une page blanche. Ce n'est qu'un point de départ, à adapter :
- * le contrôle RGIE de Voltaplan s'applique ensuite comme à tout projet.
+ * le contrôle RGIE d’Ampliplan s'applique ensuite comme à tout projet.
  */
 import { createNode, emptyProject } from './tree';
 import type { ElNode, Project } from './types';

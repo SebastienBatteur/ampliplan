@@ -18,7 +18,7 @@ interface State {
   note: string;
 }
 
-/** Nom du fichier téléchargé : celui du projet, avec l'extension de Voltaplan. */
+/** Nom du fichier téléchargé : celui du projet, avec l'extension d’Ampliplan. */
 export function crashFileName(fileName: string, title: string): string {
   const base = (fileName || title || APP_NAME).replace(/\.[a-z0-9]+$/i, '');
   return base + FILE_EXT;

@@ -106,7 +106,7 @@ export function wellKnown(siteDir: string, instances: string[]) {
     p.instances.push({ url: inst.replace(/\/*$/, '/'), buildInfo: rel, buildInfoSha256: sha256hex(raw) });
     projects.set(info.project.id, p);
   }
-  return wellKnownSchema.parse({ $schema: 'https://voltaplan.org/schemas/oss-provenance/well-known-1.0.schema.json', schemaVersion: '1.0', projects: [...projects.values()] });
+  return wellKnownSchema.parse({ $schema: 'https://ampliplan.org/schemas/oss-provenance/well-known-1.0.schema.json', schemaVersion: '1.0', projects: [...projects.values()] });
 }
 
 /** Vérifie un site assemblé : manifeste présent et cohérent avec chaque build-info.json servi. */

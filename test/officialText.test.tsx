@@ -37,7 +37,7 @@ describe('texte officiel par langue', () => {
     for (const [lang, part] of [['nl', 'AREI-Bijlage'], ['de', 'AVBEA-Anlage']] as const) {
       act(() => {
         useStore.getState().setLang(lang);
-        useStore.getState().loadProject(emptyProject(), 'x.voltaplan');
+        useStore.getState().loadProject(emptyProject(), 'x.ampliplan');
       });
       host = document.createElement('div');
       document.body.append(host);

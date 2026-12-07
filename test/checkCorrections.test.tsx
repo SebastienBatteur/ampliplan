@@ -36,7 +36,7 @@ function project(kind: 'existing' | 'new'): { p: Project; socketId: string } {
 function mount(p: Project) {
   act(() => {
     useStore.getState().setLang('fr');
-    useStore.getState().loadProject(p, 'releve.voltaplan');
+    useStore.getState().loadProject(p, 'releve.ampliplan');
   });
   host = document.createElement('div');
   document.body.append(host);

@@ -15,7 +15,7 @@ export type Jurisdiction = 'BE';
  *  - `rgie`            : exigence du RGIE, référence vérifiée dans le texte officiel ;
  *  - `normative`       : exigence d'une norme (le RGIE y renvoie ou non), vérifiée sur la norme ;
  *  - `goodPractice`    : bonne pratique professionnelle (aucune obligation trouvée) ;
- *  - `recommendation`  : recommandation de Voltaplan (aide à la conception, qualité du dossier) ;
+ *  - `recommendation`  : recommandation d’Ampliplan (aide à la conception, qualité du dossier) ;
  *  - `needsExpert`     : interprétation qui demande l'avis d'un spécialiste (jamais une non-conformité certaine) ;
  *  - `insufficientlyDocumented` : exigence probable mais source insuffisante (norme non consultée…) ;
  *  - `tool`            : fonctionnement de l'outil (référentiel, options), pas une exigence sur l'installation.
@@ -57,7 +57,7 @@ export interface Reference {
 export interface Parameter<T = unknown> {
   value: T;
   unit: string;
-  /** D'où vient la valeur : référence officielle, norme, ou « choix Voltaplan ». */
+  /** D'où vient la valeur : référence officielle, norme, ou « choix Ampliplan ». */
   source: string;
 }
 

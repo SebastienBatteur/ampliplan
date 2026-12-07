@@ -1,7 +1,7 @@
 /**
  * Abstraction de stockage d'un projet en DOSSIER (F8) : dossier cloud (OneDrive, Dropbox, Google Drive ; GitHub à
  * brancher sur la même interface), répertoire local (File System Access, Tauri plus tard), ou mémoire (tests).
- * L'archive `.voltaplan` reste la forme portable ; le contenu logique est le même (src/format/folder.ts).
+ * L'archive `.ampliplan` reste la forme portable ; le contenu logique est le même (src/format/folder.ts).
  *
  * Contrat volontairement réduit, qui rend impossibles par construction les écritures dangereuses :
  *  - documents (`assets/…`) : écrits seulement s'ils sont absents (`putIfAbsent`), jamais remplacés ;

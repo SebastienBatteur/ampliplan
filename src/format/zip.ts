@@ -1,7 +1,7 @@
 /**
  * Interface interne minimale au-dessus de zip.js (BSD-3-Clause, docs/strategie/F2-COMPARAISON-ZIP.md).
  *
- * Le reste de Voltaplan ne dépend que de cette interface (`openZip`, `writeZip`) : changer de bibliothèque ne
+ * Le reste d’Ampliplan ne dépend que de cette interface (`openZip`, `writeZip`) : changer de bibliothèque ne
  * modifie pas le format. Réglages :
  *  - version « native » (compression du navigateur, `CompressionStream`), chargée à la demande seulement ;
  *  - `useWebWorkers: false` : pas de worker, CSP inchangée ;
@@ -209,7 +209,7 @@ export async function writeZip(
   inputs: Iterable<ZipInput> | AsyncIterable<ZipInput>,
   sink?: WritableStream<Uint8Array>,
   signal?: AbortSignal,
-  /** Type du Blob renvoyé (archive Voltaplan : application/vnd.voltaplan+zip). */
+  /** Type du Blob renvoyé (archive Ampliplan : application/vnd.ampliplan+zip). */
   type = 'application/zip',
 ): Promise<Blob | null> {
   const lib = await loadZipLib();
@@ -229,7 +229,7 @@ export async function writeZip(
     return blobWriter ? (out as Blob) : null;
   } catch (e) {
     // Destination laissée à l'appelant (abort() d'un createWritable() : l'original reste intact).
-    // Erreurs propres à Voltaplan (document altéré pendant l'écriture…) transmises telles quelles.
+    // Erreurs propres à Ampliplan (document altéré pendant l'écriture…) transmises telles quelles.
     throw e instanceof Error && e.name !== 'Error' ? e : mapError(lib, e);
   }
 }

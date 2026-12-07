@@ -11,7 +11,7 @@
  * Les références vérifiées, la nature de chaque exigence, ses tests et son statut de validation sont dans le registre
  * (src/regulations/be/requirements.ts, ADR-0009), pas ici. Toutes les règles sont marquées `needsReview` : leur
  * interprétation doit être confirmée par un spécialiste (aucune validation humaine à ce jour).
- * La gravité (`hazard`) est une appréciation de Voltaplan, pas une classification du RGIE.
+ * La gravité (`hazard`) est une appréciation d’Ampliplan, pas une classification du RGIE.
  */
 import type { Edition, RuleMeta } from '../types';
 import { DATES } from '../../regulations/be/values';

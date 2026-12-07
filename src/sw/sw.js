@@ -1,5 +1,5 @@
 /*
- * Service worker de Voltaplan : l'application reste utilisable hors ligne.
+ * Service worker d’Ampliplan : l'application reste utilisable hors ligne.
  *
  * Modèle : à la construction, vite.config.ts (greffon « voltaplan-sw ») remplace la marque ci-dessous par la
  * liste de TOUS les fichiers publiés et leur version (src/sw/precache.ts), puis écrit dist/sw.js.
@@ -9,13 +9,13 @@
  * - pas d'activation automatique : la nouvelle version attend que la page la demande (bandeau
  *   « Nouvelle version disponible — Recharger », message SKIP_WAITING), pour qu'une page ouverte ne
  *   charge jamais un morceau d'une autre version ;
- * - activation : les caches des versions précédentes de Voltaplan sont supprimés ;
+ * - activation : les caches des versions précédentes d’Ampliplan sont supprimés ;
  * - pages : la page de l'application de la version installée (cohérente avec ses fichiers), réseau en secours ;
  * - fichiers : copie locale de la version, sinon réseau (sans rien ajouter au cache).
  * Aucune donnée de projet ne passe par ici, ni aucun appel à l'IA, à GitHub ou aux services en ligne
  * (autres origines : jamais interceptés).
  */
-const MANIFEST = /*__VOLTAPLAN_PRECACHE__*/ null;
+const MANIFEST = /*__AMPLIPLAN_PRECACHE__*/ null;
 
 const PREFIX = 'voltaplan-';
 const VERSION = MANIFEST ? MANIFEST.version : 'dev';
@@ -35,7 +35,7 @@ function handles(req) {
   return url.href.startsWith(scope);
 }
 
-/** Caches d'autres versions de Voltaplan, à supprimer à l'activation. */
+/** Caches d'autres versions d’Ampliplan, à supprimer à l'activation. */
 function staleCaches(keys) {
   return keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE);
 }
@@ -56,7 +56,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('message', (event) => {
-  // Seulement une page Voltaplan de la même origine. Un service worker ne reçoit que des messages de ses propres
+  // Seulement une page Ampliplan de la même origine. Un service worker ne reçoit que des messages de ses propres
   // pages, mais l'origine est vérifiée explicitement (défense en profondeur).
   if (event.origin && event.origin !== self.location.origin) return;
   const from = event.source && event.source.url;

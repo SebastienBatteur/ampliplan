@@ -6,7 +6,7 @@
  *  - JSON = liste hiérarchique : data[] = { id, parent, indent, collapsed, props: { type, … } }, plus
  *    length, active[], id[], curid, properties (propriétaire, installateur, organisme, infos).
  *
- * Correspondance avec Voltaplan :
+ * Correspondance avec Ampliplan :
  *  - origine → « Aansluiting » (avec la première protection rencontrée, souvent le différentiel général) ;
  *  - tableau → « Bord » ; protection d'un circuit → « Kring » (appareil, calibre, courbe, différentiel,
  *    câble du circuit) ; différentiel qui alimente un groupe de circuits → « Kring » différentiel + « Bord »
@@ -106,7 +106,7 @@ function cableProps(c: ElNode | undefined): Props {
 
 const BASE: Props = { nr: '', autonr: 'auto', autoKringNaam: 'manueel', adres: '' };
 
-export function exportEendraadschema(project: Project, fileName = 'voltaplan.eds'): string {
+export function exportEendraadschema(project: Project, fileName = 'ampliplan.eds'): string {
   const items: Item[] = [];
   let next = 1;
   const num = computeNumbering(project.roots);

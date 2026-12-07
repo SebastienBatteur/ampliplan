@@ -13,7 +13,7 @@ import type { MigrationWarning } from '../model/migrate';
 import { I18nError } from '../i18n/error';
 import { splitRcdType } from '../model/rcd';
 
-/** Unité Volter : 1 = 1 cm ; Voltaplan : mm. */
+/** Unité Volter : 1 = 1 cm ; Ampliplan : mm. */
 const CM = 10;
 
 type Props = Record<string, PropValue>;
@@ -32,7 +32,7 @@ const sock = (extra: Props = {}): Kind => ({ kind: 'socket', props: { earth: tru
 const app = (applianceType: string, extra: Props = {}): Kind => ({ kind: 'appliance', props: { applianceType, ...extra } });
 const other = (name: string, kind: NodeKind = 'other'): Kind => ({ kind, props: { name } });
 
-/** Types de composants Volter → Voltaplan (clés relevées dans les fichiers d'essai). */
+/** Types de composants Volter → Ampliplan (clés relevées dans les fichiers d'essai). */
 export const VOLTER_TYPES: Record<string, Kind> = {
   // Éclairage
   lightPoint: light('standard'),
@@ -126,7 +126,7 @@ export const VOLTER_TYPES: Record<string, Kind> = {
   distributionBoard: { kind: 'board', props: { name: 'Tableau de distribution' } },
 };
 
-/** Mobilier Volter (`meubels.soort`) → catalogue de Voltaplan (src/plan/furniture.tsx). */
+/** Mobilier Volter (`meubels.soort`) → catalogue d’Ampliplan (src/plan/furniture.tsx). */
 const FURNITURE: Record<string, string> = {
   kookplaat: 'hob',
   spoelbak: 'sink',
@@ -148,7 +148,7 @@ const FURNITURE: Record<string, string> = {
 
 const METHODS: Record<string, string> = { inMuur: 'inWall', opMuur: 'onWall', ondergronds: 'underground', inDeLucht: 'air' };
 
-/** Réseau Volter (`spanning`) → libellé Voltaplan. */
+/** Réseau Volter (`spanning`) → libellé Ampliplan. */
 export function volterSupply(s: unknown): string | undefined {
   const v = typeof s === 'string' ? s.replace(/\s/g, '').toLowerCase() : '';
   if (/^3x400v?\+?n/.test(v)) return '3N x 400V ~ 50Hz';
@@ -533,7 +533,7 @@ export function importVolter(text: string, fileName = 'Projet Volter'): VolterIm
       grow(b);
     }
     // Ouvertures : position = milieu de l'ouverture, en fraction de la longueur du mur ; largeur Volter = longueur
-    // de l'ouverture (a → b). Voltaplan : `width` = épaisseur du mur percé (profondeur de l'ouverture)
+    // de l'ouverture (a → b). Ampliplan : `width` = épaisseur du mur percé (profondeur de l'ouverture)
     const opening = (o: Obj) => {
       const w = walls.get(str(o.wallId) ?? '');
       if (!w) return null;
@@ -553,7 +553,7 @@ export function importVolter(text: string, fileName = 'Projet Volter'): VolterIm
       const kind = /^garage/i.test(soort) ? 'garageDoor' : /^schuif/i.test(soort) ? 'slidingDoor' : /^dubbel/i.test(soort) ? 'doubleDoor' : /^(raamdeur|franse)/i.test(soort) ? 'frenchDoor' : 'door';
       if (soort && kind === 'door') warnings.add('imp.volter.door', { kind: soort });
       // Sens vérifié sur le plan de Volter (schéma d'essai 5) : `hingeSide` right = charnière au bout b du mur
-      // (Voltaplan : mirrored) ; `openDirection` right = battant du côté -y local du mur (Voltaplan : hinge 'left')
+      // (Ampliplan : mirrored) ; `openDirection` right = battant du côté -y local du mur (Ampliplan : hinge 'left')
       page.openings.push({ kind, ...o, hinge: d.openDirection === 'right' ? 'left' : 'right', mirrored: d.hingeSide === 'right' });
     }
     for (const d of arr(f.windows)) {
@@ -567,7 +567,7 @@ export function importVolter(text: string, fileName = 'Projet Volter'): VolterIm
         skipped.add(str(m.soort) ?? '?');
         continue;
       }
-      // Volter : `position` = coin supérieur gauche du meuble (rotation autour de ce coin) ; Voltaplan : centre
+      // Volter : `position` = coin supérieur gauche du meuble (rotation autour de ce coin) ; Ampliplan : centre
       const w = (num(m.breedte) ?? 60) * CM;
       const h = (num(m.diepte) ?? 60) * CM;
       const angle = num(m.rotation) ?? 0;

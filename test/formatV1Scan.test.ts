@@ -110,7 +110,7 @@ describe('lecture v1 par tranches (scanV1)', () => {
     await extractEmbeddedImages(ref, async (b, n) => (await s1.add(b, { name: n })).sha256);
     // Lecture par tranches
     const { s } = session();
-    const r = await openProjectData(new Blob([text]), 'v1.voltaplan', s, { background: false });
+    const r = await openProjectData(new Blob([text]), 'v1.ampliplan', s, { background: false });
     expect(r.format).toBe('v1');
     expect(r.project.boards).toEqual(ref.boards);
     const [bg, furniture] = r.project.plan.pages[0].images;
@@ -126,7 +126,7 @@ describe('lecture v1 par tranches (scanV1)', () => {
       throw new DOMException('plein', 'QuotaExceededError');
     };
     const store = new AssetStore(full);
-    const r = await openProjectData(new Blob([JSON.stringify(v1())]), 'v1.voltaplan', new AssetSession(() => store), { background: false });
+    const r = await openProjectData(new Blob([JSON.stringify(v1())]), 'v1.ampliplan', new AssetSession(() => store), { background: false });
     expect(await blobBytes(dataUrlToBlob(r.project.boards!.b1.photo!.href)!)).toEqual(jpeg(7, 2000));
     expect(await blobBytes(dataUrlToBlob(r.project.plan.pages[0].images[0].href)!)).toEqual(jpeg(3));
     expect(r.warnings).toContainEqual({ key: 'format.keptInline', params: { n: 3 } });

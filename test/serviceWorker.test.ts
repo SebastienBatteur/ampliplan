@@ -108,7 +108,7 @@ describe('service worker', () => {
     expect(sw.self.skipWaiting).toHaveBeenCalledTimes(1);
   });
 
-  it('activation : supprime les autres versions de Voltaplan, garde les caches étrangers', async () => {
+  it('activation : supprime les autres versions d’Ampliplan, garde les caches étrangers', async () => {
     const sw = setup({ cacheNames: ['voltaplan-v1', 'voltaplan-old', 'autre-appli'] });
     await sw.fire('install');
     await sw.fire('activate');

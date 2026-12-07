@@ -4,7 +4,7 @@
  * dans l'application de bureau (Tauri), la boîte de dialogue du système ;
  * sinon un simple téléchargement (Firefox, Safari).
  *
- * Format v2 (docs/file-format.md) : un projet est enregistré en archive `.voltaplan` (ZIP), écrite en flux ; un
+ * Format v2 (docs/file-format.md) : un projet est enregistré en archive `.ampliplan` (ZIP), écrite en flux ; un
  * fichier v1 (JSON) ou Trikker est lu puis converti, et son original n'est jamais réécrit sans que
  * l'utilisateur choisisse l'emplacement (boîte « Enregistrer sous »).
  */
@@ -74,7 +74,7 @@ export function isAppleMobile(nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints
 const IOS_KNOWN_EXTS = ['.pdf', '.json', '.jpg', '.jpeg', '.png', '.gif', '.webp', '.heic', '.heif', '.zip', '.txt'];
 
 /**
- * Filtre du sélecteur de fichiers. Sur iPhone et iPad, Safari ne relie pas une extension inconnue (.voltaplan,
+ * Filtre du sélecteur de fichiers. Sur iPhone et iPad, Safari ne relie pas une extension inconnue (.ampliplan,
  * .openrgie, .trik) à un type : le fichier était grisé, donc impossible à rouvrir. Dans ce cas, aucun filtre ; le
  * contenu est de toute façon reconnu par sa signature à l'ouverture (projectData.ts), et refusé s'il ne convient pas.
  */
@@ -110,12 +110,12 @@ export interface OpenResult {
    * l'original, il demande un emplacement (le fichier ouvert n'est jamais la cible par défaut).
    */
   needsNewFile: boolean;
-  /** Fichier d'un autre logiciel (import), pas un projet Voltaplan. */
+  /** Fichier d'un autre logiciel (import), pas un projet Ampliplan. */
   imported?: boolean;
 }
 
 /**
- * Ouvre un fichier de projet : archive v2, JSON v1 (.voltaplan, .openrgie) ou Trikker, reconnu par sa signature
+ * Ouvre un fichier de projet : archive v2, JSON v1 (.ampliplan, .openrgie) ou Trikker, reconnu par sa signature
  * (src/io/projectData.ts). Taille vérifiée avant toute lecture complète.
  */
 /**
@@ -141,14 +141,14 @@ export async function readProjectFile(file: File): Promise<OpenResult> {
   lastWritten = null;
   const r = await openProjectData(file, file.name);
   const imported = r.format !== 'v1' && r.format !== 'v2';
-  // Import : même nom, extension .voltaplan (l'extension d'origine, quelle qu'elle soit, est remplacée)
+  // Import : même nom, extension .ampliplan (l'extension d'origine, quelle qu'elle soit, est remplacée)
   const fileName = imported ? file.name.replace(/(\.planelec)?\.[a-z0-9]{1,10}$/i, '') + EXT : file.name;
   return { project: r.project, fileName, warnings: r.warnings, report: r.report, needsNewFile: r.needsNewFile, imported };
 }
 
 /**
- * Nom du fichier enregistré sur l'appareil : caractères interdits remplacés, extension .voltaplan TOUJOURS présente
- * (une extension .voltaplan ou ancienne est remplacée, toute autre est gardée devant). Vaut aussi pour la copie de
+ * Nom du fichier enregistré sur l'appareil : caractères interdits remplacés, extension .ampliplan TOUJOURS présente
+ * (une extension .ampliplan ou ancienne est remplacée, toute autre est gardée devant). Vaut aussi pour la copie de
  * conflit et pour le téléchargement sans sélecteur de fichiers.
  */
 export function deviceFileName(raw: string | undefined): string {
@@ -215,8 +215,8 @@ export async function saveProject(project: Project, fileName: string, saveAs = f
 }
 
 /**
- * « Exporter au format v1 » : copie JSON lisible par les anciennes versions de Voltaplan, toujours sous un nouveau
- * nom (« … (v1).voltaplan »), jamais à la place du fichier courant. Renvoie le nom et la liste de ce qui n'a pas pu
+ * « Exporter au format v1 » : copie JSON lisible par les anciennes versions d’Ampliplan, toujours sous un nouveau
+ * nom (« … (v1).ampliplan »), jamais à la place du fichier courant. Renvoie le nom et la liste de ce qui n'a pas pu
  * être gardé, à afficher à l'utilisateur.
  */
 export async function exportProjectV1(project: Project, fileName: string): Promise<{ name: string | null; losses: Awaited<ReturnType<typeof projectToV1>>['losses'] }> {

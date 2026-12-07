@@ -60,7 +60,7 @@ describe('marques « ? » hors de l’unifilaire', () => {
     const { p, read } = project();
     act(() => {
       useStore.getState().setLang('fr');
-      useStore.getState().loadProject(p, 'essai.voltaplan');
+      useStore.getState().loadProject(p, 'essai.ampliplan');
       useStore.getState().select(read);
     });
     host = document.createElement('div');

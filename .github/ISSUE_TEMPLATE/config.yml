@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
   - name: Faille de sécurité (signalement privé)
-    url: https://github.com/SebastienBatteur/voltaplan/security/advisories/new
+    url: https://github.com/SebastienBatteur/ampliplan/security/advisories/new
     about: Ne jamais signaler une faille dans un ticket public.
   - name: Guide d'utilisation
-    url: https://voltaplan.org/guide.html
+    url: https://ampliplan.org/guide.html
     about: Questions d'utilisation, pas à pas.

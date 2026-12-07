@@ -2,5 +2,5 @@
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 fn main() {
-    voltaplan_lib::run()
+    ampliplan_lib::run()
 }

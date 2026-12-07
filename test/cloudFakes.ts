@@ -1,6 +1,6 @@
 /**
  * Services SIMULÉS pour les tests (aucun appel réseau) : Dropbox (API v2) et Google Drive (API v3), réduits aux
- * appels de Voltaplan et écrits d'après leur documentation [à vérifier avec de vrais comptes]. Chaque faux service
+ * appels d’Ampliplan et écrits d'après leur documentation [à vérifier avec de vrais comptes]. Chaque faux service
  * garde ses fichiers en mémoire, journalise les appels et permet d'injecter des pannes (`before`).
  */
 export type Call = { url: string; method: string; headers: Record<string, string>; body?: unknown };

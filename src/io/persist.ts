@@ -116,7 +116,7 @@ export async function persistIfDataStored(hasData: () => Promise<boolean> = hasS
 /**
  * Safari (macOS) ou tout navigateur sur iPhone / iPad, hors application installée : les données du site
  * peuvent être effacées après quelques jours sans visite [à vérifier selon la version]. On conseille
- * d'installer Voltaplan sur l'écran d'accueil ou de garder les projets en fichier.
+ * d'installer Ampliplan sur l'écran d'accueil ou de garder les projets en fichier.
  */
 export function needsInstallAdvice(nav: Pick<Navigator, 'userAgent' | 'maxTouchPoints'> & { standalone?: boolean } = navigator, standalone?: boolean): boolean {
   try {
