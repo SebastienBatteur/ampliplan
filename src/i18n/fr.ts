@@ -557,6 +557,7 @@ export const fr = {
   'print.boardLabel.earthing': "Schéma de mise à la terre",
   'print.boardLabel.icc': "Icc",
   'print.boardLabel.supply': "Alimentation",
+  'print.boardLabel.mono': "mono 230 V",
   'print.boardLabel.board': "Tableau",
   'print.boardLabel.hazard': "Danger électrique",
   'qr.textTitle': "Installation électrique — dossier {n}",

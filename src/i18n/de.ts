@@ -613,6 +613,7 @@ export const de: Partial<Dict> = {
   "print.boardLabel.earthing": "Erdungssystem",
   "print.boardLabel.icc": "Icc",
   "print.boardLabel.supply": "Einspeisung",
+  "print.boardLabel.mono": "einphasig 230 V",
   "print.boardLabel.board": "Verteiler",
   "print.boardLabel.hazard": "Elektrische Gefahr",
   "qr.textTitle": "Elektrische Installation — Dossier {n}",

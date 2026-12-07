@@ -558,6 +558,7 @@ export const nl: Partial<Dict> = {
   'print.boardLabel.earthing': "Aardingsstelsel",
   'print.boardLabel.icc': "Icc",
   'print.boardLabel.supply': "Voeding",
+  'print.boardLabel.mono': "eenfasig 230 V",
   'print.boardLabel.board': "Bord",
   'print.boardLabel.hazard': "Elektrisch gevaar",
   'qr.textTitle': "Elektrische installatie — dossier {n}",

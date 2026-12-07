@@ -51,7 +51,7 @@ describe('étiquettes de porte des tableaux', () => {
     p.meta.supply = '3N x 400V ~ 50Hz';
     const main = enclosures(p.roots)[0].board;
     const sub = createNode('board', { name: 'Garage' });
-    main.children.push({ ...createNode('protection', { device: 'mcb', ratedCurrent: 32 }), children: [{ ...createNode('cable'), children: [sub] }] });
+    main.children.push({ ...createNode('protection', { device: 'mcb', ratedCurrent: 32, poles: '4P' }), children: [{ ...createNode('cable'), children: [sub] }] });
     return p;
   }
 
@@ -83,6 +83,21 @@ describe('étiquettes de porte des tableaux', () => {
     expect(c[2]).toContain('Tableau : Garage');
     // Icc du sous-tableau non saisi : ligne à compléter, jamais une valeur supposée
     expect(c[2]).toContain('Icc : <span class="blank short"></span> kA');
+  });
+
+  it('alimentation du sous-tableau selon les pôles de sa protection ; Icc de 0 kA imprimé tel quel', () => {
+    const p = project();
+    const feeder = enclosures(p.roots)[0].board.children.at(-1)!;
+    feeder.props.poles = '2P';
+    enclosures(p.roots)[1].board.props.icc = 0;
+    let c = cards(p);
+    expect(c[0]).toContain('Alimentation : 3N x 400V ~ 50Hz');
+    expect(c[2]).toContain('Alimentation : mono 230 V');
+    expect(c[2]).toContain('Icc : 0 kA');
+    // Pôles inconnus : à compléter à la main
+    delete feeder.props.poles;
+    c = cards(p);
+    expect(c[2]).toContain('Alimentation : <span class="blank"></span>');
   });
 
   it('schéma de mise à la terre inconnu : cases à cocher', () => {

@@ -4,7 +4,8 @@
  *  - sinon un court texte lisible hors ligne par n'importe quel lecteur de QR code : dossier, adresse, installateur,
  *    téléphone.
  */
-import type { ProjectMeta } from '../model/types';
+import type { ElNode, Project, ProjectMeta } from '../model/types';
+import { ancestors } from '../model/tree';
 
 type T = (k: string, p?: Record<string, string | number>) => string;
 
@@ -29,4 +30,20 @@ export function qrLabelPayload(meta: ProjectMeta, t: T): string {
     meta.installer?.email,
   ];
   return lines.filter((l) => l && l.trim()).join('\n');
+}
+
+/**
+ * Alimentation d'un tableau pour son étiquette. Tableau principal : réseau du projet. Sous-tableau d'une installation
+ * triphasée : selon les pôles de sa protection d'alimentation (tri- ou tétrapolaire : réseau du projet ; sinon
+ * monophasé 230 V) ; pôles inconnus : `undefined` (à compléter à la main, jamais supposé).
+ */
+export function boardSupply(project: Project, board: ElNode, main: boolean, t: T): string | undefined {
+  const supply = project.meta.supply?.trim() || undefined;
+  if (main || !supply || !/^\s*3/.test(supply)) return supply;
+  const feeder = ancestors(project.roots, board.id)
+    .reverse()
+    .find((n) => n.kind === 'protection');
+  const poles = String(feeder?.props.poles ?? '');
+  if (!poles) return undefined;
+  return /^[34]/.test(poles) ? supply : t('print.boardLabel.mono');
 }

@@ -558,6 +558,7 @@ export const en: Partial<Dict> = {
   'print.boardLabel.earthing': "Earthing system",
   'print.boardLabel.icc': "Icc",
   'print.boardLabel.supply': "Supply",
+  'print.boardLabel.mono': "single-phase 230 V",
   'print.boardLabel.board': "Board",
   'print.boardLabel.hazard': "Electrical hazard",
   'qr.textTitle': "Electrical installation — file {n}",

@@ -27,7 +27,7 @@ import { getRulePack } from '../rules';
 import { BomTable } from '../ui/BomPanel';
 import { QrCode } from '../ui/QrCode';
 import { fmtNum } from '../ui/labels';
-import { isHttpsUrl, qrLabelPayload } from './qrLabel';
+import { boardSupply, isHttpsUrl, qrLabelPayload } from './qrLabel';
 import { circuitRows } from './circuitList';
 import { unifilarPages } from './unifilarPages';
 import { EARTH_EXTRA_MEASURES_ABOVE, EARTH_MAX, INSULATION_MIN, RCD_TRIP_MAX } from '../regulations/be/values';
@@ -482,7 +482,8 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     // à la main (jamais supposée). Tableau principal : 90 × 60 mm, avec les coordonnées ; sous-tableau : 70 × 45 mm.
     const boards = encs.length ? encs.map((e) => e.board) : [null];
     const card = (b: ElNode | null, main: boolean, k: string) => {
-      const icc = typeof b?.props.icc === 'number' && b.props.icc > 0 ? b.props.icc : undefined;
+      const icc = typeof b?.props.icc === 'number' && Number.isFinite(b.props.icc) && b.props.icc >= 0 ? b.props.icc : undefined;
+      const supply = b ? boardSupply(project, b, main, t) : m.supply?.trim();
       return (
         <div key={k} className={'qr-label board-label' + (main ? '' : ' sub')}>
           <div className="qr-label-code">
@@ -496,7 +497,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
             </strong>
             <div>
               {t('print.boardLabel.supply')}
-              {t('punct.colon')} {m.supply?.trim() || <span className="blank" />}
+              {t('punct.colon')} {supply || <span className="blank" />}
             </div>
             <div>
               {t('print.boardLabel.icc')}
