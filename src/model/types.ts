@@ -83,7 +83,7 @@ export interface ProjectMeta {
   inspectionBody?: string;
   drawnBy?: string;
   date: string; // ISO
-  supply: string; // ex. "3 x 230V ~ 50Hz" (sans neutre) ou "3N x 400V ~ 50Hz"
+  supply: string; // ex. "2 x 230V ~ 50Hz", "1N x 230V ~ 50Hz" (phase et neutre), "3 x 230V ~ 50Hz" (sans neutre) ou "3N x 400V ~ 50Hz"
   /** Schéma de liaison à la terre ; absent = inconnu (jamais « TT » supposé : constat R-EARTHING-UNKNOWN). */
   earthing?: 'TT' | 'TN' | 'IT';
   /** Code EAN du point de raccordement (demandé par les organismes agréés). */

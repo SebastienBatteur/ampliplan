@@ -2,7 +2,9 @@
 import { describe, expect, it } from 'vitest';
 import { createNode, emptyProject, findNode, walk } from '../src/model/tree';
 import type { ElNode, Project } from '../src/model/types';
-import { applySupplyChange, incompatibilities, mainSwitch, phaseCounts, planSupplyChange } from '../src/plan/supplyChange';
+import { applySupplyChange, incompatibilities, mainSwitch, phaseCounts, planSupplyChange, supplyKind } from '../src/plan/supplyChange';
+import { singlePhasePoles } from '../src/model/contextProps';
+import { calcCircuit } from '../src/calc/electrical';
 import { spreadPhases } from '../src/calc/phaseSpread';
 import { regroupNeed } from '../src/plan/rcdGroups';
 import { realBoards } from '../src/plan/roomWiring';
@@ -38,6 +40,23 @@ const rcd30s = (p: Project) => [...walk(p.roots)].map((x) => x.node).filter((n) 
 const sizes = (p: Project) => rcd30s(p).map((r) => [...walk(r.children)].filter((x) => x.node.kind === 'protection').length);
 
 describe('changement de réseau', () => {
+  it('monophasé avec neutre (1N × 230 V) : monophasé, circuits 1P+N, général 1P+N depuis un triphasé, 230 V', () => {
+    expect(supplyKind('1N x 230V ~ 50Hz')).toBe('mono');
+    expect(singlePhasePoles('1N x 230V ~ 50Hz')).toBe('1P+N');
+    expect(singlePhasePoles('2 x 230V ~ 50Hz')).toBe('2P');
+    const p = sample();
+    mainSwitch(p)!.props.poles = '4P';
+    p.meta.supply = '3N x 400V ~ 50Hz';
+    expect(planSupplyChange(p, '1N x 230V ~ 50Hz').main).toMatchObject({ from: '4P', to: '1P+N' });
+    expect(planSupplyChange(p, '2 x 230V ~ 50Hz').main).toMatchObject({ from: '4P', to: '2P' });
+    const one = circuit('Prises', '1P+N');
+    one.props.ratedCurrent = 20;
+    one.children[0].props.length = 20;
+    realBoards(p)[0].children.push(one);
+    p.meta.supply = '1N x 230V ~ 50Hz';
+    expect(calcCircuit(one, p).voltage).toBe(230);
+  });
+
   it('passage en 3N × 400 V : propose le général 4P, la répartition et un troisième 30 mA', () => {
     const p = sample();
     const plan = planSupplyChange(p, '3N x 400V ~ 50Hz');

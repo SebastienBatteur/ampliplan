@@ -29,7 +29,8 @@ export type SupplyKind = 'mono' | 'tri' | 'tetra';
 
 export function supplyKind(supply: unknown): SupplyKind | undefined {
   const s = String(supply ?? '');
-  if (/^\s*2/.test(s)) return 'mono';
+  // Monophasé : 2 × 230 V (deux phases, sans neutre) ou 1N × 230 V (phase et neutre)
+  if (/^\s*(?:2|1\s*N)/i.test(s)) return 'mono';
   if (/^\s*(?:3\s*N|.*400\s*V)/i.test(s)) return 'tetra';
   if (/^\s*3/.test(s)) return 'tri';
   return undefined;
@@ -118,7 +119,9 @@ export function planSupplyChange(project: Project, supply: string, reserve = 0):
   const out: SupplyPlan = { from, to, spread: false, addRcds: 0, regroup: false, rcds: 0, poles: [] };
   if (!to) return out;
   const main = mainSwitch(project);
-  if (main && !MAIN_POLES[to].ok.includes(poles(main))) out.main = { id: main.id, from: poles(main), to: MAIN_POLES[to].to };
+  // Monophasé avec neutre (1N) : interrupteur général 1P+N plutôt que 2P
+  const mainTo = to === 'mono' && /^\s*1\s*N/i.test(supply) ? '1P+N' : MAIN_POLES[to].to;
+  if (main && !MAIN_POLES[to].ok.includes(poles(main))) out.main = { id: main.id, from: poles(main), to: mainTo };
   if (to === 'mono') out.spread = all(project.roots).some((n) => n.kind === 'protection' && PHASES.includes(n.props.phase as Phase));
   else out.spread = realBoards(project).some((b) => phaseGroups(project, b).length > 0);
   const board = realBoards(project)[0];

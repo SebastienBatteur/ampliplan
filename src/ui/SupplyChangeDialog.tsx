@@ -115,7 +115,9 @@ addMessages({
   },
 });
 
-export const SUPPLIES = ['2 x 230V ~ 50Hz', '3 x 230V ~ 50Hz', '3N x 400V ~ 50Hz'];
+/** Réseaux usuels : monophasé sans neutre (2 × 230 V), monophasé avec neutre (1N, raccordement monophasé d'un réseau
+ * 3N × 400 V : 230 V entre phase et neutre), triphasé sans neutre, triphasé avec neutre. */
+export const SUPPLIES = ['2 x 230V ~ 50Hz', '1N x 230V ~ 50Hz', '3 x 230V ~ 50Hz', '3N x 400V ~ 50Hz'];
 
 /** Liste des réseaux usuels (et la valeur actuelle si elle n'en fait pas partie). */
 export function SupplySelect({ value, onChange }: { value: string; onChange: (supply: string) => void }) {

@@ -8,7 +8,7 @@ import type { Project } from '../model/types';
 import { useModalDialog } from './a11y';
 import { attachDocs, DocumentDrop, releaseThumbs, type PendingDoc } from './DocumentDrop';
 
-const SUPPLIES = ['2 x 230V ~ 50Hz', '3 x 230V ~ 50Hz', '3N x 400V ~ 50Hz'];
+const SUPPLIES = ['2 x 230V ~ 50Hz', '1N x 230V ~ 50Hz', '3 x 230V ~ 50Hz', '3N x 400V ~ 50Hz'];
 
 /**
  * Assistant de nouveau projet, en 5 étapes courtes : type d'installation, documents (plan, photos du tableau et du
