@@ -69,6 +69,7 @@ import { makeDisplayImage } from './io/background';
 import { setOpenModels } from './format/assetsIdb';
 import { LegalFooter, LegalLinks } from './ui/LegalFooter';
 import { AboutDialog } from './ui/AboutDialog';
+import { ThemeChoice } from './ui/ThemeChoice';
 import { AppDialogHost, askConfirm } from './ui/appDialog';
 
 /** Lu une seule fois au chargement (puis retiré de l'adresse) : configuration IA reçue d'un autre appareil. */
@@ -634,6 +635,7 @@ export function App() {
               ))}
             </select>
           </label>
+          <ThemeChoice />
           <div className="menu-sep" />
           <LegalLinks menu onAbout={() => setAboutOpen(true)} />
         </ToolbarMore>

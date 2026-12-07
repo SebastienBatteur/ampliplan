@@ -8,6 +8,10 @@ import { importTrikker } from './import/trikker';
 import { registerServiceWorker, watchStaleChunks } from './appUpdate';
 import { persistIfDataStored } from './io/persist';
 import { CrashGuard } from './ui/CrashGuard';
+import { applyTheme, storedTheme } from './ui/theme';
+
+// Thème choisi sur cet appareil, posé avant le premier affichage (pas d'éclair de l'autre thème)
+applyTheme(storedTheme());
 
 // Nouvelle version en ligne pendant que la page est ouverte : proposer de recharger
 watchStaleChunks();

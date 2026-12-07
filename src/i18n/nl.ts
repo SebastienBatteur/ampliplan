@@ -1808,6 +1808,10 @@ export const nl: Partial<Dict> = {
   'plan.hint.elementTouch': "Tik op het plan om te plaatsen: {name}. Daarna kiest u waar het in het eendraadsschema aangesloten wordt. (Lang drukken op het plan: hetzelfde, voor elk element.)",
   'menu.more': 'Meer acties',
   'menu.language': 'Taal',
+  'menu.theme': 'Thema',
+  'theme.system': 'Zoals het systeem',
+  'theme.light': 'Licht',
+  'theme.dark': 'Donker',
   'board.settings': 'Instellingen van het verdeelbord',
   'plan.tools': 'Gereedschap voor het plan',
   // --- cloud dossiers / Drive ---

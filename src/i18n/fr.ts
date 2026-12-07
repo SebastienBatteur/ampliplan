@@ -1814,6 +1814,10 @@ export const fr = {
   'plan.hint.elementTouch': "Touchez le plan pour placer : {name}. Vous choisirez ensuite où il se branche dans l'unifilaire. (Appui long sur le plan : même chose, pour n'importe quel élément.)",
   'menu.more': "Plus d'actions",
   'menu.language': 'Langue',
+  'menu.theme': 'Thème',
+  'theme.system': 'Comme le système',
+  'theme.light': 'Clair',
+  'theme.dark': 'Sombre',
   'board.settings': 'Réglages du tableau',
   'plan.tools': 'Outils du plan',
   // --- cloud dossiers / Drive ---

@@ -5,31 +5,52 @@
   --brand-lime: #d3d93e;
   --bg: #f7f9f8;
   --panel: #ffffff;
+  /* Séparateurs décoratifs ; --control-border : contour des champs (3,5:1 sur blanc, WCAG 1.4.11) */
   --border: #dce5e1;
+  --control-border: #7c8c84;
   --text: #14251f;
   --muted: #58665e;
   --accent: #0b795f;
   --accent-hover: #055d45;
   --accent-bg: #eaf5f0;
-  /* Texte posé sur --accent, et sur les couleurs d'état (pastilles, compteurs) */
+  /* Texte posé sur --accent, et sur les couleurs d'état (compteurs) */
   --on-accent: #ffffff;
   --on-status: #ffffff;
+  /* Contour du focus clavier : émeraude foncé en thème clair, citron en thème sombre */
+  --focus: #055d45;
   --chain: #e8590c;
   --chain-bg: #fff1e6;
   --canvas: #ffffff;
   --ink: #1d2330;
   --wall: #5b6270;
+  /* Couleurs fonctionnelles (texte et icône) et leurs fonds de pastille (charte § 3.3) */
   --error: #ba2423;
   --warning: #93420f;
-  --info: #475566;
+  --info: #2953a1;
+  --neutral: #475566;
   --ok: #136335;
+  --error-bg: #fee2e2;
+  --warning-bg: #fef3c7;
+  --info-bg: #dbeafe;
+  --neutral-bg: #f1f5f9;
+  --ok-bg: #dcfce7;
+  /* Typographie (charte § 4) : Inter pour l'interface, IBM Plex Mono pour les références et les valeurs */
+  --font-ui: 'Inter Variable', Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'Cascadia Mono', Consolas, monospace;
+  /* Rayons (charte § 5) : champs, boutons, cartes, dialogues */
+  --radius-field: 6px;
+  --radius-control: 8px;
+  --radius-card: 12px;
+  --radius-dialog: 16px;
   color-scheme: light;
 }
+/* Thème : celui du système par défaut ; un choix manuel (menu ⋯ → Thème) pose data-theme sur <html> */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme='light']) {
     --bg: #101c18;
     --panel: #192b24;
     --border: #3b5147;
+    --control-border: #82998d;
     --text: #f1f7f3;
     --muted: #a9bdb3;
     --accent: #34b48b;
@@ -38,6 +59,7 @@
     --accent-bg: #1d3a2f;
     --on-accent: #14251f;
     --on-status: #14251f;
+    --focus: #d3d93e;
     --chain: #ff922b;
     --chain-bg: #3a2a1c;
     --canvas: #11141a;
@@ -45,10 +67,47 @@
     --wall: #8a93a3;
     --error: #fca5a5;
     --warning: #fcd34d;
-    --info: #cbd5e1;
+    --info: #93c5fd;
+    --neutral: #cbd5e1;
     --ok: #86efac;
+    --error-bg: color-mix(in srgb, var(--error) 14%, var(--panel));
+    --warning-bg: color-mix(in srgb, var(--warning) 14%, var(--panel));
+    --info-bg: color-mix(in srgb, var(--info) 14%, var(--panel));
+    --neutral-bg: color-mix(in srgb, var(--neutral) 12%, var(--panel));
+    --ok-bg: color-mix(in srgb, var(--ok) 14%, var(--panel));
     color-scheme: dark;
   }
+}
+:root[data-theme='dark'] {
+  --bg: #101c18;
+  --panel: #192b24;
+  --border: #3b5147;
+  --control-border: #82998d;
+  --text: #f1f7f3;
+  --muted: #a9bdb3;
+  --accent: #34b48b;
+  --accent-hover: #3dbe94;
+  /* Charte : #23483a ; assombri pour un texte émeraude lisible dessus (4,7:1 au lieu de 3,9:1) */
+  --accent-bg: #1d3a2f;
+  --on-accent: #14251f;
+  --on-status: #14251f;
+  --focus: #d3d93e;
+  --chain: #ff922b;
+  --chain-bg: #3a2a1c;
+  --canvas: #11141a;
+  --ink: #dfe3ea;
+  --wall: #8a93a3;
+  --error: #fca5a5;
+  --warning: #fcd34d;
+  --info: #93c5fd;
+  --neutral: #cbd5e1;
+  --ok: #86efac;
+  --error-bg: color-mix(in srgb, var(--error) 14%, var(--panel));
+  --warning-bg: color-mix(in srgb, var(--warning) 14%, var(--panel));
+  --info-bg: color-mix(in srgb, var(--info) 14%, var(--panel));
+  --neutral-bg: color-mix(in srgb, var(--neutral) 12%, var(--panel));
+  --ok-bg: color-mix(in srgb, var(--ok) 14%, var(--panel));
+  color-scheme: dark;
 }
 * {
   box-sizing: border-box;
@@ -73,7 +132,7 @@ html {
   touch-action: manipulation;
 }
 body {
-  font: 14px/1.4 system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font: 14px/1.45 var(--font-ui);
   /* Après « font », qui le remettrait à zéro : pictogrammes (⚡ ⚙ ⚠ ✓ ✕…) en version texte, pas en emoji couleur
      (navigateurs récents ; U+FE0E dans le texte sinon) */
   font-variant-emoji: text;
@@ -89,7 +148,7 @@ input {
 button {
   background: var(--panel);
   border: 1px solid var(--border);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 4px 10px;
   cursor: pointer;
 }
@@ -157,13 +216,30 @@ input[type='number'],
 input[type='date'],
 input:not([type]) {
   background: var(--panel);
-  border: 1px solid var(--border);
-  border-radius: 6px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius-field);
   padding: 4px 6px;
   min-width: 0;
 }
+/* Focus clavier visible (charte § 5) : 2 px, décalé de 2 px */
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
 .muted {
   color: var(--muted);
+}
+/* Références, identifiants de règle, valeurs techniques */
+code,
+kbd,
+.mono {
+  font-family: var(--font-mono);
+}
+/* Chiffres de même largeur dans les tableaux et les mesures */
+table,
+.num,
+input[type='number'] {
+  font-variant-numeric: tabular-nums;
 }
 .small {
   font-size: 12px;
@@ -806,7 +882,7 @@ main {
   margin-left: auto;
   color: var(--muted);
   font-size: 12px;
-  font-family: ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 .badge {
   font-size: 12px;

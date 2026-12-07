@@ -1808,6 +1808,10 @@ export const en: Partial<Dict> = {
   'plan.hint.elementTouch': 'Tap the plan to place: {name}. You will then choose where it connects in the single-line diagram. (Long-press on the plan: same thing, for any element.)',
   'menu.more': 'More actions',
   'menu.language': 'Language',
+  'menu.theme': 'Theme',
+  'theme.system': 'Same as system',
+  'theme.light': 'Light',
+  'theme.dark': 'Dark',
   'board.settings': 'Board settings',
   'plan.tools': 'Plan tools',
   // --- cloud dossiers / Drive ---
