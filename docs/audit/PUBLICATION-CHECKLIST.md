@@ -29,7 +29,7 @@ données distantes, DNS.
 | A7 | **Installateurs de bureau** : les 30 artefacts de test non signés ont été **supprimés** (2026-11-24, à la demande du propriétaire). Pour tester l'écriture atomique, relancer `release.yml` à la main sur la branche `tauri-ecriture-atomique-v2` (artefacts seulement, aucune release) ; présenter le bureau comme « aperçu non signé » dans l'annonce | **fait** (suppression) ; annonce à décider | propriétaire |
 | A8 | **Stockage cloud** : présenté comme expérimental, ou au moins un fournisseur (OneDrive) validé avec de vrais comptes (scénarios C1 à C10 de [tests-cloud-reels.md](../tests-cloud-reels.md)) après création des applications OAuth ([oauth-configuration.md](../oauth-configuration.md)) | en cours : Google Drive configuré (`VITE_GOOGLE_CLIENT_ID` injecté et publié le 2026-11-24) ; OneDrive et Dropbox à créer ; essais réels à faire | propriétaire |
 | A9 | Bouton « Sponsor » : inscription à GitHub Sponsors faite, sinon retirer ou remplacer la ligne de `FUNDING.yml` | **fait** (page GitHub Sponsors active, vérifiée le 2026-12-07) | — |
-| A10 | Activer *Private vulnerability reporting*, *Secret scanning* et *Push protection* dans les réglages du dépôt | en partie : *Private vulnerability reporting* **activé** le 2026-12-07 (contact privé de PRIVACY.md et SECURITY.md) ; *Secret scanning* et *Push protection* encore désactivés | propriétaire |
+| A10 | Activer *Private vulnerability reporting*, *Secret scanning* et *Push protection* dans les réglages du dépôt | **fait** le 2026-12-07 : *Private vulnerability reporting* (contact privé de PRIVACY.md et SECURITY.md), *Secret scanning* et *Push protection* activés | — |
 
 ## B. Bloquant pour la version stable
 
