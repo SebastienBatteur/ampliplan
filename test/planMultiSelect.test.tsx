@@ -3,6 +3,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { PlanView } from '../src/ui/PlanView';
+import { AppDialogHost } from '../src/ui/appDialog';
 import { useStore } from '../src/store';
 import { createNode, emptyProject, findNode } from '../src/model/tree';
 import type { PlanPage, Project, Pt } from '../src/model/types';
@@ -118,24 +119,33 @@ describe('plan : sélection multiple', () => {
     expect(panel()).not.toBeNull(); // la sélection reste après le déplacement
   });
 
-  it('Suppr efface tout le groupe ; une annulation le rend', () => {
+  it('Suppr : choix entre retirer du plan et supprimer ; supprimer efface tout le groupe, une annulation le rend', async () => {
     const { p, a, b } = sample();
     act(() => {
       useStore.getState().setLang('fr');
       useStore.getState().loadProject(p, 't.voltaplan');
     });
     const svg = mount();
+    const dlg = document.createElement('div');
+    document.body.append(dlg);
+    const dlgRoot = createRoot(dlg);
+    act(() => dlgRoot.render(<AppDialogHost />));
     click(sym(a), svg, { x: 2000, y: 2000 }, { ctrlKey: true });
     click(sym(b), svg, { x: 3000, y: 2000 }, { ctrlKey: true });
     act(() => {
       window.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true }));
     });
+    expect(document.querySelector('.app-dialog-text')?.textContent).toContain('ces 2 éléments');
+    const del = [...document.querySelectorAll('.app-dialog button')].find((x) => x.textContent === 'Supprimer') as HTMLButtonElement;
+    await act(async () => del.click());
     const after = useStore.getState().project;
     expect(findNode(after.loose, a)).toBeFalsy();
     expect(findNode(after.loose, b)).toBeFalsy();
     act(() => useStore.getState().undo());
     expect(findNode(useStore.getState().project.loose, a)).toBeTruthy();
     expect(findNode(useStore.getState().project.loose, b)).toBeTruthy();
+    act(() => dlgRoot.unmount());
+    dlg.remove();
   });
 });
 

@@ -6,6 +6,7 @@ import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, beforeAll, describe, expect, it } from 'vitest';
 import { PlanView } from '../src/ui/PlanView';
+import { AppDialogHost } from '../src/ui/appDialog';
 import { useStore } from '../src/store';
 import { createNode, emptyPage, emptyProject } from '../src/model/tree';
 import type { Project } from '../src/model/types';
@@ -41,7 +42,14 @@ function mount() {
   host = document.createElement('div');
   document.body.append(host);
   root = createRoot(host);
-  act(() => root!.render(<PlanView />));
+  act(() =>
+    root!.render(
+      <>
+        <PlanView />
+        <AppDialogHost />
+      </>,
+    ),
+  );
   return host;
 }
 
@@ -99,5 +107,51 @@ describe('symbole sélectionné sur le plan', () => {
     act(() => unplace.click());
     expect(useStore.getState().project.plan.pages[0].symbols).toHaveLength(0);
     expect(el.querySelector('.plan-symbol-panel')).toBeNull();
+  });
+
+  it('clic droit sur un symbole : « Retirer du plan » à côté de « Supprimer »', () => {
+    useStore.getState().setLang('fr');
+    const { p, a } = sample();
+    useStore.getState().loadProject(p, 'test.json');
+    act(() => useStore.getState().setPage(0));
+    const el = mount();
+    const sym = el.querySelector(`[data-node="${a}"]`)!;
+    act(() => {
+      sym.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true, clientX: 100, clientY: 100 }));
+    });
+    const items = [...document.querySelectorAll('.add-menu [role="menuitem"]')];
+    const labels = items.map((x) => x.textContent);
+    expect(labels).toContain('Retirer du plan');
+    expect(labels.indexOf('Retirer du plan')).toBeLessThan(labels.indexOf('Supprimer (Suppr)'));
+    act(() => (items.find((x) => x.textContent === 'Retirer du plan') as HTMLElement).click());
+    expect(useStore.getState().project.plan.pages[0].symbols).toHaveLength(0);
+    expect(useStore.getState().project.loose.some((n) => n.id === a)).toBe(true);
+  });
+
+  it('Suppr ou Retour arrière : choix entre retirer du plan et supprimer', async () => {
+    useStore.getState().setLang('fr');
+    const { p, a } = sample();
+    useStore.getState().loadProject(p, 'test.json');
+    act(() => useStore.getState().setPage(0));
+    act(() => useStore.getState().select(a));
+    mount();
+    const press = (key: string) =>
+      act(() => {
+        document.body.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      });
+    const dialogButtons = () => [...document.querySelectorAll('.app-dialog button')] as HTMLButtonElement[];
+    // Retour arrière, puis « Retirer du plan » : l'élément reste dans l'installation
+    press('Backspace');
+    expect(document.querySelector('.app-dialog-text')?.textContent).toContain('retirer du plan');
+    expect(dialogButtons().map((b) => b.textContent)).toEqual(['Annuler', 'Retirer du plan', 'Supprimer']);
+    await act(async () => dialogButtons()[1].click());
+    expect(useStore.getState().project.plan.pages[0].symbols).toHaveLength(0);
+    expect(useStore.getState().project.loose.some((n) => n.id === a)).toBe(true);
+    act(() => useStore.getState().undo());
+    act(() => useStore.getState().select(a));
+    // Suppr, puis « Supprimer » : l'élément quitte l'installation
+    press('Delete');
+    await act(async () => dialogButtons()[2].click());
+    expect(useStore.getState().project.loose.some((n) => n.id === a)).toBe(false);
   });
 });

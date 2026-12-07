@@ -1,5 +1,5 @@
 import { NumberField } from './NumberField';
-import { askConfirm, askText, showMessage } from './appDialog';
+import { askChoice, askConfirm, askText, showMessage } from './appDialog';
 import { AddMenu } from './AddMenu';
 import { useEffect, useRef, useState, useMemo } from 'react';
 import { usePlanGroup } from './nodeGroup';
@@ -595,7 +595,13 @@ export function PlanView() {
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && groupNow.length > 1) {
         e.stopImmediatePropagation();
         e.preventDefault();
-        deleteGroupNow();
+        // Éléments de l'installation dans le groupe : supprimer, ou seulement les retirer du plan
+        if (groupNodes.size) void removeOrUnplace({ group: groupNow });
+        else deleteGroupNow();
+      } else if ((e.key === 'Delete' || e.key === 'Backspace') && !sel && selSymbol) {
+        e.stopImmediatePropagation();
+        e.preventDefault();
+        void removeOrUnplace({ node: selSymbol.nodeId });
       } else if ((e.key === 'Delete' || e.key === 'Backspace') && sel) {
         e.stopImmediatePropagation();
         e.preventDefault();
@@ -667,6 +673,21 @@ export function PlanView() {
       setSel(tg.item);
       deleteSelOf(tg.item);
     }
+  };
+  /**
+   * Suppr ou Retour arrière sur un élément de l'installation posé sur le plan : le supprimer de l'installation, ou
+   * seulement le retirer du plan (il reste dans l'unifilaire, « pas encore placé »). Retirer est le choix par défaut.
+   */
+  const removeOrUnplace = async (tg: { node?: string; group?: PlanPick[] }) => {
+    const n = tg.group ? groupNodes.size : 1;
+    const choice = await askChoice(t(n > 1 ? 'plan.removeAskMany' : 'plan.removeAsk', { n }), [
+      { value: 'unplace', label: t('plan.unplace') },
+      { value: 'delete', label: t('action.delete'), danger: true },
+    ]);
+    if (choice === 'unplace') {
+      if (tg.group) editPage((pg) => unplaceGroup(pg, tg.group!));
+      else if (tg.node) unplaceSymbol(tg.node);
+    } else if (choice === 'delete') deleteTarget(tg);
   };
   const pasteAt = (at: Pt | null) => {
     const c = getPlanClip();
@@ -1475,6 +1496,7 @@ export function PlanView() {
               actions: [
                 ...groupActions([...groupNodes]),
                 { label: t('plan.rotate'), run: () => editPage((pg) => rotateGroup(pg, all.group, 90)) },
+                ...(groupNodes.size ? [{ label: t('plan.unplace'), run: () => editPage((pg) => unplaceGroup(pg, all.group)) }] : []),
                 { label: t('plan.menu.copy'), run: () => copySel(all) },
                 { label: t('plan.menu.cut'), run: () => copySel(all) && deleteTarget(all) },
                 { label: t('plan.menu.delete'), run: () => deleteTarget(all), danger: true },
@@ -1505,6 +1527,7 @@ export function PlanView() {
                 ...(el ? nodeActions(el, 'plan', { delete: false }) : []),
                 { label: t('plan.menu.copy'), run: () => copySel(one) },
                 { label: t('plan.menu.cut'), run: () => copySel(one) && deleteTarget(one) },
+                ...(target.nodeId ? [{ label: t('plan.unplace'), run: () => unplaceSymbol(target.nodeId!) }] : []),
                 ...(freeEnd ? [{ label: t('plan.menu.detachEnd'), run: () => setDetachEnd({ index: wi, end: freeEnd }) }] : []),
                 { label: t('plan.menu.delete'), run: () => deleteTarget(one), danger: true },
                 ...paste,

@@ -998,6 +998,8 @@ export const nl: Partial<Dict> = {
   'plan.faceWallsHelp': "Stopcontacten, schakelaars, wandlampen…: het aansluitstreepje wordt naar de dichtste muur gedraaid en volgt als u ze verplaatst. Met de hand draaien stopt het automatisch richten van dat element.",
   'plan.faceWall': "Naar de muur richten",
   'plan.unplace': "Van het plan halen",
+  'plan.removeAsk': "Dit element uit de installatie verwijderen, of alleen van het plan halen? Van het plan gehaald, blijft het in het eendraadschema, « nog niet geplaatst ».",
+  'plan.removeAskMany': "Deze {n} elementen uit de installatie verwijderen, of alleen van het plan halen? Van het plan gehaald, blijven ze in het eendraadschema, « nog niet geplaatst ».",
   'plan.addPage': "Pagina (verdieping) toevoegen",
   'plan.symbolHelp': "Sleep om te verplaatsen. Van het plan halen verwijdert het element niet: het blijft in het eendraadschema, « nog niet geplaatst ».",
   'plan.pageMenuHelp': "Rechtsklik of dubbelklik: pagina hernoemen, verwijderen",

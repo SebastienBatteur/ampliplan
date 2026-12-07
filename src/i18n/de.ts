@@ -1049,6 +1049,8 @@ export const de: Partial<Dict> = {
   "plan.faceWallsHelp": "Steckdosen, Schalter, Wandleuchten …: Der kleine Anschlussstrich zeigt zur nächsten Wand und folgt beim Verschieben. Eine manuelle Drehung beendet die automatische Ausrichtung des Elements.",
   "plan.faceWall": "Zur Wand ausrichten",
   "plan.unplace": "Aus dem Plan entfernen",
+  "plan.removeAsk": "Dieses Element aus der Installation löschen oder nur aus dem Plan entfernen? Aus dem Plan entfernt, bleibt es im Einstrich-Schema, „noch nicht platziert“.",
+  "plan.removeAskMany": "Diese {n} Elemente aus der Installation löschen oder nur aus dem Plan entfernen? Aus dem Plan entfernt, bleiben sie im Einstrich-Schema, „noch nicht platziert“.",
   "plan.addPage": "Seite hinzufügen (Etage)",
   "plan.symbolHelp": "Ziehen zum Verschieben. Vom Plan entfernen löscht das Element nicht: Es bleibt im Einstrich-Schema, „noch nicht platziert“.",
   "plan.pageMenuHelp": "Rechtsklick oder Doppelklick: Seite umbenennen, löschen",

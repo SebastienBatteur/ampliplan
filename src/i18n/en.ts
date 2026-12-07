@@ -998,6 +998,8 @@ export const en: Partial<Dict> = {
   'plan.faceWallsHelp': "Sockets, switches, wall lights…: the small connection stroke is turned towards the nearest wall, and follows when they are moved. Rotating by hand stops the automatic orientation for that element.",
   'plan.faceWall': "Face the wall",
   'plan.unplace': "Remove from plan",
+  'plan.removeAsk': "Delete this element from the installation, or only remove it from the plan? Removed, it stays in the single-line diagram, “not placed yet”.",
+  'plan.removeAskMany': "Delete these {n} elements from the installation, or only remove them from the plan? Removed, they stay in the single-line diagram, “not placed yet”.",
   'plan.addPage': "Add a page (floor)",
   'plan.symbolHelp': "Drag to move. Removing from the plan does not delete the item: it stays in the single-line diagram, “not yet placed”.",
   'plan.pageMenuHelp': "Right-click or double-click: rename, delete the page",

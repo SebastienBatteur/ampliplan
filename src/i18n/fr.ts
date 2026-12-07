@@ -997,6 +997,8 @@ export const fr = {
   'plan.faceWallsHelp': "Prises, interrupteurs, appliques… : le petit trait de raccordement est tourné vers le mur le plus proche, et suit si on les déplace. Une rotation à la main arrête l'orientation automatique de l'élément.",
   'plan.faceWall': "Orienter vers le mur",
   'plan.unplace': "Retirer du plan",
+  'plan.removeAsk': "Supprimer cet élément de l'installation, ou seulement le retirer du plan ? Retiré, il reste dans l'unifilaire, « pas encore placé ».",
+  'plan.removeAskMany': "Supprimer ces {n} éléments de l'installation, ou seulement les retirer du plan ? Retirés, ils restent dans l'unifilaire, « pas encore placés ».",
   'plan.addPage': "Ajouter une page (étage)",
   'plan.symbolHelp': "Glissez pour déplacer. Retirer du plan ne supprime pas l'élément : il reste dans l'unifilaire, « pas encore placé ».",
   'plan.pageMenuHelp': "Clic droit ou double-clic : renommer, supprimer la page",

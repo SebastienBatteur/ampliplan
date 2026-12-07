@@ -21,7 +21,11 @@ type Request = { id: number } & (
   | { kind: 'message'; text: string; done: (v: undefined) => void }
   | { kind: 'confirm'; text: string; done: (v: boolean) => void }
   | { kind: 'text'; text: string; value: string; done: (v: string | null) => void }
+  | { kind: 'choice'; text: string; choices: Choice[]; done: (v: string | null) => void }
 );
+
+/** Bouton d'une question à plusieurs réponses : le premier est le choix par défaut (Entrée). */
+export type Choice = { value: string; label: string; danger?: boolean };
 
 let queue: Request[] = [];
 let nextId = 1;
@@ -68,6 +72,15 @@ export function askText(text: string, value = ''): Promise<string | null> {
   return enqueue<string | null>((done) => ({ kind: 'text', text, value, done }));
 }
 
+/**
+ * Question à plusieurs réponses (un bouton par choix, plus « Annuler ») : la valeur du choix, ou null.
+ * Sans fenêtre de l'appli : « OK » du navigateur vaut le premier choix.
+ */
+export function askChoice(text: string, choices: Choice[]): Promise<string | null> {
+  if (!hosts) return Promise.resolve(window.confirm(text) ? (choices[0]?.value ?? null) : null);
+  return enqueue<string | null>((done) => ({ kind: 'choice', text, choices, done }));
+}
+
 /** Fenêtre en cours (tests). */
 export const pendingDialog = () => queue[0];
 
@@ -76,7 +89,8 @@ function Dialog({ req }: { req: Request }) {
   const [value, setValue] = useState(req.kind === 'text' ? req.value : '');
   const input = useRef<HTMLInputElement>(null);
   const cancel = () => (req.kind === 'message' ? req.done(undefined) : req.kind === 'confirm' ? req.done(false) : req.done(null));
-  const ok = () => (req.kind === 'message' ? req.done(undefined) : req.kind === 'confirm' ? req.done(true) : req.done(value));
+  const ok = () =>
+    req.kind === 'message' ? req.done(undefined) : req.kind === 'confirm' ? req.done(true) : req.kind === 'choice' ? req.done(req.choices[0]?.value ?? null) : req.done(value);
   const ref = useModalDialog(cancel);
   const okButton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
@@ -104,9 +118,23 @@ function Dialog({ req }: { req: Request }) {
               {t('dialog.cancel')}
             </button>
           )}
-          <button type="submit" className="primary" ref={okButton}>
-            {t('dialog.ok')}
-          </button>
+          {req.kind === 'choice' ? (
+            req.choices.map((c, i) => (
+              <button
+                key={c.value}
+                type={i === 0 ? 'submit' : 'button'}
+                className={i === 0 ? 'primary' : c.danger ? 'danger' : undefined}
+                ref={i === 0 ? okButton : undefined}
+                onClick={i === 0 ? undefined : () => req.done(c.value)}
+              >
+                {c.label}
+              </button>
+            ))
+          ) : (
+            <button type="submit" className="primary" ref={okButton}>
+              {t('dialog.ok')}
+            </button>
+          )}
         </div>
       </form>
     </div>
