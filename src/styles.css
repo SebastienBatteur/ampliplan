@@ -2735,6 +2735,7 @@ body.resizing-h * {
 .toolbar-more-list a {
   display: flex;
   align-items: center;
+  gap: 6px; /* en flex, l'espace entre une icône et le texte disparaît */
   padding: 6px 10px;
   border-radius: 5px;
   color: var(--text);
