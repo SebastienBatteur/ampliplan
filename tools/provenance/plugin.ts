@@ -71,8 +71,11 @@ export function provenance(opts: { root?: string; env?: Record<string, string | 
         if (f.type === 'asset' && f.fileName.startsWith('ocr/') && f.fileName.endsWith('.js'))
           f.source = legalBanner(embedded, true) + '\n' + (typeof f.source === 'string' ? f.source : new TextDecoder().decode(f.source));
       const ids = [...this.getModuleIds()].filter((m) => /[\\/]node_modules[\\/]/.test(m));
+      // Fichiers tirés d'un paquet par une feuille de style (polices) : ce sont des assets, pas des modules
+      const assets = Object.values(bundle).flatMap((f) => (f.type === 'asset' ? f.originalFileNames : []));
+      const fromPackages = assets.map((a) => resolve(root, a)).filter((a) => /[\\/]node_modules[\\/]/.test(a));
       // Fichiers du moteur OCR copiés tels quels (pas des modules) : leurs paquets sont aussi distribués
-      const list = collectThirdParty([...ids, ...Object.values(ocrFiles())]);
+      const list = collectThirdParty([...ids, ...Object.values(ocrFiles()), ...fromPackages]);
       this.emitFile({ type: 'asset', fileName: THIRD_PARTY_FILE, source: thirdPartyText(embedded.name, list) });
       if (env.OSP_FINGERPRINTS !== '0') {
         // Corpus de fond : code des bibliothèques réellement incluses (jamais caractéristique de ce projet)
