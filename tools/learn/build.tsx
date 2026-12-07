@@ -149,7 +149,7 @@ ${ld}
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="fr_BE">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="../icon.svg">
+<link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>

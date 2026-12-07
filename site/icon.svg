@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="96" fill="#1d4ed8"/>
-  <path d="M286 64 150 292h92l-34 156 154-244h-96z" fill="#facc15" stroke="#fff" stroke-width="10" stroke-linejoin="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Ampliplan"><rect width="512" height="512" rx="112" fill="#0B795F"/><path d="M256 400V328M176 248a80 80 0 0 0 160 0" fill="none" stroke="#D3D93E" stroke-width="36" stroke-linecap="round"/><path d="M292 112H112V400H400V220" fill="none" stroke="#FFFFFF" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/></svg>

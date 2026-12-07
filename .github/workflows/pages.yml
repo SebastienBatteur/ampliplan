@@ -61,7 +61,7 @@ jobs:
           mkdir -p _site
           # « site/. » et non « site/* » : copie aussi les fichiers commençant par un point
           cp -r site/. _site/
-          cp public/icon.svg _site/icon.svg
+          cp public/icon.svg public/favicon.svg public/favicon.ico _site/
           cp -r dist _site/app
           mkdir -p _site/schemas
           cp -r schemas/oss-provenance _site/schemas/

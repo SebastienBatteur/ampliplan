@@ -529,7 +529,7 @@ export function App() {
     <div className="app">
       <header className="toolbar">
         <button type="button" className="brand" title={t('menu.home')} aria-label={t('menu.home')} onClick={() => setHomeOpen(true)}>
-          <span className="logo">{'⚡\uFE0E'}</span> <span className="brand-name">{APP_NAME}</span>
+          <img className="logo" src="./favicon.svg" alt="" width={22} height={22} /> <span className="brand-name">{APP_NAME}</span>
         </button>
         <FileMenu
           actions={[
