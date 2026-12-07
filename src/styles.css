@@ -844,15 +844,18 @@ main {
 
 .banner {
   padding: 8px 12px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
   margin: 8px 0;
 }
 .banner.error {
-  background: color-mix(in srgb, var(--error) 14%, transparent);
+  background: var(--error-bg);
+  border-color: var(--error);
   color: var(--error);
 }
 .banner.ok {
-  background: color-mix(in srgb, var(--ok) 14%, transparent);
+  background: var(--ok-bg);
+  border-color: var(--ok);
   color: var(--ok);
 }
 .finding {
@@ -891,18 +894,41 @@ main {
   font-size: 12px;
   font-family: var(--font-mono);
 }
+/* Pastille de résultat (charte § 3.4, src/ui/StatusBadge.tsx) : contour, fond teinté, icône et libellé ; elle ne
+   ressemble pas à un bouton et n'utilise jamais l'émeraude. Contrastes du texte sur le fond : 5,1:1 à 7,5:1. */
 .badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
   font-size: 12px;
-  padding: 0 6px;
-  border-radius: 4px;
-  color: var(--on-status);
-  background: var(--info);
+  font-weight: 500;
+  line-height: 1.4;
+  padding: 1px 8px 1px 5px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--neutral);
+  background: var(--neutral-bg);
 }
-.badge.error {
-  background: var(--error);
+.badge svg.lucide {
+  width: 14px;
+  height: 14px;
+  vertical-align: 0;
 }
-.badge.warning {
-  background: var(--warning);
+.badge.tone-error {
+  color: var(--error);
+  background: var(--error-bg);
+}
+.badge.tone-warning {
+  color: var(--warning);
+  background: var(--warning-bg);
+}
+.badge.tone-info {
+  color: var(--info);
+  background: var(--info-bg);
+}
+.badge.tone-ok {
+  color: var(--ok);
+  background: var(--ok-bg);
 }
 .hazard {
   font-size: 12px;

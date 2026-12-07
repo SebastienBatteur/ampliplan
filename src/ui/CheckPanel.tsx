@@ -1,4 +1,5 @@
-import { Check } from 'lucide-react';
+import { Check, CircleCheck, TriangleExclamationPoint } from 'lucide-react';
+import { StatusBadge } from './StatusBadge';
 import { useMemo, useState } from 'react';
 import { evaluateProject, officialText, summarize } from '../regulations';
 import { useStore } from '../store';
@@ -267,10 +268,10 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
       }
     >
       <div className="finding-head">
-        <span className={'badge ' + f.severity}>
+        <StatusBadge status={f.status ?? 'warning'}>
           {t('status.' + (f.status ?? 'warning'))}
           {blockingText(f, t)}
-        </span>
+        </StatusBadge>
         {knowledge && (
           <em className="muted small" title={knowledgeHelp !== 'knowledge.help.' + f.knowledge ? knowledgeHelp : undefined}>
             {knowledge}
@@ -406,8 +407,17 @@ export function CheckPanel() {
         </strong> {t('project.installationKind.' + (project.meta.installationKind ?? 'unknown'))}
         {edition && <> — {t('check.edition', { edition: edition.label[lang] ?? edition.label.en ?? edition.id })}</>}
       </p>
-      {blocking > 0 && <div className="banner error">{t('check.blocking', { n: blocking })}</div>}
-      {findings.length === 0 && <div className="banner ok">{t('check.ok')}</div>}
+      {blocking > 0 && (
+        <div className="banner error">
+          {/* Pas l'octogone : un constat bloquant n'est pas forcément une non-conformité (dossier incomplet) */}
+          <TriangleExclamationPoint /> {t('check.blocking', { n: blocking })}
+        </div>
+      )}
+      {findings.length === 0 && (
+        <div className="banner ok">
+          <CircleCheck /> {t('check.ok')}
+        </div>
+      )}
       {/* Résultat par exigence du registre : une exigence non applicable ou sans données n'est jamais comptée satisfaite */}
       <p className="muted small">{t('check.requirements', reqSummary)}</p>
       {findings.length > 0 && (
