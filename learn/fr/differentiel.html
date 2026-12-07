@@ -1,7 +1,7 @@
 <!--
 {
   "title": "Le différentiel (30 mA, 300 mA)",
-  "pageTitle": "Le différentiel 30 mA et 300 mA : principe et règles — Voltaplan",
+  "pageTitle": "Le différentiel 30 mA et 300 mA : principe et règles — Ampliplan",
   "description": "Comment fonctionne un différentiel, pourquoi 300 mA en tête et 30 mA pour certains circuits en Belgique, et ce que signifient les types AC, A, F et B.",
   "rubrique": "protections",
   "order": 4,
@@ -20,7 +20,7 @@
   ],
   "sources": [
     { "label": "RGIE, Livre 1 (installations à basse et très basse tension), version 2026 : texte officiel publié par le SPF Économie (notamment 2.6.4 pour les sensibilités, 4.2.4.3 b, 5.3.5.3 pour le choix et le type, 6.5.8.1, 8.2.1 et 8.2.2 pour les installations existantes, 7.1.4.3 pour la salle de bain)." },
-    { "label": "Voltaplan : règles R-RCD-MAIN, R-RCD30, R-RCD30-MAX, R-RCD-TYPE-A et R-RCD-TRIP de l’aide au contrôle (src/rules/be/rgie.ts)." },
+    { "label": "Ampliplan : règles R-RCD-MAIN, R-RCD30, R-RCD30-MAX, R-RCD-TYPE-A et R-RCD-TRIP de l’aide au contrôle (src/rules/be/rgie.ts)." },
     { "label": "Documentation des fabricants d’interrupteurs différentiels (types AC, A, F, B)." }
   ],
   "updated": "2026-11-27"
@@ -71,7 +71,7 @@
 <p>Dans un tableau courant, le différentiel général 300 mA alimente plusieurs différentiels 30 mA, qui alimentent à leur tour les disjoncteurs des circuits concernés. Voir <a href="organiser-tableau.html">Organiser un tableau</a>.</p>
 
 <h2 id="regles-belges">Quels circuits derrière un 30 mA ?</h2>
-<p>Les règles que vérifie Voltaplan sont les suivantes :</p>
+<p>Les règles que vérifie Ampliplan sont les suivantes :</p>
 <ul>
   <li>tous les circuits sont derrière un différentiel de <strong>300 mA au plus</strong> ;</li>
   <li>sont derrière un <strong>30 mA</strong> : les circuits d’un local avec baignoire ou douche, et ceux qui alimentent le lave-linge, le sèche-linge et le lave-vaisselle. Ce différentiel est placé immédiatement en aval du différentiel général, et celui de la salle de bain est installé hors de la pièce (RGIE, 4.2.4.3 b et 7.1.4.3) ;</li>
@@ -83,7 +83,7 @@
 <p>Répartir les circuits sur plusieurs 30 mA a un avantage pratique : quand l’un déclenche, il ne plonge pas toute la maison dans le noir.</p>
 
 <h2 id="selectivite">Sélectivité</h2>
-<p>Quand un différentiel de 300 mA alimente un 30 mA, une petite fuite sur un circuit aval ne fait déclencher que le 30 mA. Mais la différence de sensibilité <strong>ne garantit pas</strong> une sélectivité totale : une fuite franche, de plusieurs centaines de milliampères, peut faire déclencher les deux en même temps, car aucun des deux n’attend l’autre. Deux différentiels de même sensibilité l’un derrière l’autre ne sont pas sélectifs du tout, et Voltaplan le signale. Pour garantir que seul l’appareil aval coupe, on peut aussi utiliser en amont un différentiel <strong>sélectif</strong> (marqué « S »), légèrement temporisé.</p>
+<p>Quand un différentiel de 300 mA alimente un 30 mA, une petite fuite sur un circuit aval ne fait déclencher que le 30 mA. Mais la différence de sensibilité <strong>ne garantit pas</strong> une sélectivité totale : une fuite franche, de plusieurs centaines de milliampères, peut faire déclencher les deux en même temps, car aucun des deux n’attend l’autre. Deux différentiels de même sensibilité l’un derrière l’autre ne sont pas sélectifs du tout, et Ampliplan le signale. Pour garantir que seul l’appareil aval coupe, on peut aussi utiliser en amont un différentiel <strong>sélectif</strong> (marqué « S »), légèrement temporisé.</p>
 
 <h2 id="types">Les types AC, A, F et B</h2>
 <p>Le type d’un différentiel indique les <strong>formes de courant de fuite</strong> qu’il sait détecter. Les appareils électroniques modernes peuvent produire des fuites qui ne sont pas purement sinusoïdales, et qu’un différentiel trop simple pourrait mal voir.</p>
@@ -96,8 +96,8 @@
     <tr><td>B</td><td>Détecte aussi les fuites en courant continu lisse ; utilisé pour certains équipements spécifiques, selon les indications de leur fabricant.</td></tr>
   </tbody>
 </table>
-<p>Dans une installation domestique, le RGIE impose que tous les différentiels soient <strong>au moins de type A</strong>, le général comme les 30 mA (RGIE, 5.3.5.3 a) : le type AC ne convient donc pas dans une installation neuve. Pour une installation existante qui en comporte, demandez à l’installateur ou à l’organisme agréé ce qui s’applique. Lorsqu’un appareil peut produire une fuite en courant continu (certaines bornes de recharge, pompes à chaleur, onduleurs), le RGIE demande des précautions pour que le différentiel reste efficace (RGIE, 5.3.5.3 f), par exemple un différentiel de type B ou un dispositif de détection prévu par le fabricant : suivez la notice de l’appareil et l’avis de l’installateur. Voltaplan signale tout différentiel de type AC, le général comme les 30 mA (non-conformité dans une partie neuve, point à vérifier dans une partie existante), et un type non renseigné ; vérifiez aussi le type des autres différentiels, y compris le général.</p>
+<p>Dans une installation domestique, le RGIE impose que tous les différentiels soient <strong>au moins de type A</strong>, le général comme les 30 mA (RGIE, 5.3.5.3 a) : le type AC ne convient donc pas dans une installation neuve. Pour une installation existante qui en comporte, demandez à l’installateur ou à l’organisme agréé ce qui s’applique. Lorsqu’un appareil peut produire une fuite en courant continu (certaines bornes de recharge, pompes à chaleur, onduleurs), le RGIE demande des précautions pour que le différentiel reste efficace (RGIE, 5.3.5.3 f), par exemple un différentiel de type B ou un dispositif de détection prévu par le fabricant : suivez la notice de l’appareil et l’avis de l’installateur. Ampliplan signale tout différentiel de type AC, le général comme les 30 mA (non-conformité dans une partie neuve, point à vérifier dans une partie existante), et un type non renseigné ; vérifiez aussi le type des autres différentiels, y compris le général.</p>
 
 <h2 id="essai">Vérifier qu’il fonctionne</h2>
-<p>Le bouton « T » simule une fuite : le différentiel doit déclencher aussitôt. Lors du contrôle, l’<a href="lexique.html#organisme-agree">organisme agréé</a> vérifie le fonctionnement des différentiels avec leur bouton de test et en créant un courant de défaut avec un appareil de mesure. Quand le temps de déclenchement au courant nominal différentiel est mesuré, Voltaplan signale par un avertissement un temps supérieur à 300 ms (500 ms pour un différentiel sélectif) : ces limites viennent des normes de fabrication des différentiels, pas du texte du RGIE. Voir <a href="test-differentiel.html">Tester un différentiel</a> et, s’il déclenche sans raison apparente, <a href="differentiel-qui-saute.html">Un différentiel qui saute</a>.</p>
+<p>Le bouton « T » simule une fuite : le différentiel doit déclencher aussitôt. Lors du contrôle, l’<a href="lexique.html#organisme-agree">organisme agréé</a> vérifie le fonctionnement des différentiels avec leur bouton de test et en créant un courant de défaut avec un appareil de mesure. Quand le temps de déclenchement au courant nominal différentiel est mesuré, Ampliplan signale par un avertissement un temps supérieur à 300 ms (500 ms pour un différentiel sélectif) : ces limites viennent des normes de fabrication des différentiels, pas du texte du RGIE. Voir <a href="test-differentiel.html">Tester un différentiel</a> et, s’il déclenche sans raison apparente, <a href="differentiel-qui-saute.html">Un différentiel qui saute</a>.</p>
 <p>Comme pour toute intervention au tableau : coupez l’alimentation et vérifiez l’absence de tension avant de toucher aux connexions.</p>

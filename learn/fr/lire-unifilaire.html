@@ -1,7 +1,7 @@
 <!--
 {
   "title": "Lire un schéma unifilaire",
-  "pageTitle": "Lire un schéma unifilaire belge (RGIE) — Voltaplan",
+  "pageTitle": "Lire un schéma unifilaire belge (RGIE) — Ampliplan",
   "description": "Comment lire le schéma unifilaire d’une installation belge : sens de lecture, tableau, différentiels, circuits A, B, C, points A1, A2 et étiquettes des câbles.",
   "rubrique": "schemas",
   "order": 1,
@@ -14,7 +14,7 @@
     "Les étiquettes donnent le type et la section des câbles, le calibre des disjoncteurs et la sensibilité des différentiels."
   ],
   "faq": [
-    { "q": "Le schéma doit-il obligatoirement être dessiné de bas en haut ?", "a": "Le RGIE impose le contenu du schéma et ses symboles, pas explicitement le sens du dessin. Mais son exemple officiel (figure 3.1) est dessiné de bas en haut, et c’est la pratique belge courante. Voltaplan le dessine ainsi par défaut, avec une option pour le sens inverse." },
+    { "q": "Le schéma doit-il obligatoirement être dessiné de bas en haut ?", "a": "Le RGIE impose le contenu du schéma et ses symboles, pas explicitement le sens du dessin. Mais son exemple officiel (figure 3.1) est dessiné de bas en haut, et c’est la pratique belge courante. Ampliplan le dessine ainsi par défaut, avec une option pour le sens inverse." },
     { "q": "Que signifie un petit trait oblique avec un chiffre sur un circuit ?", "a": "Il indique le nombre de conducteurs de la canalisation. Comme l’unifilaire dessine un seul trait par circuit, ce repère dit combien de fils passent réellement dans le câble." },
     { "q": "Où trouver le schéma unifilaire de ma maison ?", "a": "Il fait partie du dossier de l’installation : signé par l’installateur et l’organisme agréé, il est remis au propriétaire avec le rapport de contrôle. L’organisme agréé en garde une copie pendant cinq ans et peut en délivrer un duplicata (RGIE, 3.1.2.1). S’il est perdu ou ne correspond plus à la réalité, un électricien peut le refaire après un relevé de l’installation." }
   ],
@@ -112,6 +112,6 @@
 <h2 id="limites">Ce que l’unifilaire ne montre pas</h2>
 <p>L’unifilaire ne dit pas où se trouvent les éléments dans la maison : c’est le rôle du plan de position. Il ne montre pas non plus le trajet des câbles dans les murs ni la façon de raccorder chaque borne. Enfin, il ne garantit rien à lui seul : un schéma peut être faux ou ne plus correspondre à la réalité après des travaux. Avant toute intervention, coupez le circuit au tableau, empêchez sa remise en service et vérifiez l’absence de tension sur place, même si le schéma indique que le point est sur un autre circuit.</p>
 
-<h2 id="voltaplan">Dessiner un unifilaire avec Voltaplan</h2>
-<p>Dans <a href="../app/">Voltaplan</a>, vous décrivez l’installation comme un arbre (tableau, différentiels, disjoncteurs, câbles, points) et l’unifilaire se dessine automatiquement, de bas en haut par défaut, avec les symboles du tableau 2.23. La numérotation A, B, C et A1, A2… est calculée selon les règles ci-dessus, et les étiquettes reprennent les propriétés saisies. Le contrôle signale les données manquantes (calibre, section, sensibilité) et les incohérences, par exemple un câble de 1,5 mm² derrière un disjoncteur de 20 A.</p>
+<h2 id="voltaplan">Dessiner un unifilaire avec Ampliplan</h2>
+<p>Dans <a href="../app/">Ampliplan</a>, vous décrivez l’installation comme un arbre (tableau, différentiels, disjoncteurs, câbles, points) et l’unifilaire se dessine automatiquement, de bas en haut par défaut, avec les symboles du tableau 2.23. La numérotation A, B, C et A1, A2… est calculée selon les règles ci-dessus, et les étiquettes reprennent les propriétés saisies. Le contrôle signale les données manquantes (calibre, section, sensibilité) et les incohérences, par exemple un câble de 1,5 mm² derrière un disjoncteur de 20 A.</p>
 <p>Ce schéma est un document : il ne remplace pas le contrôle de l’installation par un organisme agréé, qui vérifie sur place qu’il correspond à la réalité.</p>

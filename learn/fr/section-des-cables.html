@@ -1,7 +1,7 @@
 <!--
 {
   "title": "La section des câbles",
-  "pageTitle": "Section des câbles : 1,5 ou 2,5 mm², quel disjoncteur ? — Voltaplan",
+  "pageTitle": "Section des câbles : 1,5 ou 2,5 mm², quel disjoncteur ? — Ampliplan",
   "description": "1,5 mm² pour l’éclairage, 2,5 mm² pour les prises : comment la section d’un câble se choisit avec le calibre du disjoncteur, tableau des correspondances.",
   "rubrique": "cables",
   "order": 3,
@@ -15,13 +15,13 @@
   ],
   "faq": [
     { "q": "Peut-on mettre un disjoncteur de 20 A sur du 1,5 mm² ?", "a": "Non. Le câble pourrait chauffer au-delà de ce qu’il supporte sans que le disjoncteur déclenche. Dans une installation domestique, le RGIE limite le disjoncteur à 16 A sur du 1,5 mm² (RGIE, 4.4.1.4). Si le disjoncteur saute trop souvent, il faut répartir les appareils sur plusieurs circuits, pas augmenter le calibre." },
-    { "q": "Pourquoi les prises demandent-elles du 2,5 mm² ?", "a": "C’est une obligation du RGIE : un conducteur isolé de moins de 2,5 mm² n’est admis que dans un circuit sans prise de courant, à de rares exceptions près comme une petite prise de 2,5 A intégrée à un luminaire (RGIE, 5.2.1.2, tableau 5.1). La raison est pratique : on ne sait pas ce qui sera branché (bouilloire, aspirateur, radiateur d’appoint), et le 2,5 mm² admet un disjoncteur de 20 A. Voltaplan signale un circuit de prises en section plus faible." },
+    { "q": "Pourquoi les prises demandent-elles du 2,5 mm² ?", "a": "C’est une obligation du RGIE : un conducteur isolé de moins de 2,5 mm² n’est admis que dans un circuit sans prise de courant, à de rares exceptions près comme une petite prise de 2,5 A intégrée à un luminaire (RGIE, 5.2.1.2, tableau 5.1). La raison est pratique : on ne sait pas ce qui sera branché (bouilloire, aspirateur, radiateur d’appoint), et le 2,5 mm² admet un disjoncteur de 20 A. Ampliplan signale un circuit de prises en section plus faible." },
     { "q": "Mettre une section plus grosse que nécessaire, est-ce un problème ?", "a": "Non pour la sécurité : un câble plus gros chauffe moins et la chute de tension est plus faible. Il coûte plus cher et se tire moins facilement dans les tubes, et les bornes des appareils doivent accepter cette section." }
   ],
   "sources": [
     { "label": "RGIE, Livre 1 (installations à basse et très basse tension), version 2026 : texte officiel publié par le SPF Économie." },
     { "label": "RGIE, Livre 1 : sous-section 4.4.1.4 et tableau 4.11 (calibre maximal en fonction de la section, installations domestiques, p. 116-117) ; sous-section 5.2.1.2 et tableau 5.1 (sections minimales et circuits dédiés, p. 128-130) ; sous-section 5.3.5.2 b (huit socles par circuit, p. 167)." },
-    { "label": "Voltaplan, règles de contrôle (fichier src/rules/be/rgie.ts du code source) : correspondance section ↔ calibre maximal." }
+    { "label": "Ampliplan, règles de contrôle (fichier src/rules/be/rgie.ts du code source) : correspondance section ↔ calibre maximal." }
   ],
   "updated": "2026-11-27"
 }
@@ -47,7 +47,7 @@
   </tbody>
 </table>
 <p>Ces valeurs sont des <strong>maxima</strong>, pas des valeurs à atteindre. Le RGIE demande aussi que le courant admissible du câble suffise pour le circuit, et ce courant admissible dépend de l’isolant, de la construction du câble, du mode de pose et de la température ambiante (RGIE, 4.4.1.4). Un câble posé dans un isolant thermique, groupé avec beaucoup d’autres ou dans un local chaud évacue moins bien sa chaleur : il peut demander un calibre plus faible ou une section plus grande. Les tableaux de courant admissible et la notice du fabricant font alors foi.</p>
-<p>Voltaplan applique ces maxima du tableau 4.11, colonne des disjoncteurs ou colonne des fusibles selon la protection dessinée. Au-delà de 35 mm², le tableau ne donne plus de valeur : il faut vérifier le courant admissible du câble selon son mode de pose.</p>
+<p>Ampliplan applique ces maxima du tableau 4.11, colonne des disjoncteurs ou colonne des fusibles selon la protection dessinée. Au-delà de 35 mm², le tableau ne donne plus de valeur : il faut vérifier le courant admissible du câble selon son mode de pose.</p>
 <figure class="illu">
   <svg viewBox="0 0 640 240" role="img" aria-label="Six sections de cuivre dessinées avec une surface proportionnelle : 1,5 mm² pour 16 A, 2,5 mm² pour 20 A, 4 mm² pour 25 A, 6 mm² pour 40 A, 10 mm² pour 63 A et 16 mm² pour 80 A (calibre maximal du disjoncteur selon le RGIE, installations domestiques), avec leur usage typique.">
     <text class="m" x="15" y="30">Surface de cuivre d’un conducteur (à l’échelle)</text>
@@ -96,8 +96,8 @@
 <h2 id="longueur">La longueur compte aussi</h2>
 <p>Un câble long a plus de résistance : la tension disponible au bout baisse. C’est la <a href="chute-de-tension.html">chute de tension</a>. Sur un circuit très long (un garage au fond du jardin, un grand étage), il faut parfois passer à la section supérieure même si le calibre ne l’exige pas. Une grande longueur peut aussi empêcher le disjoncteur de déclencher assez vite en cas de court-circuit lointain.</p>
 
-<h2 id="voltaplan">Ce que vérifie Voltaplan</h2>
-<p>Dans <a href="../app/">Voltaplan</a>, chaque canalisation porte sa section, et chaque disjoncteur son calibre. Le contrôle signale :</p>
+<h2 id="voltaplan">Ce que vérifie Ampliplan</h2>
+<p>Dans <a href="../app/">Ampliplan</a>, chaque canalisation porte sa section, et chaque disjoncteur son calibre. Le contrôle signale :</p>
 <ul>
   <li>un câble protégé par un calibre trop élevé pour sa section selon le tableau 4.11 (par exemple 1,5 mm² sous 20 A, ou sous un fusible de 16 A) ;</li>
   <li>une section inférieure à 1,5 mm² sur un circuit d’utilisation ;</li>

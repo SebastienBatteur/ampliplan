@@ -1,8 +1,8 @@
 # Section « Apprendre l'électricité » du site
 
 Cours gratuits sur l'électricité de la maison (en français pour l'instant), publiés sous
-`https://voltaplan.org/apprendre/` : 8 rubriques, de la tension et du courant jusqu'à la domotique, un lexique, et un
-exercice de câblage interactif pour chaque montage, avec le schéma unifilaire dessiné par le moteur de Voltaplan.
+`https://ampliplan.org/apprendre/` : 8 rubriques, de la tension et du courant jusqu'à la domotique, un lexique, et un
+exercice de câblage interactif pour chaque montage, avec le schéma unifilaire dessiné par le moteur d'Ampliplan.
 
 ## Où se trouve quoi
 

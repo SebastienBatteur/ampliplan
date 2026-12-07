@@ -3,7 +3,7 @@
 *Texte en langage clair. En cas de contradiction, la licence [AGPL-3.0](../LICENSE) prévaut. Voir en particulier ses sections 15 (absence de
 garantie) et 16 (limitation de responsabilité).*
 
-## Ce qu'est Voltaplan
+## Ce qu'est Ampliplan
 
 Un logiciel **gratuit et open source** qui aide à :
 
@@ -11,9 +11,9 @@ Un logiciel **gratuit et open source** qui aide à :
 - vérifier une partie des règles du RGIE (Belgique) ;
 - préparer le dossier destiné au contrôle par un organisme agréé.
 
-## Ce que Voltaplan n'est pas
+## Ce qu'Ampliplan n'est pas
 
-- **Pas un organisme de contrôle.** Voltaplan ne délivre aucune certification, aucune attestation ni aucun
+- **Pas un organisme de contrôle.** Ampliplan ne délivre aucune certification, aucune attestation ni aucun
   procès-verbal de conformité.
 - **Pas une garantie de conformité.**
   - « Aucune anomalie détectée » signifie seulement qu'aucune anomalie n'a été trouvée **parmi les règles
@@ -38,12 +38,12 @@ une valeur acceptée sans être vérifiée reste signalée « non confirmée ».
 - Vérifier les schémas, les valeurs et les conclusions avant tout usage professionnel. Vous restez responsable de
   l'installation et des documents que vous signez.
 - Respecter les obligations de protection des données envers vos clients (voir [PRIVACY.md](../PRIVACY.md)).
-- Conserver vos propres sauvegardes. Voltaplan protège contre les pertes accidentelles (versions locales,
+- Conserver vos propres sauvegardes. Ampliplan protège contre les pertes accidentelles (versions locales,
   brouillons, conflits), mais ne stocke pas vos projets.
 
 ## Limitation de responsabilité
 
-Voltaplan est fourni **« tel quel », sans garantie**, conformément à la licence AGPL. Dans les limites permises par
+Ampliplan est fourni **« tel quel », sans garantie**, conformément à la licence AGPL. Dans les limites permises par
 la loi, les auteurs ne peuvent être tenus responsables d'un dommage résultant de son utilisation.
 
 Ces avertissements ne remplacent pas la qualité technique : le projet s'efforce de la garantir par des tests, des
@@ -51,5 +51,5 @@ relectures et la transparence des règles appliquées.
 
 ## Gratuité
 
-Voltaplan est et restera gratuit. Les dons sont facultatifs et ne donnent accès à aucune fonction
+Ampliplan est et restera gratuit. Les dons sont facultatifs et ne donnent accès à aucune fonction
 supplémentaire.

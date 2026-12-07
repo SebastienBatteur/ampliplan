@@ -75,7 +75,7 @@ traiter comme le corpus.
 
 Deux possibilités pour l'image :
 
-- **Image composée (recommandé, c'est ce que l'application envoie)** : dans Voltaplan, onglet Tableau, ajouter la
+- **Image composée (recommandé, c'est ce que l'application envoie)** : dans Ampliplan, onglet Tableau, ajouter la
   photo, caler les rangées, puis **« Image pour l'IA »** (visible quand l'IA est activée). L'image exacte qui serait
   envoyée est enregistrée, **sans rien envoyer**. Dans la vérité terrain : `"composed": true`, et `rows` = nombre de
   rangées calées.
@@ -92,7 +92,7 @@ photo) : [tools/ai-eval/examples/](../tools/ai-eval/examples/).
 |---|---|
 | `format` | toujours `"voltaplan-ai-eval/1"` |
 | `image` | nom du fichier image (relatif au fichier de vérité) : `.jpg`, `.jpeg`, `.png`, `.webp` |
-| `composed` | `true` : image composée par Voltaplan ; `false` : photo brute |
+| `composed` | `true` : image composée par Ampliplan ; `false` : photo brute |
 | `rows`, `perRow` | rangées montrées et modules par rangée (comme dans l'application) |
 | `lang` | langue des remarques demandées au modèle (`fr`, `nl`, `en`) |
 | `notes` | libre (strates, date de vérification) — **jamais de nom ni d'adresse** |

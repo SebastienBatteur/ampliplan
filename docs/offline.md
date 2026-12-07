@@ -1,6 +1,6 @@
 # Fonctionnement hors ligne (version web)
 
-Voltaplan n'a pas de serveur : la version web est un ensemble de fichiers statiques (GitHub Pages,
+Ampliplan n'a pas de serveur : la version web est un ensemble de fichiers statiques (GitHub Pages,
 `/<dépôt>/app/`). Un service worker garde une copie de ces fichiers dans le navigateur pour que
 l'application fonctionne sans Internet. L'application de bureau (Tauri) n'en a pas besoin et n'en installe pas.
 
@@ -35,7 +35,7 @@ Google Drive, OneDrive, Dropbox.
   mis en cache. Aucune donnée de projet ne passe par le service worker.
   - page de l'application : celle de la version installée (cohérente avec ses fichiers), réseau en secours ;
   - autres fichiers : copie de la version installée, sinon réseau, sans rien ajouter au cache.
-- **Activation** : les caches des autres versions de Voltaplan (`voltaplan-*`) sont supprimés ; plus
+- **Activation** : les caches des autres versions d'Ampliplan (`voltaplan-*`) sont supprimés ; plus
   d'accumulation d'anciens fichiers. Le cache OCR n'en fait pas partie : ses noms de fichiers contiennent la
   version de tesseract.js.
 
@@ -45,7 +45,7 @@ Une nouvelle version publiée s'installe en arrière-plan (le navigateur vérifi
 et l'application le redemande toutes les heures si elle reste ouverte), puis **attend** : la page ouverte
 continue avec ses propres fichiers, elle ne peut pas charger un morceau d'une autre version.
 
-Le bandeau « Nouvelle version de Voltaplan disponible — Recharger » s'affiche alors
+Le bandeau « Nouvelle version d'Ampliplan disponible — Recharger » s'affiche alors
 (`src/ui/UpdateBanner.tsx`, `src/appUpdate.ts`). En cliquant sur Recharger :
 
 1. si le projet a des modifications non enregistrées, il est d'abord gardé comme **brouillon** dans le
@@ -82,7 +82,7 @@ ou non.
 - Safari (macOS) et tous les navigateurs sur iPhone / iPad peuvent effacer les données d'un site (cache hors
   ligne, IndexedDB, localStorage) après quelques jours sans visite lorsqu'il n'est pas installé sur l'écran
   d'accueil [à vérifier : durée et conditions exactes selon la version d'iOS / Safari]. L'onglet « Navigateur »
-  affiche donc le conseil : « Installez Voltaplan sur l'écran d'accueil ou enregistrez vos projets en fichier ».
+  affiche donc le conseil : « Installez Ampliplan sur l'écran d'accueil ou enregistrez vos projets en fichier ».
 - Application installée sur l'écran d'accueil : stockage séparé de celui de Safari [à vérifier].
 - `navigator.storage.persist()` et `estimate()` : disponibles dans les versions récentes de Safari
   [à vérifier : version minimale] ; sinon, l'information n'est simplement pas affichée.

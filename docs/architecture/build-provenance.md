@@ -86,7 +86,7 @@ Les attestations (`actions/attest-build-provenance`) sont gratuites pour un dép
 un dépôt privé. Elles se vérifient avec :
 
 ```
-gh attestation verify <fichier> --repo SebastienBatteur/voltaplan
+gh attestation verify <fichier> --repo SebastienBatteur/ampliplan
 ```
 
 À défaut d'attestation (fork privé, autre hébergeur), `SHA256SUMS` reste disponible : une alternative gratuite,
@@ -95,7 +95,7 @@ mais pas une preuve d'origine. Une signature GPG ou Sigstore du fichier par le m
 ## Releases et empreintes historiques
 
 Chaque release (tag `v*`) joint au brouillon de release :
-- `voltaplan-web-<v>.zip` ;
+- `ampliplan-web-<v>.zip` ;
 - `build-info-<v>.json`, `fingerprints-<v>.json`, `THIRD-PARTY-LICENSES-web-<v>.txt` ;
 - `sbom-web-<v>.cdx.json` et `sbom-desktop.cdx.json` ;
 - `SHA256SUMS`.
@@ -122,7 +122,7 @@ de similarité, sans intégrité (les fichiers publiés de l'époque ne sont pas
 
 ```
 git config user.signingkey <clé>
-git tag -s v0.2.0 -m "Voltaplan 0.2.0"
+git tag -s v0.2.0 -m "Ampliplan 0.2.0"
 git push origin v0.2.0
 ```
 

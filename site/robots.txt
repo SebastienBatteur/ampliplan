@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://voltaplan.org/sitemap.xml
+Sitemap: https://ampliplan.org/sitemap.xml

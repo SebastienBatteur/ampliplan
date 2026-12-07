@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Guide de Voltaplan</title>
-<meta name="description" content="Guide d'utilisation de Voltaplan : unifilaire, plan, tableau, contrôle RGIE, impression, sauvegardes.">
-<link rel="canonical" href="https://voltaplan.org/guide.html">
-<link rel="alternate" hreflang="fr" href="https://voltaplan.org/guide.html">
-<link rel="alternate" hreflang="nl" href="https://voltaplan.org/nl/guide.html">
-<link rel="alternate" hreflang="en" href="https://voltaplan.org/en/guide.html">
-<link rel="alternate" hreflang="de" href="https://voltaplan.org/de/guide.html">
-<link rel="alternate" hreflang="x-default" href="https://voltaplan.org/guide.html">
+<title>Guide d'Ampliplan</title>
+<meta name="description" content="Guide d'utilisation d'Ampliplan : unifilaire, plan, tableau, contrôle RGIE, impression, sauvegardes.">
+<link rel="canonical" href="https://ampliplan.org/guide.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/guide.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/guide.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/guide.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/guide.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/guide.html">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Voltaplan">
-<meta property="og:title" content="Guide de Voltaplan">
-<meta property="og:description" content="Guide d'utilisation de Voltaplan : unifilaire, plan, tableau, contrôle RGIE, impression, sauvegardes.">
-<meta property="og:url" content="https://voltaplan.org/guide.html">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Guide d'Ampliplan">
+<meta property="og:description" content="Guide d'utilisation d'Ampliplan : unifilaire, plan, tableau, contrôle RGIE, impression, sauvegardes.">
+<meta property="og:url" content="https://ampliplan.org/guide.html">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:locale:alternate" content="nl_BE">
 <meta property="og:locale:alternate" content="en_GB">
@@ -26,14 +26,14 @@
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="./"><img src="icon.svg" alt="">Voltaplan</a>
+  <a class="brand" href="./"><img src="icon.svg" alt="">Ampliplan</a>
   <nav class="links">
     <a href="guide.html">Guide</a>
     <a href="apprendre/">Apprendre</a>
     <a href="faq.html">FAQ</a>
     <a href="#installer">Installer</a>
     <a class="repo-link" href="#">Code source</a>
-    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Soutenir Voltaplan sur GitHub Sponsors (facultatif)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Soutenir</span></a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Soutenir Ampliplan sur GitHub Sponsors (facultatif)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Soutenir</span></a>
     <a class="btn primary" href="app/">Ouvrir l'application</a>
     <details class="lang"><summary aria-label="Langue : Français"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>FR</summary><div class="lang-menu"><a href="guide.html" aria-current="true" data-lang="fr" lang="fr" hreflang="fr">Français</a><a href="nl/guide.html" data-lang="nl" lang="nl" hreflang="nl">Nederlands</a><a href="en/guide.html" data-lang="en" lang="en" hreflang="en">English</a><a href="de/guide.html" data-lang="de" lang="de" hreflang="de">Deutsch</a></div></details>
   </nav>
@@ -65,18 +65,18 @@
     <a href="#dev">Développer</a>
   </nav>
   <article>
-    <h1>Guide de Voltaplan</h1>
+    <h1>Guide d'Ampliplan</h1>
     <h2 id="demarrer">Démarrer</h2>
     <p>La façon la plus simple : <a href="app/">ouvrir l'application dans le navigateur</a> (<span class="app-url">app/</span>). Elle s'installe comme une application (icône « Installer » dans la barre d'adresse de Chrome ou Edge) et fonctionne ensuite sans connexion.</p>
     <ol>
       <li>À l'ouverture, l'écran <strong>Mes projets</strong> propose : <strong>Nouveau projet</strong>, <strong>Relever une installation existante</strong>, <strong>Ouvrir un fichier</strong>, <strong>Ouvrir depuis le cloud ou le navigateur</strong> et <strong>Importer d'un autre logiciel</strong> (voir <a href="#importer">Importer</a>). Vos derniers projets y sont listés : un clic les rouvre. On y revient par <em>Fichier → Mes projets (accueil)</em> ou en cliquant le logo.</li>
-      <li>Un nouveau projet se crée en <strong>4 petites étapes</strong> : type d'installation, adresse et client, installateur (Voltaplan peut s'en souvenir), alimentation (tension, schéma de terre, courant du disjoncteur de branchement). Chaque étape peut être passée : <em>Créer maintenant</em> et compléter plus tard. Pour une installation neuve, vous pouvez partir d'une <strong>maison type</strong> : éclairage, prises, cuisinière, salle de bain et lave-linge sous différentiel 30 mA et terre sont déjà en place ; adaptez ensuite à la réalité.</li>
+      <li>Un nouveau projet se crée en <strong>4 petites étapes</strong> : type d'installation, adresse et client, installateur (Ampliplan peut s'en souvenir), alimentation (tension, schéma de terre, courant du disjoncteur de branchement). Chaque étape peut être passée : <em>Créer maintenant</em> et compléter plus tard. Pour une installation neuve, vous pouvez partir d'une <strong>maison type</strong> : éclairage, prises, cuisinière, salle de bain et lave-linge sous différentiel 30 mA et terre sont déjà en place ; adaptez ensuite à la réalité.</li>
       <li>Remplissez l'onglet <strong>Projet</strong> : adresse, installateur, tension, EAN, type d'installation (neuve ou existante). <em>Lire la plaque du compteur (photo)…</em> lit la tension et le nombre de phases sur une photo de la plaque, sur cet appareil, et propose l'alimentation.</li>
       <li>Ajoutez tableau, différentiels, circuits et points dans l'<strong>arborescence</strong> à gauche ; l'unifilaire se dessine tout seul.</li>
       <li>Placez les points sur le <strong>Plan</strong>, rangez les appareils dans le <strong>Tableau</strong>, puis cliquez <strong>⟳ Mettre à jour</strong>.</li>
       <li>Corrigez ce que signale le <strong>Contrôle RGIE</strong>, puis <strong>Imprimer / PDF</strong>.</li>
     </ol>
-    <p class="note">Voltaplan est une aide : il ne remplace ni le texte officiel du RGIE (Livre 1) ni l'avis de l'organisme agréé.</p>
+    <p class="note">Ampliplan est une aide : il ne remplace ni le texte officiel du RGIE (Livre 1) ni l'avis de l'organisme agréé.</p>
 
     <h2 id="installer">Installer</h2>
     <table>
@@ -105,7 +105,7 @@
       <li>le <strong>＋</strong> au bout d'une ligne de l'arborescence (visible au survol ou sur la ligne sélectionnée) ;</li>
       <li>le bouton <strong>＋ Ajouter…</strong> en haut des propriétés ;</li>
       <li>la palette <strong>Éléments</strong> de la colonne de gauche ;</li>
-      <li>sur le plan, un <strong>clic droit</strong> là où se trouve l'élément : on choisit l'élément puis son emplacement dans l'unifilaire (sous quelle canalisation, quel interrupteur…, ou un nouveau circuit d'un tableau). Voltaplan propose d'office le circuit de l'élément le plus proche sur le plan. L'élément est ajouté à l'unifilaire et posé sur le plan à l'endroit du clic.</li>
+      <li>sur le plan, un <strong>clic droit</strong> là où se trouve l'élément : on choisit l'élément puis son emplacement dans l'unifilaire (sous quelle canalisation, quel interrupteur…, ou un nouveau circuit d'un tableau). Ampliplan propose d'office le circuit de l'élément le plus proche sur le plan. L'élément est ajouté à l'unifilaire et posé sur le plan à l'endroit du clic.</li>
     </ol>
     <p><strong>Protection en série</strong> : le bouton <em>＋ Protection en série</em> d'un disjoncteur ajoute juste en dessous une seconde protection qui reprend ses canalisations, par exemple un disjoncteur connecté avec mesure (EARU, Zigbee) derrière le disjoncteur du circuit. Elle reste dans le même circuit : pas de nouvelle lettre, la numérotation des points ne change pas. Donnez-lui comme calibre le seuil réglé, au plus celui du disjoncteur au-dessus.</p>
     <p>Le nouvel élément est sélectionné : remplissez ses propriétés. Exemple pour un circuit de prises : clic droit sur le tableau → Protection (disjoncteur 20 A) ; puis sur ce disjoncteur → Canalisation (VOB 3G2,5) ; puis sur la canalisation → Prise, autant de fois que nécessaire. Enfin <strong>⟳ Mettre à jour</strong> pose le disjoncteur dans le tableau et les prises sur le plan.</p>
@@ -127,7 +127,7 @@
       <li><strong>Couleurs des circuits</strong> : le bouton <em>Couleurs des circuits</em> donne une couleur à chaque circuit, sur le plan et l'unifilaire, avec une légende. Pratique pour voir d'un coup d'œil quelle prise dépend de quel disjoncteur. Le dossier imprimé reste en noir.</li>
       <li><strong>Pour un fond photo ou PDF</strong> : <em>Mettre à l'échelle</em> : cliquez deux points et donnez leur distance réelle. <em>Redresser (coins du bâtiment)</em> : sur une photo prise de biais, cliquez les coins extérieurs du bâtiment dans l'ordre du tour (4 pour un rectangle, 6 pour un L…), recliquez le premier, puis donnez les dimensions hors tout. <em>Tracer les murs</em> : détection automatique des murs, portes et fenêtres, à vérifier. <em>Caler le fond</em> : superposer une photo récente sur le plan pour voir les modifications.</li>
       <li><strong>Lire les noms de pièces</strong> : lit les noms de pièces écrits sur le fond de plan (sur cet appareil, aucune image envoyée) et les pose sur le plan, à vérifier.</li>
-      <li><strong>Équiper la pièce</strong> : sélectionnez le nom d'une pièce (chambre, cuisine, salle de bain…) ; Voltaplan propose l'équipement habituel de ce type de pièce, à cocher, et le mobilier type. Les points sont posés à leur place mais <strong>non raccordés</strong> : reliez-les ensuite à leurs circuits. Ce n'est pas une liste du RGIE, seulement un point de départ (<kbd>Ctrl</kbd>+<kbd>Z</kbd> annule).</li>
+      <li><strong>Équiper la pièce</strong> : sélectionnez le nom d'une pièce (chambre, cuisine, salle de bain…) ; Ampliplan propose l'équipement habituel de ce type de pièce, à cocher, et le mobilier type. Les points sont posés à leur place mais <strong>non raccordés</strong> : reliez-les ensuite à leurs circuits. Ce n'est pas une liste du RGIE, seulement un point de départ (<kbd>Ctrl</kbd>+<kbd>Z</kbd> annule).</li>
       <li><strong>Tracés de câbles</strong> : les tracés repris d'un import (Condui) ou créés d'après l'unifilaire sont dessinés en pointillé ; ceux qui ont été créés automatiquement sont plus pâles et à ajuster (voir <a href="#longueurs">Longueur des câbles</a>).</li>
       <li><strong>Mobilier</strong> : pictogrammes à l'échelle (lits, canapé, cuisine, sanitaires…). Les meubles importés d'un autre logiciel sous forme d'images (Trikker) se sélectionnent aussi : glisser pour déplacer, largeur, profondeur, angle, rotation de 90°, dupliquer, supprimer, ou <em>Remplacer par un pictogramme</em> (même place et même taille).</li>
       <li><strong>Symboles électriques</strong> : « Placer sur le plan » depuis les propriétés ou la liste <em>Pas encore sur le plan</em> de la palette, ou clic droit sur le plan pour en ajouter un nouveau ; puis glisser, pivoter, retirer. Les points lumineux, tubes néon, appareils, moteurs et éléments carrés sont dessinés sans trait de raccordement. Les prises, interrupteurs, boutons-poussoirs, sonneries et appliques gardent leur petit trait, <strong>tourné automatiquement vers le mur le plus proche</strong> (et il suit si on les déplace ou si le mur bouge) ; « Orienter vers les murs » l'applique aux éléments d'un plan importé, et une rotation à la main arrête l'orientation automatique de cet élément.</li>
@@ -140,8 +140,8 @@
     <ol>
       <li>« Photo du tableau… » : choisissez une photo prise de face.</li>
       <li>« Caler la photo (rangées) » : pour chaque rangée, cliquez le bord gauche du premier module puis le bout de la rangée, à mi-hauteur des appareils.</li>
-      <li>« Disposer d'après la photo » : sans IA, Voltaplan repère sur chaque rangée les modules occupés (un cache-module est uniforme, un rail nu plus sombre) et les séparations entre appareils, puis y pose les appareils du projet. Un appareil déjà placé (à la main ou par l'IA) garde sa place si la photo y montre un appareil ; les protections passent avant les relais et modules domotiques. Ensuite : d'abord ceux de 2 modules ou plus, là où la photo montre un appareil de cette largeur ; ensuite ceux d'un module, dans l'ordre, sur les modules occupés restants. Ce qui ne trouve pas de place reste en réserve, et les emplacements occupés sur la photo sans appareil du projet sont listés, chacun avec un menu « Associer à… » qui propose tous les éléments de l'unifilaire de ce tableau, ou « ＋ Nouveau disjoncteur ». C'est une proposition : la photo ne dit ni le type ni le calibre ; vérifiez et déplacez à la souris (« Annuler » revient en arrière).</li>
-      <li>« Comparer » : sans IA, Voltaplan mesure les séparations entre appareils et signale ceux dont la largeur ne correspond pas (ex. 1 module dans le projet, 2 sur la photo). Les appareils dessinés deviennent transparents pour comparer à l'œil.</li>
+      <li>« Disposer d'après la photo » : sans IA, Ampliplan repère sur chaque rangée les modules occupés (un cache-module est uniforme, un rail nu plus sombre) et les séparations entre appareils, puis y pose les appareils du projet. Un appareil déjà placé (à la main ou par l'IA) garde sa place si la photo y montre un appareil ; les protections passent avant les relais et modules domotiques. Ensuite : d'abord ceux de 2 modules ou plus, là où la photo montre un appareil de cette largeur ; ensuite ceux d'un module, dans l'ordre, sur les modules occupés restants. Ce qui ne trouve pas de place reste en réserve, et les emplacements occupés sur la photo sans appareil du projet sont listés, chacun avec un menu « Associer à… » qui propose tous les éléments de l'unifilaire de ce tableau, ou « ＋ Nouveau disjoncteur ». C'est une proposition : la photo ne dit ni le type ni le calibre ; vérifiez et déplacez à la souris (« Annuler » revient en arrière).</li>
+      <li>« Comparer » : sans IA, Ampliplan mesure les séparations entre appareils et signale ceux dont la largeur ne correspond pas (ex. 1 module dans le projet, 2 sur la photo). Les appareils dessinés deviennent transparents pour comparer à l'œil.</li>
       <li>« Lire la photo » : sans IA, une lecture locale (sur cet appareil, aucune image envoyée) découpe les appareils et lit les étiquettes, calibres et sensibilités lisibles ; ils sont proposés avec une confiance faible, à vérifier. La lecture locale est fiable pour les étiquettes imprimées, moins pour les calibres des petits modules sur une photo du tableau entier. Si l'IA est configurée et déverrouillée, le même bouton devient « Lire la photo (IA) » : l'IA lit les calibres, courbes et sensibilités, dispose les appareils à leur place et les compare au projet (voir <a href="#ia">IA</a>).</li>
     </ol>
 
@@ -185,7 +185,7 @@
     <p><strong>Édition du RGIE</strong> : onglet Projet, indiquez la <strong>date de réalisation</strong> (« 1995 », « 2024-03-15 »). Avant le 1/10/1981 : partie ancienne ; jusqu'au 31/5/2020 : ancien RGIE (AR du 10 mars 1981) ; depuis le 1/6/2020 : Livre 1. Une installation mêle souvent plusieurs générations : dans les propriétés d'un tableau ou d'un disjoncteur, <strong>Réalisé le</strong> et <strong>Partie neuve ou existante</strong> appliquent les règles de son époque à cette partie seulement (un circuit ajouté en 2024 à une installation de 1990 suit le Livre 1). Les modifications datées du Livre 1 sont appliquées selon la date de début des travaux : par exemple, depuis le 1/3/2025, prises de 16 A au plus avec obturateurs (IPXX-D), sauf prise réservée à un appareil précis.</p>
     <p><strong>Salle de bain</strong> : indiquez <strong>Local avec baignoire ou douche</strong> (oui / non) dans les propriétés du circuit ou du point. Un nom de pièce évocateur (« SDB », « douche ») n'est qu'un indice signalé « À vérifier ».</p>
     <p><strong>Dérogation</strong> : bouton <strong>Dérogation…</strong> sous un constat, motif obligatoire et référence (article, PV de l'organisme agréé). Le constat n'est plus bloquant mais reste visible, avec son motif, dans le panneau et le dossier. Les boutons <strong>Unifilaire</strong>, <strong>Plan</strong> et <strong>Tableau</strong> d'un constat ouvrent l'élément dans la vue choisie. Quand la correction est évidente, un bouton la propose sous le constat (par exemple « Choisir 20 A », « Prise avec obturateurs », « Différentiel type A », « Placer sous le 30 mA ») ; « Annuler » revient en arrière. Une mention manquante du dossier mène à l'onglet Projet.</p>
-    <p>Règles vérifiées, entre autres : mentions obligatoires du dossier, terre et mesures, différentiel général et 30 mA (locaux humides, lave-linge…), sélectivité, section ↔ calibre, nombre de prises par circuit, circuits spécialisés, sécurité enfant et terre des prises, <strong>disjoncteurs bipolaires en réseau 3 × 230 V</strong>, chute de tension et court-circuit. Le détail et les points en attente d'expertise sont dans la <a href="https://github.com/SebastienBatteur/voltaplan/blob/main/docs/audit/REGULATORY-COVERAGE.md">couverture réglementaire</a>.</p>
+    <p>Règles vérifiées, entre autres : mentions obligatoires du dossier, terre et mesures, différentiel général et 30 mA (locaux humides, lave-linge…), sélectivité, section ↔ calibre, nombre de prises par circuit, circuits spécialisés, sécurité enfant et terre des prises, <strong>disjoncteurs bipolaires en réseau 3 × 230 V</strong>, chute de tension et court-circuit. Le détail et les points en attente d'expertise sont dans la <a href="https://github.com/SebastienBatteur/ampliplan/blob/main/docs/audit/REGULATORY-COVERAGE.md">couverture réglementaire</a>.</p>
 
     <h2 id="calculs">Chute de tension et court-circuit</h2>
     <p>En bas de l'onglet Contrôle, un tableau donne pour chaque circuit : longueur jusqu'au point le plus éloigné, section, chute de tension, courant de court-circuit minimal et longueur maximale protégée. Méthode conventionnelle IEC 60364 (une estimation, pas une étude de protection) : ρ = 0,0225 Ω·mm²/m pour le cuivre (0,036 pour l'aluminium), courant = calibre de la protection, 80 % de la tension pour le court-circuit ; limites 3 % (éclairage) et 5 % (autres). Si toutes les charges ont une puissance, la chute est aussi calculée avec le courant réel. Il faut la <strong>longueur</strong> de chaque canalisation : saisie, ou estimée d'après le plan (voir <a href="#longueurs">Longueur des câbles</a>).</p>
@@ -195,38 +195,38 @@
 
     <h2 id="imprimer">Imprimer le dossier</h2>
     <p><strong>Imprimer / PDF</strong> (<kbd>Ctrl</kbd>+<kbd>P</kbd>) : choisissez d'abord le <strong>type de document</strong>. <em>Document de travail</em> : toujours imprimable, même avec des anomalies. <em>Dossier de réception</em> : pour l'organisme agréé ; mention « PROJET — NON-CONFORMITÉS À TRAITER », « PROJET — VÉRIFICATIONS À FAIRE » ou « PROJET — DOSSIER INCOMPLET » tant qu'il reste des points à traiter. <em>Rapport d'anomalies</em> : tous les constats, la liste des circuits et les mesures. <em>Dossier technique complet</em> : toutes les parties. Ensuite : format A4 ou A3 paysage et choix des parties (unifilaire, plans, tableaux, circuits, légende, mesures, liste du matériel, étiquettes 1:1, constats). Chaque page a le cartouche : type de document, numéro du dossier, version et date, installateur (nom, qualité, TVA), adresse, tension, EAN, cases de signature. Dans la boîte d'impression, choisissez « Enregistrer au format PDF » pour un PDF vectoriel. Pour les étiquettes, imprimez à 100 % (sans « ajuster à la page »).</p>
-    <p><strong>Étiquettes QR du coffret</strong> (partie <em>Étiquettes QR du coffret</em>) : 4 étiquettes de 9 × 5,5 cm à coller dans le coffret. Si vous indiquez dans l'onglet Projet un <strong>lien vers le dossier en ligne</strong> (par exemple un lien de partage Drive ou OneDrive), le QR code ouvre ce dossier ; sinon il contient l'essentiel (adresse, installateur, téléphone, numéro de dossier), lisible sans connexion. Voltaplan n'héberge rien.</p>
+    <p><strong>Étiquettes QR du coffret</strong> (partie <em>Étiquettes QR du coffret</em>) : 4 étiquettes de 9 × 5,5 cm à coller dans le coffret. Si vous indiquez dans l'onglet Projet un <strong>lien vers le dossier en ligne</strong> (par exemple un lien de partage Drive ou OneDrive), le QR code ouvre ce dossier ; sinon il contient l'essentiel (adresse, installateur, téléphone, numéro de dossier), lisible sans connexion. Ampliplan n'héberge rien.</p>
     <p><strong>Statut du dossier</strong> (onglet Projet) : <em>En cours</em>, <em>Prêt pour le contrôle</em> ou <em>Contrôlé</em>. Il s'affiche dans la liste « Mes projets ».</p>
 
     <h2 id="sauver">Enregistrer et ouvrir</h2>
     <table>
       <tr><th>Emplacement</th><th>Pour quoi</th></tr>
-      <tr><td>Cet appareil</td><td>fichier <code>.voltaplan</code> ; avec Chrome / Edge, « Enregistrer » réécrit le même fichier</td></tr>
+      <tr><td>Cet appareil</td><td>fichier <code>.ampliplan</code> ; avec Chrome / Edge, « Enregistrer » réécrit le même fichier</td></tr>
       <tr><td>Navigateur (sous « Autres emplacements »)</td><td>projets gardés dans ce navigateur + <strong>brouillon automatique</strong> toutes les 20 s, proposé à la réouverture</td></tr>
       <tr><td>GitHub (sous « Autres emplacements »)</td><td>fichier dans un dépôt (historique des versions) ; jeton personnel chiffré par une phrase de passe</td></tr>
       <tr><td>Drive, OneDrive, Dropbox</td><td>voir ci-dessous</td></tr>
     </table>
 
-    <p><strong>Le fichier <code>.voltaplan</code></strong> est une archive ZIP ordinaire : le modèle du projet en JSON lisible (<code>project.json</code>), les photos et PDF d'origine tels quels, et un LISEZMOI qui explique comment récupérer les données sans Voltaplan. Les anciens projets (JSON unique) s'ouvrent toujours. <em>Fichier → Versions locales…</em> garde les dernières versions de chaque projet sur cet appareil.</p>
-    <p><strong>Exports</strong> (Enregistrer sous… → Cet appareil) : <em>Exporter pour Trikker (.trik)</em>, <em>Exporter Eendraadschema (.eds)</em>, <em>Exporter au format v1…</em> (pour les anciennes versions de Voltaplan) et, avec Chrome ou Edge sur ordinateur, <em>Exporter en dossier…</em> (fichiers ordinaires dans un dossier).</p>
+    <p><strong>Le fichier <code>.ampliplan</code></strong> est une archive ZIP ordinaire : le modèle du projet en JSON lisible (<code>project.json</code>), les photos et PDF d'origine tels quels, et un LISEZMOI qui explique comment récupérer les données sans Ampliplan. Les anciens projets (JSON unique) s'ouvrent toujours. <em>Fichier → Versions locales…</em> garde les dernières versions de chaque projet sur cet appareil.</p>
+    <p><strong>Exports</strong> (Enregistrer sous… → Cet appareil) : <em>Exporter pour Trikker (.trik)</em>, <em>Exporter Eendraadschema (.eds)</em>, <em>Exporter au format v1…</em> (pour les anciennes versions d'Ampliplan) et, avec Chrome ou Edge sur ordinateur, <em>Exporter en dossier…</em> (fichiers ordinaires dans un dossier).</p>
 
     <h3 id="plusieurs">Travailler à plusieurs</h3>
-    <p>Voltaplan n'a pas de compte d'équipe : on partage simplement le fichier du projet. Le plus simple est un <strong>dossier partagé</strong> (Drive, OneDrive, Dropbox ou un disque réseau), ouvert avec <em>Cet appareil</em> ou l'application de bureau. Une personne modifie à la fois. Si le fichier a changé ailleurs depuis votre dernier enregistrement, Voltaplan <strong>n'écrase rien</strong> : il vous prévient et garde votre version (copie à côté, ou versions locales). Pour un collègue qui doit seulement lire, envoyez le PDF du dossier.</p>
+    <p>Ampliplan n'a pas de compte d'équipe : on partage simplement le fichier du projet. Le plus simple est un <strong>dossier partagé</strong> (Drive, OneDrive, Dropbox ou un disque réseau), ouvert avec <em>Cet appareil</em> ou l'application de bureau. Une personne modifie à la fois. Si le fichier a changé ailleurs depuis votre dernier enregistrement, Ampliplan <strong>n'écrase rien</strong> : il vous prévient et garde votre version (copie à côté, ou versions locales). Pour un collègue qui doit seulement lire, envoyez le PDF du dossier.</p>
 
     <h2 id="nuage">Drive, OneDrive, Dropbox</h2>
-    <p>Voltaplan parle directement au service depuis votre navigateur ; il n'y a aucun serveur Voltaplan au milieu. Chaque service demande d'<strong>enregistrer l'application une fois</strong> pour obtenir un identifiant (public, sans secret). L'adresse de redirection à déclarer est affichée dans Voltaplan (Enregistrer sous… → Drive, OneDrive, Dropbox) : c'est l'adresse de l'application suivie de <code>oauth.html</code>.</p>
+    <p>Ampliplan parle directement au service depuis votre navigateur ; il n'y a aucun serveur Ampliplan au milieu. Chaque service demande d'<strong>enregistrer l'application une fois</strong> pour obtenir un identifiant (public, sans secret). L'adresse de redirection à déclarer est affichée dans Ampliplan (Enregistrer sous… → Drive, OneDrive, Dropbox) : c'est l'adresse de l'application suivie de <code>oauth.html</code>.</p>
     <ul>
       <li><strong>OneDrive</strong> : <a href="https://entra.microsoft.com">entra.microsoft.com</a> → Inscriptions d'applications → Nouvelle inscription ; comptes de tout annuaire et comptes Microsoft personnels ; plateforme <em>Application monopage (SPA)</em> avec l'adresse de redirection ; autorisation Microsoft Graph <code>Files.ReadWrite.AppFolder</code>. Copiez l'« ID d'application (client) ».</li>
       <li><strong>Dropbox</strong> : <a href="https://www.dropbox.com/developers/apps">dropbox.com/developers/apps</a> → Create app ; <em>Scoped access</em>, <em>App folder</em> ; onglet Permissions : <code>files.content.read</code> et <code>files.content.write</code> ; onglet Settings : Redirect URI. Copiez l'« App key ».</li>
       <li><strong>Google Drive</strong> : <a href="https://console.cloud.google.com">console.cloud.google.com</a> → activer l'API Google Drive ; écran de consentement OAuth ; Identifiants → ID client OAuth de type <em>Application Web</em>, origine JavaScript = l'adresse du site, URI de redirection = l'adresse de <code>oauth.html</code> ; portée <code>drive.file</code>. Copiez l'« ID client ».</li>
     </ul>
-    <p>Collez l'identifiant dans Voltaplan, puis « Lister » ou « Enregistrer ici » : une fenêtre du service s'ouvre pour vous connecter. Le jeton reste en mémoire pendant la session seulement. Pour une version publiée, l'identifiant peut être fixé à la compilation (<code>VITE_ONEDRIVE_CLIENT_ID</code>, <code>VITE_DROPBOX_CLIENT_ID</code>, <code>VITE_GOOGLE_CLIENT_ID</code>).</p>
+    <p>Collez l'identifiant dans Ampliplan, puis « Lister » ou « Enregistrer ici » : une fenêtre du service s'ouvre pour vous connecter. Le jeton reste en mémoire pendant la session seulement. Pour une version publiée, l'identifiant peut être fixé à la compilation (<code>VITE_ONEDRIVE_CLIENT_ID</code>, <code>VITE_DROPBOX_CLIENT_ID</code>, <code>VITE_GOOGLE_CLIENT_ID</code>).</p>
 
     <h2 id="importer">Importer d'un autre logiciel</h2>
-    <p>Une seule entrée : <strong>Fichier → Importer d'un autre logiciel…</strong>, ou la carte <strong>Importer d'un autre logiciel</strong> de l'écran Mes projets. Voltaplan reconnaît la source <strong>d'après le contenu</strong> du fichier, quelle que soit son extension :</p>
+    <p>Une seule entrée : <strong>Fichier → Importer d'un autre logiciel…</strong>, ou la carte <strong>Importer d'un autre logiciel</strong> de l'écran Mes projets. Ampliplan reconnaît la source <strong>d'après le contenu</strong> du fichier, quelle que soit son extension :</p>
     <table>
       <tr><th>Source</th><th>Ce qui est repris</th></tr>
-      <tr><td>Projet Voltaplan</td><td>tout (le fichier est simplement ouvert)</td></tr>
+      <tr><td>Projet Ampliplan</td><td>tout (le fichier est simplement ouvert)</td></tr>
       <tr><td>Trikker (<code>.trik</code>)</td><td>schéma, numérotation, plan (murs, ouvertures, pièces, images), adresses et notes</td></tr>
       <tr><td>Volter (<code>.vschema</code>)</td><td>tableau, différentiels, disjoncteurs et câbles, points, étages, murs, portes, fenêtres, mobilier, EAN et réseau ; ce que Volter n'enregistre pas (compteur, terre) est signalé</td></tr>
       <tr><td>Eendraadschema (<code>.eds</code>)</td><td>raccordement, tableaux, protections, câbles, points et infos du dossier ; le plan de situation n'est pas repris</td></tr>
@@ -251,18 +251,18 @@
       <li><strong>Compteur</strong> : tension et phases depuis la photo de la plaque, seulement si la lecture locale n'a pas tout lu ;</li>
       <li><strong>Plan</strong> : pictogrammes électriques et noms de pièces manqués, depuis une photo ou un PDF de plan, après la lecture locale ; ils sont posés comme éléments non raccordés, à rattacher à leurs circuits.</li>
     </ul>
-    <p>L'IA passe par le fournisseur que vous choisissez — l'API d'Anthropic (modèles Claude) par défaut, une API compatible OpenAI, ou un modèle local —, avec <strong>votre propre clé</strong> : Voltaplan n'a aucun serveur et ne voit jamais vos photos ni votre clé.</p>
+    <p>L'IA passe par le fournisseur que vous choisissez — l'API d'Anthropic (modèles Claude) par défaut, une API compatible OpenAI, ou un modèle local —, avec <strong>votre propre clé</strong> : Ampliplan n'a aucun serveur et ne voit jamais vos photos ni votre clé.</p>
 
     <h3>1. Obtenir une clé API Anthropic</h3>
     <ol>
       <li>Créez un compte sur <a href="https://console.anthropic.com">console.anthropic.com</a> (adresse e-mail, ou compte Google).</li>
       <li><strong>Billing</strong> (Facturation) : ajoutez un moyen de paiement et achetez des crédits. L'API est payée à l'usage, séparément d'un éventuel abonnement Claude.ai.</li>
       <li>Conseillé : dans <strong>Limits</strong>, fixez une <strong>limite de dépense mensuelle</strong> basse. Une clé volée ou une erreur ne pourra jamais coûter plus que cette limite.</li>
-      <li><strong>API Keys</strong> → <strong>Create Key</strong> ; donnez-lui un nom (par ex. « Voltaplan – mon PC »). La clé commence par <code>sk-ant-</code> et n'est affichée <strong>qu'une seule fois</strong> : copiez-la tout de suite.</li>
+      <li><strong>API Keys</strong> → <strong>Create Key</strong> ; donnez-lui un nom (par ex. « Ampliplan – mon PC »). La clé commence par <code>sk-ant-</code> et n'est affichée <strong>qu'une seule fois</strong> : copiez-la tout de suite.</li>
     </ol>
     <p>Le prix dépend du modèle et de la taille de la photo ; il est publié sur <a href="https://www.anthropic.com/pricing#api">anthropic.com/pricing</a>. Chaque lecture est <strong>une</strong> requête (une photo et une courte consigne) ; le coût réel s'affiche dans la console, rubrique <strong>Usage</strong>.</p>
 
-    <h3>2. Configurer Voltaplan</h3>
+    <h3>2. Configurer Ampliplan</h3>
     <ol>
       <li>Cliquez sur <strong>⚙ IA</strong> dans la barre du haut et cochez <strong>Utiliser l'IA</strong>.</li>
       <li><strong>Modèle</strong> : <code>claude-opus-5-5</code> par défaut (le plus précis pour lire de petites inscriptions). Vous pouvez saisir un autre identifiant de modèle Claude, plus rapide ou moins cher, au prix d'une lecture moins sûre.</li>
@@ -276,7 +276,7 @@
       <li>Onglet <strong>Tableau</strong> : importez la photo et faites le <strong>cadrage</strong> (rangée par rangée) comme décrit dans <a href="#photo">Photo du tableau</a>.</li>
       <li>Cliquez sur <strong>Lire la photo (IA)</strong>. Le bouton porte ce nom quand l'IA est activée, autorisée pour le tableau et prête ; sinon il s'appelle « Lire la photo » et fait la lecture locale, sans IA.</li>
       <li>Si la clé est verrouillée (après un rechargement de la page, par exemple), cliquez sur le cadenas 🔒 à côté du bouton et entrez la <strong>phrase secrète</strong> (ou passez par ⚙ IA). C'est à faire une fois par session. Le bouton <strong>⚙ IA</strong> en haut à droite passe au vert tant que la clé est déverrouillée : l'IA est prête. Un compteur indique les secondes écoulées pendant la lecture.</li>
-      <li>Voltaplan <strong>dispose les appareils du projet</strong> aux places lues, y compris ceux qui étaient en réserve : chaque appareil de la photo reçoit l'appareil du projet qui lui ressemble le plus (type, calibre, sensibilité, courbe, étiquette, puis ordre de l'arbre). L'IA lit aussi la marque et le modèle, et mesure la largeur sur la règle : la largeur lue devient celle de l'appareil (un tétrapolaire compact peut faire 2 modules) et le modèle remplit la référence si elle est vide. Un appareil n'est placé qu'à la place d'un appareil de même type (jamais un disjoncteur à la place d'un compteur) ; ce qui ne trouve pas de place reste en réserve. Les relais, télérupteurs, contacteurs, horloges, transformateurs, compteurs et modules domotiques de l'unifilaire comptent comme appareils du tableau quand la case « Dans le tableau » est cochée dans leurs propriétés (cochée par défaut pour les relais et les compteurs). Pour un appareil vu sur la photo et absent du projet, le menu « Associer à… » de la liste propose d'abord les éléments de type proche, puis tous les autres éléments de l'unifilaire de ce tableau : le choisir coche « Dans le tableau », reprend largeur et référence, et le place à l'endroit lu. Pour un disjoncteur ou un différentiel absent de l'unifilaire, « ＋ Nouveau… » le crée sous le tableau avec ce qui a été lu (calibre, courbe, largeur, référence). Un disjoncteur connecté monté derrière le disjoncteur d'un circuit (EARU…) se crée avec « ＋ En série sous O » : protection en série dans le même circuit, référence reprise, placée à l'endroit lu. Des appareils identiques que la photo ne distingue pas (par exemple trois différentiels 40 A 30 mA) sont placés dans l'ordre de l'unifilaire, de gauche à droite, sauf si l'étiquette d'un différentiel cite ses circuits (« A-F », « G H I J », « K à M ») : il est alors associé au différentiel de l'unifilaire qui protège ces circuits. Notez ces repères sur les étiquettes de vos différentiels avant la photo. Pour les disjoncteurs, la lettre du circuit marquée sur l'appareil ou sous lui (« H ») est le meilleur indice ; à défaut, l'étiquette d'usage est comparée mot à mot (« PRISES I » va à « Prises I », pas à « Prises II »). Les caractéristiques lues complètent l'unifilaire : une valeur vide lue avec certitude est reprise d'office ; une valeur différente de celle du projet, ou lue avec un doute, est listée sous « Caractéristiques lues sur la photo, à confirmer », avec un bouton <strong>Appliquer</strong> (ou <strong>Tout appliquer</strong>). L'unifilaire n'est jamais modifié sans votre accord. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule.</li>
+      <li>Ampliplan <strong>dispose les appareils du projet</strong> aux places lues, y compris ceux qui étaient en réserve : chaque appareil de la photo reçoit l'appareil du projet qui lui ressemble le plus (type, calibre, sensibilité, courbe, étiquette, puis ordre de l'arbre). L'IA lit aussi la marque et le modèle, et mesure la largeur sur la règle : la largeur lue devient celle de l'appareil (un tétrapolaire compact peut faire 2 modules) et le modèle remplit la référence si elle est vide. Un appareil n'est placé qu'à la place d'un appareil de même type (jamais un disjoncteur à la place d'un compteur) ; ce qui ne trouve pas de place reste en réserve. Les relais, télérupteurs, contacteurs, horloges, transformateurs, compteurs et modules domotiques de l'unifilaire comptent comme appareils du tableau quand la case « Dans le tableau » est cochée dans leurs propriétés (cochée par défaut pour les relais et les compteurs). Pour un appareil vu sur la photo et absent du projet, le menu « Associer à… » de la liste propose d'abord les éléments de type proche, puis tous les autres éléments de l'unifilaire de ce tableau : le choisir coche « Dans le tableau », reprend largeur et référence, et le place à l'endroit lu. Pour un disjoncteur ou un différentiel absent de l'unifilaire, « ＋ Nouveau… » le crée sous le tableau avec ce qui a été lu (calibre, courbe, largeur, référence). Un disjoncteur connecté monté derrière le disjoncteur d'un circuit (EARU…) se crée avec « ＋ En série sous O » : protection en série dans le même circuit, référence reprise, placée à l'endroit lu. Des appareils identiques que la photo ne distingue pas (par exemple trois différentiels 40 A 30 mA) sont placés dans l'ordre de l'unifilaire, de gauche à droite, sauf si l'étiquette d'un différentiel cite ses circuits (« A-F », « G H I J », « K à M ») : il est alors associé au différentiel de l'unifilaire qui protège ces circuits. Notez ces repères sur les étiquettes de vos différentiels avant la photo. Pour les disjoncteurs, la lettre du circuit marquée sur l'appareil ou sous lui (« H ») est le meilleur indice ; à défaut, l'étiquette d'usage est comparée mot à mot (« PRISES I » va à « Prises I », pas à « Prises II »). Les caractéristiques lues complètent l'unifilaire : une valeur vide lue avec certitude est reprise d'office ; une valeur différente de celle du projet, ou lue avec un doute, est listée sous « Caractéristiques lues sur la photo, à confirmer », avec un bouton <strong>Appliquer</strong> (ou <strong>Tout appliquer</strong>). L'unifilaire n'est jamais modifié sans votre accord. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule.</li>
       <li>Le résultat liste ensuite les différences avec le projet (appareil absent, largeur, type, calibre, courbe, sensibilité, lecture incertaine). <strong>C'est une lecture automatique à vérifier</strong> : confirmez chaque appareil avec sa pastille. Seule la disposition change ; les caractéristiques des appareils ne sont jamais modifiées.</li>
     </ol>
 
@@ -287,7 +287,7 @@
     <table>
       <tr><td>Envoyé au fournisseur choisi</td><td>pour le tableau : la photo du tableau cadrée, le nombre de rangées et de modules par rangée, et la langue de l'interface ; pour le compteur ou le plan (si vous avez coché ces usages) : la photo de la plaque ou l'image du plan. Rien d'autre : ni le nom ou l'adresse du client, ni le reste du projet.</td></tr>
       <tr><td>Par quel chemin</td><td>directement de votre navigateur (ou de l'application de bureau) vers le fournisseur (<code>api.anthropic.com</code> pour Anthropic), en HTTPS, sans aucun intermédiaire. Avec un modèle local, rien ne quitte l'ordinateur.</td></tr>
-      <tr><td>Clé enregistrée</td><td>chiffrée (AES-GCM 256 bits, clé dérivée de la phrase secrète par PBKDF2-SHA-256) dans le stockage local de ce navigateur ou de l'application. <strong>Jamais</strong> dans le fichier <code>.voltaplan</code>, ni dans un fichier envoyé à un client ou à un organisme agréé.</td></tr>
+      <tr><td>Clé enregistrée</td><td>chiffrée (AES-GCM 256 bits, clé dérivée de la phrase secrète par PBKDF2-SHA-256) dans le stockage local de ce navigateur ou de l'application. <strong>Jamais</strong> dans le fichier <code>.ampliplan</code>, ni dans un fichier envoyé à un client ou à un organisme agréé.</td></tr>
       <tr><td>Phrase secrète</td><td>n'est enregistrée nulle part. La clé déchiffrée reste en mémoire jusqu'à la fermeture de l'onglet ou de l'application.</td></tr>
       <tr><td>Côté Anthropic</td><td>les données envoyées à l'API suivent les <a href="https://www.anthropic.com/legal/commercial-terms">conditions commerciales</a> d'Anthropic, qui excluent par défaut leur utilisation pour entraîner les modèles.</td></tr>
     </table>
@@ -335,7 +335,7 @@
     </table>
 
     <h2 id="confidentialite">Confidentialité</h2>
-    <p>Voltaplan n'a pas de serveur. Les projets (avec les noms et adresses des clients) restent sur votre ordinateur ou dans le stockage que vous choisissez. Pas de compte, pas de suivi, pas de publicité.</p>
+    <p>Ampliplan n'a pas de serveur. Les projets (avec les noms et adresses des clients) restent sur votre ordinateur ou dans le stockage que vous choisissez. Pas de compte, pas de suivi, pas de publicité.</p>
 
     <h2 id="dev">Développer</h2>
     <pre>npm install
@@ -346,7 +346,7 @@ npm run desktop    # application de bureau (Rust requis)</pre>
     <p>React + TypeScript + Vite, application de bureau avec Tauri. Code sous licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> : toute version modifiée distribuée ou proposée en ligne doit publier son code source. Contributions bienvenues sur le <a class="repo-link" href="#">dépôt</a>.</p>
   </article>
 </main>
-<footer>Voltaplan — gratuit et open source — <a href="https://github.com/sponsors/SebastienBatteur">soutenir le projet</a> (facultatif) — <a href="apprendre/">Apprendre l'électricité</a> — <a href="faq.html">FAQ</a> — <a href="privacy.html">Confidentialité</a> — <a href="terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/voltaplan">code source</a></footer>
+<footer>Ampliplan — gratuit et open source — <a href="https://github.com/sponsors/SebastienBatteur">soutenir le projet</a> (facultatif) — <a href="apprendre/">Apprendre l'électricité</a> — <a href="faq.html">FAQ</a> — <a href="privacy.html">Confidentialité</a> — <a href="terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">code source</a></footer>
 <script src="site.js"></script>
 <script src="search.js"></script>
 </body>

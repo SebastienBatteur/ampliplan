@@ -1,6 +1,6 @@
-# Contribuer à Voltaplan
+# Contribuer à Ampliplan
 
-Merci de vouloir aider. Voltaplan est une application **gratuite et open source** (AGPL-3.0-only) de schémas
+Merci de vouloir aider. Ampliplan est une application **gratuite et open source** (AGPL-3.0-only) de schémas
 électriques, avec une aide à la vérification du RGIE. Toutes les contributions sont utiles : code, règles
 réglementaires, traductions, essais sur le terrain, documentation.
 
@@ -8,7 +8,7 @@ réglementaires, traductions, essais sur le terrain, documentation.
 
 Ne joignez **jamais** à un ticket, une demande de fusion ou un commit :
 
-- un dossier `.voltaplan` ou `.trik` de client, ni un fichier d'un autre logiciel (`.vschema`, `.eds`, `.draadwijs`,
+- un dossier `.ampliplan` ou `.trik` de client, ni un fichier d'un autre logiciel (`.vschema`, `.eds`, `.draadwijs`,
   export Condui, dossier PDF…) ;
 - une photo de tableau ou de logement d'un client ;
 - un nom, une adresse, un numéro EAN.
@@ -80,7 +80,7 @@ contribution externe n'est fusionnée. Signalez quand même vos idées et bogues
 
 ### Principes du projet (à respecter dans chaque contribution)
 
-- **Local d'abord** : aucun serveur Voltaplan, aucune télémétrie, aucune donnée envoyée sans action de
+- **Local d'abord** : aucun serveur Ampliplan, aucune télémétrie, aucune donnée envoyée sans action de
   l'utilisateur.
 - **L'arbre électrique est la seule source de vérité.** L'assistant et l'IA proposent ; seul l'utilisateur
   confirme.

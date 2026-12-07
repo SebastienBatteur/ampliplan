@@ -4,7 +4,7 @@ Analyse demandée avant toute modification de l'architecture. **Rien n'est encor
 viennent de la documentation officielle des fournisseurs (liens en fin de section) ; ce qui n'y a pas été trouvé
 est marqué **[à vérifier]** et sera mesuré pendant la séance commune.
 
-## 1. Ce que fait Voltaplan aujourd'hui (`src/io/cloud.ts`)
+## 1. Ce que fait Ampliplan aujourd'hui (`src/io/cloud.ts`)
 
 | | Google Drive | OneDrive | Dropbox |
 |---|---|---|---|
@@ -54,7 +54,7 @@ est marqué **[à vérifier]** et sera mesuré pendant la séance commune.
 - Source : docs.dropboxapi.com/dropbox-api/docs/oauth.
 
 ### Bonnes pratiques (IETF, « OAuth 2.0 for Browser-Based Apps »)
-- Préférer un serveur qui garde les jetons ; Voltaplan n'en a pas, par choix.
+- Préférer un serveur qui garde les jetons ; Ampliplan n'en a pas, par choix.
 - Sans serveur : PKCE obligatoire ; jeton de rafraîchissement seulement s'il change à chaque usage et a une durée
   maximale.
 - Un XSS peut de toute façon lancer une nouvelle connexion silencieuse : la vraie protection est la CSP stricte
@@ -63,7 +63,7 @@ est marqué **[à vérifier]** et sera mesuré pendant la séance commune.
 ## 3. Conclusions
 
 1. **Une reconnexion entièrement transparente est impossible avec Google** sans serveur : chaque nouveau jeton demande
-   un clic. C'est la limite principale et elle ne dépend pas de Voltaplan.
+   un clic. C'est la limite principale et elle ne dépend pas d'Ampliplan.
 2. **OneDrive et Dropbox** permettent de renouveler le jeton sans fenêtre, pendant la session, si l'on garde un jeton
    de rafraîchissement **en mémoire** (jamais sur le disque) :
    - OneDrive : jusqu'à 24 heures ;
@@ -112,7 +112,7 @@ est marqué **[à vérifier]** et sera mesuré pendant la séance commune.
     enregistrée (25 modules) intacte. L'état « expirée » n'a pas été vu en réel (clic 10 s après l'échéance, avant
     la vérification suivante) : couvert par les tests.
   - Remarque (navigateur intégré seulement) : à la fermeture de la fenêtre de connexion, le navigateur intégré
-    affiche l'onglet voisin (ici Drive) au lieu de revenir à Voltaplan ; sans effet dans un navigateur ordinaire.
+    affiche l'onglet voisin (ici Drive) au lieu de revenir à Ampliplan ; sans effet dans un navigateur ordinaire.
 - **R3 : gardé dans la feuille de route.** Décision après les essais réels et l'analyse des implications de sécurité
   (exposition d'un jeton de rafraîchissement en mémoire, durée maximale, rotation, texte des autorisations et de la
   politique de confidentialité).

@@ -21,12 +21,12 @@ marqué « [à vérifier] ».
 
 | Run | Workflow, branche | Résultat | Durée par plateforme |
 |---|---|---|---|
-| [45432055533](https://github.com/SebastienBatteur/voltaplan/actions/runs/45432055533) | `release.yml` (manuel), `main` | **Échec ×4** : `npm error Missing script: "tauri"` (tauri-action exécute `npm run tauri build`) | Windows 1 min 26, Linux 1 min 17, macOS 24 s |
-| [45432637161](https://github.com/SebastienBatteur/voltaplan/actions/runs/45432637161) | `desktop-build.yml`, branche de vérification, sans `Cargo.lock` ni cache | **Succès ×3** | macOS arm64 3 min 12 (cargo 2 min 09), Linux 8 min 33 (cargo 5 min 04), Windows 11 min 13 (cargo 8 min 42) |
-| [45434976857](https://github.com/SebastienBatteur/voltaplan/actions/runs/45434976857) | `desktop-build.yml`, avec `Cargo.lock`, plugin-fs 2.7.1, droit d'impression, cache Rust | **Succès ×3** ; `cargo metadata --locked` et contrôle des versions Tauri passés | macOS arm64 2 min 28 (cargo 1 min 17), Linux 4 min 54 (cargo 1 min 17), Windows 5 min 30 (cargo 2 min 47) |
-| [45435099189](https://github.com/SebastienBatteur/voltaplan/actions/runs/45435099189) | `release.yml` (manuel), branche de vérification | **Succès ×4**, aucune release créée (paquets en artifacts) | Windows 6 min 26, Linux 5 min 27, macOS arm64 3 min 08, macOS x64 3 min 08 |
-| [45477165097](https://github.com/SebastienBatteur/voltaplan/actions/runs/45477165097) | `desktop-build.yml` (manuel), `tauri-ecriture-atomique-v2` (écriture atomique, section 13) | **Succès ×3** du premier coup : `tauri build` et `cargo test --locked --lib` (12 tests passés par système), aucun avertissement du compilateur | rustc 1.100.0 ; Windows x64, macOS arm64, Linux x64 |
-| [45478957446](https://github.com/SebastienBatteur/voltaplan/actions/runs/45478957446) | `release.yml` (manuel), `tauri-ecriture-atomique-v2` | **Succès ×4** (dont `npm test`), aucune release créée ; paquets en artifacts jusqu'au 24/12/2026 | Windows, Linux, macOS arm64, macOS x64 |
+| [45432055533](https://github.com/SebastienBatteur/ampliplan/actions/runs/45432055533) | `release.yml` (manuel), `main` | **Échec ×4** : `npm error Missing script: "tauri"` (tauri-action exécute `npm run tauri build`) | Windows 1 min 26, Linux 1 min 17, macOS 24 s |
+| [45432637161](https://github.com/SebastienBatteur/ampliplan/actions/runs/45432637161) | `desktop-build.yml`, branche de vérification, sans `Cargo.lock` ni cache | **Succès ×3** | macOS arm64 3 min 12 (cargo 2 min 09), Linux 8 min 33 (cargo 5 min 04), Windows 11 min 13 (cargo 8 min 42) |
+| [45434976857](https://github.com/SebastienBatteur/ampliplan/actions/runs/45434976857) | `desktop-build.yml`, avec `Cargo.lock`, plugin-fs 2.7.1, droit d'impression, cache Rust | **Succès ×3** ; `cargo metadata --locked` et contrôle des versions Tauri passés | macOS arm64 2 min 28 (cargo 1 min 17), Linux 4 min 54 (cargo 1 min 17), Windows 5 min 30 (cargo 2 min 47) |
+| [45435099189](https://github.com/SebastienBatteur/ampliplan/actions/runs/45435099189) | `release.yml` (manuel), branche de vérification | **Succès ×4**, aucune release créée (paquets en artifacts) | Windows 6 min 26, Linux 5 min 27, macOS arm64 3 min 08, macOS x64 3 min 08 |
+| [45477165097](https://github.com/SebastienBatteur/ampliplan/actions/runs/45477165097) | `desktop-build.yml` (manuel), `tauri-ecriture-atomique-v2` (écriture atomique, section 13) | **Succès ×3** du premier coup : `tauri build` et `cargo test --locked --lib` (12 tests passés par système), aucun avertissement du compilateur | rustc 1.100.0 ; Windows x64, macOS arm64, Linux x64 |
+| [45478957446](https://github.com/SebastienBatteur/ampliplan/actions/runs/45478957446) | `release.yml` (manuel), `tauri-ecriture-atomique-v2` | **Succès ×4** (dont `npm test`), aucune release créée ; paquets en artifacts jusqu'au 24/12/2026 | Windows, Linux, macOS arm64, macOS x64 |
 
 Un lancement **manuel** de `release.yml` ne crée pas de release : `tagName` est vide hors tag, et
 tauri-action ne fait alors que construire (vérifié : aucune release dans le dépôt après les deux runs).
@@ -35,9 +35,9 @@ tauri-action ne fait alors que construire (vérifié : aucune release dans le d�
 
 | Plateforme | Paquet | Taille |
 |---|---|---|
-| Windows x64 | `Voltaplan_0.1.0_x64_en-US.msi` | 3,28 Mio |
-| Windows x64 | `Voltaplan_0.1.0_x64-setup.exe` (NSIS) | 2,45 Mio |
-| macOS arm64 | `Voltaplan.app` / `Voltaplan_0.1.0_aarch64.dmg` | 5,54 Mio / 2,82 Mio |
+| Windows x64 | `Ampliplan_0.1.0_x64_en-US.msi` | 3,28 Mio |
+| Windows x64 | `Ampliplan_0.1.0_x64-setup.exe` (NSIS) | 2,45 Mio |
+| macOS arm64 | `Ampliplan.app` / `Ampliplan_0.1.0_aarch64.dmg` | 5,54 Mio / 2,82 Mio |
 | macOS x64 | `.dmg` (artifact zippé du run 45435099189) | ≈ 3,0 Mo |
 | Linux x64 | `.deb` / `.rpm` | 2,73 Mio / 2,74 Mio |
 | Linux x64 | `.AppImage` (embarque WebKitGTK) | 77,65 Mio |
@@ -249,11 +249,11 @@ compté ×10 par GitHub pour un dépôt privé [à vérifier] ; gratuit pour un 
 
 | Système | Fichier | Alerte attendue | Comment passer |
 |---|---|---|---|
-| Windows 10/11 | `Voltaplan_x.y.z_x64-setup.exe` (ou `.msi`) | « Windows a protégé votre ordinateur » (SmartScreen) | « Informations complémentaires » → « Exécuter quand même » |
-| macOS 13 et 14 | `.dmg` → glisser Voltaplan dans Applications | « Voltaplan ne peut pas être ouvert car le développeur ne peut pas être vérifié » | clic droit sur l'app → Ouvrir → Ouvrir |
+| Windows 10/11 | `Ampliplan_x.y.z_x64-setup.exe` (ou `.msi`) | « Windows a protégé votre ordinateur » (SmartScreen) | « Informations complémentaires » → « Exécuter quand même » |
+| macOS 13 et 14 | `.dmg` → glisser Ampliplan dans Applications | « Ampliplan ne peut pas être ouvert car le développeur ne peut pas être vérifié » | clic droit sur l'app → Ouvrir → Ouvrir |
 | macOS 15 et plus | idem | idem, et le clic droit ne suffit plus **[à vérifier]** | Réglages Système → Confidentialité et sécurité → « Ouvrir quand même » |
-| macOS (Apple Silicon) | idem | possible « Voltaplan est endommagé » sur une app non signée téléchargée **[à vérifier]** | Terminal : `xattr -cr /Applications/Voltaplan.app` (à documenter seulement si le cas se produit) |
-| Linux Debian/Ubuntu | `.deb` | aucune | `sudo apt install ./Voltaplan_x.y.z_amd64.deb` |
+| macOS (Apple Silicon) | idem | possible « Ampliplan est endommagé » sur une app non signée téléchargée **[à vérifier]** | Terminal : `xattr -cr /Applications/Ampliplan.app` (à documenter seulement si le cas se produit) |
+| Linux Debian/Ubuntu | `.deb` | aucune | `sudo apt install ./Ampliplan_x.y.z_amd64.deb` |
 | Linux, autres | `.AppImage` | aucune | rendre exécutable (propriétés du fichier), puis double-clic |
 
 ### Liste de contrôle (niveau 5) — à cocher par système
@@ -263,18 +263,18 @@ compté ×10 par GitHub pour un dépôt privé [à vérifier] ; gratuit pour un 
 | 1 | L'application démarre ; l'éditeur s'affiche | ☐ | ☐ | ☐ |
 | 2 | Nouveau projet, ajouter un circuit, Enregistrer : boîte « Enregistrer » du système, fichier créé | ☐ | ☐ | ☐ |
 | 3 | Modifier, Ctrl+S : même fichier réécrit, sans boîte de dialogue | ☐ | ☐ | ☐ |
-| 4 | Modifier le fichier ailleurs (copier un autre `.voltaplan` par-dessus), puis Ctrl+S dans l'app : message « modifié ailleurs », choix copie / remplacer | ☐ | ☐ | ☐ |
-| 5 | Ouvrir un `.voltaplan`, un `.trik` et un `.eds` | ☐ | ☐ | ☐ |
+| 4 | Modifier le fichier ailleurs (copier un autre `.ampliplan` par-dessus), puis Ctrl+S dans l'app : message « modifié ailleurs », choix copie / remplacer | ☐ | ☐ | ☐ |
+| 5 | Ouvrir un `.ampliplan`, un `.trik` et un `.eds` | ☐ | ☐ | ☐ |
 | 6 | Exporter Trikker et Eendraadschema : fichiers créés | ☐ | ☐ | ☐ |
 | 7 | Imprimer le dossier : aperçu, A4 paysage, impression ou PDF, **retour à l'éditeur après impression** | ☐ | ☐ (risque connu) | ☐ |
 | 8 | Fond de plan depuis un PDF | ☐ | ☐ | ☐ |
 | 9 | IA (si clé disponible) : lecture d'une photo de tableau | ☐ | ☐ | ☐ |
 | 10 | Fermer avec des modifications : avertissement ; rouvrir : brouillon proposé | ☐ | ☐ | ☐ |
-| 11 | Enregistrer deux fois un projet : `<nom>.voltaplan.bak` contient la version précédente ; aucun fichier `.…voltaplan-tmp-…` ne reste dans le dossier | ☐ | ☐ | ☐ |
+| 11 | Enregistrer deux fois un projet : `<nom>.ampliplan.bak` contient la version précédente ; aucun fichier `.…voltaplan-tmp-…` ne reste dans le dossier | ☐ | ☐ | ☐ |
 | 12 | Enregistrer sur une clé USB presque pleine : message d'erreur, l'ancien fichier reste lisible | ☐ | ☐ | ☐ |
 | 13 | Windows : fichier verrouillé par un autre logiciel (ou dossier OneDrive en synchronisation) : message d'erreur clair, ancien fichier intact | ☐ | — | — |
 | 14 | Gros projet (plusieurs photos, archive de plus de 100 Mo) : enregistrement sans blocage de la fenêtre ni saturation de la mémoire ; le fichier se rouvre | ☐ | ☐ | ☐ |
-| 15 | Exports : nomenclature CSV, image du tableau pour l'IA (`.jpg`), copie v1 (`… (v1).voltaplan`, sans `.bak`) | ☐ | ☐ | ☐ |
+| 15 | Exports : nomenclature CSV, image du tableau pour l'IA (`.jpg`), copie v1 (`… (v1).ampliplan`, sans `.bak`) | ☐ | ☐ | ☐ |
 
 Noter pour chaque échec : système et version, étape, message affiché, capture d'écran.
 
@@ -285,7 +285,7 @@ Noter pour chaque échec : système et version, étape, message affiché, captur
 | **GitHub Releases** (paquets joints à une release) | gratuit | alertes SmartScreen et Gatekeeper sans signature |
 | **SignPath Foundation** : certificat de signature Windows offert aux projets open source | gratuit **[à vérifier : conditions d'éligibilité, dépôt public exigé]** | signature Windows seulement ; procédure de validation du projet |
 | Microsoft Store (développeur individuel) | inscription gratuite pour les particuliers depuis 2025 **[à vérifier]** | revue du Store ; paquet MSIX à produire |
-| winget (`winget install Voltaplan`) | gratuit (manifest dans le dépôt communautaire) | n'enlève pas SmartScreen si l'installateur n'est pas signé |
+| winget (`winget install Ampliplan`) | gratuit (manifest dans le dépôt communautaire) | n'enlève pas SmartScreen si l'installateur n'est pas signé |
 | Homebrew Cask (macOS) | gratuit | les casks non signés sont de moins en moins acceptés **[à vérifier]** |
 | Flathub (Linux) | gratuit | empaquetage Flatpak à maintenir |
 | Apple Developer Program | environ 99 USD/an **[à vérifier]** | seule voie pour un macOS sans alerte ; aucune alternative gratuite connue |
@@ -305,7 +305,7 @@ faut ensuite :
 |---|---|---|---|
 | Compilation (`tauri build`, paquets) | **oui** | **oui** | **oui** |
 | `cargo test --locked --lib` (12 tests de `atomic_save.rs`) | **12/12** | **12/12** | **12/12** |
-| Run | [45477165097, job Windows](https://github.com/SebastienBatteur/voltaplan/actions/runs/45477165097/job/138740406329) | [job macOS](https://github.com/SebastienBatteur/voltaplan/actions/runs/45477165097/job/138740406211) | [job Linux](https://github.com/SebastienBatteur/voltaplan/actions/runs/45477165097/job/138740406403) |
+| Run | [45477165097, job Windows](https://github.com/SebastienBatteur/ampliplan/actions/runs/45477165097/job/138740406329) | [job macOS](https://github.com/SebastienBatteur/ampliplan/actions/runs/45477165097/job/138740406211) | [job Linux](https://github.com/SebastienBatteur/ampliplan/actions/runs/45477165097/job/138740406403) |
 | Installation et essai réels (niveaux 3 à 5, section 11) | **non testé** | **non testé** | **non testé** |
 
 Branche `tauri-ecriture-atomique-v2` (portage sur le format v2 de la première version, branche
@@ -314,14 +314,14 @@ tauri-plugin-dialog 2.8.4 ; `Cargo.lock` inchangé (aucune nouvelle crate). Comp
 avertissement. macOS x64 : seulement construit par `release.yml` (pas de `cargo test` sur Intel).
 
 **Paquets à essayer** : artifacts du run `release.yml`
-[45478957446](https://github.com/SebastienBatteur/voltaplan/actions/runs/45478957446) (`voltaplan-windows`,
+[45478957446](https://github.com/SebastienBatteur/ampliplan/actions/runs/45478957446) (`voltaplan-windows`,
 `voltaplan-macos-arm64`, `voltaplan-macos-x64`, `voltaplan-linux` ; conservés jusqu'au 24/12/2026 ; aucune
 release créée).
 
 ### Essai réel sous Windows (propriétaire, 2026-11-25)
 
 Paquet : artifact `voltaplan-desktop-windows` du run `desktop-build.yml`
-[45614201351](https://github.com/SebastienBatteur/voltaplan/actions/runs/45614201351) (commit 7d4c9e6 ; 12 tests
+[45614201351](https://github.com/SebastienBatteur/ampliplan/actions/runs/45614201351) (commit 7d4c9e6 ; 12 tests
 Rust passés). Windows 11, dossier de test **synchronisé par OneDrive** (cas difficile sous Windows). Fichiers
 vérifiés par Claude (lecture seule : tailles, heures, archives ZIP relues).
 
@@ -332,10 +332,10 @@ vérifiés par Claude (lecture seule : tailles, heures, archives ZIP relues).
 | 2 | Enregistrer : boîte de Windows, fichier créé | ✅ |
 | 3 | Ctrl+S : même fichier, sans boîte | ✅ |
 | 11 | `.bak` = version précédente ; aucun fichier `…voltaplan-tmp-…` (fichiers cachés compris) | ✅ deux archives ZIP valides |
-| 4 | Fichier modifié ailleurs (simulé par Claude), Ctrl+S | ✅ message « modifié ailleurs » ; copie « … (conflit …).voltaplan » créée ; fichier modifié ailleurs intact |
+| 4 | Fichier modifié ailleurs (simulé par Claude), Ctrl+S | ✅ message « modifié ailleurs » ; copie « … (conflit …).ampliplan » créée ; fichier modifié ailleurs intact |
 | 13 | Fichier verrouillé en exclusivité 2 min (simulé par Claude), Ctrl+S | ✅ données : erreur, fichier intact (ZIP valide), temporaire supprimé. ❌ message (O7) |
-| 15 | Copie v1 ; nomenclature CSV | ✅ « … (v1).voltaplan » (JSON v1, sans `.bak`) ; CSV créé |
-| 5 | Ouvrir un `.voltaplan` | ✅ ouvert ; ⚠ O9 |
+| 15 | Copie v1 ; nomenclature CSV | ✅ « … (v1).ampliplan » (JSON v1, sans `.bak`) ; CSV créé |
+| 5 | Ouvrir un `.ampliplan` | ✅ ouvert ; ⚠ O9 |
 | 10 | Fermer avec des modifications, rouvrir | ✅ brouillon proposé à la réouverture ; ❌ aucun avertissement à la fermeture (O10, corrigé et revérifié ✅) |
 | 6, 7, 8, 9, 12, 14 | Exports Trikker/EDS, impression, PDF, IA, clé pleine, gros projet | non faits |
 
@@ -357,15 +357,15 @@ vérifiés par Claude (lecture seule : tailles, heures, archives ZIP relues).
 **Suite (même jour)** : branche rebasée sur `main` puis fusionnée (befba5e) avec les corrections de **O7**
 (`DesktopSaveError` : message « fichier utilisé, verrouillé ou en cours de synchronisation ; original intact »,
 disque plein traité comme dans le navigateur), **O9** (commandes `pick_open_path` et `read_file` : boîte « Ouvrir »
-côté Rust, le chemin d'un `.voltaplan` ouvert devient la cible d'« Enregistrer », avec détection de conflit) et
+côté Rust, le chemin d'un `.ampliplan` ouvert devient la cible d'« Enregistrer », avec détection de conflit) et
 **O10** (`onCloseRequested`, droit `core:window:allow-destroy`). Compilé et testé sur les 3 systèmes
-([45627990727](https://github.com/SebastienBatteur/voltaplan/actions/runs/45627990727), 13 tests Rust).
+([45627990727](https://github.com/SebastienBatteur/ampliplan/actions/runs/45627990727), 13 tests Rust).
 **À revérifier dans l'application installée** (paquet de ce run). O6 et O8 restent à faire.
 
 **Revérification dans l'application installée (2026-11-25, 17:45, paquet du run 45627990727)** :
 - **O9 ✅** : Fichier → Ouvrir… ouvre la boîte de Windows ; après une modification, Ctrl+S réécrit
-  `Nouveau projet.voltaplan` sans boîte « Enregistrer sous ».
-- **O7 ✅** : fichier verrouillé 2 min (PowerShell, partage `None`) : « Enregistrement de « Nouveau projet.voltaplan »
+  `Nouveau projet.ampliplan` sans boîte « Enregistrer sous ».
+- **O7 ✅** : fichier verrouillé 2 min (PowerShell, partage `None`) : « Enregistrement de « Nouveau projet.ampliplan »
   impossible : le fichier est utilisé par un autre logiciel, verrouillé ou en cours de synchronisation. Le fichier
   d'origine est intact et votre version est gardée… » ; état « Erreur d'enregistrement ». Remarque : ce message et le
   message bleu « appareil(s) en réserve » s'affichent côte à côte (même famille que O6).
@@ -375,7 +375,7 @@ côté Rust, le chemin d'un `.voltaplan` ouvert devient la cible d'« Enregistre
   (`src-tauri/src/close_guard.rs`, `on_window_event`) ; la page transmet l'état du projet et le texte traduit
   (`set_close_warning`) ; boîte du système « Fermer sans enregistrer » / « Annuler », une seule à la fois. Le droit
   `core:window:allow-destroy` n'est plus donné à la page. **Revérifié ✅** dans l'application installée (paquet du
-  run [45658504325](https://github.com/SebastienBatteur/voltaplan/actions/runs/45658504325), 15 tests Rust) : la
+  run [45658504325](https://github.com/SebastienBatteur/ampliplan/actions/runs/45658504325), 15 tests Rust) : la
   boîte apparaît à la fermeture avec des modifications ; « Annuler » garde la fenêtre et la modification, la boîte
   revient au clic suivant ; après Ctrl+S, la fenêtre se ferme sans question.
 
@@ -402,14 +402,14 @@ Commandes Rust (`src-tauri/src/atomic_save.rs`), appelées par `src/io/desktopSa
 les seules branches bureau de `saveProject`, `download` et `pathState` (`src/io/files.ts`) :
 
 1. `save_begin(path, backup)` : fichier temporaire dans le **même dossier** :
-   `.<nom>.voltaplan-tmp-<pid>-<horodatage>-<compteur>`, créé avec `create_new` (jamais un fichier ou un lien
+   `.<nom>.ampliplan-tmp-<pid>-<horodatage>-<compteur>`, créé avec `create_new` (jamais un fichier ou un lien
    existant) ; renvoie un identifiant d'écriture ;
 2. `save_chunk` (corps brut de la requête IPC, en-tête `upload-id`) : ajout d'un morceau à la fin du
    fichier temporaire ; empreinte FNV-1a 64 bits et longueur des octets reçus mises à jour au fil de l'eau ;
 3. `save_commit(id)` : `sync_all()`, fermeture, puis **vérification** : relecture complète du fichier
    temporaire, longueur et empreinte comparées à celles des octets reçus ;
-4. projets (`.voltaplan`, et seulement si la page le demande : enregistrement du projet, pas la copie v1) :
-   **copie de la version précédente** en `<nom>.voltaplan.bak` (une seule copie, remplacée à chaque
+4. projets (`.ampliplan`, et seulement si la page le demande : enregistrement du projet, pas la copie v1) :
+   **copie de la version précédente** en `<nom>.ampliplan.bak` (une seule copie, remplacée à chaque
    enregistrement ; copie et non renommage : la cible existe à tout instant ; un échec de la copie n'empêche
    pas l'enregistrement) ;
 5. **remplacement** par `std::fs::rename(temporaire, cible)` (Windows : 3 nouvelles tentatives espacées) ;
@@ -440,20 +440,20 @@ pathState(path))`, `ConflictError`) ; `pathState` passe par la commande `file_st
 
 | Appelant | Fichier | Extension | Copie `.bak` |
 |---|---|---|---|
-| `saveProject` (Enregistrer, Ctrl+S) | archive v2 | `.voltaplan` | oui |
-| `exportProjectV1` → `download` | copie v1 « … (v1).voltaplan » | `.voltaplan` | non |
+| `saveProject` (Enregistrer, Ctrl+S) | archive v2 | `.ampliplan` | oui |
+| `exportProjectV1` → `download` | copie v1 « … (v1).ampliplan » | `.ampliplan` | non |
 | `StorageDialog` → `download` | export Trikker | `.trik` | non |
 | `StorageDialog` → `download` | export Eendraadschema | `.eds` | non |
 | `BomPanel` → `download` | nomenclature, liste des circuits | `.csv` | non |
 | `BoardView` (image envoyée à l'IA) → `download` | image du tableau | `.jpg` | non |
 
-`ALLOWED_EXTS` = `voltaplan`, `trik`, `eds`, `csv`, `jpg` (la première version oubliait `.jpg` : l'export de
+`ALLOWED_EXTS` = `ampliplan`, `voltaplan` (ancien nom), `trik`, `eds`, `csv`, `jpg` (la première version oubliait `.jpg` : l'export de
 l'image du tableau aurait été refusé). Toute nouvelle extension écrite par `download()` doit y être ajoutée.
 
 Lecture (« Ouvrir », « Importer d'un autre logiciel… ») : `pick_open_path` ouvre la boîte du système côté Rust,
-puis `read_file` ne lit que le chemin choisi. Extensions acceptées (`READ_EXTS`) : `voltaplan`, `openrgie`, `json`,
+puis `read_file` ne lit que le chemin choisi. Extensions acceptées (`READ_EXTS`) : `ampliplan`, `voltaplan`, `openrgie`, `json`,
 `trik`, `vschema`, `eds`, `draadwijs`, `zip`, `pdf` ; la source est ensuite reconnue d'après le contenu
-(`sniffFormat`, `src/io/projectData.ts`). Seul un `.voltaplan` ouvert devient une cible d'« Enregistrer ».
+(`sniffFormat`, `src/io/projectData.ts`). Seul un `.ampliplan` ouvert devient une cible d'« Enregistrer ».
 
 Non concernés :
 
@@ -522,10 +522,10 @@ Limites communes :
 
 ### Reprise après interruption
 
-Un arrêt brutal pendant l'écriture laisse au pire un fichier `.<nom>.voltaplan-tmp-…` dans le dossier, à côté
+Un arrêt brutal pendant l'écriture laisse au pire un fichier `.<nom>.ampliplan-tmp-…` dans le dossier, à côté
 de l'ancien fichier intact. **Ces restes ne sont pas supprimés au démarrage suivant** (choix prudent : aucune
 suppression sur le disque de l'utilisateur hors des cas d'erreur traités immédiatement) ; on peut les effacer à
-la main. Le brouillon du navigateur, écrit avant chaque enregistrement, et `<nom>.voltaplan.bak` restent des
+la main. Le brouillon du navigateur, écrit avant chaque enregistrement, et `<nom>.ampliplan.bak` restent des
 protections complémentaires.
 
 ### Tests

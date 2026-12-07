@@ -1,16 +1,18 @@
-# Voltaplan
+# Ampliplan
+
+*Anciennement **Voltaplan** (nom changé le 7 décembre 2026, avant la première version publiée). Les fichiers `.voltaplan` s'ouvrent toujours.*
 
 Application **gratuite et open source** de création de schémas électriques — **schéma unifilaire**, **plan de position**, **tableau** — et d'**assistance réglementaire RGIE** (Belgique), pour préparer le dossier d'une installation domestique et son contrôle par un organisme agréé.
 
 **Gratuite, sans publicité, sans compte, sans serveur** : vos projets restent sur votre appareil ou dans votre propre stockage (fichier, OneDrive, Google Drive, Dropbox, GitHub). L'IA est facultative, avec votre propre clé ou un modèle local. Fonctionne hors connexion.
 
-**En ligne** : https://voltaplan.org (guide et application). **Soutenir le projet** (facultatif) : [GitHub Sponsors](https://github.com/sponsors/SebastienBatteur).
+**En ligne** : https://ampliplan.org (guide et application). **Soutenir le projet** (facultatif) : [GitHub Sponsors](https://github.com/sponsors/SebastienBatteur).
 
-> ⚠️ **Aide à la vérification, pas de certification.** Les vérifications RGIE ne remplacent ni le texte officiel du RGIE ni le contrôle par un organisme agréé. « Aucune anomalie détectée » signifie seulement qu'aucune anomalie n'a été trouvée **parmi les règles vérifiées**, avec les informations saisies. Voir [les conditions d'utilisation](https://voltaplan.org/terms.html) et [la politique de confidentialité](https://voltaplan.org/privacy.html).
+> ⚠️ **Aide à la vérification, pas de certification.** Les vérifications RGIE ne remplacent ni le texte officiel du RGIE ni le contrôle par un organisme agréé. « Aucune anomalie détectée » signifie seulement qu'aucune anomalie n'a été trouvée **parmi les règles vérifiées**, avec les informations saisies. Voir [les conditions d'utilisation](https://ampliplan.org/terms.html) et [la politique de confidentialité](https://ampliplan.org/privacy.html).
 
 ## Ce qui fonctionne (v0.1)
 
-- **Importer d'un autre logiciel…** (menu Fichier et accueil) : une seule entrée ; la source est reconnue d'après le **contenu**, l'extension ne sert qu'en repli. Formats reconnus : projet Voltaplan, Trikker (`.trik`), Volter (`.vschema`), Eendraadschema (`.eds`, versions 1 à 4), Draadwijs (`.draadwijs`), PlanElec Sketch (`.planelec.json`), export Condui (`.zip`) et **dossier PDF** d'un autre logiciel (lu dans le navigateur, sans IA : circuits, plans en fond de plan, murs, informations du cartouche ; un PDF sans texte est refusé). Une archive `.zip` quelconque est ouverte et le fichier de schéma qu'elle contient est importé ; un fichier inconnu est refusé avec la liste des formats reconnus. Ce qui n'est pas repris est signalé à l'ouverture.
+- **Importer d'un autre logiciel…** (menu Fichier et accueil) : une seule entrée ; la source est reconnue d'après le **contenu**, l'extension ne sert qu'en repli. Formats reconnus : projet Ampliplan, Trikker (`.trik`), Volter (`.vschema`), Eendraadschema (`.eds`, versions 1 à 4), Draadwijs (`.draadwijs`), PlanElec Sketch (`.planelec.json`), export Condui (`.zip`) et **dossier PDF** d'un autre logiciel (lu dans le navigateur, sans IA : circuits, plans en fond de plan, murs, informations du cartouche ; un PDF sans texte est refusé). Une archive `.zip` quelconque est ouverte et le fichier de schéma qu'elle contient est importé ; un fichier inconnu est refusé avec la liste des formats reconnus. Ce qui n'est pas repris est signalé à l'ouverture.
 - **Import Trikker (.trik)** : schéma, plan (murs, portes, fenêtres, escaliers, images de fond, plusieurs pages), adresses, notes. Testé sur des fichiers Trikker 1.5.17, dont un dossier accepté au contrôle.
 - **Schéma unifilaire** dessiné automatiquement, **de bas en haut comme la figure 3.1 du RGIE** (alimentation en bas, tableaux, circuits qui montent, points numérotés à partir de la protection) ; option « haut → bas ». Numérotation des circuits A, B, C… et des points A1, A2…, lettres imposées de Trikker respectées.
 - **Symboles du RGIE** (Livre 1, tableau 2.23) sur l'unifilaire et le plan : prises (terre, sécurité enfant, multiples, étanches « h »), interrupteurs (unipolaire, bipolaire, va-et-vient, permutateur, gradateur, tirette, lampe témoin, lampe de signalisation), boutons-poussoirs, points lumineux, applique, tube fluorescent, projecteur, éclairage de sécurité, appareils (cuisinière, four, micro-ondes, lave-linge, sèche-linge, lave-vaisselle, frigo, congélateur, chauffe-eau, chauffage, ventilateur, borne VE), moteur, sonnerie, boîte de dérivation, transformateur, panneau solaire, onduleur, disjoncteur (marque du déclencheur), différentiel (tore), fusible, compteur, coffret de branchement, mode de pose des canalisations.
@@ -39,7 +41,7 @@ Application **gratuite et open source** de création de schémas électriques �
 - **Équiper une pièce** : sur le plan, l'équipement habituel du type de pièce (à cocher) est posé à sa place, non raccordé, à relier ensuite aux circuits.
 - **Eendraadschema** : import et export `.eds` (export au format v4).
 - **Google Drive, OneDrive, Dropbox** : prêts, à activer avec un identifiant d'application par service (voir le guide).
-- **Fichiers locaux** : format `.voltaplan`, une archive ZIP (modèle JSON lisible et documents originaux : photos, PDF ; voir [docs/file-format.md](docs/file-format.md)). Les anciens fichiers JSON et les fichiers `.openrgie` des premières versions, quand l'application s'appelait OpenRGIE, s'ouvrent toujours. Avec Chrome/Edge et dans l'application de bureau, « Enregistrer » réécrit le même fichier.
+- **Fichiers locaux** : format `.ampliplan`, une archive ZIP (modèle JSON lisible et documents originaux : photos, PDF ; voir [docs/file-format.md](docs/file-format.md)). Les anciens fichiers JSON et les fichiers `.openrgie` des premières versions, quand l'application s'appelait OpenRGIE, s'ouvrent toujours. Avec Chrome/Edge et dans l'application de bureau, « Enregistrer » réécrit le même fichier.
 
 ## Utilisation
 
@@ -111,7 +113,7 @@ Liste partielle : le catalogue complet (éditions, statut, gravité) est dans [s
 ## Sens du schéma unifilaire et normes
 
 - Le RGIE (Livre 1, sous-section 3.1.2.1) impose le **contenu** de l'unifilaire (lettre par circuit, numéro d'ordre des points depuis la protection, tension et nature du courant, caractéristiques des canalisations et protections, nom du responsable des travaux, adresse) et les **symboles** du tableau 2.23 ; un symbole absent du tableau peut être utilisé s'il est défini dans une légende.
-- Il n'impose pas explicitement de sens de dessin, mais son **exemple officiel (figure 3.1)** est dessiné de bas en haut : c'est la pratique belge (Trikker, Eendraadschema) et le sens par défaut d'Voltaplan.
+- Il n'impose pas explicitement de sens de dessin, mais son **exemple officiel (figure 3.1)** est dessiné de bas en haut : c'est la pratique belge (Trikker, Eendraadschema) et le sens par défaut d'Ampliplan.
 - Au niveau européen, il n'y a pas de règle commune pour les schémas de « réception » : chaque pays a sa réglementation (RGIE en Belgique, NF C 15-100 en France, NEN 1010 aux Pays-Bas…). Les normes générales sont l'**IEC/EN 60617** (symboles graphiques, dont s'inspire le tableau 2.23) et l'**IEC/EN 61082-1** (règles d'établissement des documents électrotechniques).
 
 ## Autres pays européens
@@ -131,7 +133,7 @@ Rien d'autre à modifier : l'unifilaire, le plan, le contrôle et (bientôt) l'e
 - `src/unifilar` : mise en page automatique et symboles SVG (tableau 2.23 du RGIE).
 - `src/plan` : géométrie du plan (accroche, ouvertures, mise à l'échelle, murs relevés sur une image, équipement d'une pièce).
 - `src/calc` : chute de tension, court-circuit, bilan de puissance, longueur des câbles. `src/ocr` : lecture locale des photos (Tesseract).
-- `src/io` : fichiers (navigateur et application de bureau), stockage en ligne, fond de plan photo/PDF (pdf.js) ou DXF. `src/format` : archive `.voltaplan` (format v2).
+- `src/io` : fichiers (navigateur et application de bureau), stockage en ligne, fond de plan photo/PDF (pdf.js) ou DXF. `src/format` : archive `.ampliplan` (format v2).
 - `src-tauri` : application de bureau.
 - `.github/workflows` : tests et paquets installables.
 - `src/ui` : interface React.
@@ -161,9 +163,9 @@ Rien d'autre à modifier : l'unifilaire, le plan, le contrôle et (bientôt) l'e
 
 Contributions bienvenues : code, **signalement d'une règle RGIE incorrecte**, traductions, tests sur de vraies installations (sans données de clients). Voir [CONTRIBUTING.md](CONTRIBUTING.md). Les commits sont signés selon le DCO (`git commit -s`).
 
-## Soutenir Voltaplan
+## Soutenir Ampliplan
 
-Voltaplan est et restera **entièrement gratuit**, sans fonction réservée. Un don est **facultatif** et ne débloque rien : il aide à couvrir le temps de maintenance et de relecture réglementaire. [Devenir sponsor sur GitHub](https://github.com/sponsors/SebastienBatteur).
+Ampliplan est et restera **entièrement gratuit**, sans fonction réservée. Un don est **facultatif** et ne débloque rien : il aide à couvrir le temps de maintenance et de relecture réglementaire. [Devenir sponsor sur GitHub](https://github.com/sponsors/SebastienBatteur).
 
 ## Sécurité
 
@@ -173,7 +175,7 @@ Voltaplan est et restera **entièrement gratuit**, sans fonction réservée. Un 
 
 ## Licence
 
-Copyright (C) 2026 Sébastien Batteur and Voltaplan contributors.
+Copyright (C) 2026 Sébastien Batteur and Ampliplan contributors.
 
 [GNU AGPL, version 3 uniquement](LICENSE) (`AGPL-3.0-only`), la licence open source la plus stricte. Les versions
 publiées avant ce changement, sous `AGPL-3.0-or-later`, le restent pour qui les a obtenues : voir

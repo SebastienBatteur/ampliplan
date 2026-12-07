@@ -1,4 +1,4 @@
-/* Site de Voltaplan (GitHub Pages) : accueil + guide. Pas de dépendance externe. */
+/* Site d’Ampliplan (GitHub Pages) : accueil + guide. Pas de dépendance externe. */
 :root {
   --bg: #f5f6f8;
   --panel: #ffffff;
@@ -916,7 +916,7 @@ mark {
   color: var(--muted);
   margin-top: 2px;
 }
-/* Schéma unifilaire (dessiné par le moteur de Voltaplan) */
+/* Schéma unifilaire (dessiné par le moteur d’Ampliplan) */
 .uni-fig {
   margin: 12px 0;
   padding: 12px;

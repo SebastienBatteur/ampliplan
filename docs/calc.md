@@ -1,4 +1,4 @@
-# Calculs électriques de Voltaplan
+# Calculs électriques d'Ampliplan
 
 Code : `src/calc/electrical.ts` (chute de tension, court-circuit), `src/calc/balance.ts` (bilan de
 puissance, phases) et `src/calc/cableLength.ts` (longueur des câbles estimée d'après le plan, § 7). Fonctions

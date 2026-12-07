@@ -21,8 +21,8 @@ Complète [offline.md](offline.md) (fonctionnement) et [desktop-tauri.md](deskto
 
 ## 2. Procédure de validation (à dérouler par plateforme)
 
-**Préparation** : ouvrir https://voltaplan.org/app/ (domaine définitif ; l'ancienne adresse
-`sebastienbatteur.github.io/voltaplan/` y redirige). Ouvrir un projet d'exemple et l'enregistrer dans le navigateur.
+**Préparation** : ouvrir https://ampliplan.org/app/ (domaine définitif ; l'ancienne adresse
+`sebastienbatteur.github.io/ampliplan/` y redirige). Ouvrir un projet d'exemple et l'enregistrer dans le navigateur.
 
 | # | Étape | Résultat attendu |
 |---|---|---|
@@ -43,7 +43,7 @@ Complète [offline.md](offline.md) (fonctionnement) et [desktop-tauri.md](deskto
 | Plateforme | Installation | 1–2 hors ligne | 3 cat. A | 4–5 cat. B | 6–7 reprise | 9 persistance | 10 mise à jour | 11 éviction | Notes |
 |---|---|---|---|---|---|---|---|---|---|
 | Chrome Windows | — (onglet) | **testé** (Chrome sans interface, 2026-11-24) | **partiel** : chargement de tous les modules testé ; parcours complet non testé | **testé** par simulation dans le panneau de navigateur | **testé** (simulation, panneau de navigateur) | non testé | **testé** (Chrome sans interface) | sans objet | |
-| PWA installée Chrome / Edge Windows | non testé | non testé | non testé | non testé | non testé | non testé | non testé | sans objet | ouverture des `.voltaplan` par double-clic (`file_handlers`) non testée |
+| PWA installée Chrome / Edge Windows | non testé | non testé | non testé | non testé | non testé | non testé | non testé | sans objet | ouverture des `.ampliplan` par double-clic (`file_handlers`) non testée |
 | Firefox (Windows, macOS, Linux) | sans objet (pas d'installation PWA sur ordinateur) | non testé | non testé | non testé | non testé | non testé (Firefox peut demander l'autorisation) | non testé | sans objet | pas de File System Access : « Enregistrer » télécharge un fichier |
 | Safari macOS | non testé (« Ajouter au Dock », macOS 14 et plus **[à vérifier]**) | non testé | non testé | non testé | non testé | non testé | non testé | non testé | pas de File System Access |
 | Safari iOS (onglet) | sans objet | non testé | non testé | non testé | non testé | non testé | non testé | **risque** : éviction après 7 jours sans visite **[à vérifier]** | conseiller l'installation |

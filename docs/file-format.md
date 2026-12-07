@@ -1,4 +1,9 @@
-# Format de fichier Voltaplan (`.voltaplan`)
+# Format de fichier Ampliplan (`.ampliplan`)
+
+> **Changement de nom (7 décembre 2026)** : Voltaplan s'appelle désormais Ampliplan. Les fichiers sont écrits en
+> `.ampliplan` (format `ampliplan`) ; les fichiers `.voltaplan` (format `voltaplan`) et `.openrgie` restent lisibles.
+> Les noms internes invisibles gardent l'ancien nom : base IndexedDB
+> `voltaplan`, clés `voltaplan.…`, marqueur Google Drive `appProperties.voltaplan`, format `voltaplan-sources`.
 
 Deux formats coexistent ; le type est reconnu par la **signature** du fichier, jamais par son extension :
 
@@ -11,7 +16,7 @@ Deux formats coexistent ; le type est reconnu par la **signature** du fichier, j
 « Importer d'un autre logiciel… » et « Ouvrir » reconnaissent aussi, d'après le contenu (`sniffFormat`,
 `src/io/projectData.ts`) : PDF (`%PDF-`, dossier d'un autre logiciel), Eendraadschema (`EDS`/`TXT` suivi de la
 version ; import, et export `.eds`), export Condui (ZIP avec `manifest.json` et `project.json`), JSON PlanElec
-Sketch, Volter et Draadwijs (d'après leur structure). Une archive ZIP qui n'est ni un projet Voltaplan ni un export
+Sketch, Volter et Draadwijs (d'après leur structure). Une archive ZIP qui n'est ni un projet Ampliplan ni un export
 Condui est un simple emballage : au plus 6 fichiers candidats y sont essayés. L'extension ne sert qu'en repli ; un
 fichier non reconnu est refusé. Ces imports créent un nouveau projet (jamais réécrits à leur emplacement).
 
@@ -19,12 +24,12 @@ Les fichiers `.openrgie` (ancien nom de l'application) s'ouvrent toujours. Déci
 (principe), [ADR-0006](adr/0006-format-v2-implementation.md) (implémentation) ; spécification :
 [SPEC-FORMAT-V2](strategie/SPEC-FORMAT-V2.md) ; mesures : [format-v2-performance.md](format-v2-performance.md).
 
-**Type MIME** (décision du 2026-11-24) : **`application/vnd.voltaplan+zip`** pour l'archive v2, partout où un type
+**Type MIME** (décision du 2026-11-24) : **`application/vnd.ampliplan+zip`** pour l'archive v2 (l'ancien `application/vnd.voltaplan+zip` reste accepté à la lecture), partout où un type
 est déclaré : entrée `mimetype` de l'archive, boîte « Enregistrer sous » du navigateur (`types.accept`), envois
 Google Drive (`mimeType` du fichier), `file_handlers` du manifeste PWA, intégration « Ouvrir avec » de Google Drive,
-filtre « Importer un fichier .voltaplan » des dossiers de projet. Les anciens fichiers v1 (JSON, `.voltaplan` ou
+filtre « Importer un fichier .ampliplan » des dossiers de projet. Les anciens fichiers v1 (JSON, `.ampliplan` ou
 `.openrgie`) gardent `application/json` et s'ouvrent toujours : le manifeste accepte les deux types, Drive
-reconnaît aussi l'extension `.voltaplan`. Le type n'est qu'une indication : la lecture se fait toujours d'après la
+reconnaît aussi l'extension `.ampliplan`. Le type n'est qu'une indication : la lecture se fait toujours d'après la
 signature. OneDrive et Dropbox reçoivent le contenu en `application/octet-stream` (exigé par Dropbox, sans effet
 sur OneDrive) ; dans un dossier de projet, `project.json` est en `application/json` et chaque document garde son
 propre type (`image/jpeg`…). Le type `vnd.` n'est pas enregistré auprès de l'IANA **[à envisager si l'application
@@ -37,7 +42,7 @@ JSON lisible, encodé en UTF-8 — la même structure en v1 et en v2 :
 
 ```jsonc
 {
-  "format": "voltaplan",        // ou "openrgie" (ancien), toujours lisible
+  "format": "ampliplan",        // ou "voltaplan", "openrgie" (anciens noms), toujours lisibles
   "version": 2,                 // version du MODÈLE (src/model/migrate.ts : CURRENT_VERSION) ; 1 en v1
   "meta": { … },                // projet : client, adresse, installateur, alimentation, référentiel, dates, dérogations
   "roots": [ … ],               // arbre de l'installation : { id, kind, props, children, location?, source? }
@@ -59,20 +64,20 @@ décrites dans `src/model/schema.ts` (`PROP_SCHEMAS`).
   part ; l'image d'affichage en est dérivée et régénérable. Les petites images des meubles importés de Trikker
   restent intégrées. Toute autre adresse (http:, javascript:, file:…) est retirée à la lecture
   (`src/io/sanitize.ts`).
-- Le modèle v2 porte `version: 2` : une ancienne version de Voltaplan le refuse (« mettez à jour ») au lieu d'en
+- Le modèle v2 porte `version: 2` : une ancienne version d'Ampliplan le refuse (« mettez à jour ») au lieu d'en
   retirer en silence les images.
 
 ## 2. Archive v2
 
 ```
-mimetype                       « application/vnd.voltaplan+zip », PREMIÈRE entrée, stockée sans compression
+mimetype                       « application/vnd.ampliplan+zip », PREMIÈRE entrée, stockée sans compression
 manifest.json                  format, versions, liste des fichiers (taille, SHA-256, rôle, nom d'origine)
 project.json                   le modèle (§ 1), sans le dossier de preuves
 sources.json                   { "format": "voltaplan-sources", "version": 1, "evidence": … } (facultatif)
-README.txt                     explication en clair (FR, NL, EN) : récupération sans Voltaplan
+README.txt                     explication en clair (FR, NL, EN) : récupération sans Ampliplan
 assets/<sha256>.<ext>          documents originaux, stockés sans recompression (jpg, png, webp, gif, heic, heif,
                                avif, tif, pdf)
-derived/<sha256>-<rôle>.<ext>  images d'affichage (facultatives, régénérables ; Voltaplan n'en écrit pas
+derived/<sha256>-<rôle>.<ext>  images d'affichage (facultatives, régénérables ; Ampliplan n'en écrit pas
                                aujourd'hui, mais les lit si elles sont listées dans le manifest)
 ```
 
@@ -80,8 +85,8 @@ derived/<sha256>-<rôle>.<ext>  images d'affichage (facultatives, régénérable
 
 ```json
 {
-  "format": "voltaplan", "formatVersion": 2, "minReaderVersion": 2,
-  "app": { "name": "Voltaplan", "version": "0.1.0" },
+  "format": "ampliplan", "formatVersion": 2, "minReaderVersion": 2,
+  "app": { "name": "Ampliplan", "version": "0.1.0" },
   "createdAt": "…", "savedAt": "…",
   "files": [
     { "path": "project.json", "size": 481233, "sha256": "…", "role": "model" },
@@ -143,8 +148,8 @@ Même contenu logique, à plat, dans un dossier cloud (OneDrive, Dropbox, Google
   l'interface de stockage n'a pas d'opération de suppression (`src/format/storageBackend.ts`).
 - **Ouverture** : le modèle d'abord ; les documents sont téléchargés quand on les affiche, vérifiés, puis gardés
   dans le stockage de travail.
-- **Portabilité** : « Exporter en .voltaplan » donne l'archive à tout moment ; une archive s'importe dans un dossier
-  (`importArchiveToFolder`, bouton « Importer un fichier .voltaplan… ») ; un projet passe d'un service à l'autre
+- **Portabilité** : « Exporter en .ampliplan » donne l'archive à tout moment ; une archive s'importe dans un dossier
+  (`importArchiveToFolder`, bouton « Importer un fichier .ampliplan… ») ; un projet passe d'un service à l'autre
   (`transferFolder`, ou « Enregistrer comme dossier de projet » chez un autre service), sans rien supprimer à la
   source.
 - **Services** : OneDrive (`src/io/oneDriveFolder.ts`, If-Match), Dropbox (`src/io/dropboxFolder.ts`, mode

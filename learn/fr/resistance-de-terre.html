@@ -1,26 +1,26 @@
 <!--
 {
   "title": "La résistance de dispersion de la terre",
-  "pageTitle": "Résistance de terre : que veulent dire 30 Ω et 100 Ω ? — Voltaplan",
-  "description": "Résistance de dispersion de la prise de terre : ce qu’elle mesure, comment on la mesure, et comment Voltaplan lit les seuils de 30 Ω et 100 Ω.",
+  "pageTitle": "Résistance de terre : que veulent dire 30 Ω et 100 Ω ? — Ampliplan",
+  "description": "Résistance de dispersion de la prise de terre : ce qu’elle mesure, comment on la mesure, et comment Ampliplan lit les seuils de 30 Ω et 100 Ω.",
   "rubrique": "controles",
   "order": 4,
   "related": ["mise-a-la-terre", "differentiel", "controle-organisme-agree", "liaisons-equipotentielles"],
   "retenir": [
     "La résistance de dispersion indique la facilité avec laquelle le courant de défaut passe de la prise de terre au sol.",
     "Plus elle est <strong>faible</strong>, plus la tension qui apparaît sur une masse en défaut reste basse.",
-    "Le RGIE exige moins de <strong>100 Ω</strong> dans une installation domestique ; au-delà de <strong>30 Ω</strong>, des différentiels supplémentaires sont exigés. Voltaplan applique ces deux seuils.",
+    "Le RGIE exige moins de <strong>100 Ω</strong> dans une installation domestique ; au-delà de <strong>30 Ω</strong>, des différentiels supplémentaires sont exigés. Ampliplan applique ces deux seuils.",
     "La prise de terre est une boucle à fond de fouille (obligatoire dans un nouveau bâtiment aux fondations assez profondes) ou des piquets ; la valeur varie avec l’humidité du sol.",
     "La mesure se fait avec un appareil dédié, par l’installateur ou l’organisme agréé."
   ],
   "faq": [
-    { "q": "Ma terre fait 45 Ω : est-ce grave ?", "a": "Une valeur entre 30 et 100 Ω reste admise par le RGIE à condition d’avoir les différentiels supplémentaires prévus pour ce cas (RGIE, 4.2.4.3 b) ; sans eux, l’installation n’est pas conforme. Voltaplan vérifie ces différentiels sur le schéma et signale ce qui manque. Vérifiez les conditions du RGIE avec votre installateur ou l’organisme agréé, et voyez s’il est possible d’améliorer la prise de terre." },
+    { "q": "Ma terre fait 45 Ω : est-ce grave ?", "a": "Une valeur entre 30 et 100 Ω reste admise par le RGIE à condition d’avoir les différentiels supplémentaires prévus pour ce cas (RGIE, 4.2.4.3 b) ; sans eux, l’installation n’est pas conforme. Ampliplan vérifie ces différentiels sur le schéma et signale ce qui manque. Vérifiez les conditions du RGIE avec votre installateur ou l’organisme agréé, et voyez s’il est possible d’améliorer la prise de terre." },
     { "q": "Comment améliorer une terre trop élevée ?", "a": "Le plus souvent en ajoutant un ou plusieurs piquets de terre reliés entre eux, en vérifiant les connexions du conducteur de terre, ou en reprenant une prise de terre corrodée. C’est un travail d’électricien, suivi d’une nouvelle mesure." },
     { "q": "Peut-on relier la terre à une conduite d’eau ?", "a": "Non, une canalisation n’est pas une prise de terre : dans une installation domestique, le RGIE n’admet que les prises de terre qu’il décrit (boucle de terre, conducteur enfoui horizontalement, barres, piquets ou conducteur enfoncé verticalement) (RGIE, 5.4.2.1). Les canalisations métalliques sont reliées à la barrette de terre par les liaisons équipotentielles." }
   ],
   "sources": [
     { "label": "RGIE, Livre 1 (installations à basse et très basse tension), version 2026 : texte officiel publié par le SPF Économie." },
-    { "label": "Voltaplan : règles sur la résistance de terre (30 Ω et 100 Ω) et page « Mesures et essais » du dossier imprimé." }
+    { "label": "Ampliplan : règles sur la résistance de terre (30 Ω et 100 Ω) et page « Mesures et essais » du dossier imprimé." }
   ],
   "updated": "2026-11-27"
 }
@@ -62,20 +62,20 @@
   </svg>
   <figcaption>En cas de défaut, le courant passe par le conducteur de protection et la prise de terre, puis se disperse dans le sol. Plus la résistance de dispersion est faible, plus la tension prise par la carcasse reste basse.</figcaption>
 </figure>
-<h2 id="seuils">Ce que dit le RGIE, et comment Voltaplan l’applique</h2>
+<h2 id="seuils">Ce que dit le RGIE, et comment Ampliplan l’applique</h2>
 <p>Le RGIE demande une résistance de dispersion « aussi faible que possible » et, pour une installation domestique, <strong>inférieure à 100 Ω</strong> (RGIE, 4.2.3.2). Au-delà de 30 Ω, l’installation reste admissible, mais avec des différentiels supplémentaires (RGIE, 4.2.4.3 b). Une prise de terre commune à un immeuble à appartements (obligatoire pour ceux construits à partir du 1er juin 2020) doit, elle, rester à 30 Ω au plus (RGIE, 5.4.2.1 c).</p>
-<p>Dans l’onglet Projet de Voltaplan, vous encodez la « résistance de dispersion de la terre » en ohms. L’application la juge ainsi :</p>
+<p>Dans l’onglet Projet d'Ampliplan, vous encodez la « résistance de dispersion de la terre » en ohms. L’application la juge ainsi :</p>
 <table>
-  <thead><tr><th>Valeur mesurée</th><th>Ce qu’affiche Voltaplan</th></tr></thead>
+  <thead><tr><th>Valeur mesurée</th><th>Ce qu’affiche Ampliplan</th></tr></thead>
   <tbody>
     <tr><td>30 Ω ou moins</td><td>Conforme, sans mesure complémentaire (la page « Mesures et essais » affiche l’exigence « &lt; 100 Ω, au-delà de 30 Ω : mesures complémentaires »).</td></tr>
-    <tr><td>Plus de 30 Ω, moins de 100 Ω</td><td>Mesures complémentaires exigées ; Voltaplan vérifie celles qui sont dessinées et signale ce qui manque (non-conformité pour une installation commencée depuis le 1<sup>er</sup> juin 2023, point à vérifier avant). Au moins <strong>deux</strong> différentiels 30 mA pour les circuits qui doivent en avoir un, chacun avec <strong>16 prises au plus</strong> (un appareil fixe, ou un groupe d’appareils fixes sous une même commande, compte comme une prise) ; et, pour les circuits raccordés directement derrière le différentiel général (appareils fixes…), un différentiel de <strong>100 mA au plus</strong> par circuit ou groupe de circuits (RGIE, 4.2.4.3 b).</td></tr>
+    <tr><td>Plus de 30 Ω, moins de 100 Ω</td><td>Mesures complémentaires exigées ; Ampliplan vérifie celles qui sont dessinées et signale ce qui manque (non-conformité pour une installation commencée depuis le 1<sup>er</sup> juin 2023, point à vérifier avant). Au moins <strong>deux</strong> différentiels 30 mA pour les circuits qui doivent en avoir un, chacun avec <strong>16 prises au plus</strong> (un appareil fixe, ou un groupe d’appareils fixes sous une même commande, compte comme une prise) ; et, pour les circuits raccordés directement derrière le différentiel général (appareils fixes…), un différentiel de <strong>100 mA au plus</strong> par circuit ou groupe de circuits (RGIE, 4.2.4.3 b).</td></tr>
     <tr><td>100 Ω ou plus</td><td>Non-conformité : pour une installation domestique, le RGIE exige une résistance de dispersion inférieure à 100 Ω. Il faut améliorer la prise de terre avant le contrôle.</td></tr>
   </tbody>
 </table>
 <figure class="illu">
-  <svg viewBox="0 0 640 170" role="img" aria-label="Échelle des seuils de Voltaplan pour la résistance de dispersion de la terre : de 0 à 30 ohms, conforme (exigence inférieure ou égale à 30 ohms) ; de plus de 30 à 100 ohms, avertissement, des mesures complémentaires sont exigées (différentiels 30 mA) ; au-delà de 100 ohms, non conforme, il faut améliorer la prise de terre.">
-    <text class="m" x="320" y="36" text-anchor="middle">Résistance de dispersion de la terre : seuils de Voltaplan</text>
+  <svg viewBox="0 0 640 170" role="img" aria-label="Échelle des seuils d'Ampliplan pour la résistance de dispersion de la terre : de 0 à 30 ohms, conforme (exigence inférieure ou égale à 30 ohms) ; de plus de 30 à 100 ohms, avertissement, des mesures complémentaires sont exigées (différentiels 30 mA) ; au-delà de 100 ohms, non conforme, il faut améliorer la prise de terre.">
+    <text class="m" x="320" y="36" text-anchor="middle">Résistance de dispersion de la terre : seuils d'Ampliplan</text>
     <rect class="f-good thin" x="40" y="50" width="180" height="36"/>
     <rect class="f-warn thin" x="220" y="50" width="190" height="36"/>
     <rect class="f-bad thin" x="410" y="50" width="190" height="36"/>
@@ -91,7 +91,7 @@
     <text class="s" x="315" y="152" text-anchor="middle">(différentiels 30 mA)</text>
     <text class="m" x="505" y="134" text-anchor="middle">améliorer la prise de terre</text>
   </svg>
-  <figcaption>Les trois zones appliquées par Voltaplan (échelle non proportionnelle). Entre 30 et 100 Ω, c’est l’organisme agréé qui tranche selon les conditions du RGIE.</figcaption>
+  <figcaption>Les trois zones appliquées par Ampliplan (échelle non proportionnelle). Entre 30 et 100 Ω, c’est l’organisme agréé qui tranche selon les conditions du RGIE.</figcaption>
 </figure>
 <p>Ces seuils sont ceux qu’applique l’application pour vous aider à préparer le contrôle. Le cas intermédiaire, entre 30 et 100 Ω, dépend des différentiels réellement installés : c’est l’organisme agréé qui tranche, puisque son rapport certifie l’adéquation entre les différentiels et la résistance de terre mesurée (RGIE, 6.4.6.4).</p>
 
@@ -117,4 +117,4 @@
 
 <h2 id="ameliorer">Si la terre est trop élevée</h2>
 <p>L’électricien vérifie d’abord les connexions (sectionneur, raccord au piquet), puis ajoute si nécessaire des piquets supplémentaires reliés à la prise existante. Une nouvelle mesure confirme le résultat. Les <a href="liaisons-equipotentielles.html">liaisons équipotentielles</a> ne remplacent pas une bonne prise de terre : elles relient les masses entre elles, mais l’écoulement vers le sol reste l’affaire de la prise de terre.</p>
-<p>Dans <a href="../app/">Voltaplan</a>, une installation neuve sans prise de terre dessinée est signalée comme non conforme ; pour une installation existante, l’application demande de constater sa présence sur place et de mesurer sa résistance. Voir aussi <a href="controle-organisme-agree.html">Le contrôle par un organisme agréé</a>.</p>
+<p>Dans <a href="../app/">Ampliplan</a>, une installation neuve sans prise de terre dessinée est signalée comme non conforme ; pour une installation existante, l’application demande de constater sa présence sur place et de mesurer sa résistance. Voir aussi <a href="controle-organisme-agree.html">Le contrôle par un organisme agréé</a>.</p>

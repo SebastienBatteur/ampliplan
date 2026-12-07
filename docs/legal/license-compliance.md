@@ -8,7 +8,7 @@
 - **Identifiant SPDX** : `AGPL-3.0-only`, la GNU Affero General Public License, version 3 uniquement.
 - **Texte de la licence** : [`LICENSE`](../../LICENSE), recopié sans modification dans
   [`LICENSES/AGPL-3.0-only.txt`](../../LICENSES/AGPL-3.0-only.txt) pour REUSE.
-- **Mention générale** : `Copyright (C) 2026 Sébastien Batteur and Voltaplan contributors`.
+- **Mention générale** : `Copyright (C) 2026 Sébastien Batteur and Ampliplan contributors`.
 - **Où la licence est déclarée** : `package.json`, `src-tauri/Cargo.toml` et `src-tauri/tauri.conf.json`, plus
   `REUSE.toml` pour tous les fichiers du dépôt.
 - **Où elle est publiée** :
@@ -69,7 +69,7 @@ séparé de la branche `provenance-agpl`, que l'on peut retirer seul si la relec
 
 ## 3. Obligations AGPL et simples recommandations
 
-| Situation | Obligation (texte de la licence) | Comment Voltaplan aide |
+| Situation | Obligation (texte de la licence) | Comment Ampliplan aide |
 |---|---|---|
 | Version **non modifiée**, redistribuée | §4 et §6 : garder les mentions de licence et de copyright, fournir le code source correspondant ou une offre écrite | bandeau des fichiers JS, `build-info.json`, écran « À propos » |
 | Version **modifiée**, redistribuée | §5 : indiquer que le code a été modifié, avec une date ; licence AGPL pour l'ensemble ; code source correspondant (§6) | état `modified`, `declared` ou `derived` ; variables `OSP_*` pour déclarer son dépôt et son code source (voir [fork-compliance.md](fork-compliance.md)) |
@@ -81,7 +81,7 @@ séparé de la branche `provenance-agpl`, que l'on peut retirer seul si la relec
 - publier `build-info.json` et le manifeste `.well-known` ;
 - signer ses tags et produire une SBOM.
 
-La licence n'impose aucune de ces pratiques. Voltaplan ne peut en exiger aucune : ce serait une restriction
+La licence n'impose aucune de ces pratiques. Ampliplan ne peut en exiger aucune : ce serait une restriction
 supplémentaire, interdite par le §7.
 
 ## 4. Composants tiers

@@ -1,21 +1,21 @@
 # Identification du projet
 
-Comment un humain ou un scanner identifie une instance de Voltaplan, ou d'un projet dérivé, **sans connaître son
+Comment un humain ou un scanner identifie une instance d'Ampliplan, ou d'un projet dérivé, **sans connaître son
 architecture interne**. Le format est générique (« oss-provenance 1.0 ») : tout autre projet peut l'adopter.
 
 ## Trois identités, à ne pas confondre
 
-| Identité | Valeur pour Voltaplan | Stabilité | Où |
+| Identité | Valeur pour Ampliplan | Stabilité | Où |
 |---|---|---|---|
-| **Projet** (permanent) | `urn:uuid:55b25e7a-c2a4-4787-bebc-42ecee353f9e` (alias historique `org.voltaplan`) | ne change jamais ; indépendant du nom commercial, du dépôt GitHub et du domaine | `codemeta.json` (`identifier`), `build-info.json` (`project.id`, `upstream.id`), balise `osp:project-id`, bandeau JS |
-| **Dépôt et commit** | `https://github.com/SebastienBatteur/voltaplan` + SHA-1 du commit | change pour un fork et à chaque commit | `build-info.json` (`repository`), balise `osp:commit` |
+| **Projet** (permanent) | `urn:uuid:55b25e7a-c2a4-4787-bebc-42ecee353f9e` (alias historique `org.ampliplan`) | ne change jamais ; indépendant du nom commercial, du dépôt GitHub et du domaine | `codemeta.json` (`identifier`), `build-info.json` (`project.id`, `upstream.id`), balise `osp:project-id`, bandeau JS |
+| **Dépôt et commit** | `https://github.com/SebastienBatteur/ampliplan` + SHA-1 du commit | change pour un fork et à chaque commit | `build-info.json` (`repository`), balise `osp:commit` |
 | **Compilation** | `sha256:…`, calculé sur la liste des fichiers publiés | change dès qu'un octet publié change ; identique pour deux compilations reproductibles | `build-info.json` (`build.id`) |
 
 Règles :
 - **Aucun identifiant par installation, par appareil ou par utilisateur.** Deux personnes qui ouvrent la même
   version voient exactement les mêmes valeurs.
 - **Filiation d'un fork.** Un fork qui garde `codemeta.json` garde `upstream.id`. S'il prend sa propre identité
-  (`OSP_PROJECT_ID`), `upstream.id` désigne toujours Voltaplan, et `build.derived` vaut `true`.
+  (`OSP_PROJECT_ID`), `upstream.id` désigne toujours Ampliplan, et `build.derived` vaut `true`.
 - L'identifiant est **déclaratif** : n'importe qui peut le recopier. Il sert à relier, pas à authentifier.
 
 ## Découverte depuis une adresse quelconque
@@ -30,12 +30,12 @@ Règles :
 3. Sans aucune métadonnée (supprimées) : bandeau `/*! … Project-ID … SPDX-License-Identifier … */` en tête des
    fichiers JavaScript. Ensuite, empreintes de similarité ([artifact-integrity.md](../security/artifact-integrity.md)).
 
-Pour voltaplan.org :
-- `https://voltaplan.org/.well-known/oss-provenance.json`
-- `https://voltaplan.org/app/build-info.json`
-- `https://voltaplan.org/app/fingerprints.json`
-- `https://voltaplan.org/app/THIRD-PARTY-LICENSES.txt`
-- `https://voltaplan.org/schemas/oss-provenance/*.schema.json`
+Pour ampliplan.org :
+- `https://ampliplan.org/.well-known/oss-provenance.json`
+- `https://ampliplan.org/app/build-info.json`
+- `https://ampliplan.org/app/fingerprints.json`
+- `https://ampliplan.org/app/THIRD-PARTY-LICENSES.txt`
+- `https://ampliplan.org/schemas/oss-provenance/*.schema.json`
 
 Ces adresses ne seront servies qu'après la fusion dans `main`.
 

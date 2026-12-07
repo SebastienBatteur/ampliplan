@@ -1,7 +1,7 @@
 <!--
 {
   "title": "La mise à la terre",
-  "pageTitle": "La mise à la terre : boucle, piquet, sectionneur — Voltaplan",
+  "pageTitle": "La mise à la terre : boucle, piquet, sectionneur — Ampliplan",
   "description": "À quoi sert la terre d’une installation, boucle de terre ou piquet, rôle du sectionneur de terre et de la barrette, et valeurs de résistance de terre à viser.",
   "rubrique": "protections",
   "order": 5,
@@ -21,7 +21,7 @@
   "sources": [
     { "label": "RGIE, Livre 1 (installations à basse et très basse tension), version 2026 : texte officiel publié par le SPF Économie." },
     { "label": "RGIE, Livre 1 : 4.2.3.2 (résistance de dispersion inférieure à 100 Ω), 4.2.4.3 b (au-delà de 30 Ω), 5.4.2.1 (boucle de terre et prises de terre complémentaires), 5.4.3 (conducteurs de protection, sectionneur de terre)." },
-    { "label": "Voltaplan : règles R-EARTH-MISSING, R-EARTH-30 et R-EARTH-VALUE de l’aide au contrôle (src/rules/be/rgie.ts)." }
+    { "label": "Ampliplan : règles R-EARTH-MISSING, R-EARTH-30 et R-EARTH-VALUE de l’aide au contrôle (src/rules/be/rgie.ts)." }
   ],
   "updated": "2026-11-27"
 }
@@ -82,7 +82,7 @@
 <p>La qualité de la prise de terre dépend beaucoup du sol : un sol humide et argileux conduit mieux qu’un sol sec, sableux ou rocheux.</p>
 
 <h2 id="sectionneur">Le sectionneur de terre</h2>
-<p>Le sectionneur de terre est un dispositif démontable placé sur le conducteur de terre, entre la prise de terre et la barrette. En l’ouvrant, ce qui n’est possible qu’à l’aide d’un outil (RGIE, 5.4.3.5), on sépare la prise de terre du reste de l’installation : c’est indispensable pour mesurer correctement sa résistance. Il faut qu’il reste accessible ; son emplacement est d’ailleurs une des informations du projet dans Voltaplan. En service normal, il reste évidemment fermé.</p>
+<p>Le sectionneur de terre est un dispositif démontable placé sur le conducteur de terre, entre la prise de terre et la barrette. En l’ouvrant, ce qui n’est possible qu’à l’aide d’un outil (RGIE, 5.4.3.5), on sépare la prise de terre du reste de l’installation : c’est indispensable pour mesurer correctement sa résistance. Il faut qu’il reste accessible ; son emplacement est d’ailleurs une des informations du projet dans Ampliplan. En service normal, il reste évidemment fermé.</p>
 
 <h2 id="valeurs">Quelle résistance de terre viser ?</h2>
 <p>La <a href="lexique.html#resistance-de-terre">résistance de terre</a> (ou résistance de dispersion), en <a href="lexique.html#ohm">ohms</a>, indique la facilité avec laquelle le courant passe de la prise de terre au sol. Le RGIE demande qu’elle soit « aussi faible que possible » et, dans une installation domestique, <strong>inférieure à 100 Ω</strong> (RGIE, 4.2.3.2). Voici ce que cela implique :</p>
@@ -94,7 +94,7 @@
     <tr><td>100 Ω ou plus</td><td>Non conforme : pour une installation domestique, le RGIE exige une résistance de dispersion <strong>inférieure à 100 Ω</strong> (RGIE, 4.2.3.2). La prise de terre est à améliorer avant le contrôle.</td></tr>
   </tbody>
 </table>
-<p>Au-delà de 30 Ω, Voltaplan vérifie que les mesures complémentaires sont dessinées et signale celles qui manquent ; à partir de 100 Ω, il signale une non-conformité. La mesure se fait avec un appareil adapté, lors du contrôle par l’<a href="lexique.html#organisme-agree">organisme agréé</a> ou par l’installateur. Voir <a href="resistance-de-terre.html">Mesurer la résistance de terre</a>.</p>
+<p>Au-delà de 30 Ω, Ampliplan vérifie que les mesures complémentaires sont dessinées et signale celles qui manquent ; à partir de 100 Ω, il signale une non-conformité. La mesure se fait avec un appareil adapté, lors du contrôle par l’<a href="lexique.html#organisme-agree">organisme agréé</a> ou par l’installateur. Voir <a href="resistance-de-terre.html">Mesurer la résistance de terre</a>.</p>
 
 <h2 id="erreurs">Les erreurs à éviter</h2>
 <ul>

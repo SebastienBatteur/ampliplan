@@ -6,7 +6,7 @@
 |---|---|---|
 | **Intégrité** (`integrity`) | « Ce fichier est-il exactement celui de cette compilation ? » | exacte (SHA-256) ; ne dit rien de l'**origine** sans attestation ni signature |
 | **Sources** (`sources`) | « Ces fichiers source sont-ils ceux de ce commit ? » | exacte, après normalisation des fins de ligne (LF) |
-| **Similarité** (`similarity`) | « Ce code ressemble-t-il à un composant de Voltaplan ? » | **indice seulement**, jamais une preuve de copie ni de violation de licence |
+| **Similarité** (`similarity`) | « Ce code ressemble-t-il à un composant d'Ampliplan ? » | **indice seulement**, jamais une preuve de copie ni de violation de licence |
 
 La **provenance** (qui a produit l'artefact, dans quel workflow, à partir de quel commit) ne vient que des
 attestations GitHub des releases. Les métadonnées de `build-info.json` sont **déclaratives**.
@@ -19,7 +19,7 @@ attestations GitHub des releases. Les métadonnées de `build-info.json` sont **
   compilations reproductibles.
 - Vérification : `npm run provenance -- verify dist`.
 - Pour une release, `SHA256SUMS` (format `sha256sum -c`) et l'attestation :
-  `gh attestation verify voltaplan-web-<v>.zip --repo SebastienBatteur/voltaplan`.
+  `gh attestation verify voltaplan-web-<v>.zip --repo SebastienBatteur/ampliplan`.
 
 ## Similarité : algorithme `oss-fp/1`
 
@@ -80,7 +80,7 @@ Chaque cellule donne la part retrouvée, chaînes / jetons.
 | Code indépendant | rgie-rules | electrical-model | file-format | graphics |
 |---|---|---|---|---|
 | typescript-estree, client Vite, linter ESLint, fenêtre jsdom, fake-indexeddb | ≤ 1 % / 0 % | 0 % / 0 % | ≤ 1 % / 0 % | 0 % / 0 % |
-| react-dom, zod, pdf.js, @zip.js, zustand (bibliothèques **utilisées** par Voltaplan) | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % |
+| react-dom, zod, pdf.js, @zip.js, zustand (bibliothèques **utilisées** par Ampliplan) | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % | 0 % / 0 % |
 
 **À lire avec prudence :**
 - Pour les bibliothèques utilisées, 0 % est **obtenu par construction** : elles forment le corpus de fond. C'est
@@ -104,7 +104,7 @@ Chaque cellule donne la part retrouvée, chaînes / jetons.
 - **Les chaînes dominent la détection.** Un dérivé qui traduit ou remplace toutes les chaînes du moteur RGIE
   (références d'articles, messages) ne garde que le score des jetons. Celui-ci tombe entre 19 et 56 % selon la
   transformation.
-- **Code partagé légitimement.** Un autre projet qui intègre un composant de Voltaplan en respectant l'AGPL sera
+- **Code partagé légitimement.** Un autre projet qui intègre un composant d'Ampliplan en respectant l'AGPL sera
   signalé, ce qui est correct. La similarité ne dit pas si la licence est respectée : c'est l'objet des
   vérifications de licence et de code source de la plateforme.
 - **Le corpus de fond** dépend des versions des bibliothèques. Deux compilations à des dates éloignées peuvent

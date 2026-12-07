@@ -1,15 +1,15 @@
 <!--
 {
   "title": "Tester un différentiel",
-  "pageTitle": "Tester un différentiel : bouton test et mesure — Voltaplan",
-  "description": "Le bouton test d’un différentiel, l’essai au testeur et le temps de déclenchement : ce que chaque essai vérifie et ce que Voltaplan attend.",
+  "pageTitle": "Tester un différentiel : bouton test et mesure — Ampliplan",
+  "description": "Le bouton test d’un différentiel, l’essai au testeur et le temps de déclenchement : ce que chaque essai vérifie et ce qu'Ampliplan attend.",
   "rubrique": "controles",
   "order": 5,
   "related": ["differentiel", "differentiel-qui-saute", "controle-organisme-agree", "organiser-tableau"],
   "retenir": [
     "Le <strong>bouton test</strong> vérifie que le mécanisme du différentiel fonctionne ; il est à actionner régulièrement.",
     "Il ne mesure ni la sensibilité réelle ni le temps de déclenchement : c’est le rôle d’un <strong>appareil de mesure</strong>.",
-    "Dans Voltaplan, le différentiel doit déclencher à son courant nominal en <strong>300 ms au plus</strong> (500 ms pour un différentiel sélectif « S »).",
+    "Dans Ampliplan, le différentiel doit déclencher à son courant nominal en <strong>300 ms au plus</strong> (500 ms pour un différentiel sélectif « S »).",
     "Un différentiel qui ne déclenche pas à l’essai doit être vérifié ou remplacé.",
     "Lors du contrôle, l’organisme agréé vérifie les différentiels et leur adéquation avec la résistance de terre."
   ],
@@ -21,7 +21,7 @@
   "sources": [
     { "label": "RGIE, Livre 1 (installations à basse et très basse tension), version 2026 : texte officiel publié par le SPF Économie." },
     { "label": "Documentation des fabricants de dispositifs différentiels." },
-    { "label": "Voltaplan : règles sur l’essai des différentiels et page « Mesures et essais » du dossier imprimé." }
+    { "label": "Ampliplan : règles sur l’essai des différentiels et page « Mesures et essais » du dossier imprimé." }
   ],
   "updated": "2026-11-27"
 }
@@ -92,20 +92,20 @@
 </ul>
 <p>Cet essai se fait sous tension : il est réservé à une personne compétente qui dispose du bon matériel. Ce n’est pas un essai à faire soi-même, ni avec un simple testeur de prise à voyants : même si certains de ces testeurs ont un bouton « RCD », ils ne mesurent pas le temps de déclenchement et ne remplacent pas l’essai à l’appareil de mesure.</p>
 
-<h2 id="valeurs">Les valeurs attendues dans Voltaplan</h2>
-<p>Le RGIE ne fixe pas un temps maximal par type de différentiel : il impose une courbe de sécurité générale (durée admissible selon la tension de contact). Voltaplan reprend les valeurs maximales usuelles des normes de produit des différentiels, au courant nominal différentiel :</p>
+<h2 id="valeurs">Les valeurs attendues dans Ampliplan</h2>
+<p>Le RGIE ne fixe pas un temps maximal par type de différentiel : il impose une courbe de sécurité générale (durée admissible selon la tension de contact). Ampliplan reprend les valeurs maximales usuelles des normes de produit des différentiels, au courant nominal différentiel :</p>
 <table>
-  <thead><tr><th>Différentiel</th><th>Temps de déclenchement maximal (Voltaplan)</th></tr></thead>
+  <thead><tr><th>Différentiel</th><th>Temps de déclenchement maximal (Ampliplan)</th></tr></thead>
   <tbody>
     <tr><td>Différentiel ordinaire (30 mA, 300 mA…)</td><td>300 ms</td></tr>
     <tr><td>Différentiel sélectif (marqué « S »)</td><td>500 ms</td></tr>
   </tbody>
 </table>
 <p>Un différentiel sélectif est volontairement retardé : placé en tête d’installation, il laisse aux différentiels de 30 mA situés en dessous le temps de couper les premiers. Ainsi, un défaut sur un circuit ne prive pas toute la maison de courant.</p>
-<p>Exemple : un différentiel 30 mA qui déclenche en 25 ms est conforme. Un différentiel 300 mA ordinaire qui met 420 ms est trop lent : Voltaplan affiche « Temps de déclenchement de 420 ms, au-delà de la valeur de référence de 300 ms » et conseille de faire vérifier le différentiel, puis de refaire l’essai.</p>
+<p>Exemple : un différentiel 30 mA qui déclenche en 25 ms est conforme. Un différentiel 300 mA ordinaire qui met 420 ms est trop lent : Ampliplan affiche « Temps de déclenchement de 420 ms, au-delà de la valeur de référence de 300 ms » et conseille de faire vérifier le différentiel, puis de refaire l’essai.</p>
 
-<h2 id="voltaplan">Encoder les essais dans Voltaplan</h2>
-<p>Dans l’onglet Projet de <a href="../app/">Voltaplan</a>, chaque différentiel dessiné dans le schéma a sa ligne d’essai : temps de déclenchement en ms et résultat (conforme ou non conforme).</p>
+<h2 id="voltaplan">Encoder les essais dans Ampliplan</h2>
+<p>Dans l’onglet Projet de <a href="../app/">Ampliplan</a>, chaque différentiel dessiné dans le schéma a sa ligne d’essai : temps de déclenchement en ms et résultat (conforme ou non conforme).</p>
 <ul>
   <li>Sans essai noté, l’application indique que l’essai et le temps de déclenchement restent à vérifier sur place.</li>
   <li>Un essai noté « non conforme » est signalé comme une non-conformité, avec le conseil de remplacer ou vérifier le différentiel, puis de refaire l’essai.</li>

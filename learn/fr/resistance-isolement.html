@@ -1,7 +1,7 @@
 <!--
 {
   "title": "La résistance d’isolement",
-  "pageTitle": "Résistance d’isolement : principe et valeurs — Voltaplan",
+  "pageTitle": "Résistance d’isolement : principe et valeurs — Ampliplan",
   "description": "Ce que mesure la résistance d’isolement d’une installation électrique, pourquoi elle baisse (humidité, câble abîmé) et quelle valeur le RGIE exige.",
   "rubrique": "controles",
   "order": 3,
@@ -9,7 +9,7 @@
   "retenir": [
     "La résistance d’isolement mesure la qualité de la séparation entre les conducteurs, et entre les conducteurs et la terre.",
     "Elle s’exprime en <strong>mégohms</strong> (MΩ) : plus elle est élevée, mieux c’est.",
-    "Pour un circuit en 230 V ou 400 V, le RGIE exige <strong>au moins 0,5 MΩ</strong>, mesurés sous 500 V continu, appareils déconnectés ; Voltaplan signale toute valeur inférieure.",
+    "Pour un circuit en 230 V ou 400 V, le RGIE exige <strong>au moins 0,5 MΩ</strong>, mesurés sous 500 V continu, appareils déconnectés ; Ampliplan signale toute valeur inférieure.",
     "Humidité, câble écrasé ou percé, appareil défectueux font baisser l’isolement.",
     "La mesure se fait hors tension, avec un appareil dédié, par une personne compétente."
   ],
@@ -20,7 +20,7 @@
   ],
   "sources": [
     { "label": "RGIE, Livre 1 (installations à basse et très basse tension), version 2026 : texte officiel publié par le SPF Économie." },
-    { "label": "Voltaplan : règle « Résistance d’isolement insuffisante » et page « Mesures et essais » du dossier imprimé." }
+    { "label": "Ampliplan : règle « Résistance d’isolement insuffisante » et page « Mesures et essais » du dossier imprimé." }
   ],
   "updated": "2026-11-27"
 }
@@ -70,12 +70,12 @@
     <tr><td>De 500 V à 1 000 V</td><td>1 000 V</td><td>1 000 kΩ (1 MΩ)</td></tr>
   </tbody>
 </table>
-<p>Dans Voltaplan, la résistance d’isolement s’encode dans l’onglet Projet, en MΩ, circuit par circuit ou en une valeur générale (circuits mesurés ensemble), et l’application applique le seuil des circuits 230 V et 400 V :</p>
+<p>Dans Ampliplan, la résistance d’isolement s’encode dans l’onglet Projet, en MΩ, circuit par circuit ou en une valeur générale (circuits mesurés ensemble), et l’application applique le seuil des circuits 230 V et 400 V :</p>
 <table>
-  <thead><tr><th>Valeur encodée</th><th>Ce qu’affiche Voltaplan</th></tr></thead>
+  <thead><tr><th>Valeur encodée</th><th>Ce qu’affiche Ampliplan</th></tr></thead>
   <tbody>
     <tr><td>0,5 MΩ ou plus</td><td>Conforme sur la page « Mesures et essais » (exigence : ≥ 0,5 MΩ).</td></tr>
-    <tr><td>Moins de 0,5 MΩ</td><td>Non-conformité du circuit mesuré : « Résistance d’isolement insuffisante ». Pour une valeur générale, Voltaplan demande de mesurer circuit par circuit pour trouver celui qui est en défaut.</td></tr>
+    <tr><td>Moins de 0,5 MΩ</td><td>Non-conformité du circuit mesuré : « Résistance d’isolement insuffisante ». Pour une valeur générale, Ampliplan demande de mesurer circuit par circuit pour trouver celui qui est en défaut.</td></tr>
     <tr><td>Non encodée</td><td>Information : mesure à faire et à encoder.</td></tr>
   </tbody>
 </table>
@@ -107,5 +107,5 @@
 <p>Pour localiser un défaut, l’électricien mesure circuit par circuit, puis tronçon par tronçon, en ouvrant les boîtes de dérivation jusqu’à isoler la partie en cause.</p>
 <p>Pour un particulier, le rôle utile est ailleurs : remarquer les signes d’un isolement qui se dégrade (un différentiel qui saute par temps humide, une prise extérieure qui reste mouillée, un câble visiblement abîmé) et les signaler à l’électricien. Ne cherchez pas à « sécher » une boîte ou une prise sous tension : coupez d’abord le circuit au tableau.</p>
 
-<h2 id="voltaplan">Dans Voltaplan</h2>
-<p>La valeur encodée apparaît dans le dossier imprimé, page « Mesures et essais », avec l’exigence et le résultat. Tant que la résistance d’isolement (ou la résistance de terre) n’est pas encodée, <a href="../app/">Voltaplan</a> affiche « Mesures non encodées ». Ce sont des valeurs relevées par l’installateur : le contrôle de conformité reste réalisé par l’organisme agréé (voir <a href="controle-organisme-agree.html">Le contrôle par un organisme agréé</a>).</p>
+<h2 id="voltaplan">Dans Ampliplan</h2>
+<p>La valeur encodée apparaît dans le dossier imprimé, page « Mesures et essais », avec l’exigence et le résultat. Tant que la résistance d’isolement (ou la résistance de terre) n’est pas encodée, <a href="../app/">Ampliplan</a> affiche « Mesures non encodées ». Ce sont des valeurs relevées par l’installateur : le contrôle de conformité reste réalisé par l’organisme agréé (voir <a href="controle-organisme-agree.html">Le contrôle par un organisme agréé</a>).</p>

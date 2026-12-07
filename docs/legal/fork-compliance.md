@@ -1,6 +1,6 @@
 # Forks et versions modifiées
 
-Les forks sont bienvenus : l'AGPL garantit le droit de modifier et de redistribuer. Voltaplan ne contrôle ni
+Les forks sont bienvenus : l'AGPL garantit le droit de modifier et de redistribuer. Ampliplan ne contrôle ni
 n'autorise les forks, et ne cherche pas à les empêcher. Ce guide distingue **ce que la licence impose** de **ce qui
 est seulement recommandé**.
 
@@ -17,7 +17,7 @@ est seulement recommandé**.
 Le « code source correspondant » est celui de **votre** version : vos modifications comprises, avec les scripts
 nécessaires pour la compiler. Un lien vers le dépôt d'origine ne suffit pas si vous avez modifié le code.
 
-## Comment Voltaplan vous aide
+## Comment Ampliplan vous aide
 
 Une compilation depuis votre fork le reconnaît automatiquement :
 - sur GitHub Actions, à partir de `GITHUB_REPOSITORY` ;
@@ -54,12 +54,12 @@ en ligne, commitez et publiez vos modifications.
 - **Produire vos propres SBOM et attestations** : le workflow `release.yml` fonctionne tel quel dans un fork
   public.
 
-Aucune de ces recommandations n'est une condition d'utilisation : Voltaplan n'ajoute aucune restriction à l'AGPL
+Aucune de ces recommandations n'est une condition d'utilisation : Ampliplan n'ajoute aucune restriction à l'AGPL
 (§7). Vous pouvez retirer les métadonnées et le bandeau d'identification. Les mentions de licence et de copyright
 exigées par l'AGPL, elles, doivent rester.
 
 ## Renommer le projet
 
-Le nom « Voltaplan » et le logo ne sont pas couverts par une marque déposée à ce jour **[à vérifier par le porteur
+Le nom « Ampliplan » et le logo ne sont pas couverts par une marque déposée à ce jour **[à vérifier par le porteur
 du projet]**. Il est néanmoins recommandé de renommer un fork distribué, pour éviter toute confusion avec la
 version d'origine : `codemeta.json` (`name`), `src/brand.ts`, le manifeste web et les icônes.

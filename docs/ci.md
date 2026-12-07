@@ -50,7 +50,7 @@ Dependabot, y compris un simple changement de documentation) coûtait environ 18
   [architecture/build-provenance.md](architecture/build-provenance.md)) ; même vérification dans `ci-multi-os.yml` ;
 - `npm audit --audit-level=high --omit=dev` (dépendances livrées) ; la planification hebdomadaire détecte les
   vulnérabilités publiées entre deux modifications ;
-- l'artifact `voltaplan-web` (dossier `dist`) n'est plus déposé que sur main et en lancement manuel, gardé
+- l'artifact `ampliplan-web` (dossier `dist`) n'est plus déposé que sur main et en lancement manuel, gardé
   7 jours (au lieu de 14 jours à chaque run, demandes de fusion comprises).
 
 ### Documentation seule : pas de tests

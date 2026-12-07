@@ -6,9 +6,9 @@ tirés de la documentation, consultée de mémoire et marquée **[à vérifier]*
 
 **Nous ne garantissons pas l'absence de perte de données sur Google Drive avant ces tests.**
 
-## 1. Ce que fait Voltaplan aujourd'hui (`src/io/drive.ts`, utilisé par `cloud.ts` et `driveFolder.ts`)
+## 1. Ce que fait Ampliplan aujourd'hui (`src/io/drive.ts`, utilisé par `cloud.ts` et `driveFolder.ts`)
 
-1. **Avant l'envoi**, Voltaplan relit la version et la révision de tête. Si elles ont changé depuis l'ouverture, il
+1. **Avant l'envoi**, Ampliplan relit la version et la révision de tête. Si elles ont changé depuis l'ouverture, il
    y a conflit : rien n'est envoyé, et notre version part en copie.
 2. **Avant l'envoi**, il marque la révision qu'il va remplacer « à conserver indéfiniment » (`keepForever`). Si ce
    marquage échoue, il n'envoie rien.
@@ -22,7 +22,7 @@ tirés de la documentation, consultée de mémoire et marquée **[à vérifier]*
 
 | Limite | Valeur selon la documentation | Conséquence |
 |---|---|---|
-| Révisions conservées indéfiniment par fichier | **200** **[à vérifier]** | au-delà, le marquage échoue. Voltaplan libère d'abord les plus anciennes ; s'il échoue encore, l'envoi n'a pas lieu |
+| Révisions conservées indéfiniment par fichier | **200** **[à vérifier]** | au-delà, le marquage échoue. Ampliplan libère d'abord les plus anciennes ; s'il échoue encore, l'envoi n'a pas lieu |
 | Révisions ordinaires (non marquées) | supprimées automatiquement **30 jours** après une version plus récente, ou au-delà de **100** révisions **[à vérifier]** | une version non marquée peut disparaître : d'où le marquage avant l'écrasement |
 | Révisions et quota | les révisions conservées **comptent dans l'espace de stockage** de l'utilisateur **[à vérifier]** | risque de remplir le Drive (point 3) |
 | Écriture conditionnelle | **absente** de l'API v3 **[à vérifier]** | course possible entre notre vérification et notre envoi : détectée après coup (étape 4) |
@@ -32,7 +32,7 @@ tirés de la documentation, consultée de mémoire et marquée **[à vérifier]*
 | Format du projet | Taille d'une révision | 100 révisions conservées |
 |---|---|---|
 | v1 (JSON, photos intégrées) | jusqu'à 50 Mo | jusqu'à **5 Go** : inacceptable |
-| v2 archive unique (`.voltaplan` ZIP) | taille du projet (photos comprises) | idem, voire pire |
+| v2 archive unique (`.ampliplan` ZIP) | taille du projet (photos comprises) | idem, voire pire |
 | **v2 dossier cloud (F8)** | `project.json` seul (0,1 à 1 Mo) ; photos immuables, jamais réécrites | **10 à 100 Mo** : acceptable |
 
 **Décision en cours d'implémentation** (dans le chantier du format v2) : libération **selon la taille**.
@@ -72,17 +72,17 @@ qui la détecte, et toutes sont marquées.
 
 ## 5. Récupérer une version concurrente
 
-1. **Automatique** : un fichier « Projet (conflit AAAA-MM-JJ HHhMM).voltaplan » apparaît à côté. Ouvrez les deux
-   dans Voltaplan pour comparer.
-2. **Dans Voltaplan** : Fichier → Versions locales. Chaque enregistrement et chaque conflit y laisse une copie,
+1. **Automatique** : un fichier « Projet (conflit AAAA-MM-JJ HHhMM).ampliplan » apparaît à côté. Ouvrez les deux
+   dans Ampliplan pour comparer.
+2. **Dans Ampliplan** : Fichier → Versions locales. Chaque enregistrement et chaque conflit y laisse une copie,
    sur cet appareil.
 3. **Dans Drive** : drive.google.com → clic droit sur le fichier → *Informations sur le fichier* → *Gérer les
-   versions* → télécharger la version voulue, puis l'ouvrir dans Voltaplan. **[à vérifier : libellés exacts de
+   versions* → télécharger la version voulue, puis l'ouvrir dans Ampliplan. **[à vérifier : libellés exacts de
    l'interface]**
 
 ## 6. Nettoyage des anciennes révisions sans perte
 
-- Voltaplan ne **supprime jamais** de révision : il retire seulement la marque « conserver » aux plus anciennes.
+- Ampliplan ne **supprime jamais** de révision : il retire seulement la marque « conserver » aux plus anciennes.
   Drive peut alors les purger selon ses règles (30 jours ou 100 révisions).
 - Ce qui reste toujours :
   - la version actuelle ;
@@ -99,7 +99,7 @@ Ne jamais remplacer de fichier sur Drive :
 
 - chaque enregistrement écrit un **nouveau fichier modèle** (`models/<date>-<appareil>.json`) dans le dossier du
   projet ;
-- Voltaplan lit le plus récent ;
+- Ampliplan lit le plus récent ;
 - deux modèles avec le même parent signalent un conflit.
 
 Cette méthode est sans écrasement possible, mais demande un ménage des anciens modèles et plus de code. **À ne
@@ -112,17 +112,17 @@ Code : `src/io/driveFolder.ts` (service), `src/io/drive.ts` (appels communs, str
 (`test/cloudFolders.test.ts`, `test/cloudFakes.ts`) **[à vérifier avec de vrais comptes]**.
 
 ```
-Mon Drive/<Projet>/            dossier créé par Voltaplan, marqué appProperties.voltaplan = "project"
+Mon Drive/<Projet>/            dossier créé par Ampliplan, marqué appProperties.ampliplan = "project"
   project.json                 SEUL fichier modifiable (modèle + dossier de preuves), application/json
   assets/<sha256>.<ext>        documents immuables (sous-dossier marqué voltaplan = "assets")
   README.txt
   project (conflit …).json     copie de conflit éventuelle, à côté
 ```
 
-- **Portée `drive.file`** : Voltaplan voit les dossiers et fichiers qu'il a créés. La liste « Dossiers de projet »
+- **Portée `drive.file`** : Ampliplan voit les dossiers et fichiers qu'il a créés. La liste « Dossiers de projet »
   cherche les dossiers marqués ; un dossier créé à la main dans Drive n'y apparaît pas.
 - **Documents** : recherchés par nom dans `assets` avant tout envoi (jamais renvoyés, jamais remplacés) ; envoi
-  « multipart » jusqu'à 5 Mo, « resumable » au-delà (tranches de 8 Mio ; après une coupure, Voltaplan demande au
+  « multipart » jusqu'à 5 Mo, « resumable » au-delà (tranches de 8 Mio ; après une coupure, Ampliplan demande au
   service où reprendre au lieu de tout renvoyer). Ils sont envoyés et vérifiés AVANT le modèle qui les référence.
 - **Modèle** : pas d'If-Match : stratégie des § 1 à 6 appliquée à `project.json` (version et révision vérifiées
   avant, révision remplacée conservée, contrôle après envoi, copie de la version concurrente dans le **même
@@ -137,12 +137,12 @@ Mon Drive/<Projet>/            dossier créé par Voltaplan, marqué appProperti
 - **Espace plein** (403 `storageQuotaExceeded`) : erreur typée, documents déjà envoyés gardés, modèle non publié,
   pas de nouvel essai automatique.
 
-## 9. « Ouvrir avec Voltaplan » depuis Google Drive
+## 9. « Ouvrir avec Ampliplan » depuis Google Drive
 
 Configuration et prérequis (Marketplace, portée `drive.install`) : [oauth-configuration.md](oauth-configuration.md#google-drive--ouvrir-avec-voltaplan-et-nouveau--voltaplan).
 
-1. Drive ouvre `https://voltaplan.org/app/?state=<JSON encodé>`.
-2. Au démarrage, Voltaplan lit `state` **une fois** et le retire de l'adresse (`history.replaceState`) : un
+1. Drive ouvre `https://ampliplan.org/app/?state=<JSON encodé>`.
+2. Au démarrage, Ampliplan lit `state` **une fois** et le retire de l'adresse (`history.replaceState`) : un
    rechargement ne relance rien.
 3. `state` est validé (zod) : action `open` ou `create`, identifiants `[A-Za-z0-9_-]` de 10 à 200 caractères,
    clés de ressource et compte au format attendu ; tout le reste est ignoré (y compris `exportIds`, documents
@@ -158,13 +158,13 @@ Configuration et prérequis (Marketplace, portée `drive.install`) : [oauth-conf
    - fichier **en lecture seule** pour ce compte : « Enregistrer » crée un nouveau fichier dans « Mon Drive » ;
    - fichier **v1** (converti) ou ouvert en récupération : nouveau fichier dans le même dossier, l'original n'est
      jamais réécrit ;
-   - `project.json` d'un dossier de projet Voltaplan : ouvert comme dossier ;
+   - `project.json` d'un dossier de projet Ampliplan : ouvert comme dossier ;
    - dossier, document Google, fichier inaccessible : message clair, rien n'est ouvert.
-6. **Nouveau** (`create`) : nouveau projet vide ; le premier « Enregistrer » crée `<titre>.voltaplan` dans le
+6. **Nouveau** (`create`) : nouveau projet vide ; le premier « Enregistrer » crée `<titre>.ampliplan` dans le
    dossier choisi (création seule, jamais de remplacement), puis les enregistrements suivants le mettent à jour.
 
 Tests (simulés) : `test/driveOpenWith.test.ts` (paramètre valide, invalide, malveillant ; adresse nettoyée ;
 ouverture avec version ; lecture seule ; v1 ; dossier ; création), `test/cloudFolders.test.ts` (création dans le
 dossier choisi). Non vérifié : tout ce qui dépend du vrai service (affichage dans « Ouvrir avec », consentement,
-`login_hint`, accès `drive.file` au fichier ouvert, création dans un dossier non créé par Voltaplan, en-têtes
+`login_hint`, accès `drive.file` au fichier ouvert, création dans un dossier non créé par Ampliplan, en-têtes
 `Location` et `Range` des envois « resumable » lisibles depuis le navigateur).

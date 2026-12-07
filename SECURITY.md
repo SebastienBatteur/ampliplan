@@ -4,7 +4,7 @@
 
 ## Versions suivies
 
-Voltaplan est en version 0.x : seules les corrections de la **dernière version publiée** (et de la branche `main`, déployée sur le site) sont assurées.
+Ampliplan est en version 0.x : seules les corrections de la **dernière version publiée** (et de la branche `main`, déployée sur le site) sont assurées.
 
 | Version | Corrections de sécurité |
 |---|---|
@@ -26,7 +26,7 @@ Réponse visée : accusé de réception sous 7 jours, puis un avis sur la gravit
 Concerné :
 
 - l'application web (dossier `src/`, publiée sur GitHub Pages) et l'application de bureau Tauri (`src-tauri/`) ;
-- l'ouverture de fichiers : projets `.voltaplan`, fichiers Trikker `.trik`, photos et PDF (fichier piégé, injection de script, consommation excessive de mémoire…) ;
+- l'ouverture de fichiers : projets `.ampliplan`, fichiers Trikker `.trik`, photos et PDF (fichier piégé, injection de script, consommation excessive de mémoire…) ;
 - la protection des secrets enregistrés localement (clé d'API de l'IA, jeton GitHub : chiffrés AES-GCM, voir `src/ai/secureStore.ts`) ;
 - les échanges avec les services choisis par l'utilisateur (IA, GitHub, Google Drive, OneDrive, Dropbox) et la connexion OAuth ;
 - la chaîne de construction et de publication (workflows `.github/workflows/`).

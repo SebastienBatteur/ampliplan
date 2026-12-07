@@ -56,10 +56,10 @@ dans les figures 3.1 et 3.2 où les mêmes symboles sont tournés selon le circu
 ### Points tranchés par le texte
 
 - **Nombre de pôles d'une protection** : le tableau l'inscrit en texte (« M₂ + 0 », indice = pôles protégés) et la
-  figure 3.1 ne le dessine pas ; Voltaplan l'écrit à côté du symbole (« 40 A · 2P ») : conforme à l'usage du RGIE.
-- **Type de différentiel** : le tableau l'écrit à côté du symbole (« 40/0.3A type A ») ; Voltaplan aussi
+  figure 3.1 ne le dessine pas ; Ampliplan l'écrit à côté du symbole (« 40 A · 2P ») : conforme à l'usage du RGIE.
+- **Type de différentiel** : le tableau l'écrit à côté du symbole (« 40/0.3A type A ») ; Ampliplan aussi
   (« 300 mA type A ») : conforme.
-- **Protections sur le plan** : la figure 3.2 n'en montre aucune ; Voltaplan les signale par un cadre avec
+- **Protections sur le plan** : la figure 3.2 n'en montre aucune ; Ampliplan les signale par un cadre avec
   abréviation (aide à la lecture, défini dans la légende).
 
 ### Symboles hors tableau (permis avec la légende)
@@ -95,7 +95,7 @@ légende (3.1.2.1).
 
 Permis par le RGIE 3.1.2.1 s'ils sont « clairement identifiables et définis dans la légende ». Dessin commun : un cadre
 avec une abréviation courte ; la légende du dossier les regroupe sous « Symboles hors tableau 2.23 du RGIE (définis
-ici) », avec l'abréviation et sa signification. Dessins propres à Voltaplan (pas repris des logiciels concurrents).
+ici) », avec l'abréviation et sa signification. Dessins propres à Ampliplan (pas repris des logiciels concurrents).
 
 | Famille | Abréviations |
 | --- | --- |

@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
-<title>Lire un schéma unifilaire belge (RGIE) — Voltaplan</title>
+<title>Lire un schéma unifilaire belge (RGIE) — Ampliplan</title>
 <meta name="description" content="Comment lire le schéma unifilaire d’une installation belge : sens de lecture, tableau, différentiels, circuits A, B, C, points A1, A2 et étiquettes des câbles.">
-<link rel="canonical" href="https://voltaplan.org/apprendre/lire-unifilaire.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lire un schéma unifilaire","description":"Comment lire le schéma unifilaire d’une installation belge : sens de lecture, tableau, différentiels, circuits A, B, C, points A1, A2 et étiquettes des câbles.","inLanguage":"fr","dateModified":"2026-11-27","mainEntityOfPage":"https://voltaplan.org/apprendre/lire-unifilaire.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Voltaplan","url":"https://voltaplan.org/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://voltaplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://voltaplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Lire un schéma unifilaire","item":"https://voltaplan.org/apprendre/lire-unifilaire.html"}]}</script>
+<link rel="canonical" href="https://ampliplan.org/apprendre/lire-unifilaire.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Lire un schéma unifilaire","description":"Comment lire le schéma unifilaire d’une installation belge : sens de lecture, tableau, différentiels, circuits A, B, C, points A1, A2 et étiquettes des câbles.","inLanguage":"fr","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/apprendre/lire-unifilaire.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ampliplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://ampliplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Lire un schéma unifilaire","item":"https://ampliplan.org/apprendre/lire-unifilaire.html"}]}</script>
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Voltaplan">
-<meta property="og:title" content="Lire un schéma unifilaire belge (RGIE) — Voltaplan">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Lire un schéma unifilaire belge (RGIE) — Ampliplan">
 <meta property="og:description" content="Comment lire le schéma unifilaire d’une installation belge : sens de lecture, tableau, différentiels, circuits A, B, C, points A1, A2 et étiquettes des câbles.">
-<meta property="og:url" content="https://voltaplan.org/apprendre/lire-unifilaire.html">
+<meta property="og:url" content="https://ampliplan.org/apprendre/lire-unifilaire.html">
 <meta property="og:locale" content="fr_BE">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="../icon.svg">
@@ -21,13 +21,13 @@
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="brand" href="../"><img src="../icon.svg" alt="">Voltaplan</a>
+  <a class="brand" href="../"><img src="../icon.svg" alt="">Ampliplan</a>
   <nav class="links">
     <a href="../guide.html">Guide</a>
     <a href="./">Apprendre</a>
     <a href="../faq.html">FAQ</a>
     <a class="repo-link" href="#">Code source</a>
-    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Soutenir Voltaplan sur GitHub Sponsors (facultatif)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Soutenir</span></a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Soutenir Ampliplan sur GitHub Sponsors (facultatif)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Soutenir</span></a>
     <a class="btn primary" href="../app/">Ouvrir l'application</a>
     <details class="lang"><summary aria-label="Langue : Français"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>FR</summary><div class="lang-menu"><a href="./" aria-current="true" lang="fr">Français</a><a href="../nl/" lang="nl" hreflang="nl" title="Deze rubriek bestaat alleen in het Frans">Nederlands</a><a href="../en/" lang="en" hreflang="en" title="This section is only available in French">English</a><a href="../de/" lang="de" hreflang="de" title="Diese Rubrik gibt es nur auf Französisch">Deutsch</a></div></details>
   </nav>
@@ -124,12 +124,12 @@
 <h2 id="limites">Ce que l’unifilaire ne montre pas</h2>
 <p>L’unifilaire ne dit pas où se trouvent les éléments dans la maison : c’est le rôle du plan de position. Il ne montre pas non plus le trajet des câbles dans les murs ni la façon de raccorder chaque borne. Enfin, il ne garantit rien à lui seul : un schéma peut être faux ou ne plus correspondre à la réalité après des travaux. Avant toute intervention, coupez le circuit au tableau, empêchez sa remise en service et vérifiez l’absence de tension sur place, même si le schéma indique que le point est sur un autre circuit.</p>
 
-<h2 id="voltaplan">Dessiner un unifilaire avec Voltaplan</h2>
-<p>Dans <a href="../app/">Voltaplan</a>, vous décrivez l’installation comme un arbre (tableau, différentiels, disjoncteurs, câbles, points) et l’unifilaire se dessine automatiquement, de bas en haut par défaut, avec les symboles du tableau 2.23. La numérotation A, B, C et A1, A2… est calculée selon les règles ci-dessus, et les étiquettes reprennent les propriétés saisies. Le contrôle signale les données manquantes (calibre, section, sensibilité) et les incohérences, par exemple un câble de 1,5 mm² derrière un disjoncteur de 20 A.</p>
+<h2 id="voltaplan">Dessiner un unifilaire avec Ampliplan</h2>
+<p>Dans <a href="../app/">Ampliplan</a>, vous décrivez l’installation comme un arbre (tableau, différentiels, disjoncteurs, câbles, points) et l’unifilaire se dessine automatiquement, de bas en haut par défaut, avec les symboles du tableau 2.23. La numérotation A, B, C et A1, A2… est calculée selon les règles ci-dessus, et les étiquettes reprennent les propriétés saisies. Le contrôle signale les données manquantes (calibre, section, sensibilité) et les incohérences, par exemple un câble de 1,5 mm² derrière un disjoncteur de 20 A.</p>
 <p>Ce schéma est un document : il ne remplace pas le contrôle de l’installation par un organisme agréé, qui vérifie sur place qu’il correspond à la réalité.</p>
   <section class="retenir"><h2 id="a-retenir">À retenir</h2><ul><li>L’unifilaire représente chaque circuit par <strong>un seul trait</strong>, quel que soit le nombre de conducteurs.</li><li>En Belgique, il se lit habituellement <strong>de bas en haut</strong>, comme l’exemple de la figure 3.1 du RGIE : l’alimentation en bas, les points en haut.</li><li>Chaque circuit a une <strong>lettre</strong> (A, B, C…) et chaque point un <strong>numéro</strong> dans l’ordre depuis la protection (A1, A2…).</li><li>Un interrupteur porte le numéro du point qu’il commande.</li><li>Les étiquettes donnent le type et la section des câbles, le calibre des disjoncteurs et la sensibilité des différentiels.</li></ul></section>
   <section class="learn-faq"><h2 id="questions">Questions fréquentes</h2>
-    <details><summary>Le schéma doit-il obligatoirement être dessiné de bas en haut ?</summary><div>Le RGIE impose le contenu du schéma et ses symboles, pas explicitement le sens du dessin. Mais son exemple officiel (figure 3.1) est dessiné de bas en haut, et c’est la pratique belge courante. Voltaplan le dessine ainsi par défaut, avec une option pour le sens inverse.</div></details>
+    <details><summary>Le schéma doit-il obligatoirement être dessiné de bas en haut ?</summary><div>Le RGIE impose le contenu du schéma et ses symboles, pas explicitement le sens du dessin. Mais son exemple officiel (figure 3.1) est dessiné de bas en haut, et c’est la pratique belge courante. Ampliplan le dessine ainsi par défaut, avec une option pour le sens inverse.</div></details>
     <details><summary>Que signifie un petit trait oblique avec un chiffre sur un circuit ?</summary><div>Il indique le nombre de conducteurs de la canalisation. Comme l’unifilaire dessine un seul trait par circuit, ce repère dit combien de fils passent réellement dans le câble.</div></details>
     <details><summary>Où trouver le schéma unifilaire de ma maison ?</summary><div>Il fait partie du dossier de l’installation : signé par l’installateur et l’organisme agréé, il est remis au propriétaire avec le rapport de contrôle. L’organisme agréé en garde une copie pendant cinq ans et peut en délivrer un duplicata (RGIE, 3.1.2.1). S’il est perdu ou ne correspond plus à la réalité, un électricien peut le refaire après un relevé de l’installation.</div></details>
   </section>
@@ -140,7 +140,7 @@
   <section class="learn-more"><h2 id="rubrique">Dans la même rubrique : Tableau et schémas</h2><ul class="learn-list"><li><a href="plan-de-position.html">Le plan de position</a><span>Le plan de position montre où sont prises, interrupteurs, points lumineux et tableau dans chaque pièce : contenu, repérage A1, A2, conseils pour le dessiner.</span></li><li><a href="symboles-electriques.html">Les symboles électriques</a><span>Prise, interrupteur, point lumineux, disjoncteur, différentiel : les symboles électriques des schémas belges, et quand une légende est nécessaire.</span></li><li><a href="organiser-tableau.html">Organiser le tableau électrique</a><span>Différentiel général, différentiels 30 mA, disjoncteurs, réserve et étiquettes : comment organiser un tableau électrique belge clair, sûr et facile à dépanner.</span></li><li><a href="dossier-installation.html">Le dossier de l’installation</a><span>Unifilaire, plans de position, légende, mentions obligatoires : ce que contient le dossier d’une installation électrique belge et comment le préparer.</span></li></ul></section>
   <p class="note learn-note">Ces pages expliquent les principes. Elles ne remplacent ni le texte officiel du RGIE ni un électricien qualifié, et un exercice réussi n’est pas un contrôle de conformité. Avant toute intervention : coupez le circuit au tableau, empêchez qu’on le remette en service pendant le travail, et vérifiez l’absence de tension avec un appareil adapté. Une installation neuve, ainsi que toute modification ou extension importante (un circuit ajouté, par exemple), est contrôlée par un organisme agréé avant sa mise en usage.</p>
 </main>
-<footer>Voltaplan — gratuit et open source — <a href="./">Apprendre l'électricité</a> — <a href="lexique.html">Lexique</a> — <a href="regles-rgie.html">Ce que Voltaplan vérifie du RGIE</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Confidentialité</a> — <a href="../terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/voltaplan">code source</a></footer>
+<footer>Ampliplan — gratuit et open source — <a href="./">Apprendre l'électricité</a> — <a href="lexique.html">Lexique</a> — <a href="regles-rgie.html">Ce qu’Ampliplan vérifie du RGIE</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Confidentialité</a> — <a href="../terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">code source</a></footer>
 <script src="../site.js"></script>
 
 </body>

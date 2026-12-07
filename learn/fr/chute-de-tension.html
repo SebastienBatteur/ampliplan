@@ -1,8 +1,8 @@
 <!--
 {
   "title": "La chute de tension",
-  "pageTitle": "Chute de tension dans un câble : calcul simple — Voltaplan",
-  "description": "Pourquoi la tension baisse au bout d’un long câble, la formule simple pour la calculer avec un exemple chiffré, et ce que Voltaplan vérifie pour chaque circuit.",
+  "pageTitle": "Chute de tension dans un câble : calcul simple — Ampliplan",
+  "description": "Pourquoi la tension baisse au bout d’un long câble, la formule simple pour la calculer avec un exemple chiffré, et ce qu'Ampliplan vérifie pour chaque circuit.",
   "rubrique": "cables",
   "order": 4,
   "related": ["section-des-cables", "resistance-loi-ohm", "tension", "disjoncteur"],
@@ -10,24 +10,24 @@
     "Le câble a une résistance : une partie de la tension se perd en chemin, et d’autant plus que le câble est long et fin.",
     "Formule simple en monophasé, pour une charge résistive : ΔU = 2 × ρ × L × I ÷ S (ρ ≈ 0,0225 Ω·mm²/m pour le cuivre en service).",
     "Doubler la longueur double la chute ; doubler la section la divise par deux.",
-    "Le RGIE ne fixe pas de pourcentage : il renvoie aux règles de l’art. Voltaplan applique 3 % (éclairage) et 5 % (autres usages), valeurs indicatives de l’IEC 60364-5-52.",
+    "Le RGIE ne fixe pas de pourcentage : il renvoie aux règles de l’art. Ampliplan applique 3 % (éclairage) et 5 % (autres usages), valeurs indicatives de l’IEC 60364-5-52.",
     "Remèdes : section plus grande, circuit plus court, ou circuit partagé en deux."
   ],
   "faq": [
     { "q": "Une chute de tension est-elle dangereuse ?", "a": "Pas directement, mais elle signale un circuit trop long ou trop fin : les appareils reçoivent moins de tension (moteurs qui peinent, éclairage moins efficace) et le câble dissipe de l’énergie en chaleur. Un circuit très long peut aussi empêcher le disjoncteur de couper assez vite en cas de court-circuit à son extrémité." },
     { "q": "Pourquoi multiplier par 2 dans la formule ?", "a": "Le courant fait l’aller par la phase et le retour par le neutre : il parcourt deux fois la longueur du câble. En triphasé équilibré, on utilise √3 (environ 1,73) au lieu de 2, et on compare le résultat à 400 V au lieu de 230 V." },
     { "q": "Le RGIE impose-t-il une chute de tension maximale ?", "a": "Il n’impose pas de chiffre. Il demande que la chute de tension reste compatible avec un fonctionnement sûr des appareils et qu’elle soit limitée aux valeurs des règles de l’art (RGIE, 5.2.1.2 b et 5.2.5). Les 3 % et 5 % souvent cités viennent d’une annexe informative de la norme IEC 60364-5-52 : ce sont des repères, pas des seuils réglementaires belges." },
-    { "q": "Faut-il connaître la longueur exacte des câbles ?", "a": "Une bonne estimation suffit pour repérer un problème. Voltaplan peut estimer chaque longueur d’après le plan de position (trajet le long des murs, montées et descentes, 10 % de marge) ; une longueur mesurée et saisie est toujours prioritaire." }
+    { "q": "Faut-il connaître la longueur exacte des câbles ?", "a": "Une bonne estimation suffit pour repérer un problème. Ampliplan peut estimer chaque longueur d’après le plan de position (trajet le long des murs, montées et descentes, 10 % de marge) ; une longueur mesurée et saisie est toujours prioritaire." }
   ],
   "sources": [
-    { "label": "Voltaplan, documentation des calculs (docs/calc.md) : méthode conventionnelle de l’IEC 60364-5-52, annexe G, résistivité du cuivre en service 0,0225 Ω·mm²/m." },
+    { "label": "Ampliplan, documentation des calculs (docs/calc.md) : méthode conventionnelle de l’IEC 60364-5-52, annexe G, résistivité du cuivre en service 0,0225 Ω·mm²/m." },
     { "label": "IEC 60364-5-52 (Installations électriques à basse tension, choix et mise en œuvre des canalisations), annexe G." },
     { "label": "RGIE, Livre 1 : sous-section 5.2.1.2 b (choix des canalisations, p. 129) et section 5.2.5 (chute de tension limitée aux valeurs des règles de l’art, p. 138)." }
   ],
   "updated": "2026-11-27"
 }
 -->
-<p class="lead">Branchez une perceuse au bout d’une rallonge de 50 mètres : elle tourne un peu moins vite qu’à côté du tableau. La raison est la <strong>chute de tension</strong> : le câble lui-même consomme une partie de la tension. Cet article explique d’où elle vient, comment l’estimer avec une formule simple, et comment Voltaplan la vérifie pour chaque circuit.</p>
+<p class="lead">Branchez une perceuse au bout d’une rallonge de 50 mètres : elle tourne un peu moins vite qu’à côté du tableau. La raison est la <strong>chute de tension</strong> : le câble lui-même consomme une partie de la tension. Cet article explique d’où elle vient, comment l’estimer avec une formule simple, et comment Ampliplan la vérifie pour chaque circuit.</p>
 
 <h2 id="principe">Le principe</h2>
 <p>Un conducteur en cuivre n’est pas parfait : il a une petite <a href="resistance-loi-ohm.html">résistance</a>. D’après la loi d’Ohm, un courant qui traverse une résistance provoque une différence de tension à ses bornes (U = R × I). Une partie des 230 V du tableau reste donc « dans le câble », et l’appareil au bout reçoit un peu moins.</p>
@@ -86,14 +86,14 @@
 <h2 id="cumul">La chute s’additionne depuis le compteur</h2>
 <p>Le courant d’un circuit ne part pas du disjoncteur : il vient du compteur, passe par la liaison vers le tableau, parfois par l’alimentation d’un sous-tableau. Chacun de ces câbles a sa propre chute de tension, qui s’ajoute à celle du circuit. Un sous-tableau dans un garage éloigné, alimenté par un câble déjà long, laisse moins de marge à ses circuits.</p>
 
-<h2 id="voltaplan">Ce que calcule Voltaplan</h2>
-<p>Dans <a href="../app/">Voltaplan</a>, dès que la longueur des câbles est connue, l’onglet Contrôle calcule pour chaque circuit :</p>
+<h2 id="voltaplan">Ce que calcule Ampliplan</h2>
+<p>Dans <a href="../app/">Ampliplan</a>, dès que la longueur des câbles est connue, l’onglet Contrôle calcule pour chaque circuit :</p>
 <ul>
   <li>la <strong>chute au calibre</strong> de la protection, sur le trajet le plus défavorable du circuit (le point le plus éloigné) : c’est le calcul prudent, toujours disponible ;</li>
   <li>la <strong>chute cumulée depuis le compteur</strong>, en ajoutant les câbles connus en amont (liaison vers le tableau, alimentation d’un sous-tableau) ;</li>
   <li>la <strong>chute avec le courant réel</strong>, quand la puissance de chaque appareil du circuit est saisie : chaque tronçon de câble porte alors seulement le courant des appareils situés après lui.</li>
 </ul>
-<p>Le RGIE ne fixe pas de pourcentage maximal : il demande que la chute reste compatible avec un fonctionnement sûr des appareils et la limite aux valeurs des règles de l’art (RGIE, 5.2.1.2 b et 5.2.5). Voltaplan compare donc le résultat à des repères reconnus : 3 % pour un circuit d’éclairage seul et 5 % pour les autres usages, valeurs de l’annexe G (informative) de l’IEC 60364-5-52 pour une installation alimentée par le réseau public basse tension. Un dépassement est signalé comme un avertissement, pas comme une infraction au RGIE. Si le calcul au calibre dépasse la limite mais que le calcul avec les puissances saisies reste en dessous, le circuit n’est pas déclaré en défaut, mais une information rappelle qu’il ne le reste que tant que les charges ne dépassent pas ces puissances.</p>
+<p>Le RGIE ne fixe pas de pourcentage maximal : il demande que la chute reste compatible avec un fonctionnement sûr des appareils et la limite aux valeurs des règles de l’art (RGIE, 5.2.1.2 b et 5.2.5). Ampliplan compare donc le résultat à des repères reconnus : 3 % pour un circuit d’éclairage seul et 5 % pour les autres usages, valeurs de l’annexe G (informative) de l’IEC 60364-5-52 pour une installation alimentée par le réseau public basse tension. Un dépassement est signalé comme un avertissement, pas comme une infraction au RGIE. Si le calcul au calibre dépasse la limite mais que le calcul avec les puissances saisies reste en dessous, le circuit n’est pas déclaré en défaut, mais une information rappelle qu’il ne le reste que tant que les charges ne dépassent pas ces puissances.</p>
 <p>Les longueurs peuvent être saisies, ou <strong>estimées d’après le plan de position</strong> : trajet à angles droits le long des murs, montées et descentes selon la hauteur de chaque point, 10 % de marge. Une longueur estimée est marquée « ≈ ».</p>
 <p>Ces calculs sont des <strong>estimations par la méthode conventionnelle</strong>. Ils aident à repérer un circuit trop long ou une section trop faible, mais ne remplacent ni une étude complète ni l’avis de l’<a href="controle-organisme-agree.html">organisme agréé</a>.</p>
 
@@ -104,4 +104,4 @@
   <li><strong>Partager le circuit en deux</strong> : chaque moitié transporte moins de courant sur moins de longueur.</li>
   <li><strong>Rapprocher la source</strong> : un sous-tableau près des circuits éloignés, alimenté par un câble de forte section.</li>
 </ul>
-<p>Une chute excessive va souvent de pair avec un autre problème : en cas de court-circuit au bout d’un très long câble, le courant de défaut peut rester trop faible pour faire déclencher le disjoncteur instantanément. Voltaplan calcule aussi cette longueur maximale protégée. Voir <a href="section-des-cables.html">La section des câbles</a>.</p>
+<p>Une chute excessive va souvent de pair avec un autre problème : en cas de court-circuit au bout d’un très long câble, le courant de défaut peut rester trop faible pour faire déclencher le disjoncteur instantanément. Ampliplan calcule aussi cette longueur maximale protégée. Voir <a href="section-des-cables.html">La section des câbles</a>.</p>

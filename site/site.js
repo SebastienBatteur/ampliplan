@@ -1,12 +1,12 @@
 // Liens vers le dépôt : déduits de l'adresse GitHub Pages (<compte>.github.io/<dépôt>/) si le site y est servi,
-// sinon (domaine propre, ex. voltaplan.org) le dépôt officiel.
+// sinon (domaine propre, ex. ampliplan.org) le dépôt officiel.
 // Pages en néerlandais, en anglais et en allemand dans nl/, en/ et de/ ; ce script est toujours à la racine du site.
 (function () {
   var root = new URL('./', document.currentScript.src).href;
   var lang = document.documentElement.lang || 'fr';
   var m = location.hostname.match(/^([^.]+)\.github\.io$/);
   var repoName = location.pathname.split('/').filter(Boolean)[0];
-  var repo = m && repoName ? 'https://github.com/' + m[1] + '/' + repoName : 'https://github.com/SebastienBatteur/voltaplan';
+  var repo = m && repoName ? 'https://github.com/' + m[1] + '/' + repoName : 'https://github.com/SebastienBatteur/ampliplan';
   var KEY = 'voltaplan-site-lang';
   var store = function (v) {
     try {

@@ -21,7 +21,7 @@ Qui fait quoi :
 2. **Coupures réseau** : F3, F5 ;
 3. **Expiration des sessions** : F10, mesure O1 (OneDrive) et `expires_in` des trois services ;
 4. **iOS** (iPhone ou iPad, Safari) : ouvrir l'application, ouvrir un dossier Dropbox, ajouter une photo, enregistrer
-   (F4) ; enregistrer **sur l'appareil** et vérifier que le fichier garde son extension `.voltaplan` et se rouvre
+   (F4) ; enregistrer **sur l'appareil** et vérifier que le fichier garde son extension `.ampliplan` et se rouvre
    (O4) ; connexion à un service depuis Safari (fenêtre de connexion autorisée ou bloquée) ; travail hors ligne
    puis retour du réseau. Type : réel, sur ton appareil ; je vérifie le résultat côté service.
 
@@ -37,21 +37,21 @@ Leçons de la séance pour la suivante :
   refuse « Cet appareil » (`createWritable`).
 - Chaque onglet a ses propres jetons ; un rechargement les efface.
 
-1. **toi** : ouvrir `https://voltaplan.org/app/` dans le navigateur intégré, accepter « Recharger » si proposé, me
+1. **toi** : ouvrir `https://ampliplan.org/app/` dans le navigateur intégré, accepter « Recharger » si proposé, me
    dire « go ». **moi** : je place la mesure de la connexion OneDrive (O1) avant ta connexion.
 2. **toi**, 3 clics de connexion d'affilée (Google Drive, OneDrive, Dropbox). **moi** : puis, seul :
    - revérifier F2 sur Google Drive (faux conflit corrigé, B1) et le README / les dates sur les trois services ;
    - F1, F2, F7 sur OneDrive ; F8 (transfert Dropbox → Drive) ;
    - surveiller la connexion OneDrive toutes les 5 minutes (O1).
-3. **toi**, à mon signal, **retirer l'accès de Voltaplan** dans la page de sécurité d'un service (lien dans la
+3. **toi**, à mon signal, **retirer l'accès d'Ampliplan** dans la page de sécurité d'un service (lien dans la
    politique de confidentialité) pendant que le projet a des modifications non enregistrées, puis cliquer
    « Enregistrer » et te reconnecter (F10, partie rapide). La partie longue (expiration naturelle, environ 1 h)
    court pendant toute la séance. Analyse des jetons : [oauth-jetons.md](oauth-jetons.md).
 4. **toi**, à mon signal, **couper le Wi-Fi** 10 secondes puis le rétablir, deux fois : F3 (coupure pendant les
    photos) et F5 (gros PDF ; je te demande avant d'envoyer 160 à 260 Mo dans tes comptes).
 5. **toi**, sur ton **téléphone** : ouvrir le dossier d'essai Dropbox, ajouter une photo, enregistrer (F4, F9).
-6. **toi**, dans **drive.google.com** : clic droit sur un `.voltaplan` → « Ouvrir avec » → Voltaplan (D1, D2), puis
-   « Nouveau » → Voltaplan dans un sous-dossier (D5). **moi** : D3 et la vérification.
+6. **toi**, dans **drive.google.com** : clic droit sur un `.ampliplan` → « Ouvrir avec » → Ampliplan (D1, D2), puis
+   « Nouveau » → Ampliplan dans un sous-dossier (D5). **moi** : D3 et la vérification.
 7. **toi**, avec un **second compte Google** : partager un fichier en lecture seule (D4) et ouvrir depuis ce compte
    (D6).
 8. Plus tard, séparément : F6 (compte d'essai presque plein, jamais ton compte principal).
@@ -61,9 +61,9 @@ Leçons de la séance pour la suivante :
 - [ ] Google Cloud : onglet « Drive UI integration » rempli, `drive.install` déclarée, ton compte dans les
       utilisateurs de test.
 - [ ] Microsoft Entra : seule `Files.ReadWrite.AppFolder`, plateforme SPA, redirection
-      `https://voltaplan.org/app/oauth.html`.
+      `https://ampliplan.org/app/oauth.html`.
 - [ ] Dropbox : accès « App folder », les 3 permissions cochées, redirection identique, clients publics autorisés.
-- [ ] Ouvrir `https://voltaplan.org/app/` dans le navigateur intégré et accepter « Recharger » si proposé.
+- [ ] Ouvrir `https://ampliplan.org/app/` dans le navigateur intégré et accepter « Recharger » si proposé.
 - [ ] Dire « go » : je prépare le projet d'essai.
 
 ## Préparation (moi)
@@ -85,21 +85,21 @@ Leçons de la séance pour la suivante :
 | F4 | Deux appareils ajoutent une photo | **ouvrir le dossier sur un 2ᵉ appareil** (téléphone), ajouter une photo, enregistrer | côté ordinateur : ajouter l'autre photo, enregistrer, vérifier les 2 photos et la copie de conflit | réel (ou réel partiel avec 2 onglets, par moi seul) |
 | F5 | Gros document | accepter l'espace utilisé ; couper le Wi-Fi pendant l'envoi | importer le PDF, suivre l'envoi par tranches, vérifier la taille finale | réel |
 | F6 | Espace plein | fournir un **compte d'essai presque plein** (jamais ton compte principal) et t'y connecter | enregistrer, vérifier le message et que rien n'est perdu | réel |
-| F7 | Import d'une archive `.voltaplan` | — | importer l'archive d'essai, comparer avec l'original | réel |
+| F7 | Import d'une archive `.ampliplan` | — | importer l'archive d'essai, comparer avec l'original | réel |
 | F8 | Transfert Dropbox → Drive | accepter les 2 connexions | ouvrir le dossier Dropbox, l'enregistrer sur Drive, comparer, vérifier Dropbox intact | réel |
 | F9 | Drive : version concurrente | (facultatif) enregistrer en même temps sur ton 2ᵉ appareil | provoquer la course avec 2 onglets, vérifier le conflit ou la copie | réel partiel |
-| F10 | Travail prolongé : session expirée, modifications non enregistrées, reconnexion | rapide : **retirer l'accès** de Voltaplan dans la page de sécurité du service, puis cliquer « Enregistrer » et accepter la reconnexion ; long : laisser l'onglet ouvert au-delà de la durée du jeton (Google environ 1 h, OneDrive 60 à 90 min, Dropbox [à vérifier]) | modifier le schéma et ajouter une photo **sans enregistrer** ; relever `expires_in` (jamais le jeton) ; à l'expiration ou au retrait : vérifier « en attente de connexion », aucune perte (schéma, photo, historique local), aucun envoi partiel du modèle ; après reconnexion : un seul enregistrement, documents déjà présents non renvoyés, pas de faux conflit ; recharger la page et vérifier que rien d'enregistré ne manque | réel (rapide) ; réel (long, si la séance dure assez) |
-| D1 | Apparition dans « Ouvrir avec » | cliquer « Ajouter à « Ouvrir avec » de Drive » et accepter `drive.install` | vérifier sur drive.google.com (clic droit sur le `.voltaplan`) ; noter si une fiche Marketplace est exigée | réel |
-| D2 | Ouvrir depuis Drive | cliquer « Ouvrir avec → Voltaplan » puis le bandeau (fenêtre de connexion) | vérifier le projet ouvert, l'adresse sans `state`, qu'un rechargement ne rouvre rien | réel |
+| F10 | Travail prolongé : session expirée, modifications non enregistrées, reconnexion | rapide : **retirer l'accès** d'Ampliplan dans la page de sécurité du service, puis cliquer « Enregistrer » et accepter la reconnexion ; long : laisser l'onglet ouvert au-delà de la durée du jeton (Google environ 1 h, OneDrive 60 à 90 min, Dropbox [à vérifier]) | modifier le schéma et ajouter une photo **sans enregistrer** ; relever `expires_in` (jamais le jeton) ; à l'expiration ou au retrait : vérifier « en attente de connexion », aucune perte (schéma, photo, historique local), aucun envoi partiel du modèle ; après reconnexion : un seul enregistrement, documents déjà présents non renvoyés, pas de faux conflit ; recharger la page et vérifier que rien d'enregistré ne manque | réel (rapide) ; réel (long, si la séance dure assez) |
+| D1 | Apparition dans « Ouvrir avec » | cliquer « Ajouter à « Ouvrir avec » de Drive » et accepter `drive.install` | vérifier sur drive.google.com (clic droit sur le `.ampliplan`) ; noter si une fiche Marketplace est exigée | réel |
+| D2 | Ouvrir depuis Drive | cliquer « Ouvrir avec → Ampliplan » puis le bandeau (fenêtre de connexion) | vérifier le projet ouvert, l'adresse sans `state`, qu'un rechargement ne rouvre rien | réel |
 | D3 | Enregistrer après ouverture | — | modifier, enregistrer, vérifier une version de plus, pas de doublon | réel |
 | D4 | Fichier v1 ou en lecture seule | partager un fichier en lecture seule depuis **un autre compte** | ouvrir le v1, enregistrer, vérifier un nouveau fichier et l'original intact | réel |
-| D5 | « Nouveau » dans un sous-dossier | Drive → Nouveau → Plus → Voltaplan dans un sous-dossier | premier enregistrement, vérifier l'emplacement ; noter toute erreur `drive.file` | réel |
-| D6 | Fichier d'un autre compte | ouvrir depuis le **compte B** alors que Voltaplan est connecté au compte A | vérifier le message ou la connexion au bon compte | réel |
+| D5 | « Nouveau » dans un sous-dossier | Drive → Nouveau → Plus → Ampliplan dans un sous-dossier | premier enregistrement, vérifier l'emplacement ; noter toute erreur `drive.file` | réel |
+| D6 | Fichier d'un autre compte | ouvrir depuis le **compte B** alors qu'Ampliplan est connecté au compte A | vérifier le message ou la connexion au bon compte | réel |
 
 ## À la fin
 
 - [ ] Moi : remplir le tableau « 4. Résultats » et ouvrir une correction pour chaque écart.
-- [ ] Toi : supprimer les fichiers d'essai dans les trois services, si tu le souhaites. **Voltaplan et moi ne
+- [ ] Toi : supprimer les fichiers d'essai dans les trois services, si tu le souhaites. **Ampliplan et moi ne
       supprimons rien à distance.**
 - [ ] Toi : retirer les accès d'essai si tu veux repartir de zéro (liens dans la politique de confidentialité).
 

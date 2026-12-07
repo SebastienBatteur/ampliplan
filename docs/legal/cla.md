@@ -1,12 +1,12 @@
 # Accord de contribution (CLA)
 
-> **Document préparatoire, pas un texte juridique.** Il ne contient aucune clause rédigée pour Voltaplan. Il présente
+> **Document préparatoire, pas un texte juridique.** Il ne contient aucune clause rédigée pour Ampliplan. Il présente
 > des modèles existants et reconnus. Le choix du modèle et son adaptation sont **[à choisir et faire relire par un
 > juriste]** avant la première contribution externe.
 
 ## Décision (porteur du projet, 2026-11-25)
 
-- Voltaplan reste sous `AGPL-3.0-only` pour tout le monde.
+- Ampliplan reste sous `AGPL-3.0-only` pour tout le monde.
 - Le porteur du projet veut **garder la possibilité d'une double licence** : l'AGPL pour tous, et éventuellement
   une autre licence (commerciale, par exemple) accordée à part.
 - Règle : **un CLA signé est exigé avant d'accepter toute contribution externe.** Tant que le modèle n'est pas

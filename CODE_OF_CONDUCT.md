@@ -1,6 +1,6 @@
 # Code de conduite
 
-Voltaplan réunit des électriciens, des développeurs, des enseignants et des particuliers. Pour que chacun puisse
+Ampliplan réunit des électriciens, des développeurs, des enseignants et des particuliers. Pour que chacun puisse
 contribuer :
 
 - **Respect** : critiquez les idées et le code, jamais les personnes. Pas d'insulte, de harcèlement ni de
