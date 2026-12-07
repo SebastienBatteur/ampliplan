@@ -254,6 +254,19 @@ export function moveWallEnd(page: PlanPage, wi: number, end: 'a' | 'b', to: Pt):
   });
 }
 
+/** Déplace l'extrémité d'un seul mur : les murs raccordés au même point restent en place (extrémité détachée). */
+export function moveWallEndAlone(page: PlanPage, wi: number, end: 'a' | 'b', to: Pt): PlanPage {
+  return reattachOpenings(page, { ...page, walls: page.walls.map((w, i) => (i === wi ? { ...w, [end]: to } : w)) });
+}
+
+/** Extrémité du mur la plus proche de p, si un autre mur y est raccordé (elle peut alors être détachée). */
+export function sharedEndNear(page: PlanPage, wi: number, p: Pt): 'a' | 'b' | null {
+  const w = page.walls[wi];
+  if (!w) return null;
+  const end = dist(w.a, p) <= dist(w.b, p) ? 'a' : 'b';
+  return page.walls.some((o, i) => i !== wi && (same(o.a, w[end]) || same(o.b, w[end]))) ? end : null;
+}
+
 /** Déplace un mur entier (et ses ouvertures) ; les extrémités raccordées des autres murs suivent. */
 export function translateWall(page: PlanPage, wi: number, d: Pt): PlanPage {
   const w0 = page.walls[wi];

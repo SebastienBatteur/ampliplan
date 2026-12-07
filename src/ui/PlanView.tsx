@@ -17,12 +17,14 @@ import {
   inRotatedRect,
   dist,
   moveWallEnd,
+  moveWallEndAlone,
   nearestWall,
   openingOnWall,
   parseLength,
   project,
   scaleBackground,
   scalePage,
+  sharedEndNear,
   slideOpening,
   snapPoint,
   translateWall,
@@ -77,7 +79,7 @@ type Tool = PlanTool;
 export type PlanSel = { type: 'wall' | 'opening' | 'label' | 'image' | 'furniture' | 'room'; index: number } | null;
 /** Glisser d'un élément du plan : la page d'origine est gardée pour annuler en une étape. */
 // handle : extrémité d'un mur ('a', 'b') ou coin d'une pièce (rang dans le contour)
-type ItemDrag = { sel: NonNullable<PlanSel>; handle?: 'a' | 'b' | 'inlet' | number; start: Pt; orig: PlanPage; moved: boolean };
+type ItemDrag = { sel: NonNullable<PlanSel>; handle?: 'a' | 'b' | 'inlet' | number; start: Pt; orig: PlanPage; moved: boolean; alone?: boolean };
 
 export function PlanSymbol({ node, selected, sev, chain }: { node: ElNode; selected: boolean; sev: string | null; chain?: boolean }) {
   // Tous les éléments ont un symbole de plan (tableau 2.23), sauf la protection : simple étiquette.
@@ -419,6 +421,11 @@ export function PlanView() {
   /** Étape du tracé des murs en cours (barre de chargement). */
   const [traceStep, setTraceStep] = useState<'prepare' | 'ai' | 'detect' | null>(null);
   const [itemDrag, setItemDrag] = useState<ItemDrag | null>(null);
+  /** Extrémité de mur à détacher (menu du clic droit) : le prochain glissement de sa poignée ne déplace que ce mur. */
+  const [detachEnd, setDetachEnd] = useState<{ index: number; end: 'a' | 'b' } | null>(null);
+  // Autre élément sélectionné : l'extrémité choisie n'est plus à détacher
+  const selKey = sel ? sel.type + ':' + sel.index : '';
+  useEffect(() => setDetachEnd((d) => (d && selKey === 'wall:' + d.index ? d : null)), [selKey]);
   const [catalogOpen, setCatalogOpen] = useState(false);
   const [bgOpen, setBgOpen] = useState(false);
   // Catalogue du mobilier : au doigt, il n'y a pas de « souris qui quitte » ; toucher ailleurs ou Échap le ferme
@@ -570,7 +577,10 @@ export function PlanView() {
     const onKey = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement).tagName;
       if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
-      if (e.key === 'Escape' && tool === 'select' && groupNow.length && !chain && !scalePts.length && !roomPoly) {
+      if (e.key === 'Escape' && detachEnd) {
+        e.stopImmediatePropagation();
+        setDetachEnd(null);
+      } else if (e.key === 'Escape' && tool === 'select' && groupNow.length && !chain && !scalePts.length && !roomPoly) {
         // Échap : sélection multiple abandonnée
         e.stopImmediatePropagation();
         setGroup([]);
@@ -892,8 +902,10 @@ export function PlanView() {
   const selSymbol = selectedId ? page.symbols.find((s) => s.nodeId === selectedId) : undefined;
   const snapped = cursor && tool === 'wall' ? snapPoint(cursor, page, tol(), chain) : null;
   const bg = page.images.find((i) => i.background);
-  const hint =
-    tool === 'furniture'
+  const detaching = tool === 'select' && !!detachEnd && sel?.type === 'wall' && sel.index === detachEnd.index;
+  const hint = detaching
+    ? t('plan.hint.detachEnd')
+    : tool === 'furniture'
       ? t('plan.hint.furniture', { name: furnKind ? t('furniture.' + furnKind) : '' })
       : tool === 'element'
       ? t(coarse ? 'plan.hint.elementTouch' : 'plan.hint.element', { name: elementVariant ? t(`enum.${elementVariant.prop}.${elementVariant.value}`) : elementKind ? t('kind.' + elementKind) : '' })
@@ -1269,7 +1281,9 @@ export function PlanView() {
               const w = page.walls[sel.index];
               for (const end of ['a', 'b'] as const)
                 if (w && dist(w[end], p) < tol() * 1.2) {
-                  setItemDrag({ sel, handle: end, start: p, orig: page, moved: false });
+                  // Alt + glisser, ou extrémité choisie au clic droit : les murs raccordés restent en place
+                  const alone = e.altKey || (detaching && detachEnd?.end === end);
+                  setItemDrag({ sel, handle: end, start: p, orig: page, moved: false, alone });
                   (e.currentTarget as Element).setPointerCapture(e.pointerId);
                   return;
                 }
@@ -1360,8 +1374,11 @@ export function PlanView() {
             } else if (itemDrag.handle) {
               // Accroche aux extrémités des autres murs et à la grille (pas d'angle droit forcé : on peut biaiser un mur)
               const from = o.walls[i][itemDrag.handle];
-              const others = { ...o, walls: o.walls.filter((w, k) => k !== i && dist(w.a, from) > 1 && dist(w.b, from) > 1) };
-              next = moveWallEnd(o, i, itemDrag.handle, snapPoint(p, others, tol()));
+              if (itemDrag.alone) next = moveWallEndAlone(o, i, itemDrag.handle, snapPoint(p, { ...o, walls: o.walls.filter((_, k) => k !== i) }, tol()));
+              else {
+                const others = { ...o, walls: o.walls.filter((w, k) => k !== i && dist(w.a, from) > 1 && dist(w.b, from) > 1) };
+                next = moveWallEnd(o, i, itemDrag.handle, snapPoint(p, others, tol()));
+              }
             } else if (itemDrag.sel.type === 'label') {
               next = { ...o, labels: o.labels.map((l, k) => (k === i ? { ...l, pos: { x: l.pos.x + d.x, y: l.pos.y + d.y } } : l)) };
             } else if (itemDrag.sel.type === 'opening') {
@@ -1412,6 +1429,7 @@ export function PlanView() {
             if (itemDrag.moved && preview) {
               const done = preview;
               editPage(() => done);
+              if (itemDrag.alone) setDetachEnd(null);
             }
             setItemDrag(null);
             setPreview(null);
@@ -1473,6 +1491,8 @@ export function PlanView() {
               select(null);
             }
             const one = { node: target.nodeId, item: target.item };
+            const wi = target.item?.type === 'wall' ? target.item.index : -1;
+            const freeEnd = wi >= 0 ? sharedEndNear(page, wi, pos) : null;
             // Élément de l'installation : ses actions (voir dans l'unifilaire, raccorder sous…, dupliquer) en tête
             const el = target.nodeId ? find(target.nodeId) : undefined;
             setAdding({
@@ -1483,6 +1503,7 @@ export function PlanView() {
                 ...(el ? nodeActions(el, 'plan', { delete: false }) : []),
                 { label: t('plan.menu.copy'), run: () => copySel(one) },
                 { label: t('plan.menu.cut'), run: () => copySel(one) && deleteTarget(one) },
+                ...(freeEnd ? [{ label: t('plan.menu.detachEnd'), run: () => setDetachEnd({ index: wi, end: freeEnd }) }] : []),
                 { label: t('plan.menu.delete'), run: () => deleteTarget(one), danger: true },
                 ...paste,
               ],

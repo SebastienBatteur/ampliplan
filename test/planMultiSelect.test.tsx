@@ -56,7 +56,7 @@ function client(svg: SVGSVGElement, q: Pt) {
   return { clientX: (q.x - x + (1000 * s - w) / 2) / s, clientY: (q.y - y + (1000 * s - h) / 2) / s };
 }
 
-function fire(el: Element, type: string, svg: SVGSVGElement, q: Pt, mods: { ctrlKey?: boolean; shiftKey?: boolean } = {}) {
+function fire(el: Element, type: string, svg: SVGSVGElement, q: Pt, mods: { ctrlKey?: boolean; shiftKey?: boolean; altKey?: boolean } = {}) {
   act(() => {
     el.dispatchEvent(new MouseEvent(type, { bubbles: true, cancelable: true, button: 0, ...client(svg, q), ...mods }));
   });
@@ -164,5 +164,60 @@ describe('plan : épaisseur de plusieurs murs', () => {
     });
     expect(useStore.getState().project.plan.pages[0].walls.map((w) => w.thickness)).toEqual([200, 200, 300]);
     expect(useStore.getState().past.length).toBe(steps + 1);
+  });
+});
+
+describe('plan : détacher une extrémité de mur', () => {
+  /** Deux murs en L raccordés en (8000, 0). */
+  function corner(): Project {
+    const p = emptyProject();
+    const page: PlanPage = {
+      ...p.plan.pages[0],
+      walls: [
+        { a: { x: 0, y: 0 }, b: { x: 8000, y: 0 }, thickness: 200 },
+        { a: { x: 8000, y: 0 }, b: { x: 8000, y: 6000 }, thickness: 200 },
+      ],
+    };
+    return { ...p, plan: { ...p.plan, pages: [page] } };
+  }
+  const walls = () => useStore.getState().project.plan.pages[0].walls;
+  function drag(svg: SVGSVGElement, from: Pt, to: Pt, mods: { altKey?: boolean } = {}) {
+    const bg = host!.querySelector('[data-bg]')!;
+    fire(bg, 'pointerdown', svg, from, mods);
+    fire(svg, 'pointermove', svg, to, mods);
+    fire(svg, 'pointerup', svg, to, mods);
+  }
+
+  it('sans touche : le mur raccordé suit ; Alt + glisser : seul ce mur bouge', () => {
+    act(() => {
+      useStore.getState().setLang('fr');
+      useStore.getState().loadProject(corner(), 't.voltaplan');
+    });
+    const svg = mount();
+    click(host!.querySelector('[data-bg]')!, svg, { x: 4000, y: 0 });
+    drag(svg, { x: 8000, y: 0 }, { x: 7000, y: 0 }, { altKey: true });
+    expect(walls()[0].b).toEqual({ x: 7000, y: 0 });
+    expect(walls()[1].a).toEqual({ x: 8000, y: 0 });
+    act(() => useStore.getState().undo());
+    drag(svg, { x: 8000, y: 0 }, { x: 7000, y: 0 });
+    expect(walls()[1].a).toEqual({ x: 7000, y: 0 });
+  });
+
+  it('clic droit « Détacher cette extrémité » : le glissement suivant ne déplace que ce mur, une fois', () => {
+    act(() => {
+      useStore.getState().setLang('fr');
+      useStore.getState().loadProject(corner(), 't.voltaplan');
+    });
+    const svg = mount();
+    const bg = host!.querySelector('[data-bg]')!;
+    fire(bg, 'contextmenu', svg, { x: 6000, y: 0 });
+    const item = [...document.querySelectorAll('.add-menu [role="menuitem"]')].find((x) => x.textContent === 'Détacher cette extrémité') as HTMLElement;
+    expect(item).toBeTruthy();
+    act(() => item.click());
+    expect(host!.querySelector('.hint')?.textContent).toContain('seul ce mur bouge');
+    drag(svg, { x: 8000, y: 0 }, { x: 7000, y: 0 });
+    expect(walls()[0].b).toEqual({ x: 7000, y: 0 });
+    expect(walls()[1].a).toEqual({ x: 8000, y: 0 });
+    expect(host!.querySelector('.hint')).toBeNull();
   });
 });
