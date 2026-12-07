@@ -105,7 +105,7 @@ photos, dont une de plus de 10 Mo (et, si possible, un PDF de plus de 160 Mo pou
 | D1 | Apparition dans le menu | sans Marketplace : bouton « Ajouter à « Ouvrir avec » de Drive » ; puis clic droit sur un `.ampliplan` dans Drive | Ampliplan apparaît dans « Ouvrir avec » (délai possible). Noter si une fiche Marketplace est malgré tout exigée |
 | D2 | Ouvrir | « Ouvrir avec → Ampliplan » sur une archive v2 | bandeau ; clic → connexion (compte suggéré) → projet ouvert ; adresse sans `state` ; recharger ne rouvre rien |
 | D3 | Enregistrer après ouverture | modifier, Enregistrer | même fichier mis à jour (pas de doublon) ; une version de plus dans « Gérer les versions » |
-| D4 | Fichier v1 / lecture seule | ouvrir un ancien `.ampliplan` (JSON) ; puis un fichier partagé en lecture seule | nouveau fichier créé à l'enregistrement, original intact |
+| D4 | Fichier v1 / lecture seule | ouvrir un ancien `.voltaplan` (JSON) ; puis un fichier partagé en lecture seule | nouveau fichier créé à l'enregistrement, original intact |
 | D5 | Nouveau | Drive → Nouveau → Plus → Ampliplan, dans un sous-dossier | projet vide ; premier Enregistrer crée le fichier dans ce sous-dossier (noter une éventuelle erreur d'autorisation avec `drive.file`) |
 | D6 | Autre compte | ouvrir depuis le compte B alors qu'Ampliplan est connecté au compte A | message clair (fichier introuvable avec ce compte) ou connexion au bon compte |
 

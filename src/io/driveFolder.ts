@@ -1,6 +1,6 @@
 /**
  * Dossier de projet Google Drive (F8), portée `drive.file` : Ampliplan crée le dossier de projet (marqué
- * `appProperties.ampliplan = project`), son sous-dossier `assets` et ses fichiers ; il les voit donc toujours. Un
+ * `appProperties.voltaplan = project`), son sous-dossier `assets` et ses fichiers ; il les voit donc toujours. Un
  * dossier qu'il n'a pas créé n'est visible que si l'utilisateur l'a ouvert avec Ampliplan [à vérifier].
  *
  *  - documents (`assets/<sha256>.<ext>`) : recherchés par nom (et taille) avant tout envoi, créés une seule fois,

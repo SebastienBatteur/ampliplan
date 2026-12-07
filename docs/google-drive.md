@@ -112,7 +112,7 @@ Code : `src/io/driveFolder.ts` (service), `src/io/drive.ts` (appels communs, str
 (`test/cloudFolders.test.ts`, `test/cloudFakes.ts`) **[à vérifier avec de vrais comptes]**.
 
 ```
-Mon Drive/<Projet>/            dossier créé par Ampliplan, marqué appProperties.ampliplan = "project"
+Mon Drive/<Projet>/            dossier créé par Ampliplan, marqué appProperties.voltaplan = "project"
   project.json                 SEUL fichier modifiable (modèle + dossier de preuves), application/json
   assets/<sha256>.<ext>        documents immuables (sous-dossier marqué voltaplan = "assets")
   README.txt
@@ -139,7 +139,7 @@ Mon Drive/<Projet>/            dossier créé par Ampliplan, marqué appProperti
 
 ## 9. « Ouvrir avec Ampliplan » depuis Google Drive
 
-Configuration et prérequis (Marketplace, portée `drive.install`) : [oauth-configuration.md](oauth-configuration.md#google-drive--ouvrir-avec-voltaplan-et-nouveau--voltaplan).
+Configuration et prérequis (Marketplace, portée `drive.install`) : [oauth-configuration.md](oauth-configuration.md#google-drive---ouvrir-avec-ampliplan--et--nouveau--ampliplan-).
 
 1. Drive ouvre `https://ampliplan.org/app/?state=<JSON encodé>`.
 2. Au démarrage, Ampliplan lit `state` **une fois** et le retire de l'adresse (`history.replaceState`) : un

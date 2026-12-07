@@ -72,7 +72,7 @@ Remarques :
 ### Google Drive : « Ouvrir avec Ampliplan » et « Nouveau → Ampliplan »
 
 Code : `src/io/driveOpenWith.ts` (lecture du paramètre `state`), `DriveOpenPrompt` (src/ui/StorageDialog.tsx),
-crochet de démarrage dans `src/App.tsx`. Détails et limites : [google-drive.md § 9](google-drive.md#9-ouvrir-avec-voltaplan-depuis-google-drive).
+crochet de démarrage dans `src/App.tsx`. Détails et limites : [google-drive.md § 9](google-drive.md#9--ouvrir-avec-ampliplan--depuis-google-drive).
 
 **Ce que dit la documentation de Google** (pages consultées le 2026-11-24 ; elles ne portent pas de date de mise à
 jour visible) :
@@ -109,11 +109,14 @@ jour visible) :
    applications* de Drive).
 3. **Icônes** : PNG à fond transparent. La documentation actuelle ne donne pas de tailles ; les tailles
    historiquement demandées sont 16, 32, 48, 64, 128 et 256 px **[à vérifier dans le formulaire]**. Partir de
-   `public/icon.svg` (le dépôt contient déjà 256 et 512 px : `public/icons/`). Délai d'affichage : jusqu'à 24 h.
+   `public/icon.svg` pour 64 px et plus, et de `public/favicon.svg` (traits plus épais) pour 16 et 32 px. Par
+   exemple : `npx tauri icon public/icon.svg -o <dossier> -p 64,128`. Délai d'affichage : jusqu'à 24 h.
 4. **URL d'ouverture (Open URL)** : `https://ampliplan.org/app/` — l'application elle-même ; Drive y ajoute
    `?state=…`. Pas de page dédiée : le paramètre est lu au démarrage puis retiré de l'adresse.
-5. **Types MIME par défaut** : `application/vnd.ampliplan+zip`. **Extensions par défaut** : `voltaplan` (couvre
-   aussi les anciens fichiers v1, enregistrés en `application/json` : Drive les reconnaît par l'extension). Ne
+5. **Types MIME par défaut** : `application/vnd.ampliplan+zip` et, pour les fichiers enregistrés avant le
+   changement de nom, `application/vnd.voltaplan+zip`. **Extensions par défaut** : `ampliplan` et `voltaplan`
+   (`voltaplan` couvre aussi les anciens fichiers v1, enregistrés en `application/json` : Drive les reconnaît par
+   l'extension). Ne
    **pas** déclarer `application/json` ni l'extension `json` (Ampliplan apparaîtrait pour tous les fichiers JSON).
    Les dossiers de projet s'ouvrent depuis Ampliplan (Ouvrir → Drive → Dossiers de projet) ; si Drive transmet
    quand même le `project.json` d'un dossier créé par Ampliplan, il est ouvert comme dossier.
@@ -145,12 +148,32 @@ Google restreint le flux jeton **[à vérifier]**.
      la demande désormais explicitement (`src/io/cloud.ts`).
    - Les dossiers de projet (`Applications/Ampliplan/<projet>/`, `src/io/dropboxFolder.ts`) n'ont besoin d'aucune
      autorisation de plus (envoi, sessions d'envoi, liste, métadonnées).
+   - Le nom du dossier (`Applications/<nom>/`) est celui de l'application Dropbox. Ampliplan n'écrit que des
+     chemins relatifs à ce dossier : le code ne dépend pas de son nom. Pour une application créée sous le nom
+     Voltaplan, le dossier peut rester `Applications/Voltaplan/` ; ce que devient le dossier des utilisateurs
+     existants si l'application est renommée n'est pas documenté ici **[à vérifier avant de la renommer]**.
 4. Onglet **Settings** :
    - **Redirect URIs** : `https://ampliplan.org/app/oauth.html` ;
    - **Allow public clients (Implicit Grant & PKCE)** : *Allow* ;
    - **App key** : à copier dans `VITE_DROPBOX_CLIENT_ID`. L'*App secret* n'est jamais utilisé.
 5. **Statut** : *Development*, limité à un nombre d'utilisateurs **[à vérifier : 500]**. Au-delà, demandez le
    passage en *Production* (revue par Dropbox).
+
+## Changement de nom (voltaplan.org → ampliplan.org, 7 décembre 2026)
+
+Pour des applications déjà créées sous l'ancien nom, rien n'est à recréer : les **identifiants d'application ne
+changent pas** (variables `VITE_*_CLIENT_ID` inchangées). Il faut seulement :
+
+- **ajouter** la nouvelle adresse de redirection `https://ampliplan.org/app/oauth.html` chez les trois services
+  (plateforme *SPA* chez Microsoft) ;
+- chez Google, ajouter aussi l'origine `https://ampliplan.org`, le domaine autorisé `ampliplan.org`, les liens
+  de l'écran de consentement, et mettre à jour *Drive UI integration* (adresses, types MIME, extensions, icônes :
+  voir ci-dessus) ;
+- renommer les applications en « Ampliplan » où c'est possible (Dropbox : voir la remarque sur le dossier).
+
+Les anciennes adresses `voltaplan.org` deviennent inutiles, puisque ce domaine redirige vers `ampliplan.org` :
+elles peuvent être retirées plus tard. Les connexions étant mémorisées par adresse (origine du navigateur),
+chaque utilisateur se reconnecte une fois à son service sur `ampliplan.org`.
 
 ## GitHub (enregistrement dans un dépôt)
 
