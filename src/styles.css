@@ -1,40 +1,52 @@
 :root {
-  --bg: #f5f6f8;
+  /* Charte Ampliplan v0.3 (7 décembre 2026) : marque émeraude, citron en accent ponctuel. Les couleurs du dessin
+     (--chain, --canvas, --ink, --wall) et les couleurs normatives des conducteurs ne suivent pas la marque. */
+  --brand-emerald: #0b795f;
+  --brand-lime: #d3d93e;
+  --bg: #f7f9f8;
   --panel: #ffffff;
-  --border: #d9dde3;
-  --text: #1d2330;
-  --muted: #6b7280;
-  --accent: #1f6feb;
-  --accent-bg: #e7f0ff;
+  --border: #dce5e1;
+  --text: #14251f;
+  --muted: #58665e;
+  --accent: #0b795f;
+  --accent-hover: #055d45;
+  --accent-bg: #eaf5f0;
+  /* Texte posé sur --accent, et sur les couleurs d'état (pastilles, compteurs) */
+  --on-accent: #ffffff;
+  --on-status: #ffffff;
   --chain: #e8590c;
   --chain-bg: #fff1e6;
   --canvas: #ffffff;
   --ink: #1d2330;
   --wall: #5b6270;
-  --error: #d1242f;
-  --warning: #c27c00;
-  --info: #57606a;
-  --ok: #1a7f37;
+  --error: #ba2423;
+  --warning: #93420f;
+  --info: #475566;
+  --ok: #136335;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #15181e;
-    --panel: #1c2028;
-    --border: #2f3542;
-    --text: #e6e8ec;
-    --muted: #9aa3b2;
-    --accent: #4c8dff;
-    --accent-bg: #1e2a40;
+    --bg: #101c18;
+    --panel: #192b24;
+    --border: #3b5147;
+    --text: #f1f7f3;
+    --muted: #a9bdb3;
+    --accent: #34b48b;
+    --accent-hover: #3dbe94;
+    /* Charte : #23483a ; assombri pour un texte émeraude lisible dessus (4,7:1 au lieu de 3,9:1) */
+    --accent-bg: #1d3a2f;
+    --on-accent: #14251f;
+    --on-status: #14251f;
     --chain: #ff922b;
     --chain-bg: #3a2a1c;
     --canvas: #11141a;
     --ink: #dfe3ea;
     --wall: #8a93a3;
-    --error: #ff6b6b;
-    --warning: #e3a33a;
-    --info: #9aa3b2;
-    --ok: #3fb950;
+    --error: #fca5a5;
+    --warning: #fcd34d;
+    --info: #cbd5e1;
+    --ok: #86efac;
     color-scheme: dark;
   }
 }
@@ -91,7 +103,11 @@ button:disabled {
 button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
+}
+button.primary:hover:not(:disabled) {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 /* Bouton ⚙ IA : clé déverrouillée, l'IA est prête */
 /* Hors ligne : repère près du bouton IA (src/ui/UpdateBanner.tsx) */
@@ -124,7 +140,7 @@ button.primary {
 button.ai-on {
   background: var(--ok);
   border-color: var(--ok);
-  color: #fff;
+  color: var(--on-status);
 }
 button.danger {
   color: var(--error);
@@ -218,7 +234,7 @@ input:not([type]) {
   margin-left: 6px;
   padding: 0 6px;
   border-radius: 10px;
-  color: #fff;
+  color: var(--on-status);
   font-size: 12px;
 }
 .count.error {
@@ -482,7 +498,7 @@ main {
   left: 50%;
   transform: translateX(-50%);
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   padding: 6px 12px;
   border-radius: 6px;
   z-index: 2;
@@ -796,7 +812,7 @@ main {
   font-size: 12px;
   padding: 0 6px;
   border-radius: 4px;
-  color: #fff;
+  color: var(--on-status);
   background: var(--info);
 }
 .badge.error {
@@ -2110,7 +2126,7 @@ body.resizing-h * {
 .plan-add .row button.primary {
   background: var(--accent);
   border-color: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
 }
 /* Clic droit sur le plan : actions (élément visé, coller, pièce), en tête du menu */
 .plan-add .room-action {

@@ -1,39 +1,40 @@
 /* Site d’Ampliplan (GitHub Pages) : accueil + guide. Pas de dépendance externe. */
 :root {
-  --bg: #f5f6f8;
+  /* Charte Ampliplan v0.3 : émeraude pour la structure et les actions, citron en accent ponctuel */
+  --bg: #f7f9f8;
   --panel: #ffffff;
-  --text: #1d2330;
-  --muted: #5b6474;
-  --border: #d9dde3;
-  --accent: #1d4ed8;
+  --text: #14251f;
+  --muted: #58665e;
+  --border: #dce5e1;
+  --accent: #0b795f;
   --accent-text: #ffffff;
-  --yellow: #facc15;
+  --yellow: #d3d93e;
   --code: #eef1f5;
   --warn-bg: #fff7e0;
   --warn-border: #e8b400;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #12151b;
-    --panel: #1b1f27;
-    --text: #e6e8ec;
-    --muted: #a0a8b6;
-    --border: #2f3542;
-    --accent: #5b8cff;
-    --accent-text: #0b1020;
+    --bg: #101c18;
+    --panel: #192b24;
+    --text: #f1f7f3;
+    --muted: #a9bdb3;
+    --border: #3b5147;
+    --accent: #34b48b;
+    --accent-text: #14251f;
     --code: #252a35;
     --warn-bg: #2e2716;
     --warn-border: #8a6d00;
   }
 }
 :root[data-theme='dark'] {
-  --bg: #12151b;
-  --panel: #1b1f27;
-  --text: #e6e8ec;
-  --muted: #a0a8b6;
-  --border: #2f3542;
-  --accent: #5b8cff;
-  --accent-text: #0b1020;
+  --bg: #101c18;
+  --panel: #192b24;
+  --text: #f1f7f3;
+  --muted: #a9bdb3;
+  --border: #3b5147;
+  --accent: #34b48b;
+  --accent-text: #14251f;
   --code: #252a35;
   --warn-bg: #2e2716;
   --warn-border: #8a6d00;
@@ -407,7 +408,7 @@ footer {
 .site-search input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(11, 121, 95, 0.18);
 }
 .site-search input::-webkit-search-cancel-button {
   cursor: pointer;
@@ -450,7 +451,7 @@ footer {
 }
 mark {
   background: var(--yellow);
-  color: #1d2330;
+  color: #14251f;
   border-radius: 2px;
 }
 
@@ -885,7 +886,7 @@ mark {
 .lex-tools input:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgba(91, 140, 255, 0.18);
+  box-shadow: 0 0 0 3px rgba(11, 121, 95, 0.18);
 }
 .lex-group[hidden],
 .lex[hidden] {
