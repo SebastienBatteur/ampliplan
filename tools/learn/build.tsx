@@ -148,7 +148,11 @@ ${ld}
 <meta property="og:description" content="${esc(o.description)}">
 <meta property="og:url" content="${url}">
 <meta property="og:locale" content="fr_BE">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../favicon.svg">
 <link rel="stylesheet" href="../style.css">
 </head>

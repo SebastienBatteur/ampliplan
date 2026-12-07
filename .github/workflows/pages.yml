@@ -62,6 +62,13 @@ jobs:
           # « site/. » et non « site/* » : copie aussi les fichiers commençant par un point
           cp -r site/. _site/
           cp public/icon.svg public/favicon.svg public/favicon.ico _site/
+          # Polices de la charte (site/style.css) : fichiers des paquets @fontsource et leur licence OFL
+          mkdir -p _site/fonts
+          cp node_modules/@fontsource-variable/inter/files/inter-latin{,-ext}-wght-normal.woff2 _site/fonts/
+          cp node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin{,-ext}-{400,500}-normal.woff2 _site/fonts/
+          cp node_modules/@fontsource-variable/inter/LICENSE _site/fonts/LICENSE-Inter.txt
+          cp node_modules/@fontsource/ibm-plex-mono/LICENSE _site/fonts/LICENSE-IBM-Plex-Mono.txt
+          test $(ls _site/fonts/*.woff2 | wc -l) -eq 6
           cp -r dist _site/app
           mkdir -p _site/schemas
           cp -r schemas/oss-provenance _site/schemas/
