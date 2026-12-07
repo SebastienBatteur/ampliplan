@@ -54,10 +54,12 @@ import {
   addPicks,
   copyGroup,
   deleteGroup,
+  groupWalls,
   pasteGroup,
   pickKey,
   picksInFrame,
   rotateGroup,
+  setGroupWallThickness,
   togglePick,
   translateGroup,
   unplaceGroup,
@@ -545,6 +547,21 @@ export function PlanView() {
     const pi = Math.min(pageIndex, useStore.getState().project.plan.pages.length - 1);
     useStore.getState().applyProject((p) => deleteGroup(p, pi, picks));
     setGroup([]);
+  };
+  /** Murs de la sélection multiple : une épaisseur pour tous (vide si elles diffèrent, la valeur saisie s'applique à tous). */
+  const groupWallThickness = (pg: PlanPage, picks: PlanPick[]) => {
+    const walls = groupWalls(picks).flatMap((i) => (pg.walls[i] ? [pg.walls[i]] : []));
+    if (!walls.length) return null;
+    const cms = [...new Set(walls.map((w) => Math.round(w.thickness / 10)))];
+    return (
+      <>
+        <label className="field">
+          <span>{t('plan.group.wallThickness', { n: walls.length })}</span>
+          <NumberField min={3} max={80} value={cms[0]} mixed={cms.length > 1} onCommit={(n) => editPage((p) => setGroupWallThickness(p, picks, n * 10))} />
+        </label>
+        {cms.length > 1 && <p className="muted small">{t('plan.group.thicknessMixed', { list: cms.sort((x, y) => x - y).join(', ') })}</p>}
+      </>
+    );
   };
   const inGroup = (x: PlanPick) => groupNow.length > 1 && groupKeys.has(pickKey(x));
 
@@ -1182,6 +1199,7 @@ export function PlanView() {
             <button onClick={() => copySel({ group: groupNow })}>{t('plan.group.copy')}</button>
             {groupNodes.size > 0 && <button onClick={() => editPage((pg) => unplaceGroup(pg, groupNow))}>{t('plan.unplace')}</button>}
           </div>
+          {groupWallThickness(page, groupNow)}
           <div className="row">
             <button onClick={() => setGroup([])}>{t('plan.group.clear')}</button>
             <button className="danger" onClick={deleteGroupNow}>

@@ -200,6 +200,8 @@ export const fr = {
   'plan.group.delete': "Supprimer",
   'plan.group.clear': "Tout désélectionner",
   'plan.group.help': "Ctrl (Cmd) ou Maj + clic : ajouter ou retirer un élément. Ctrl ou Maj + glisser depuis une zone vide : cadre de sélection. Glisser un élément sélectionné déplace tout le groupe. Échap : tout désélectionner.",
+  'plan.group.wallThickness': "Épaisseur des {n} murs (cm)",
+  'plan.group.thicknessMixed': "Épaisseurs actuelles : {list} cm. La valeur saisie s'applique à tous les murs sélectionnés.",
   'group.unplaceBoard': "Retirer du tableau",
   'group.unplaceBoardHelp': "Les appareils retournent dans la réserve du tableau ; ils restent dans l'installation.",
   'group.help': "Ctrl (Cmd) ou Maj + clic : ajouter ou retirer un élément. Ctrl ou Maj + glisser depuis une zone vide : cadre de sélection. Dans le tableau, glisser un appareil sélectionné déplace tout le groupe, posé d'un bloc. Échap : tout désélectionner.",

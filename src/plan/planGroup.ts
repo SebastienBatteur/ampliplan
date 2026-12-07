@@ -151,6 +151,18 @@ export function rotateGroup(page: PlanPage, picks: PlanPick[], deg: number): Pla
   return transformGroup(page, picks, (q) => ({ x: c.x + (q.x - c.x) * cos - (q.y - c.y) * sin, y: c.y + (q.x - c.x) * sin + (q.y - c.y) * cos }), deg);
 }
 
+/** Indices des murs du groupe. */
+export function groupWalls(picks: PlanPick[]): number[] {
+  return picks.flatMap((p) => (!('node' in p) && p.type === 'wall' ? [p.index] : []));
+}
+
+/** Même épaisseur (mm) pour tous les murs du groupe ; les autres éléments ne changent pas. */
+export function setGroupWallThickness(page: PlanPage, picks: PlanPick[], mm: number): PlanPage {
+  const set = new Set(groupWalls(picks));
+  if (!set.size || !(mm > 0)) return page;
+  return { ...page, walls: page.walls.map((w, i) => (set.has(i) ? { ...w, thickness: mm } : w)) };
+}
+
 /** Retire le groupe du plan : éléments de dessin effacés, éléments de l'installation supprimés (avec leur circuit vidé). */
 export function deleteGroup(project: Project, pageIndex: number, picks: PlanPick[]): Project {
   const drop = (type: GroupItemType) => new Set(picks.flatMap((p) => (!('node' in p) && p.type === type ? [p.index] : [])));

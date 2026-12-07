@@ -258,6 +258,8 @@ export const de: Partial<Dict> = {
   "plan.group.delete": "Löschen",
   "plan.group.clear": "Auswahl aufheben",
   "plan.group.help": "Strg (Cmd) oder Umschalt + Klick: ein Element hinzufügen oder entfernen. Strg oder Umschalt + Ziehen von einer leeren Stelle: Auswahlrahmen. Ziehen eines ausgewählten Elements verschiebt die ganze Gruppe. Esc: Auswahl aufheben.",
+  "plan.group.wallThickness": "Stärke der {n} Wände (cm)",
+  "plan.group.thicknessMixed": "Aktuelle Stärken: {list} cm. Der eingegebene Wert gilt für alle ausgewählten Wände.",
   "group.unplaceBoard": "Aus dem Verteiler nehmen",
   "group.unplaceBoardHelp": "Die Geräte gehen zurück in die Reserve des Verteilers; sie bleiben in der Anlage.",
   "group.help": "Strg (Cmd) oder Umschalt + Klick: ein Element hinzufügen oder entfernen. Strg oder Umschalt + Ziehen von einer leeren Stelle: Auswahlrahmen. Im Verteiler verschiebt das Ziehen eines ausgewählten Geräts die ganze Gruppe als Block. Esc: Auswahl aufheben.",

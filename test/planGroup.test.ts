@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { emptyProject, findNode, walk } from '../src/model/tree';
 import type { ElNode, PlanPage, Project } from '../src/model/types';
-import { copyGroup, deleteGroup, pasteGroup, picksInFrame, rotateGroup, togglePick, translateGroup, unplaceGroup, validPicks, type PlanPick } from '../src/plan/planGroup';
+import { copyGroup, deleteGroup, groupWalls, pasteGroup, picksInFrame, rotateGroup, setGroupWallThickness, togglePick, translateGroup, unplaceGroup, validPicks, type PlanPick } from '../src/plan/planGroup';
 
 function base(): Project {
   const p = emptyProject();
@@ -116,5 +116,23 @@ describe('sélection multiple du plan', () => {
     pg(p).symbols.push({ nodeId: 'k1', pos: { x: 100, y: 100 }, rotation: 0 }, { nodeId: 'L1', pos: { x: 900, y: 900 }, rotation: 0 });
     const c = copyGroup(p, 0, [{ node: 'L1' }, { node: 'k1' }])!;
     expect(c.parts).toHaveLength(1);
+  });
+});
+
+describe('épaisseur des murs sélectionnés', () => {
+  it('une valeur pour tous les murs du groupe ; les autres murs et éléments ne changent pas', () => {
+    const page: PlanPage = {
+      ...emptyProject().plan.pages[0],
+      walls: [
+        { a: { x: 0, y: 0 }, b: { x: 4000, y: 0 }, thickness: 200 },
+        { a: { x: 4000, y: 0 }, b: { x: 4000, y: 3000 }, thickness: 100 },
+        { a: { x: 0, y: 3000 }, b: { x: 4000, y: 3000 }, thickness: 300 },
+      ],
+    } as PlanPage;
+    const picks: PlanPick[] = [{ type: 'wall', index: 0 }, { node: 's1' }, { type: 'wall', index: 1 }];
+    expect(groupWalls(picks)).toEqual([0, 1]);
+    const next = setGroupWallThickness(page, picks, 150);
+    expect(next.walls.map((w) => w.thickness)).toEqual([150, 150, 300]);
+    expect(setGroupWallThickness(page, [{ node: 's1' }], 150)).toBe(page);
   });
 });

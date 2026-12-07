@@ -201,6 +201,8 @@ export const en: Partial<Dict> = {
   'plan.group.delete': "Delete",
   'plan.group.clear': "Deselect all",
   'plan.group.help': "Ctrl (Cmd) or Shift + click: add or remove an element. Ctrl or Shift + drag from an empty area: selection box. Dragging a selected element moves the whole group. Esc: deselect all.",
+  'plan.group.wallThickness': "Thickness of the {n} walls (cm)",
+  'plan.group.thicknessMixed': "Current thicknesses: {list} cm. The value entered applies to all selected walls.",
   'group.unplaceBoard': "Remove from board",
   'group.unplaceBoardHelp': "The devices go back to the board's reserve; they stay in the installation.",
   'group.help': "Ctrl (Cmd) or Shift + click: add or remove an element. Ctrl or Shift + drag from an empty area: selection box. In the board, dragging a selected device moves the whole group as one block. Esc: deselect all.",

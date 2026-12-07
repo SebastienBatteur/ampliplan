@@ -138,3 +138,31 @@ describe('plan : sélection multiple', () => {
     expect(findNode(useStore.getState().project.loose, b)).toBeTruthy();
   });
 });
+
+describe('plan : épaisseur de plusieurs murs', () => {
+  it('Ctrl + clic sur deux murs : un champ pour leur épaisseur, vide s’ils diffèrent ; une étape d’annulation', () => {
+    const { p } = sample();
+    const page = p.plan.pages[0];
+    page.walls.push({ a: { x: 0, y: 4000 }, b: { x: 8000, y: 4000 }, thickness: 100 }, { a: { x: 0, y: 6000 }, b: { x: 8000, y: 6000 }, thickness: 300 });
+    act(() => {
+      useStore.getState().setLang('fr');
+      useStore.getState().loadProject(p, 't.voltaplan');
+    });
+    const svg = mount();
+    const bg = host!.querySelector('[data-bg]')!;
+    click(bg, svg, { x: 5000, y: 0 }, { ctrlKey: true });
+    click(bg, svg, { x: 5000, y: 4000 }, { ctrlKey: true });
+    expect(panel()?.textContent).toContain('Épaisseur des 2 murs (cm)');
+    const input = panel()!.querySelector('input') as HTMLInputElement;
+    expect(input.value).toBe('');
+    expect(panel()?.textContent).toContain('10, 20 cm');
+    const steps = useStore.getState().past.length;
+    act(() => {
+      input.focus();
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, '20');
+      input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expect(useStore.getState().project.plan.pages[0].walls.map((w) => w.thickness)).toEqual([200, 200, 300]);
+    expect(useStore.getState().past.length).toBe(steps + 1);
+  });
+});

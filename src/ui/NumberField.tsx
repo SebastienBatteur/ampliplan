@@ -13,6 +13,7 @@ export function NumberField({
   step,
   className,
   title,
+  mixed,
 }: {
   value: number;
   onCommit: (n: number) => void;
@@ -21,14 +22,17 @@ export function NumberField({
   step?: number | 'any';
   className?: string;
   title?: string;
+  /** Valeurs différentes (plusieurs éléments sélectionnés) : champ vide, toute valeur saisie s'applique, même égale à `value`. */
+  mixed?: boolean;
 }) {
-  const [text, setText] = useState(String(value));
+  const shown = mixed ? '' : String(value);
+  const [text, setText] = useState(shown);
   const [editing, setEditing] = useState(false);
 
   // Valeur changée ailleurs (annuler, autre élément sélectionné…) : on suit, sauf pendant la saisie
   useEffect(() => {
-    if (!editing) setText(String(value));
-  }, [value, editing]);
+    if (!editing) setText(shown);
+  }, [shown, editing]);
 
   const parse = (s: string): number | null => {
     const n = Number(s.trim().replace(',', '.'));
@@ -45,6 +49,7 @@ export function NumberField({
       className={className}
       title={title}
       value={text}
+      placeholder={mixed ? '—' : undefined}
       onFocus={(e) => {
         setEditing(true);
         e.currentTarget.select();
@@ -52,16 +57,16 @@ export function NumberField({
       onChange={(e) => {
         setText(e.target.value);
         const n = parse(e.target.value);
-        if (n !== null && n !== value) onCommit(n);
+        if (n !== null && (mixed || n !== value)) onCommit(n);
       }}
       onBlur={() => {
         setEditing(false);
-        setText(String(value));
+        setText(shown);
       }}
       onKeyDown={(e) => {
         if (e.key === 'Enter') e.currentTarget.blur();
         else if (e.key === 'Escape') {
-          setText(String(value));
+          setText(shown);
           e.currentTarget.blur();
         } else if ((e.key === 'ArrowUp' || e.key === 'ArrowDown') && step !== 'any') {
           // Flèches : comme un champ numérique classique

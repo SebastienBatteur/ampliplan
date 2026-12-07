@@ -201,6 +201,8 @@ export const nl: Partial<Dict> = {
   'plan.group.delete': "Verwijderen",
   'plan.group.clear': "Alles deselecteren",
   'plan.group.help': "Ctrl (Cmd) of Shift + klik: een element toevoegen of weghalen. Ctrl of Shift + slepen vanaf een lege plek: selectiekader. Een geselecteerd element slepen verplaatst de hele groep. Esc: alles deselecteren.",
+  'plan.group.wallThickness': "Dikte van de {n} muren (cm)",
+  'plan.group.thicknessMixed': "Huidige diktes: {list} cm. De ingevoerde waarde geldt voor alle geselecteerde muren.",
   'group.unplaceBoard': "Van het bord halen",
   'group.unplaceBoardHelp': "De toestellen gaan terug naar de reserve van het bord; ze blijven in de installatie.",
   'group.help': "Ctrl (Cmd) of Shift + klik: een element toevoegen of weghalen. Ctrl of Shift + slepen vanaf een lege plek: selectiekader. In het bord verplaatst het slepen van een geselecteerd toestel de hele groep, als één blok. Esc: alles deselecteren.",
