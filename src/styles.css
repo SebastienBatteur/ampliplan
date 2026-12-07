@@ -3138,6 +3138,11 @@ body.resizing-h * {
   white-space: nowrap;
   margin-right: 2mm;
 }
+/* Origine d'une valeur déduite (Icc borné par le disjoncteur amont) */
+.qr-label-note {
+  font-size: 0.8em;
+  color: #444;
+}
 .qr-label-contact {
   margin-top: auto;
   font-size: 0.85em;

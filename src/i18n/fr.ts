@@ -556,6 +556,7 @@ export const fr = {
   'print.qrLabelScanText': "Scannez pour lire les coordonnées",
   'print.boardLabel.earthing': "Schéma de mise à la terre",
   'print.boardLabel.icc': "Icc",
+  'print.boardLabel.iccFeeder': "(pouvoir de coupure du disjoncteur amont)",
   'print.boardLabel.supply': "Alimentation",
   'print.boardLabel.mono': "mono 230 V",
   'print.boardLabel.board': "Tableau",

@@ -612,6 +612,7 @@ export const de: Partial<Dict> = {
   "print.qrLabelScanText": "Scannen, um die Kontaktdaten zu lesen",
   "print.boardLabel.earthing": "Erdungssystem",
   "print.boardLabel.icc": "Icc",
+  "print.boardLabel.iccFeeder": "(Schaltvermögen des vorgeschalteten Schutzschalters)",
   "print.boardLabel.supply": "Einspeisung",
   "print.boardLabel.mono": "einphasig 230 V",
   "print.boardLabel.board": "Verteiler",

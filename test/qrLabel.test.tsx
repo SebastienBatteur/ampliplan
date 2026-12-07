@@ -9,7 +9,7 @@ import { isHttpsUrl, qrLabelPayload } from '../src/print/qrLabel';
 import { buildPages, type PrintSections } from '../src/print/PrintDocument';
 import { enclosures } from '../src/board/model';
 import { makeLabelFn } from '../src/ui/labels';
-import { computeNumbering, createNode, emptyProject } from '../src/model/tree';
+import { computeNumbering, createNode, emptyProject, walk } from '../src/model/tree';
 import type { Project } from '../src/model/types';
 import { translate } from '../src/i18n';
 
@@ -81,8 +81,8 @@ describe('étiquettes de porte des tableaux', () => {
     }
     expect(c[0]).toContain('Icc : 6 kA');
     expect(c[2]).toContain('Tableau : Garage');
-    // Icc du sous-tableau non saisi : ligne à compléter, jamais une valeur supposée
-    expect(c[2]).toContain('Icc : <span class="blank short"></span> kA');
+    // Icc du sous-tableau non saisi : borné par le pouvoir de coupure de son disjoncteur d'arrivée (3 kA par défaut)
+    expect(c[2]).toContain('Icc : ≤ 3 kA <span class="qr-label-note">(pouvoir de coupure du disjoncteur amont)</span>');
   });
 
   it('alimentation du sous-tableau selon les pôles de sa protection ; Icc de 0 kA imprimé tel quel', () => {
@@ -98,6 +98,24 @@ describe('étiquettes de porte des tableaux', () => {
     delete feeder.props.poles;
     c = cards(p);
     expect(c[2]).toContain('Alimentation : <span class="blank"></span>');
+  });
+
+  it('Icc d’un sous-tableau : saisi en priorité ; sans pouvoir de coupure en amont, à compléter à la main', () => {
+    const p = project();
+    const feeder = enclosures(p.roots)[0].board.children.at(-1)!;
+    feeder.props.breakingCapacity = 6;
+    let c = cards(p);
+    expect(c[2]).toContain('Icc : ≤ 6 kA');
+    enclosures(p.roots)[1].board.props.icc = 1.5;
+    c = cards(p);
+    expect(c[2]).toContain('Icc : 1,5 kA');
+    delete enclosures(p.roots)[1].board.props.icc;
+    // Pouvoir de coupure inconnu partout en amont : jamais supposé
+    for (const { node } of walk(p.roots)) delete node.props.breakingCapacity;
+    c = cards(p);
+    expect(c[2]).toContain('Icc : <span class="blank short"></span> kA');
+    // Tableau principal : jamais déduit (Icc du réseau, donné par le gestionnaire)
+    expect(c[0]).toContain('Icc : <span class="blank short"></span> kA');
   });
 
   it('schéma de mise à la terre inconnu : cases à cocher', () => {

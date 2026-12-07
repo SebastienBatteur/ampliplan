@@ -27,7 +27,7 @@ import { getRulePack } from '../rules';
 import { BomTable } from '../ui/BomPanel';
 import { QrCode } from '../ui/QrCode';
 import { fmtNum } from '../ui/labels';
-import { boardSupply, isHttpsUrl, qrLabelPayload } from './qrLabel';
+import { boardSupply, feederBreakingCapacity, isHttpsUrl, qrLabelPayload } from './qrLabel';
 import { circuitRows } from './circuitList';
 import { unifilarPages } from './unifilarPages';
 import { EARTH_EXTRA_MEASURES_ABOVE, EARTH_MAX, INSULATION_MIN, RCD_TRIP_MAX } from '../regulations/be/values';
@@ -484,6 +484,8 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     const card = (b: ElNode | null, main: boolean, k: string) => {
       const icc = typeof b?.props.icc === 'number' && Number.isFinite(b.props.icc) && b.props.icc >= 0 ? b.props.icc : undefined;
       const supply = b ? boardSupply(project, b, main, t) : m.supply?.trim();
+      // Sous-tableau sans Icc saisi : borne haute donnée par le pouvoir de coupure de son disjoncteur d'arrivée
+      const iccMax = icc === undefined && b && !main ? feederBreakingCapacity(project, b) : undefined;
       return (
         <div key={k} className={'qr-label board-label' + (main ? '' : ' sub')}>
           <div className="qr-label-code">
@@ -501,7 +503,18 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
             </div>
             <div>
               {t('print.boardLabel.icc')}
-              {t('punct.colon')} {icc !== undefined ? fmtNum(icc, ctx.lang) : <span className="blank short" />} kA
+              {t('punct.colon')}{' '}
+              {icc !== undefined ? (
+                fmtNum(icc, ctx.lang) + ' kA'
+              ) : iccMax !== undefined ? (
+                <>
+                  ≤ {fmtNum(iccMax, ctx.lang)} kA <span className="qr-label-note">{t('print.boardLabel.iccFeeder')}</span>
+                </>
+              ) : (
+                <>
+                  <span className="blank short" /> kA
+                </>
+              )}
             </div>
             <div>
               {t('print.boardLabel.earthing')}

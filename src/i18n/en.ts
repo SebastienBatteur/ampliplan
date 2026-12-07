@@ -557,6 +557,7 @@ export const en: Partial<Dict> = {
   'print.qrLabelScanText': "Scan to read the contact details",
   'print.boardLabel.earthing': "Earthing system",
   'print.boardLabel.icc': "Icc",
+  'print.boardLabel.iccFeeder': "(breaking capacity of the upstream breaker)",
   'print.boardLabel.supply': "Supply",
   'print.boardLabel.mono': "single-phase 230 V",
   'print.boardLabel.board': "Board",

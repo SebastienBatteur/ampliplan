@@ -47,3 +47,16 @@ export function boardSupply(project: Project, board: ElNode, main: boolean, t: T
   if (!poles) return undefined;
   return /^[34]/.test(poles) ? supply : t('print.boardLabel.mono');
 }
+
+/**
+ * Pouvoir de coupure (kA) du disjoncteur qui alimente un sous-tableau : la protection la plus proche en amont dont il
+ * est renseigné. L'Icc présumé au sous-tableau ne le dépasse pas (pouvoir de coupure ≥ Icc à l'emplacement du
+ * disjoncteur, puis le câble le réduit) : une borne haute, jamais l'Icc lui-même.
+ */
+export function feederBreakingCapacity(project: Project, board: ElNode): number | undefined {
+  for (const n of ancestors(project.roots, board.id).reverse()) {
+    const ka = n.kind === 'protection' ? n.props.breakingCapacity : undefined;
+    if (typeof ka === 'number' && Number.isFinite(ka) && ka > 0) return ka;
+  }
+  return undefined;
+}
