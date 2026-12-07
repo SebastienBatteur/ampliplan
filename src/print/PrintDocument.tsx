@@ -117,6 +117,7 @@ function legendItems(project: Project, t: Ctx['t']): { node: ElNode; text: strin
     if (n.kind === 'cable' || n.kind === 'board') continue;
     const p = n.props;
     let key = n.kind;
+    let named = false;
     const parts: string[] = [t('kind.' + n.kind)];
     switch (n.kind) {
       case 'socket': {
@@ -140,7 +141,12 @@ function legendItems(project: Project, t: Ctx['t']): { node: ElNode; text: strin
         break;
       case 'appliance':
         key += `|${p.applianceType}`;
-        parts.splice(0, 1, t('enum.applianceType.' + String(p.applianceType ?? 'other')));
+        // Appareil « Autre » nommé : une ligne par nom, comme sur le plan (début du nom dans le symbole, nom complet)
+        if ((p.applianceType ?? 'other') === 'other' && String(p.name ?? '').trim()) {
+          key += `|${String(p.name).trim()}`;
+          named = true;
+          parts.splice(0, 1, String(p.name).trim());
+        } else parts.splice(0, 1, t('enum.applianceType.' + String(p.applianceType ?? 'other')));
         break;
       case 'protection':
         key += `|${p.device}|${Number(p.residualCurrent) > 0}`;
@@ -172,7 +178,7 @@ function legendItems(project: Project, t: Ctx['t']): { node: ElNode; text: strin
       key += `|${k}=${String(v)}`;
       parts.push(k === 'socketKind' ? t('enum.socketKind.' + String(v)).toLowerCase() : t('prop.' + k).toLowerCase());
     }
-    const abbrText = isOffTable(n) ? abbr(n) : '';
+    const abbrText = isOffTable(n) && !named ? abbr(n) : '';
     if (!seen.has(key)) seen.set(key, { node: n, text: (abbrText && abbrText !== '?' ? `${abbrText} : ` : '') + parts.join(', '), offTable: isOffTable(n) });
   }
   return [...seen.values()];
