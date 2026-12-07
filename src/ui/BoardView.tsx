@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight, ChevronUp, Lock, X } from 'lucide-react';
 import { NumberField } from './NumberField';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
@@ -711,7 +712,7 @@ export function BoardView() {
         </div>
       )}
       <button className="stack-toggle narrow-only" aria-expanded={toolsOpen || !!corners} onClick={() => setToolsOpen((v) => !v)}>
-        <span className="twisty">{toolsOpen || corners ? '▾' : '▸'}</span> {t('board.settings')}
+        <span className="twisty">{toolsOpen || corners ? <ChevronDown /> : <ChevronRight />}</span> {t('board.settings')}
       </button>
       {/* Calage de la photo en cours : ses réglages restent visibles */}
       <div className={'plan-toolbar' + (toolsOpen || corners ? '' : ' folded')}>
@@ -755,7 +756,7 @@ export function BoardView() {
           <>
             {/* Barre compacte : les actions sur la photo dans un menu « Photo ▾ » (réglages sur deux lignes au lieu de six) */}
             <button className="photo-toggle" aria-expanded={photoOpen} onClick={() => setPhotoOpen((v) => !v)}>
-              {t('board.photoMenu')} {photoOpen ? '▴' : '▾'}
+              {t('board.photoMenu')} {photoOpen ? <ChevronUp /> : <ChevronDown />}
             </button>
             <span className={'photo-actions' + (photoOpen ? ' open' : '')}>
             <button onClick={importPhoto} disabled={busy}>
@@ -827,7 +828,7 @@ export function BoardView() {
                 title={t('ai.unlockShort')}
                 aria-label={t('ai.unlockShort')}
               >
-                🔒
+                <Lock />
               </button>
             )}
             {aiAllowed && aiNeedsKey && !aiUnlocked && unlock !== null && (
@@ -859,7 +860,7 @@ export function BoardView() {
                   {t('ai.unlock')}
                 </button>
                 <button type="button" onClick={() => setUnlock(null)} aria-label={t('action.cancel')} title={t('action.cancel')}>
-                  ✕
+                  <X />
                 </button>
               </form>
             )}

@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useStore } from '../store';
 import { deleteVersion, listVersions, loadVersion, parseProject, VERSIONS_PER_PROJECT, type LocalVersion } from '../io/storage';
@@ -67,7 +68,7 @@ export function VersionsDialog({ onClose, onOpened }: { onClose: () => void; onO
                     .catch((e) => setMsg(errorText(e, t)))
                 }
               >
-                ✕
+                <X />
               </button>
             </li>
           ))}

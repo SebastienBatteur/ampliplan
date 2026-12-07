@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useDerived } from './derived';
 import { isCircuit, walk } from '../model/tree';
 import type { ElNode } from '../model/types';
@@ -323,7 +324,7 @@ export function ProjectPanel() {
             <input type="date" value={r.date} onChange={(e) => setRev(i, { date: e.target.value })} aria-label={t('project.date')} />
             <input className="rev-desc" value={r.description} placeholder={t('project.revDescription')} onChange={(e) => setRev(i, { description: e.target.value })} />
             <button className="danger" onClick={() => setMeta({ revisions: revisions.filter((_, j) => j !== i) })} title={t('action.delete')}>
-              ✕
+              <X />
             </button>
           </div>
         ))}

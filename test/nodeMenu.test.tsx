@@ -89,8 +89,10 @@ describe('menu du clic droit dans l’arborescence', () => {
     const row = el.querySelector<HTMLElement>(`[data-id="${lamp.id}"]`)!;
     act(() => row.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, clientX: 10, clientY: 10 })));
     expect(useStore.getState().selectedId).toBe(lamp.id);
-    const items = [...el.querySelectorAll<HTMLButtonElement>('.add-menu [role="menuitem"]')].map((b) => b.textContent);
-    expect(items.slice(0, 4)).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.circuit') + ' ▸', t('action.delete')]);
+    const menuItems = [...el.querySelectorAll<HTMLButtonElement>('.add-menu [role="menuitem"]')];
+    const items = menuItems.map((b) => b.textContent?.trim());
+    expect(items.slice(0, 4)).toEqual([t('action.placeOnPlan'), t('action.attachUnder'), t('action.circuit'), t('action.delete')]);
+    expect(menuItems[2].querySelector('.lucide-chevron-right')).toBeTruthy(); // sous-menu
     expect(el.querySelector('.add-menu-title')?.textContent).toBe(t('action.addChild'));
     const attach = [...el.querySelectorAll<HTMLButtonElement>('.add-menu [role="menuitem"]')].find((b) => b.textContent === t('action.attachUnder'))!;
     act(() => attach.click());

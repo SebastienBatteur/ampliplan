@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { focusFirstItem, menuKeyDown, restoreFocus } from './a11y';
@@ -40,7 +41,7 @@ export function FileMenu({ actions }: { actions: FileAction[] }) {
   return (
     <div className="file-menu" ref={ref}>
       <button ref={button} aria-haspopup="menu" aria-expanded={open} className={open ? 'active' : ''} onClick={() => setOpen(!open)}>
-        {t('menu.file')} ▾
+        {t('menu.file')} <ChevronDown />
       </button>
       {open && (
         <div className="add-menu file-menu-list" role="menu" ref={list} onKeyDown={menuKeyDown}>

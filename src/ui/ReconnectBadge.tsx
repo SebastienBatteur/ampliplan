@@ -1,3 +1,4 @@
+import { X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { cloudConnect, cloudTokenExpiry, PROVIDERS, type CloudId } from '../io/cloud';
 import { reconnectState } from '../io/reconnect';
@@ -60,7 +61,7 @@ export function ReconnectBadge({ getProvider, onReconnected }: { getProvider: ()
         {busy ? '…' : t('reconnect.button')}
       </button>
       <button className="link" aria-label={t('reconnect.dismiss')} title={t('reconnect.dismiss')} onClick={() => setDismissedFor(expires)}>
-        ✕
+        <X />
       </button>
       {msg && <span className="error-text"> {msg}</span>}
     </span>

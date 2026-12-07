@@ -221,6 +221,13 @@ input:not([type]) {
   padding: 4px 6px;
   min-width: 0;
 }
+/* Icônes Lucide (charte § 5 : linéaires, trait de 2 px) : à la taille du texte qui les entoure */
+svg.lucide {
+  width: 1.15em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  flex-shrink: 0;
+}
 /* Focus clavier visible (charte § 5) : 2 px, décalé de 2 px */
 :focus-visible {
   outline: 2px solid var(--focus);
@@ -2957,9 +2964,9 @@ body.resizing-h * {
   border-color: var(--accent);
   box-shadow: 0 0 0 2px var(--accent) inset;
 }
-.home-card-icon {
-  font-size: 22px;
-  line-height: 1;
+.home-card-icon.lucide {
+  width: 24px;
+  height: 24px;
   color: var(--accent);
 }
 .home-card strong {

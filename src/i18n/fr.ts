@@ -1818,6 +1818,7 @@ export const fr = {
   'theme.system': 'Comme le système',
   'theme.light': 'Clair',
   'theme.dark': 'Sombre',
+  'theme.current': 'Thème : {name} (cliquer pour changer)',
   'board.settings': 'Réglages du tableau',
   'plan.tools': 'Outils du plan',
   // --- cloud dossiers / Drive ---

@@ -112,7 +112,7 @@ describe('R2 : le repère dans la page', () => {
   it('exigence 6 : ✕ le masque jusqu’à l’échéance suivante', () => {
     setCloudTokenForTest('gdrive', 'tok', 3 * 60_000);
     render('gdrive');
-    const close = [...host.querySelectorAll('button')].find((b) => b.textContent === '✕')!;
+    const close = [...host.querySelectorAll('button')].find((b) => b.querySelector('.lucide-x'))!;
     act(() => close.click());
     expect(host.textContent).toBe('');
     // Nouveau jeton puis, plus tard, nouvelle échéance proche : le repère peut revenir
@@ -128,7 +128,7 @@ describe('R2 : le repère dans la page', () => {
     const open = vi.spyOn(window, 'open').mockReturnValue(popup as unknown as Window);
     render('dropbox');
     expect(host.textContent).toMatch(/Dropbox/);
-    const btn = [...host.querySelectorAll('button')].find((b) => b.textContent !== '✕')!;
+    const btn = [...host.querySelectorAll('button')].find((b) => !b.querySelector('.lucide-x'))!;
     act(() => btn.click());
     expect(open).toHaveBeenCalledTimes(1); // ouverte dans le clic (Safari)
     popup.closed = true; // l'utilisateur ferme la fenêtre : rien d'autre ne se passe

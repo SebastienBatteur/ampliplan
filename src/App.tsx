@@ -70,6 +70,7 @@ import { setOpenModels } from './format/assetsIdb';
 import { LegalFooter, LegalLinks } from './ui/LegalFooter';
 import { AboutDialog } from './ui/AboutDialog';
 import { ThemeChoice } from './ui/ThemeChoice';
+import { Check, Pause, Redo2, RefreshCw, Save, Sparkles, TriangleExclamationPoint, Undo2, X } from 'lucide-react';
 import { AppDialogHost, askConfirm } from './ui/appDialog';
 
 /** Lu une seule fois au chargement (puis retiré de l'adresse) : configuration IA reçue d'un autre appareil. */
@@ -83,17 +84,6 @@ setOpenModels(() => {
   const st = useStore.getState();
   return [st.project, ...st.past, ...st.future].map((p) => JSON.stringify(p));
 });
-
-/** Disquette (pictogramme d'enregistrement), dessinée pour suivre la couleur du bouton dans les deux thèmes. */
-function SaveIcon() {
-  return (
-    <svg className="save-icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
-      <path d="M4 3h12.5L21 7.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <path d="M7 3v5h9V3" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
-      <rect x="7" y="13" width="10" height="8" rx="0.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
-    </svg>
-  );
-}
 
 export function App() {
   const s = useStore();
@@ -560,19 +550,19 @@ export function App() {
         {/* Barre compacte : disquette au lieu du mot (styles.css), le mot reste lu et en infobulle ; la couleur
             « modifications à enregistrer » est gardée */}
         <button onClick={() => save(false)} className={'save-button' + (s.dirty ? ' primary' : '')} title={t('menu.save') + ' (Ctrl+S)'} aria-label={t('menu.save')}>
-          <SaveIcon />
+          <Save className="save-icon" />
           <span className="save-label">{t('menu.save')}</span>
         </button>
         {/* Petit écran : ces actions secondaires passent dans le menu « ⋯ » (ToolbarMore, en fin de barre) */}
         <button onClick={() => setSyncOpen(true)} title={t('sync.help')} className="wide-only">
-          ⟳ {t('sync.button')}
+          <RefreshCw /> {t('sync.button')}
         </button>
         <span className="sep wide-only" />
-        <button onClick={s.undo} disabled={!s.past.length} title="Ctrl+Z" className="wide-only">
-          ↶
+        <button onClick={s.undo} disabled={!s.past.length} title="Ctrl+Z" className="wide-only" aria-label={t('menu.undo')}>
+          <Undo2 />
         </button>
-        <button onClick={s.redo} disabled={!s.future.length} title="Ctrl+Y" className="wide-only">
-          ↷
+        <button onClick={s.redo} disabled={!s.future.length} title="Ctrl+Y" className="wide-only" aria-label={t('menu.redo')}>
+          <Redo2 />
         </button>
         <span className="sep wide-only" />
         <ViewTabs errors={errors} warnings={warnings} onPick={() => setHomeOpen(false)} />
@@ -588,10 +578,11 @@ export function App() {
             title={saveState.kind === 'error' ? saveState.message : saveState.kind === 'conflict' && saveState.copy ? saveState.copy : undefined}
           >
             {saveState.kind === 'saving' && t('save.state.saving')}
-            {saveState.kind === 'saved' && '✓ ' + t('save.state.saved', { where: saveState.where, time: saveState.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })}
-            {saveState.kind === 'conflict' && '⚠\uFE0E ' + t('save.state.conflict')}
-            {saveState.kind === 'pending' && '⏸\uFE0E ' + t('save.state.pending', { where: saveState.where })}
-            {saveState.kind === 'error' && '✕ ' + t('save.state.error')}
+            {saveState.kind === 'saved' && <Check />}
+            {saveState.kind === 'saved' && ' ' + t('save.state.saved', { where: saveState.where, time: saveState.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })}
+            {saveState.kind === 'conflict' && <><TriangleExclamationPoint /> {t('save.state.conflict')}</>}
+            {saveState.kind === 'pending' && <><Pause /> {t('save.state.pending', { where: saveState.where })}</>}
+            {saveState.kind === 'error' && <><X /> {t('save.state.error')}</>}
           </span>
         )}
         <OfflineBadge />
@@ -608,7 +599,7 @@ export function App() {
           className={'wide-only' + (aiUnlocked ? ' ai-on' : '')}
           title={aiUnlocked ? `${t('ai.title')} — ${t('ai.on')}` : t('ai.title')}
         >
-          {'⚙\uFE0E'} {t('ai.button')}
+          <Sparkles /> {t('ai.button')}
         </button>
         <select className="wide-only" value={s.lang} onChange={(e) => s.setLang(e.target.value as Lang)} aria-label="Langue">
           {LANGS.map((l) => (
@@ -617,12 +608,13 @@ export function App() {
             </option>
           ))}
         </select>
+        <ThemeChoice button />
         <ToolbarMore
           actions={[
-            { label: t('menu.undo'), shortcut: 'Ctrl+Z', run: s.undo, disabled: !s.past.length },
-            { label: t('menu.redo'), shortcut: 'Ctrl+Y', run: s.redo, disabled: !s.future.length },
-            { label: '⟳ ' + t('sync.button'), run: () => setSyncOpen(true) },
-            { label: '⚙\uFE0E ' + t('ai.button') + (aiUnlocked ? ` — ${t('ai.on')}` : ''), run: () => setAiOpen(true) },
+            { label: t('menu.undo'), icon: <Undo2 />, shortcut: 'Ctrl+Z', run: s.undo, disabled: !s.past.length },
+            { label: t('menu.redo'), icon: <Redo2 />, shortcut: 'Ctrl+Y', run: s.redo, disabled: !s.future.length },
+            { label: t('sync.button'), icon: <RefreshCw />, run: () => setSyncOpen(true) },
+            { label: t('ai.button') + (aiUnlocked ? ` — ${t('ai.on')}` : ''), icon: <Sparkles />, run: () => setAiOpen(true) },
           ]}
         >
           <label className="toolbar-more-lang">

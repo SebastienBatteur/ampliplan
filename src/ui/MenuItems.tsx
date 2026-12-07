@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { Fragment, useState } from 'react';
 import type { MenuAction } from './nodeActions';
 
@@ -24,7 +25,7 @@ export function MenuItems({ actions, onClose, itemClass = '' }: { actions: MenuA
             }}
           >
             {a.label}
-            {a.sub && (open === a.label ? ' ▾' : ' ▸')}
+            {a.sub && <> {open === a.label ? <ChevronDown /> : <ChevronRight />}</>}
           </button>
           {a.sub &&
             open === a.label &&

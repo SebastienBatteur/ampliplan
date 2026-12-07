@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { AddMenu } from './AddMenu';
 import { nodeActions } from './nodeActions';
 import { ALLOWED_CHILDREN } from '../model/schema';
@@ -178,7 +179,7 @@ export function TreePanel() {
               toggle(n.id);
             }}
           >
-            {n.children.length ? (open ? '▾' : '▸') : ''}
+            {n.children.length ? open ? <ChevronDown /> : <ChevronRight /> : ''}
           </span>
           <span className="icon" aria-hidden="true">
             <TreeIcon node={n} />

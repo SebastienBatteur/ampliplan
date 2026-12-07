@@ -1,3 +1,4 @@
+import { RefreshCw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { applyUpdate, onUpdate } from '../appUpdate';
 import { browserSave, draftId } from '../io/storage';
@@ -50,10 +51,10 @@ export function UpdateBanner() {
           }
         }}
       >
-        ⟳
+        <RefreshCw />
       </button>
       <button className="icon-button" onClick={() => setReady(false)} title={t('app.updateLater')} aria-label={t('app.updateLater')}>
-        ✕
+        <X />
       </button>
     </Notice>
   );

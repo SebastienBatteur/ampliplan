@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, X } from 'lucide-react';
 import { useEffect, useState, type ReactNode } from 'react';
 import { useStore } from '../store';
 import { useDerived } from './derived';
@@ -60,11 +61,11 @@ export function PropsSheet({ open, onToggle, children }: { open: boolean; onTogg
         <button className="props-sheet-toggle" aria-expanded={open} onClick={onToggle}>
           <span className="props-sheet-name">{label}</span>
           <span className="props-sheet-hint">
-            {t(open ? 'sheet.less' : 'sheet.more')} {side ? (open ? '▸' : '◂') : open ? '▾' : '▴'}
+            {t(open ? 'sheet.less' : 'sheet.more')} {side ? open ? <ChevronRight /> : <ChevronLeft /> : open ? <ChevronDown /> : <ChevronUp />}
           </span>
         </button>
         <button className="props-sheet-close" aria-label={t('sheet.close')} title={t('sheet.close')} onClick={() => select(null)}>
-          ✕
+          <X />
         </button>
       </div>
       {open && <div className="props-sheet-body">{children}</div>}

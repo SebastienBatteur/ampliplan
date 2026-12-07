@@ -1,8 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { Ellipsis } from 'lucide-react';
 import { useStore } from '../store';
 
 export interface MoreAction {
   label: string;
+  /** Icône Lucide affichée devant le libellé */
+  icon?: ReactNode;
   shortcut?: string;
   run: () => void;
   disabled?: boolean;
@@ -42,7 +45,7 @@ export function ToolbarMore({ actions, children }: { actions: MoreAction[]; chil
         className={open ? 'active' : ''}
         onClick={() => setOpen(!open)}
       >
-        ⋯
+        <Ellipsis />
       </button>
       {open && (
         <div className="add-menu toolbar-more-list" role="menu">
@@ -57,7 +60,9 @@ export function ToolbarMore({ actions, children }: { actions: MoreAction[]; chil
                 a.run();
               }}
             >
-              <span>{a.label}</span>
+              <span>
+                {a.icon} {a.label}
+              </span>
               {a.shortcut && <kbd>{a.shortcut}</kbd>}
             </button>
           ))}

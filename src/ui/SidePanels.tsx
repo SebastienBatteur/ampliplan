@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useStore } from '../store';
 import { STORAGE_PREFIX } from '../brand';
@@ -83,7 +84,7 @@ export function SidePanels({ tree, props, palette }: { tree: ReactNode; props: R
   const header = (key: 'treeOpen' | 'propsOpen' | 'paletteOpen', label: string) => (
     <h3>
       <button className="side-toggle" aria-expanded={l[key]} onClick={() => setL((x) => ({ ...x, [key]: !x[key] }))}>
-        <span className="twisty">{l[key] ? '▾' : '▸'}</span> {label}
+        <span className="twisty">{l[key] ? <ChevronDown /> : <ChevronRight />}</span> {label}
       </button>
     </h3>
   );

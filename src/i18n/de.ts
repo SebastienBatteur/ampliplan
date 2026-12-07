@@ -1697,6 +1697,7 @@ export const de: Partial<Dict> = {
   "theme.system": "Wie das System",
   "theme.light": "Hell",
   "theme.dark": "Dunkel",
+  "theme.current": "Design: {name} (zum Ändern klicken)",
   "board.settings": "Verteilereinstellungen",
   "plan.tools": "Planwerkzeuge",
   "cloudFolder.formTitle": "Form des Projekts beim Dienst",

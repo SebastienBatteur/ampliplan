@@ -38,6 +38,7 @@
     "@tesseract.js-data/fra": "1.0.0",
     "@tesseract.js-data/nld": "1.0.0",
     "@zip.js/zip.js": "2.25.0",
+    "lucide-react": "1.88.0",
     "pdfjs-dist": "4.10.38",
     "qrcode-generator": "2.0.4",
     "react": "18.3.1",

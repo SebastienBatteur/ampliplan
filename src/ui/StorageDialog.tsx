@@ -1,3 +1,4 @@
+import { ChevronRight, X } from 'lucide-react';
 import { errorText } from './errors';
 import { useEffect, useRef, useState } from 'react';
 import { enterClicks } from './enterClicks';
@@ -135,7 +136,7 @@ export function StorageDialog({
           ))}
           {!showMore && (
             <button className="link-button" aria-expanded={false} onClick={() => setMoreTabs(true)}>
-              {t('storage.moreTabs')} ▸
+              {t('storage.moreTabs')} <ChevronRight />
             </button>
           )}
         </div>
@@ -282,7 +283,7 @@ export function StorageDialog({
                       })
                     }
                   >
-                    ✕
+                    <X />
                   </button>
                 </li>
               ))}

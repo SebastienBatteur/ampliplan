@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Cloud, FileInput, FolderOpen, House, Plus, X } from 'lucide-react';
 import { useStore } from '../store';
 import { APP_NAME } from '../brand';
 import { browserList } from '../io/storage';
@@ -68,27 +69,27 @@ export function HomeScreen({
 
         <div className="home-actions">
           <button className="home-card primary" onClick={() => onNew('new')}>
-            <span className="home-card-icon" aria-hidden="true">＋</span>
+            <Plus className="home-card-icon" />
             <strong>{t('home.new')}</strong>
             <span className="muted small">{t('home.newHelp')}</span>
           </button>
           <button className="home-card" onClick={() => onNew('existing')}>
-            <span className="home-card-icon" aria-hidden="true">⌂</span>
+            <House className="home-card-icon" />
             <strong>{t('home.survey')}</strong>
             <span className="muted small">{t('home.surveyHelp')}</span>
           </button>
           <button className="home-card" onClick={onOpenFile}>
-            <span className="home-card-icon" aria-hidden="true">▤</span>
+            <FolderOpen className="home-card-icon" />
             <strong>{t('home.openFile')}</strong>
             <span className="muted small">{t('home.openFileHelp')}</span>
           </button>
           <button className="home-card" onClick={onOpenStorage}>
-            <span className="home-card-icon" aria-hidden="true">☁</span>
+            <Cloud className="home-card-icon" />
             <strong>{t('home.openCloud')}</strong>
             <span className="muted small">{t('home.openCloudHelp')}</span>
           </button>
           <button className="home-card" onClick={onImport}>
-            <span className="home-card-icon" aria-hidden="true">⇪</span>
+            <FileInput className="home-card-icon" />
             <strong>{t('home.import')}</strong>
             <span className="muted small">{t('home.importHelp')}</span>
           </button>
@@ -123,7 +124,7 @@ export function HomeScreen({
                     setRecent(listRecent());
                   }}
                 >
-                  ✕
+                  <X />
                 </button>
               </li>
             ))}

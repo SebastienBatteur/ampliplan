@@ -79,7 +79,8 @@ describe('À propos', () => {
     const btn = [...h.querySelectorAll('button')].find((b) => b.textContent === 'Copy technical information')!;
     await act(async () => btn.click());
     expect(writeText).toHaveBeenCalledWith(expect.stringContaining(`Commit: ${SHA}`));
-    expect(btn.textContent).toBe('✓ Copied');
+    expect(btn.textContent?.trim()).toBe('Copied');
+    expect(btn.querySelector('.lucide-check')).toBeTruthy();
   });
 
   it('traduit en français, néerlandais, anglais et allemand', () => {

@@ -87,7 +87,7 @@ describe('panneau des propriétés au téléphone', () => {
     expect(h.querySelector('.side-show')).toBeTruthy();
     act(() => useStore.getState().select(firstId()));
     expect(h.querySelector('.props-sheet')).toBeTruthy();
-    expect(h.querySelector('.props-sheet-hint')?.textContent).toContain('◂');
+    expect(h.querySelector('.props-sheet-hint .lucide-chevron-left')).toBeTruthy();
   });
 
   it('grand écran, colonne masquée : pas de panneau', () => {

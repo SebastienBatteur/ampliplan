@@ -1,3 +1,4 @@
+import { Heart } from 'lucide-react';
 import { addMessages, type Lang } from '../i18n';
 import { useStore } from '../store';
 import { BUILD, sourceUrl } from '../buildInfo';
@@ -49,7 +50,7 @@ export function LegalLinks({ menu, onAbout }: { menu?: boolean; onAbout?: () => 
       </a>
       {/* Lien simple (pas de cadre GitHub intégré) : aucune requête vers un tiers avant le clic */}
       <a className="sponsor-link" href={SPONSOR} target="_blank" rel="noopener" role={role} title={t('legal.sponsorHelp')}>
-        <span aria-hidden="true">♥</span> {t('legal.sponsor')}
+        <Heart /> {t('legal.sponsor')}
       </a>
     </>
   );

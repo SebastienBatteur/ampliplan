@@ -1,3 +1,4 @@
+import { Check } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { evaluateProject, officialText, summarize } from '../regulations';
 import { useStore } from '../store';
@@ -183,7 +184,7 @@ function CorrectionItem({ c, label }: { c: Correction; label?: string }) {
       <div className="finding-actions">
         {state.ok && (
           <button className="primary" title={t('correction.doneHelp')} onClick={() => applyProject((p) => completeCorrection(p, c.id))}>
-            ✓ {t('correction.done')}
+            <Check /> {t('correction.done')}
           </button>
         )}
         <button onClick={() => applyProject((p) => withdrawCorrection(p, c.id))}>{t('correction.withdraw')}</button>
@@ -328,7 +329,7 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
               </button>
             ) : (
               <button key={x.label} className="primary" title={t('fix.help')} onClick={() => useStore.getState().applyProject(x.apply)}>
-                ✓ {t(x.label, x.params)}
+                <Check /> {t(x.label, x.params)}
               </button>
             ),
           )}

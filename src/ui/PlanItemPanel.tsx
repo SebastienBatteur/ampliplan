@@ -1,3 +1,4 @@
+import { ArrowDownUp, ArrowLeftRight, RotateCcw, RotateCw } from 'lucide-react';
 import { NumberField } from './NumberField';
 import { useStore } from '../store';
 import type { PlanPage } from '../model/types';
@@ -76,14 +77,14 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
                 editPage((pg) => ({ ...pg, openings: pg.openings.map((x, i) => (i === sel.index ? { ...x, hinge: x.hinge === 'right' ? 'left' : 'right' } : x)) }))
               }
             >
-              ⇅ {t(o.kind === 'slidingDoor' ? 'plan.flipSideSliding' : 'plan.flipSide')}
+              <ArrowDownUp /> {t(o.kind === 'slidingDoor' ? 'plan.flipSideSliding' : 'plan.flipSide')}
             </button>
             {o.kind === 'slidingDoor' && (
               <button
                 title={t('plan.flipSlideHelp')}
                 onClick={() => editPage((pg) => ({ ...pg, openings: pg.openings.map((x, i) => (i === sel.index ? { ...x, mirrored: !x.mirrored } : x)) }))}
               >
-                ⇆ {t('plan.flipSlide')}
+                <ArrowLeftRight /> {t('plan.flipSlide')}
               </button>
             )}
             {o.kind === 'door' && (
@@ -91,7 +92,7 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
                 title={t('plan.flipHingeHelp')}
                 onClick={() => editPage((pg) => ({ ...pg, openings: pg.openings.map((x, i) => (i === sel.index ? { ...x, mirrored: !x.mirrored } : x)) }))}
               >
-                ⇆ {t('plan.flipHinge')}
+                <ArrowLeftRight /> {t('plan.flipHinge')}
               </button>
             )}
           </div>
@@ -217,10 +218,10 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
         </label>
         <div className="row">
           <button onClick={() => setF({ angle: (f.angle + 270) % 360 })} title="-90°">
-            ⟲ 90°
+            <RotateCcw /> 90°
           </button>
           <button onClick={() => setF({ angle: (f.angle + 90) % 360 })} title="+90°">
-            ⟳ 90°
+            <RotateCw /> 90°
           </button>
           <button
             onClick={() => editPage((pg) => ({ ...pg, furniture: [...(pg.furniture ?? []), { ...f, id: Math.random().toString(36).slice(2), center: { x: f.center.x + 300, y: f.center.y + 300 } }] }))}
@@ -258,10 +259,10 @@ export function PlanItemPanel({ page, sel, onDelete }: { page: PlanPage; sel: No
         </label>
         <div className="row">
           <button onClick={() => setI({ angle: (im.angle + 270) % 360 })} title="-90°">
-            ⟲ 90°
+            <RotateCcw /> 90°
           </button>
           <button onClick={() => setI({ angle: (im.angle + 90) % 360 })} title="+90°">
-            ⟳ 90°
+            <RotateCw /> 90°
           </button>
           <button onClick={() => editPage((pg) => ({ ...pg, images: [...pg.images, { ...im, center: { x: im.center.x + 300, y: im.center.y + 300 } }] }))}>
             {t('action.duplicate')}

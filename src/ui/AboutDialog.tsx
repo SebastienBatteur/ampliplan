@@ -2,6 +2,7 @@
  * « À propos d’Ampliplan » : version, commit, licence, dépôts, code source correspondant (AGPL §13), licences
  * tierces. Tout vient des constantes de compilation (src/buildInfo.ts) : aucun appel réseau, fonctionne hors ligne.
  */
+import { Check } from 'lucide-react';
 import { useState } from 'react';
 import { BUILD, sourceUrl, technicalInfo } from '../buildInfo';
 import { addMessages } from '../i18n';
@@ -182,7 +183,7 @@ export function AboutDialog({ onClose, build = BUILD }: { onClose: () => void; b
         </dl>
         <p className="small muted">{t('about.notAuthenticated')}</p>
         <div className="row end">
-          <button onClick={copy}>{copied ? '✓ ' + t('about.copied') : t('about.copy')}</button>
+          <button onClick={copy}>{copied ? <><Check /> {t('about.copied')}</> : t('about.copy')}</button>
           <button className="primary" onClick={onClose} autoFocus>
             {t('about.close')}
           </button>

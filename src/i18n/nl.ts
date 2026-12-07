@@ -1812,6 +1812,7 @@ export const nl: Partial<Dict> = {
   'theme.system': 'Zoals het systeem',
   'theme.light': 'Licht',
   'theme.dark': 'Donker',
+  'theme.current': 'Thema: {name} (klik om te wijzigen)',
   'board.settings': 'Instellingen van het verdeelbord',
   'plan.tools': 'Gereedschap voor het plan',
   // --- cloud dossiers / Drive ---

@@ -1,3 +1,4 @@
+import { TriangleExclamationPoint } from 'lucide-react';
 import { useState } from 'react';
 import { useStore } from '../store';
 import {
@@ -488,7 +489,7 @@ function ProposalRow({ p, ev, text }: { p: Proposal; ev: Evidence; text: string 
   return (
     <li>
       <span className={p.critical ? 'assist-critical' : undefined}>
-        {p.critical ? '⚠\uFE0E ' : ''}
+        {p.critical ? <><TriangleExclamationPoint />{' '}</> : ''}
         {text}
       </span>
       <span className="muted small">

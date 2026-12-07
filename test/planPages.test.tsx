@@ -100,7 +100,7 @@ describe('symbole sélectionné sur le plan', () => {
     expect(panel).not.toBeNull();
     expect(el.querySelector('.plan-toolbar')?.textContent).not.toContain('Retirer du plan');
     expect(panel.textContent).toContain('Orienter vers le mur');
-    const rotate = [...panel.querySelectorAll('button')].find((x) => x.textContent?.includes('⟳'))!;
+    const rotate = [...panel.querySelectorAll('button')].find((x) => x.querySelector('.lucide-rotate-cw'))!;
     act(() => rotate.click());
     expect(useStore.getState().project.plan.pages[0].symbols[0].rotation).toBe(90);
     const unplace = [...panel.querySelectorAll('button')].find((x) => x.textContent === 'Retirer du plan')!;

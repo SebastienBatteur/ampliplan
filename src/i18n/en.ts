@@ -1812,6 +1812,7 @@ export const en: Partial<Dict> = {
   'theme.system': 'Same as system',
   'theme.light': 'Light',
   'theme.dark': 'Dark',
+  'theme.current': 'Theme: {name} (click to change)',
   'board.settings': 'Board settings',
   'plan.tools': 'Plan tools',
   // --- cloud dossiers / Drive ---

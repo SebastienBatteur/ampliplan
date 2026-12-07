@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { AddMenu } from './AddMenu';
 import { useStore } from '../store';
@@ -319,7 +320,7 @@ export function PropsPanel() {
       {(node.kind === 'solarPanel' || node.kind === 'inverter' || node.kind === 'battery') && (
         <p className="hint pv-study">
           <a href={PV_STUDY_URL} target="_blank" rel="noopener noreferrer">
-            {t('pv.study')} ↗
+            {t('pv.study')} <ArrowUpRight />
           </a>
           <br />
           <span className="muted small">{t('pv.studyHelp')}</span>

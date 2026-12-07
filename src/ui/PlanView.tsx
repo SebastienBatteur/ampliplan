@@ -1,3 +1,4 @@
+import { ChevronDown, ChevronRight, ChevronUp, RotateCcw, RotateCw, X } from 'lucide-react';
 import { NumberField } from './NumberField';
 import { askChoice, askConfirm, askText, showMessage } from './appDialog';
 import { AddMenu } from './AddMenu';
@@ -964,7 +965,7 @@ export function PlanView() {
   return (
     <div className="canvas-wrap stacked" style={toolsW ? ({ '--plan-tools-w': `${toolsW + 16}px` } as React.CSSProperties) : undefined}>
       <button className="stack-toggle narrow-only" aria-expanded={toolsOpen} onClick={() => setToolsOpen((v) => !v)}>
-        <span className="twisty">{toolsOpen ? '▾' : '▸'}</span> {t('plan.tools')}
+        <span className="twisty">{toolsOpen ? <ChevronDown /> : <ChevronRight />}</span> {t('plan.tools')}
       </button>
       <div className={'plan-toolbar' + (toolsOpen ? '' : ' folded')}>
         {(['select', 'wall', 'door', 'window', 'label', 'room'] as Tool[]).map((tl) => (
@@ -974,7 +975,7 @@ export function PlanView() {
         ))}
         <span className="catalog-wrap" ref={catalogRef}>
           <button className={tool === 'furniture' || catalogOpen ? 'active' : ''} onClick={() => setCatalogOpen((v) => !v)}>
-            {t('plan.tool.furniture')} ▾
+            {t('plan.tool.furniture')} <ChevronDown />
           </button>
           {catalogOpen && (
             <div className="catalog" onPointerLeave={(e) => e.pointerType === 'mouse' && setCatalogOpen(false)}>
@@ -999,7 +1000,7 @@ export function PlanView() {
         <span className="sep" />
         {/* Barre compacte : fond de plan, échelle et outils liés dans un menu « Fond ▾ » (outils de dessin sur une ligne) */}
         <button className="photo-toggle" aria-expanded={bgOpen} onClick={() => setBgOpen((v) => !v)}>
-          {t('plan.bgMenu')} {bgOpen ? '▴' : '▾'}
+          {t('plan.bgMenu')} {bgOpen ? <ChevronUp /> : <ChevronDown />}
         </button>
         <span className={'photo-actions' + (bgOpen ? ' open' : '')}>
         <button onClick={importBackground} disabled={busy}>
@@ -1206,7 +1207,7 @@ export function PlanView() {
         <div className="hint">
           {t('plan.placeHint', { name: [numbering.get(placingNode.id), labelFn.title(placingNode)].filter(Boolean).join(' ') })}{' '}
           <button onClick={() => startPlacing(null)} aria-label={t('action.cancel')} title={t('action.cancel')}>
-            ✕
+            <X />
           </button>
         </div>
       ) : (
@@ -1221,10 +1222,10 @@ export function PlanView() {
           <strong>{[numbering.get(selSymbol.nodeId), find(selSymbol.nodeId) ? labelFn.title(find(selSymbol.nodeId)!) : ''].filter(Boolean).join(' ')}</strong>
           <div className="row">
             <button onClick={() => rotateSymbol(selSymbol.nodeId, 270)} title="-90°">
-              ⟲ 90°
+              <RotateCcw /> 90°
             </button>
             <button onClick={() => rotateSymbol(selSymbol.nodeId, 90)} title="+90°">
-              ⟳ 90°
+              <RotateCw /> 90°
             </button>
           </div>
           {isWallNode(selSymbol.nodeId) && !selSymbol.autoRotate && (
