@@ -11,6 +11,7 @@ import {
   BOARD_EXTRA_KINDS,
   boardCandidates,
   boardSize,
+  boardSizeProps,
   compareRow,
   enclosures,
   layoutFromPhotoRows,
@@ -727,18 +728,18 @@ export function BoardView() {
         )}
         <label className="inline">
           {t('board.rows')}
-          <NumberField min={1} max={12} value={size.rows} onCommit={(n) => setProps(enc.board.id, { rows: Math.round(n) })} />
+          <NumberField min={1} max={12} value={size.rows} unset={enc.board.props.rows === undefined} onCommit={(n) => setProps(enc.board.id, boardSizeProps(enc.board, { rows: Math.round(n) }))} />
         </label>
         <label className="inline">
           {t('board.perRow')}
-          <NumberField min={4} max={36} value={size.perRow} onCommit={(n) => setProps(enc.board.id, { modulesPerRow: Math.round(n) })} />
+          <NumberField min={4} max={36} value={size.perRow} unset={enc.board.props.modulesPerRow === undefined} onCommit={(n) => setProps(enc.board.id, boardSizeProps(enc.board, { modulesPerRow: Math.round(n) }))} />
         </label>
         <button
           title={t('board.autoHelp')}
           onClick={() => {
             // Rangement habituel ; ajoute les rangées nécessaires pour placer tous les appareils
             const usual = conventionalLayout(enc, size.rows, size.perRow, enc.board.props.mainRow === 'bottom' ? 'bottom' : 'top');
-            if (usual.rows > size.rows) setProps(enc.board.id, { rows: usual.rows });
+            if (usual.rows > size.rows) setProps(enc.board.id, boardSizeProps(enc.board, { rows: usual.rows }));
             save({ ...layout, slots: usual.slots });
           }}
         >

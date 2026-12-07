@@ -115,6 +115,15 @@ export interface Placed {
   width: number;
 }
 
+/**
+ * Taille d'un coffret saisie en une fois : changer le nombre de rangées ou de modules garde l'autre valeur affichée
+ * (celle par défaut si elle n'a jamais été saisie), pour que la page Tableau et les propriétés montrent la même taille.
+ */
+export function boardSizeProps(board: ElNode, patch: { rows?: number; modulesPerRow?: number }): { rows: number; modulesPerRow: number } {
+  const size = boardSize(board);
+  return { rows: patch.rows ?? size.rows, modulesPerRow: patch.modulesPerRow ?? size.perRow };
+}
+
 export function boardSize(board: ElNode): { rows: number; perRow: number } {
   return { rows: Math.max(1, Number(board.props.rows) || 2), perRow: Math.max(4, Number(board.props.modulesPerRow) || 13) };
 }

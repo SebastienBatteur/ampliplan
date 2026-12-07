@@ -14,6 +14,7 @@ export function NumberField({
   className,
   title,
   mixed,
+  unset,
 }: {
   value: number;
   onCommit: (n: number) => void;
@@ -27,6 +28,8 @@ export function NumberField({
    * `value`, à Entrée ou en quittant le champ seulement (une étape d'annulation, pas une par touche).
    */
   mixed?: boolean;
+  /** Valeur affichée par défaut, jamais enregistrée : la saisir l'enregistre, même égale à `value`. */
+  unset?: boolean;
 }) {
   const shown = mixed ? '' : String(value);
   const [text, setText] = useState(shown);
@@ -62,7 +65,7 @@ export function NumberField({
       onChange={(e) => {
         setText(e.target.value);
         const n = parse(e.target.value);
-        if (n !== null && !mixed && n !== value) onCommit(n);
+        if (n !== null && !mixed && (unset || n !== value)) onCommit(n);
       }}
       onBlur={() => {
         const n = mixed && !cancel.current ? parse(text) : null;

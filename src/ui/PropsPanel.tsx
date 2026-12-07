@@ -8,7 +8,7 @@ import { FindingItem } from './CheckPanel';
 import { getRulePack, isSurveyPart } from '../rules';
 import { ancestors } from '../model/tree';
 import { confirmHistoric, confirmNodeValues, historicProps, unconfirmedProps } from '../assist/apply';
-import { isModularInBoard } from '../board/model';
+import { boardSize, boardSizeProps, isModularInBoard } from '../board/model';
 import { PV_STUDY_URL } from '../brand';
 import { MARK } from '../assist/marks';
 import { useNodeGroup, usePlanGroup } from './nodeGroup';
@@ -152,16 +152,24 @@ function Field({ def, node, uncertain }: { def: PropDef; node: ElNode; uncertain
       // « Dans le tableau » : valeur réellement utilisée (par défaut selon le type d'élément si absente)
       input = <input type="checkbox" checked={def.key === 'inBoard' ? isModularInBoard(node) : value === true} onChange={(e) => set(e.target.checked)} />;
       break;
-    case 'number':
+    case 'number': {
+      // Taille d'un coffret : même valeur que la page Tableau (par défaut en gris si jamais saisie), les deux gardées
+      const size = node.kind === 'board' && (def.key === 'rows' || def.key === 'modulesPerRow');
       input = (
         <input
           type="number"
           step="any"
           value={value === undefined ? '' : String(value)}
-          onChange={(e) => set(e.target.value === '' ? undefined : Number(e.target.value))}
+          placeholder={size ? String(def.key === 'rows' ? boardSize(node).rows : boardSize(node).perRow) : undefined}
+          onChange={(e) => {
+            const v = e.target.value === '' ? undefined : Number(e.target.value);
+            if (size && v !== undefined) setProps(node.id, boardSizeProps(node, { [def.key]: v }));
+            else set(v);
+          }}
         />
       );
       break;
+    }
     case 'enum': {
       // Un référentiel national peut fournir ses propres listes (ex. désignations des câbles).
       const opts = getRulePack(ruleset).options?.[def.key] ?? def.options ?? [];
