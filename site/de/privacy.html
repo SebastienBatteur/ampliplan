@@ -41,9 +41,9 @@
 <div>
 <h1>Datenschutz</h1>
 <p class="note">Übersetzung zur Information: Bei Abweichungen ist die <a href="../privacy.html">französische Fassung</a> maßgeblich.</p>
-<p class="muted">Stand: 27. November 2026</p>
+<p class="muted">Stand: 7. Dezember 2026</p>
 
-<p>Voltaplan ist eine <strong>kostenlose Open-Source-Anwendung</strong> (Lizenz AGPL-3.0), die <strong>auf Ihrem Gerät</strong> läuft. Es gibt <strong>keinen Voltaplan-Server</strong>, kein Konto, keine Werbung und <strong>keine Reichweitenmessung oder Telemetrie</strong>. Die Website liefert nur die Dateien der Anwendung aus.</p>
+<p>Voltaplan ist eine <strong>kostenlose Open-Source-Anwendung</strong> (Lizenz AGPL-3.0), die <strong>auf Ihrem Gerät</strong> läuft. Es gibt <strong>keinen Voltaplan-Server</strong>, kein Konto, keine Werbung und <strong>keine Telemetrie und kein Tracking</strong> (keine Cookies, keine Tracker). Die Website liefert nur die Dateien der Anwendung aus; Besuche werden serverseitig gezählt (siehe unten).</p>
 <h2>Was gespeichert wird, und wo</h2>
 <ul>
 <li><strong>Ihre Projekte</strong>: in der Datei, die Sie wählen, im Speicher des Browsers (IndexedDB) auf Ihrem Gerät oder in Ihrem eigenen Online-Speicher (Google Drive, OneDrive, Dropbox, GitHub), wenn Sie ihn wählen.</li>
@@ -59,7 +59,8 @@
 <li><strong>OneDrive</strong>: eine einzige Berechtigung, <code>Files.ReadWrite.AppFolder</code>: Lesen und Schreiben nur im Ordner „Apps/Voltaplan“ Ihres OneDrive. Kein Profil, keine E-Mail, kein Offline-Zugriff. Zugriff widerrufen: <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> (persönliches Konto) oder <a href="https://myapps.microsoft.com">myapps.microsoft.com</a> (Geschäftskonto).</li>
 <li><strong>Dropbox</strong>: App beschränkt auf den Ordner „Apps/Voltaplan“ (Zugriff „App folder“), mit <code>files.metadata.read</code> (Projekte auflisten, ihre Revision lesen), <code>files.content.read</code> und <code>files.content.write</code> (öffnen, speichern). Kein Profil, keine Freigabe, kein Offline-Zugriff. Zugriff widerrufen: <a href="https://www.dropbox.com/account/connected_apps">dropbox.com/account/connected_apps</a>.</li>
 <li><strong>GitHub</strong>: das Repository, das Sie angeben, mit Ihrem persönlichen Token.</li>
-<li><strong>Hosting der Website</strong> (GitHub Pages): die üblichen Anfragen zum Herunterladen der Anwendung (IP-Adresse, Browser), wie bei jeder Website. Voltaplan fügt keine Cookies oder Tracker hinzu.</li>
+<li><strong>Hosting der Website</strong> (Cloudflare, danach GitHub Pages): die üblichen Anfragen zum Herunterladen der Seiten und der Anwendung (IP-Adresse, Browser, angefragte Seite), wie bei jeder Website. Voltaplan fügt keine Cookies oder Tracker hinzu.</li>
+<li><strong>Besuchsstatistik</strong>: Cloudflare zählt diese Anfragen und zeigt dem Autor eine Zusammenfassung (Anzahl der Besuche, Länder, Seiten, Browser und Systeme, aktivste IP-Adressen). Das geschieht serverseitig, ohne Cookies oder zusätzliches Skript: In Ihrem Browser gibt es nichts zu akzeptieren oder abzulehnen. Sie dient nur dazu, zu wissen, ob die Website genutzt wird; Ihre Projekte laufen nie über die Website.</li>
 </ul>
 <p>Die Inhaltssicherheitsrichtlinie (CSP) der Anwendung blockiert jede Verbindung zu einem anderen Dienst.</p>
 <h2>Google Drive: angeforderte Berechtigung und Verwendung der Daten</h2>

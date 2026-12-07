@@ -66,7 +66,7 @@ export const en: Partial<Dict> = {
   'home.noRecent': "No recent projects on this device. Create one or open a file.",
   'home.inBrowser': "Also kept in this browser",
   'home.forget': "Remove from the list (the project is not deleted)",
-  'home.privacy': "Your projects stay on this device or in your own cloud. No account, no Voltaplan server, no audience measurement.",
+  'home.privacy': "Your projects stay on this device or in your own cloud. No account, no Voltaplan server, no tracking.",
   'home.back': "Back to the open project",
   'home.notFound': "« {name} » is no longer in this browser (data cleared?): removed from the list.",
   'home.reopenDevice': "Choose « {name} » in the open dialog.",

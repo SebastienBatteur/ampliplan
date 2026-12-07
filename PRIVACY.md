@@ -1,6 +1,6 @@
 # Confidentialité
 
-Voltaplan fonctionne **sur votre appareil** (« local d'abord ») : il n'y a **pas de serveur Voltaplan**, pas de compte, pas de publicité et **aucune mesure d'audience ni télémétrie**. Le site ne fait que livrer les fichiers de l'application ; ensuite, tout se passe dans votre navigateur ou dans l'application de bureau.
+Voltaplan fonctionne **sur votre appareil** (« local d'abord ») : il n'y a **pas de serveur Voltaplan**, pas de compte, pas de publicité, **aucune télémétrie ni pistage** (ni cookie, ni traceur). Le site, qui passe par Cloudflare, ne fait que livrer les fichiers de l'application et compte les visites côté serveur (voir « Statistiques de visite ») ; ensuite, tout se passe dans votre navigateur ou dans l'application de bureau.
 
 Un dossier d'installation électrique contient des données personnelles (nom et adresse du client, adresse du chantier, coordonnées de l'installateur, photos du tableau, plan du logement). Voici où elles vont.
 
@@ -31,7 +31,7 @@ Pour tout effacer : supprimer les données du site dans le navigateur (ou désin
 | Vous activez l'IA, enregistrez **votre** clé d'API (ou un modèle local) et demandez la **lecture d'une photo** (tableau, compteur ou plan, en complément de la lecture locale) | Le fournisseur que **vous** avez choisi : Anthropic (`api.anthropic.com`), OpenAI (`api.openai.com`), Google Gemini (`generativelanguage.googleapis.com`), Mistral (`api.mistral.ai`), ou un **modèle local** sur votre ordinateur (Ollama, LM Studio : rien ne quitte l'ordinateur) | La photo concernée (tableau réduit et redressé, avec le nombre de rangées et de modules ; plaque du compteur ; plan), la langue des remarques. Pas le nom ni l'adresse du client. L'IA est désactivée par défaut, chaque usage doit être autorisé, et le service destinataire est affiché avant l'envoi. Les conditions du fournisseur choisi s'appliquent ; son coût est à votre charge. |
 | Vous choisissez d'enregistrer ou d'ouvrir un projet sur **GitHub** | GitHub (`api.github.com`) | Le projet complet, dans le dépôt et le dossier que vous avez indiqués, avec votre jeton personnel. Attention : un dépôt **public** rend le dossier visible par tous. |
 | Vous choisissez **Google Drive**, **OneDrive** ou **Dropbox** | Google (`www.googleapis.com`), Microsoft (`login.microsoftonline.com`, `graph.microsoft.com` ; contenu des fichiers OneDrive : `api.onedrive.com`, `*.1drv.com`, `my.microsoftpersonalcontent.com`, `*.sharepoint.com`), Dropbox (`api.dropboxapi.com`, `content.dropboxapi.com`) | La connexion (fenêtre du service, OAuth ; PKCE pour OneDrive et Dropbox), puis le projet complet que vous enregistrez ou ouvrez. Accès limité : dossier de l'application (OneDrive), fichiers créés par Voltaplan (Google Drive), fichiers de l'application Dropbox enregistrée. |
-| Vous ouvrez la version web | L'hébergeur du site (GitHub Pages) | Les requêtes habituelles pour télécharger l'application (adresse IP, navigateur), comme pour tout site. Aucun cookie ni traceur ajouté par Voltaplan. |
+| Vous ouvrez le site ou la version web | Cloudflare (réseau de diffusion de `voltaplan.org`), puis l'hébergeur du site (GitHub Pages) | Les requêtes habituelles pour télécharger les pages et l'application (adresse IP, navigateur, page demandée), comme pour tout site. Aucun cookie ni traceur ajouté par Voltaplan. |
 
 La politique de sécurité du contenu de l'application (`src/security/csp.ts`) **bloque toute connexion vers un autre service** que ceux listés ci-dessus.
 
@@ -44,9 +44,9 @@ Les exports (PDF, CSV, `.trik`, `.eds`) sont des fichiers créés sur votre appa
 - **Tickets et discussions sur GitHub** : publics. N'y joignez jamais un dossier, une photo ou une adresse de client.
 - **Dons** (GitHub Sponsors) : traités par GitHub selon ses propres conditions ; Voltaplan ne reçoit que ce que GitHub transmet aux bénéficiaires.
 - **Lien « Demander une simulation photovoltaïque »** : il ouvre, dans un nouvel onglet et seulement au clic, le formulaire de SBG Energy, l'entreprise de l'auteur de Voltaplan. Aucune donnée du projet n'est transmise ; ce que vous saisissez ensuite sur ce site relève de ses propres conditions.
-- **Statistiques** : aucune. Si cela devait changer, ce serait sans cookie, annoncé ici et désactivable.
+- **Statistiques de visite** (depuis le 7 décembre 2026) : Cloudflare, par où passe le site, compte les requêtes qu'il reçoit et en montre un résumé à l'auteur : nombre de requêtes et de visites, pays, pages demandées, navigateurs et systèmes, adresses IP les plus actives. Ce comptage se fait côté serveur, sans cookie ni script ajouté dans les pages ou dans l'application : il n'y a rien à accepter ou à refuser dans votre navigateur, et il ne peut donc pas être désactivé de votre côté. Il sert seulement à savoir si le site est utilisé. Vos projets ne sont jamais concernés : ils ne passent pas par le site.
 
-L'absence de serveur réduit fortement les données traitées, mais ne supprime pas toutes les obligations : chaque service que vous choisissez (hébergeur du site, stockage, IA) traite des données selon ses propres conditions.
+L'absence de serveur réduit fortement les données traitées, mais ne supprime pas toutes les obligations : chaque service concerné (Cloudflare et l'hébergeur du site, stockage, IA) traite des données selon ses propres conditions.
 
 ## Vos responsabilités
 

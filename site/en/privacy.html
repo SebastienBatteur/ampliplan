@@ -40,9 +40,9 @@
 <main class="doc legal">
 <div>
 <h1>Privacy policy</h1>
-<p class="muted">Updated : 27 November 2026</p>
+<p class="muted">Updated : 7 December 2026</p>
 
-<p>Voltaplan is a <strong>free and open source</strong> application (AGPL-3.0 licence) that runs <strong>on your device</strong>. There is <strong>no Voltaplan server</strong>, no account, no advertising and <strong>no analytics or telemetry</strong>. The website only delivers the application files.</p>
+<p>Voltaplan is a <strong>free and open source</strong> application (AGPL-3.0 licence) that runs <strong>on your device</strong>. There is <strong>no Voltaplan server</strong>, no account, no advertising and <strong>no telemetry or tracking</strong> (no cookies, no trackers). The website only delivers the application files; visits are counted on the server side (see below).</p>
 <h2>What is stored, and where</h2>
 <ul>
 <li><strong>Your projects</strong>: in the file you choose, in your browser's storage (IndexedDB) on your device, or in your own online storage (Google Drive, OneDrive, Dropbox, GitHub) if you choose it.</li>
@@ -58,7 +58,8 @@
 <li><strong>OneDrive</strong>: a single permission, <code>Files.ReadWrite.AppFolder</code>: read and write only in the “Apps/Voltaplan” folder of your OneDrive. No profile, no email, no offline access. Revoke access: <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> (personal account) or <a href="https://myapps.microsoft.com">myapps.microsoft.com</a> (work account).</li>
 <li><strong>Dropbox</strong>: app restricted to the “Apps/Voltaplan” folder (“App folder” access), with <code>files.metadata.read</code> (list projects, read their revision), <code>files.content.read</code> and <code>files.content.write</code> (open, save). No profile, no sharing, no offline access. Revoke access: <a href="https://www.dropbox.com/account/connected_apps">dropbox.com/account/connected_apps</a>.</li>
 <li><strong>GitHub</strong>: the repository you specify, with your personal token.</li>
-<li><strong>Website hosting</strong> (GitHub Pages): the usual requests to download the application (IP address, browser), as for any website. No cookies or trackers are added by Voltaplan.</li>
+<li><strong>Website hosting</strong> (Cloudflare, then GitHub Pages): the usual requests to download the pages and the application (IP address, browser, requested page), as for any website. No cookies or trackers are added by Voltaplan.</li>
+<li><strong>Visit statistics</strong>: Cloudflare counts these requests and shows the author a summary (number of visits, countries, pages, browsers and systems, most active IP addresses). This happens on the server side, without cookies or any added script: there is nothing to accept or refuse in your browser. It is only used to know whether the site is used; your projects never go through the site.</li>
 </ul>
 <p>The application's content security policy blocks connections to any other service.</p>
 <h2>Google Drive: permission requested and use of data</h2>

@@ -66,7 +66,7 @@ export const nl: Partial<Dict> = {
   'home.noRecent': "Geen recente projecten op dit toestel. Maak er een aan of open een bestand.",
   'home.inBrowser': "Ook bewaard in deze browser",
   'home.forget': "Uit de lijst halen (het project wordt niet verwijderd)",
-  'home.privacy': "Uw projecten blijven op dit toestel of in uw eigen cloud. Geen account, geen Voltaplan-server, geen bezoekersmetingen.",
+  'home.privacy': "Uw projecten blijven op dit toestel of in uw eigen cloud. Geen account, geen Voltaplan-server, geen tracking.",
   'home.back': "Terug naar het geopende project",
   'home.notFound': "« {name} » staat niet meer in deze browser (gegevens gewist?): uit de lijst gehaald.",
   'home.reopenDevice': "Kies « {name} » in het openvenster.",

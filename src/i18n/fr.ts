@@ -65,7 +65,7 @@ export const fr = {
   'home.noRecent': "Aucun projet récent sur cet appareil. Créez-en un ou ouvrez un fichier.",
   'home.inBrowser': "Aussi gardés dans ce navigateur",
   'home.forget': "Retirer de la liste (le projet n'est pas supprimé)",
-  'home.privacy': "Vos projets restent sur cet appareil ou dans votre propre cloud. Pas de compte, pas de serveur Voltaplan, aucune mesure d'audience.",
+  'home.privacy': "Vos projets restent sur cet appareil ou dans votre propre cloud. Pas de compte, pas de serveur Voltaplan, aucun pistage.",
   'home.back': "Revenir au projet ouvert",
   'home.notFound': "« {name} » n'est plus dans ce navigateur (données effacées ?) : retiré de la liste.",
   'home.reopenDevice': "Choisissez « {name} » dans la fenêtre d'ouverture.",

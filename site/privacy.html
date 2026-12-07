@@ -41,9 +41,9 @@
 <main class="doc legal">
 <div>
 <h1>Confidentialité</h1>
-<p class="muted">Mise à jour : 27 novembre 2026</p>
+<p class="muted">Mise à jour : 7 décembre 2026</p>
 
-<p>Voltaplan est une application <strong>gratuite et open source</strong> (licence AGPL-3.0) qui fonctionne <strong>sur votre appareil</strong>. Il n'y a <strong>pas de serveur Voltaplan</strong>, pas de compte, pas de publicité, et <strong>aucune mesure d'audience ni télémétrie</strong>. Le site ne fait que livrer les fichiers de l'application.</p>
+<p>Voltaplan est une application <strong>gratuite et open source</strong> (licence AGPL-3.0) qui fonctionne <strong>sur votre appareil</strong>. Il n'y a <strong>pas de serveur Voltaplan</strong>, pas de compte, pas de publicité, et <strong>aucune télémétrie ni pistage</strong> (ni cookie, ni traceur). Le site ne fait que livrer les fichiers de l'application ; il compte les visites côté serveur (voir plus bas).</p>
 <h2>Ce qui est enregistré, et où</h2>
 <ul>
 <li><strong>Vos projets</strong> : dans le fichier que vous choisissez, dans le stockage du navigateur (IndexedDB) de votre appareil, ou dans votre propre stockage en ligne (Google Drive, OneDrive, Dropbox, GitHub) si vous le choisissez.</li>
@@ -59,7 +59,8 @@
 <li><strong>OneDrive</strong> : une seule permission, <code>Files.ReadWrite.AppFolder</code> : lire et écrire uniquement dans le dossier « Applications/Voltaplan » de votre OneDrive. Ni profil, ni e-mail, ni accès hors connexion. Retrait de l'accès : <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> (compte personnel) ou <a href="https://myapps.microsoft.com">myapps.microsoft.com</a> (compte professionnel).</li>
 <li><strong>Dropbox</strong> : application limitée au dossier « Applications/Voltaplan » (accès « App folder »), avec <code>files.metadata.read</code> (lister les projets, lire leur révision), <code>files.content.read</code> et <code>files.content.write</code> (ouvrir, enregistrer). Ni profil, ni partage, ni accès hors connexion. Retrait de l'accès : <a href="https://www.dropbox.com/account/connected_apps">dropbox.com/account/connected_apps</a>.</li>
 <li><strong>GitHub</strong> : le dépôt que vous indiquez, avec votre jeton personnel.</li>
-<li><strong>Hébergement du site</strong> (GitHub Pages) : les requêtes habituelles pour télécharger l'application (adresse IP, navigateur), comme pour tout site. Aucun cookie ni traceur ajouté par Voltaplan.</li>
+<li><strong>Hébergement du site</strong> (Cloudflare, puis GitHub Pages) : les requêtes habituelles pour télécharger les pages et l'application (adresse IP, navigateur, page demandée), comme pour tout site. Aucun cookie ni traceur ajouté par Voltaplan.</li>
+<li><strong>Statistiques de visite</strong> : Cloudflare compte ces requêtes et en montre un résumé à l'auteur (nombre de visites, pays, pages, navigateurs et systèmes, adresses IP les plus actives). Ce comptage se fait côté serveur, sans cookie ni script ajouté : il n'y a rien à accepter ou à refuser dans votre navigateur. Il sert seulement à savoir si le site est utilisé ; vos projets ne passent jamais par le site.</li>
 </ul>
 <p>La politique de sécurité du contenu de l'application bloque toute connexion vers un autre service.</p>
 <h2>Google Drive : permission demandée et utilisation des données</h2>

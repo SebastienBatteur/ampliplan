@@ -40,9 +40,9 @@
 <main class="doc legal">
 <div>
 <h1>Privacy</h1>
-<p class="muted">Bijgewerkt : 27 november 2026</p>
+<p class="muted">Bijgewerkt : 7 december 2026</p>
 
-<p>Voltaplan is een <strong>gratis en open source</strong> toepassing (licentie AGPL-3.0) die <strong>op uw toestel</strong> werkt. Er is <strong>geen Voltaplan-server</strong>, geen account, geen reclame en <strong>geen bezoekersmeting of telemetrie</strong>. De website levert alleen de bestanden van de toepassing.</p>
+<p>Voltaplan is een <strong>gratis en open source</strong> toepassing (licentie AGPL-3.0) die <strong>op uw toestel</strong> werkt. Er is <strong>geen Voltaplan-server</strong>, geen account, geen reclame en <strong>geen telemetrie of tracking</strong> (geen cookies, geen trackers). De website levert alleen de bestanden van de toepassing; bezoeken worden aan de serverkant geteld (zie verder).</p>
 <h2>Wat wordt bewaard, en waar</h2>
 <ul>
 <li><strong>Uw projecten</strong>: in het bestand dat u kiest, in de opslag van de browser (IndexedDB) op uw toestel, of in uw eigen onlineopslag (Google Drive, OneDrive, Dropbox, GitHub) als u dat kiest.</li>
@@ -58,7 +58,8 @@
 <li><strong>OneDrive</strong>: één enkele machtiging, <code>Files.ReadWrite.AppFolder</code>: alleen lezen en schrijven in de map « Apps/Voltaplan » van uw OneDrive. Geen profiel, geen e-mail, geen offline toegang. Toegang intrekken: <a href="https://account.live.com/consent/Manage">account.live.com/consent/Manage</a> (persoonlijk account) of <a href="https://myapps.microsoft.com">myapps.microsoft.com</a> (werkaccount).</li>
 <li><strong>Dropbox</strong>: toepassing beperkt tot de map « Apps/Voltaplan » (toegang « App folder »), met <code>files.metadata.read</code> (projecten oplijsten, hun revisie lezen), <code>files.content.read</code> en <code>files.content.write</code> (openen, opslaan). Geen profiel, geen delen, geen offline toegang. Toegang intrekken: <a href="https://www.dropbox.com/account/connected_apps">dropbox.com/account/connected_apps</a>.</li>
 <li><strong>GitHub</strong>: de repository die u opgeeft, met uw persoonlijke token.</li>
-<li><strong>Hosting van de website</strong> (GitHub Pages): de gewone verzoeken om de toepassing te downloaden (IP-adres, browser), zoals bij elke website. Voltaplan voegt geen cookies of trackers toe.</li>
+<li><strong>Hosting van de website</strong> (Cloudflare, daarna GitHub Pages): de gewone verzoeken om de pagina's en de toepassing te downloaden (IP-adres, browser, gevraagde pagina), zoals bij elke website. Voltaplan voegt geen cookies of trackers toe.</li>
+<li><strong>Bezoekstatistieken</strong>: Cloudflare telt deze verzoeken en toont de auteur een samenvatting (aantal bezoeken, landen, pagina's, browsers en systemen, meest actieve IP-adressen). Dat gebeurt aan de serverkant, zonder cookies of toegevoegd script: er is niets te aanvaarden of te weigeren in uw browser. Het dient alleen om te weten of de site gebruikt wordt; uw projecten gaan nooit via de site.</li>
 </ul>
 <p>Het inhoudsbeveiligingsbeleid van de toepassing blokkeert elke verbinding met een andere dienst.</p>
 <h2>Google Drive: gevraagde machtiging en gebruik van gegevens</h2>
