@@ -1,7 +1,6 @@
 # Conditions d'utilisation et limites de responsabilité
 
-*Texte en langage clair, **à faire relire par un juriste belge avant la publication publique**. En cas de
-contradiction, la licence [AGPL-3.0](../LICENSE) prévaut. Voir en particulier ses sections 15 (absence de
+*Texte en langage clair. En cas de contradiction, la licence [AGPL-3.0](../LICENSE) prévaut. Voir en particulier ses sections 15 (absence de
 garantie) et 16 (limitation de responsabilité).*
 
 ## Ce qu'est Voltaplan
