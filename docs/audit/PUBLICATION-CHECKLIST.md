@@ -1,6 +1,6 @@
 # Bêta publique et version stable : liste de contrôle
 
-Mise à jour : 2026-11-24.
+Mise à jour : 2026-12-07.
 
 **État actuel** :
 
@@ -28,15 +28,15 @@ données distantes, DNS.
 | A6 | **Évaluation réelle minimale** de la lecture des photos : au moins 10 tableaux anonymisés, 1 ou 2 modèles, taux d'informations inventées mesuré ([assistant-evaluation.md](../assistant-evaluation.md)) | à faire (aucun appel payant sans accord) | propriétaire |
 | A7 | **Installateurs de bureau** : les 30 artefacts de test non signés ont été **supprimés** (2026-11-24, à la demande du propriétaire). Pour tester l'écriture atomique, relancer `release.yml` à la main sur la branche `tauri-ecriture-atomique-v2` (artefacts seulement, aucune release) ; présenter le bureau comme « aperçu non signé » dans l'annonce | **fait** (suppression) ; annonce à décider | propriétaire |
 | A8 | **Stockage cloud** : présenté comme expérimental, ou au moins un fournisseur (OneDrive) validé avec de vrais comptes (scénarios C1 à C10 de [tests-cloud-reels.md](../tests-cloud-reels.md)) après création des applications OAuth ([oauth-configuration.md](../oauth-configuration.md)) | en cours : Google Drive configuré (`VITE_GOOGLE_CLIENT_ID` injecté et publié le 2026-11-24) ; OneDrive et Dropbox à créer ; essais réels à faire | propriétaire |
-| A9 | Bouton « Sponsor » : inscription à GitHub Sponsors faite, sinon retirer ou remplacer la ligne de `FUNDING.yml` | à vérifier | propriétaire |
-| A10 | Activer *Private vulnerability reporting*, *Secret scanning* et *Push protection* dans les réglages du dépôt | à vérifier | propriétaire |
+| A9 | Bouton « Sponsor » : inscription à GitHub Sponsors faite, sinon retirer ou remplacer la ligne de `FUNDING.yml` | **fait** (page GitHub Sponsors active, vérifiée le 2026-12-07) | — |
+| A10 | Activer *Private vulnerability reporting*, *Secret scanning* et *Push protection* dans les réglages du dépôt | en partie : *Private vulnerability reporting* **activé** le 2026-12-07 (contact privé de PRIVACY.md et SECURITY.md) ; *Secret scanning* et *Push protection* encore désactivés | propriétaire |
 
 ## B. Bloquant pour la version stable
 
 | # | Point |
 |---|---|
 | B1 | **Relecture réglementaire** du catalogue et de la matrice par un expert RGIE ou un organisme agréé ; numéros d'articles vérifiés ; règles sorties de « à relire » |
-| B2 | **Relecture juridique** de [CONDITIONS.md](../CONDITIONS.md) et de la phrase de responsabilité des rapports (juriste belge) ; RGPD (rôle du projet) |
+| B2 | **Relecture juridique** de [CONDITIONS.md](../CONDITIONS.md) et de la phrase de responsabilité des rapports (juriste belge) ; RGPD (rôle du projet). Le 2026-12-07, le propriétaire a décidé de publier la 0.1.0 sans cette relecture et a retiré la mention « à faire relire par un juriste » des conditions ; la relecture reste souhaitable avant la version stable |
 | B3 | **Évaluation IA complète** : au moins 30 tableaux, comparaison de fournisseurs, seuils validés (proposition dans assistant-evaluation.md, § 11) |
 | B4 | **Validation par plateforme** complète : 7 plateformes de [validation-plateformes.md](../validation-plateformes.md), dont l'éviction des données sur Safari et iOS |
 | B5 | **Cloud** : les 4 fournisseurs testés avec de vrais comptes, dont les erreurs réelles de quota, les gros fichiers et la CSP OneDrive (`*.1drv.com`, `*.sharepoint.com`) ; vérification de la marque Google pour une publication hors mode test |
