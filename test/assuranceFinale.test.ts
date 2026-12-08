@@ -13,6 +13,9 @@ import { fixesFor } from '../src/rules/fixes';
 import type { Finding } from '../src/rules/types';
 import { circuit, existing, node, project } from './rule-cases/fixtures';
 import type { ElNode, Project } from '../src/model/types';
+// Imports en tête : le panneau charge les icônes Lucide, trop long pour le délai d'un test s'il est importé dedans
+import { adviceText, ruleText } from '../src/ui/CheckPanel';
+import { translate } from '../src/i18n';
 
 const outcome = (p: Project, id: string) => evaluateProject(p).find((r) => r.id === id)?.outcome;
 const findings = (p: Project, ruleId: string) => checkProject(p).filter((f) => f.ruleId === ruleId);
@@ -226,9 +229,7 @@ describe('H — partie neuve dans une installation ancienne (trouvé par les sc�
 });
 
 describe('B — texte du cas « nombre de socles inconnu »', () => {
-  it('le constat dit que le nombre de socles manque, dans les 4 langues', async () => {
-    const { ruleText, adviceText } = await import('../src/ui/CheckPanel');
-    const { translate } = await import('../src/i18n');
+  it('le constat dit que le nombre de socles manque, dans les 4 langues', () => {
     const props: ElNode['props'] = { earth: true, childSafety: true, inBoard: true };
     const c = circuit('mcb', 6, 0.75, [node('socket', props)], 'Prise tableau');
     delete c.children[0].children[0].props.count;
@@ -239,8 +240,7 @@ describe('B — texte du cas « nombre de socles inconnu »', () => {
 });
 
 describe('Liaison supplémentaire : tout le lieu (7.1.4.4), pas seulement les volumes', () => {
-  it('le conseil vise le lieu contenant une baignoire ou une douche ; les volumes 0 à 3 ne servent qu’à la dérogation', async () => {
-    const { translate } = await import('../src/i18n');
+  it('le conseil vise le lieu contenant une baignoire ou une douche ; les volumes 0 à 3 ne servent qu’à la dérogation', () => {
     const s = translate('fr', 'advice.R-BONDING-SUPP');
     expect(s).toMatch(/du lieu contenant une baignoire ou une douche \(7\.1\.4\.4\)/);
     expect(s.indexOf('volumes 0 à 3')).toBeGreaterThan(s.indexOf('dérogation'));
