@@ -23,7 +23,23 @@ export function applyTheme(theme: Theme, root: HTMLElement = document.documentEl
   else root.dataset.theme = theme;
 }
 
+/** Choix courant, partagé par tous les sélecteurs (bouton de la barre et liste du menu « ⋯ »). */
+let current: Theme | null = null;
+const listeners = new Set<() => void>();
+
+export function currentTheme(): Theme {
+  return (current ??= storedTheme());
+}
+
+export function subscribeTheme(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
 export function setTheme(theme: Theme) {
+  current = theme;
   try {
     if (theme === 'system') localStorage.removeItem(KEY);
     else localStorage.setItem(KEY, theme);
@@ -31,4 +47,5 @@ export function setTheme(theme: Theme) {
     // Stockage refusé (navigation privée) : le choix vaut pour cette page seulement
   }
   applyTheme(theme);
+  for (const l of listeners) l();
 }

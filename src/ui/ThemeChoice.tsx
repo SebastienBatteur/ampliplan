@@ -1,7 +1,7 @@
-import { useState } from 'react';
+import { useSyncExternalStore } from 'react';
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useStore } from '../store';
-import { THEMES, setTheme, storedTheme, type Theme } from './theme';
+import { THEMES, currentTheme, setTheme, subscribeTheme, type Theme } from './theme';
 
 const ICONS = { system: Monitor, light: Sun, dark: Moon } as const;
 
@@ -12,11 +12,8 @@ const ICONS = { system: Monitor, light: Sun, dark: Moon } as const;
  */
 export function ThemeChoice({ button }: { button?: boolean }) {
   const t = useStore((s) => s.t);
-  const [theme, setLocal] = useState<Theme>(storedTheme);
-  const pick = (v: Theme) => {
-    setLocal(v);
-    setTheme(v);
-  };
+  const theme = useSyncExternalStore(subscribeTheme, currentTheme);
+  const pick = setTheme;
   if (button) {
     const Icon = ICONS[theme];
     const label = t('theme.current', { name: t('theme.' + theme) });
