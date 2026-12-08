@@ -339,7 +339,7 @@ Cible : WCAG 2.2 niveau AA.
 
 ## 11. Gouvernance et migration
 
-- Séparer la licence du code source de la politique d'utilisation du nom et du logo ; faire valider cette politique avant publication.
+- Séparer la licence du code source de la politique d'utilisation du nom et du logo ; faire valider cette politique avant publication. *Fait le 8 décembre 2026 : [TRADEMARK.md](../../TRADEMARK.md) ; validation juridique à faire.*
 - Vérifier les antériorités verbales et figuratives avant l'adoption définitive.
 - Conserver la compatibilité des archives `.voltaplan` ; ne pas renommer aveuglément les identifiants internes, les schémas de données ou les API.
 - Prévoir les redirections, les métadonnées SEO, la documentation, les manifestes PWA et les tests de non-régression.
@@ -365,7 +365,7 @@ Cible : WCAG 2.2 niveau AA.
 - [ ] Interface mobile et navigation au clavier testées.
 - [ ] Exports électriques et PDF lisibles en niveaux de gris, coupures de page contrôlées.
 - [ ] Compatibilité des anciens projets préservée.
-- [ ] Licences des polices et des icônes, et politique de marque, documentées.
+- [x] Licences des polices et des icônes, et politique de marque, documentées (`THIRD-PARTY-LICENSES.txt`, `TRADEMARK.md`).
 
 **Statut :** le logo, ses déclinaisons et les trois couleurs de marque sont dessinés et livrés. Le reste est une proposition de design system à valider. Aucun audit juridique ni test d'interface n'a été effectué dans le cadre de cette charte.
 
@@ -383,5 +383,6 @@ Relevé le 8 décembre 2026. Dans le dépôt, les icônes de la charte (`icons/`
 | Pastilles de résultat RGIE (§ 3.4) | Panneau Contrôle RGIE (`src/ui/StatusBadge.tsx`) | Appliquées à l'écran ; le dossier imprimé garde ses libellés texte |
 | Échelle typographique (§ 4) | — | Pas appliquée à toute l'interface : les tailles actuelles sont gardées pour ne pas déplacer les écrans |
 | Cibles tactiles de 44 px (§ 5) | — | À vérifier écran par écran |
+| Nom et logo hors AGPL (§ 11) | `TRADEMARK.md`, `LICENSES/LicenseRef-Ampliplan-Brand.txt`, `REUSE.toml` | Appliqué ; politique à faire relire |
 | Signatures (§ 1.1) | — | Pas publiées : le néerlandais est à faire relire, l'allemand à rédiger |
 

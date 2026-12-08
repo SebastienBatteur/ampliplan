@@ -2,6 +2,14 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Nom et logo (2026-12-08)
+
+- Le nom « Ampliplan » et le logo ne sont plus sous AGPL : on peut les utiliser tels quels pour parler du projet ou
+  redistribuer une version officielle, mais une version modifiée doit changer de nom et de logo (AGPL § 7 e). Voir
+  `TRADEMARK.md` ; licence des fichiers dans `LICENSES/LicenseRef-Ampliplan-Brand.txt`, déclarée dans `REUSE.toml`.
+  Le code, la charte et les jetons restent sous AGPL.
+- `reuse lint` passe : les chaînes du bandeau légal ne sont plus prises pour des déclarations de licence.
+
 ### Charte graphique Ampliplan, deuxième partie (2026-12-08)
 
 - Polices de la charte servies par Ampliplan lui-même, sans service externe : Inter pour l'interface, IBM Plex Mono

@@ -184,4 +184,6 @@ publiées avant ce changement, sous `AGPL-3.0-or-later`, le restent pour qui les
 - toute version modifiée qui est distribuée doit rester sous AGPL, avec son code source ;
 - même chose pour une version proposée **en ligne** (service web) : ses utilisateurs doivent pouvoir obtenir le code source modifié.
 
+Le **nom et le logo** d'Ampliplan ne sont pas sous AGPL : on peut les utiliser tels quels pour parler du projet, mais une version modifiée doit changer de nom et de logo. Voir [TRADEMARK.md](TRADEMARK.md).
+
 Les bibliothèques utilisées (React, zustand, zod, pdf.js, Tauri, SDK Anthropic…) gardent leurs licences et leurs mentions (MIT, Apache-2.0, BSD…), compatibles : liste générée à chaque compilation dans `THIRD-PARTY-LICENSES.txt`. Identification des versions et code source correspondant : [docs/architecture/project-identification.md](docs/architecture/project-identification.md).

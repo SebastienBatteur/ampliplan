@@ -8,3 +8,23 @@ path = "**"
 precedence = "aggregate"
 SPDX-FileCopyrightText = "2026 Sébastien Batteur and Ampliplan contributors"
 SPDX-License-Identifier = "AGPL-3.0-only"
+
+# Nom et logo d'Ampliplan : pas sous AGPL, voir TRADEMARK.md (AGPL-3.0 § 7 e). Dernière annotation : elle l'emporte
+# sur « ** » pour ces fichiers. Les copies obtenues avant le 8 décembre 2026 sous AGPL le restent.
+[[annotations]]
+path = [
+  "docs/assets/logo-google-oauth-120.png",
+  "docs/brand/logo/**",
+  "docs/brand/social/social-preview.html",
+  "public/favicon.ico",
+  "public/favicon.svg",
+  "public/icon.svg",
+  "public/icons/**",
+  "site/favicon.svg",
+  "site/icon.svg",
+  "site/social.png",
+  "src-tauri/icons/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Sébastien Batteur"
+SPDX-License-Identifier = "LicenseRef-Ampliplan-Brand"

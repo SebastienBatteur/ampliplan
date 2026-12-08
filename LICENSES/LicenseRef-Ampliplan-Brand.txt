@@ -1,0 +1,27 @@
+Ampliplan — nom et logo / name and logo
+
+Copyright (C) 2026 Sébastien Batteur. Tous droits réservés, sauf les utilisations permises ci-dessous.
+
+Ces fichiers représentent le nom et le logo d'Ampliplan (logos, icônes de l'application et du site, image de
+partage). Ils ne sont pas sous la licence AGPL du code source.
+
+Utilisations permises sans demande, à condition de ne pas modifier les fichiers :
+  1. désigner Ampliplan ou en parler : articles, tutoriels, comparatifs, présentations, liens vers le projet ;
+  2. montrer l'application officielle (captures d'écran, vidéos) ;
+  3. redistribuer sans modification une version officielle d'Ampliplan publiée par son auteur.
+
+Toute autre utilisation, en particulier dans une version modifiée d'Ampliplan ou dans un autre produit, demande
+l'accord écrit préalable du titulaire. Les conditions détaillées sont dans TRADEMARK.md.
+
+---
+
+These files represent the Ampliplan name and logo (logos, application and website icons, social preview image).
+They are not covered by the AGPL license of the source code.
+
+Permitted without asking, provided the files are not modified:
+  1. referring to or writing about Ampliplan: articles, tutorials, reviews, talks, links to the project;
+  2. showing the official application (screenshots, videos);
+  3. redistributing, unmodified, an official Ampliplan release published by its author.
+
+Any other use, in particular in a modified version of Ampliplan or in another product, requires the prior written
+permission of the holder. Details are in TRADEMARK.md.

@@ -11,6 +11,11 @@
 - **Mention générale** : `Copyright (C) 2026 Sébastien Batteur and Ampliplan contributors`.
 - **Où la licence est déclarée** : `package.json`, `src-tauri/Cargo.toml` et `src-tauri/tauri.conf.json`, plus
   `REUSE.toml` pour tous les fichiers du dépôt.
+- **Exception : le nom et le logo** (depuis le 8 décembre 2026). Les fichiers du logo et des icônes sont sous
+  `LicenseRef-Ampliplan-Brand` ([`LICENSES/LicenseRef-Ampliplan-Brand.txt`](../../LICENSES/LicenseRef-Ampliplan-Brand.txt)),
+  déclarée par la dernière annotation de `REUSE.toml`. Une version modifiée doit changer de nom et de logo
+  ([TRADEMARK.md](../../TRADEMARK.md), AGPL §7 e). Les copies obtenues avant cette date sous AGPL le restent
+  **[à faire relire]**.
 - **Où elle est publiée** :
   - dans le bandeau des fichiers JavaScript distribués ;
   - dans `build-info.json` ;

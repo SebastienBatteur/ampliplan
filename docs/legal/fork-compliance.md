@@ -54,12 +54,16 @@ en ligne, commitez et publiez vos modifications.
 - **Produire vos propres SBOM et attestations** : le workflow `release.yml` fonctionne tel quel dans un fork
   public.
 
-Aucune de ces recommandations n'est une condition d'utilisation : Ampliplan n'ajoute aucune restriction à l'AGPL
-(§7). Vous pouvez retirer les métadonnées et le bandeau d'identification. Les mentions de licence et de copyright
+Aucune de ces recommandations n'est une condition d'utilisation. Le seul terme ajouté à l'AGPL porte sur le nom et
+le logo (§7 e), voir ci-dessous. Vous pouvez retirer les métadonnées et le bandeau d'identification. Les mentions de licence et de copyright
 exigées par l'AGPL, elles, doivent rester.
 
 ## Renommer le projet
 
-Le nom « Ampliplan » et le logo ne sont pas couverts par une marque déposée à ce jour **[à vérifier par le porteur
-du projet]**. Il est néanmoins recommandé de renommer un fork distribué, pour éviter toute confusion avec la
-version d'origine : `codemeta.json` (`name`), `src/brand.ts`, le manifeste web et les icônes.
+**Obligatoire pour une version modifiée distribuée ou mise en ligne** (depuis le 8 décembre 2026) : le nom
+« Ampliplan » et le logo ne sont pas sous AGPL. Leurs conditions sont dans [TRADEMARK.md](../../TRADEMARK.md), comme
+le permet le §7 e) de l'AGPL. Changez le nom dans `codemeta.json` (`name`), `src/brand.ts`, le manifeste web et
+`src-tauri/tauri.conf.json`. Remplacez aussi les icônes et le logo, dont la liste est dans `REUSE.toml`. Vous pouvez
+indiquer de façon factuelle que votre version est « basée sur Ampliplan ».
+
+Le nom et le logo ne sont pas enregistrés comme marque à ce jour **[à vérifier par le porteur du projet]**.

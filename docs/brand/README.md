@@ -6,3 +6,5 @@
 - `social/` : source de l'image de partage `site/social.png`.
 
 Les icônes de l'application et du site sont dans `public/` et `site/` ; le PDF de la charte n'est pas versionné.
+
+Les logos et les icônes ne sont pas sous AGPL : voir [TRADEMARK.md](../../TRADEMARK.md). La charte et les jetons, si.
