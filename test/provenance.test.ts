@@ -155,6 +155,7 @@ describe('schémas JSON (oss-provenance 1.0)', () => {
   });
 });
 
+// REUSE-IgnoreStart : chaînes attendues dans le bandeau, pas une déclaration de licence de ce fichier
 describe('mentions légales dans les fichiers distribués', () => {
   const e = embeddedBuild(id, '0.1.0', cleanGit, {});
   it('bandeau : nom, identifiant, SPDX, copyright, source ; stable entre deux commits', () => {
@@ -172,6 +173,7 @@ describe('mentions légales dans les fichiers distribués', () => {
     const code = legalBanner(e) + '\nexport function f(longName){ /* commentaire */ return longName * 2 }\n';
     const out = (await transformWithEsbuild(code, 'x.js', { minify: true })).code;
     expect(out).toContain('SPDX-License-Identifier: AGPL-3.0-only');
+    // REUSE-IgnoreEnd
     expect(out).toContain(id.upstreamId);
     expect(out).not.toContain('commentaire');
   });

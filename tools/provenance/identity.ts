@@ -252,7 +252,9 @@ export function legalBanner(e: EmbeddedBuild, thirdPartyOnly = false): string {
   return [
     `/*! ${e.name} ${e.version}`,
     ` * Project-ID: ${e.projectId}`,
+    // REUSE-IgnoreStart : modèle de bandeau, pas une déclaration de licence de ce fichier
     ` * SPDX-License-Identifier: ${e.spdx}`,
+    // REUSE-IgnoreEnd
     ` * ${e.copyright}`,
     ` * Source: ${e.repository ?? e.upstreamRepository}`,
     ` * Third-party code in this file keeps its own license: THIRD-PARTY-LICENSES.txt`,
