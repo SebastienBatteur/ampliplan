@@ -5,7 +5,7 @@
 ### Téléphone et tablette (2026-12-09)
 
 - Colonne de gauche sur téléphone : une seule partie dépliée à la fois (Installation, Propriétés ou Éléments), qui
-  prend toute la hauteur de la colonne ; toucher un élément affiche ses propriétés. À trois, chacune n'avait que
+  prend toute la hauteur de la colonne ; toucher un élément du dessin affiche ses propriétés. À trois, chacune n'avait que
   quelques lignes et on ne pouvait ni lire les propriétés ni ajouter un élément (essai sur iPhone).
 - Annuler (l'équivalent de Ctrl+Z) reste dans la barre au doigt, sur téléphone et tablette ; Rétablir aussi, sauf sur
   un téléphone étroit où il est dans le menu ⋯.

@@ -70,12 +70,20 @@ describe('colonne de gauche au téléphone', () => {
     expect(shown(h)).toEqual([]);
   });
 
-  it('sélectionner un élément montre ses propriétés', () => {
+  it('sélectionner un élément (dans le dessin) montre ses propriétés', () => {
+    screen(true);
+    const h = mount();
+    act(() => toggles(h)[2].click());
+    act(() => useStore.getState().select(useStore.getState().project.roots[0].id));
+    expect(shown(h)).toEqual(['t-props']);
+  });
+
+  it('« Installation » dépliée : une sélection la garde ouverte (menus « ＋ » et contextuel)', () => {
     screen(true);
     const h = mount();
     act(() => toggles(h)[0].click());
     act(() => useStore.getState().select(useStore.getState().project.roots[0].id));
-    expect(shown(h)).toEqual(['t-props']);
+    expect(shown(h)).toEqual(['t-tree']);
   });
 
   it('grand écran : les trois parties restent dépliées ensemble', () => {

@@ -55,9 +55,11 @@ export function SidePanels({ tree, props, palette }: { tree: ReactNode; props: R
   const drag = useRef<'split' | 'width' | null>(null);
   const selectedId = useStore((s) => s.selectedId);
 
-  // Téléphone : toucher un élément (dans le dessin ou l'arborescence) montre ses propriétés
+  // Téléphone : toucher un élément du dessin montre ses propriétés. Pas quand « Installation » est dépliée : on y
+  // sélectionne pour agir sur l'élément (menu « ＋ », menu contextuel), et la replier fermerait ces menus.
   useEffect(() => {
-    if (narrow && selectedId) setL((x) => (x.narrowOpen === undefined || x.narrowOpen === 'props' ? x : { ...x, narrowOpen: 'props' }));
+    if (narrow && selectedId)
+      setL((x) => (x.narrowOpen === undefined || x.narrowOpen === 'props' || x.narrowOpen === 'tree' ? x : { ...x, narrowOpen: 'props' }));
   }, [narrow, selectedId]);
 
   useEffect(() => {

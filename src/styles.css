@@ -1091,11 +1091,6 @@ main {
   .content {
     min-height: 40%;
   }
-  /* Une seule partie dépliée : elle prend toute la hauteur restante (palette comprise, plafonnée à 45 % sinon) */
-  .side .side-palette:not(.folded) {
-    flex: 1 1 auto;
-    max-height: none;
-  }
   .form .field {
     grid-template-columns: 1fr;
   }
@@ -2418,6 +2413,14 @@ body.resizing-h * {
 @media (min-width: 801px) and (min-height: 501px) and (orientation: landscape), (min-width: 1101px) {
   .props-sheet {
     display: none;
+  }
+}
+/* Téléphone (vertical ou horizontal), tablette en portrait : une seule partie de la colonne est dépliée
+   (SidePanels, même seuils que NARROW_QUERY) ; elle prend toute la hauteur, palette comprise (45 % au plus sinon) */
+@media (max-width: 800px), (orientation: portrait) and (max-width: 1100px), (max-height: 500px) and (max-width: 1100px) {
+  .side .side-palette:not(.folded) {
+    flex: 1 1 auto;
+    max-height: none;
   }
 }
 /* Barre compacte : petit écran, ou tablette au doigt (boutons de 44 px : la barre complète prendrait 3 lignes) */
