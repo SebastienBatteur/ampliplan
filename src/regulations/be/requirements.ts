@@ -725,9 +725,11 @@ export const REQUIREMENTS: RegRequirement[] = [
   {
     id: "BE-VOLTAGE-DROP",
     jurisdiction: 'BE',
-    nature: "goodPractice",
+    // Obligation générale du RGIE (5.2.5, 5.2.1.2 b) sans valeur chiffrée : les seuils 3 % / 5 % viennent d'une norme
+    // non consultée → interprétation à confirmer, et non « bonne pratique sans obligation » (relecture du 9/12/2026).
+    nature: "needsExpert",
     title: "Chute de tension",
-    statement: "La chute de tension reste compatible avec un fonctionnement sûr (RGIE 5.2.1.2 b, sans valeur) ; Ampliplan applique 3 % / 5 % (norme non consultée).",
+    statement: "Le RGIE impose de limiter la chute de tension aux valeurs des règles de l’art et de la garder compatible avec un fonctionnement sûr (5.2.5 ; 5.2.1.2 b), sans fixer de chiffre ; Ampliplan applique 3 % / 5 % (norme non consultée).",
     source: 'RGIE-L1-v07',
     references: [{"source": "RGIE-L1-v07", "ref": "5.2.5", "page": "138", "quote": "Les chutes de tension dans les canalisations électriques doivent être limitées aux valeurs décrites dans les règles de l’art."}, {"source": "RGIE-L1-v07", "ref": "5.2.1.2 b", "page": "129", "quote": "la chute de tension, dans les conditions normales de service, soit compatible avec un fonctionnement sûr des machines ou appareils électriques alimentés;"}],
     conditions: ["Toutes installations ; 230 V, 3 × 230 V, 3N × 400 V (formules correctes pour une charge équilibrée) ; avertissement jamais bloquant, neuf et existant ; circuits dont toutes longueurs et sections sont connues."],

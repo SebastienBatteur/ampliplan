@@ -5,7 +5,8 @@
   "plain": "Le projet contient une borne de recharge pour véhicule électrique. Ses règles propres (circuit dédié, différentiel, détection du courant continu) ne sont pas vérifiées automatiquement : il faut les contrôler soi-même.",
   "why": [
     "Une voiture électrique tire beaucoup de courant pendant des heures, et son chargeur peut produire des fuites en courant continu qui « aveuglent » un différentiel ordinaire.",
-    "Le chapitre 7.22 du RGIE s’applique aux bornes dont la réalisation ou le remplacement a commencé à partir du 1/11/2022 (RGIE, 7.22.3 ; 7.22.4.1). Si la date est inconnue, Ampliplan affiche l’alerte par prudence."
+    "Le chapitre 7.22 du RGIE s’applique aux bornes dont la réalisation ou le remplacement a commencé à partir du 1/11/2022 (RGIE, 7.22.3 ; 7.22.4.1). Si la date est inconnue, Ampliplan affiche l’alerte par prudence.",
+    "Le chapitre 7.22 vise les bornes de charge : un équipement fixe, raccordé à demeure. Recharger une voiture sur une prise ordinaire, avec le câble livré avec le véhicule, n’est pas une borne : ce circuit suit les règles générales du RGIE (RGIE, 7.22.3). Une borne commencée avant le 1/11/2022 suit aussi les règles générales, sauf si elle est adaptée au chapitre 7.22."
   ],
   "solutions": [
     {

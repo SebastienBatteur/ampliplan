@@ -4,7 +4,7 @@
   "description": "Alerte « calibre non renseigné » : où lire le calibre d’un disjoncteur ou d’un fusible, pourquoi le schéma doit l’indiquer et comment le saisir.",
   "plain": "On ne connaît pas le calibre (en ampères) de ce disjoncteur ou de ce fusible. Le schéma unifilaire doit l’indiquer.",
   "why": [
-    "Le calibre dit à partir de quel courant la protection coupe. C’est lui qui protège le câble contre l’échauffement : sans lui, Ampliplan ne peut pas vérifier que le câble est bien protégé, et l’organisme agréé ne peut pas lire le schéma.",
+    "Le calibre est le courant nominal de la protection : le courant qu’elle laisse passer en permanence. Au-delà, elle coupe d’autant plus vite que le dépassement est fort ; sa courbe (B, C ou D) fixe le seuil de coupure immédiate en cas de court-circuit. C’est ce calibre qui protège le câble contre l’échauffement : sans lui, Ampliplan ne peut pas vérifier que le câble est bien protégé, et l’organisme agréé ne peut pas lire le schéma.",
     "Le schéma unifilaire doit représenter les protections avec leurs caractéristiques (RGIE, 3.1.2.2 a)."
   ],
   "solutions": [

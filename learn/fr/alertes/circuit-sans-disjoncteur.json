@@ -5,7 +5,8 @@
   "plain": "Aucun disjoncteur ni fusible ne protège ce circuit. Il y a peut-être un interrupteur différentiel, mais celui-ci ne coupe pas en cas de surcharge ou de court-circuit.",
   "why": [
     "Un câble qui transporte trop de courant chauffe, fond son isolant et peut mettre le feu. Seul un disjoncteur ou un fusible coupe dans ce cas.",
-    "Chaque circuit doit avoir à son origine une protection contre les courts-circuits et contre les surcharges (RGIE, 4.4.4.1 et 4.4.3.2)."
+    "Chaque circuit doit avoir à son origine une protection contre les courts-circuits et contre les surcharges (RGIE, 4.4.4.1 et 4.4.3.2).",
+    "Exception : la protection contre les courts-circuits peut être placée plus haut, par exemple au départ d’un sous-tableau, à condition de vérifier qu’elle protège encore ce circuit (RGIE, 4.4.2.2 a). Quand une protection en amont est dessinée, Ampliplan la compare à la section du câble."
   ],
   "solutions": [
     {

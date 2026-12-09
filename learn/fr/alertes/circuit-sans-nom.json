@@ -2,9 +2,10 @@
   "ruleId": "R-CIRCUIT-NAME",
   "title": "Circuit sans nom",
   "description": "Alerte « circuit sans nom » : pourquoi nommer chaque circuit du tableau électrique et comment le faire dans Ampliplan en quelques secondes.",
-  "plain": "Ce circuit n’a pas de nom. Ce n’est pas une obligation du RGIE, mais un schéma où chaque circuit est nommé est bien plus facile à lire.",
+  "plain": "Ce circuit n’a pas de nom en clair. Le RGIE n’exige pas un nom comme « Prises cuisine », mais un schéma où chaque circuit est nommé est bien plus facile à lire.",
   "why": [
-    "Le jour d’une panne ou de travaux, il faut savoir quel disjoncteur couper. Un nom clair (« Prises cuisine », « Éclairage étage ») évite de chercher et de couper le mauvais circuit. Il est aussi repris sur les étiquettes du tableau."
+    "Le jour d’une panne ou de travaux, il faut savoir quel disjoncteur couper. Un nom clair (« Prises cuisine », « Éclairage étage ») évite de chercher et de couper le mauvais circuit. Il est aussi repris sur les étiquettes du tableau.",
+    "Le RGIE exige en revanche que les protections et les commandes de chaque circuit soient repérées de façon claire et durable, et que chaque circuit reste identifiable lors des contrôles et des travaux (RGIE, 3.1.3.1). Sur le schéma unifilaire, chaque circuit a sa lettre ; Ampliplan la donne d’office, avec ou sans nom."
   ],
   "solutions": [
     {
