@@ -1081,14 +1081,20 @@ main {
   }
   .side {
     width: auto;
-    /* À la taille de son contenu (panneaux repliés : seulement leurs titres), 45 % de la hauteur au plus */
+    /* À la taille de son contenu (panneaux repliés : seulement leurs titres), 60 % de la hauteur au plus : une seule
+       partie y est dépliée (SidePanels), le dessin garde au moins 40 % */
     height: auto;
-    max-height: 45%;
+    max-height: 60%;
     border-right: none;
     border-bottom: 1px solid var(--border);
   }
   .content {
-    min-height: 55%;
+    min-height: 40%;
+  }
+  /* Une seule partie dépliée : elle prend toute la hauteur restante (palette comprise, plafonnée à 45 % sinon) */
+  .side .side-palette:not(.folded) {
+    flex: 1 1 auto;
+    max-height: none;
   }
   .form .field {
     grid-template-columns: 1fr;

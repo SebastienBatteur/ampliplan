@@ -19,7 +19,15 @@ interface Layout {
   hidden?: boolean;
   /** Téléphone, colonne masquée : panneau des propriétés sous le dessin déplié (sinon une seule ligne). */
   sheetOpen?: boolean;
+  /**
+   * Téléphone, colonne affichée : la seule partie dépliée (une à la fois, qui reçoit toute la hauteur de la colonne ;
+   * à trois, chacune n'avait que quelques lignes, essai sur iPhone du 2026-12-09). Absent : « Propriétés ».
+   */
+  narrowOpen?: Part | 'none';
 }
+
+type Part = 'tree' | 'props' | 'palette';
+const KEYS = { tree: 'treeOpen', props: 'propsOpen', palette: 'paletteOpen' } as const;
 
 function load(): Layout {
   // Petit écran (téléphone) : colonne masquée par défaut pour laisser la place au schéma, au plan ou au tableau ; la
@@ -45,6 +53,12 @@ export function SidePanels({ tree, props, palette }: { tree: ReactNode; props: R
   const ref = useRef<HTMLElement>(null);
   const narrow = useNarrow();
   const drag = useRef<'split' | 'width' | null>(null);
+  const selectedId = useStore((s) => s.selectedId);
+
+  // Téléphone : toucher un élément (dans le dessin ou l'arborescence) montre ses propriétés
+  useEffect(() => {
+    if (narrow && selectedId) setL((x) => (x.narrowOpen === undefined || x.narrowOpen === 'props' ? x : { ...x, narrowOpen: 'props' }));
+  }, [narrow, selectedId]);
 
   useEffect(() => {
     try {
@@ -80,11 +94,19 @@ export function SidePanels({ tree, props, palette }: { tree: ReactNode; props: R
     document.body.classList.add('resizing', what === 'split' ? 'resizing-v' : 'resizing-h');
   };
 
-  const both = l.treeOpen && l.propsOpen;
-  const header = (key: 'treeOpen' | 'propsOpen' | 'paletteOpen', label: string) => (
+  // Grand écran : chaque partie se replie seule ; téléphone : une seule partie dépliée à la fois
+  const one = narrow ? (l.narrowOpen ?? 'props') : null;
+  const open = (part: Part) => (one ? one === part : !!l[KEYS[part]]);
+  const toggle = (part: Part) =>
+    setL((x) => {
+      if (!narrow) return { ...x, [KEYS[part]]: !x[KEYS[part]] };
+      return { ...x, narrowOpen: (x.narrowOpen ?? 'props') === part ? 'none' : part };
+    });
+  const both = open('tree') && open('props');
+  const header = (part: Part, label: string) => (
     <h3>
-      <button className="side-toggle" aria-expanded={l[key]} onClick={() => setL((x) => ({ ...x, [key]: !x[key] }))}>
-        <span className="twisty">{l[key] ? <ChevronDown /> : <ChevronRight />}</span> {label}
+      <button className="side-toggle" aria-expanded={open(part)} onClick={() => toggle(part)}>
+        <span className="twisty">{open(part) ? <ChevronDown /> : <ChevronRight />}</span> {label}
       </button>
     </h3>
   );
@@ -108,19 +130,19 @@ export function SidePanels({ tree, props, palette }: { tree: ReactNode; props: R
       <button className="side-hide" title={t('panel.hide')} aria-label={t('panel.hide')} onClick={() => setL((x) => ({ ...x, hidden: true }))}>
         ‹
       </button>
-      <section className={'side-tree' + (l.treeOpen ? '' : ' folded')} style={both ? { flex: `${l.split} 1 0` } : undefined}>
-        {header('treeOpen', t('panel.tree'))}
-        {l.treeOpen && tree}
+      <section className={'side-tree' + (open('tree') ? '' : ' folded')} style={both ? { flex: `${l.split} 1 0` } : undefined}>
+        {header('tree', t('panel.tree'))}
+        {open('tree') && tree}
       </section>
       {both && <div className="side-splitter" role="separator" aria-orientation="horizontal" title={t('panel.resize')} onPointerDown={start('split')} />}
-      <section className={'side-props' + (l.propsOpen ? '' : ' folded')} style={both ? { flex: `${1 - l.split} 1 0` } : undefined}>
-        {header('propsOpen', t('panel.props'))}
-        {l.propsOpen && props}
+      <section className={'side-props' + (open('props') ? '' : ' folded')} style={both ? { flex: `${1 - l.split} 1 0` } : undefined}>
+        {header('props', t('panel.props'))}
+        {open('props') && props}
       </section>
       {palette && (
-        <section className={'side-palette' + (l.paletteOpen ? '' : ' folded')}>
-          {header('paletteOpen', t('panel.palette'))}
-          {l.paletteOpen && palette}
+        <section className={'side-palette' + (open('palette') ? '' : ' folded')}>
+          {header('palette', t('panel.palette'))}
+          {open('palette') && palette}
         </section>
       )}
       <div className="side-resizer" role="separator" aria-orientation="vertical" title={t('panel.resize')} onPointerDown={start('width')} />
