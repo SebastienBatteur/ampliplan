@@ -143,16 +143,58 @@ jobs:
           if-no-files-found: warn
           retention-days: 7
 
-      - name: Paquets (artifacts)
-        uses: actions/upload-artifact@v4
+      # Un artifact par paquet, non compressé (`archive: false`) : chaque installateur se télécharge seul, sous son
+      # propre nom, au lieu d'un zip par système. `archive: false` n'accepte qu'un fichier : une étape par paquet.
+      - name: "Paquet : Windows, installateur MSI"
+        if: matrix.name == 'windows' && hashFiles('src-tauri/target/release/bundle/msi/*.msi') != ''
+        uses: actions/upload-artifact@v7
         with:
-          name: ampliplan-desktop-${{ matrix.name }}
-          path: |
-            src-tauri/target/release/bundle/msi/*.msi
-            src-tauri/target/release/bundle/nsis/*.exe
-            src-tauri/target/release/bundle/dmg/*.dmg
-            src-tauri/target/release/bundle/appimage/*.AppImage
-            src-tauri/target/release/bundle/deb/*.deb
-            src-tauri/target/release/bundle/rpm/*.rpm
+          path: src-tauri/target/release/bundle/msi/*.msi
+          archive: false
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: "Paquet : Windows, installateur NSIS (.exe)"
+        if: matrix.name == 'windows' && hashFiles('src-tauri/target/release/bundle/nsis/*.exe') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: src-tauri/target/release/bundle/nsis/*.exe
+          archive: false
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: "Paquet : macOS, image disque (.dmg)"
+        if: matrix.name == 'macos-arm64' && hashFiles('src-tauri/target/release/bundle/dmg/*.dmg') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: src-tauri/target/release/bundle/dmg/*.dmg
+          archive: false
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: "Paquet : Linux, AppImage"
+        if: matrix.name == 'linux' && hashFiles('src-tauri/target/release/bundle/appimage/*.AppImage') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: src-tauri/target/release/bundle/appimage/*.AppImage
+          archive: false
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: "Paquet : Linux, paquet .deb"
+        if: matrix.name == 'linux' && hashFiles('src-tauri/target/release/bundle/deb/*.deb') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: src-tauri/target/release/bundle/deb/*.deb
+          archive: false
+          if-no-files-found: warn
+          retention-days: 7
+
+      - name: "Paquet : Linux, paquet .rpm"
+        if: matrix.name == 'linux' && hashFiles('src-tauri/target/release/bundle/rpm/*.rpm') != ''
+        uses: actions/upload-artifact@v7
+        with:
+          path: src-tauri/target/release/bundle/rpm/*.rpm
+          archive: false
           if-no-files-found: warn
           retention-days: 7
