@@ -2,6 +2,7 @@ import { AiSettingsDialog } from './ui/AiSettingsDialog';
 import { takeAiTransferFromLocation } from './ai/transfer';
 
 import { ElementsPanel } from './ui/ElementsPanel';
+import { ResultNotice } from './ui/ResultNotice';
 import { useAiUnlocked } from './ai/settings';
 import { BoardView } from './ui/BoardView';
 import { PrintDialog } from './print/PrintDialog';
@@ -814,21 +815,7 @@ export function App() {
       <TouchHelp />
       <LegalFooter onAbout={() => setAboutOpen(true)} />
 
-      {toast && (
-        <Notice onClick={() => setToast(null)}>
-          <div>{toast.text}</div>
-          {toast.warnings && toast.warnings.length > 0 && (
-            <details>
-              <summary>{t('import.warnings')} ({toast.warnings.length})</summary>
-              <ul>
-                {toast.warnings.map((w, i) => (
-                  <li key={i}>{w}</li>
-                ))}
-              </ul>
-            </details>
-          )}
-        </Notice>
-      )}
+      {toast && <ResultNotice text={toast.text} warnings={toast.warnings} onClose={() => setToast(null)} />}
     </div>
     </NoticeHost.Provider>
   );

@@ -9,6 +9,8 @@
   quelques lignes et on ne pouvait ni lire les propriétés ni ajouter un élément (essai sur iPhone).
 - Annuler (l'équivalent de Ctrl+Z) reste dans la barre au doigt, sur téléphone et tablette ; Rétablir aussi, sauf sur
   un téléphone étroit où il est dans le menu ⋯.
+- Avis de fin d'ouverture ou d'import : les remarques sont dépliées quand il y en a 3 ou moins, et toucher leur titre
+  ne ferme plus l'avis. L'annonce de la conversion d'un ancien fichier (format 1) passait inaperçue.
 
 ### Nom et logo (2026-12-08)
 
