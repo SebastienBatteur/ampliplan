@@ -104,29 +104,43 @@ export function App() {
   /** Projet modifié non enregistré : on demande avant de le quitter (fenêtre de l'appli). */
   const confirmDiscard = async () => !useStore.getState().dirty || (await askConfirm(t('file.unsaved')));
 
-  const open = async (accept: string) => {
-    if (!(await confirmDiscard())) return;
-    try {
-      // Bureau : boîte « Ouvrir » du système, qui donne le chemin (Enregistrer réécrit ce fichier, écart O9)
-      const opened = isDesktop ? await openDesktopProject() : null;
-      const file = isDesktop ? null : await pickFile(accept);
-      if (!opened && !file) return;
-      showOpened(opened ?? (await readProjectFile(file!)));
-    } catch (e) {
-      setToast({ text: errorText(e, t) });
-    }
+  /**
+   * Une ouverture à la fois, de la lecture à l'affichage : la lecture fixe le fichier cible de « Enregistrer »
+   * (src/io/files.ts) ; deux ouvertures mêlées (double-clics rapprochés sur macOS) pourraient laisser le projet B
+   * affiché avec le fichier A pour cible.
+   */
+  const openQueue = useRef<Promise<void>>(Promise.resolve());
+  const exclusive = (task: () => Promise<void>) => {
+    const next = openQueue.current.then(task, task);
+    openQueue.current = next.catch(() => undefined);
+    return next;
   };
 
+  const open = (accept: string) =>
+    exclusive(async () => {
+      if (!(await confirmDiscard())) return;
+      try {
+        // Bureau : boîte « Ouvrir » du système, qui donne le chemin (Enregistrer réécrit ce fichier, écart O9)
+        const opened = isDesktop ? await openDesktopProject() : null;
+        const file = isDesktop ? null : await pickFile(accept);
+        if (!opened && !file) return;
+        showOpened(opened ?? (await readProjectFile(file!)));
+      } catch (e) {
+        setToast({ text: errorText(e, t) });
+      }
+    });
+
   /** Bureau : projet double-cliqué dans le système (src-tauri/src/launch_file.rs). */
-  const openLaunched = async () => {
-    try {
-      const picked = await desktopLaunchFile();
-      if (!picked || !(await confirmDiscard())) return;
-      showOpened(await openDesktopPicked(picked));
-    } catch (e) {
-      setToast({ text: errorText(e, t) });
-    }
-  };
+  const openLaunched = () =>
+    exclusive(async () => {
+      try {
+        const picked = await desktopLaunchFile();
+        if (!picked || !(await confirmDiscard())) return;
+        showOpened(await openDesktopPicked(picked));
+      } catch (e) {
+        setToast({ text: errorText(e, t) });
+      }
+    });
 
   const showOpened = (r: OpenResult) => {
     s.loadProject(r.project, r.fileName);

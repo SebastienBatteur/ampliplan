@@ -44,6 +44,16 @@
     "active": true,
     "targets": "all",
     "category": "Productivity",
+    "linux": {
+      "deb": {
+        "files": { "/usr/share/mime/packages/ampliplan.xml": "linux/ampliplan-mime.xml" },
+        "postInstallScript": "linux/post-install.sh"
+      },
+      "rpm": {
+        "files": { "/usr/share/mime/packages/ampliplan.xml": "linux/ampliplan-mime.xml" },
+        "postInstallScript": "linux/post-install.sh"
+      }
+    },
     "fileAssociations": [
       {
         "ext": ["ampliplan"],

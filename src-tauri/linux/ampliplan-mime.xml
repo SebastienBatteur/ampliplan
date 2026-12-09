@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Types de fichiers d'Ampliplan (shared-mime-info), installés par les paquets .deb et .rpm
+     dans /usr/share/mime/packages/ ; mêmes noms que bundle.fileAssociations (tauri.conf.json). -->
+<mime-info xmlns="http://www.freedesktop.org/standards/shared-mime-info">
+  <mime-type type="application/x-ampliplan">
+    <comment>Ampliplan project</comment>
+    <comment xml:lang="fr">Projet Ampliplan</comment>
+    <comment xml:lang="nl">Ampliplan-project</comment>
+    <comment xml:lang="de">Ampliplan-Projekt</comment>
+    <glob pattern="*.ampliplan"/>
+  </mime-type>
+  <mime-type type="application/x-voltaplan">
+    <comment>Voltaplan project (former name of Ampliplan)</comment>
+    <comment xml:lang="fr">Projet Voltaplan (ancien nom d'Ampliplan)</comment>
+    <comment xml:lang="nl">Voltaplan-project (vroegere naam van Ampliplan)</comment>
+    <comment xml:lang="de">Voltaplan-Projekt (früherer Name von Ampliplan)</comment>
+    <glob pattern="*.voltaplan"/>
+  </mime-type>
+</mime-info>

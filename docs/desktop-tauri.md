@@ -546,7 +546,11 @@ protections complémentaires.
 
 - **Installation** : `bundle.fileAssociations` (src-tauri/tauri.conf.json) associe `.ampliplan` et `.voltaplan` (ancien
   nom) à l'application. Windows (MSI et NSIS), macOS (Info.plist) et Linux (.deb, .rpm : fichier `.desktop`) les
-  déclarent au système ; l'AppImage, qui ne s'installe pas, n'en déclare pas.
+  déclarent au système ; l'AppImage, qui ne s'installe pas, n'en déclare pas. Linux : les paquets installent aussi
+  les types de fichiers (src-tauri/linux/ampliplan-mime.xml, dans /usr/share/mime/packages) et mettent à jour les
+  bases MIME et des applications après installation (src-tauri/linux/post-install.sh).
+- **Une ouverture à la fois** (App.tsx, `exclusive`) : boîte « Ouvrir » et double-clics passent dans une même file,
+  pour que le projet affiché et le fichier cible de « Enregistrer » viennent toujours de la même ouverture.
 - **Lancement** : Windows et Linux passent le chemin en argument, lu au démarrage ; macOS l'envoie par
   `RunEvent::Opened`, au lancement ou application déjà ouverte (évènement `launch-file` vers la page).
   Module : src-tauri/src/launch_file.rs ; page : `desktopLaunchFile` (src/io/desktopSave.ts), `openLaunched`
