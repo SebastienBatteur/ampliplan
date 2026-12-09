@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-RCD-MAIN",
+  "title": "Stroombaan zonder differentieel van ten hoogste 300 mA",
+  "description": "Melding “geen differentieel 300 mA”: waarom elke stroombaan achter een differentieel moet staan, en hoe u er een toevoegt of dat bevestigt.",
+  "plain": "Deze stroombaan is door geen enkel differentieel van 300 mA of minder beveiligd. Elke stroombaan van een woning moet dat zijn, meestal door het algemene differentieel aan het begin van de installatie.",
+  "why": [
+    "Het differentieel schakelt de stroom uit zodra een deel ervan naar de aarde weglekt, bijvoorbeeld via een persoon of een beschadigde isolatie. Het beschermt tegen elektrocutie en beperkt het brandrisico.",
+    "Het AREI legt minstens één differentieel van ten hoogste 300 mA op aan het begin van de installatie (AREI, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Een algemeen differentieel toevoegen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Aan het begin van de installatie een differentieelschakelaar van 300 mA plaatsen, minstens type A en van minstens 40 A. Hij mag aan het begin van het hoofdbord geplaatst worden als de kabel die dat bord voedt van klasse II is.",
+        "Hem in het eendraadsschema tekenen, boven alle stroombanen."
+      ]
+    },
+    {
+      "title": "Deze stroombaan achter een bestaand differentieel plaatsen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Heeft het verdeelbord al differentiëlen maar is deze stroombaan stroomopwaarts aangesloten, verplaats haar dan achter een ervan en verbeter daarna het schema."
+      ]
+    },
+    {
+      "title": "Bestaande installatie: nakijken en bevestigen",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Zoek in het verdeelbord een breed toestel met een knop “T” en het opschrift 300 mA (0,3 A).",
+        "Klik in het paneel AREI-controle op « Aanwezig bevestigen » of « Afwezig bevestigen »; is het aanwezig, teken het dan."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

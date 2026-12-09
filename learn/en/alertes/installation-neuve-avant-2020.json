@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-INSTALL-DATE",
+  "title": "New installation dated before 2020",
+  "description": "“New installation built before 1/6/2020” alert: why the date raises a question, and how to correct it or have it confirmed.",
+  "plain": "The project is marked “New installation”, but its installation date is earlier than 1/6/2020, the date the current RGIE (Book 1) came into force. Check the date: it decides which rules apply.",
+  "why": [
+    "The date decides which rules apply. If the date is wrong, the check may be too strict or too lenient."
+  ],
+  "solutions": [
+    {
+      "title": "Correct the date or the type",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the <strong>Project</strong> tab: check the “Installation date” and the “Installation type” (new or existing)."
+      ]
+    },
+    {
+      "title": "Ask the approved body",
+      "who": "You, with the approved body",
+      "steps": [
+        "If the date is right (works started before 1/6/2020, never inspected), the RGIE does not treat it as an existing installation: the derogations for “old RGIE” installations do not apply (RGIE, 8.2.2). Ask the approved body which rules it will apply."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

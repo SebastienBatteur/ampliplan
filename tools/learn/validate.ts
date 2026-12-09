@@ -11,7 +11,8 @@ import { runInNewContext } from 'node:vm';
 import { stripTags, type Alert, type Article } from './build';
 import { ALERT_PAGES } from '../../src/rules/alertPages';
 import { requirementOfRule } from '../../src/regulations';
-import type { Exercise, ExerciseModule } from './types';
+import type { Exercise, ExerciseModule, LexEntry } from './types';
+import { STR, type Lang } from './i18n';
 
 interface Plan {
   articles: { slug: string; rubrique: string; order: number; title: string; exercise?: string }[];
@@ -140,4 +141,60 @@ export function checkAlert(a: Alert, plan: Plan): string[] {
   for (const m of all.matchAll(/RGIE,?\s+(?:art(?:icle)?\.?\s*)?(\d+(?:\.\d+)+(?:\s?[a-z]\b)?)/g))
     if (!allowed.some((r) => r === m[1].trim() || r.startsWith(m[1].trim() + ' ') || r.startsWith(m[1].trim() + ','))) e.push(`référence RGIE non vérifiée : ${m[1]}`);
   return e.map((x) => `alerte ${a.slug} : ${x}`);
+}
+
+/** Squelette d'un texte HTML : ses balises dans l'ordre, attributs compris (une traduction ne change que le texte). */
+const tagsOf = (s: string) => [...s.matchAll(/<[^>]+>/g)].map((m) => m[0]);
+/** Articles cités dans les références réglementaires « (RGIE, 4.2.4.3 b ; 6.5.8.1) », quel que soit le nom du règlement. */
+const refsOf = (s: string) => [...s.matchAll(/\((?:RGIE|AREI|A\.O\.E\.A\.),?\s+([^)]*)\)/g)].flatMap((m) => [...m[1].matchAll(/\d+(?:\.\d+)+/g)].map((x) => x[0])).sort();
+
+/**
+ * Fiche traduite (learn/<langue>/alertes/<slug>.json) comparée à la fiche française : même règle, mêmes articles liés,
+ * même nombre de raisons, de solutions et d'étapes, mêmes balises (liens compris), mêmes articles du RGIE cités, nom
+ * du règlement de la langue, titre et description aux bonnes longueurs. Une fiche française modifiée après la
+ * traduction (date « updated » plus récente) est signalée.
+ */
+export function checkAlertTranslation(fr: Alert, tr: Alert, lang: Lang): string[] {
+  const e: string[] = [];
+  if (tr.ruleId !== fr.ruleId) e.push(`ruleId ${tr.ruleId} au lieu de ${fr.ruleId}`);
+  if (JSON.stringify(tr.related ?? []) !== JSON.stringify(fr.related ?? [])) e.push('« related » différent du français');
+  if (tr.updated < fr.updated) e.push(`fiche française modifiée le ${fr.updated}, après la traduction (${tr.updated}) : à mettre à jour`);
+  const tab = `${tr.title} — Ampliplan`;
+  if (tab.length > 70 || tr.title.length < 10) e.push(`titre d’onglet de ${tab.length} caractères (≤ 70)`);
+  if (tr.description.length < 70 || tr.description.length > 160) e.push(`description de ${tr.description.length} caractères (70 à 160)`);
+  if (tr.why?.length !== fr.why.length) e.push('« why » : nombre de paragraphes différent');
+  if (tr.solutions?.length !== fr.solutions.length) e.push('nombre de solutions différent');
+  else tr.solutions.forEach((s, i) => {
+    if (!s.title || !s.who) e.push(`solution ${i + 1} sans titre ou sans « who »`);
+    if (s.steps?.length !== fr.solutions[i].steps.length) e.push(`solution ${i + 1} : nombre d’étapes différent`);
+  });
+  const text = (a: Alert) => [a.plain, ...(a.why ?? []), ...(a.solutions ?? []).flatMap((s) => [s.title, s.who, ...(s.steps ?? [])])];
+  const fT = text(fr);
+  const tT = text(tr);
+  if (fT.length === tT.length)
+    fT.forEach((f, i) => {
+      if (tagsOf(f).join('') !== tagsOf(tT[i] ?? '').join('')) e.push(`balises différentes du français : ${stripTags(tT[i] ?? '').slice(0, 60)}…`);
+    });
+  const all = tT.join('\n');
+  if (JSON.stringify(refsOf(all)) !== JSON.stringify(refsOf(fT.join('\n')))) e.push(`références réglementaires différentes du français : ${refsOf(all).join(', ')} au lieu de ${refsOf(fT.join('\n')).join(', ')}`);
+  const reg = STR[lang].reg;
+  for (const other of ['RGIE', 'AREI', 'A.O.E.A.'].filter((r) => r !== reg)) if (all.includes(`(${other},`)) e.push(`règlement nommé « ${other} » au lieu de « ${reg} »`);
+  return e.map((x) => `alerte ${lang}/${tr.slug} : ${x}`);
+}
+
+/** Lexique traduit : mêmes mots, dans le même ordre, mêmes articles liés, mêmes balises que le français. */
+export function checkLexiqueTranslation(fr: LexEntry[], tr: LexEntry[], lang: Lang): string[] {
+  const e: string[] = [];
+  if (tr.length !== fr.length) e.push(`${tr.length} mots au lieu de ${fr.length}`);
+  fr.forEach((f, i) => {
+    const t = tr[i];
+    if (!t) return;
+    if (t.id !== f.id) e.push(`mot ${i + 1} : « ${t.id} » au lieu de « ${f.id} »`);
+    else {
+      if (JSON.stringify(t.see ?? []) !== JSON.stringify(f.see ?? [])) e.push(`${f.id} : « see » différent du français`);
+      if (!t.term || !t.def) e.push(`${f.id} : terme ou définition vide`);
+      if (tagsOf(t.def).join('') !== tagsOf(f.def).join('')) e.push(`${f.id} : balises différentes du français`);
+    }
+  });
+  return e.map((x) => `lexique ${lang} : ${x}`);
 }

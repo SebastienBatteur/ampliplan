@@ -1,0 +1,43 @@
+{
+  "ruleId": "R-TNC",
+  "title": "TN-C system forbidden",
+  "description": "“TN-C system” alert: why TN-C is forbidden in a home and on the circuit of a charging station, and how to switch to TN-C-S or TN-S.",
+  "plain": "In a TN-C system, a single conductor (the PEN) serves as both neutral and protective conductor. The RGIE forbids it in domestic installations and for the dedicated circuit of a charging station.",
+  "why": [
+    "If the PEN breaks or works loose, the current no longer returns through the neutral: the exposed conductive parts of appliances (metal casings) can become live, without any RCD reacting, because there is no separate protective conductor.",
+    "The RGIE therefore forbids TN-C in domestic installations, in the common parts of a block of flats and for the dedicated circuit of a charging station (RGIE, 4.2.3.4 b.3). The PEN must be split into a neutral and a protective conductor: this is the TN-C-S system (split at one point) or TN-S (separate from the network onwards).",
+    "For an existing installation where the work started before 1/4/2026, two-phase circuits whose PEN is smaller than 10 mm² in copper (16 mm² in aluminium) may stay in service (RGIE, 4.2.3.4 e; RGIE, 6.5.8.2, 5.1). Ampliplan flags this as “to check”: the derogation must be declared to the approved body, and any new circuit follows the rule.",
+    "Ampliplan only knows the variant entered for the whole project. When it is not entered, it asks for it. In TN-C-S, if there is a charging station, it also asks you to check that the PEN is split upstream of its circuit."
+  ],
+  "solutions": [
+    {
+      "title": "Check and enter the variant",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Ask the grid operator or your electrician how the network is connected: is the PEN split into neutral and protective conductor, and where?",
+        "Open the <strong>Project</strong> tab, choose the “TN” system, then the “TN system variant”: TN-S, TN-C-S or TN-C."
+      ]
+    },
+    {
+      "title": "Switch to TN-C-S or TN-S",
+      "who": "An electrician, with the grid operator",
+      "steps": [
+        "The electrician splits the PEN into a neutral conductor and a protective conductor at the origin of the installation, then connects the protective conductor to the earth bar.",
+        "From that point on, neutral and protective conductor must never be connected to each other again.",
+        "An approved body then inspects the installation."
+      ]
+    },
+    {
+      "title": "Charging station in TN-C-S",
+      "who": "An electrician",
+      "steps": [
+        "Check that the PEN split is upstream of the board that supplies the charging station, and that its dedicated circuit does have a separate protective conductor."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}

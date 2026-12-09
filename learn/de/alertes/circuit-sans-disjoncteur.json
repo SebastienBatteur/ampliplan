@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-CABLE-NO-OVERCURRENT",
+  "title": "Stromkreis ohne Leitungsschutzschalter oder Sicherung",
+  "description": "Meldung „Stromkreis ohne Überstromschutz“: warum eine Differenzstrom-Schutzeinrichtung allein nicht genügt und wie Sie den Stromkreis schützen.",
+  "plain": "Kein Leitungsschutzschalter und keine Sicherung schützt diesen Stromkreis. Vielleicht gibt es einen Differenzstromschutzschalter, doch dieser schaltet bei Überlast oder Kurzschluss nicht ab.",
+  "why": [
+    "Ein Kabel, das zu viel Strom führt, erwärmt sich, schmilzt seine Isolierung und kann einen Brand verursachen. Nur ein Leitungsschutzschalter oder eine Sicherung schaltet in diesem Fall ab.",
+    "Jeder Stromkreis muss an seinem Anfang einen Schutz gegen Kurzschluss und gegen Überlast haben (A.O.E.A., 4.4.4.1 und 4.4.3.2).",
+    "Ausnahme: Der Kurzschlussschutz darf weiter vorn angeordnet sein, zum Beispiel am Abgang eines Unterverteilers, sofern geprüft wird, dass er diesen Stromkreis noch schützt (A.O.E.A., 4.4.2.2 a). Wenn ein vorgeschalteter Schutz eingezeichnet ist, vergleicht Ampliplan ihn mit dem Querschnitt des Kabels."
+  ],
+  "solutions": [
+    {
+      "title": "Einen Leitungsschutzschalter hinzufügen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "An den Anfang des Stromkreises einen Leitungsschutzschalter setzen, dessen Nennstrom zum Querschnitt des Kabels passt: höchstens 16 A für 1,5 mm² und 20 A für 2,5 mm² (A.O.E.A., 4.4.1.4, Tabelle 4.11).",
+        "Oder einen FI/LS-Schalter verwenden, der beides übernimmt."
+      ]
+    },
+    {
+      "title": "Das Schema korrigieren",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn ein Leitungsschutzschalter vorhanden, aber nicht eingezeichnet ist, fügen Sie ihn im Einstrich-Schema über dem Stromkreis hinzu.",
+        "Für das erste Kabel nach dem Zählerkasten: Der Schutz des Verteilnetzbetreibers kann bis zum ersten Anschlusspunkt genügen, wenn Art, Zusammensetzung und Querschnitt des Kabels gleich bleiben (A.O.E.A., 5.3.5.5 j)."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

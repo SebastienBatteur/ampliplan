@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-OLD-RGIE",
+  "title": "Project opgesteld volgens het oude AREI",
+  "description": "Melding “project opgesteld volgens het oude AREI”: wat dit verandert voor een installatie van vóór 2020, en hoe u de andere meldingen leest.",
+  "plain": "Dit project beschrijft een installatie uitgevoerd vóór 1/6/2020, de datum van het huidige AREI (Boek 1). Het is louter informatie: de andere meldingen tonen wat niet aan de huidige regels voldoet, rekening houdend met de afwijkingen die voor bestaande installaties voorzien zijn.",
+  "why": [
+    "Een bestaande installatie hoeft niet bij elke nieuwe versie van het AREI opnieuw aangelegd te worden. Bij een controlebezoek (periodiek, of bij verkoop voor een installatie van vóór 1/10/1981) past het erkend organisme het huidige AREI toe met de afwijkingen die voor bestaande installaties voorzien zijn (AREI, 8.2.1 en 8.2.2). Een belangrijke wijziging of uitbreiding wordt gecontroleerd vóór de ingebruikname, voor het toegevoegde of gewijzigde deel (AREI, 6.4.7.3)."
+  ],
+  "solutions": [
+    {
+      "title": "De meldingen lezen als een lijst van werken",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Begin met de meldingen “Hoog gevaar” (aarding, differentiëlen, isolatie): die zijn het belangrijkst voor de veiligheid.",
+        "Behandel daarna de andere volgens de geplande werken."
+      ]
+    },
+    {
+      "title": "Het in orde brengen voorbereiden",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Vraag een elektricien om een offerte op basis van deze lijst, en laat de installatie daarna controleren door een erkend organisme."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree",
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

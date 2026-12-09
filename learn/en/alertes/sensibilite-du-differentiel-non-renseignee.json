@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-RCD-SENS-MISSING",
+  "title": "RCD sensitivity not given",
+  "description": "“RCD sensitivity not given” alert: where to read 30 mA or 300 mA on the device, why it matters and how to enter it.",
+  "plain": "It is not known whether this RCD is 30 mA, 300 mA or something else. Without this value, Ampliplan cannot check that the right circuits are protected.",
+  "why": [
+    "The sensitivity is the leakage current that makes the RCD trip. The RGIE requires 300 mA or less at the origin of the installation, and 30 mA or less for bathrooms, laundry and, for an installation started on or after 1/6/2023 or a circuit added since, sockets and lighting (RGIE, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Read the sensitivity and enter it",
+      "who": "You, looking at the devices in the board",
+      "steps": [
+        "On the front of the RCD, look for “IΔn” followed by a value: 30 mA (0.03 A), 100 mA or 300 mA (0.3 A).",
+        "In Ampliplan, select the RCD and enter the “Residual current” in its properties."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

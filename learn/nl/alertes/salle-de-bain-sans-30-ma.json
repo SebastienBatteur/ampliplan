@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-WETROOM-NAME",
+  "title": "Waarschijnlijk badkamer zonder differentieel 30 mA",
+  "description": "Melding “de naam doet denken aan een badkamer”: waarom Ampliplan de vraag van de 30 mA stelt, en hoe u bevestigt of verbetert.",
+  "plain": "De naam van de stroombaan of de ruimte doet denken aan een badkamer of een douche, maar de stroombaan zit niet achter een differentieel van 30 mA. Ampliplan vraagt u dit te bevestigen.",
+  "why": [
+    "De stroombanen van een ruimte met bad of douche moeten beveiligd zijn door een differentieel van 30 mA (AREI, 4.2.4.3 b). Ampliplan gaat niet alleen op de naam af: het is aan u om het te bevestigen."
+  ],
+  "solutions": [
+    {
+      "title": "Bevestigen: het is een badkamer",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Zet in de eigenschappen van de stroombaan of het punt “Ruimte met bad of douche” op “Ja”.",
+        "Volg daarna de melding <a href=\"alerte-differentiel-30-ma-exige.html\">differentieel 30 mA vereist</a> om de stroombaan achter een 30 mA te plaatsen."
+      ]
+    },
+    {
+      "title": "Het is geen badkamer",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Zet “Ruimte met bad of douche” op “Nee” (bijvoorbeeld voor een apart toilet zonder douche): de melding verdwijnt."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,26 @@
+{
+  "ruleId": "R-CABLE-IZ",
+  "title": "Dikke kabel: toelaatbare stroom te controleren",
+  "description": "Melding “toelaatbare stroom te controleren”: waarom Ampliplan voor grote doorsneden niet kan besluiten, en hoe u de kabel controleert.",
+  "plain": "De doorsnede van deze kabel valt buiten de vereenvoudigde tabel van het AREI (boven 35 mm²). Ampliplan kan niet zelf zeggen of het kaliber van de beveiliging geschikt is: dat moet gecontroleerd worden met de gegevens van de kabel.",
+  "why": [
+    "De stroom die een kabel verdraagt zonder te veel op te warmen, hangt af van zijn doorsnede, maar ook van de manier waarop hij geplaatst is (ingewerkt, in buis, ingegraven), van het aantal kabels naast elkaar en van de temperatuur. Het kaliber van de beveiliging moet kleiner zijn dan die toelaatbare stroom (AREI, 4.4.3.2). Voor een woning geeft tabel 4.11 een maximaal kaliber tot 35 mm²; daarboven moet de toelaatbare stroom berekend worden."
+  ],
+  "solutions": [
+    {
+      "title": "Controleren met de documentatie van de kabel",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Het kabeltype, de doorsnede, de plaatsingswijze en het aantal gegroepeerde kabels opnemen.",
+        "De toelaatbare stroom aflezen in de technische fiche van de fabrikant, met toepassing van de groeperings- en temperatuurfactoren.",
+        "Nagaan of het kaliber van de beveiliging kleiner is dan die toelaatbare stroom, en of haar conventionele werkingsstroom niet hoger is dan 1,45 keer die stroom (vooral te controleren bij smeltzekeringen). Zo niet, het kaliber verkleinen of de doorsnede vergroten."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables",
+    "disjoncteur"
+  ],
+  "updated": "2026-12-09"
+}

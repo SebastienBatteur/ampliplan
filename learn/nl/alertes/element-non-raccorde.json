@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-DOC-LOOSE",
+  "title": "Element niet aangesloten op een stroombaan",
+  "description": "Melding “element niet aangesloten op een stroombaan”: waarom een element van het plan met zijn stroombaan verbonden moet zijn, en hoe u het aansluit.",
+  "plain": "Dit element (contactdoos, lichtpunt, schakelaar…) is getekend, maar aan geen enkele stroombaan gekoppeld. Het verschijnt dus niet op het eendraadsschema, heeft geen nummer en wordt niet gecontroleerd.",
+  "why": [
+    "Elk lichtpunt, elke contactdoos en elke bediening moet op het eendraadsschema staan, genummerd in zijn stroombaan (AREI, 3.1.2.1). Een “zwevend” element is vaak een vergeten verbinding in de tekening."
+  ],
+  "solutions": [
+    {
+      "title": "Het aansluiten op zijn stroombaan",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Rechtsklik op het element, dan « Aansluiten op stroombaan… », en kies de stroombaan.",
+        "Of selecteer het en vul het veld « Stroombaan » in zijn eigenschappen in."
+      ]
+    },
+    {
+      "title": "Het verwijderen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Bestaat het element niet in werkelijkheid, verwijder het dan van het plan."
+      ]
+    }
+  ],
+  "related": [
+    "plan-de-position",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

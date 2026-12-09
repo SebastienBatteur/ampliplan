@@ -1,0 +1,41 @@
+{
+  "ruleId": "R-CABLE-PROT",
+  "title": "Vermogensschakelaar te zwaar voor de kabel",
+  "description": "Melding “beveiliging te zwaar voor de kabel”: waarom het kaliber de doorsnede van de kabel moet volgen, en hoe u dat verbetert (tabel 4.11).",
+  "plain": "De vermogensschakelaar of de zekering van deze stroombaan laat meer stroom door dan de kabel verdraagt. Bij overbelasting zou de kabel opwarmen voordat de beveiliging uitschakelt.",
+  "why": [
+    "De beveiliging is er voor de kabel: ze moet uitschakelen voordat hij te warm wordt. Een “zware” vermogensschakelaar op een “dunne” kabel betekent brandgevaar in de muren.",
+    "Maximaal kaliber volgens het AREI (tabel 4.11, huishoudelijke installaties): 1,5 mm² → vermogensschakelaar 16 A (zekering 10 A); 2,5 mm² → 20 A (16 A); 4 mm² → 25 A (20 A); 6 mm² → 40 A (32 A); 10 mm² → 63 A (50 A). (AREI, 4.4.1.4)."
+  ],
+  "solutions": [
+    {
+      "title": "Het kaliber van de beveiliging verlagen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "De vermogensschakelaar vervangen door een kaliber dat bij de doorsnede past (bv. 16 A op 1,5 mm², 20 A op 2,5 mm²).",
+        "In Ampliplan: knop “… A kiezen” onder de melding.",
+        "Springt de vermogensschakelaar daarna vaak, dan is de stroombaan te zwaar belast: ze in twee splitsen."
+      ]
+    },
+    {
+      "title": "De doorsnede van de kabel verhogen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Heeft de stroombaan dit kaliber nodig (oven, kookplaat, laadinrichting), de kabel vervangen door een grotere doorsnede."
+      ]
+    },
+    {
+      "title": "Bestaande installatie, onbekende waarden",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Noteer de doorsnede die op de kabel gedrukt staat en het kaliber dat op de beveiliging staat, en vul ze in."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-HISTORIC",
+  "title": "Waarden van een oude opname te bevestigen",
+  "description": "Melding “waarden opgeslagen vóór het bijhouden van hun herkomst”: waarom Ampliplan vraagt ze te bevestigen, en hoe u dat doet.",
+  "plain": "Deze opname is opgeslagen met een oude versie van Ampliplan, die de herkomst van de waarden niet bijhield. Het is niet bekend of ze ingevoerd, van een foto overgenomen of als standaard gelaten zijn.",
+  "why": [
+    "Een standaardwaarde kan doen geloven dat een punt in orde is terwijl niemand het nagekeken heeft. De gevonden non-conformiteiten blijven gemeld; maar het ontbreken van een melding is geen bewijs van conformiteit."
+  ],
+  "solutions": [
+    {
+      "title": "De waarden bevestigen",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Kijk de opgesomde waarden ter plaatse na.",
+        "Bevestig ze (of verbeter ze) in de eigenschappen van elk element: de teller van de melding daalt."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

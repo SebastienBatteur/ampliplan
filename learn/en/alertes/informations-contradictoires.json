@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-CONTRADICTION",
+  "title": "Contradictory information in the sources",
+  "description": "“Contradictory information” alert: why the check of an element is put on hold when two sources do not say the same thing.",
+  "plain": "Two photos, or a photo and the value already entered, give different values for this element. Until this is settled, Ampliplan puts the check result for it on hold.",
+  "why": [
+    "Picking one of the two values at random could hide a fault. It is better to check once on site."
+  ],
+  "solutions": [
+    {
+      "title": "Settle the contradiction",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the Assistant: the open question shows both values and where they come from.",
+        "Choose the right value (after checking on site if needed): the check of the element resumes."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

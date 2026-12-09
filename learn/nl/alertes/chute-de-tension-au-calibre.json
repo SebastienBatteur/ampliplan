@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-VDROP-RATING",
+  "title": "Spanningsval in orde, maar niet bij het kaliber",
+  "description": "Melding “spanningsval bij het kaliber”: waarom de stroombaan in orde is met de ingevoerde vermogens, en wat er verandert als u er bijvoegt.",
+  "plain": "Met de ingevoerde toestellen is de spanningsval in orde. Maar als de stroombaan belast zou worden tot het kaliber van haar vermogensschakelaar, zou ze te groot zijn. Dit is een informatie, geen gebrek.",
+  "why": [
+    "Stroombanen evolueren: een krachtiger toestel of een contactdoos meer kan de grens doen overschrijden. Deze informatie dient om dat bij toekomstige werken niet te vergeten."
+  ],
+  "solutions": [
+    {
+      "title": "De vermogens bijgewerkt houden",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Deze berekening vraagt geen enkele correctie voor de toestellen die nu ingevoerd zijn. Voegt u een toestel toe of vervangt u er een, voer het dan in: Ampliplan rekent opnieuw."
+      ]
+    },
+    {
+      "title": "Marge voorzien",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Bij werken neemt een grotere doorsnede op deze stroombaan de vraag weg."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension"
+  ],
+  "updated": "2026-12-09"
+}

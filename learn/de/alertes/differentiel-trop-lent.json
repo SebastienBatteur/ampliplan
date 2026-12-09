@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-TRIP",
+  "title": "Differenzstrom-Schutzeinrichtung löst zu langsam aus",
+  "description": "Meldung „Auslösezeit“ der Differenzstrom-Schutzeinrichtung: warum sie schnell abschalten muss, welcher Wert erwartet wird und was zu tun ist.",
+  "plain": "Die gemessene Zeit, bis die Differenzstrom-Schutzeinrichtung abschaltet, überschreitet den Referenzwert (300 ms im Allgemeinen, 500 ms bei einer selektiven Schutzeinrichtung „S“).",
+  "why": [
+    "Bei einem elektrischen Schlag zählt jede Millisekunde: Eine langsame Differenzstrom-Schutzeinrichtung lässt den Strom länger durch den Körper fließen.",
+    "Dieser Wert stammt aus den Produktnormen, nicht aus der A.O.E.A.: Es ist eine Warnung, keine festgestellte Nichtkonformität."
+  ],
+  "solutions": [
+    {
+      "title": "Die Messung wiederholen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Prüfen, dass das Prüfgerät auf die richtige Empfindlichkeit und den richtigen Typ (allgemein oder selektiv „S“) eingestellt ist.",
+        "Die Prüfung wiederholen und die Zeit in den Messungen des Projekts notieren."
+      ]
+    },
+    {
+      "title": "Die Differenzstrom-Schutzeinrichtung ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Bestätigt sich die Messung, ist der Mechanismus abgenutzt oder verschmutzt: die Differenzstrom-Schutzeinrichtung durch eine neue ersetzen, mit gleicher Empfindlichkeit, mindestens Typ A. Für die Haupt-Differenzstrom-Schutzeinrichtung mindestens 40 A (A.O.E.A., 5.3.5.3 a)."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

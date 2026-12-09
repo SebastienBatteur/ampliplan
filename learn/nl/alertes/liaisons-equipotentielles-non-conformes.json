@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-BONDING",
+  "title": "Equipotentiale verbindingen niet conform",
+  "description": "Melding “equipotentiale verbindingen”: waarvoor die groen-gele draden naar water en gas dienen, waarom ze vereist zijn en hoe u ze uitvoert.",
+  "plain": "De metalen leidingen die het huis binnenkomen (water, gas, verwarming) en de metalen structuren moeten met groen-gele draden met de aarde verbonden zijn: dat zijn de equipotentiale verbindingen. Ze zijn als afwezig of niet conform genoteerd.",
+  "why": [
+    "Een metalen buis kan een spanning van buitenaf aanvoeren, of er een krijgen bij een fout. Door ze met de aarde te verbinden komt alles op hetzelfde potentiaal: men kan geen schok krijgen door tegelijk een buis en een toestel aan te raken.",
+    "Het AREI eist de hoofdequipotentiaalverbinding in elk gebouw (AREI, 4.2.3.4 a). Ze wordt bij de controle nagekeken. Uitzondering: in een deel van de installatie dat vóór 1/10/1981 uitgevoerd is, mag ze ontbreken (AREI, 8.2.1 punt 13)."
+  ],
+  "solutions": [
+    {
+      "title": "De ontbrekende verbindingen uitvoeren",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "De ingang van elke metalen leiding (water, gas, verwarming) en de metalen elementen van het gebouw opzoeken.",
+        "Ze op de aardingsstrip aansluiten met een groen-gele koperen geleider van minstens 6 mm² (en minstens de helft van de grootste beschermingsgeleider; 25 mm² volstaat altijd), bevestigd met een daarvoor bestemde verbindingsklem (AREI, 5.4.4.1).",
+        "De continuïteit van elke verbinding met een meettoestel nagaan."
+      ]
+    },
+    {
+      "title": "Het resultaat noteren",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Zet in het tabblad <strong>Project</strong>, rubriek « Metingen », « Equipotentiale verbindingen » op conform zodra ze gecontroleerd zijn."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "continuite",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

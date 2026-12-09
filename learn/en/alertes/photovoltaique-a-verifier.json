@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-PV-MANUAL",
+  "title": "Solar panels: points to check",
+  "description": "“Photovoltaic installation” alert: the requirements specific to solar panels to check (marking, labels, earthing of the frames).",
+  "plain": "The project contains photovoltaic panels. Their specific rules (documents, marking of the cables, warning signs, earthing of the frames) are not checked automatically. These rules cover domestic installations of 10 kVA or less.",
+  "why": [
+    "Solar panels produce current as soon as it is daylight: even with the board switched off, part of the installation stays live. Labels and marking protect the people who work on it; the RGIE requires them (RGIE, 7.112.2)."
+  ],
+  "solutions": [
+    {
+      "title": "Check the points of 7.112",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "File available: user manuals (operation and maintenance), safety instructions for working on the installation, references and characteristics of the equipment (RGIE, 9.1.2).",
+        "DC and AC conductors marked.",
+        "Electrical hazard warning signs placed in the right places, with “Do not disconnect under load” and “Electrical installation always live” (or equivalent wording).",
+        "Metal frames of the modules and their supporting structures earthed, unless the manufacturer forbids it. The conductor has at least the cross-section of the protective conductor of the AC supply, and never less than 2.5 mm² with mechanical protection, or 4 mm² without."
+      ]
+    },
+    {
+      "title": "Complete the project",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Draw the panels, the inverter and their cables, indicating AC or DC for each cable."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

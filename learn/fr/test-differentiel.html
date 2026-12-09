@@ -102,14 +102,14 @@
   </tbody>
 </table>
 <p>Un différentiel sélectif est volontairement retardé : placé en tête d’installation, il laisse aux différentiels de 30 mA situés en dessous le temps de couper les premiers. Ainsi, un défaut sur un circuit ne prive pas toute la maison de courant.</p>
-<p>Exemple : un différentiel 30 mA qui déclenche en 25 ms est conforme. Un différentiel 300 mA ordinaire qui met 420 ms est trop lent : Ampliplan affiche « Temps de déclenchement de 420 ms, au-delà de la valeur de référence de 300 ms » et conseille de faire vérifier le différentiel, puis de refaire l’essai.</p>
+<p>Exemple : un différentiel 30 mA qui déclenche en 25 ms est conforme. Un différentiel 300 mA ordinaire qui met 420 ms dépasse la valeur de référence : Ampliplan affiche « Temps de déclenchement de 420 ms, au-delà de la valeur de référence de 300 ms » et conseille de faire vérifier le différentiel, puis de refaire l’essai.</p>
 
 <h2 id="voltaplan">Encoder les essais dans Ampliplan</h2>
 <p>Dans l’onglet Projet de <a href="../app/">Ampliplan</a>, chaque différentiel dessiné dans le schéma a sa ligne d’essai : temps de déclenchement en ms et résultat (conforme ou non conforme).</p>
 <ul>
   <li>Sans essai noté, l’application indique que l’essai et le temps de déclenchement restent à vérifier sur place.</li>
   <li>Un essai noté « non conforme » est signalé comme une non-conformité, avec le conseil de remplacer ou vérifier le différentiel, puis de refaire l’essai.</li>
-  <li>Un temps supérieur au maximum est, lui aussi, signalé.</li>
+  <li>Un temps supérieur à la valeur de référence est signalé comme un avertissement, à faire confirmer : refaire l’essai, puis faire vérifier le différentiel. Ces valeurs viennent des normes des appareils, pas du RGIE.</li>
 </ul>
 <p>Le dossier imprimé reprend chaque différentiel sur la page « Mesures et essais », avec les circuits qu’il protège, le temps mesuré et l’exigence. Ces valeurs préparent le contrôle ; c’est l’organisme agréé qui fait le contrôle officiel, et son rapport certifie que les différentiels sont adaptés à la résistance de terre (RGIE, 6.4.6.4) (voir <a href="controle-organisme-agree.html">Le contrôle par un organisme agréé</a>).</p>
 

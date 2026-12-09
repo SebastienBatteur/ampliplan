@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-OLD-RGIE",
+  "title": "Projekt nach der früheren A.O.E.A. erstellt",
+  "description": "Meldung „Projekt nach der früheren A.O.E.A. erstellt“: was das für eine Anlage von vor 2020 ändert und wie man die anderen Meldungen liest.",
+  "plain": "Dieses Projekt beschreibt eine vor dem 1.6.2020 ausgeführte Anlage, dem Datum der aktuellen A.O.E.A. (Buch 1). Das ist nur eine Information: Die anderen Meldungen zeigen, was die aktuellen Regeln nicht einhält, unter Berücksichtigung der für bestehende Anlagen vorgesehenen Abweichungen.",
+  "why": [
+    "Eine bestehende Anlage muss nicht bei jeder neuen Fassung der A.O.E.A. erneuert werden. Bei einem Kontrollbesuch (regelmäßig oder beim Verkauf für eine Anlage von vor dem 1.10.1981) wendet die zugelassene Stelle die aktuelle A.O.E.A. mit den für bestehende Anlagen vorgesehenen Abweichungen an (A.O.E.A., 8.2.1 und 8.2.2). Eine wichtige Änderung oder Erweiterung wird vor ihrer Inbetriebnahme kontrolliert, für den hinzugefügten oder geänderten Teil (A.O.E.A., 6.4.7.3)."
+  ],
+  "solutions": [
+    {
+      "title": "Die Meldungen als Arbeitsliste lesen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Beginnen Sie mit den Meldungen „Hohe Gefahr“ (Erdung, Differenzstrom-Schutzeinrichtungen, Isolation): Sie sind für die Sicherheit am wichtigsten.",
+        "Behandeln Sie danach die anderen je nach geplanten Arbeiten."
+      ]
+    },
+    {
+      "title": "Eine Anpassung an die Vorschriften vorbereiten",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Fragen Sie anhand dieser Liste bei einem Elektriker einen Kostenvoranschlag an und lassen Sie die Anlage anschließend von einer zugelassenen Stelle kontrollieren."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree",
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

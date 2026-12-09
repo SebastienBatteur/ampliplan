@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CIRCUIT-NAME",
+  "title": "Stromkreis ohne Namen",
+  "description": "Meldung „Stromkreis ohne Namen“: warum Sie jeden Stromkreis des Verteilers benennen sollten und wie das in Ampliplan in wenigen Sekunden geht.",
+  "plain": "Dieser Stromkreis hat keinen Klartextnamen. Die A.O.E.A. verlangt keinen Namen wie „Steckdosen Küche“, aber ein Schema, in dem jeder Stromkreis benannt ist, ist viel leichter zu lesen.",
+  "why": [
+    "Bei einer Störung oder bei Arbeiten muss man wissen, welchen Leitungsschutzschalter man ausschalten muss. Ein klarer Name („Steckdosen Küche“, „Beleuchtung Obergeschoss“) erspart das Suchen und das Ausschalten des falschen Stromkreises. Er wird auch auf die Beschriftung des Verteilers übernommen.",
+    "Die A.O.E.A. verlangt dagegen, dass die Schutz- und Steuereinrichtungen jedes Stromkreises klar und dauerhaft gekennzeichnet sind und dass jeder Stromkreis bei Prüfungen und Arbeiten identifizierbar bleibt (A.O.E.A., 3.1.3.1). Im Einstrich-Schema hat jeder Stromkreis seinen Buchstaben; Ampliplan vergibt ihn automatisch, mit oder ohne Namen."
+  ],
+  "solutions": [
+    {
+      "title": "Den Stromkreis benennen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wählen Sie die Schutzeinrichtung des Stromkreises aus und füllen Sie „Stromkreisname“ aus.",
+        "Verwenden Sie Raum und Nutzung: „Steckdosen Wohnzimmer“, „Waschmaschine“, „Beleuchtung Keller“."
+      ]
+    }
+  ],
+  "related": [
+    "organiser-tableau",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-SOCKET-APPLIANCES",
+  "title": "Meer toestellen dan stopcontacten op een contactdoos",
+  "description": "Melding “meer toestellen dan stopcontacten”: waarom Ampliplan een contactdoos met te veel toestellen meldt, en hoe u de tekening verbetert.",
+  "plain": "In het schema draagt deze contactdoos meer toestellen dan ze stopcontacten heeft (bijvoorbeeld drie toestellen onder een enkelvoudige contactdoos). De tekening komt dus niet overeen met wat er werkelijk aangesloten is.",
+  "why": [
+    "Dit is een controle van Ampliplan, geen regel van het AREI. Het aantal stopcontacten dient voor de materiaallijst, de vermogensbalans en de berekening van de spanningsval. Voor de grens van 8 punten per stroombaan telt een meervoudige contactdoos als één punt, ongeacht het aantal stopcontacten."
+  ],
+  "solutions": [
+    {
+      "title": "Het aantal stopcontacten opgeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Is het een dubbele of driedubbele contactdoos, selecteer ze dan en vul het juiste “Aantal” in."
+      ]
+    },
+    {
+      "title": "Eén contactdoos per toestel",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Zijn het verschillende contactdozen, teken dan één contactdoos per toestel."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

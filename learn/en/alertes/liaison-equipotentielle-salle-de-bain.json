@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-BONDING-SUPP",
+  "title": "Bathroom equipotential bonding",
+  "description": "Bathroom “supplementary equipotential bonding” alert: what it connects, why water makes it mandatory, and how to carry it out.",
+  "plain": "In a bathroom or shower room, all the metal parts that can be touched at the same time (pipes, metal bath, radiator, appliance casings) must be connected to each other and to earth, on the spot. This bonding is missing, incomplete or not yet checked.",
+  "why": [
+    "When wet, the body conducts current much better: a small voltage difference between two metal objects can be enough to cause injury. Local bonding removes this difference.",
+    "The RGIE requires it in any room containing a bath or a shower (RGIE, 7.1.4.4).",
+    "Existing installation: if the bathroom works started before 1/3/2025, incomplete bonding may stay in service (RGIE, 6.5.8.1). In a part from before 1/10/1981, it may be missing if zone 2 is extended to 1 m (RGIE, 8.2.1 point 15)."
+  ],
+  "solutions": [
+    {
+      "title": "Install the bonding",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Connect every accessible metal part (metal supply and waste pipes, metal bath or shower tray, radiator, appliance exposed conductive parts) with a green-yellow conductor: at least 2.5 mm² if mechanically protected, 4 mm² otherwise. Not to be connected: SELV equipment, class II equipment, plastic pipes and a radiator supplied only by plastic pipes.",
+        "Connect this bonding to the protective conductor of the bathroom circuit.",
+        "Measure the continuity between the parts."
+      ]
+    },
+    {
+      "title": "Check on site and record the result",
+      "who": "You, on site (by looking, without opening the board)",
+      "steps": [
+        "Look for green-yellow wires fixed with clamps to the pipes (often under the bath or behind an access panel).",
+        "Record the result in the project measurements: the alert changes from “to check” to compliant or non-compliant."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,49 @@
+{
+  "ruleId": "R-CABLE-MIN",
+  "title": "Kabelquerschnitt unter 1,5 mm²",
+  "description": "Meldung „Querschnitt zu klein“: warum ein Kabel unter 1,5 mm² für einen Stromkreis verboten ist, welche Ausnahmen es gibt und wie man korrigiert.",
+  "plain": "Dieses Kabel ist dünner als 1,5 mm², das Minimum für einen Beleuchtungs- oder Gerätestromkreis. Steckdosen verlangen sogar 2,5 mm².",
+  "why": [
+    "Ein zu dünner Draht erhitzt sich schnell. Man braucht dann eine Schutzeinrichtung mit sehr kleinem Nennstrom, und das kleinste Gerät lässt den Stromkreis auslösen — oder, wenn die Schutzeinrichtung falsch gewählt ist, überhitzt das Kabel.",
+    "Die A.O.E.A. legt die Mindestquerschnitte fest (A.O.E.A., 5.2.1.2). Ausnahmen: 0,5 mm² für einen Steuer-, Kontroll-, Melde- oder Messstromkreis; 0,75 mm² für einen im Verteiler integrierten Stromkreis, der eine einzige Einfachsteckdose versorgt, mit einer an diesen Querschnitt angepassten Schutzeinrichtung."
+  ],
+  "solutions": [
+    {
+      "title": "Das Kabel ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Ein Kabel von mindestens 1,5 mm² ziehen (2,5 mm², wenn Steckdosen daran sind) und die Schutzeinrichtung bei Bedarf anpassen.",
+        "In Ampliplan: Schaltfläche „Kabel mit 1,5 mm²“ unter der Meldung oder Eigenschaft „Querschnitt“."
+      ]
+    },
+    {
+      "title": "Wenn es ein Steuerkabel ist",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Ein Kabel, das nur zum Steuern, Kontrollieren oder Melden dient (Taster eines Stromstoßschalters, Klingel, Sensor), darf 0,5 mm² haben. Geben Sie es im Projekt korrekt an."
+      ]
+    },
+    {
+      "title": "Teil von vor 1981",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Für einen Teil von vor 1981 bleibt ein kleinerer Querschnitt <strong>unter Bedingungen</strong> zulässig: mindestens 1 mm², und ein Kabel mit 1 mm² muss durch einen Leitungsschutzschalter von höchstens 10 A oder eine Sicherung von höchstens 6 A geschützt sein. Ein Hinweisschild an der Tür des Verteilers muss außerdem darauf hinweisen.",
+        "Prüfen Sie vor Ort den Querschnitt, den Nennstrom der Schutzeinrichtung und das Vorhandensein des Hinweisschilds.",
+        "Liegt der Querschnitt unter 1 mm² oder ist ein Kabel mit 1 mm² mit mehr als 10 A (Leitungsschutzschalter) oder 6 A (Sicherung) geschützt, gilt die Ausnahme nicht: das Kabel ersetzen oder bei einem Kabel mit 1 mm² den Nennstrom der Schutzeinrichtung verringern."
+      ]
+    },
+    {
+      "title": "Teil, der zwischen dem 1.10.1981 und dem 16.5.1986 ausgeführt wurde",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Ein Kabel EMCB oder EMCVB mit 1 mm² oder CTLB oder VTLB mit 0,75 mm² darf in Betrieb bleiben, wenn der Stromkreis keine Steckdose hat, seine Schutzeinrichtung an den Querschnitt angepasst ist und die Anlage nach der früheren A.O.E.A. kontrolliert wurde (A.O.E.A., 8.2.2 Punkt 5).",
+        "Ampliplan setzt die Meldung dann auf „zu prüfen“: Bestätigen Sie diese Bedingungen vor Ort."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,50 @@
+{
+  "ruleId": "R-BATH-SOCKET",
+  "title": "Socket in a bathroom: zone to check",
+  "description": "“Socket in a room with a bath or shower” alert: zones 0, 1 and 2 explained, where a socket is allowed and how to put things right.",
+  "plain": "There is a socket in a room with a bath or shower. Depending on its distance from the bath or shower (its “zone”), it may be forbidden or subject to conditions. Ampliplan does not know the height: it must be checked on site.",
+  "why": [
+    "Around a bath or a shower, the RGIE defines zones, which differ for each. <strong>Bath</strong>: zone 0 (the inside), zone 1 (above it, up to 2.25 m), zone 2 (a 0.60 m strip around zone 1). <strong>Shower</strong>: zone 1 up to 1.20 m around the fixed water outlet (the taps or the fixed shower head), zone 0 too unless there is a deep shower tray, and no zone 2. The closer to the water, the stricter the rules.",
+    "A socket is forbidden in zone 0; in zone 1, only on safety extra-low voltage (SELV); in zone 2, only on SELV, behind a very high sensitivity RCD (10 mA or less), or with an individual isolating transformer of 100 W or less, such as a shaver socket (RGIE, 7.1.5.2).",
+    "Bathroom where the work started before 1/3/2025: the old zones may apply. Zone 1 is then limited to the space above the bath or shower tray, and a shower also has a 0.60 m zone 2 around it (RGIE, 7.1.1.2 and 6.5.8.1). Ampliplan calculates the current zones: ask an electrician."
+  ],
+  "solutions": [
+    {
+      "title": "Measure its position",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Measure the height of the socket and its horizontal distance.",
+        "Near a <strong>bath</strong>: measure from the outer edge of the bath. More than 0.60 m away (and outside the space above it), the socket is outside the zones: a 30 mA RCD is enough.",
+        "Near a <strong>shower</strong>: measure from the centre of the fixed water outlet. Less than 1.20 m away, the socket is in zone 1 (SELV only); beyond that, and outside the shower tray, it is outside the zones.",
+        "A fixed partition between the socket and the shower can limit the zones: if in doubt, ask an electrician."
+      ]
+    },
+    {
+      "title": "Move the socket",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If it is too close, move it outside the zones, for example to the other side of the washbasin."
+      ]
+    },
+    {
+      "title": "Adapt its supply",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Near a bath, in zone 2: shaver socket with an isolating transformer, or protection by a very high sensitivity RCD (10 mA or less). A shower has no zone 2: the socket must then be moved or supplied at SELV."
+      ]
+    },
+    {
+      "title": "Place the taps on the plan",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Select the shower or the bath on the plan and drag the blue dot onto the taps: the zones are recalculated and the alert is updated."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "prise-de-courant",
+    "liaisons-equipotentielles"
+  ],
+  "updated": "2026-12-09"
+}

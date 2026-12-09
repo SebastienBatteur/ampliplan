@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-BATH-IP",
+  "title": "Niet-spatwaterdicht materieel in de badkamer",
+  "description": "Melding “materieel niet als spatwaterdicht aangeduid” in de badkamer: wat IPX4 betekent, waar het vereist is en hoe u het controleert.",
+  "plain": "Een verlichtingstoestel, een schakelaar of een toestel bevindt zich in een ruimte met bad of douche, en niets geeft aan dat het beschermd is tegen opspattend water (minstens IPX4). Afhankelijk van de plaats kan dat vereist zijn.",
+  "why": [
+    "Spatten en damp kunnen de delen onder spanning van een niet-spatwaterdicht toestel bereiken. In volumes 1 en 2 moet het materieel minstens IPX4 zijn; in volume 0 is alleen vast materieel op zeer lage veiligheidsspanning toegelaten (AREI, 7.1.5.2). In volume 1 volstaat de dichtheid niet: een schakelaar moet er op ZLVS werken, en een toestel op 230 V moet vast zijn, vast aangesloten en voor dat volume bedoeld.",
+    "Buiten de volumes, maar in de ruimte, moet het materieel nog beschermd zijn tegen waterdruppels (minstens IPX1). Een lichtpunt aan het plafond op meer dan 2,25 m boven de bodem van het bad of de vloer van de douche, en hoger dan de vaste watertoevoer, ligt buiten de volumes."
+  ],
+  "solutions": [
+    {
+      "title": "De IP-code aflezen",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Zoek op het toestel of de verpakking de code “IP”: het tweede cijfer moet 4 of meer zijn (IP44, IP65…).",
+        "Is dat zo, vink dan « Spatwaterdicht (IP44+) » aan in de eigenschappen. Controleer voor een schakelaar bij de douche of het bad ook dat hij buiten volume 1 ligt."
+      ]
+    },
+    {
+      "title": "Vervangen of verplaatsen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Het toestel vervangen door een model van minstens IPX4, of het buiten de volumes verplaatsen."
+      ]
+    },
+    {
+      "title": "De ruimte nader bepalen in Ampliplan",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Geef de gemeten plafondhoogte op in de eigenschappen van de ruimte, en plaats de kranen van de douche (blauw punt) op het plan."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "liaisons-equipotentielles"
+  ],
+  "updated": "2026-12-09"
+}

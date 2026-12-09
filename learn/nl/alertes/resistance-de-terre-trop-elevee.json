@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EARTH-VALUE",
+  "title": "Aardingsweerstand te hoog (100 Ω of meer)",
+  "description": "Melding “Aardingsweerstand te hoog”: wat een aarding van 100 Ω of meer betekent, waarom dat gevaarlijk is en hoe u ze verbetert.",
+  "plain": "De gemeten aardverbinding “geleidt” de stroom slecht naar de grond: haar weerstand bereikt of overschrijdt 100 Ω, de grens van het AREI voor een woning. De aarding bestaat, maar ze is niet goed genoeg.",
+  "why": [
+    "Hoe hoger de aardingsweerstand, hoe hoger de spanning op een defect omhulsel, en hoe minder duidelijk de lekstroom. Een aarding met te veel “weerstand” beschermt personen slecht.",
+    "Het AREI eist een spreidingsweerstand van minder dan 100 Ω voor een huishoudelijke installatie (AREI, 4.2.3.2). Bij de controle is dit een non-conformiteit."
+  ],
+  "solutions": [
+    {
+      "title": "De aardverbinding verbeteren",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Bijkomende aardelektroden toevoegen, verbonden met de bestaande aardverbinding. Aardingspennen of -staven van minstens 1,50 m in de grond drijven, waarvan minstens 1,50 m onder 0,60 m diepte; of een blanke koperen geleider van minstens 35 mm² ingraven, over minstens 15 m, op minstens 0,80 m diepte.",
+        "In een droge of rotsachtige bodem geven de geleider ingegraven in een sleuf of langere pennen vaak een beter resultaat.",
+        "De verbindingen nakijken: een geoxideerde verbinding aan de pen of aan de aardingsonderbreker volstaat om de waarde te vervalsen.",
+        "De meting opnieuw uitvoeren en ze noteren in het tabblad <strong>Project</strong>, rubriek “Metingen”."
+      ]
+    },
+    {
+      "title": "De meting nakijken",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Een invoerfout (komma, eenheid) is snel gemaakt: vergelijk de ingevoerde waarde met het meetverslag.",
+        "Is de meting bij zeer droog weer uitgevoerd, dan kan ze opnieuw gebeuren: de waarde hangt af van de vochtigheid van de bodem."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

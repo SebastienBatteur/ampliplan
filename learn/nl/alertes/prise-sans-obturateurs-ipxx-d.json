@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-SOCKET-IPXXD",
+  "title": "Contactdoos zonder IPXX-D-kinderbescherming (sinds 2025)",
+  "description": "Melding “contactdoos zonder IPXX-D-bescherming”: de regel voor kinderbescherming die sinds 1/3/2025 geldt, wat ze verandert en hoe u eraan voldoet.",
+  "plain": "Sinds 1/3/2025 moeten contactdozen van ten hoogste 16 A en 250 V de beschermingsgraad IPXX-D hebben (in de praktijk: kinderbescherming met afsluitklepjes): er kan geen draad van 1 mm in. Dit geldt voor werken die sinds die datum begonnen zijn; contactdozen die eerder geplaatst zijn volgens de regels van toen, mogen blijven. Deze contactdoos heeft die bescherming niet, of het is niet bekend.",
+  "why": [
+    "Dit is de bescherming van kinderen: zonder afsluitklepjes raakt een dun voorwerp dat in een gat geschoven wordt rechtstreeks een deel onder spanning.",
+    "Eis van het AREI (AREI, 5.3.5.2 a). Uitzonderingen: contactdoos die uitsluitend bestemd is voor een of meer toestellen voor een specifiek doel, contactdoos in of op een verdeelbord, contactdoos met vergrendeling die de spanning onderbreekt wanneer de stekker uitgetrokken wordt, en enkele bijzondere gevallen (camping, jachthaven, tijdelijke installatie, ruimte van de elektrische dienst).",
+    "Als niet bekend is of de contactdoos afsluitklepjes heeft, blijft de melding “aan te vullen”: het is geen non-conformiteit zolang het ontbreken niet bevestigd is. Een contactdoos die vóór 1/3/2025 geplaatst is, valt onder een andere melding, die over oudere contactdozen."
+  ],
+  "solutions": [
+    {
+      "title": "Een contactdoos met kinderbescherming plaatsen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "De contactdoos vervangen door een model met kinderbescherming, conform de Belgische norm voor contactdozen (NBN C 61-112-1).",
+        "In Ampliplan: knop “Contactdoos met kinderbescherming” onder de melding."
+      ]
+    },
+    {
+      "title": "Contactdoos voor één toestel",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Is de contactdoos uitsluitend bestemd voor een toestel voor een specifiek doel (ingebouwde koelkast, dampkap…), teken dat toestel dan onder de contactdoos in het eendraadsschema: Ampliplan toont de melding niet meer. Het AREI zegt niet welke toestellen hieronder vallen: het erkend organisme beslist."
+      ]
+    },
+    {
+      "title": "Opname: nakijken",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Kijk in de gaten van de contactdoos: sluiten plastic klepjes de toegang af? Vul het in bij haar eigenschappen."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

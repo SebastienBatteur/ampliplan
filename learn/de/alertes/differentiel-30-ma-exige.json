@@ -1,0 +1,47 @@
+{
+  "ruleId": "R-RCD30",
+  "title": "Stromkreis, der hinter einen 30-mA-Schutz gehört",
+  "description": "Meldung „30 mA verlangt“: welche Stromkreise in Belgien mit 30 mA geschützt sein müssen, warum, und wie Sie diesen Stromkreis vorschriftsmäßig machen.",
+  "plain": "Dieser Stromkreis muss durch eine 30-mA-Differenzstrom-Schutzeinrichtung (hochempfindlich) geschützt sein, und er ist es nicht. Immer betroffen sind das Badezimmer, die Waschmaschine, der Wäschetrockner und der Geschirrspüler. Steckdosen (außer denen, die ortsfesten Geräten vorbehalten sind) und Beleuchtung sind es ebenfalls bei einer ab dem 1.6.2023 begonnenen Anlage und bei jedem seitdem hinzugefügten oder wesentlich geänderten Stromkreis.",
+  "why": [
+    "Ein Strom von 30 mA im Körper kann bereits gefährlich sein. Eine 30-mA-Differenzstrom-Schutzeinrichtung schaltet früh genug ab, um das Schlimmste zu verhindern, dort, wo die Berührungsgefahr am größten ist: Wasser, Geräte, die man in der Hand hat, Steckdosen.",
+    "Die A.O.E.A. schreibt diesen Schutz für diese Stromkreise vor, unmittelbar hinter der Differenzstrom-Schutzeinrichtung am Ursprung (A.O.E.A., 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Den Stromkreis hinter eine vorhandene 30-mA-Schutzeinrichtung legen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Gibt es bereits eine 30-mA-Differenzstrom-Schutzeinrichtung mit weniger als 8 Stromkreisen, diesen Stromkreis dorthin verlegen.",
+        "In Ampliplan: Schaltfläche „Unter die 30-mA-Differenzstrom-Schutzeinrichtung setzen“ unter der Meldung, wenn sie angeboten wird."
+      ]
+    },
+    {
+      "title": "Eine 30-mA-Differenzstrom-Schutzeinrichtung hinzufügen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Einen 30-mA-Differenzstromschutzschalter Typ A im Verteiler hinzufügen und diesen Stromkreis daran anschließen (und weitere, höchstens 8).",
+        "In Ampliplan: Schaltfläche „30-mA-Differenzstrom-Schutzeinrichtung hinzufügen“."
+      ]
+    },
+    {
+      "title": "Einen FI/LS-Schalter verwenden",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Den Leitungsschutzschalter des Stromkreises durch einen 30-mA-FI/LS-Schalter ersetzen (Schutz und Differenzstrom-Schutzeinrichtung in einem Gerät). Praktisch, wenn im Verteiler Platz fehlt."
+      ]
+    },
+    {
+      "title": "Bestehende Anlage: prüfen",
+      "who": "Sie, vor Ort (durch Hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Verfolgen Sie den Stromkreis im Verteiler zurück: Schützt ihn ein mit 30 mA (0,03 A) gekennzeichnetes Gerät? Bestätigen Sie sein Vorhandensein oder Fehlen im Bereich „A.O.E.A.-Prüfung“."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,50 @@
+{
+  "ruleId": "R-BATH-SOCKET",
+  "title": "Contactdoos in een badkamer: volume na te kijken",
+  "description": "Melding “contactdoos in een ruimte met bad of douche”: de volumes 0, 1 en 2 uitgelegd, waar een contactdoos toegelaten is en hoe u verbetert.",
+  "plain": "Er is een contactdoos in een ruimte met bad of douche. Afhankelijk van de afstand tot het bad of de douche (haar “volume”) kan ze verboden zijn of aan voorwaarden onderworpen. Ampliplan kent de hoogte niet: dit moet ter plaatse nagekeken worden.",
+  "why": [
+    "Rond een bad of een douche bepaalt het AREI zones, die voor beide verschillen. <strong>Bad</strong>: volume 0 (de binnenkant), volume 1 (erboven, tot 2,25 m), volume 2 (een strook van 0,60 m rond volume 1). <strong>Douche</strong>: volume 1 tot 1,20 m rond de vaste watertoevoer (de kraan of de vaste douchekop), ook volume 0 behalve bij een diepe douchebak, en geen volume 2. Hoe dichter bij het water, hoe strenger de regels.",
+    "Een contactdoos is verboden in volume 0; in volume 1 alleen op zeer lage veiligheidsspanning (ZLVS); in volume 2 alleen op ZLVS, achter een differentieel met zeer hoge gevoeligheid (ten hoogste 10 mA), of met een individuele scheidingstransformator van ten hoogste 100 W, zoals een scheerstopcontact (AREI, 7.1.5.2).",
+    "Badkamer waarvan de werken vóór 1/3/2025 begonnen zijn: de oude volumes kunnen van toepassing zijn. Volume 1 is dan beperkt tot boven het bad of de douchebak, en een douche heeft ook een volume 2 van 0,60 m eromheen (AREI, 7.1.1.2 en 6.5.8.1). Ampliplan berekent de huidige volumes: vraag het aan een elektricien."
+  ],
+  "solutions": [
+    {
+      "title": "De positie opmeten",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Meet de hoogte van de contactdoos en haar horizontale afstand.",
+        "Bij een <strong>bad</strong>: meet vanaf de buitenrand van het bad. Op meer dan 0,60 m (en buiten de projectie erboven) ligt de contactdoos buiten de volumes: een differentieel van 30 mA volstaat.",
+        "Bij een <strong>douche</strong>: meet vanaf het midden van de vaste watertoevoer. Op minder dan 1,20 m ligt de contactdoos in volume 1 (alleen op ZLVS); verder weg, en buiten de douchebak, ligt ze buiten de volumes.",
+        "Een vaste wand tussen de contactdoos en de douche kan de volumes beperken: vraag bij twijfel raad aan een elektricien."
+      ]
+    },
+    {
+      "title": "De contactdoos verplaatsen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Als ze te dichtbij is, ze buiten de volumes verplaatsen, bijvoorbeeld aan de andere kant van de wastafel."
+      ]
+    },
+    {
+      "title": "Haar voeding aanpassen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Bij een bad, in volume 2: scheerstopcontact met scheidingstransformator, of beveiliging door een differentieel met zeer hoge gevoeligheid (ten hoogste 10 mA). Een douche heeft geen volume 2: de contactdoos moet dan verplaatst worden of op ZLVS gevoed worden."
+      ]
+    },
+    {
+      "title": "De kraan op het plan plaatsen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Selecteer de douche of het bad op het plan en sleep het blauwe punt naar de kraan: de volumes worden opnieuw berekend en de melding wordt bijgewerkt."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "prise-de-courant",
+    "liaisons-equipotentielles"
+  ],
+  "updated": "2026-12-09"
+}

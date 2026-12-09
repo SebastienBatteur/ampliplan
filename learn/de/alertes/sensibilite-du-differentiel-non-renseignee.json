@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-RCD-SENS-MISSING",
+  "title": "Ansprech-Differenzstrom nicht angegeben",
+  "description": "Meldung „Empfindlichkeit nicht angegeben“: wo man 30 mA oder 300 mA auf dem Gerät abliest, warum das wichtig ist und wie man sie eingibt.",
+  "plain": "Man weiß nicht, ob diese Differenzstrom-Schutzeinrichtung 30 mA, 300 mA oder einen anderen Wert hat. Ohne diesen Wert kann Ampliplan nicht prüfen, ob die richtigen Stromkreise geschützt sind.",
+  "why": [
+    "Die Empfindlichkeit ist der Fehlerstrom, bei dem die Differenzstrom-Schutzeinrichtung abschaltet. Die A.O.E.A. schreibt höchstens 300 mA am Ursprung der Anlage vor, und höchstens 30 mA für Badezimmer, Waschgeräte und, bei einer ab dem 1.6.2023 begonnenen Anlage oder einem seitdem hinzugefügten Stromkreis, Steckdosen und Beleuchtung (A.O.E.A., 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Die Empfindlichkeit ablesen und eingeben",
+      "who": "Sie, mit Blick auf die Geräte im Verteiler",
+      "steps": [
+        "Suchen Sie auf der Vorderseite der Differenzstrom-Schutzeinrichtung „IΔn“ gefolgt von einem Wert: 30 mA (0,03 A), 100 mA oder 300 mA (0,3 A).",
+        "Wählen Sie in Ampliplan die Differenzstrom-Schutzeinrichtung aus und geben Sie in ihren Eigenschaften den „Ansprech-Differenzstrom“ an."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

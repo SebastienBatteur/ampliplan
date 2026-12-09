@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-SOCKET-APPLIANCES",
+  "title": "Mehr Geräte als Steckplätze an einer Steckdose",
+  "description": "Meldung „mehr Geräte als Steckplätze“: warum Ampliplan eine Steckdose mit zu vielen Geräten meldet und wie man die Zeichnung korrigiert.",
+  "plain": "Im Schema trägt diese Steckdose mehr Geräte, als sie Steckplätze hat (zum Beispiel drei Geräte unter einer Einfachsteckdose). Die Zeichnung entspricht also nicht dem, was tatsächlich angeschlossen ist.",
+  "why": [
+    "Das ist eine Prüfung von Ampliplan, keine Regel der A.O.E.A. Die Anzahl der Steckplätze dient der Materialliste, der Leistungsbilanz und der Berechnung des Spannungsfalls. Für die Grenze von 8 Punkten je Stromkreis zählt eine Mehrfachsteckdose als ein einziger Punkt, unabhängig von der Anzahl ihrer Steckplätze."
+  ],
+  "solutions": [
+    {
+      "title": "Die Anzahl der Steckplätze angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn es eine Zweifach- oder Dreifachsteckdose ist, wählen Sie sie aus und geben Sie die richtige „Anzahl“ an."
+      ]
+    },
+    {
+      "title": "Eine Steckdose je Gerät",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn es verschiedene Steckdosen sind, zeichnen Sie eine Steckdose je Gerät."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

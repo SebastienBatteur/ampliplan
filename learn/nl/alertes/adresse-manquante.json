@@ -1,0 +1,22 @@
+{
+  "ruleId": "R-DOC-ADDRESS",
+  "title": "Adres van de installatie ontbreekt",
+  "description": "Melding “adres van de installatie ontbreekt”: waarom het adres verplicht is op schema’s en plannen, en waar u het invult.",
+  "plain": "Het adres waar de installatie zich bevindt, is niet vermeld. Het moet op de eendraadsschema’s en de situatieschema’s staan.",
+  "why": [
+    "Het AREI vraagt dat de eendraadsschema’s en de situatieschema’s de naam en de hoedanigheid van de verantwoordelijke voor de werken vermelden, en ook het adres van de installatie; de spanning en de soort stroom staan op het eendraadsschema (AREI, 3.1.2.1). De schema’s, plannen en documenten dragen een nummer, een versie en de datum van die versie (AREI, 3.1.2). Een ontbrekende vermelding kan bij de controle als inbreuk worden genoteerd. Het is geen gebrek van de installatie zelf."
+  ],
+  "solutions": [
+    {
+      "title": "Het adres invullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong> en vul het werfadres in (straat, nummer, postcode, gemeente)."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

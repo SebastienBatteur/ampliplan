@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-INSTALL-DATE",
+  "title": "Nieuwe installatie gedateerd vóór 2020",
+  "description": "Melding “nieuwe installatie uitgevoerd vóór 1/6/2020”: waarom de datum vragen oproept en hoe u ze verbetert of laat bevestigen.",
+  "plain": "Het project is aangeduid als “nieuwe installatie”, maar de uitvoeringsdatum ligt vóór 1/6/2020, de datum van inwerkingtreding van het huidige AREI (Boek 1). Controleer de datum: ze bepaalt welke regels toegepast worden.",
+  "why": [
+    "De datum bepaalt welke regels toegepast worden. Is de datum fout, dan kan de controle te streng of te soepel zijn."
+  ],
+  "solutions": [
+    {
+      "title": "De datum of het type verbeteren",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong>: controleer de « Uitvoeringsdatum » en het « Type installatie » (nieuw of bestaand)."
+      ]
+    },
+    {
+      "title": "Het erkend organisme raadplegen",
+      "who": "U, met het erkend organisme",
+      "steps": [
+        "Is de datum juist (werken begonnen vóór 1/6/2020, nooit gecontroleerd), dan behandelt het AREI de installatie niet als een bestaande installatie: de afwijkingen voor installaties volgens het “oude AREI” gelden niet (AREI, 8.2.2). Vraag het erkend organisme welke regels het zal toepassen."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

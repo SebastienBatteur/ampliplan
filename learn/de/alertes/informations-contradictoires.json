@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-CONTRADICTION",
+  "title": "Widersprüchliche Angaben in den Quellen",
+  "description": "Meldung „widersprüchliche Angaben“: warum die Prüfung eines Elements ausgesetzt wird, wenn zwei Quellen nicht dasselbe sagen.",
+  "plain": "Zwei Fotos, oder ein Foto und der bereits eingegebene Wert, ergeben unterschiedliche Werte für dieses Element. Solange das nicht entschieden ist, setzt Ampliplan das Prüfergebnis für dieses Element aus.",
+  "why": [
+    "Zufällig einen der beiden Werte zu wählen, könnte einen Mangel verdecken. Es ist besser, einmal vor Ort nachzusehen."
+  ],
+  "solutions": [
+    {
+      "title": "Den Widerspruch entscheiden",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie den Aufnahme-Assistenten: Die offene Frage zeigt die beiden Werte und ihre Herkunft.",
+        "Wählen Sie den richtigen Wert (bei Bedarf nach Prüfung vor Ort): Die Prüfung des Elements wird fortgesetzt."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

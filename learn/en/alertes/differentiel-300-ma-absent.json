@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-RCD-MAIN",
+  "title": "Circuit without an RCD of 300 mA at most",
+  "description": "“No 300 mA RCD” alert: why every circuit must be behind an RCD, and how to add one or confirm that it is there.",
+  "plain": "This circuit is not protected by any RCD of 300 mA or less. Every circuit in a dwelling must be, usually by the main RCD placed at the origin of the installation.",
+  "why": [
+    "The RCD cuts off the current as soon as some of it escapes to earth, for example through a person or damaged insulation. It protects against electrocution and limits the risk of fire.",
+    "The RGIE requires at least one RCD of 300 mA at most at the origin of the installation (RGIE, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Add a main RCD",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Fit a 300 mA RCD at the origin of the installation, at least type A and rated at least 40 A. It may be placed at the head of the main board if the cable supplying that board is class II.",
+        "Draw it in the single-line diagram, above all the circuits."
+      ]
+    },
+    {
+      "title": "Put this circuit behind an existing RCD",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If the board already has RCDs but this circuit is connected upstream of them, move it behind one of them, then correct the diagram."
+      ]
+    },
+    {
+      "title": "Existing installation: check and confirm",
+      "who": "You, on site (by looking, without opening the board)",
+      "steps": [
+        "Look in the board for a wide device with a “T” button and the marking 300 mA (0.3 A).",
+        "In the RGIE check panel, click “Confirm present” or “Confirm absent”; if it is present, draw it."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

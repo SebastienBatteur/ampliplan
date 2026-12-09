@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-DATA-MISSING",
+  "title": "Kabel: Typ, Querschnitt oder Leiter fehlen",
+  "description": "Meldung „Leitung ohne Kenndaten“: welche Angaben Sie für jedes Kabel im Schema notieren und wo Sie sie auf dem Kabel finden.",
+  "plain": "Es fehlen Kenndaten dieses Kabels: sein Typ (XVB, VOB …), sein Querschnitt oder seine Anzahl der Leiter. Das Einstrich-Schema muss sie angeben.",
+  "why": [
+    "Mit diesen Angaben lässt sich prüfen, ob das Kabel zu seinem Verlegeort (unter Putz, im Erdreich, im Freien) und zum durchfließenden Strom passt (A.O.E.A., 3.1.2.2 a).",
+    "Für einen Teil von vor dem 1.10.1981 darf sich das vereinfachte Schema auf Typ und Querschnitt beschränken (A.O.E.A., 8.2.1 Punkt 7)."
+  ],
+  "solutions": [
+    {
+      "title": "Kenndaten ablesen und eingeben",
+      "who": "Sie (bei Bedarf mit einem Elektriker)",
+      "steps": [
+        "Lesen Sie den Aufdruck auf dem Mantel: zum Beispiel „XVB 3G2,5“ = Kabel XVB, 3 Leiter einschließlich Schutzleiter, 2,5 mm².",
+        "Wählen Sie in Ampliplan die Leitung aus und füllen Sie „Kabeltyp“, „Querschnitt“ und die Anzahl der Leiter aus."
+      ]
+    }
+  ],
+  "related": [
+    "types-de-cables",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

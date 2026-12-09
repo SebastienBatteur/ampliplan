@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EV-MANUAL",
+  "title": "EV charger: points to check",
+  "description": "“EV charger” alert: the specific rules for charging electric cars that must be checked, and how to install the charger properly.",
+  "plain": "The project contains a charger for an electric vehicle. Its specific rules (dedicated circuit, RCD, DC detection) are not checked automatically: you have to check them yourself.",
+  "why": [
+    "An electric car draws a lot of current for hours, and its charger can produce DC leakage currents that “blind” an ordinary RCD.",
+    "Chapter 7.22 of the RGIE applies to chargers whose installation or replacement started on or after 1/11/2022 (RGIE, 7.22.3; 7.22.4.1). If the date is unknown, Ampliplan shows the alert as a precaution.",
+    "Chapter 7.22 covers charging stations: fixed equipment, permanently connected. Charging a car from an ordinary socket, with the cable supplied with the vehicle, is not a charging station: that circuit follows the general rules of the RGIE (RGIE, 7.22.3). A charger started before 1/11/2022 also follows the general rules, unless it is brought into line with chapter 7.22."
+  ],
+  "solutions": [
+    {
+      "title": "Check the charger installation",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "The charger has its own circuit (one dedicated circuit per connection point); it is never connected through a socket.",
+        "If protection is by automatic disconnection (the usual case), each dedicated AC circuit has its own RCD of 30 mA at most, and the TN-C system is forbidden for that circuit. Another accepted solution: electrical separation by an isolating transformer.",
+        "The connection point is also protected against faults with a DC component: either by an RCD that stays effective in that case (for example a type B; the RGIE names no type), or by an RCD combined with a DC detection device that switches the charger off. These protections can be in the board or in the charger: check its data sheet.",
+        "Each dedicated circuit also has its own overcurrent protection, in the board or in the charger."
+      ]
+    },
+    {
+      "title": "Complete the diagram",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Draw the charger on its dedicated circuit with its RCD, and set the “RCD type”."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

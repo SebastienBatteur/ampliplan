@@ -22,7 +22,7 @@
       "title": "Tirer un nouveau câble avec conducteur de terre",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Si aucun fil vert-jaune n’arrive dans la boîte (vieux câble à 2 fils), il faut remplacer le câble du circuit par un câble à 3 conducteurs (par ex. XVB 3G2,5 ou VOB 3G2,5 sous tube).",
+        "Si aucun fil vert-jaune n’arrive dans la boîte (vieux câble à 2 fils), il faut remplacer le câble du circuit par un câble à 3 conducteurs (par ex. XVB 3G2,5) ou par 3 fils VOB de 2,5 mm² sous tube.",
         "Le plus simple est souvent de reprendre tout le circuit depuis le tableau : profitez-en pour vérifier qu’il est derrière un différentiel 30 mA."
       ]
     },

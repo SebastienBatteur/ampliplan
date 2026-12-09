@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-ICC-LMAX",
+  "title": "Stromkreis zu lang für die Schutzeinrichtung",
+  "description": "Meldung „maximal geschützte Länge“: warum ein zu langer Stromkreis nicht mehr richtig gegen Kurzschluss geschützt ist und wie Sie das beheben.",
+  "plain": "Der Stromkreis ist so lang, dass ein Kurzschluss an seinem Ende den Leitungsschutzschalter vielleicht nicht schnell genug auslösen würde. Der Fehler könnte andauern und das Kabel erhitzen.",
+  "why": [
+    "Ein Leitungsschutzschalter schaltet einen Kurzschluss nur dann „magnetisch“ ab, wenn der Strom eine Schwelle überschreitet (etwa das 5-Fache des Nennstroms bei Charakteristik B, das 10-Fache bei Charakteristik C). Der Widerstand eines langen, dünnen Kabels begrenzt diesen Strom.",
+    "Die A.O.E.A. verlangt, dass der kleinste Kurzschlussstrom am Ende des Stromkreises die Schutzeinrichtung auslöst, bevor sich das Kabel überhitzt (A.O.E.A., 4.4.2.1 und 5.3.5.5 h). Ampliplan nimmt als Schwelle die magnetische Auslösung, vorsichtiger als die A.O.E.A.: Es ist eine Warnung, die von einem Fachmann zu bestätigen ist."
+  ],
+  "solutions": [
+    {
+      "title": "Charakteristik B oder einen kleineren Nennstrom wählen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Ein Leitungsschutzschalter mit Charakteristik B schaltet bei einem halb so großen Strom ab wie einer mit Charakteristik C.",
+        "Ein kleinerer Nennstrom senkt die Schwelle ebenfalls."
+      ]
+    },
+    {
+      "title": "Den Querschnitt vergrößern oder verkürzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Ein größerer Querschnitt verringert den Widerstand des Kabels; ein kürzerer Stromkreis ebenfalls."
+      ]
+    },
+    {
+      "title": "Die eingegebene Länge prüfen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Kontrollieren Sie die Länge jedes Kabels des Stromkreises in seinen Eigenschaften: Eine zu große Länge genügt, um den Hinweis auszulösen."
+      ]
+    }
+  ],
+  "related": [
+    "courbes-disjoncteur",
+    "surcharge-court-circuit",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

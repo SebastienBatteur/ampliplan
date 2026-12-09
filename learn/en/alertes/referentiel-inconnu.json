@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-RULESET-UNKNOWN",
+  "title": "Unknown rule set: no check performed",
+  "description": "“Unknown rule set” alert: why Ampliplan performed no regulatory check at all and how to choose the right rule set.",
+  "plain": "The project specifies a rule set (a country’s set of rules) that Ampliplan does not know. No rule has therefore been checked: the absence of other alerts means nothing.",
+  "why": [
+    "This happens with a file created by a more recent version of Ampliplan or edited by hand. Rather than checking with the wrong rules, Ampliplan checks nothing and says so."
+  ],
+  "solutions": [
+    {
+      "title": "Choose a known rule set",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the <strong>Project</strong> tab, “Country and regulation” field, and choose “Belgium — RGIE (Book 1)”."
+      ]
+    },
+    {
+      "title": "Update Ampliplan",
+      "who": "You",
+      "steps": [
+        "If the file comes from a more recent version, update Ampliplan and then reopen the project."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

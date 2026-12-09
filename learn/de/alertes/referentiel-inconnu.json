@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-RULESET-UNKNOWN",
+  "title": "Unbekanntes Regelwerk: keine Prüfung durchgeführt",
+  "description": "Meldung „unbekanntes Regelwerk“: warum Ampliplan keine regulatorische Prüfung durchgeführt hat und wie man das richtige Regelwerk wählt.",
+  "plain": "Das Projekt gibt ein Regelwerk an (die Gesamtheit der Regeln eines Landes), das Ampliplan nicht kennt. Es wurde daher keine Regel geprüft: Das Fehlen anderer Meldungen bedeutet nichts.",
+  "why": [
+    "Das kommt bei einer Datei vor, die mit einer neueren Version von Ampliplan erstellt oder von Hand geändert wurde. Statt mit falschen Regeln zu prüfen, prüft Ampliplan nichts und meldet es."
+  ],
+  "solutions": [
+    {
+      "title": "Ein bekanntes Regelwerk wählen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie den Reiter <strong>Projekt</strong>, Feld „Land und Vorschriften“, und wählen Sie „Belgien — A.O.E.A. (Buch 1)“."
+      ]
+    },
+    {
+      "title": "Ampliplan aktualisieren",
+      "who": "Sie",
+      "steps": [
+        "Wenn die Datei aus einer neueren Version stammt, aktualisieren Sie Ampliplan und öffnen Sie das Projekt erneut."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

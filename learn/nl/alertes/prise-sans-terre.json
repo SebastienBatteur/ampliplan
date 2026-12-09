@@ -1,0 +1,58 @@
+{
+  "ruleId": "R-SOCKET-EARTH",
+  "title": "Contactdoos zonder aardingscontact",
+  "description": "Melding “Contactdoos zonder aardingscontact”: waarom elke contactdoos een aangesloten aardingspen moet hebben, en hoe u ze vervangt om in orde te zijn.",
+  "plain": "Deze contactdoos heeft geen aardingspen (het metalen pinnetje dat uit de contactdoos steekt), of die is niet verbonden met de groen-gele aardingsdraad. In België moet elke contactdoos in een woning er een hebben, verbonden met de aarding.",
+  "why": [
+    "Toestellen met een metalen omhulsel (wasmachine, oven, koelkast, gereedschap…) zijn via de contactdoos met de aarding verbonden. Als een draad binnenin blank komt te liggen en het omhulsel raakt, vloeit de stroom weg via de aarding en schakelt het <a href=\"differentiel.html\">differentieel</a> meteen uit. Zonder aarding blijft het omhulsel onder spanning: wie het aanraakt, wordt de weg van de stroom naar de grond.",
+    "Daarom eist het AREI een aardingscontact op de contactdozen van huishoudelijke installaties (AREI, 5.3.5.2 b). Uitzonderingen: contactdozen op zeer lage veiligheidsspanning (ZLVS), en contactdozen gevoed door een individuele scheidingstransformator, zoals een scheerstopcontact. In een deel van vóór 1/10/1981 mag een contactdoos zonder aardingscontact in dienst blijven als haar kabel geen aardingsgeleider heeft en als ze beveiligd is door een differentieel van ten hoogste 30 mA (AREI, 8.2.1 punt 6). Een aardingspen die nergens mee verbonden is, is nooit toegelaten."
+  ],
+  "solutions": [
+    {
+      "title": "De contactdoos vervangen door een contactdoos met aarding",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Nakijken of er een groen-gele draad in de doos van de contactdoos toekomt. Is die er, dan volstaat het de contactdoos te vervangen.",
+        "De stroombaan uitschakelen in het verdeelbord en de afwezigheid van spanning nakijken.",
+        "Een contactdoos met aardingspen plaatsen (en met kinderbescherming, verplicht sinds 1/3/2025) en de groen-gele draad erop aansluiten.",
+        "De continuïteit van de aarding tot aan de aardingsstrip van het verdeelbord controleren (zie <a href=\"continuite.html\">de continuïteitsmeting</a>)."
+      ]
+    },
+    {
+      "title": "Een nieuwe kabel met aardingsgeleider trekken",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Komt er geen groen-gele draad in de doos toe (oude kabel met 2 draden), dan moet de kabel van de stroombaan vervangen worden door een kabel met 3 geleiders (bv. XVB 3G2,5) of door 3 VOB-draden van 2,5 mm² in buis.",
+        "Het eenvoudigst is vaak de hele stroombaan vanaf het verdeelbord te vernieuwen: kijk dan meteen na of ze achter een differentieel van 30 mA zit."
+      ]
+    },
+    {
+      "title": "De contactdoos wegnemen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Als de contactdoos niet meer gebruikt wordt, kan ze weggenomen worden: de draden loskoppelen, ze isoleren in een doos die met een deksel afgesloten is, of de kabel wegnemen."
+      ]
+    },
+    {
+      "title": "Deel van vóór 1981: de afwijking nakijken",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Kijk na dat er geen groen-gele draad in de doos van de contactdoos toekomt en dat de stroombaan achter een differentieel van ten hoogste 30 mA zit.",
+        "Is dat zo, dan mag de contactdoos in dienst blijven; zo niet, zie de oplossingen hierboven."
+      ]
+    },
+    {
+      "title": "Het project verbeteren als de contactdoos wel aarding heeft",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Heeft de echte contactdoos een aangesloten aardingspen, dan is de tekening fout: klik op de knop “Contactdoos met aarding” onder de melding, of selecteer de contactdoos en vink “Met aarding” aan bij haar eigenschappen."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "mise-a-la-terre",
+    "couleurs-des-fils"
+  ],
+  "updated": "2026-12-09"
+}

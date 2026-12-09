@@ -1,8 +1,12 @@
 /**
- * Fiche publique de chaque alerte du contrôle (site/apprendre/alerte-<slug>.html, en français) : le message reformulé,
- * pourquoi la règle existe et comment résoudre le problème. Le lien « En savoir plus » d'un constat y mène.
- * Sources des fiches : learn/fr/alertes/<slug>.json ; test/learn.test.ts vérifie que chaque alerte a sa fiche.
+ * Fiche publique de chaque alerte du contrôle (site/apprendre/alerte-<slug>.html en français, site/<langue>/apprendre/
+ * pour le néerlandais, l'anglais et l'allemand, même slug) : le message reformulé, pourquoi la règle existe et comment
+ * résoudre le problème. Le lien « En savoir plus » d'un constat y mène, dans la langue de l'application.
+ * Sources des fiches : learn/<langue>/alertes/<slug>.json ; test/learn.test.ts vérifie que chaque alerte a sa fiche,
+ * dans chaque langue.
  */
+import type { Lang } from '../i18n';
+
 export const ALERT_PAGES: Readonly<Record<string, string>> = {
   'R-RULESET-UNKNOWN': 'referentiel-inconnu',
   'R-OLD-RGIE': 'projet-ancien-rgie',
@@ -69,8 +73,9 @@ export const ALERT_PAGES: Readonly<Record<string, string>> = {
 
 export const ALERT_PAGE_BASE = 'https://ampliplan.org/apprendre/';
 
-/** Adresse de la fiche d'une alerte, ou undefined si elle n'en a pas. */
-export function alertPageUrl(ruleId: string): string | undefined {
+/** Adresse de la fiche d'une alerte dans la langue donnée (français par défaut), ou undefined si elle n'en a pas. */
+export function alertPageUrl(ruleId: string, lang: Lang = 'fr'): string | undefined {
   const slug = ALERT_PAGES[ruleId];
-  return slug ? `${ALERT_PAGE_BASE}alerte-${slug}.html` : undefined;
+  const base = lang === 'fr' ? ALERT_PAGE_BASE : `https://ampliplan.org/${lang}/apprendre/`;
+  return slug ? `${base}alerte-${slug}.html` : undefined;
 }

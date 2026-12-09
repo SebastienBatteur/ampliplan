@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-RCD30-DATE",
+  "title": "Datum van de werken onbekend (regels van 1/6/2023)",
+  "description": "Melding “datum van het verdeelbord onbekend”: waarom de begindatum van de werken de 30 mA-regels verandert, en hoe u die opgeeft in Ampliplan.",
+  "plain": "Het is niet bekend of de uitvoering van dit deel van de installatie vóór of na 1/6/2023 begonnen is. De 30 mA-regels voor contactdozen en verlichting, en de grens van 8 stroombanen per 30 mA, gelden voor installaties die vanaf die datum begonnen zijn. Ze gelden ook voor belangrijke wijzigingen en uitbreidingen die sindsdien gebeurd zijn, bijvoorbeeld het toevoegen van een stroombaan of het vervangen van het verdeelbord door een ander model.",
+  "why": [
+    "Een installatie die vóór 1/6/2023 begonnen is, mag haar stroombanen voor contactdozen en verlichting zonder 30 mA behouden, en meer dan 8 stroombanen per 30 mA. Dat geldt ook na kleine wijzigingen, niet na een belangrijke wijziging of uitbreiding (AREI, 6.5.8.1 punt 1; 8.2.1 punt 16; 8.2.2 punt 10).",
+    "Project of werken begonnen vóór 1/6/2023, maar gecontroleerd daarna: de oude regel blijft mogelijk, op voorwaarde dat u het erkend organisme daarvan op de hoogte brengt, dat het in het verslag noteert (AREI, 4.2.4.3 b, laatste lid). Zonder die datum veronderstelt Ampliplan niets en vraagt het u de datum.",
+    "Het getoonde gevarenniveau is dat van de betrokken 30 mA-beveiligingen, niet dat van de datum zelf: zolang de datum ontbreekt, kan Ampliplan niet zeggen of die beveiligingen vereist zijn."
+  ],
+  "solutions": [
+    {
+      "title": "De datum opgeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Selecteer het verdeelbord en kies in zijn eigenschappen bij « Werken aan dit bord begonnen » « Vóór 1/6/2023 » of « Op of na 1/6/2023 », volgens de datum waarop de werken begonnen zijn.",
+        "Een stroombaan die na 1/6/2023 toegevoegd is, volgt de nieuwe regels: geef zijn eigen datum op bij « Uitgevoerd op ».",
+        "Of beantwoord de vraag in het paneel AREI-controle."
+      ]
+    },
+    {
+      "title": "De datum terugvinden",
+      "who": "U, met uw papieren",
+      "steps": [
+        "Zoek het proces-verbaal van de laatste controle, de factuur van de elektricien of de datum die op het schema van het verdeelbord staat."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

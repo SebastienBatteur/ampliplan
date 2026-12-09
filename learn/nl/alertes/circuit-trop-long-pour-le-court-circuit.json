@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-ICC-LMAX",
+  "title": "Stroombaan te lang voor de beveiliging",
+  "description": "Melding “maximale beveiligde lengte”: waarom een te lange stroombaan niet meer goed beveiligd is tegen kortsluiting, en hoe u dit oplost.",
+  "plain": "De stroombaan is zo lang dat een kortsluiting op het einde de vermogensschakelaar misschien niet snel genoeg doet uitschakelen. De fout zou kunnen blijven duren en de kabel opwarmen.",
+  "why": [
+    "Een vermogensschakelaar schakelt een kortsluiting alleen “magnetisch” uit als de stroom een drempel overschrijdt (ongeveer 5 keer het kaliber bij curve B, 10 keer bij curve C). De weerstand van een lange, dunne kabel beperkt die stroom.",
+    "Het AREI vraagt dat de kleinste kortsluitstroom, op het einde van de stroombaan, de beveiliging doet uitschakelen voordat de kabel oververhit raakt (AREI, 4.4.2.1 en 5.3.5.5 h). Ampliplan neemt de magnetische uitschakeling als drempel, voorzichtiger dan het AREI: het is een waarschuwing die een specialist moet bevestigen."
+  ],
+  "solutions": [
+    {
+      "title": "Een curve B of een kleiner kaliber kiezen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een vermogensschakelaar met curve B schakelt uit met een stroom die half zo groot is als bij curve C.",
+        "Een kleiner kaliber verlaagt ook de drempel."
+      ]
+    },
+    {
+      "title": "De doorsnede vergroten of inkorten",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een grotere doorsnede verlaagt de weerstand van de kabel; een kortere stroombaan ook."
+      ]
+    },
+    {
+      "title": "De ingevoerde lengte nakijken",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Controleer de lengte van elke kabel van de stroombaan in zijn eigenschappen: een te grote lengte volstaat om de melding te doen verschijnen."
+      ]
+    }
+  ],
+  "related": [
+    "courbes-disjoncteur",
+    "surcharge-court-circuit",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

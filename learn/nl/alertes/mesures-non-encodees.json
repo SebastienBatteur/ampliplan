@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-MEAS-MISSING",
+  "title": "Metingen niet ingevoerd (aarding, isolatie)",
+  "description": "Melding “metingen niet ingevoerd”: welke metingen u in het dossier noteert, waarom ze vereist zijn en hoe u ze verkrijgt en invoert.",
+  "plain": "Het project bevat nog niet de twee basismetingen: de spreidingsweerstand van de aardverbinding en de isolatieweerstand. De controle kan ze dus niet nakijken.",
+  "why": [
+    "De aarding en de isolatie worden gemeten en genoteerd bij de controle van een installatie (AREI, 6.4.5.1 en 6.4.5.2). Als ze in het dossier staan, kunt u een probleem opsporen vóór het bezoek van het erkend organisme."
+  ],
+  "solutions": [
+    {
+      "title": "Laten meten",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Meting van de spreidingsweerstand van de aardverbinding (in ohm).",
+        "Meting van de isolatie van elke stroombaan, onder 500 V, met de toestellen losgekoppeld (in megohm)."
+      ]
+    },
+    {
+      "title": "De waarden invoeren",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong>, rubriek “Metingen”, en vul de aardingsweerstand, de isolatie (bij voorkeur per stroombaan) en de datum van de metingen in.",
+        "Ze verschijnen op de pagina “Metingen” van het afgedrukte dossier."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "resistance-isolement",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

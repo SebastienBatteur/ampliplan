@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-EARTH-COMMON",
+  "title": "Gemeenschappelijke aardverbinding boven 30 Ω",
+  "description": "Melding “gemeenschappelijke aardverbinding”: waarom een gebouw met gedeelde aarding onder 30 Ω moet blijven, en wie ze moet verbeteren en hoe.",
+  "plain": "Uw woning gebruikt de gemeenschappelijke aardverbinding van het gebouw, en de gemeten weerstand ervan is hoger dan 30 Ω. Voor een gedeelde aarding vraagt het AREI ten hoogste 30 Ω.",
+  "why": [
+    "Een gemeenschappelijke aarding verbindt meerdere woningen: een fout bij een buur kan de spanning van de aarding bij u doen stijgen. De grens is daarom strenger dan voor een individuele aarding (AREI, 5.4.2.1)."
+  ],
+  "solutions": [
+    {
+      "title": "De aarding van het gebouw laten verbeteren",
+      "who": "De syndicus of de beheerder van het gebouw, met een elektricien",
+      "steps": [
+        "De syndicus verwittigen met de gemeten waarde: de aardverbinding is een gemeenschappelijk deel.",
+        "De elektricien voegt aardingspennen of een ingegraven geleider toe en controleert de gemeenschappelijke verbindingen.",
+        "De meting opnieuw laten uitvoeren en ze noteren in het tabblad <strong>Project</strong>, rubriek “Metingen”."
+      ]
+    },
+    {
+      "title": "De invoer nakijken",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Heeft uw woning een eigen aardverbinding, dan is de aarding niet gemeenschappelijk: verbeter de beschrijving van de aarding in het project."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

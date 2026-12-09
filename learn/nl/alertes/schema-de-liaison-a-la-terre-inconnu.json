@@ -1,0 +1,26 @@
+{
+  "ruleId": "R-EARTHING-UNKNOWN",
+  "title": "Geaard netsysteem onbekend",
+  "description": "Melding “geaard netsysteem onbekend”: wat TT, TN en IT betekenen, hoe u weet welk systeem u hebt en waar u het invult.",
+  "plain": "Het project vermeldt niet hoe het net met de aarde verbonden is (TT, TN of IT). Ampliplan neemt dat niet zomaar aan: het moet nagekeken en ingevuld worden.",
+  "why": [
+    "Het geaard netsysteem bepaalt hoe het net en de massa’s van de installatie met de aarde verbonden zijn, en dus hoe een fout uitgeschakeld wordt. Het wordt afgedrukt in het titelblok van het dossier.",
+    "Het AREI onderscheidt drie netsystemen: <strong>TT</strong>, een punt van het net is geaard en de massa’s zijn verbonden met een eigen aardverbinding, onafhankelijk van die van het net; <strong>TN</strong>, de massa’s zijn verbonden met het geaarde punt van het net; <strong>IT</strong>, geen enkel punt van het net is rechtstreeks geaard (of via een hoge impedantie)."
+  ],
+  "solutions": [
+    {
+      "title": "Nakijken en invullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Vraag het netsysteem van uw net aan de distributienetbeheerder of aan uw elektricien: het hangt af van het net dat de straat voedt.",
+        "Het proces-verbaal van een vorige controle vermeldt het vaak ook.",
+        "Open het tabblad <strong>Project</strong> en kies het “Geaard netsysteem”."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}

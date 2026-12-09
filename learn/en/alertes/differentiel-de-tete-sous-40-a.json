@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-HEAD-RATING",
+  "title": "Main RCD rated under 40 A",
+  "description": "“Main RCD under 40 A” alert: why the RCD at the origin must be able to carry at least 40 A, and how to replace it.",
+  "plain": "The RCD at the head of the installation has a rating (rated current) below 40 A. The RGIE requires at least 40 A.",
+  "why": [
+    "All the current of the house flows through the main RCD. An RCD does not protect itself against overload: if it is too small, it heats up.",
+    "The RGIE requires at least 40 A for the main RCD (RGIE, 5.3.5.3 a). An installation whose work started before 16/9/1991 may be exempt."
+  ],
+  "solutions": [
+    {
+      "title": "Replace the main RCD",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Replace it with an RCD of at least 40 A, of the same sensitivity, at least type A. The electrician chooses the exact rating according to the supply connection.",
+        "Update the rating in the RCD’s properties in Ampliplan."
+      ]
+    },
+    {
+      "title": "Correct the value if it is wrong",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Check the rating printed on the device (e.g. “40 A”) and correct the property if it was entered wrongly."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

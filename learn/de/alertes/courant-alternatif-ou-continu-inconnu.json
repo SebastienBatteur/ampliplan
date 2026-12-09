@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-CURRENT-UNKNOWN",
+  "title": "Kabel AC oder DC nicht angegeben (Solar, Batterie)",
+  "description": "Meldung „Stromart nicht angegeben“ bei einem Kabel von Modulen, Wechselrichter oder Batterie: warum Sie sie angeben sollten und wie.",
+  "plain": "Dieses Kabel liegt hinter Solarmodulen, einem Wechselrichter oder einer Batterie, und das Projekt gibt nicht an, ob es Wechselstrom (AC, wie das Netz) oder Gleichstrom (DC, wie die Module) führt. Ampliplan konnte seinen Querschnitt daher nicht prüfen.",
+  "why": [
+    "Die Regeln für Querschnitt und Schutz sind bei Gleichstrom und Wechselstrom nicht dieselben. Statt zu raten, fragt Ampliplan nach der Angabe."
+  ],
+  "solutions": [
+    {
+      "title": "AC oder DC angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Zwischen den Modulen und dem Wechselrichter sowie zwischen einer Batterie und ihrem Umrichter: Gleichstrom (DC).",
+        "Zwischen dem Wechselrichter und dem Verteiler: Wechselstrom (AC).",
+        "Wählen Sie das Kabel aus und wählen Sie in seinen Eigenschaften AC oder DC: Bei AC werden Querschnitt und Schutz dann kontrolliert."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

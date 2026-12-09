@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CIRCUIT-NAME",
+  "title": "Stroombaan zonder naam",
+  "description": "Melding “stroombaan zonder naam”: waarom u elke stroombaan van het verdeelbord een naam geeft en hoe u dat in enkele seconden doet in Ampliplan.",
+  "plain": "Deze stroombaan heeft geen duidelijke naam. Het AREI eist geen naam zoals “Contactdozen keuken”, maar een schema waarin elke stroombaan een naam heeft, is veel makkelijker te lezen.",
+  "why": [
+    "Bij een storing of werken moet u weten welke vermogensschakelaar u moet uitschakelen. Een duidelijke naam (“Contactdozen keuken”, “Verlichting verdieping”) voorkomt zoeken en het uitschakelen van de verkeerde stroombaan. Hij wordt ook overgenomen op de etiketten van het verdeelbord.",
+    "Het AREI eist wel dat de beveiligingen en de bedieningen van elke stroombaan duidelijk en duurzaam gemerkt zijn, en dat elke stroombaan herkenbaar blijft bij controles en werken (AREI, 3.1.3.1). Op het eendraadsschema heeft elke stroombaan zijn letter; Ampliplan kent die automatisch toe, met of zonder naam."
+  ],
+  "solutions": [
+    {
+      "title": "De stroombaan een naam geven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Selecteer de beveiliging van de stroombaan en vul « Naam stroombaan » in.",
+        "Gebruik de ruimte en het gebruik: “Contactdozen woonkamer”, “Wasmachine”, “Verlichting kelder”."
+      ]
+    }
+  ],
+  "related": [
+    "organiser-tableau",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

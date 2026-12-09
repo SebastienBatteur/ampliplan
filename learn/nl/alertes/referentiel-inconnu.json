@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-RULESET-UNKNOWN",
+  "title": "Onbekend referentiekader: geen controle uitgevoerd",
+  "description": "Melding “onbekend referentiekader”: waarom Ampliplan geen enkele reglementaire controle heeft uitgevoerd en hoe u het juiste referentiekader kiest.",
+  "plain": "Het project vermeldt een referentiekader (de regels van een land) dat Ampliplan niet kent. Er is dus geen enkele regel gecontroleerd: dat er geen andere meldingen zijn, betekent niets.",
+  "why": [
+    "Dat gebeurt met een bestand dat gemaakt is met een recentere versie van Ampliplan of met de hand gewijzigd is. Liever dan te controleren met de verkeerde regels, controleert Ampliplan niets en meldt het dat."
+  ],
+  "solutions": [
+    {
+      "title": "Een bekend referentiekader kiezen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong>, veld “Land en reglementering”, en kies “België — AREI (Boek 1)”."
+      ]
+    },
+    {
+      "title": "Ampliplan bijwerken",
+      "who": "U",
+      "steps": [
+        "Komt het bestand van een recentere versie, werk Ampliplan dan bij en open het project opnieuw."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

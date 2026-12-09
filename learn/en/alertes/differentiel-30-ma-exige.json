@@ -1,0 +1,47 @@
+{
+  "ruleId": "R-RCD30",
+  "title": "Circuit that must be behind a 30 mA RCD",
+  "description": "“30 mA RCD required” alert: which circuits must be protected by 30 mA in Belgium, why, and how to bring this circuit into compliance.",
+  "plain": "This circuit must be protected by a 30 mA (high-sensitivity) RCD, and it is not. Always concerned: the bathroom, the washing machine, the tumble dryer and the dishwasher. Sockets (except those reserved for fixed appliances) and lighting are too, for an installation started on or after 1/6/2023, and for any circuit added or significantly modified since.",
+  "why": [
+    "A current of 30 mA through the body can already be dangerous. A 30 mA RCD trips early enough to prevent the worst where the risk of contact is greatest: water, hand-held appliances, sockets.",
+    "The RGIE requires this protection for these circuits, immediately downstream of the RCD at the origin (RGIE, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Connect the circuit behind an existing 30 mA RCD",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If there is already a 30 mA RCD with fewer than 8 circuits, move this circuit there.",
+        "In Ampliplan: the “Put under the 30 mA” button under the alert, when it is offered."
+      ]
+    },
+    {
+      "title": "Add a 30 mA RCD",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Add a type A 30 mA RCD in the board and connect this circuit to it (and others, 8 at most).",
+        "In Ampliplan: the “Add a 30 mA RCD” button."
+      ]
+    },
+    {
+      "title": "Use an RCBO",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Replace the circuit breaker of the circuit with a 30 mA RCBO (protection and RCD in a single device). Handy when the board is short of space."
+      ]
+    },
+    {
+      "title": "Existing installation: check",
+      "who": "You, on site (by looking, without opening the board)",
+      "steps": [
+        "Trace the circuit back in the board: is it protected by a device marked 30 mA (0.03 A)? Confirm whether it is present or absent in the RGIE check panel."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

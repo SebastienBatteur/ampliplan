@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-EARTH-COMMON",
+  "title": "Shared earth electrode above 30 Ω",
+  "description": "“Shared earth electrode” alert: why a building with a shared earth must stay below 30 Ω, and who should improve it and how.",
+  "plain": "Your home uses the building’s shared earth electrode, and its measured resistance exceeds 30 Ω. For a shared earth, the RGIE requires 30 Ω or less.",
+  "why": [
+    "A shared earth connects several homes: a fault at a neighbour’s can raise the earth voltage in your home. The limit is therefore stricter than for an individual earth (RGIE, 5.4.2.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Have the building’s earth improved",
+      "who": "The managing agent or manager of the building, with an electrician",
+      "steps": [
+        "Inform the managing agent of the measured value: the earth electrode is a common part.",
+        "The electrician adds rods or a buried conductor and checks the common connections.",
+        "Have the measurement redone, then record it in the <strong>Project</strong> tab, “Measurements” section."
+      ]
+    },
+    {
+      "title": "Check what was entered",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If your home has its own earth electrode, the earth is not shared: correct the description of the earth in the project."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

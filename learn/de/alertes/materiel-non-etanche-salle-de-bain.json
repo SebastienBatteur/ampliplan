@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-BATH-IP",
+  "title": "Nicht spritzwassergeschütztes Betriebsmittel im Badezimmer",
+  "description": "Meldung „Betriebsmittel nicht als spritzwassergeschützt angegeben“ im Badezimmer: was IPX4 bedeutet, wo es verlangt wird und wie Sie es prüfen.",
+  "plain": "Eine Leuchte, ein Schalter oder ein Gerät befindet sich in einem Raum mit Badewanne oder Dusche, und nichts zeigt an, dass es gegen Spritzwasser geschützt ist (mindestens IPX4). Je nach Einbauort kann das verlangt sein.",
+  "why": [
+    "Spritzer und Dampf können die spannungsführenden Teile eines nicht geschützten Geräts erreichen. In den Bereichen 1 und 2 muss das Betriebsmittel mindestens IPX4 sein; in Bereich 0 ist nur ortsfestes SELV-Betriebsmittel zulässig (A.O.E.A., 7.1.5.2). In Bereich 1 genügt der Spritzwasserschutz nicht: Ein Schalter muss dort mit SELV betrieben werden, und ein Gerät mit 230 V muss ortsfest, fest angeschlossen und für diesen Bereich vorgesehen sein.",
+    "Außerhalb der Bereiche, aber im Raum, muss das Betriebsmittel noch gegen Tropfwasser geschützt sein (mindestens IPX1). Ein Lichtpunkt an der Decke, mehr als 2,25 m über dem Boden der Badewanne oder der Dusche und höher als die festen Wasseranschlüsse, liegt außerhalb der Bereiche."
+  ],
+  "solutions": [
+    {
+      "title": "Die IP-Schutzart ablesen",
+      "who": "Sie, vor Ort (durch Hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Suchen Sie auf dem Gerät oder seiner Verpackung die Angabe „IP“: Die zweite Ziffer muss 4 oder höher sein (IP44, IP65 …).",
+        "Ist das der Fall, kreuzen Sie in seinen Eigenschaften „Spritzwassergeschützt (IP44+)“ an. Bei einem Schalter nahe der Dusche oder Badewanne prüfen Sie außerdem, dass er außerhalb von Bereich 1 liegt."
+      ]
+    },
+    {
+      "title": "Ersetzen oder versetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Das Gerät durch ein Modell mit mindestens IPX4 ersetzen oder es aus den Bereichen heraus versetzen."
+      ]
+    },
+    {
+      "title": "Den Raum in Ampliplan genauer angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Geben Sie die gemessene Raumhöhe in den Eigenschaften des Raums an und setzen Sie die Armatur der Dusche (blauer Punkt) auf den Plan."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "liaisons-equipotentielles"
+  ],
+  "updated": "2026-12-09"
+}

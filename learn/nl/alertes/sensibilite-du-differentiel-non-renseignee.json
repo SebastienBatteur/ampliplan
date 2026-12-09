@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-RCD-SENS-MISSING",
+  "title": "Aanspreekstroom van het differentieel niet ingevuld",
+  "description": "Melding “aanspreekstroom van het differentieel niet ingevuld”: waar u 30 mA of 300 mA op het toestel afleest, waarom dat belangrijk is en hoe u het invult.",
+  "plain": "Het is niet bekend of dit differentieel een 30 mA, een 300 mA of iets anders is. Zonder die waarde kan Ampliplan niet nakijken of de juiste stroombanen beveiligd zijn.",
+  "why": [
+    "De aanspreekstroom is de lekstroom waarbij het differentieel uitschakelt. Het AREI legt ten hoogste 300 mA op aan de oorsprong van de installatie, en ten hoogste 30 mA voor de badkamers, de wastoestellen en, voor een installatie begonnen vanaf 1/6/2023 of een stroombaan die sindsdien is toegevoegd, de contactdozen en de verlichting (AREI, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "De aanspreekstroom aflezen en invullen",
+      "who": "U, door naar de toestellen in het verdeelbord te kijken",
+      "steps": [
+        "Zoek op de voorkant van het differentieel “IΔn” gevolgd door een waarde: 30 mA (0,03 A), 100 mA of 300 mA (0,3 A).",
+        "Selecteer in Ampliplan het differentieel en vul de “Differentiële aanspreekstroom” in bij zijn eigenschappen."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

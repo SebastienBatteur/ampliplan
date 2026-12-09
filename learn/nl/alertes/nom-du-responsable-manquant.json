@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-DOC-INSTALLER",
+  "title": "Naam van de verantwoordelijke van de werken ontbreekt",
+  "description": "Melding “naam van de verantwoordelijke van de werken ontbreekt”: waarom die naam op de schema’s en plannen moet staan, en waar u hem invult.",
+  "plain": "De naam van de persoon of het bedrijf dat verantwoordelijk is voor de elektrische werken, is niet vermeld. Hij moet op de eendraadsschema’s en de situatieplannen staan.",
+  "why": [
+    "Het AREI vraagt dat de eendraadsschema’s en de situatieplannen de naam en de hoedanigheid van de verantwoordelijke van de uitvoering van het werk vermelden, evenals het adres van de installatie; de spanning en de aard van de stroom staan op het eendraadsschema (AREI, 3.1.2.1). De schema’s, plannen en documenten vermelden een nummer, een versie en de datum van die versie (AREI, 3.1.2). Een ontbrekende vermelding kan bij de controle als inbreuk worden genoteerd. Het is geen gebrek van de installatie zelf."
+  ],
+  "solutions": [
+    {
+      "title": "Het project aanvullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong>, rubriek “Installateur”: naam, hoedanigheid en btw-nummer.",
+        "Voert u de werken zelf uit, vul dan uw eigen naam in."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

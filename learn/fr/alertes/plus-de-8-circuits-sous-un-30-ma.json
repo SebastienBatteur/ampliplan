@@ -2,10 +2,10 @@
   "ruleId": "R-RCD30-MAX",
   "title": "Plus de 8 circuits derrière un 30 mA",
   "description": "Alerte « plus de 8 circuits derrière un différentiel 30 mA » : pourquoi le RGIE limite à 8, et comment répartir les circuits.",
-  "plain": "Plus de 8 circuits terminaux sont raccordés derrière ce même différentiel 30 mA (un circuit terminal part du dernier disjoncteur ou fusible). Le maximum est de 8.",
+  "plain": "Plus de 8 circuits terminaux sont raccordés derrière ce même différentiel 30 mA (un circuit terminal part du dernier disjoncteur ou fusible). Le maximum est de 8 quand ce différentiel protège des prises, l’éclairage, la salle de bain ou les appareils de lavage.",
   "why": [
     "Les petites fuites normales des appareils s’additionnent : avec trop de circuits, le différentiel saute sans raison apparente. Et quand il saute, une grande partie de la maison est coupée.",
-    "Le RGIE limite à 8 les circuits terminaux par différentiel de 30 mA ou moins (RGIE, 4.2.4.3 b). Une installation dont l’exécution a commencé avant le 1/6/2023 peut garder plus de 8 circuits en service (RGIE, 6.5.8.1 point 1 ; 8.2.1 point 16 ; 8.2.2 point 10)."
+    "Le RGIE limite à 8 les circuits terminaux par différentiel de 30 mA ou moins qui protège ces circuits (RGIE, 4.2.4.3 b) ; un 30 mA ajouté à l’origine seulement pour des appareils fixes n’est pas limité. Une installation dont l’exécution a commencé avant le 1/6/2023 peut garder plus de 8 circuits en service (RGIE, 6.5.8.1 point 1 ; 8.2.1 point 16 ; 8.2.2 point 10)."
   ],
   "solutions": [
     {

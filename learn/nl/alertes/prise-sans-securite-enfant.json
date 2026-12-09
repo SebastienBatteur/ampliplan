@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-SOCKET-CHILD",
+  "title": "Contactdoos zonder kinderbescherming (afsluitklepjes)",
+  "description": "Melding “contactdoos zonder kinderbescherming”: waarvoor de afsluitklepjes van een contactdoos dienen, waarom dit nagekeken wordt en hoe u het nagaat.",
+  "plain": "Deze contactdoos heeft geen afsluitklepjes: de kleine klepjes binnenin die de gaten afsluiten zolang er geen echte stekker in gestoken wordt. Of het is nog niet bekend of ze er heeft.",
+  "why": [
+    "De afsluitklepjes verhinderen dat een kind een metalen voorwerp (sleutel, speld) in één enkel gat van de contactdoos steekt.",
+    "Dit punt is “na te kijken”: de precieze inhoud ervan voor contactdozen die vóór 1/3/2025 geplaatst zijn, is niet teruggevonden in de tekst van 2026. Voor contactdozen die sindsdien geplaatst zijn, zie de melding <a href=\"alerte-prise-sans-obturateurs-ipxx-d.html\">contactdoos zonder kinderbescherming (IPXX-D)</a>."
+  ],
+  "solutions": [
+    {
+      "title": "De contactdoos nakijken",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Kijk in de gaten: ziet u plastic klepjes die de toegang tot het metaal afsluiten, dan heeft de contactdoos kinderbescherming.",
+        "Vink in Ampliplan “Kinderbescherming” aan bij de eigenschappen van de contactdoos (of knop “Contactdoos met kinderbescherming”)."
+      ]
+    },
+    {
+      "title": "De contactdoos vervangen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een contactdoos met kinderbescherming en aardingscontact plaatsen. De vervanging gebeurt met de stroombaan uitgeschakeld, in enkele minuten."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,26 @@
+{
+  "ruleId": "R-CABLE-IZ",
+  "title": "Dickes Kabel: zulässige Strombelastbarkeit zu prüfen",
+  "description": "Meldung „zulässige Strombelastbarkeit zu prüfen“: warum Ampliplan bei großen Querschnitten nicht entscheiden kann und wie Sie das Kabel prüfen.",
+  "plain": "Der Querschnitt dieses Kabels übersteigt, was die vereinfachte Tabelle der A.O.E.A. abdeckt (über 35 mm²). Ampliplan kann nicht allein sagen, ob der Nennstrom der Schutzeinrichtung passt: Das muss mit den Daten des Kabels geprüft werden.",
+  "why": [
+    "Der Strom, den ein Kabel ohne zu starke Erwärmung verträgt, hängt von seinem Querschnitt ab, aber auch von der Verlegeart (unter Putz, im Rohr, im Erdreich), von der Anzahl nebeneinanderliegender Kabel und von der Temperatur. Der Nennstrom der Schutzeinrichtung muss unter dieser zulässigen Strombelastbarkeit liegen (A.O.E.A., 4.4.3.2). Für eine Wohnung gibt Tabelle 4.11 einen maximalen Nennstrom bis 35 mm² an; darüber muss die zulässige Strombelastbarkeit berechnet werden."
+  ],
+  "solutions": [
+    {
+      "title": "Mit den Unterlagen des Kabels prüfen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Kabeltyp, Querschnitt, Verlegeart und Anzahl der gebündelten Kabel erfassen.",
+        "Die zulässige Strombelastbarkeit im Datenblatt des Herstellers ablesen und dabei die Häufungs- und Temperaturfaktoren anwenden.",
+        "Prüfen, dass der Nennstrom der Schutzeinrichtung unter dieser zulässigen Strombelastbarkeit liegt und dass ihr großer Prüfstrom nicht mehr als das 1,45-Fache dieses Stroms beträgt (vor allem bei Sicherungen zu kontrollieren). Andernfalls den Nennstrom verringern oder den Querschnitt vergrößern."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables",
+    "disjoncteur"
+  ],
+  "updated": "2026-12-09"
+}

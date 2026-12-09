@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-SOCKET-MAX",
+  "title": "More than 8 sockets or points on a circuit",
+  "description": "“More than 8 points on a circuit” alert: how the RGIE counts the sockets and appliances on a circuit, and how to split them.",
+  "plain": "This circuit has more than 8 “points”. Each socket, single or multiple, counts as one point; on a mixed circuit, each fixed appliance or group of appliances controlled together also counts.",
+  "why": [
+    "Too many sockets on one circuit means too many appliances plugged in at the same time: the circuit breaker trips, or the cable is often at its limit.",
+    "The RGIE limits the number of socket-outlets per final circuit to 8 (RGIE, 5.3.5.2 b). A double socket counts as one.",
+    "In an installation carried out before 1/6/2020, more than 8 sockets may stay on a circuit, provided the power of the fixed appliances connected does not exceed what the cable can carry (RGIE, 8.2.1 point 6; 8.2.2 point 6). Ampliplan does not calculate this condition: the alert switches to “to check”."
+  ],
+  "solutions": [
+    {
+      "title": "Create an extra circuit",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Run a new circuit from the board and move some of the sockets onto it (for example those of another room).",
+        "Add its circuit breaker and place it behind a 30 mA RCD.",
+        "Redraw the distribution in Ampliplan."
+      ]
+    },
+    {
+      "title": "Group sockets together",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Two single sockets side by side can be replaced by a double socket, which counts as a single point."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

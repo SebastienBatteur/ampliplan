@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EV-MANUAL",
+  "title": "Ladestation: zu prüfende Punkte",
+  "description": "Meldung „Ladestation“: die besonderen Regeln für das Laden von Elektroautos, die zu prüfen sind, und wie die Ladestation richtig installiert wird.",
+  "plain": "Das Projekt enthält eine Ladestation für ein Elektrofahrzeug. Ihre besonderen Regeln (eigener Stromkreis, Differenzstrom-Schutzeinrichtung, Erkennung von Gleichstrom) werden nicht automatisch geprüft: Sie müssen sie selbst kontrollieren.",
+  "why": [
+    "Ein Elektroauto zieht stundenlang viel Strom, und sein Ladegerät kann Fehlerströme mit Gleichstromanteil erzeugen, die eine gewöhnliche Differenzstrom-Schutzeinrichtung „blind“ machen.",
+    "Kapitel 7.22 der A.O.E.A. gilt für Ladestationen, deren Ausführung oder Ersatz ab dem 1.11.2022 begonnen hat (A.O.E.A., 7.22.3; 7.22.4.1). Ist das Datum unbekannt, zeigt Ampliplan die Meldung vorsichtshalber an.",
+    "Kapitel 7.22 betrifft Ladestationen: ein ortsfestes, fest angeschlossenes Betriebsmittel. Ein Auto an einer gewöhnlichen Steckdose mit dem mitgelieferten Ladekabel zu laden, ist keine Ladestation: Dieser Stromkreis folgt den allgemeinen Regeln der A.O.E.A. (A.O.E.A., 7.22.3). Eine vor dem 1.11.2022 begonnene Ladestation folgt ebenfalls den allgemeinen Regeln, außer sie wird an Kapitel 7.22 angepasst."
+  ],
+  "solutions": [
+    {
+      "title": "Die Installation der Ladestation prüfen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Die Ladestation hat ihren eigenen Stromkreis (ein eigener Stromkreis je Anschlusspunkt); sie wird nie über eine Steckdose angeschlossen.",
+        "Erfolgt der Schutz durch automatische Abschaltung (der übliche Fall), hat jeder eigene Wechselstromkreis seine eigene Differenzstrom-Schutzeinrichtung von höchstens 30 mA, und das TN-C-System ist für diesen Stromkreis verboten. Andere zulässige Lösung: die Schutztrennung durch einen Trenntransformator.",
+        "Der Anschlusspunkt ist auch gegen Fehler mit Gleichstromanteil geschützt: entweder durch eine Differenzstrom-Schutzeinrichtung, die in diesem Fall wirksam bleibt (zum Beispiel Typ B; die A.O.E.A. nennt keinen Typ), oder durch eine Differenzstrom-Schutzeinrichtung mit einer Gleichstrom-Erkennungseinrichtung, die die Ladestation außer Betrieb setzt. Diese Schutzeinrichtungen können im Verteiler oder in der Ladestation sein: Prüfen Sie ihr Datenblatt.",
+        "Jeder eigene Stromkreis hat außerdem seinen eigenen Überstromschutz, im Verteiler oder in der Ladestation."
+      ]
+    },
+    {
+      "title": "Das Schema ergänzen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Zeichnen Sie die Ladestation auf ihrem eigenen Stromkreis mit ihrer Differenzstrom-Schutzeinrichtung und geben Sie den „Typ der Differenzstrom-Schutzeinrichtung“ an."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

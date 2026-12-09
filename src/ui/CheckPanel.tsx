@@ -217,6 +217,7 @@ function CorrectionsList() {
 
 export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
   const t = useStore((s) => s.t);
+  const lang = useStore((s) => s.lang);
   const select = useStore((s) => s.select);
   const setView = useStore((s) => s.setView);
   const setMeta = useStore((s) => s.setMeta);
@@ -236,8 +237,8 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
   const variantKey = typeof f.params?.variant === 'string' ? 'advice.' + f.ruleId + '.' + f.params.variant : '';
   const derogationAdvice = variantKey && t(variantKey) !== variantKey ? t(variantKey) : undefined;
   const knowledge = knowledgeText(f, t);
-  // Fiche publique de l'alerte (en français) : en clair, pourquoi, solutions
-  const learnUrl = alertPageUrl(f.ruleId);
+  // Fiche publique de l'alerte, dans la langue de l'application : en clair, pourquoi, solutions
+  const learnUrl = alertPageUrl(f.ruleId, lang);
   const knowledgeHelp = f.knowledge ? t('knowledge.help.' + f.knowledge) : '';
   const pageOf = node ? project.plan.pages.findIndex((pg) => pg.symbols.some((s) => s.nodeId === node.id)) : -1;
   const inBoard = !!node && Object.values(project.boards ?? {}).some((b) => b.slots[node.id]);

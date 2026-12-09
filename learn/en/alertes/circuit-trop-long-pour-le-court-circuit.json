@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-ICC-LMAX",
+  "title": "Circuit too long for its protection",
+  "description": "“Maximum protected length” alert: why a circuit that is too long is no longer properly protected against short circuits, and how to fix it.",
+  "plain": "The circuit is so long that a short circuit at its far end might not make the circuit breaker trip quickly enough. The fault could last and heat the cable.",
+  "why": [
+    "A circuit breaker clears a short circuit “magnetically” only if the current exceeds a threshold (about 5 times the rating for curve B, 10 times for curve C). The resistance of a long, thin cable limits this current.",
+    "The RGIE requires the lowest short-circuit current, at the end of the circuit, to make the protection trip before the cable overheats (RGIE, 4.4.2.1 and 5.3.5.5 h). Ampliplan uses magnetic tripping as the threshold, which is more cautious than the RGIE: this is a warning to have confirmed by a specialist."
+  ],
+  "solutions": [
+    {
+      "title": "Choose a curve B or a lower rating",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "A curve B circuit breaker trips at half the current of a curve C.",
+        "A lower rating also lowers the threshold."
+      ]
+    },
+    {
+      "title": "Increase the cross-section or shorten",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "A larger cross-section reduces the resistance of the cable; so does a shorter circuit."
+      ]
+    },
+    {
+      "title": "Check the length entered",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Check the length of each cable on the circuit in its properties: one length that is too high is enough to trigger the alert."
+      ]
+    }
+  ],
+  "related": [
+    "courbes-disjoncteur",
+    "surcharge-court-circuit",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,42 @@
+{
+  "ruleId": "R-SOCKET-SECTION",
+  "title": "Stroombaan met contactdozen in minder dan 2,5 mm²",
+  "description": "Melding “stroombaan met contactdozen in 1,5 mm²”: waarom contactdozen 2,5 mm² vragen, de uitzonderingen, en hoe u de stroombaan in orde brengt.",
+  "plain": "Deze stroombaan voedt contactdozen, maar de kabel is dunner dan 2,5 mm² (vaak 1,5 mm²). Stroombanen met contactdozen vragen minstens 2,5 mm².",
+  "why": [
+    "Op een contactdoos sluit men krachtige toestellen aan (bijverwarming, waterkoker, stofzuiger), waarvan de som niet vooraf bekend is. Het AREI legt daarom 2,5 mm² op voor stroombanen met contactdozen, ongeacht het werkelijke gebruik, behalve de uitzonderingen die verderop beschreven zijn (enkelvoudige contactdoos ingebouwd in het verdeelbord, deel van vóór 1981). Een kabel van 1,5 mm² moet beveiligd zijn door een vermogensschakelaar van ten hoogste 16 A: de stroombaan biedt minder vermogen, en de kabel verdraagt een overbelasting minder goed. De stroom die een kabel verdraagt, hangt ook af van de plaatsing (ingewerkt, in buis, gegroepeerd met andere).",
+    "Het AREI vraagt minstens 2,5 mm² zodra een stroombaan een contactdoos bevat; alleen stroombanen zonder contactdoos mogen tot 1,5 mm² gaan (AREI, 5.2.1.2). In 2,5 mm² is de beveiliging ten hoogste 20 A met een vermogensschakelaar of 16 A met een smeltzekering (AREI, 4.4.1.4, tabel 4.11)."
+  ],
+  "solutions": [
+    {
+      "title": "De kabel door 2,5 mm² vervangen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "De kabel van 1,5 mm² verwijderen en 2,5 mm² trekken (vaak mogelijk in de bestaande buizen).",
+        "Een vermogensschakelaar van ten hoogste 20 A behouden of plaatsen.",
+        "In Ampliplan: knop « Kabel van 2,5 mm² » onder de melding."
+      ]
+    },
+    {
+      "title": "De contactdozen van de stroombaan halen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Is de stroombaan vooral een verlichtingsstroombaan, verplaats de contactdozen dan naar een bestaande stroombaan met contactdozen in 2,5 mm²."
+      ]
+    },
+    {
+      "title": "Contactdoos ingebouwd in het verdeelbord, of deel van vóór 1981",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Een stroombaan ingebouwd in het verdeelbord die één enkelvoudige contactdoos voedt, mag in 0,75 mm² zijn, als de beveiliging aan die doorsnede aangepast is. Geef het aantal contactdozen op.",
+        "Voor een deel van vóór 1981 blijft een kleinere doorsnede toegelaten <strong>onder voorwaarden</strong>: minstens 1 mm², en een kabel van 1 mm² moet beveiligd zijn door een vermogensschakelaar van 10 A of een smeltzekering van 6 A ten hoogste. Een bordje op de deur van het verdeelbord moet dit ook vermelden.",
+        "Is de doorsnede kleiner dan 1 mm², of is een kabel van 1 mm² beveiligd boven 10 A (vermogensschakelaar) of 6 A (smeltzekering), dan geldt de uitzondering niet: de kabel moet vervangen worden."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

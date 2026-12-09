@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-SECTION-MISSING",
+  "title": "Cable cross-section not given",
+  "description": "“Cross-section not given” alert: how to find the cross-section of an electrical cable, why the diagram must show it and where to enter it.",
+  "plain": "The cross-section (the thickness of the copper, in mm²) of this cable is not known. It is required on the single-line diagram.",
+  "why": [
+    "The cross-section determines the current the cable can withstand. Without it, neither Ampliplan nor the approved body can check that the cable is properly protected (RGIE, 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Read the cross-section and enter it",
+      "who": "You (with an electrician if needed)",
+      "steps": [
+        "The cross-section is often printed on the cable sheath, for example “3G2.5” (3 conductors of 2.5 mm²) or “3G1.5”.",
+        "For an insulated wire in conduit, compare it with a known wire: 1.5 mm² for lighting, 2.5 mm² for sockets in most houses.",
+        "In Ampliplan, select the wiring and enter the “Cross-section”."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-DOC-LOOSE",
+  "title": "Element not connected to a circuit",
+  "description": "“Element not connected to a circuit” alert: why an element on the plan must be linked to its circuit, and how to connect it.",
+  "plain": "This element (socket, light point, switch…) is drawn, but attached to no circuit. It therefore does not appear on the single-line diagram, has no number and is not checked.",
+  "why": [
+    "Every light point, socket and control must appear on the single-line diagram, numbered within its circuit (RGIE, 3.1.2.1). A “floating” element is often a drawing oversight."
+  ],
+  "solutions": [
+    {
+      "title": "Connect it to its circuit",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Right-click the element, then “Connect to circuit…”, and choose the circuit.",
+        "Or select it and fill in the “Circuit” field in its properties."
+      ]
+    },
+    {
+      "title": "Delete it",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If the element does not exist in reality, delete it from the plan."
+      ]
+    }
+  ],
+  "related": [
+    "plan-de-position",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

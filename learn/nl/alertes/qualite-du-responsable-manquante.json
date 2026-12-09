@@ -1,0 +1,22 @@
+{
+  "ruleId": "R-DOC-QUALITY",
+  "title": "Hoedanigheid van de verantwoordelijke ontbreekt",
+  "description": "Melding “hoedanigheid van de verantwoordelijke van de werken ontbreekt”: wat met hoedanigheid bedoeld wordt (installateur, particulier…) en waar u ze invult.",
+  "plain": "De naam van de verantwoordelijke van de werken is vermeld, maar niet zijn hoedanigheid: elektrotechnisch installateur, bedrijf, particulier…",
+  "why": [
+    "Het AREI vraagt dat de eendraadsschema’s en de situatieplannen de naam en de hoedanigheid van de verantwoordelijke van de uitvoering van het werk vermelden, evenals het adres van de installatie; de spanning en de aard van de stroom staan op het eendraadsschema (AREI, 3.1.2.1). De schema’s, plannen en documenten vermelden een nummer, een versie en de datum van die versie (AREI, 3.1.2). Een ontbrekende vermelding kan bij de controle als inbreuk worden genoteerd. Het is geen gebrek van de installatie zelf."
+  ],
+  "solutions": [
+    {
+      "title": "De hoedanigheid invullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong>, rubriek “Installateur”, veld “Hoedanigheid”: bijvoorbeeld “elektrotechnisch installateur”, “algemene aannemer” of “particulier (eigen werken)”."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,41 @@
+{
+  "ruleId": "R-CABLE-PROT",
+  "title": "Circuit breaker too large for the cable",
+  "description": "“Protection too large for the cable” alert: why the rating must match the cable cross-section, and how to correct it (table 4.11).",
+  "plain": "The circuit breaker or fuse of this circuit lets through more current than the cable can withstand. In the event of an overload, the cable would heat up before the protection cuts off.",
+  "why": [
+    "The protection is there for the cable: it must cut off before the cable gets too hot. A “big” circuit breaker on a “small” cable is a fire risk inside the walls.",
+    "Maximum rating according to the RGIE (table 4.11, domestic installations): 1.5 mm² → 16 A circuit breaker (10 A fuse); 2.5 mm² → 20 A (16 A); 4 mm² → 25 A (20 A); 6 mm² → 40 A (32 A); 10 mm² → 63 A (50 A). (RGIE, 4.4.1.4)."
+  ],
+  "solutions": [
+    {
+      "title": "Reduce the rating of the protection",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Replace the circuit breaker with a rating suited to the cross-section (e.g. 16 A on 1.5 mm², 20 A on 2.5 mm²).",
+        "In Ampliplan: “Choose … A” button under the alert.",
+        "If the circuit breaker then trips often, the circuit is overloaded: split it in two."
+      ]
+    },
+    {
+      "title": "Increase the cable cross-section",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If the circuit needs this rating (oven, hob, charging station), replace the cable with a larger cross-section."
+      ]
+    },
+    {
+      "title": "Existing installation, values unknown",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Note the cross-section printed on the cable and the rating read on the protection, then enter them."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

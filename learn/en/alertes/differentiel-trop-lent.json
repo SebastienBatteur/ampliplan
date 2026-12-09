@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-TRIP",
+  "title": "RCD too slow to trip",
+  "description": "RCD “tripping time” alert: why an RCD must trip quickly, what value is expected, and what to do about it.",
+  "plain": "The time measured for the RCD to trip exceeds the reference value (300 ms in general, 500 ms for a selective “S” RCD).",
+  "why": [
+    "During an electric shock, every millisecond counts: a slow RCD lets the current flow through the body for longer.",
+    "This value comes from the product standards, not from the RGIE: it is a warning, not an established non-compliance."
+  ],
+  "solutions": [
+    {
+      "title": "Repeat the measurement",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Check that the tester is set to the right sensitivity and the right type (general or selective “S”).",
+        "Repeat the test and record the time in the project measurements."
+      ]
+    },
+    {
+      "title": "Replace the RCD",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If the measurement is confirmed, the mechanism is worn or dirty: replace the RCD with a new one, of the same sensitivity, at least type A. For the main RCD, at least 40 A (RGIE, 5.3.5.3 a)."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

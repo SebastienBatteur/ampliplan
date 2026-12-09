@@ -1,0 +1,49 @@
+{
+  "ruleId": "R-CABLE-MIN",
+  "title": "Cable cross-section below 1.5 mm²",
+  "description": "“Cross-section too small” alert: why a cable of less than 1.5 mm² is forbidden for a circuit, the exceptions, and how to correct it.",
+  "plain": "This cable is thinner than 1.5 mm², the minimum for a lighting or appliance circuit. Sockets even require 2.5 mm².",
+  "why": [
+    "A wire that is too thin heats up quickly. It then needs a protection with a very low rating, and the smallest appliance trips the circuit — or, if the protection is badly chosen, the cable overheats.",
+    "The RGIE sets the minimum cross-sections (RGIE, 5.2.1.2). Exceptions: 0.5 mm² for a control, monitoring, signalling or measuring circuit; 0.75 mm² for a circuit built into the board that supplies a single socket-outlet, with a protection suited to this cross-section."
+  ],
+  "solutions": [
+    {
+      "title": "Replace the cable",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Run a cable of at least 1.5 mm² (2.5 mm² if there are sockets) and adapt the protection if needed.",
+        "In Ampliplan: “1.5 mm² cable” button under the alert, or the “Cross-section” property."
+      ]
+    },
+    {
+      "title": "If it is a control cable",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "A cable used only for control, monitoring or signalling (push button for an impulse relay, doorbell, sensor) may be 0.5 mm². Enter it correctly in the project."
+      ]
+    },
+    {
+      "title": "Part from before 1981",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "For a part from before 1981, a smaller cross-section is still allowed <strong>under conditions</strong>: at least 1 mm², and a 1 mm² cable must be protected by a circuit breaker of 10 A or a fuse of 6 A at most. A notice must also say so on the board door.",
+        "Check the cross-section, the rating of the protection and the presence of the notice on site.",
+        "If the cross-section is below 1 mm², or if a 1 mm² cable is protected above 10 A (circuit breaker) or 6 A (fuse), the exception does not apply: replace the cable, or reduce the rating of the protection for a 1 mm² cable."
+      ]
+    },
+    {
+      "title": "Part carried out between 1/10/1981 and 16/5/1986",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "An EMCB or EMCVB cable of 1 mm², or a CTLB or VTLB cable of 0.75 mm², may stay in service if the circuit has no sockets, if its protection is suited to the cross-section, and if the installation was inspected under the old RGIE (RGIE, 8.2.2 point 5).",
+        "Ampliplan then switches the alert to “to check”: confirm these conditions on site."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

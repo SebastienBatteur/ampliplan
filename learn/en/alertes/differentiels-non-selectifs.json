@@ -1,0 +1,38 @@
+{
+  "ruleId": "R-RCD-SELECTIVITY",
+  "title": "Two cascaded RCDs not selective",
+  "description": "“No selectivity” alert between two RCDs: why one fault can cut everything, and how to choose the RCDs to avoid it.",
+  "plain": "Two RCDs of the same sensitivity are placed one behind the other (for example a 300 mA behind another 300 mA). In the event of a leak, both may trip at the same time, and the whole house is in the dark.",
+  "why": [
+    "This is not a non-compliance: safety is ensured. It is a matter of comfort and fault-finding: you want only the RCD closest to the fault to trip.",
+    "The RGIE requires selectivity only for safety circuits and critical circuits; in a house, it is good practice."
+  ],
+  "solutions": [
+    {
+      "title": "Put a more sensitive RCD downstream",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "The downstream RCD must be more sensitive: for example a 30 mA behind the main 300 mA. This reduces the risk of both tripping together, without removing it for a large fault."
+      ]
+    },
+    {
+      "title": "Use a selective RCD upstream",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Replace the main RCD with a selective model (marked “S”), which waits a little before tripping and lets the downstream one act."
+      ]
+    },
+    {
+      "title": "Correct the diagram",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If the two RCDs are actually side by side (in parallel) and not one behind the other, redraw them that way in the single-line diagram."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

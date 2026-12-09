@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-DOC-SUPPLY",
+  "title": "Spanning en aard van de stroom ontbreken",
+  "description": "Melding “spanning en aard van de stroom niet vermeld”: wat u op het eendraadsschema schrijft (230 V, 400 V…) en waar u het vindt.",
+  "plain": "Het eendraadsschema vermeldt de spanning en de aard van de stroom van de voeding niet, bijvoorbeeld “2 × 230 V ~ 50 Hz”.",
+  "why": [
+    "Het AREI vraagt dat de eendraadsschema’s en de situatieplannen de naam en de hoedanigheid van de verantwoordelijke van de uitvoering van het werk vermelden, evenals het adres van de installatie; de spanning en de aard van de stroom staan op het eendraadsschema (AREI, 3.1.2.1). De schema’s, plannen en documenten vermelden een nummer, een versie en de datum van die versie (AREI, 3.1.2). Een ontbrekende vermelding kan bij de controle als inbreuk worden genoteerd. Het is geen gebrek van de installatie zelf."
+  ],
+  "solutions": [
+    {
+      "title": "De voeding invullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Lees de gegevens van uw meter: eenfasig 230 V, driefasig 3 × 230 V of 3N × 400 V.",
+        "Open het tabblad <strong>Project</strong> en vul het “Net” in, bijvoorbeeld “2 × 230 V ~ 50 Hz” of “3N × 400 V ~ 50 Hz”."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

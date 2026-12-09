@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Differenzstrom-Schutzeinrichtung löst zu langsam aus — Ampliplan</title>
+<meta name="description" content="Meldung „Auslösezeit“ der Differenzstrom-Schutzeinrichtung: warum sie schnell abschalten muss, welcher Wert erwartet wird und was zu tun ist.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/alerte-differentiel-trop-lent.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/alerte-differentiel-trop-lent.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/alerte-differentiel-trop-lent.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/alerte-differentiel-trop-lent.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/alerte-differentiel-trop-lent.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/alerte-differentiel-trop-lent.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Differenzstrom-Schutzeinrichtung löst zu langsam aus","description":"Meldung „Auslösezeit“ der Differenzstrom-Schutzeinrichtung: warum sie schnell abschalten muss, welcher Wert erwartet wird und was zu tun ist.","inLanguage":"de","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/de/apprendre/alerte-differentiel-trop-lent.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Meldungen der Prüfung","item":"https://ampliplan.org/de/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Differenzstrom-Schutzeinrichtung löst zu langsam aus","item":"https://ampliplan.org/de/apprendre/alerte-differentiel-trop-lent.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Differenzstrom-Schutzeinrichtung löst zu langsam aus — Ampliplan">
+<meta property="og:description" content="Meldung „Auslösezeit“ der Differenzstrom-Schutzeinrichtung: warum sie schnell abschalten muss, welcher Wert erwartet wird und was zu tun ist.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/alerte-differentiel-trop-lent.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/alerte-differentiel-trop-lent.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/alerte-differentiel-trop-lent.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/alerte-differentiel-trop-lent.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn alert-page">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="alertes.html">Meldungen der Prüfung</a></nav>
+  <article>
+  <h1>Differenzstrom-Schutzeinrichtung löst zu langsam aus</h1>
+  <p class="alert-tags"><span class="alert-kind">Warnung</span> <span class="alert-hazard">Hohe Gefahr</span> <code>R-RCD-TRIP</code></p>
+  <blockquote class="alert-msg"><p>In Ampliplan angezeigte Meldung:</p><p>„Auslösezeit von … ms, über dem Referenzwert von … ms.“</p></blockquote>
+  <h2 id="en-clair">Kurz gesagt</h2>
+  <p class="lead">Die gemessene Zeit, bis die Differenzstrom-Schutzeinrichtung abschaltet, überschreitet den Referenzwert (300 ms im Allgemeinen, 500 ms bei einer selektiven Schutzeinrichtung „S“).</p>
+  <h2 id="pourquoi">Warum</h2>
+  <p>Bei einem elektrischen Schlag zählt jede Millisekunde: Eine langsame Differenzstrom-Schutzeinrichtung lässt den Strom länger durch den Körper fließen.</p>
+  <p>Dieser Wert stammt aus den Produktnormen, nicht aus der A.O.E.A.: Es ist eine Warnung, keine festgestellte Nichtkonformität.</p>
+  <h2 id="solutions">So beheben Sie es: die Lösungen</h2>
+  <ol class="alert-sols">
+    <li class="alert-sol">
+      <h3>Lösung 1: Die Messung wiederholen</h3>
+      <p class="alert-who"><strong>Wer:</strong> Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)</p>
+      <ol><li>Prüfen, dass das Prüfgerät auf die richtige Empfindlichkeit und den richtigen Typ (allgemein oder selektiv „S“) eingestellt ist.</li><li>Die Prüfung wiederholen und die Zeit in den Messungen des Projekts notieren.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Lösung 2: Die Differenzstrom-Schutzeinrichtung ersetzen</h3>
+      <p class="alert-who"><strong>Wer:</strong> Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)</p>
+      <ol><li>Bestätigt sich die Messung, ist der Mechanismus abgenutzt oder verschmutzt: die Differenzstrom-Schutzeinrichtung durch eine neue ersetzen, mit gleicher Empfindlichkeit, mindestens Typ A. Für die Haupt-Differenzstrom-Schutzeinrichtung mindestens 40 A (A.O.E.A., 5.3.5.3 a).</li></ol>
+    </li>
+  </ol>
+  <h2 id="regle">Die Regel</h2>
+  <p><strong>Art:</strong> Unzureichende Quelle.</p>
+  <p class="muted">Einstufung dieses Merkblatts, eigen zu Ampliplan und nicht zur A.O.E.A.: „Warnung“ sagt, was die Prüfung feststellen kann; „Hohe Gefahr“ schätzt das elektrische Risiko, falls der Mangel tatsächlich besteht. Fehlt eine Angabe oder ist sie nicht bestätigt, zeigt Ampliplan sie als „zu ergänzen“ oder „zu prüfen“ an, nie als Nichtkonformität.</p>
+  <p class="muted">Die Auslegung dieser Regel durch Ampliplan wurde noch nicht von einer Fachperson bestätigt. Der amtliche Text der A.O.E.A. und die zugelassene Stelle haben das letzte Wort. <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a>.</p>
+  </article>
+  <section class="learn-more"><h2 id="complements">Mehr erfahren</h2><p class="muted">Diese Artikel gibt es vorerst nur auf Französisch.</p><ul class="learn-list"><li><a href="../../apprendre/test-differentiel.html" hreflang="fr">Tester un différentiel</a><span>Le bouton test d’un différentiel, l’essai au testeur et le temps de déclenchement : ce que chaque essai vérifie et ce qu'Ampliplan attend.</span></li><li><a href="../../apprendre/differentiel.html" hreflang="fr">Le différentiel (30 mA, 300 mA)</a><span>Comment fonctionne un différentiel, pourquoi 300 mA en tête et 30 mA pour certains circuits en Belgique, et ce que signifient les types AC, A, F et B.</span></li></ul></section>
+  <p><a href="alertes.html">← Alle Meldungen der Prüfung</a></p>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

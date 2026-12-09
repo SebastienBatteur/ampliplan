@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-VDROP-RATING",
+  "title": "Voltage drop fine, but not at the rating",
+  "description": "“Voltage drop at the rating” alert: why the circuit complies with the power values entered, and what would change if more were added.",
+  "plain": "With the appliances entered, the voltage drop is fine. But if the circuit were loaded up to the rating of its circuit breaker, it would be too high. This is information, not a fault.",
+  "why": [
+    "Circuits change: a more powerful appliance or an extra socket can push it over the limit. This information is there so you do not forget it during future work."
+  ],
+  "solutions": [
+    {
+      "title": "Keep the power values up to date",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "This calculation calls for no correction with the appliances currently entered. If you add or change an appliance, enter it: Ampliplan redoes the calculation."
+      ]
+    },
+    {
+      "title": "Allow some margin",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "During work, a larger cross-section on this circuit removes the issue."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension"
+  ],
+  "updated": "2026-12-09"
+}

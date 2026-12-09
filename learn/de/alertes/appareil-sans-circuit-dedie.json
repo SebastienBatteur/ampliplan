@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-DEDICATED-CIRCUIT",
+  "title": "Gerät ohne eigenen Stromkreis",
+  "description": "Meldung „Gerät ohne eigenen Stromkreis“: welche Geräte in Belgien einen eigenen Stromkreis brauchen, warum, und wie Sie das beheben.",
+  "plain": "Dieses Gerät teilt seinen Stromkreis mit anderen Punkten. In einer Wohnung müssen bestimmte Geräte einen eigenen Stromkreis haben: Waschmaschine, Geschirrspüler, Wäschetrockner, Herd, Kochfeld, Backofen und jedes ortsfeste Gerät ab 2 600 W. Die Heizkörper einer ortsfesten Elektroheizung liegen auf einem oder mehreren Stromkreisen, die der Heizung vorbehalten sind. Eine Ladestation hat einen eigenen Stromkreis je Anschlusspunkt.",
+  "why": [
+    "Diese Geräte ziehen viel Strom, oft über lange Zeit. Auf einem gemeinsamen Stromkreis kann der Leitungsschutzschalter auslösen, wenn mehrere Geräte gleichzeitig laufen.",
+    "Anforderung der A.O.E.A.: 5.2.1.2 für die Haushaltsgeräte und die ortsfeste Heizung (A.O.E.A., 5.2.1.2); 7.22.3 für Ladestationen, die seit dem 1.11.2022 installiert oder ersetzt wurden.",
+    "In einem Teil, der vor dem 1.10.1981 ausgeführt wurde, oder vor dem 1.6.2020 und nach der alten A.O.E.A. geprüft, darf ein bestehender, nicht eigener Stromkreis in Betrieb bleiben (A.O.E.A., 8.2.1 Punkt 5; 8.2.2 Punkt 5). Die Abweichung gilt nur für bestehende Teile: ein neuer Anschluss folgt den aktuellen Regeln."
+  ],
+  "solutions": [
+    {
+      "title": "Einen Stromkreis für dieses Gerät verlegen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Ein Kabel vom Verteiler bis zum Gerät verlegen (2,5 mm² für eine Waschmaschine, mehr für ein Kochfeld oder einen Backofen je nach Leistung).",
+        "Einen eigenen Leitungsschutzschalter hinzufügen und ihn bei Waschgeräten hinter eine 30-mA-Differenzstrom-Schutzeinrichtung setzen.",
+        "In Ampliplan das Gerät auf seinen neuen Stromkreis verschieben."
+      ]
+    },
+    {
+      "title": "Die tatsächliche Leistung angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn das Gerät nicht in der Liste steht und weniger als 2 600 W verbraucht, geben Sie seine Leistung in den Eigenschaften an: Der Hinweis verschwindet."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau",
+    "puissance-energie"
+  ],
+  "updated": "2026-12-09"
+}

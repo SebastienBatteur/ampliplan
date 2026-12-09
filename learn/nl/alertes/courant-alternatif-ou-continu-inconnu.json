@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-CURRENT-UNKNOWN",
+  "title": "Kabel AC of DC niet vermeld (zonne-energie, batterij)",
+  "description": "Melding “soort stroom niet vermeld” op een kabel van panelen, omvormer of batterij: waarom u dat vermeldt en hoe.",
+  "plain": "Deze kabel ligt na zonnepanelen, een omvormer of een batterij, en het project zegt niet of hij wisselstroom (AC, zoals het net) of gelijkstroom (DC, zoals de panelen) voert. Ampliplan heeft zijn doorsnede dus niet kunnen controleren.",
+  "why": [
+    "De regels voor doorsnede en beveiliging zijn niet dezelfde bij gelijkstroom en wisselstroom. Liever dan te gissen, vraagt Ampliplan de informatie."
+  ],
+  "solutions": [
+    {
+      "title": "AC of DC opgeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Tussen de panelen en de omvormer, en tussen een batterij en haar omzetter: gelijkstroom (DC).",
+        "Tussen de omvormer en het verdeelbord: wisselstroom (AC).",
+        "Selecteer de kabel en kies AC of DC in zijn eigenschappen: bij AC worden de doorsnede en de beveiliging dan gecontroleerd."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

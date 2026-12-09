@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-RCD-TEST",
+  "title": "RCD test not compliant",
+  "description": "“RCD test” alert: what the test checks, why an RCD that does not trip is dangerous, and what to do next.",
+  "plain": "The RCD test failed (it does not trip, or not as it should), or it has not yet been done or recorded.",
+  "why": [
+    "The RCD is the protection that saves lives in the event of contact with a live wire. A stuck or too slow RCD no longer protects anything, with nothing to show it in normal use.",
+    "During an inspection visit, the approved body tests each RCD with its test button, then with a fault current of 2.5 to 2.75 times its sensitivity (RGIE, 6.5.7.2)."
+  ],
+  "solutions": [
+    {
+      "title": "Repeat the test properly",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Press the “T” button: the RCD must trip immediately.",
+        "Measure the tripping current and time with an RCD tester.",
+        "Record the result in the project measurements (Project tab)."
+      ]
+    },
+    {
+      "title": "Replace the RCD",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If the test button does nothing or the measurement is bad: replace the device with a model of the same sensitivity, at least type A. For the main RCD, at least 40 A, even if the old one was smaller (RGIE, 5.3.5.3 a).",
+        "Also check the wiring: a neutral shared between two RCDs or a neutral connected before the RCD prevents a correct test."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

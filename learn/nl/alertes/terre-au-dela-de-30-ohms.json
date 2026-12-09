@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EARTH-30",
+  "title": "Aarding boven 30 Ω: maatregelen toe te voegen",
+  "description": "Melding “aarding boven 30 Ω”: waarom een aarding tussen 30 en 100 Ω extra differentiëlen vraagt, en hoe u in orde komt.",
+  "plain": "De aarding meet meer dan 30 Ω (maar minder dan 100 Ω). Dat is toegelaten, op voorwaarde dat er beveiligingen bijkomen: minstens twee differentiëlen van 30 mA (elk ten hoogste 16 contactdozen) en, naast het hoofddifferentieel, een differentieel van ten hoogste 100 mA voor de andere stroombanen. Deze voorwaarden zijn niet allemaal vervuld.",
+  "why": [
+    "Met een middelmatige aarding laat een fout een hogere spanning op de omhulsels achter. Het AREI compenseert dat met gevoeligere differentiëlen, die sneller uitschakelen, en door de contactdozen te verdelen zodat één uitschakeling niet alles uitschakelt (AREI, 4.2.4.3 b).",
+    "Installatie waarvan de uitvoering vóór 1/6/2023 begonnen is: ze mag een differentieel van 30 mA voor de hele verlichting en een differentieel van 30 mA per stroombaan of groep stroombanen van ten hoogste 16 contactdozen in dienst houden (AREI, 6.5.8.1 punt 1; 8.2.1 punt 16; 8.2.2 punt 10). Ampliplan zet de melding dan op “na te kijken”."
+  ],
+  "solutions": [
+    {
+      "title": "De aarding terugbrengen tot 30 Ω of minder",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Bijkomende aardelektroden toevoegen, zoals bij een te hoge aarding: aardingspennen van minstens 1,50 m of een koperen geleider van 35 mm² ingegraven op 0,80 m over minstens 15 m.",
+        "Bij 30 Ω of minder zijn de aanvullende maatregelen niet meer nodig: het AREI vraagt ze boven 30 Ω."
+      ]
+    },
+    {
+      "title": "De gevraagde beveiligingen toevoegen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Minstens twee differentiëlen van 30 mA voorzien en de contactdozen verdelen: ten hoogste 16 enkelvoudige of meervoudige contactdozen op elk. Een vast toestel telt als één contactdoos; meerdere vaste toestellen bediend door eenzelfde schakelaar tellen ook als één contactdoos.",
+        "De andere stroombanen (die niet achter een 30 mA zitten) achter een differentieel van ten hoogste 100 mA plaatsen, toegevoegd naast het hoofddifferentieel, per stroombaan of per groep stroombanen.",
+        "Deze wijzigingen tekenen in het eendraadsschema: de melding verdwijnt zodra de voorwaarden vervuld zijn."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

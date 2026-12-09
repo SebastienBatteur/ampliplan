@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-HEAD-RATING",
+  "title": "Hoofddifferentieel van minder dan 40 A",
+  "description": "Melding “hoofddifferentieel van minder dan 40 A”: waarom het algemene differentieel minstens 40 A moet verdragen, en hoe u het vervangt.",
+  "plain": "Het differentieel aan het begin van de installatie heeft een kaliber (nominale stroom) van minder dan 40 A. Het AREI vraagt minstens 40 A.",
+  "why": [
+    "Alle stroom van de woning gaat door het hoofddifferentieel. Een differentieelschakelaar beschermt zichzelf niet tegen overbelasting: is hij te klein, dan warmt hij op.",
+    "Het AREI legt minstens 40 A op voor het hoofddifferentieel (AREI, 5.3.5.3 a). Een installatie waarvan de uitvoering vóór 16/9/1991 begonnen is, kan daarvan vrijgesteld zijn."
+  ],
+  "solutions": [
+    {
+      "title": "Het hoofddifferentieel vervangen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Het vervangen door een differentieelschakelaar van minstens 40 A, met dezelfde gevoeligheid, minstens type A. De elektricien kiest het juiste kaliber volgens de aansluiting.",
+        "Het kaliber bijwerken in de eigenschappen van het differentieel in Ampliplan."
+      ]
+    },
+    {
+      "title": "De waarde verbeteren als ze fout is",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Controleer het kaliber dat op het toestel gedrukt staat (bijv. “40 A”) en verbeter de eigenschap als ze verkeerd ingevoerd is."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

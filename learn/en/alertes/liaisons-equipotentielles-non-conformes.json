@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-BONDING",
+  "title": "Equipotential bonding not compliant",
+  "description": "“Equipotential bonding” alert: what these green-yellow wires to the water and gas pipes are for, why they are required and how to install them.",
+  "plain": "The metal pipes entering the house (water, gas, heating) and the metal structures must be connected to earth by green-yellow wires: this is the equipotential bonding. It is recorded as absent or not compliant.",
+  "why": [
+    "A metal pipe can bring in a voltage from outside, or pick one up during a fault. Connecting it to earth puts everything at the same potential: you cannot get a shock by touching a pipe and an appliance at the same time.",
+    "The RGIE requires the main equipotential bonding in every building (RGIE, 4.2.3.4 a). It is checked at the inspection. Exception: in a part of the installation built before 1/10/1981, it may be absent (RGIE, 8.2.1 point 13)."
+  ],
+  "solutions": [
+    {
+      "title": "Install the missing bonding",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Locate where each metal pipe enters (water, gas, heating) and the metal parts of the building structure.",
+        "Connect them to the earth bar with a green-yellow copper conductor of at least 6 mm² (and at least half the largest protective conductor; 25 mm² is always enough), fixed with a bonding clamp designed for the purpose (RGIE, 5.4.4.1).",
+        "Check the continuity of each bond with a measuring instrument."
+      ]
+    },
+    {
+      "title": "Record the result",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "In the <strong>Project</strong> tab, “Measurements” section, set “Equipotential bonding” to compliant once checked."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "continuite",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-PV-MANUAL",
+  "title": "Zonnepanelen: punten om na te kijken",
+  "description": "Melding “fotovoltaïsche installatie”: de specifieke maatregelen voor zonnepanelen die u moet nakijken (markering, etiketten, aarding van de kaders).",
+  "plain": "Het project bevat fotovoltaïsche panelen. Hun eigen regels (documenten, markering van de kabels, waarschuwingsborden, aarding van de kaders) worden niet automatisch gecontroleerd. Deze regels gelden voor huishoudelijke installaties van ten hoogste 10 kVA.",
+  "why": [
+    "Zonnepanelen leveren stroom zodra het licht is: zelfs met het verdeelbord uitgeschakeld blijft een deel van de installatie onder spanning. De etiketten en de markering beschermen wie eraan werkt; het AREI legt ze op (AREI, 7.112.2)."
+  ],
+  "solutions": [
+    {
+      "title": "De punten van 7.112 controleren",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Dossier beschikbaar: gebruiksaanwijzingen (werking en onderhoud), veiligheidsinstructies om in te grijpen, referenties en kenmerken van het materieel (AREI, 9.1.2).",
+        "Gelijkstroomgeleiders en wisselstroomgeleiders gemarkeerd.",
+        "Waarschuwingsborden voor elektrisch gevaar op de juiste plaatsen aangebracht, met “Niet onderbreken bij belasting” en “Elektrische installatie altijd onder spanning” (of gelijkwaardige vermeldingen).",
+        "Metalen kaders van de modules en hun structuren geaard, behalve als de fabrikant het verbiedt. De geleider heeft minstens de doorsnede van de beschermingsgeleider van de wisselstroomvoeding, en nooit minder dan 2,5 mm² met mechanische bescherming, of 4 mm² zonder."
+      ]
+    },
+    {
+      "title": "Het project aanvullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Teken de panelen, de omvormer en hun kabels, en vermeld voor elke kabel AC of DC."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

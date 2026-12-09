@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-RCD-TYPE-A",
+  "title": "Type AC RCD (type A required)",
+  "description": "“Type AC RCD” alert: why the RGIE requires type A in a dwelling, how to recognise the type and how to replace the device.",
+  "plain": "This RCD is type AC. In a dwelling, the RGIE requires at least type A.",
+  "why": [
+    "Modern appliances (washing machines, induction hobs, chargers for small devices, LED lighting, heat pumps) can produce “chopped” leakage currents that a type AC RCD does not detect well. Type A detects them. An EV charger also needs protection against DC leakage currents (RGIE, 7.22.4.1).",
+    "The RGIE requires RCDs of at least type A in a domestic installation (RGIE, 5.3.5.3 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Replace the RCD with a type A",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "The type is shown on the device by the letter and a small symbol (a sine wave alone = AC; a sine wave and half-waves = A).",
+        "Replace it with a type A model, of the same rating and the same sensitivity. It is a simple swap in the board.",
+        "In Ampliplan: the “Type A RCD” button under the alert, or the “RCD type” property."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-POLES-NO-NEUTRAL",
+  "title": "Leitungsschutzschalter 1P+N an einem 3 × 230-V-Netz",
+  "description": "Meldung „Netz ohne Neutralleiter“: warum ein Leitungsschutzschalter 1P+N an einem 3 × 230-V-Netz nicht genug schützt und wodurch Sie ihn ersetzen.",
+  "plain": "Ihr Netz ist vom Typ 3 × 230 V, ohne Neutralleiter: Beide Leiter jedes Stromkreises sind Außenleiter. Dieser Stromkreis ist aber durch einen Leitungsschutzschalter geschützt, der nur einen der beiden Leiter überwacht (1P oder 1P+N), oder dessen Polzahl nicht angegeben ist.",
+  "why": [
+    "An einem 3 × 230-V-Netz ist der blaue Leiter eines Stromkreises kein Neutralleiter mit 0 V: Er steht unter Spannung. Ein Leitungsschutzschalter 1P+N überwacht diesen zweiten Leiter nicht; ein Fehler an diesem Leiter wird möglicherweise nicht abgeschaltet.",
+    "Jeder Außenleiter muss seine eigene Überstromerfassung haben (A.O.E.A., 4.4.4.1 und 4.4.4.2). Einzige Ausnahme: ein FI/LS-Schalter, der einen Leiter überwacht und beide abschaltet; Ampliplan meldet sie als „zu prüfen“.",
+    "Ist die Polzahl nicht angegeben, lautet die Meldung „zu ergänzen“: Ampliplan schließt nicht auf eine Nichtkonformität, sondern fragt nach der Angabe."
+  ],
+  "solutions": [
+    {
+      "title": "Durch einen zweipoligen Leitungsschutzschalter (2P) ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Die Anlage abschalten und den Leitungsschutzschalter durch einen zweipoligen 2P mit gleichem Nennstrom und gleicher Charakteristik ersetzen.",
+        "In Ampliplan: Klicken Sie auf die Schaltfläche „Zweipoliger Leitungsschutzschalter (2P)“ unter der Meldung oder wählen Sie 2P in den Eigenschaften der Schutzeinrichtung."
+      ]
+    },
+    {
+      "title": "Das Netz korrigieren, wenn es ein Fehler ist",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Zeigt Ihr Zähler 230/400 V oder „3N“ an, hat das Netz einen Neutralleiter: Korrigieren Sie den Netztyp in der Registerkarte <strong>Projekt</strong>."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "disjoncteur"
+  ],
+  "updated": "2026-12-09"
+}

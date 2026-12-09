@@ -1,0 +1,43 @@
+{
+  "ruleId": "R-TNC",
+  "title": "TN-C-stelsel verboden",
+  "description": "Melding “TN-C-stelsel”: waarom TN-C verboden is in een woning en op de stroombaan van een laadinrichting, en hoe u overschakelt naar TN-C-S of TN-S.",
+  "plain": "In een TN-C-stelsel dient één enkele geleider (de PEN) tegelijk als nulgeleider en als beschermingsgeleider. Het AREI verbiedt dit in huishoudelijke installaties en voor de toegekende stroombaan van een laadinrichting.",
+  "why": [
+    "Als de PEN onderbroken raakt of losraakt, keert de stroom niet meer terug via de nulgeleider: de massa’s van de toestellen (metalen omhulsels) kunnen onder spanning komen, zonder dat een differentieel reageert, want er is geen afzonderlijke beschermingsgeleider.",
+    "Het AREI verbiedt TN-C daarom in huishoudelijke installaties, in de gemeenschappelijke delen van een appartementsgebouw en voor de toegekende stroombaan van een laadinrichting (AREI, 4.2.3.4 b.3). De PEN moet gesplitst worden in een nulgeleider en een beschermingsgeleider: dat is het TN-C-S-stelsel (splitsing op één punt) of TN-S (gescheiden vanaf het net).",
+    "Voor een bestaande installatie waarvan de werken vóór 1/4/2026 begonnen zijn, mogen tweefasige stroombanen waarvan de PEN kleiner is dan 10 mm² koper (16 mm² aluminium) in dienst blijven (AREI, 4.2.3.4 e; AREI, 6.5.8.2, 5.1). Ampliplan meldt dit als “na te kijken”: de afwijking moet aan het erkend organisme gemeld worden, en elke nieuwe stroombaan volgt de regel.",
+    "Ampliplan kent alleen de variant die voor het hele project is opgegeven. Als die niet is opgegeven, vraagt het ernaar. Bij TN-C-S vraagt het ook om na te kijken, als er een laadinrichting is, dat de splitsing van de PEN wel stroomopwaarts van haar stroombaan gebeurt."
+  ],
+  "solutions": [
+    {
+      "title": "De variant nakijken en invullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Vraag aan de netbeheerder of aan uw elektricien hoe het net aangesloten is: is de PEN gesplitst in nulgeleider en beschermingsgeleider, en waar?",
+        "Open het tabblad <strong>Project</strong>, kies het netsysteem “TN” en daarna de “Variant van het TN-stelsel”: TN-S, TN-C-S of TN-C."
+      ]
+    },
+    {
+      "title": "Overschakelen naar TN-C-S of TN-S",
+      "who": "Een elektricien, samen met de netbeheerder",
+      "steps": [
+        "De elektricien splitst de PEN in een nulgeleider en een beschermingsgeleider aan de oorsprong van de installatie, en verbindt de beschermingsgeleider daarna met de aardingsstrip.",
+        "Vanaf dat punt mogen nulgeleider en beschermingsgeleider nooit meer met elkaar verbonden worden.",
+        "Een erkend organisme controleert daarna de installatie."
+      ]
+    },
+    {
+      "title": "Laadinrichting bij TN-C-S",
+      "who": "Een elektricien",
+      "steps": [
+        "Kijk na dat de splitsing van de PEN stroomopwaarts ligt van het verdeelbord dat de laadinrichting voedt, en dat haar toegekende stroombaan wel een afzonderlijke beschermingsgeleider heeft."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}

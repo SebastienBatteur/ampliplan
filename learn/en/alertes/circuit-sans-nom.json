@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CIRCUIT-NAME",
+  "title": "Circuit without a name",
+  "description": "“Circuit without a name” alert: why you should name every circuit in the distribution board, and how to do it in Ampliplan in seconds.",
+  "plain": "This circuit has no plain-language name. The RGIE does not require a name such as “Kitchen sockets”, but a diagram where every circuit is named is much easier to read.",
+  "why": [
+    "On the day of a breakdown or of works, you need to know which circuit breaker to switch off. A clear name (“Kitchen sockets”, “Upstairs lighting”) saves searching and switching off the wrong circuit. It is also used on the board labels.",
+    "The RGIE does, however, require the protections and controls of each circuit to be marked clearly and durably, and each circuit to remain identifiable during inspections and works (RGIE, 3.1.3.1). On the single-line diagram, each circuit has its letter; Ampliplan assigns it automatically, with or without a name."
+  ],
+  "solutions": [
+    {
+      "title": "Name the circuit",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Select the protection of the circuit and fill in “Circuit name”.",
+        "Use the room and the use: “Living room sockets”, “Washing machine”, “Cellar lighting”."
+      ]
+    }
+  ],
+  "related": [
+    "organiser-tableau",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

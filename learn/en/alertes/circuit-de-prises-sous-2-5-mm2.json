@@ -1,0 +1,42 @@
+{
+  "ruleId": "R-SOCKET-SECTION",
+  "title": "Socket circuit under 2.5 mm²",
+  "description": "“Socket circuit in 1.5 mm²” alert: why sockets need 2.5 mm², the exceptions, and how to bring the circuit into compliance.",
+  "plain": "This circuit supplies sockets, but its cable is thinner than 2.5 mm² (often 1.5 mm²). Socket circuits need at least 2.5 mm².",
+  "why": [
+    "Powerful appliances are plugged into sockets (portable heater, kettle, vacuum cleaner), and their total is not known in advance. The RGIE therefore sets 2.5 mm² for socket circuits, whatever the actual use, except for the exceptions described below (single socket built into the board, part from before 1981). A 1.5 mm² cable must be protected by a circuit breaker of 16 A at most: the circuit offers less power, and the cable copes less well with an overload. The current a cable can carry also depends on how it is laid (embedded, in conduit, grouped with others).",
+    "The RGIE requires at least 2.5 mm² as soon as a circuit has a socket; only circuits without sockets may go down to 1.5 mm² (RGIE, 5.2.1.2). In 2.5 mm², the protection is at most 20 A with a circuit breaker or 16 A with a fuse (RGIE, 4.4.1.4, table 4.11)."
+  ],
+  "solutions": [
+    {
+      "title": "Replace the cable with 2.5 mm²",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Pull out the 1.5 mm² cable and run 2.5 mm² (often possible in the existing conduits).",
+        "Keep or fit a circuit breaker of 20 A at most.",
+        "In Ampliplan: the “2.5 mm² cable” button under the alert."
+      ]
+    },
+    {
+      "title": "Remove the sockets from the circuit",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If the circuit is mainly a lighting circuit, move the sockets to an existing 2.5 mm² socket circuit."
+      ]
+    },
+    {
+      "title": "Socket built into the board, or part from before 1981",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "A circuit built into the board that supplies a single simple socket outlet may be in 0.75 mm², if its protection suits that cross-section. Enter the number of socket outlets.",
+        "For a part from before 1981, a smaller cross-section is still accepted <strong>under conditions</strong>: at least 1 mm², and a 1 mm² cable must be protected by a circuit breaker of 10 A or a fuse of 6 A at most. A notice must also say so on the board door.",
+        "If the cross-section is under 1 mm², or if a 1 mm² cable is protected above 10 A (circuit breaker) or 6 A (fuse), the exception does not apply: the cable must be replaced."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

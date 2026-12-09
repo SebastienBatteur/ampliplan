@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-RCD30-MAX",
+  "title": "More than 8 circuits behind a 30 mA RCD",
+  "description": "“More than 8 circuits behind a 30 mA RCD” alert: why the RGIE sets the limit at 8, and how to split the circuits.",
+  "plain": "More than 8 final circuits are connected behind this same 30 mA RCD (a final circuit starts at the last circuit breaker or fuse). The maximum is 8 when this RCD protects sockets, lighting, the bathroom or the washing appliances.",
+  "why": [
+    "The small normal leakage currents of appliances add up: with too many circuits, the RCD trips for no apparent reason. And when it trips, a large part of the house is cut off.",
+    "The RGIE limits the number of final circuits per RCD of 30 mA or less to 8 when it protects these circuits (RGIE, 4.2.4.3 b); an extra 30 mA RCD added at the origin only for fixed appliances is not limited. An installation whose execution started before 1/6/2023 may keep more than 8 circuits in service (RGIE, 6.5.8.1 point 1; 8.2.1 point 16; 8.2.2 point 10)."
+  ],
+  "solutions": [
+    {
+      "title": "Add a 30 mA RCD and split the circuits",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Add a second 30 mA RCD, type A.",
+        "Split the circuits between the two, for example sockets on one and lighting on the other, or by floor.",
+        "Redraw the distribution in the single-line diagram."
+      ]
+    },
+    {
+      "title": "Work started before 1/6/2023: indicate it",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If the work on this board started before 1/6/2023 and no circuit has been added since, more than 8 circuits may stay in service: in the board properties, set “Work on this board started: Before 1/6/2023”. A circuit added after that date must follow the limit."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

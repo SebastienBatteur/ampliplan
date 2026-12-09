@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-DEDICATED-CIRCUIT",
+  "title": "Appliance without a dedicated circuit",
+  "description": "“Appliance without a dedicated circuit” alert: which appliances need their own circuit in Belgium, why, and how to fix it.",
+  "plain": "This appliance shares its circuit with other points. In a dwelling, some appliances must have a dedicated circuit: washing machine, dishwasher, tumble dryer, cooker, hob, oven, and any appliance in a fixed position of 2,600 W or more. The heaters of a fixed electric heating system are on one or more circuits reserved for heating. An EV charger has a dedicated circuit for each connection point.",
+  "why": [
+    "These appliances draw a lot of current, often for a long time. On a shared circuit, the circuit breaker may trip when several appliances run at the same time.",
+    "RGIE requirement: 5.2.1.2 for household appliances and fixed heating (RGIE, 5.2.1.2); 7.22.3 for chargers installed or replaced since 1/11/2022.",
+    "In a part built before 1/10/1981, or before 1/6/2020 and inspected under the old RGIE, an existing non-dedicated circuit may stay in service (RGIE, 8.2.1 point 5; 8.2.2 point 5). The derogation only covers existing parts: a new connection follows the current rules."
+  ],
+  "solutions": [
+    {
+      "title": "Run a circuit for this appliance",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Run a cable from the board to the appliance (2.5 mm² for a washing machine, more for a hob or an oven depending on its power).",
+        "Add a dedicated circuit breaker and, for washing appliances, place it behind a 30 mA RCD.",
+        "In Ampliplan, move the appliance to its new circuit."
+      ]
+    },
+    {
+      "title": "Enter the actual power",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If the appliance is not in the list and uses less than 2,600 W, enter its power in its properties: the alert disappears."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau",
+    "puissance-energie"
+  ],
+  "updated": "2026-12-09"
+}

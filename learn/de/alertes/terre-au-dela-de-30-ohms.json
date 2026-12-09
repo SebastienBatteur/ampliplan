@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EARTH-30",
+  "title": "Erdung über 30 Ω: Maßnahmen hinzuzufügen",
+  "description": "Meldung „Erdung über 30 Ω“: warum eine Erdung zwischen 30 und 100 Ω zusätzliche Differenzstrom-Schutzeinrichtungen verlangt und wie man sie erfüllt.",
+  "plain": "Die Erdung misst mehr als 30 Ω (aber weniger als 100 Ω). Das ist zulässig, sofern Schutzeinrichtungen hinzugefügt werden: mindestens zwei 30-mA-Differenzstrom-Schutzeinrichtungen (je höchstens 16 Steckdosen) und, zusätzlich zur Haupt-Differenzstrom-Schutzeinrichtung, eine Differenzstrom-Schutzeinrichtung von höchstens 100 mA für die übrigen Stromkreise. Diese Bedingungen sind nicht alle erfüllt.",
+  "why": [
+    "Bei einer mittelmäßigen Erdung hinterlässt ein Fehler eine höhere Spannung an den Gehäusen. Die A.O.E.A. gleicht das durch empfindlichere Differenzstrom-Schutzeinrichtungen aus, die früher abschalten, und durch eine Verteilung der Steckdosen, damit eine Auslösung nicht alles abschaltet (A.O.E.A., 4.2.4.3 b).",
+    "Anlage, deren Ausführung vor dem 1.6.2023 begonnen hat: Sie darf eine 30-mA-Differenzstrom-Schutzeinrichtung für die gesamte Beleuchtung und eine 30-mA-Differenzstrom-Schutzeinrichtung je Stromkreis oder Gruppe von Stromkreisen mit höchstens 16 Steckdosen in Betrieb behalten (A.O.E.A., 6.5.8.1 Punkt 1; 8.2.1 Punkt 16; 8.2.2 Punkt 10). Ampliplan setzt die Meldung dann auf „zu prüfen“."
+  ],
+  "solutions": [
+    {
+      "title": "Die Erdung auf 30 Ω oder weniger bringen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Zusätzliche Erder hinzufügen, wie bei einer zu hohen Erdung: Staberder von mindestens 1,50 m oder ein Kupferleiter von 35 mm², in 0,80 m Tiefe auf mindestens 15 m vergraben.",
+        "Bei 30 Ω oder weniger sind die Zusatzmaßnahmen nicht mehr nötig: Die A.O.E.A. verlangt sie über 30 Ω."
+      ]
+    },
+    {
+      "title": "Die verlangten Schutzeinrichtungen hinzufügen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Mindestens zwei 30-mA-Differenzstrom-Schutzeinrichtungen vorsehen und die Steckdosen verteilen: höchstens 16 Einfach- oder Mehrfachsteckdosen an jeder. Ein ortsfestes Gerät zählt als eine Steckdose; mehrere ortsfeste Geräte, die über denselben Schalter gesteuert werden, zählen ebenfalls als eine einzige Steckdose.",
+        "Die übrigen Stromkreise (die nicht hinter einer 30-mA-Schutzeinrichtung liegen) hinter eine Differenzstrom-Schutzeinrichtung von höchstens 100 mA setzen, die zusätzlich zur Haupt-Differenzstrom-Schutzeinrichtung hinzugefügt wird, je Stromkreis oder je Gruppe von Stromkreisen.",
+        "Diese Änderungen im Einstrich-Schema einzeichnen: Die Meldung verschwindet, wenn die Bedingungen erfüllt sind."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

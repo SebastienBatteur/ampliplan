@@ -1,0 +1,45 @@
+{
+  "ruleId": "R-VDROP",
+  "title": "Spannungsfall zu hoch",
+  "description": "Meldung „Spannungsfall“: was er bedeutet, warum ein langer Stromkreis Spannung verliert, und konkrete Lösungen, um ihn zu verringern.",
+  "plain": "Zwischen dem Zähler (oder dem Anfang des Stromkreises, wenn die vorgeschalteten Kabel nicht bekannt sind) und dem entferntesten Punkt sinkt die Spannung zu stark: mehr als 3 % bei einem reinen Beleuchtungsstromkreis, 5 % bei den übrigen. Das Kabel ist für den geforderten Strom zu lang oder zu dünn.",
+  "why": [
+    "Ein Gerät, das eine zu niedrige Spannung erhält, arbeitet schlecht (Motor, der sich abmüht, schwaches Licht), und das Kabel verliert Energie als Wärme.",
+    "Die A.O.E.A. verlangt, den Spannungsfall auf die Werte der Regeln der Technik zu begrenzen, damit die Geräte sicher funktionieren (A.O.E.A., 5.2.5); sie nennt keine Zahl. Die Schwellen von 3 % und 5 % sind Referenzwerte der Norm IEC 60364-5-52, die Ampliplan nicht einsehen konnte. Die Berechnung beruht außerdem auf Annahmen: eingegebene Längen, Leistungen (oder Nennstrom der Schutzeinrichtung, wenn sie fehlen). Das Überschreiten dieser Schwellen ist daher für sich allein keine Nichtkonformität: Es ist eine Warnung, die zu bestätigen ist."
+  ],
+  "solutions": [
+    {
+      "title": "Die tatsächlichen Leistungen angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Ohne Leistungen rechnet Ampliplan mit dem Nennstrom der Schutzeinrichtung, dem ungünstigsten Fall. Geben Sie die Leistung jedes Geräts des Stromkreises an: Die Berechnung wird realistisch, und der Hinweis verschwindet oft."
+      ]
+    },
+    {
+      "title": "Die Längen angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Fehlt die Länge eines Kabels, kann Ampliplan den Spannungsfall nicht berechnen und zeigt die Meldung „zu prüfen“ an. Geben Sie die Länge jedes Kabels des Stromkreises an."
+      ]
+    },
+    {
+      "title": "Den Querschnitt vergrößern",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Auf dem längsten Abschnitt zum nächstgrößeren Kabelquerschnitt wechseln (z. B. 2,5 → 4 mm²)."
+      ]
+    },
+    {
+      "title": "Den Stromkreis verkürzen oder teilen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Den Abgang näher heranbringen (Unterverteiler in der Nähe der Geräte) oder den Stromkreis in zwei kürzere Stromkreise teilen."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

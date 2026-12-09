@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-RCD-TYPE-A",
+  "title": "Differenzstrom-Schutzeinrichtung Typ AC (Typ A verlangt)",
+  "description": "Meldung „Differenzstrom-Schutzeinrichtung Typ AC“: warum die A.O.E.A. in einer Wohnung Typ A verlangt, wie Sie den Typ erkennen und ersetzen.",
+  "plain": "Diese Differenzstrom-Schutzeinrichtung ist vom Typ AC. In einer Wohnung verlangt die A.O.E.A. mindestens Typ A.",
+  "why": [
+    "Moderne Geräte (Waschmaschine, Induktionskochfeld, Ladegeräte für Kleingeräte, LED-Beleuchtung, Wärmepumpen) können „zerhackte“ Fehlerströme erzeugen, die eine Schutzeinrichtung Typ AC schlecht erkennt. Typ A erkennt sie. Eine Ladestation für ein Auto verlangt zusätzlich einen Schutz gegen Fehlerströme mit Gleichstromanteil (A.O.E.A., 7.22.4.1).",
+    "Die A.O.E.A. schreibt in einer Haushaltsanlage Differenzstrom-Schutzeinrichtungen mindestens vom Typ A vor (A.O.E.A., 5.3.5.3 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Die Differenzstrom-Schutzeinrichtung durch Typ A ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Der Typ ist auf dem Gerät durch den Buchstaben und ein kleines Symbol angegeben (nur eine Sinuswelle = AC; eine Sinuswelle und Halbwellen = A).",
+        "Durch ein Modell Typ A mit gleichem Nennstrom und gleicher Empfindlichkeit ersetzen. Das ist ein einfacher Austausch im Verteiler.",
+        "In Ampliplan: Schaltfläche „Differenzstrom-Schutzeinrichtung Typ A“ unter der Meldung oder Eigenschaft „Typ der Differenzstrom-Schutzeinrichtung“."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

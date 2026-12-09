@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-KIND-UNKNOWN",
+  "title": "Nieuwe of bestaande installatie?",
+  "description": "Melding “nieuwe of bestaande installatie”: waarom Ampliplan dat moet weten, en hoe u het opgeeft voor een juiste controle.",
+  "plain": "Het project zegt niet of het om een nieuwe of een bestaande installatie gaat. Intussen controleert Ampliplan ze als een nieuwe installatie, het strengste geval, behalve als de uitvoeringsdatum vóór 1/6/2020 ligt.",
+  "why": [
+    "De regels zijn niet dezelfde: een bestaande installatie geniet afwijkingen volgens haar periode, en wat niet getekend is, is er “onbekend” in plaats van “afwezig”. Een nieuwe installatie moet aan alle huidige regels voldoen."
+  ],
+  "solutions": [
+    {
+      "title": "Het type installatie opgeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong> en kies « Nieuwe installatie » of « Bestaande installatie » bij « Type installatie ».",
+        "Geef voor een bestaande installatie ook haar datum op als u die kent."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

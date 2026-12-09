@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-RCD30-DATE",
+  "title": "Date of works unknown (rules of 1/6/2023)",
+  "description": "“Board date unknown” alert: why the start date of the works changes the 30 mA rules, and how to enter it in Ampliplan.",
+  "plain": "It is not known whether the work on this part of the installation started before or after 1/6/2023. The 30 mA rules for sockets and lighting, and the limit of 8 circuits per 30 mA RCD, apply to installations started on or after that date. They also apply to significant modifications and extensions made since, for example adding a circuit or replacing the board with a different model.",
+  "why": [
+    "An installation started before 1/6/2023 may keep its socket and lighting circuits without 30 mA, and more than 8 circuits per 30 mA RCD. This also holds after minor modifications, but not after a significant modification or extension (RGIE, 6.5.8.1 point 1; 8.2.1 point 16; 8.2.2 point 10).",
+    "Project or works started before 1/6/2023 but inspected afterwards: the old rule is still possible, provided the approved body is informed and records it in the report (RGIE, 4.2.4.3 b, last paragraph). Without this date, Ampliplan assumes nothing and asks you for it.",
+    "The level of danger shown is that of the 30 mA protections at stake, not that of the date itself: as long as the date is missing, Ampliplan cannot say whether these protections are required."
+  ],
+  "solutions": [
+    {
+      "title": "Enter the date",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Select the board and, in its properties “Work on this board started”, choose “Before 1/6/2023” or “On or after 1/6/2023”, according to the date the works started.",
+        "A circuit added after 1/6/2023 follows the new rules: enter its own date in “Installed on”.",
+        "Or answer the question asked in the RGIE check panel."
+      ]
+    },
+    {
+      "title": "Find the date",
+      "who": "You, with your papers",
+      "steps": [
+        "Look for the report of the last inspection, the electrician’s invoice or the date written on the board diagram."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

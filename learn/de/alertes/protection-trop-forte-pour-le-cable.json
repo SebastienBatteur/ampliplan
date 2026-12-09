@@ -1,0 +1,41 @@
+{
+  "ruleId": "R-CABLE-PROT",
+  "title": "Leitungsschutzschalter zu stark für das Kabel",
+  "description": "Meldung „Schutzeinrichtung zu stark für das Kabel“: warum der Nennstrom zum Kabelquerschnitt passen muss und wie man korrigiert (Tabelle 4.11).",
+  "plain": "Der Leitungsschutzschalter oder die Sicherung dieses Stromkreises lässt mehr Strom durch, als das Kabel verträgt. Bei Überlast würde sich das Kabel erhitzen, bevor die Schutzeinrichtung abschaltet.",
+  "why": [
+    "Die Schutzeinrichtung ist für das Kabel da: Sie muss abschalten, bevor es zu heiß wird. Ein „großer“ Leitungsschutzschalter an einem „kleinen“ Kabel bedeutet Brandgefahr in den Wänden.",
+    "Höchster Nennstrom nach der A.O.E.A. (Tabelle 4.11, Hausinstallationen): 1,5 mm² → Leitungsschutzschalter 16 A (Sicherung 10 A); 2,5 mm² → 20 A (16 A); 4 mm² → 25 A (20 A); 6 mm² → 40 A (32 A); 10 mm² → 63 A (50 A). (A.O.E.A., 4.4.1.4)."
+  ],
+  "solutions": [
+    {
+      "title": "Den Nennstrom der Schutzeinrichtung verringern",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Den Leitungsschutzschalter durch einen zum Querschnitt passenden Nennstrom ersetzen (z. B. 16 A bei 1,5 mm², 20 A bei 2,5 mm²).",
+        "In Ampliplan: Schaltfläche „… A wählen“ unter der Meldung.",
+        "Wenn der Leitungsschutzschalter danach oft auslöst, ist der Stromkreis zu stark belastet: ihn in zwei aufteilen."
+      ]
+    },
+    {
+      "title": "Den Kabelquerschnitt erhöhen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Wenn der Stromkreis diesen Nennstrom braucht (Backofen, Kochfeld, Ladestation), das Kabel durch einen größeren Querschnitt ersetzen."
+      ]
+    },
+    {
+      "title": "Bestehende Anlage, Werte unbekannt",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Notieren Sie den auf dem Kabel aufgedruckten Querschnitt und den auf der Schutzeinrichtung abgelesenen Nennstrom und geben Sie sie dann ein."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

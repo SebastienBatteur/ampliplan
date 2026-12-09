@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-DOC-NUMBER",
+  "title": "Nummer van het dossier ontbreekt",
+  "description": "Melding “nummer van het dossier ontbreekt”: waarom het AREI een nummer, een versie en een datum op de schema’s vraagt, en waar u ze invult.",
+  "plain": "Het dossier heeft geen nummer. Het AREI vraagt een nummer, een versie en een datum op de schema’s, de plannen en de documenten.",
+  "why": [
+    "Met het nummer en de versie weet u welk schema overeenkomt met de werkelijke installatie, vooral na wijzigingen. Het AREI vraagt dat de eendraadsschema’s en de situatieplannen de naam en de hoedanigheid van de verantwoordelijke van de uitvoering van het werk vermelden, evenals het adres van de installatie; de spanning en de aard van de stroom staan op het eendraadsschema (AREI, 3.1.2.1). De schema’s, plannen en documenten vermelden een nummer, een versie en de datum van die versie (AREI, 3.1.2). Een ontbrekende vermelding kan bij de controle als inbreuk worden genoteerd. Het is geen gebrek van de installatie zelf."
+  ],
+  "solutions": [
+    {
+      "title": "Het dossier een nummer geven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open het tabblad <strong>Project</strong>, rubriek “Versies van het dossier”, en vul een nummer in (bijvoorbeeld het jaar en een volgnummer).",
+        "Voeg bij elke belangrijke wijziging een gedateerde versie toe."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

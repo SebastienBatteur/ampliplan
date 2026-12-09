@@ -1,0 +1,27 @@
+{
+  "ruleId": "R-COUNTRY-OPTION",
+  "title": "Value specific to another country",
+  "description": "“Value that does not exist in the country’s rule set” alert: why equipment from two countries is not mixed, and how to correct it.",
+  "plain": "A property of the project has a value that does not exist in the rules of the chosen country (for example a foreign cable designation or type of equipment).",
+  "why": [
+    "Designations and equipment are not interchangeable between countries: a cable or device allowed elsewhere is not necessarily allowed here, and the rules cannot check it."
+  ],
+  "solutions": [
+    {
+      "title": "Choose a value for the country",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Select the element concerned and choose a value from the list offered."
+      ]
+    },
+    {
+      "title": "Check the project’s country",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If the project concerns another country, choose it in the <strong>Project</strong> tab, “Country and regulation” field."
+      ]
+    }
+  ],
+  "related": [],
+  "updated": "2026-12-09"
+}

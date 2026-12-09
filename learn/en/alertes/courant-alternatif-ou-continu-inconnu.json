@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-CURRENT-UNKNOWN",
+  "title": "Cable AC or DC not specified (solar, battery)",
+  "description": "“Type of current not given” alert on a solar panel, inverter or battery cable: why to specify it and how.",
+  "plain": "This cable is located after solar panels, an inverter or a battery, and the project does not say whether it carries alternating current (AC, like the grid) or direct current (DC, like the panels). Ampliplan has therefore not been able to check its cross-section.",
+  "why": [
+    "The cross-section and protection rules are not the same for DC and AC. Rather than guess, Ampliplan asks for the information."
+  ],
+  "solutions": [
+    {
+      "title": "Enter AC or DC",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Between the panels and the inverter, and between a battery and its converter: direct current (DC).",
+        "Between the inverter and the board: alternating current (AC).",
+        "Select the cable and choose AC or DC in its properties: in AC, the cross-section and the protection are then checked."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

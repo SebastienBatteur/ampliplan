@@ -1,0 +1,43 @@
+{
+  "ruleId": "R-TNC",
+  "title": "TN-C-System verboten",
+  "description": "Meldung „TN-C-System“: warum TN-C in einer Wohnung und am Stromkreis einer Ladestation verboten ist und wie man auf TN-C-S oder TN-S umstellt.",
+  "plain": "In einem TN-C-System dient ein einziger Leiter (der PEN) zugleich als Neutralleiter und als Schutzleiter. Die A.O.E.A. verbietet das in Hausinstallationen und für den eigenen Stromkreis einer Ladestation.",
+  "why": [
+    "Wenn der PEN unterbrochen wird oder sich lockert, fließt der Strom nicht mehr über den Neutralleiter zurück: Die Körper der Geräte (Metallgehäuse) können unter Spannung geraten, ohne dass eine Differenzstrom-Schutzeinrichtung reagiert, da es keinen getrennten Schutzleiter gibt.",
+    "Die A.O.E.A. verbietet daher TN-C in Hausinstallationen, in den gemeinschaftlichen Teilen eines Appartementhauses und für den eigenen Stromkreis einer Ladestation (A.O.E.A., 4.2.3.4 b.3). Der PEN muss in einen Neutralleiter und einen Schutzleiter aufgeteilt werden: Das ist das TN-C-S-System (Aufteilung an einem Punkt) oder TN-S (getrennt ab dem Netz).",
+    "Bei einer bestehenden Anlage, deren Arbeiten vor dem 1.4.2026 begonnen haben, dürfen zweiphasige Stromkreise, deren PEN weniger als 10 mm² Kupfer (16 mm² Aluminium) hat, in Betrieb bleiben (A.O.E.A., 4.2.3.4 e; A.O.E.A., 6.5.8.2, 5.1). Ampliplan meldet es als „zu prüfen“: Die Abweichung muss der zugelassenen Stelle mitgeteilt werden, und jeder neue Stromkreis folgt der Regel.",
+    "Ampliplan kennt nur die für das ganze Projekt angegebene Variante. Wenn sie nicht angegeben ist, fragt es danach. Bei TN-C-S bittet es außerdem zu prüfen, ob die Aufteilung des PEN, falls eine Ladestation vorhanden ist, tatsächlich vor ihrem Stromkreis erfolgt."
+  ],
+  "solutions": [
+    {
+      "title": "Die Variante prüfen und angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Fragen Sie den Netzbetreiber oder Ihren Elektriker, wie das Netz angeschlossen ist: Ist der PEN in Neutral- und Schutzleiter aufgeteilt, und wo?",
+        "Öffnen Sie den Reiter <strong>Projekt</strong>, wählen Sie das System „TN“ und dann die „Variante des TN-Systems“: TN-S, TN-C-S oder TN-C."
+      ]
+    },
+    {
+      "title": "Auf TN-C-S oder TN-S umstellen",
+      "who": "Ein Elektriker, mit dem Netzbetreiber",
+      "steps": [
+        "Der Elektriker teilt den PEN am Ursprung der Anlage in einen Neutralleiter und einen Schutzleiter auf und verbindet dann den Schutzleiter mit der Erdungsschiene.",
+        "Ab diesem Punkt dürfen Neutral- und Schutzleiter nie wieder miteinander verbunden werden.",
+        "Anschließend kontrolliert eine zugelassene Stelle die Anlage."
+      ]
+    },
+    {
+      "title": "Ladestation bei TN-C-S",
+      "who": "Ein Elektriker",
+      "steps": [
+        "Prüfen Sie, dass die Aufteilung des PEN vor dem Verteiler liegt, der die Ladestation versorgt, und dass ihr eigener Stromkreis tatsächlich einen getrennten Schutzleiter hat."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}

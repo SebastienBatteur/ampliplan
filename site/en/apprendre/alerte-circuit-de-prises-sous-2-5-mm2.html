@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Socket circuit under 2.5 mm² — Ampliplan</title>
+<meta name="description" content="“Socket circuit in 1.5 mm²” alert: why sockets need 2.5 mm², the exceptions, and how to bring the circuit into compliance.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Socket circuit under 2.5 mm²","description":"“Socket circuit in 1.5 mm²” alert: why sockets need 2.5 mm², the exceptions, and how to bring the circuit into compliance.","inLanguage":"en","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/en/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Check alerts","item":"https://ampliplan.org/en/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Socket circuit under 2.5 mm²","item":"https://ampliplan.org/en/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Socket circuit under 2.5 mm² — Ampliplan">
+<meta property="og:description" content="“Socket circuit in 1.5 mm²” alert: why sockets need 2.5 mm², the exceptions, and how to bring the circuit into compliance.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/alerte-circuit-de-prises-sous-2-5-mm2.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn alert-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="alertes.html">Check alerts</a></nav>
+  <article>
+  <h1>Socket circuit under 2.5 mm²</h1>
+  <p class="alert-tags"><span class="alert-kind">Non-compliance</span> <span class="alert-hazard">Moderate hazard</span> <code>R-SOCKET-SECTION</code></p>
+  <blockquote class="alert-msg"><p>Message shown in Ampliplan:</p><p>“Socket circuit in … mm² (minimum 2.5 mm²).”</p></blockquote>
+  <h2 id="en-clair">In plain words</h2>
+  <p class="lead">This circuit supplies sockets, but its cable is thinner than 2.5 mm² (often 1.5 mm²). Socket circuits need at least 2.5 mm².</p>
+  <h2 id="pourquoi">Why</h2>
+  <p>Powerful appliances are plugged into sockets (portable heater, kettle, vacuum cleaner), and their total is not known in advance. The RGIE therefore sets 2.5 mm² for socket circuits, whatever the actual use, except for the exceptions described below (single socket built into the board, part from before 1981). A 1.5 mm² cable must be protected by a circuit breaker of 16 A at most: the circuit offers less power, and the cable copes less well with an overload. The current a cable can carry also depends on how it is laid (embedded, in conduit, grouped with others).</p>
+  <p>The RGIE requires at least 2.5 mm² as soon as a circuit has a socket; only circuits without sockets may go down to 1.5 mm² (RGIE, 5.2.1.2). In 2.5 mm², the protection is at most 20 A with a circuit breaker or 16 A with a fuse (RGIE, 4.4.1.4, table 4.11).</p>
+  <h2 id="solutions">How to fix it: the solutions</h2>
+  <ol class="alert-sols">
+    <li class="alert-sol">
+      <h3>Solution 1: Replace the cable with 2.5 mm²</h3>
+      <p class="alert-who"><strong>Who:</strong> An electrician (work in the board or on the circuits)</p>
+      <ol><li>Pull out the 1.5 mm² cable and run 2.5 mm² (often possible in the existing conduits).</li><li>Keep or fit a circuit breaker of 20 A at most.</li><li>In Ampliplan: the “2.5 mm² cable” button under the alert.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Solution 2: Remove the sockets from the circuit</h3>
+      <p class="alert-who"><strong>Who:</strong> An electrician (work in the board or on the circuits)</p>
+      <ol><li>If the circuit is mainly a lighting circuit, move the sockets to an existing 2.5 mm² socket circuit.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Solution 3: Socket built into the board, or part from before 1981</h3>
+      <p class="alert-who"><strong>Who:</strong> You, in Ampliplan</p>
+      <ol><li>A circuit built into the board that supplies a single simple socket outlet may be in 0.75 mm², if its protection suits that cross-section. Enter the number of socket outlets.</li><li>For a part from before 1981, a smaller cross-section is still accepted <strong>under conditions</strong>: at least 1 mm², and a 1 mm² cable must be protected by a circuit breaker of 10 A or a fuse of 6 A at most. A notice must also say so on the board door.</li><li>If the cross-section is under 1 mm², or if a 1 mm² cable is protected above 10 A (circuit breaker) or 6 A (fuse), the exception does not apply: the cable must be replaced.</li></ol>
+    </li>
+  </ol>
+  <h2 id="regle">The rule</h2>
+  <p><strong>Nature:</strong> RGIE requirement (verified reference). <strong>Reference text:</strong> RGIE Book 1, 5.2.1.2 (page 129) ; tableau 5.1 (page 129) ; 8.2.1 point 5 (page 274) ; 8.2.2 point 5 (page 277-278).</p>
+  <p class="muted">Classification of this sheet, specific to Ampliplan and not to the RGIE: “Non-compliance” says what the check can conclude; “Moderate hazard” estimates the electrical risk if the fault is real. When information is missing or unconfirmed, Ampliplan shows it as “to complete” or “to check”, never as a non-compliance.</p>
+  <p class="muted">Ampliplan’s interpretation of this rule has not yet been validated by a specialist. The official RGIE text and the approved inspection body have the final say. <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a>.</p>
+  </article>
+  <section class="learn-more"><h2 id="complements">Learn more</h2><p class="muted">These articles are only available in French for now.</p><ul class="learn-list"><li><a href="../../apprendre/section-des-cables.html" hreflang="fr">La section des câbles</a><span>1,5 mm² pour l’éclairage, 2,5 mm² pour les prises : comment la section d’un câble se choisit avec le calibre du disjoncteur, tableau des correspondances.</span></li><li><a href="../../apprendre/prise-de-courant.html" hreflang="fr">La prise de courant</a><span>Câbler des prises de courant en Belgique : terre obligatoire, 2,5 mm² et 20 A, 8 points par circuit, 30 mA, obturateurs, repiquage ou boîte de dérivation.</span></li></ul></section>
+  <p><a href="alertes.html">← All check alerts</a></p>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

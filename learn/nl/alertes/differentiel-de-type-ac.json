@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-RCD-TYPE-A",
+  "title": "Differentieel type AC (type A vereist)",
+  "description": "Melding “differentieel type AC”: waarom het AREI in een woning type A eist, hoe u het type herkent en het differentieel vervangt.",
+  "plain": "Dit differentieel is van type AC. In een woning eist het AREI minstens type A.",
+  "why": [
+    "Moderne toestellen (wasmachine, inductiekookplaten, laders van kleine toestellen, ledverlichting, warmtepompen) kunnen “afgekapte” lekstromen veroorzaken die een differentieel AC niet goed ziet. Type A detecteert ze. Een laadinrichting voor een auto vraagt bovendien een beveiliging tegen lekstromen in gelijkstroom (AREI, 7.22.4.1).",
+    "Het AREI legt differentiëlen van minstens type A op in een huishoudelijke installatie (AREI, 5.3.5.3 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Het differentieel door een type A vervangen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Het type staat op het toestel aangeduid met de letter en een klein symbool (alleen een sinusgolf = AC; een sinusgolf en halve golven = A).",
+        "Vervangen door een model van type A, met hetzelfde kaliber en dezelfde gevoeligheid. Het is een eenvoudige vervanging in het verdeelbord.",
+        "In Ampliplan: knop « Differentieel type A » onder de melding, of eigenschap « Type differentieel »."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

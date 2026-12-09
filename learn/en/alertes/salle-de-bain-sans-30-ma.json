@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-WETROOM-NAME",
+  "title": "Probable bathroom without a 30 mA RCD",
+  "description": "“The name suggests a bathroom” alert: why Ampliplan asks about the 30 mA RCD, and how to confirm or correct it.",
+  "plain": "The name of the circuit or room suggests a bathroom or shower, but the circuit is not behind a 30 mA RCD. Ampliplan asks you to confirm.",
+  "why": [
+    "The circuits of a room with a bath or shower must be protected by a 30 mA RCD (RGIE, 4.2.4.3 b). Ampliplan does not rely on the name alone: it is up to you to confirm it."
+  ],
+  "solutions": [
+    {
+      "title": "Confirm: it is a bathroom",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "In the properties of the circuit or point, set “Room with bath or shower” to “Yes”.",
+        "Then follow the <a href=\"alerte-differentiel-30-ma-exige.html\">30 mA RCD required</a> alert to put the circuit behind a 30 mA RCD."
+      ]
+    },
+    {
+      "title": "It is not a bathroom",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Set “Room with bath or shower” to “No” (for example for a separate toilet without a shower): the alert disappears."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

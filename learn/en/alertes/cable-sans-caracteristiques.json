@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-DATA-MISSING",
+  "title": "Cable: type, cross-section or conductors missing",
+  "description": "“Wiring without characteristics” alert: what to record for each cable on the diagram, and where to find it on the cable itself.",
+  "plain": "Some characteristics of this cable are missing: its type (XVB, VOB…), its cross-section or its number of conductors. The single-line diagram must show them.",
+  "why": [
+    "This information makes it possible to check that the cable suits the place where it is laid (embedded, buried, outdoors) and the current flowing through it (RGIE, 3.1.2.2 a).",
+    "For a part from before 1/10/1981, the simplified diagram may be limited to the type and the cross-section (RGIE, 8.2.1 point 7)."
+  ],
+  "solutions": [
+    {
+      "title": "Read and enter the characteristics",
+      "who": "You (with an electrician if needed)",
+      "steps": [
+        "Read the marking on the sheath: for example “XVB 3G2,5” = XVB cable, 3 conductors including earth, 2.5 mm².",
+        "In Ampliplan, select the wiring and fill in “Cable type”, “Cross-section” and the number of conductors."
+      ]
+    }
+  ],
+  "related": [
+    "types-de-cables",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

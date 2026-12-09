@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-DOC-NOT-DRAWN",
+  "title": "Element vor Ort vorhanden, aber nicht gezeichnet",
+  "description": "Meldung „vor Ort als vorhanden bestätigt, aber nicht gezeichnet“: warum das Schema zeigen muss, was existiert, und wie Sie es ergänzen.",
+  "plain": "Sie haben bestätigt, dass ein Betriebsmittel vor Ort existiert (Erder, Differenzstrom-Schutzeinrichtung …), aber es ist nicht gezeichnet. Die Anlage ist in diesem Punkt in Ordnung, das Schema aber unvollständig.",
+  "why": [
+    "Die A.O.E.A. verlangt, dass das Einstrich-Schema mindestens die Schutzeinrichtungen und die Differenzstrom-Schutzeinrichtungen mit ihrem Typ und ihren Kenndaten zeigt (A.O.E.A., 3.1.2.2 a). Ein vorhandenes, aber nicht gezeichnetes Betriebsmittel macht das Schema unvollständig. Es ist keine Nichtkonformität der Anlage."
+  ],
+  "solutions": [
+    {
+      "title": "Das Element zeichnen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Fügen Sie es im Einstrich-Schema an seiner Stelle hinzu (zum Beispiel den Erder unter der Erdungsschiene, die Haupt-Differenzstrom-Schutzeinrichtung am Anfang des Verteilers).",
+        "Füllen Sie seine Kenndaten aus (Empfindlichkeit, Nennstrom, gemessener Widerstand …)."
+      ]
+    }
+  ],
+  "related": [
+    "lire-unifilaire",
+    "symboles-electriques"
+  ],
+  "updated": "2026-12-09"
+}

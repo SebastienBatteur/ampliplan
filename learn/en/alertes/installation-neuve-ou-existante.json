@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-KIND-UNKNOWN",
+  "title": "New or existing installation?",
+  "description": "“New or existing installation” alert: why Ampliplan needs to know, and how to enter it for an accurate check.",
+  "plain": "The project does not say whether this is a new or an existing installation. Meanwhile, Ampliplan checks it as a new installation, the strictest case, unless its installation date is earlier than 1/6/2020.",
+  "why": [
+    "The rules are not the same: an existing installation benefits from derogations depending on its period, and what is not drawn is “unknown” there rather than “absent”. A new installation must meet all the current rules."
+  ],
+  "solutions": [
+    {
+      "title": "Enter the installation type",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the <strong>Project</strong> tab and choose “New installation” or “Existing installation” in “Installation type”.",
+        "For an existing installation, also enter its date if you know it."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

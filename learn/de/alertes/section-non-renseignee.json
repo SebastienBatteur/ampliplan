@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-SECTION-MISSING",
+  "title": "Kabelquerschnitt nicht angegeben",
+  "description": "Meldung „Querschnitt nicht angegeben“: wie man den Querschnitt eines Elektrokabels findet, warum das Schema ihn angeben muss und wo man ihn eingibt.",
+  "plain": "Der Querschnitt (die Stärke des Kupfers, in mm²) dieses Kabels ist nicht bekannt. Er ist auf dem Einstrich-Schema vorgeschrieben.",
+  "why": [
+    "Der Querschnitt bestimmt, welchen Strom das Kabel verträgt. Ohne ihn können weder Ampliplan noch die zugelassene Stelle prüfen, ob das Kabel richtig geschützt ist (A.O.E.A., 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Den Querschnitt ablesen und eingeben",
+      "who": "Sie (bei Bedarf mit einem Elektriker)",
+      "steps": [
+        "Der Querschnitt ist oft auf dem Mantel des Kabels aufgedruckt, zum Beispiel „3G2,5“ (3 Leiter mit 2,5 mm²) oder „3G1,5“.",
+        "Bei einem Einzeldraht im Rohr vergleichen Sie mit einem bekannten Draht: 1,5 mm² für die Beleuchtung, 2,5 mm² für die Steckdosen in den meisten Häusern.",
+        "Wählen Sie in Ampliplan die Leitung aus und geben Sie den „Querschnitt“ an."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

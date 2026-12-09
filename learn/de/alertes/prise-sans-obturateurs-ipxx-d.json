@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-SOCKET-IPXXD",
+  "title": "Steckdose ohne Shutter IPXX-D (seit 2025)",
+  "description": "Meldung „Steckdose ohne Schutz IPXX-D“: die seit dem 1.3.2025 geltende Shutter-Regel, was sie ändert und wie man sie erfüllt.",
+  "plain": "Seit dem 1.3.2025 müssen Steckdosen bis 16 A und 250 V den Schutz IPXX-D haben (in der Praxis Shutter): Man kann keinen Draht von 1 mm hineinstecken. Das gilt für Arbeiten, die seit diesem Datum begonnen haben; vorher nach den damaligen Regeln gesetzte Steckdosen dürfen bleiben. Diese Steckdose hat keine, oder man weiß es nicht.",
+  "why": [
+    "Das ist der Schutz von Kindern: Ohne Shutter berührt ein dünner Gegenstand, der in ein Loch geschoben wird, direkt ein Teil unter Spannung.",
+    "Anforderung der A.O.E.A. (A.O.E.A., 5.3.5.2 a). Ausnahmen: Steckdose, die ausschließlich einem oder mehreren Geräten mit bestimmtem Verwendungszweck vorbehalten ist, Steckdose in oder auf einem Verteiler, verriegelbare Steckdose, die beim Herausziehen des Steckers die Spannung abschaltet, und einige Sonderfälle (Camping, Jachthafen, vorübergehende Anlage, elektrischer Betriebsraum).",
+    "Wenn man nicht weiß, ob die Steckdose Shutter hat, bleibt die Meldung auf „zu ergänzen“: Es ist keine Nichtkonformität, solange das Fehlen nicht bestätigt ist. Eine vor dem 1.3.2025 gesetzte Steckdose fällt unter eine andere Meldung, die für ältere Steckdosen."
+  ],
+  "solutions": [
+    {
+      "title": "Eine Steckdose mit Shuttern setzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Die Steckdose durch ein Modell mit Shuttern ersetzen, das der belgischen Steckdosennorm entspricht (NBN C 61-112-1).",
+        "In Ampliplan: Schaltfläche „Steckdose mit Kindersicherung“ unter der Meldung."
+      ]
+    },
+    {
+      "title": "Einem Gerät vorbehaltene Steckdose",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn die Steckdose ausschließlich einem Gerät mit bestimmtem Verwendungszweck vorbehalten ist (Einbaukühlschrank, Dunstabzugshaube …), zeichnen Sie dieses Gerät im Einstrich-Schema unter der Steckdose ein: Ampliplan zeigt die Meldung nicht mehr an. Die A.O.E.A. sagt nicht, welche Geräte darunter fallen: Die zugelassene Stelle entscheidet."
+      ]
+    },
+    {
+      "title": "Bestandsaufnahme: prüfen",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Schauen Sie in die Löcher der Steckdose: Verschließen Kunststoffklappen den Zugang? Geben Sie es in ihren Eigenschaften an."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

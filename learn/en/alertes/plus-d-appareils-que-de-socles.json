@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-SOCKET-APPLIANCES",
+  "title": "More appliances than outlets on a socket",
+  "description": "“More appliances than outlets” alert: why Ampliplan flags a socket that carries too many appliances, and how to correct the drawing.",
+  "plain": "In the diagram, this socket carries more appliances than it has outlets (for example three appliances under a single socket). The drawing therefore does not match what is actually plugged in.",
+  "why": [
+    "This is an Ampliplan check, not an RGIE rule. The number of outlets is used for the bill of materials, the power balance and the voltage drop calculation. For the limit of 8 points per circuit, a multiple socket counts as a single point, whatever its number of outlets."
+  ],
+  "solutions": [
+    {
+      "title": "Enter the number of outlets",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If it is a double or triple socket, select it and enter the correct “Count”."
+      ]
+    },
+    {
+      "title": "One socket per appliance",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If they are different sockets, draw one socket per appliance."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-DOC-NUMBER",
+  "title": "Nummer des Dossiers fehlt",
+  "description": "Meldung „Nummer des Dossiers fehlt“: warum die A.O.E.A. eine Nummer, eine Version und ein Datum auf den Schemata verlangt und wo man sie eingibt.",
+  "plain": "Das Dossier hat keine Nummer. Die A.O.E.A. verlangt eine Nummer, eine Version und ein Datum auf den Schemata, den Plänen und den Dokumenten.",
+  "why": [
+    "Anhand von Nummer und Version weiß man, welches Schema der tatsächlichen Anlage entspricht, vor allem nach Änderungen. Die A.O.E.A. verlangt, dass die Einstrich-Schemata und die Lagepläne den Namen und die Eigenschaft des Verantwortlichen für die Arbeiten sowie die Adresse der Anlage tragen; Spannung und Stromart stehen auf dem Einstrich-Schema (A.O.E.A., 3.1.2.1). Schemata, Pläne und Dokumente tragen eine Nummer, eine Version und das Datum dieser Version (A.O.E.A., 3.1.2). Eine fehlende Angabe kann bei der Prüfung als Verstoß festgestellt werden. Es ist kein Mangel der Anlage selbst."
+  ],
+  "solutions": [
+    {
+      "title": "Dem Dossier eine Nummer geben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie den Reiter <strong>Projekt</strong>, Rubrik „Versionen der Unterlagen“, und geben Sie eine Nummer an (zum Beispiel das Jahr und eine laufende Nummer).",
+        "Fügen Sie bei jeder wichtigen Änderung eine datierte Version hinzu."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

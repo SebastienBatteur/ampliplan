@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-UNCONFIRMED",
+  "title": "Values read or imported, not confirmed",
+  "description": "“Values not confirmed” alert: why Ampliplan treats the check of an element read from a photo as indicative, and how to confirm it.",
+  "plain": "Some values were read from a photo or a document, imported from other software, or inferred, and nobody has confirmed them yet. The check results that depend on them are therefore indicative.",
+  "why": [
+    "A blurred photo or an old document can be misleading. Ampliplan does not want to state that an installation complies (or not) on the basis of an uncertain reading."
+  ],
+  "solutions": [
+    {
+      "title": "Check and confirm",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Look at the element on site and compare it with the values offered.",
+        "Confirm them in the Survey assistant, or correct them in the element’s properties."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

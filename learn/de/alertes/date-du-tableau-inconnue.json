@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-RCD30-DATE",
+  "title": "Datum der Arbeiten unbekannt (Regeln vom 1.6.2023)",
+  "description": "Meldung „Datum des Verteilers unbekannt“: warum der Beginn der Arbeiten die 30-mA-Regeln ändert und wie Sie ihn in Ampliplan angeben.",
+  "plain": "Es ist nicht bekannt, ob die Ausführung dieses Teils der Anlage vor oder nach dem 1.6.2023 begonnen hat. Die 30-mA-Regeln für Steckdosen und Beleuchtung sowie die Grenze von 8 Stromkreisen je 30 mA gelten für Anlagen, die ab diesem Datum begonnen wurden. Sie gelten auch für wesentliche Änderungen und Erweiterungen, die seitdem vorgenommen wurden, zum Beispiel das Hinzufügen eines Stromkreises oder den Ersatz des Verteilers durch ein anderes Modell.",
+  "why": [
+    "Eine vor dem 1.6.2023 begonnene Anlage darf ihre Steckdosen- und Beleuchtungsstromkreise ohne 30 mA und mehr als 8 Stromkreise je 30 mA behalten. Das gilt auch nach kleinen Änderungen, nicht nach einer wesentlichen Änderung oder Erweiterung (A.O.E.A., 6.5.8.1 Punkt 1; 8.2.1 Punkt 16; 8.2.2 Punkt 10).",
+    "Projekt oder Arbeiten vor dem 1.6.2023 begonnen, aber danach geprüft: Die alte Regel bleibt möglich, sofern die zugelassene Stelle darüber informiert wird, die es im Bericht vermerkt (A.O.E.A., 4.2.4.3 b, letzter Absatz). Ohne dieses Datum nimmt Ampliplan nichts an und fragt Sie danach.",
+    "Die angezeigte Gefahrenstufe ist die der betroffenen 30-mA-Schutzeinrichtungen, nicht die des Datums selbst: Solange das Datum fehlt, kann Ampliplan nicht sagen, ob diese Schutzeinrichtungen verlangt sind."
+  ],
+  "solutions": [
+    {
+      "title": "Das Datum angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wählen Sie den Verteiler aus und wählen Sie in seinen Eigenschaften unter „Arbeiten an diesem Verteiler begonnen“ „Vor dem 1.6.2023“ oder „Am 1.6.2023 oder danach“, je nachdem, wann die Arbeiten begonnen haben.",
+        "Ein nach dem 1.6.2023 hinzugefügter Stromkreis folgt den neuen Regeln: Geben Sie sein eigenes Datum unter „Ausgeführt am“ an.",
+        "Oder beantworten Sie die Frage im Bereich „A.O.E.A.-Prüfung“."
+      ]
+    },
+    {
+      "title": "Das Datum wiederfinden",
+      "who": "Sie, mit Ihren Unterlagen",
+      "steps": [
+        "Suchen Sie das Protokoll der letzten Prüfung, die Rechnung des Elektrikers oder das auf dem Schema des Verteilers notierte Datum."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

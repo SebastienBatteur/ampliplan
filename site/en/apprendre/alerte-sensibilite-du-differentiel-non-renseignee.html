@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>RCD sensitivity not given — Ampliplan</title>
+<meta name="description" content="“RCD sensitivity not given” alert: where to read 30 mA or 300 mA on the device, why it matters and how to enter it.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"RCD sensitivity not given","description":"“RCD sensitivity not given” alert: where to read 30 mA or 300 mA on the device, why it matters and how to enter it.","inLanguage":"en","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/en/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Check alerts","item":"https://ampliplan.org/en/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"RCD sensitivity not given","item":"https://ampliplan.org/en/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="RCD sensitivity not given — Ampliplan">
+<meta property="og:description" content="“RCD sensitivity not given” alert: where to read 30 mA or 300 mA on the device, why it matters and how to enter it.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/alerte-sensibilite-du-differentiel-non-renseignee.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn alert-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="alertes.html">Check alerts</a></nav>
+  <article>
+  <h1>RCD sensitivity not given</h1>
+  <p class="alert-tags"><span class="alert-kind">Information to complete</span> <span class="alert-hazard">Moderate hazard</span> <code>R-RCD-SENS-MISSING</code></p>
+  <blockquote class="alert-msg"><p>Message shown in Ampliplan:</p><p>“RCD sensitivity missing.”</p></blockquote>
+  <h2 id="en-clair">In plain words</h2>
+  <p class="lead">It is not known whether this RCD is 30 mA, 300 mA or something else. Without this value, Ampliplan cannot check that the right circuits are protected.</p>
+  <h2 id="pourquoi">Why</h2>
+  <p>The sensitivity is the leakage current that makes the RCD trip. The RGIE requires 300 mA or less at the origin of the installation, and 30 mA or less for bathrooms, laundry and, for an installation started on or after 1/6/2023 or a circuit added since, sockets and lighting (RGIE, 4.2.4.3 b).</p>
+  <h2 id="solutions">How to fix it</h2>
+  <ol class="alert-sols">
+    <li class="alert-sol">
+      <h3>Read the sensitivity and enter it</h3>
+      <p class="alert-who"><strong>Who:</strong> You, looking at the devices in the board</p>
+      <ol><li>On the front of the RCD, look for “IΔn” followed by a value: 30 mA (0.03 A), 100 mA or 300 mA (0.3 A).</li><li>In Ampliplan, select the RCD and enter the “Residual current” in its properties.</li></ol>
+    </li>
+  </ol>
+  <h2 id="regle">The rule</h2>
+  <p><strong>Nature:</strong> RGIE requirement (verified reference). <strong>Reference text:</strong> RGIE Book 1, 3.1.2.2 a (page 64) ; 8.2.1 point 7 (page 275) ; 8.2.1, 7 (page 274).</p>
+  <p class="muted">Classification of this sheet, specific to Ampliplan and not to the RGIE: “Information to complete” says what the check can conclude; “Moderate hazard” estimates the electrical risk if the fault is real. When information is missing or unconfirmed, Ampliplan shows it as “to complete” or “to check”, never as a non-compliance.</p>
+  <p class="muted">Ampliplan’s interpretation of this rule has not yet been validated by a specialist. The official RGIE text and the approved inspection body have the final say. <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a>.</p>
+  </article>
+  <section class="learn-more"><h2 id="complements">Learn more</h2><p class="muted">These articles are only available in French for now.</p><ul class="learn-list"><li><a href="../../apprendre/differentiel.html" hreflang="fr">Le différentiel (30 mA, 300 mA)</a><span>Comment fonctionne un différentiel, pourquoi 300 mA en tête et 30 mA pour certains circuits en Belgique, et ce que signifient les types AC, A, F et B.</span></li></ul></section>
+  <p><a href="alertes.html">← All check alerts</a></p>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

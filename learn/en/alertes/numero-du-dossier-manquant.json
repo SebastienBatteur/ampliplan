@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-DOC-NUMBER",
+  "title": "File number missing",
+  "description": "“File number missing” alert: why the RGIE requires a number, a version and a date on the diagrams, and where to enter them.",
+  "plain": "The file has no number. The RGIE requires a number, a version and a date on the diagrams, plans and documents.",
+  "why": [
+    "The number and version show which diagram matches the actual installation, especially after changes. The RGIE requires the single-line diagrams and the position plans to show the name and capacity of the person responsible for the work, as well as the address of the installation; the voltage and the type of current appear on the single-line diagram (RGIE, 3.1.2.1). Diagrams, plans and documents carry a number, a version and the date of that version (RGIE, 3.1.2). A missing entry can be recorded as an infringement during the inspection. It is not a fault in the installation itself."
+  ],
+  "solutions": [
+    {
+      "title": "Give the file a number",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the <strong>Project</strong> tab, “File versions” section, and enter a number (for example the year and a sequence number).",
+        "With each significant change, add a dated version."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

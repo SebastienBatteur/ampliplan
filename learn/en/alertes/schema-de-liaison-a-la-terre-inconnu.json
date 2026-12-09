@@ -1,0 +1,26 @@
+{
+  "ruleId": "R-EARTHING-UNKNOWN",
+  "title": "Earthing system unknown",
+  "description": "“Earthing system unknown” alert: what TT, TN and IT mean, how to find out which one you have and where to enter it.",
+  "plain": "The project does not say how the network is connected to earth (TT, TN or IT). Ampliplan does not assume it: it must be checked and entered.",
+  "why": [
+    "The earthing system says how the network and the exposed conductive parts of the installation are connected to earth, and therefore how a fault is cleared. It is printed in the title block of the file.",
+    "The RGIE distinguishes three systems: <strong>TT</strong>, one point of the network connected to earth and the exposed conductive parts connected to their own earth electrode, independent of the network’s; <strong>TN</strong>, the exposed conductive parts connected to the earthed point of the network; <strong>IT</strong>, no point of the network connected directly to earth (or only through a high impedance)."
+  ],
+  "solutions": [
+    {
+      "title": "Check and enter it",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Ask the distribution grid operator, or your electrician, for your network’s earthing system: it depends on the network that supplies the street.",
+        "The report of a previous inspection often states it too.",
+        "Open the <strong>Project</strong> tab and choose the “Earthing system”."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}

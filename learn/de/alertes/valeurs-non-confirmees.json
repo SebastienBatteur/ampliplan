@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-UNCONFIRMED",
+  "title": "Abgelesene oder importierte Werte, nicht bestätigt",
+  "description": "Meldung „Werte nicht bestätigt“: warum Ampliplan die Prüfung eines von einem Foto abgelesenen Elements als unverbindlich behandelt und wie man es bestätigt.",
+  "plain": "Einige Werte wurden von einem Foto oder Dokument abgelesen, aus einer anderen Software importiert oder abgeleitet, und niemand hat sie bisher bestätigt. Die davon abhängigen Prüfergebnisse sind daher unverbindlich.",
+  "why": [
+    "Ein unscharfes Foto oder ein altes Dokument können täuschen. Ampliplan will nicht auf Grundlage einer unsicheren Ablesung behaupten, dass eine Anlage konform ist (oder nicht)."
+  ],
+  "solutions": [
+    {
+      "title": "Prüfen und bestätigen",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Sehen Sie sich das Element vor Ort an und vergleichen Sie es mit den vorgeschlagenen Werten.",
+        "Bestätigen Sie sie im Assistenten oder korrigieren Sie sie in den Eigenschaften des Elements."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

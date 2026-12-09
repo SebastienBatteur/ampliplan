@@ -1,0 +1,42 @@
+{
+  "ruleId": "R-INSULATION",
+  "title": "Isolatieweerstand onvoldoende",
+  "description": "Melding “isolatieweerstand onvoldoende”: wat de isolatie meet, waarom 0,5 MΩ het minimum is en hoe u de fout opspoort en herstelt.",
+  "plain": "De isolatiemeting is te laag: ergens “lekt” de stroom tussen de draden of naar de aarde, via een beschadigde isolatie, vocht of een defect toestel. Het minimum is 0,5 MΩ voor een stroombaan op 230 V of 400 V.",
+  "why": [
+    "Een zwakke isolatie is het begin van een fout: ze doet het differentieel willekeurig uitschakelen, warmt op en kan eindigen in kortsluiting of brand. Ze kan ook een massa onder spanning zetten.",
+    "Het AREI legt voor elke stroombaan, met de toestellen losgekoppeld, een minimum vast gelijk aan 1 000 keer de testspanning. Op 230 V of 400 V gebeurt de test onder 500 V gelijkspanning: het minimum is dus 0,5 MΩ. Bij zeer lage spanning gevoed door een veiligheidstransformator is het 0,25 MΩ onder 250 V, en mag de meting weggelaten worden (AREI, 6.4.5.1)."
+  ],
+  "solutions": [
+    {
+      "title": "De defecte stroombaan opsporen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Alle verbruikstoestellen loskoppelen, ook die welke rechtstreeks aangesloten zijn: het AREI meet de isolatie met de toestellen losgekoppeld.",
+        "Stroombaan per stroombaan meten met een isolatiemeter (500 V).",
+        "Op de defecte stroombaan de dozen een voor een openen om het foute stuk af te zonderen."
+      ]
+    },
+    {
+      "title": "De oorzaak herstellen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Vaak voorkomende oorzaken: water in een doos of een buitenverlichtingstoestel, kabel doorboord door een nagel of een schroef, versleten verwarmingsweerstand van een boiler of oven, vochtige tuincontactdoos.",
+        "De betrokken dozen of toestellen drogen en vervangen; het beschadigde stuk kabel vervangen.",
+        "De meting opnieuw doen."
+      ]
+    },
+    {
+      "title": "De waarden per stroombaan invoeren",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Noteer in het tabblad <strong>Project</strong>, rubriek « Metingen », de waarde van elke stroombaan (« Isolatie per stroombaan »): Ampliplan toont dan welke stroombaan een probleem geeft."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-isolement",
+    "differentiel-qui-saute"
+  ],
+  "updated": "2026-12-09"
+}

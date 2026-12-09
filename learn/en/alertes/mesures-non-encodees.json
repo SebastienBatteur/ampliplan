@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-MEAS-MISSING",
+  "title": "Measurements not entered (earth, insulation)",
+  "description": "“Measurements not entered” alert: which measurements to record in the file, why they are required and how to obtain and enter them.",
+  "plain": "The project does not yet contain the two basic measurements: the resistance of the earth electrode and the insulation resistance. The check therefore cannot verify them.",
+  "why": [
+    "Earth and insulation are measured and recorded when an installation is inspected (RGIE, 6.4.5.1 and 6.4.5.2). Having them in the file lets you spot a problem before the approved body’s visit."
+  ],
+  "solutions": [
+    {
+      "title": "Have them measured",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Measurement of the earth electrode resistance (in ohms).",
+        "Measurement of the insulation of each circuit, at 500 V, with appliances disconnected (in megohms)."
+      ]
+    },
+    {
+      "title": "Enter the values",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the <strong>Project</strong> tab, “Measurements” section, and enter the earth resistance, the insulation (preferably circuit by circuit) and the date of the measurements.",
+        "They will appear on the “Measurements” page of the printed file."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "resistance-isolement",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

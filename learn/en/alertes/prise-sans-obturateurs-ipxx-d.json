@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-SOCKET-IPXXD",
+  "title": "Socket without IPXX-D shutters (since 2025)",
+  "description": "“Socket without IPXX-D protection” alert: the shutter rule in force since 1/3/2025, what it changes and how to comply with it.",
+  "plain": "Since 1/3/2025, sockets of 16 A and 250 V or less must have IPXX-D protection (in practice, shutters): a 1 mm wire cannot be pushed into them. This applies to work started since that date; sockets installed before, under the rules of the time, may stay. This socket does not have it, or it is not known.",
+  "why": [
+    "This is child protection: without shutters, a thin object slipped into a hole touches a live part directly.",
+    "An RGIE requirement (RGIE, 5.3.5.2 a). Exceptions: a socket reserved exclusively for one or more appliances with a specific use, a socket placed in or on a board, an interlocked socket that cuts the voltage when the plug is removed, and a few special cases (camping, marina, temporary installation, electrical service room).",
+    "If it is not known whether the socket has shutters, the alert stays “to complete”: it is not a non-compliance until the absence is confirmed. A socket installed before 1/3/2025 falls under another alert, the one for older sockets."
+  ],
+  "solutions": [
+    {
+      "title": "Fit a socket with shutters",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Replace the socket with a model with shutters, complying with the Belgian socket standard (NBN C 61-112-1).",
+        "In Ampliplan: “Socket with shutters” button under the alert."
+      ]
+    },
+    {
+      "title": "Socket reserved for one appliance",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If the socket is reserved exclusively for one appliance with a specific use (built-in fridge, cooker hood…), draw that appliance under the socket in the single-line diagram: Ampliplan no longer shows the alert. The RGIE does not say which appliances fall into this case: the approved body decides."
+      ]
+    },
+    {
+      "title": "Survey: check",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Look into the holes of the socket: do plastic flaps close off access? Enter it in its properties."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

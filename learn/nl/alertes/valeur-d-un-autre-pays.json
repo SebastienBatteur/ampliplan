@@ -1,0 +1,27 @@
+{
+  "ruleId": "R-COUNTRY-OPTION",
+  "title": "Waarde eigen aan een ander land",
+  "description": "Melding “waarde die niet bestaat in het referentiekader van het land”: waarom u het materieel van twee landen niet mengt, en hoe u verbetert.",
+  "plain": "Een eigenschap van het project heeft een waarde die niet bestaat in de regels van het gekozen land (bijvoorbeeld een buitenlandse kabelbenaming of een buitenlands type materieel).",
+  "why": [
+    "Benamingen en materieel zijn niet uitwisselbaar van het ene land naar het andere: een kabel of toestel dat elders toegelaten is, is dat hier niet noodzakelijk, en de regels kunnen het niet controleren."
+  ],
+  "solutions": [
+    {
+      "title": "Een waarde van het land kiezen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Selecteer het betrokken element en kies een waarde uit de voorgestelde lijst."
+      ]
+    },
+    {
+      "title": "Het land van het project nakijken",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Gaat het project over een ander land, kies het dan in het tabblad <strong>Project</strong>, veld “Land en reglementering”."
+      ]
+    }
+  ],
+  "related": [],
+  "updated": "2026-12-09"
+}

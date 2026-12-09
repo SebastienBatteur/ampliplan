@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-DATA-MISSING",
+  "title": "Kabel: type, doorsnede of geleiders ontbreken",
+  "description": "Melding “leiding zonder kenmerken”: welke gegevens u voor elke kabel van het schema noteert, en waar u ze op de kabel vindt.",
+  "plain": "Er ontbreken kenmerken van deze kabel: het type (XVB, VOB…), de doorsnede of het aantal geleiders. Het eendraadsschema moet ze vermelden.",
+  "why": [
+    "Met deze gegevens kunt u nagaan of de kabel geschikt is voor de plaats waar hij ligt (ingewerkt, ingegraven, buiten) en voor de stroom die erdoor loopt (AREI, 3.1.2.2 a).",
+    "Voor een deel van vóór 1/10/1981 mag het vereenvoudigde schema zich beperken tot het type en de doorsnede (AREI, 8.2.1 punt 7)."
+  ],
+  "solutions": [
+    {
+      "title": "De kenmerken opnemen en invoeren",
+      "who": "U (zo nodig met een elektricien)",
+      "steps": [
+        "Lees het opschrift op de mantel: bijvoorbeeld “XVB 3G2,5” = kabel XVB, 3 geleiders waarvan de aarde, 2,5 mm².",
+        "Selecteer in Ampliplan de leiding en vul « Kabeltype », « Doorsnede » en het aantal geleiders in."
+      ]
+    }
+  ],
+  "related": [
+    "types-de-cables",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

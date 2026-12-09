@@ -1,0 +1,50 @@
+{
+  "ruleId": "R-BATH-SOCKET",
+  "title": "Steckdose in einem Badezimmer: Bereich zu prüfen",
+  "description": "Meldung „Steckdose in einem Raum mit Badewanne oder Dusche“: die Bereiche 0, 1 und 2 erklärt, wo eine Steckdose zulässig ist und wie man korrigiert.",
+  "plain": "In einem Raum mit Badewanne oder Dusche befindet sich eine Steckdose. Je nach ihrem Abstand zur Badewanne oder Dusche (ihrem „Bereich“) kann sie verboten oder an Bedingungen geknüpft sein. Ampliplan kennt die Höhe nicht: Es muss vor Ort geprüft werden.",
+  "why": [
+    "Rund um eine Badewanne oder eine Dusche legt die A.O.E.A. Bereiche fest, die sich für beide unterscheiden. <strong>Badewanne</strong>: Bereich 0 (das Innere), Bereich 1 (darüber, bis 2,25 m), Bereich 2 (ein Streifen von 0,60 m um den Bereich 1). <strong>Dusche</strong>: Bereich 1 bis 1,20 m um die feste Wasserzufuhr (die Armatur oder den fest montierten Duschkopf), ebenfalls ein Bereich 0, außer bei einer tiefen Duschwanne, und kein Bereich 2. Je näher am Wasser, desto strenger die Regeln.",
+    "Eine Steckdose ist im Bereich 0 verboten; im Bereich 1 nur mit Sicherheitskleinspannung (SELV); im Bereich 2 nur mit SELV, hinter einer Differenzstrom-Schutzeinrichtung mit sehr hoher Empfindlichkeit (höchstens 10 mA) oder mit einem eigenen Trenntransformator von höchstens 100 W, wie eine Rasiersteckdose (A.O.E.A., 7.1.5.2).",
+    "Badezimmer, dessen Arbeiten vor dem 1.3.2025 begonnen haben: Die alten Bereiche können gelten. Der Bereich 1 beschränkt sich dann auf den Raum über der Badewanne oder der Duschwanne, und eine Dusche hat auch einen Bereich 2 von 0,60 m darum herum (A.O.E.A., 7.1.1.2 und 6.5.8.1). Ampliplan berechnet die aktuellen Bereiche: Fragen Sie einen Elektriker."
+  ],
+  "solutions": [
+    {
+      "title": "Ihre Lage messen",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Messen Sie die Höhe der Steckdose und ihren waagerechten Abstand.",
+        "Bei einer <strong>Badewanne</strong>: Messen Sie ab dem äußeren Rand der Badewanne. Bei mehr als 0,60 m (und außerhalb des Raums darüber) liegt die Steckdose außerhalb der Bereiche: Eine 30-mA-Differenzstrom-Schutzeinrichtung genügt.",
+        "Bei einer <strong>Dusche</strong>: Messen Sie ab der Mitte der festen Wasserzufuhr. Bei weniger als 1,20 m liegt die Steckdose im Bereich 1 (nur mit SELV); darüber hinaus, und außerhalb der Duschwanne, liegt sie außerhalb der Bereiche.",
+        "Eine feste Wand zwischen Steckdose und Dusche kann die Bereiche begrenzen: Fragen Sie im Zweifel einen Elektriker."
+      ]
+    },
+    {
+      "title": "Die Steckdose versetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Wenn sie zu nah ist, sie aus den Bereichen heraus versetzen, zum Beispiel auf die andere Seite des Waschbeckens."
+      ]
+    },
+    {
+      "title": "Ihre Versorgung anpassen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Bei einer Badewanne, im Bereich 2: Rasiersteckdose mit Trenntransformator oder Schutz durch eine Differenzstrom-Schutzeinrichtung mit sehr hoher Empfindlichkeit (höchstens 10 mA). Eine Dusche hat keinen Bereich 2: Dann muss die Steckdose versetzt oder mit SELV versorgt werden."
+      ]
+    },
+    {
+      "title": "Die Armatur im Plan platzieren",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wählen Sie die Dusche oder die Badewanne im Plan aus und ziehen Sie den blauen Punkt auf die Armatur: Die Bereiche werden neu berechnet und die Meldung wird aktualisiert."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "prise-de-courant",
+    "liaisons-equipotentielles"
+  ],
+  "updated": "2026-12-09"
+}

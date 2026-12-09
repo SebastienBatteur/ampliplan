@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-POLES-NO-NEUTRAL",
+  "title": "1P+N circuit breaker on a 3 × 230 V supply",
+  "description": "“Supply without neutral” alert: why a 1P+N circuit breaker does not protect enough on a 3 × 230 V supply, and what to replace it with.",
+  "plain": "Your supply is a 3 × 230 V type, without neutral: both wires of each circuit are phases. Yet this circuit is protected by a circuit breaker that monitors only one of the two wires (1P or 1P+N), or whose number of poles is not given.",
+  "why": [
+    "On a 3 × 230 V supply, the blue wire of a circuit is not a neutral at 0 V: it is live. A 1P+N circuit breaker does not monitor this second wire; a fault on this wire may not be cleared.",
+    "Each phase conductor must have its own overcurrent detection (RGIE, 4.4.4.1 and 4.4.4.2). The only exception: an RCBO that monitors one conductor and breaks both; Ampliplan flags it as “to check”.",
+    "If the number of poles is not given, the alert is “to be completed”: Ampliplan does not conclude that there is a non-compliance, it asks for the information."
+  ],
+  "solutions": [
+    {
+      "title": "Replace with a two-pole circuit breaker (2P)",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Switch off the installation, replace the circuit breaker with a 2P two-pole one of the same rating and curve.",
+        "In Ampliplan: click the “Two-pole breaker (2P)” button under the alert, or choose 2P in the properties of the protection."
+      ]
+    },
+    {
+      "title": "Correct the supply if it is a mistake",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If your meter shows 230/400 V or “3N”, the supply has a neutral: correct the supply type in the <strong>Project</strong> tab."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "disjoncteur"
+  ],
+  "updated": "2026-12-09"
+}

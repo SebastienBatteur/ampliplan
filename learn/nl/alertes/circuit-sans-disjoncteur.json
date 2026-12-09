@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-CABLE-NO-OVERCURRENT",
+  "title": "Stroombaan zonder vermogensschakelaar of smeltzekering",
+  "description": "Melding “stroombaan zonder beveiliging tegen overstroom”: waarom een differentieel alleen niet volstaat, en hoe u de stroombaan beveiligt.",
+  "plain": "Geen enkele vermogensschakelaar of smeltzekering beveiligt deze stroombaan. Er is misschien een differentieelschakelaar, maar die schakelt niet uit bij overbelasting of kortsluiting.",
+  "why": [
+    "Een kabel die te veel stroom voert, warmt op, doet zijn isolatie smelten en kan brand veroorzaken. Alleen een vermogensschakelaar of een smeltzekering schakelt in dat geval uit.",
+    "Elke stroombaan moet aan zijn begin een beveiliging tegen kortsluiting en tegen overbelasting hebben (AREI, 4.4.4.1 en 4.4.3.2).",
+    "Uitzondering: de beveiliging tegen kortsluiting mag hoger geplaatst zijn, bijvoorbeeld aan het vertrek van een onderverdeelbord, op voorwaarde dat nagegaan wordt dat ze deze stroombaan nog beveiligt (AREI, 4.4.2.2 a). Wanneer een stroomopwaartse beveiliging getekend is, vergelijkt Ampliplan ze met de doorsnede van de kabel."
+  ],
+  "solutions": [
+    {
+      "title": "Een vermogensschakelaar toevoegen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een vermogensschakelaar plaatsen aan het begin van de stroombaan, met een kaliber aangepast aan de doorsnede van de kabel: ten hoogste 16 A voor 1,5 mm² en 20 A voor 2,5 mm² (AREI, 4.4.1.4, tabel 4.11).",
+        "Of een differentiële vermogensschakelaar gebruiken, die beide doet."
+      ]
+    },
+    {
+      "title": "Het schema verbeteren",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Bestaat er een vermogensschakelaar maar is hij niet getekend, voeg hem dan in het eendraadsschema toe boven de stroombaan.",
+        "Voor de eerste kabel na de meterkast: de beveiliging van de netbeheerder kan volstaan tot het eerste verbindingspunt, als de aard, de samenstelling en de doorsnede van de kabel niet veranderen (AREI, 5.3.5.5 j)."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

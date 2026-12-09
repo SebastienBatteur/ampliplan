@@ -1,0 +1,45 @@
+{
+  "ruleId": "R-VDROP",
+  "title": "Spanningsval te groot",
+  "description": "Melding “spanningsval”: wat ze betekent, waarom een lange stroombaan spanning verliest en de concrete oplossingen om ze te beperken.",
+  "plain": "Tussen de meter (of het vertrek van de stroombaan, als de kabels stroomopwaarts niet bekend zijn) en het verste punt daalt de spanning te veel: meer dan 3 % voor een stroombaan met alleen verlichting, 5 % voor de andere. De kabel is te lang of te dun voor de gevraagde stroom.",
+  "why": [
+    "Een toestel dat een te lage spanning krijgt, werkt slecht (motor die het moeilijk heeft, zwakke verlichting) en de kabel verliest energie als warmte.",
+    "Het AREI legt op de spanningsval te beperken tot de waarden van de regels van goed vakmanschap, voor een veilige werking van de toestellen (AREI, 5.2.5); het legt geen cijfer vast. De drempels van 3 % en 5 % zijn referentiewaarden uit de norm IEC 60364-5-52, die Ampliplan niet heeft kunnen raadplegen. De berekening steunt ook op aannames: ingevoerde lengtes, vermogens (of het kaliber van de beveiliging als die ontbreken). Deze drempels overschrijden is dus op zich geen non-conformiteit: het is een waarschuwing, te bevestigen."
+  ],
+  "solutions": [
+    {
+      "title": "De werkelijke vermogens opgeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Zonder vermogens rekent Ampliplan met het kaliber van de beveiliging, het slechtste geval. Geef het vermogen op van elk toestel van de stroombaan: de berekening wordt realistisch en de melding verdwijnt vaak."
+      ]
+    },
+    {
+      "title": "De lengtes opgeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Ontbreekt de lengte van een kabel, dan kan Ampliplan de spanningsval niet berekenen en toont het de melding “te controleren”. Geef de lengte op van elke kabel van de stroombaan."
+      ]
+    },
+    {
+      "title": "De doorsnede vergroten",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Overgaan naar de volgende kabeldoorsnede (bijv. 2,5 → 4 mm²) op het langste stuk."
+      ]
+    },
+    {
+      "title": "De stroombaan inkorten of opsplitsen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Het vertrek dichterbij brengen (onderverdeelbord bij de toestellen) of de stroombaan in twee kortere stroombanen splitsen."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

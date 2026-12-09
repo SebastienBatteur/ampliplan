@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-OLD-RGIE",
+  "title": "Project drawn up under the old RGIE",
+  "description": "“Project drawn up under the old RGIE” alert: what it changes for an installation from before 2020, and how to read the other alerts.",
+  "plain": "This project describes an installation carried out before 1/6/2020, the date of the current RGIE (Book 1). This is simply for information: the other alerts show what does not comply with the current rules, taking into account the derogations provided for existing installations.",
+  "why": [
+    "An existing installation does not have to be redone with each new version of the RGIE. During an inspection visit (periodic, or on sale for an installation from before 1/10/1981), the approved body applies the current RGIE with the derogations provided for existing installations (RGIE, 8.2.1 and 8.2.2). A significant modification or extension is inspected before it is put into use, for the added or modified part (RGIE, 6.4.7.3)."
+  ],
+  "solutions": [
+    {
+      "title": "Read the alerts as a list of works",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Start with the “High hazard” alerts (earth, RCDs, insulation): they are the most important for safety.",
+        "Then deal with the others according to the planned works."
+      ]
+    },
+    {
+      "title": "Prepare an upgrade to compliance",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Ask an electrician for a quote based on this list, then have the installation inspected by an approved body."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree",
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

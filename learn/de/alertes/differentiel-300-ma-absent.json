@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-RCD-MAIN",
+  "title": "Stromkreis ohne Differenzstromschutz bis 300 mA",
+  "description": "Meldung „kein 300 mA“: warum jeder Stromkreis hinter einer Differenzstrom-Schutzeinrichtung liegen muss und wie Sie eine hinzufügen oder bestätigen.",
+  "plain": "Dieser Stromkreis ist durch keine Differenzstrom-Schutzeinrichtung von 300 mA oder weniger geschützt. Jeder Stromkreis einer Wohnung muss es sein, in der Regel durch die Haupt-Differenzstrom-Schutzeinrichtung am Ursprung der Anlage.",
+  "why": [
+    "Die Differenzstrom-Schutzeinrichtung schaltet den Strom ab, sobald ein Teil davon zur Erde abfließt, zum Beispiel über einen Menschen oder eine beschädigte Isolierung. Sie schützt vor elektrischem Schlag und begrenzt die Brandgefahr.",
+    "Die A.O.E.A. schreibt am Ursprung der Anlage mindestens eine Differenzstrom-Schutzeinrichtung von höchstens 300 mA vor (A.O.E.A., 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Eine Haupt-Differenzstrom-Schutzeinrichtung hinzufügen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Am Ursprung der Anlage einen 300-mA-Differenzstromschutzschalter einbauen, mindestens Typ A und mindestens 40 A. Er darf am Anfang des Hauptverteilers sitzen, wenn das Kabel, das diesen Verteiler speist, der Klasse II angehört.",
+        "Ihn im Einstrich-Schema über allen Stromkreisen einzeichnen."
+      ]
+    },
+    {
+      "title": "Diesen Stromkreis hinter eine vorhandene Differenzstrom-Schutzeinrichtung legen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Hat der Verteiler bereits Differenzstrom-Schutzeinrichtungen, ist dieser Stromkreis aber davor angeschlossen, ihn hinter eine davon verlegen und dann das Schema korrigieren."
+      ]
+    },
+    {
+      "title": "Bestehende Anlage: prüfen und bestätigen",
+      "who": "Sie, vor Ort (durch Hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Suchen Sie im Verteiler ein breites Gerät mit einer Taste „T“ und der Aufschrift 300 mA (0,3 A).",
+        "Klicken Sie im Bereich „A.O.E.A.-Prüfung“ auf „Als vorhanden bestätigen“ oder „Als fehlend bestätigen“; ist es vorhanden, zeichnen Sie es ein."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

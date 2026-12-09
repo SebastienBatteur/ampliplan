@@ -1,0 +1,53 @@
+{
+  "ruleId": "R-EARTH-MISSING",
+  "title": "Geen aardverbinding",
+  "description": "Melding “Geen aardverbinding”: waarvoor de aardverbinding dient, waarom ze verplicht is en hoe u er een laat plaatsen of haar aanwezigheid bevestigt.",
+  "plain": "Het project bevat geen aardverbinding: de ingegraven elektrode (lus of pen) die de installatie met de grond verbindt. Zonder aardverbinding zijn de toestellen en contactdozen niet beschermd door de aarding.",
+  "why": [
+    "Wanneer een fout een metalen omhulsel onder spanning zet, biedt de aardverbinding de stroom een gemakkelijke weg naar de grond. De lekstroom doet dan het <a href=\"differentiel.html\">differentieel</a> uitschakelen, voordat iemand het toestel aanraakt. Zonder aarding loopt die stroom door de persoon.",
+    "Elke huishoudelijke installatie moet een aardverbinding hebben waarop de massa’s aangesloten zijn (AREI, 4.2.3.2). Het ontbreken ervan is een ernstige non-conformiteit."
+  ],
+  "solutions": [
+    {
+      "title": "Als de aardverbinding bestaat: ze tekenen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Voeg in het eendraadsschema een <strong>Aardingsstrip</strong> en een <strong>Aardverbinding</strong> toe aan het hoofdbord.",
+        "Vul de gemeten weerstand in het tabblad <strong>Project</strong> in, rubriek “Metingen”."
+      ]
+    },
+    {
+      "title": "Bestaande installatie, onbekend: ter plaatse nakijken",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Open de deur van het verdeelbord (zonder het deksel te demonteren): zoek een dikke groen-gele draad die van de aardingsstrip vertrekt, vaak via een kleine klem die open kan (aardingsonderbreker), naar de vloer of de muur.",
+        "Laat de weerstand ervan meten door een elektricien (aardingsmeter).",
+        "Klik in het paneel AREI-controle op “Aanwezig bevestigen” of “Afwezig bevestigen” onder de melding."
+      ]
+    },
+    {
+      "title": "Een aardverbinding aanleggen (bestaande woning)",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Aardingspennen of -staven van minstens 1,50 m in de grond drijven, waarvan minstens 1,50 m onder 0,60 m diepte; of een blanke koperen geleider van minstens 35 mm² ingraven, over minstens 15 m, op minstens 0,80 m diepte.",
+        "Ze verbinden met de aardingsonderbreker en dan met de aardingsstrip van het verdeelbord.",
+        "De spreidingsweerstand meten: minder dan 100 Ω is vereist, en boven 30 Ω zijn bijkomende differentiëlen nodig."
+      ]
+    },
+    {
+      "title": "Nieuwbouw: aardingslus op de bodem van de funderingssleuf",
+      "who": "De aannemer, vóór de funderingen, samen met de elektricien",
+      "steps": [
+        "Verplicht voor een nieuw gebouw waarvan de funderingen minstens 60 cm diep gaan: een koperen lus van minstens 35 mm², op de bodem van de funderingssleuf, loodrecht onder de buitenmuren.",
+        "Ze rechtstreeks tegen de grond leggen en met goede aarde bedekken: ze mag nooit het beton, de mortel of de wapening raken.",
+        "De uiteinden bereikbaar laten, dicht bij de plaats van het verdeelbord, en daarna de aardingsweerstand laten meten."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "resistance-de-terre",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

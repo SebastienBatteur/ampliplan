@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-EARTH-COMMON",
+  "title": "Gemeinsamer Erder über 30 Ω",
+  "description": "Meldung „gemeinsamer Erder“: warum ein Gebäude mit gemeinsamer Erdung unter 30 Ω bleiben muss und wer sie wie verbessern muss.",
+  "plain": "Ihre Wohnung nutzt den gemeinsamen Erder des Gebäudes, und sein gemessener Widerstand liegt über 30 Ω. Für eine gemeinsame Erdung verlangt die A.O.E.A. höchstens 30 Ω.",
+  "why": [
+    "Eine gemeinsame Erdung verbindet mehrere Wohnungen: Ein Fehler bei einem Nachbarn kann die Spannung der Erdung bei Ihnen ansteigen lassen. Die Grenze ist daher strenger als bei einer eigenen Erdung (A.O.E.A., 5.4.2.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Die Erdung des Gebäudes verbessern lassen",
+      "who": "Der Syndikus oder die Gebäudeverwaltung, mit einem Elektriker",
+      "steps": [
+        "Den Syndikus mit dem gemessenen Wert informieren: Der Erder ist ein gemeinschaftlicher Teil.",
+        "Der Elektriker fügt Staberder oder einen vergrabenen Leiter hinzu und kontrolliert die gemeinsamen Verbindungen.",
+        "Die Messung wiederholen lassen und sie dann im Reiter <strong>Projekt</strong>, Rubrik „Messungen“, eintragen."
+      ]
+    },
+    {
+      "title": "Die Eingabe prüfen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn Ihre Wohnung einen eigenen Erder hat, ist die Erdung nicht gemeinsam: Korrigieren Sie die Beschreibung der Erdung im Projekt."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

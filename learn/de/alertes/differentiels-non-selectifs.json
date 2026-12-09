@@ -1,0 +1,38 @@
+{
+  "ruleId": "R-RCD-SELECTIVITY",
+  "title": "Zwei Differenzstromschutzschalter nicht selektiv",
+  "description": "Meldung „keine Selektivität“ zwischen zwei Differenzstrom-Schutzeinrichtungen: warum ein Fehler alles abschalten kann und wie Sie das vermeiden.",
+  "plain": "Zwei Differenzstrom-Schutzeinrichtungen gleicher Empfindlichkeit sind hintereinandergeschaltet (zum Beispiel eine 300-mA-Schutzeinrichtung hinter einer anderen mit 300 mA). Bei einem Fehlerstrom können beide gleichzeitig abschalten, und das ganze Haus ist dunkel.",
+  "why": [
+    "Das ist keine Nichtkonformität: Die Sicherheit ist gewährleistet. Es ist eine Frage des Komforts und der Fehlersuche: Man möchte, dass nur die dem Fehler am nächsten liegende Differenzstrom-Schutzeinrichtung abschaltet.",
+    "Die A.O.E.A. verlangt Selektivität nur für Sicherheitsstromkreise und kritische Stromkreise; in einem Haus ist sie eine gute Praxis."
+  ],
+  "solutions": [
+    {
+      "title": "Nachgeschaltet eine empfindlichere Differenzstrom-Schutzeinrichtung einsetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Die nachgeschaltete Differenzstrom-Schutzeinrichtung muss empfindlicher sein: zum Beispiel 30 mA hinter der Haupt-Schutzeinrichtung mit 300 mA. Das verringert die Gefahr, dass beide zusammen abschalten, beseitigt sie bei einem großen Fehler aber nicht."
+      ]
+    },
+    {
+      "title": "Vorgeschaltet eine selektive Differenzstrom-Schutzeinrichtung verwenden",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Die Haupt-Differenzstrom-Schutzeinrichtung durch ein selektives Modell (mit „S“ gekennzeichnet) ersetzen, das vor dem Abschalten etwas wartet und die nachgeschaltete wirken lässt."
+      ]
+    },
+    {
+      "title": "Das Schema korrigieren",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn die beiden Differenzstrom-Schutzeinrichtungen in Wirklichkeit nebeneinander (parallel) und nicht hintereinander liegen, zeichnen Sie sie im Einstrich-Schema so neu."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

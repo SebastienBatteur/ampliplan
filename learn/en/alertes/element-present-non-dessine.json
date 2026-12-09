@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-DOC-NOT-DRAWN",
+  "title": "Element present on site but not drawn",
+  "description": "“Confirmed present on site but not drawn” alert: why the diagram must show what exists, and how to complete it.",
+  "plain": "You confirmed that a piece of equipment exists on site (earth electrode, RCD…), but it is not drawn. The installation is fine on this point, but the diagram is incomplete.",
+  "why": [
+    "The RGIE requires the single-line diagram to show at least the protections and the RCDs, with their type and characteristics (RGIE, 3.1.2.2 a). Equipment that is present but not drawn makes the diagram incomplete. It is not a non-compliance of the installation."
+  ],
+  "solutions": [
+    {
+      "title": "Draw the element",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Add it to the single-line diagram in its place (for example the earth electrode under the earth bar, the main RCD at the head of the board).",
+        "Fill in its characteristics (sensitivity, rating, measured resistance…)."
+      ]
+    }
+  ],
+  "related": [
+    "lire-unifilaire",
+    "symboles-electriques"
+  ],
+  "updated": "2026-12-09"
+}

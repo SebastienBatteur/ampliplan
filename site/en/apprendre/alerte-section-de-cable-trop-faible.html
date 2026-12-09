@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Cable cross-section below 1.5 mm² — Ampliplan</title>
+<meta name="description" content="“Cross-section too small” alert: why a cable of less than 1.5 mm² is forbidden for a circuit, the exceptions, and how to correct it.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/alerte-section-de-cable-trop-faible.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/alerte-section-de-cable-trop-faible.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/alerte-section-de-cable-trop-faible.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/alerte-section-de-cable-trop-faible.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/alerte-section-de-cable-trop-faible.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/alerte-section-de-cable-trop-faible.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Cable cross-section below 1.5 mm²","description":"“Cross-section too small” alert: why a cable of less than 1.5 mm² is forbidden for a circuit, the exceptions, and how to correct it.","inLanguage":"en","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/en/apprendre/alerte-section-de-cable-trop-faible.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Check alerts","item":"https://ampliplan.org/en/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Cable cross-section below 1.5 mm²","item":"https://ampliplan.org/en/apprendre/alerte-section-de-cable-trop-faible.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Cable cross-section below 1.5 mm² — Ampliplan">
+<meta property="og:description" content="“Cross-section too small” alert: why a cable of less than 1.5 mm² is forbidden for a circuit, the exceptions, and how to correct it.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/alerte-section-de-cable-trop-faible.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/alerte-section-de-cable-trop-faible.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/alerte-section-de-cable-trop-faible.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/alerte-section-de-cable-trop-faible.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn alert-page">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="alertes.html">Check alerts</a></nav>
+  <article>
+  <h1>Cable cross-section below 1.5 mm²</h1>
+  <p class="alert-tags"><span class="alert-kind">Non-compliance</span> <span class="alert-hazard">High hazard</span> <code>R-CABLE-MIN</code></p>
+  <blockquote class="alert-msg"><p>Message shown in Ampliplan:</p><p>“… mm² is below the 1.5 mm² minimum.”</p></blockquote>
+  <h2 id="en-clair">In plain words</h2>
+  <p class="lead">This cable is thinner than 1.5 mm², the minimum for a lighting or appliance circuit. Sockets even require 2.5 mm².</p>
+  <h2 id="pourquoi">Why</h2>
+  <p>A wire that is too thin heats up quickly. It then needs a protection with a very low rating, and the smallest appliance trips the circuit — or, if the protection is badly chosen, the cable overheats.</p>
+  <p>The RGIE sets the minimum cross-sections (RGIE, 5.2.1.2). Exceptions: 0.5 mm² for a control, monitoring, signalling or measuring circuit; 0.75 mm² for a circuit built into the board that supplies a single socket-outlet, with a protection suited to this cross-section.</p>
+  <h2 id="solutions">How to fix it: the solutions</h2>
+  <ol class="alert-sols">
+    <li class="alert-sol">
+      <h3>Solution 1: Replace the cable</h3>
+      <p class="alert-who"><strong>Who:</strong> An electrician (work in the board or on the circuits)</p>
+      <ol><li>Run a cable of at least 1.5 mm² (2.5 mm² if there are sockets) and adapt the protection if needed.</li><li>In Ampliplan: “1.5 mm² cable” button under the alert, or the “Cross-section” property.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Solution 2: If it is a control cable</h3>
+      <p class="alert-who"><strong>Who:</strong> You, in Ampliplan</p>
+      <ol><li>A cable used only for control, monitoring or signalling (push button for an impulse relay, doorbell, sensor) may be 0.5 mm². Enter it correctly in the project.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Solution 3: Part from before 1981</h3>
+      <p class="alert-who"><strong>Who:</strong> You, on site (looking only, without opening the board)</p>
+      <ol><li>For a part from before 1981, a smaller cross-section is still allowed <strong>under conditions</strong>: at least 1 mm², and a 1 mm² cable must be protected by a circuit breaker of 10 A or a fuse of 6 A at most. A notice must also say so on the board door.</li><li>Check the cross-section, the rating of the protection and the presence of the notice on site.</li><li>If the cross-section is below 1 mm², or if a 1 mm² cable is protected above 10 A (circuit breaker) or 6 A (fuse), the exception does not apply: replace the cable, or reduce the rating of the protection for a 1 mm² cable.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Solution 4: Part carried out between 1/10/1981 and 16/5/1986</h3>
+      <p class="alert-who"><strong>Who:</strong> You, on site (looking only, without opening the board)</p>
+      <ol><li>An EMCB or EMCVB cable of 1 mm², or a CTLB or VTLB cable of 0.75 mm², may stay in service if the circuit has no sockets, if its protection is suited to the cross-section, and if the installation was inspected under the old RGIE (RGIE, 8.2.2 point 5).</li><li>Ampliplan then switches the alert to “to check”: confirm these conditions on site.</li></ol>
+    </li>
+  </ol>
+  <h2 id="regle">The rule</h2>
+  <p><strong>Nature:</strong> RGIE requirement (verified reference). <strong>Reference text:</strong> RGIE Book 1, 5.2.1.2 (page 129) ; tableau 5.1 (page 129) ; 8.2.1 point 5 (page 274) ; 8.2.2 point 5 (page 277-278).</p>
+  <p class="muted">Classification of this sheet, specific to Ampliplan and not to the RGIE: “Non-compliance” says what the check can conclude; “High hazard” estimates the electrical risk if the fault is real. When information is missing or unconfirmed, Ampliplan shows it as “to complete” or “to check”, never as a non-compliance.</p>
+  <p class="muted">Ampliplan’s interpretation of this rule has not yet been validated by a specialist. The official RGIE text and the approved inspection body have the final say. <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a>.</p>
+  </article>
+  <section class="learn-more"><h2 id="complements">Learn more</h2><p class="muted">These articles are only available in French for now.</p><ul class="learn-list"><li><a href="../../apprendre/section-des-cables.html" hreflang="fr">La section des câbles</a><span>1,5 mm² pour l’éclairage, 2,5 mm² pour les prises : comment la section d’un câble se choisit avec le calibre du disjoncteur, tableau des correspondances.</span></li><li><a href="../../apprendre/types-de-cables.html" hreflang="fr">Les types de câbles (XVB, VOB…)</a><span>XVB, VOB, H07V-K, H05VV-F : que signifient ces noms de câbles, où les utiliser, et comment lire une désignation comme 3G2,5 sur un schéma belge.</span></li></ul></section>
+  <p><a href="alertes.html">← All check alerts</a></p>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

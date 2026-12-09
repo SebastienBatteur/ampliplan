@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-DEDICATED-CIRCUIT",
+  "title": "Toestel zonder toegekende stroombaan",
+  "description": "Melding “toestel zonder toegekende stroombaan”: welke toestellen in België een eigen stroombaan moeten hebben, waarom, en hoe u dit oplost.",
+  "plain": "Dit toestel deelt zijn stroombaan met andere punten. In een woning moeten sommige toestellen een toegekende stroombaan hebben: wasmachine, vaatwasmachine, droogkast, kookfornuis, kookplaat, oven, en elk toestel met vaste standplaats van 2 600 W of meer. De radiatoren van een vaste elektrische verwarming staan op een of meer stroombanen die voor de verwarming voorbehouden zijn. Een laadinrichting heeft een toegekende stroombaan per verbindingspunt.",
+  "why": [
+    "Deze toestellen trekken veel stroom, vaak lange tijd. Op een gedeelde stroombaan dreigt de vermogensschakelaar uit te schakelen wanneer meerdere toestellen tegelijk werken.",
+    "Vereiste van het AREI: 5.2.1.2 voor de toestellen van de woning en de vaste verwarming (AREI, 5.2.1.2); 7.22.3 voor de laadinrichtingen die sinds 1/11/2022 geplaatst of vervangen zijn.",
+    "In een deel dat vóór 1/10/1981 is uitgevoerd, of vóór 1/6/2020 en gecontroleerd volgens het oude AREI, mag een bestaande niet-toegekende stroombaan in gebruik blijven (AREI, 8.2.1 punt 5; 8.2.2 punt 5). De afwijking geldt alleen voor de bestaande delen: een nieuwe aansluiting volgt de huidige regels."
+  ],
+  "solutions": [
+    {
+      "title": "Een stroombaan voor dit toestel trekken",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een kabel trekken van het verdeelbord tot het toestel (2,5 mm² voor een wasmachine, meer voor een kookplaat of een oven, volgens het vermogen).",
+        "Een eigen vermogensschakelaar toevoegen en, voor het wassen, die achter een differentieel van 30 mA plaatsen.",
+        "In Ampliplan het toestel naar zijn nieuwe stroombaan verplaatsen."
+      ]
+    },
+    {
+      "title": "Het werkelijke vermogen opgeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Staat het toestel niet in de lijst en verbruikt het minder dan 2 600 W, geef dan zijn vermogen op in zijn eigenschappen: de melding verdwijnt."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau",
+    "puissance-energie"
+  ],
+  "updated": "2026-12-09"
+}

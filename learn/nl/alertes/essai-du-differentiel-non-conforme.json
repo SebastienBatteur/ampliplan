@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-RCD-TEST",
+  "title": "Test van het differentieel niet conform",
+  "description": "Melding “test van het differentieel”: wat de test nagaat, waarom een differentieel dat niet uitschakelt gevaarlijk is en wat u daarna doet.",
+  "plain": "De test van het differentieel is mislukt (het schakelt niet uit, of niet zoals het hoort), of hij is nog niet gedaan of niet genoteerd.",
+  "why": [
+    "Het differentieel is de beveiliging die levens redt bij aanraking van een draad onder spanning. Een geblokkeerd of te traag differentieel beschermt niets meer, zonder dat iets dat bij normaal gebruik laat zien.",
+    "Bij een controlebezoek test het erkend organisme elk differentieel met zijn testknop, en daarna met een foutstroom van 2,5 tot 2,75 keer zijn gevoeligheid (AREI, 6.5.7.2)."
+  ],
+  "solutions": [
+    {
+      "title": "De test correct opnieuw doen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Op de knop “T” drukken: het differentieel moet onmiddellijk uitschakelen.",
+        "Met een differentieeltester de uitschakelstroom en de uitschakeltijd meten.",
+        "Het resultaat noteren in de metingen van het project (tabblad Project)."
+      ]
+    },
+    {
+      "title": "Het differentieel vervangen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Doet de testknop niets of is de meting slecht: het toestel vervangen door een model met dezelfde gevoeligheid, minstens type A. Voor het hoofddifferentieel minstens 40 A, ook als het oude kleiner was (AREI, 5.3.5.3 a).",
+        "Ook de bekabeling nakijken: een nulgeleider die door twee differentiëlen gedeeld wordt of een nulgeleider die vóór het differentieel aangesloten is, verhindert een correcte test."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

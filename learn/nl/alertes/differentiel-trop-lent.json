@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-TRIP",
+  "title": "Differentieel schakelt te traag uit",
+  "description": "Melding “uitschakeltijd” van het differentieel: waarom een differentieel snel moet uitschakelen, welke waarde verwacht wordt en wat u doet.",
+  "plain": "De gemeten tijd waarin het differentieel uitschakelt, is langer dan de referentiewaarde (300 ms in het algemeen, 500 ms voor een selectief differentieel “S”).",
+  "why": [
+    "Bij een elektrische schok telt elke milliseconde: een traag differentieel laat de stroom langer door het lichaam gaan.",
+    "Deze waarde komt uit de productnormen, niet uit het AREI: het is een waarschuwing, geen vastgestelde non-conformiteit."
+  ],
+  "solutions": [
+    {
+      "title": "De meting opnieuw doen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Nagaan of de tester op de juiste gevoeligheid en het juiste type (algemeen of selectief “S”) ingesteld is.",
+        "De test opnieuw doen en de tijd noteren in de metingen van het project."
+      ]
+    },
+    {
+      "title": "Het differentieel vervangen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Bevestigt de meting zich, dan is het mechanisme versleten of vervuild: het differentieel vervangen door een nieuw, met dezelfde gevoeligheid, minstens type A. Voor het hoofddifferentieel minstens 40 A (AREI, 5.3.5.3 a)."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

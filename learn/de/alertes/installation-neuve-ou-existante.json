@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-KIND-UNKNOWN",
+  "title": "Neue oder bestehende Anlage?",
+  "description": "Meldung „neue oder bestehende Anlage“: warum Ampliplan das wissen muss und wie Sie es für eine korrekte Prüfung angeben.",
+  "plain": "Das Projekt gibt nicht an, ob es sich um eine neue oder eine bestehende Anlage handelt. Bis dahin prüft Ampliplan sie wie eine neue Anlage, den strengsten Fall, außer wenn ihr Ausführungsdatum vor dem 1.6.2020 liegt.",
+  "why": [
+    "Die Regeln sind nicht dieselben: Eine bestehende Anlage genießt je nach Entstehungszeit Abweichungen, und was nicht gezeichnet ist, gilt dort als „unbekannt“ statt als „fehlend“. Eine neue Anlage muss alle aktuellen Regeln einhalten."
+  ],
+  "solutions": [
+    {
+      "title": "Die Art der Anlage angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie die Registerkarte <strong>Projekt</strong> und wählen Sie unter „Art der Anlage“ „Neue Anlage“ oder „Bestehende Anlage“.",
+        "Bei einer bestehenden Anlage geben Sie, wenn Sie es kennen, auch ihr Datum an."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

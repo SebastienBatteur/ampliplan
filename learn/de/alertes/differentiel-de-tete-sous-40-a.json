@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-HEAD-RATING",
+  "title": "Haupt-Differenzstrom-Schutzeinrichtung unter 40 A",
+  "description": "Meldung „Haupt-Differenzstrom-Schutzeinrichtung unter 40 A“: warum sie mindestens 40 A aushalten muss und wie Sie sie ersetzen.",
+  "plain": "Die Differenzstrom-Schutzeinrichtung am Anfang der Anlage hat einen Nennstrom (Bemessungsstrom) unter 40 A. Die A.O.E.A. verlangt mindestens 40 A.",
+  "why": [
+    "Der gesamte Strom des Hauses fließt durch die Haupt-Differenzstrom-Schutzeinrichtung. Ein Differenzstromschutzschalter schützt sich nicht selbst gegen Überlast: Ist er zu klein, erwärmt er sich.",
+    "Die A.O.E.A. schreibt für die Haupt-Differenzstrom-Schutzeinrichtung mindestens 40 A vor (A.O.E.A., 5.3.5.3 a). Eine Anlage, deren Ausführung vor dem 16.9.1991 begonnen hat, kann davon befreit sein."
+  ],
+  "solutions": [
+    {
+      "title": "Die Haupt-Differenzstrom-Schutzeinrichtung ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Sie durch einen Differenzstromschutzschalter von mindestens 40 A ersetzen, mit gleicher Empfindlichkeit, mindestens Typ A. Der Elektriker wählt den genauen Nennstrom je nach Anschluss.",
+        "Den Nennstrom in den Eigenschaften der Differenzstrom-Schutzeinrichtung in Ampliplan aktualisieren."
+      ]
+    },
+    {
+      "title": "Den Wert korrigieren, wenn er falsch ist",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Prüfen Sie den auf dem Gerät aufgedruckten Nennstrom (z. B. „40 A“) und korrigieren Sie die Eigenschaft, falls sie falsch eingegeben wurde."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

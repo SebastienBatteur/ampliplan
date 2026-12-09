@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-RCD-TEST",
+  "title": "Prüfung der Differenzstrom-Schutzeinrichtung nicht konform",
+  "description": "Meldung „Prüfung der Differenzstrom-Schutzeinrichtung“: was die Prüfung kontrolliert, warum ein Versagen gefährlich ist und was dann zu tun ist.",
+  "plain": "Die Prüfung der Differenzstrom-Schutzeinrichtung ist fehlgeschlagen (sie schaltet nicht ab oder nicht richtig), oder sie wurde noch nicht durchgeführt oder nicht notiert.",
+  "why": [
+    "Die Differenzstrom-Schutzeinrichtung ist der Schutz, der bei Berührung eines spannungsführenden Leiters Leben rettet. Eine blockierte oder zu langsame Schutzeinrichtung schützt nichts mehr, ohne dass im normalen Gebrauch etwas darauf hinweist.",
+    "Bei einer Kontrollbesichtigung prüft die zugelassene Stelle jede Differenzstrom-Schutzeinrichtung mit ihrer Prüftaste und dann mit einem Fehlerstrom vom 2,5- bis 2,75-Fachen ihrer Empfindlichkeit (A.O.E.A., 6.5.7.2)."
+  ],
+  "solutions": [
+    {
+      "title": "Die Prüfung richtig wiederholen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Die Taste „T“ drücken: Die Differenzstrom-Schutzeinrichtung muss sofort abschalten.",
+        "Mit einem Prüfgerät für Differenzstrom-Schutzeinrichtungen den Auslösestrom und die Auslösezeit messen.",
+        "Das Ergebnis in den Messungen des Projekts notieren (Registerkarte Projekt)."
+      ]
+    },
+    {
+      "title": "Die Differenzstrom-Schutzeinrichtung ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Wenn die Prüftaste nichts bewirkt oder die Messung schlecht ist: das Gerät durch ein Modell mit gleicher Empfindlichkeit, mindestens Typ A, ersetzen. Für die Haupt-Differenzstrom-Schutzeinrichtung mindestens 40 A, auch wenn die alte kleiner war (A.O.E.A., 5.3.5.3 a).",
+        "Auch die Verdrahtung prüfen: Ein zwischen zwei Differenzstrom-Schutzeinrichtungen geteilter Neutralleiter oder ein vor der Differenzstrom-Schutzeinrichtung angeschlossener Neutralleiter verhindert eine korrekte Prüfung."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

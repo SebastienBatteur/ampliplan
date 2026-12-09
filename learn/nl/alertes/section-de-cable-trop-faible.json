@@ -1,0 +1,49 @@
+{
+  "ruleId": "R-CABLE-MIN",
+  "title": "Kabeldoorsnede kleiner dan 1,5 mm²",
+  "description": "Melding “doorsnede te klein”: waarom een kabel van minder dan 1,5 mm² verboden is voor een stroombaan, de uitzonderingen, en hoe u verbetert.",
+  "plain": "Deze kabel is dunner dan 1,5 mm², het minimum voor een stroombaan voor verlichting of toestellen. Contactdozen vragen zelfs 2,5 mm².",
+  "why": [
+    "Een te dunne draad wordt snel warm. Er is dan een beveiliging met een heel klein kaliber nodig, en het minste toestel doet de stroombaan uitschakelen — of, als de beveiliging slecht gekozen is, raakt de kabel oververhit.",
+    "Het AREI legt de minimale doorsneden vast (AREI, 5.2.1.2). Uitzonderingen: 0,5 mm² voor een stroombaan voor bediening, controle, signalisatie of meting; 0,75 mm² voor een stroombaan die in het verdeelbord ingebouwd is en één enkelvoudige contactdoos voedt, met een beveiliging die bij die doorsnede past."
+  ],
+  "solutions": [
+    {
+      "title": "De kabel vervangen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een kabel van minstens 1,5 mm² trekken (2,5 mm² als er contactdozen zijn) en de beveiliging zo nodig aanpassen.",
+        "In Ampliplan: knop “Kabel van 1,5 mm²” onder de melding, of eigenschap “Doorsnede”."
+      ]
+    },
+    {
+      "title": "Als het een bedieningskabel is",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Een kabel die alleen dient om te bedienen, te controleren of te signaleren (drukknop van een teleruptor, bel, sensor) mag 0,5 mm² zijn. Vul dat correct in het project in."
+      ]
+    },
+    {
+      "title": "Deel van vóór 1981",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Voor een deel van vóór 1981 blijft een kleinere doorsnede toegelaten <strong>onder voorwaarden</strong>: minstens 1 mm², en een kabel van 1 mm² moet beveiligd zijn door een vermogensschakelaar van ten hoogste 10 A of een zekering van ten hoogste 6 A. Een bordje op de deur van het verdeelbord moet dit ook vermelden.",
+        "Kijk ter plaatse de doorsnede, het kaliber van de beveiliging en de aanwezigheid van het bordje na.",
+        "Is de doorsnede kleiner dan 1 mm², of is een kabel van 1 mm² beveiligd boven 10 A (vermogensschakelaar) of 6 A (zekering), dan geldt de uitzondering niet: de kabel vervangen, of het kaliber van de beveiliging verlagen voor een kabel van 1 mm²."
+      ]
+    },
+    {
+      "title": "Deel uitgevoerd tussen 1/10/1981 en 16/5/1986",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Een kabel EMCB of EMCVB van 1 mm², of CTLB of VTLB van 0,75 mm², mag in dienst blijven als de stroombaan geen enkele contactdoos heeft, als de beveiliging bij de doorsnede past, en als de installatie gecontroleerd is volgens het oude AREI (AREI, 8.2.2 punt 5).",
+        "Ampliplan zet de melding dan op “na te kijken”: bevestig deze voorwaarden ter plaatse."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

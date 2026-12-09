@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-BONDING",
+  "title": "Potentialausgleichsverbindungen nicht konform",
+  "description": "Meldung „Potentialausgleichsverbindungen“: wozu diese grün-gelben Leiter zu Wasser und Gas dienen, warum sie verlangt werden und wie sie ausgeführt werden.",
+  "plain": "Die metallenen Rohrleitungen, die ins Haus führen (Wasser, Gas, Heizung), und die metallenen Konstruktionsteile müssen über grün-gelbe Leiter mit der Erde verbunden sein: Das sind die Potentialausgleichsverbindungen. Sie sind als fehlend oder nicht konform vermerkt.",
+  "why": [
+    "Ein Metallrohr kann eine Spannung von außen einschleppen oder bei einem Fehler eine annehmen. Die Verbindung mit der Erde bringt alles auf dasselbe Potential: Man kann keinen Schlag bekommen, wenn man gleichzeitig ein Rohr und ein Gerät berührt.",
+    "Die A.O.E.A. verlangt die Hauptpotentialausgleichsverbindung in jedem Gebäude (A.O.E.A., 4.2.3.4 a). Sie wird bei der Prüfung kontrolliert. Ausnahme: In einem vor dem 1.10.1981 ausgeführten Teil der Anlage darf sie fehlen (A.O.E.A., 8.2.1 Punkt 13)."
+  ],
+  "solutions": [
+    {
+      "title": "Die fehlenden Verbindungen ausführen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Den Eintritt jeder metallenen Rohrleitung (Wasser, Gas, Heizung) und die metallenen Teile der Konstruktion ausfindig machen.",
+        "Sie mit einem grün-gelben Kupferleiter von mindestens 6 mm² (und mindestens dem halben Querschnitt des größten Schutzleiters; 25 mm² genügen immer) an die Erdungsschiene anschließen, befestigt mit einer dafür vorgesehenen Erdungsschelle (A.O.E.A., 5.4.4.1).",
+        "Die Durchgängigkeit jeder Verbindung mit einem Messgerät prüfen."
+      ]
+    },
+    {
+      "title": "Das Ergebnis notieren",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Setzen Sie in der Registerkarte <strong>Projekt</strong>, Rubrik „Messungen“, „Potentialausgleichsverbindungen“ auf konform, sobald sie geprüft sind."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "continuite",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

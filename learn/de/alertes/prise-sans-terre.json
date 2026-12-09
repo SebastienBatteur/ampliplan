@@ -1,0 +1,58 @@
+{
+  "ruleId": "R-SOCKET-EARTH",
+  "title": "Steckdose ohne Schutzkontakt",
+  "description": "Meldung „Steckdose ohne Schutzkontakt“: warum jede Steckdose ihren angeschlossenen Erdungsstift haben muss und wie man sie vorschriftsmäßig ersetzt.",
+  "plain": "Diese Steckdose hat keinen Erdungsstift (den kleinen Metallstift, der aus der Steckdose ragt), oder er ist nicht mit dem grün-gelben Schutzleiter verbunden. In Belgien muss jede Steckdose einer Wohnung einen haben, der geerdet ist.",
+  "why": [
+    "Geräte mit Metallgehäuse (Waschmaschine, Backofen, Kühlschrank, Werkzeuge …) werden über die Steckdose geerdet. Wenn sich im Inneren ein Draht abisoliert und das Gehäuse berührt, fließt der Strom über die Erdung ab, und die <a href=\"differentiel.html\">Differenzstrom-Schutzeinrichtung</a> schaltet sofort ab. Ohne Erdung bleibt das Gehäuse unter Spannung: Die Person, die es berührt, wird zum Weg des Stroms ins Erdreich.",
+    "Deshalb verlangt die A.O.E.A. einen Schutzkontakt an den Steckdosen von Hausinstallationen (A.O.E.A., 5.3.5.2 b). Ausnahmen: Steckdosen mit Sicherheitskleinspannung (SELV) und solche, die von einem eigenen Trenntransformator versorgt werden, wie eine Rasiersteckdose. In einem Teil von vor dem 1.10.1981 darf eine Steckdose ohne Schutzkontakt in Betrieb bleiben, wenn ihr Kabel keinen Schutzleiter hat und sie durch eine Differenzstrom-Schutzeinrichtung von höchstens 30 mA geschützt ist (A.O.E.A., 8.2.1 Punkt 6). Ein Erdungsstift, der mit nichts verbunden ist, ist nie zulässig."
+  ],
+  "solutions": [
+    {
+      "title": "Die Steckdose durch eine Steckdose mit Schutzkontakt ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Prüfen, ob ein grün-gelber Leiter in der Dose der Steckdose ankommt. Wenn ja, genügt es, die Steckdose zu wechseln.",
+        "Den Stromkreis im Verteiler abschalten und die Spannungsfreiheit prüfen.",
+        "Eine Steckdose mit Erdungsstift setzen (und mit Shuttern, seit dem 1.3.2025 vorgeschrieben) und den grün-gelben Leiter daran anschließen.",
+        "Die Durchgängigkeit der Erdung bis zur Erdungsschiene des Verteilers kontrollieren (siehe <a href=\"continuite.html\">die Durchgangsmessung</a>)."
+      ]
+    },
+    {
+      "title": "Ein neues Kabel mit Schutzleiter ziehen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Wenn kein grün-gelber Leiter in der Dose ankommt (altes zweiadriges Kabel), muss das Kabel des Stromkreises durch ein dreiadriges Kabel (z. B. XVB 3G2,5) oder durch 3 VOB-Einzeladern von 2,5 mm² im Rohr ersetzt werden.",
+        "Am einfachsten ist es oft, den ganzen Stromkreis vom Verteiler aus neu zu machen: Prüfen Sie bei der Gelegenheit, ob er hinter einer 30-mA-Differenzstrom-Schutzeinrichtung liegt."
+      ]
+    },
+    {
+      "title": "Die Steckdose entfernen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Wenn die Steckdose nicht mehr gebraucht wird, kann man sie entfernen: die Leiter abklemmen, sie in einer mit Deckel verschlossenen Dose isolieren oder das Kabel entfernen."
+      ]
+    },
+    {
+      "title": "Teil von vor 1981: die Abweichung prüfen",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Prüfen Sie, dass kein grün-gelber Leiter in der Dose der Steckdose ankommt und dass der Stromkreis hinter einer Differenzstrom-Schutzeinrichtung von höchstens 30 mA liegt.",
+        "Wenn das der Fall ist, darf die Steckdose in Betrieb bleiben; andernfalls siehe die Lösungen oben."
+      ]
+    },
+    {
+      "title": "Das Projekt korrigieren, wenn die Steckdose doch geerdet ist",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn die tatsächliche Steckdose einen angeschlossenen Erdungsstift hat, ist die Zeichnung falsch: Klicken Sie auf die Schaltfläche „Steckdose mit Schutzkontakt“ unter der Meldung, oder wählen Sie die Steckdose aus und kreuzen Sie in ihren Eigenschaften „Mit Schutzkontakt“ an."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "mise-a-la-terre",
+    "couleurs-des-fils"
+  ],
+  "updated": "2026-12-09"
+}

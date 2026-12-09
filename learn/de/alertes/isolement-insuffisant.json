@@ -1,0 +1,42 @@
+{
+  "ruleId": "R-INSULATION",
+  "title": "Isolationswiderstand ungenügend",
+  "description": "Meldung „Isolationswiderstand ungenügend“: was die Isolation misst, warum 0,5 MΩ das Minimum ist und wie Sie den Fehler finden und beheben.",
+  "plain": "Die Isolationsmessung ist zu niedrig: Irgendwo „leckt“ Strom zwischen den Leitern oder zur Erde, über eine beschädigte Isolierung, Feuchtigkeit oder ein defektes Gerät. Das Minimum beträgt 0,5 MΩ für einen Stromkreis mit 230 V oder 400 V.",
+  "why": [
+    "Eine schwache Isolation ist der Beginn eines Fehlers: Sie lässt die Differenzstrom-Schutzeinrichtung scheinbar zufällig auslösen, erwärmt sich und kann in einem Kurzschluss oder Brand enden. Sie kann auch einen Körper unter Spannung setzen.",
+    "Die A.O.E.A. legt für jeden Stromkreis bei getrennten Geräten ein Minimum vom 1 000-Fachen der Prüfspannung fest. Bei 230 V oder 400 V erfolgt die Prüfung mit 500 V Gleichspannung: Das Minimum beträgt also 0,5 MΩ. Bei Kleinspannung, die über einen Sicherheitstransformator versorgt wird, sind es 0,25 MΩ bei 250 V, und die Messung kann entfallen (A.O.E.A., 6.4.5.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Den fehlerhaften Stromkreis finden",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Alle Verbrauchsgeräte abklemmen, auch die fest angeschlossenen: Die A.O.E.A. misst die Isolation bei getrennten Geräten.",
+        "Stromkreis für Stromkreis mit einem Isolationsmessgerät (500 V) messen.",
+        "Am fehlerhaften Stromkreis die Dosen nacheinander öffnen, um den fehlerhaften Abschnitt einzugrenzen."
+      ]
+    },
+    {
+      "title": "Die Ursache beheben",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Häufige Ursachen: Wasser in einer Dose oder einer Außenleuchte, durch einen Nagel oder eine Schraube beschädigtes Kabel, Heizwiderstand eines Boilers oder Backofens am Ende seiner Lebensdauer, feuchte Gartensteckdose.",
+        "Die betroffenen Dosen oder Geräte trocknen und ersetzen; den beschädigten Kabelabschnitt ersetzen.",
+        "Die Messung wiederholen."
+      ]
+    },
+    {
+      "title": "Die Werte je Stromkreis eingeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Notieren Sie in der Registerkarte <strong>Projekt</strong>, Rubrik „Messungen“, den Wert jedes Stromkreises („Isolation je Stromkreis“): Ampliplan zeigt dann, welcher Stromkreis das Problem verursacht."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-isolement",
+    "differentiel-qui-saute"
+  ],
+  "updated": "2026-12-09"
+}

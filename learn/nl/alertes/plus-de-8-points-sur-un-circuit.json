@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-SOCKET-MAX",
+  "title": "Meer dan 8 contactdozen of punten op een stroombaan",
+  "description": "Melding “meer dan 8 punten op een stroombaan”: hoe het AREI de contactdozen en toestellen van een stroombaan telt, en hoe u verdeelt.",
+  "plain": "Deze stroombaan telt meer dan 8 “punten”. Elke contactdoos, enkelvoudig of meervoudig, telt als één punt; in een gemengde stroombaan telt ook elk vast toestel of elke groep toestellen die samen bediend worden.",
+  "why": [
+    "Te veel contactdozen op een stroombaan betekent te veel toestellen die tegelijk aangesloten zijn: de vermogensschakelaar springt, of de kabel zit vaak aan zijn grens.",
+    "Het AREI beperkt tot 8 contactdozen per eindstroombaan (AREI, 5.3.5.2 b). Een dubbele contactdoos telt als één.",
+    "In een installatie uitgevoerd vóór 1/6/2020 mogen meer dan 8 contactdozen op een stroombaan blijven, als het vermogen van de aangesloten vaste toestellen niet hoger is dan wat de kabel kan dragen (AREI, 8.2.1 punt 6; 8.2.2 punt 6). Ampliplan berekent deze voorwaarde niet: de melding wordt “na te kijken”."
+  ],
+  "solutions": [
+    {
+      "title": "Een extra stroombaan aanleggen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een nieuwe stroombaan trekken vanaf het verdeelbord en er een deel van de contactdozen op overbrengen (bijvoorbeeld die van een andere kamer).",
+        "Haar vermogensschakelaar toevoegen en ze achter een differentieel van 30 mA plaatsen.",
+        "De verdeling opnieuw tekenen in Ampliplan."
+      ]
+    },
+    {
+      "title": "Contactdozen groeperen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Twee enkelvoudige contactdozen naast elkaar kunnen vervangen worden door een dubbele contactdoos, die als één punt telt."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-PROT-KA-MISSING",
+  "title": "Ausschaltvermögen nicht angegeben",
+  "description": "Meldung „Ausschaltvermögen nicht angegeben“: wo man es auf einem Leitungsschutzschalter abliest, wozu es dient und wie man es im Projekt eingibt.",
+  "plain": "Das Ausschaltvermögen dieser Schutzeinrichtung ist nicht bekannt: der höchste Kurzschlussstrom, den sie abschalten kann, ohne zerstört zu werden.",
+  "why": [
+    "Bei einem Kurzschluss kann der Strom Tausende Ampere erreichen. Eine Schutzeinrichtung mit zu geringem Ausschaltvermögen schaltet womöglich nicht ab oder platzt sogar. Wenn man es kennt, lässt sich die Wahl des Materials prüfen.",
+    "Das ist nicht blockierend: Es ist eine nützliche Angabe für das Dossier."
+  ],
+  "solutions": [
+    {
+      "title": "Den Wert ablesen und eingeben",
+      "who": "Sie, mit Blick auf die Geräte im Verteiler",
+      "steps": [
+        "Suchen Sie auf der Vorderseite des Leitungsschutzschalters eine Zahl in einem kleinen Rechteck, zum Beispiel „3000“, „4500“ oder „6000“: Das ist das Ausschaltvermögen in Ampere (3000 = 3 kA).",
+        "Wählen Sie in Ampliplan die Schutzeinrichtung aus und geben Sie in ihren Eigenschaften das „Ausschaltvermögen“ an."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

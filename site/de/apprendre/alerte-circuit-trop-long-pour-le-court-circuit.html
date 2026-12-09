@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Stromkreis zu lang für die Schutzeinrichtung — Ampliplan</title>
+<meta name="description" content="Meldung „maximal geschützte Länge“: warum ein zu langer Stromkreis nicht mehr richtig gegen Kurzschluss geschützt ist und wie Sie das beheben.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Stromkreis zu lang für die Schutzeinrichtung","description":"Meldung „maximal geschützte Länge“: warum ein zu langer Stromkreis nicht mehr richtig gegen Kurzschluss geschützt ist und wie Sie das beheben.","inLanguage":"de","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/de/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Meldungen der Prüfung","item":"https://ampliplan.org/de/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Stromkreis zu lang für die Schutzeinrichtung","item":"https://ampliplan.org/de/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Stromkreis zu lang für die Schutzeinrichtung — Ampliplan">
+<meta property="og:description" content="Meldung „maximal geschützte Länge“: warum ein zu langer Stromkreis nicht mehr richtig gegen Kurzschluss geschützt ist und wie Sie das beheben.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/alerte-circuit-trop-long-pour-le-court-circuit.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn alert-page">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="alertes.html">Meldungen der Prüfung</a></nav>
+  <article>
+  <h1>Stromkreis zu lang für die Schutzeinrichtung</h1>
+  <p class="alert-tags"><span class="alert-kind">Warnung</span> <span class="alert-hazard">Hohe Gefahr</span> <code>R-ICC-LMAX</code></p>
+  <blockquote class="alert-msg"><p>In Ampliplan angezeigte Meldung:</p><p>„Kurzschlussstrom am Stromkreisende (… A) unter der magnetischen Auslöseschwelle des Leitungsschutzschalters (… A): … m bei höchstens … m.“</p></blockquote>
+  <h2 id="en-clair">Kurz gesagt</h2>
+  <p class="lead">Der Stromkreis ist so lang, dass ein Kurzschluss an seinem Ende den Leitungsschutzschalter vielleicht nicht schnell genug auslösen würde. Der Fehler könnte andauern und das Kabel erhitzen.</p>
+  <h2 id="pourquoi">Warum</h2>
+  <p>Ein Leitungsschutzschalter schaltet einen Kurzschluss nur dann „magnetisch“ ab, wenn der Strom eine Schwelle überschreitet (etwa das 5-Fache des Nennstroms bei Charakteristik B, das 10-Fache bei Charakteristik C). Der Widerstand eines langen, dünnen Kabels begrenzt diesen Strom.</p>
+  <p>Die A.O.E.A. verlangt, dass der kleinste Kurzschlussstrom am Ende des Stromkreises die Schutzeinrichtung auslöst, bevor sich das Kabel überhitzt (A.O.E.A., 4.4.2.1 und 5.3.5.5 h). Ampliplan nimmt als Schwelle die magnetische Auslösung, vorsichtiger als die A.O.E.A.: Es ist eine Warnung, die von einem Fachmann zu bestätigen ist.</p>
+  <h2 id="solutions">So beheben Sie es: die Lösungen</h2>
+  <ol class="alert-sols">
+    <li class="alert-sol">
+      <h3>Lösung 1: Charakteristik B oder einen kleineren Nennstrom wählen</h3>
+      <p class="alert-who"><strong>Wer:</strong> Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)</p>
+      <ol><li>Ein Leitungsschutzschalter mit Charakteristik B schaltet bei einem halb so großen Strom ab wie einer mit Charakteristik C.</li><li>Ein kleinerer Nennstrom senkt die Schwelle ebenfalls.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Lösung 2: Den Querschnitt vergrößern oder verkürzen</h3>
+      <p class="alert-who"><strong>Wer:</strong> Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)</p>
+      <ol><li>Ein größerer Querschnitt verringert den Widerstand des Kabels; ein kürzerer Stromkreis ebenfalls.</li></ol>
+    </li>
+    <li class="alert-sol">
+      <h3>Lösung 3: Die eingegebene Länge prüfen</h3>
+      <p class="alert-who"><strong>Wer:</strong> Sie, in Ampliplan</p>
+      <ol><li>Kontrollieren Sie die Länge jedes Kabels des Stromkreises in seinen Eigenschaften: Eine zu große Länge genügt, um den Hinweis auszulösen.</li></ol>
+    </li>
+  </ol>
+  <h2 id="regle">Die Regel</h2>
+  <p><strong>Art:</strong> Auslegung von einer Fachperson zu bestätigen. <strong>Bezugstext:</strong> A.O.E.A. Buch 1, 4.4.2.1 point 2 (Seite 117) ; 4.4.2.2 c (Seite 118) ; 5.2.1.2 e (Seite 129).</p>
+  <p class="muted">Einstufung dieses Merkblatts, eigen zu Ampliplan und nicht zur A.O.E.A.: „Warnung“ sagt, was die Prüfung feststellen kann; „Hohe Gefahr“ schätzt das elektrische Risiko, falls der Mangel tatsächlich besteht. Fehlt eine Angabe oder ist sie nicht bestätigt, zeigt Ampliplan sie als „zu ergänzen“ oder „zu prüfen“ an, nie als Nichtkonformität.</p>
+  <p class="muted">Die Auslegung dieser Regel durch Ampliplan wurde noch nicht von einer Fachperson bestätigt. Der amtliche Text der A.O.E.A. und die zugelassene Stelle haben das letzte Wort. <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a>.</p>
+  </article>
+  <section class="learn-more"><h2 id="complements">Mehr erfahren</h2><p class="muted">Diese Artikel gibt es vorerst nur auf Französisch.</p><ul class="learn-list"><li><a href="../../apprendre/courbes-disjoncteur.html" hreflang="fr">Les courbes B, C et D des disjoncteurs</a><span>Ce que signifie la lettre B, C ou D sur un disjoncteur, les seuils de déclenchement magnétique en multiples du calibre, et quelle courbe choisir chez vous.</span></li><li><a href="../../apprendre/surcharge-court-circuit.html" hreflang="fr">Surcharge et court-circuit</a><span>Surcharge ou court-circuit : causes, conséquences, comment le disjoncteur réagit à chacun et comment reconnaître lequel a fait sauter votre circuit.</span></li><li><a href="../../apprendre/section-des-cables.html" hreflang="fr">La section des câbles</a><span>1,5 mm² pour l’éclairage, 2,5 mm² pour les prises : comment la section d’un câble se choisit avec le calibre du disjoncteur, tableau des correspondances.</span></li></ul></section>
+  <p><a href="alertes.html">← Alle Meldungen der Prüfung</a></p>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

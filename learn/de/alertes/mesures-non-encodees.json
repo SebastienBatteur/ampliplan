@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-MEAS-MISSING",
+  "title": "Messwerte nicht erfasst (Erde, Isolation)",
+  "description": "Meldung „Messwerte nicht erfasst“: welche Messungen in das Dossier gehören, warum sie verlangt werden und wie man sie erhält und erfasst.",
+  "plain": "Das Projekt enthält noch nicht die beiden grundlegenden Messungen: den Erdungswiderstand und den Isolationswiderstand. Die Prüfung kann sie daher nicht kontrollieren.",
+  "why": [
+    "Erdung und Isolation werden bei der Prüfung einer Anlage gemessen und festgehalten (A.O.E.A., 6.4.5.1 und 6.4.5.2). Wenn sie im Dossier stehen, lässt sich ein Problem vor dem Besuch der zugelassenen Stelle erkennen."
+  ],
+  "solutions": [
+    {
+      "title": "Messen lassen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Messung des Erdungswiderstands (in Ohm).",
+        "Messung der Isolation jedes Stromkreises, mit 500 V, bei getrennten Geräten (in Megaohm)."
+      ]
+    },
+    {
+      "title": "Die Werte erfassen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie den Reiter <strong>Projekt</strong>, Rubrik „Messungen“, und geben Sie den Erdungswiderstand, die Isolation (vorzugsweise Stromkreis für Stromkreis) und das Datum der Messungen ein.",
+        "Sie erscheinen auf der Seite „Messungen“ des gedruckten Dossiers."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "resistance-isolement",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

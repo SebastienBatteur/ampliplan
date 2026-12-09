@@ -1,0 +1,42 @@
+{
+  "ruleId": "R-SOCKET-SECTION",
+  "title": "Steckdosenstromkreis unter 2,5 mm²",
+  "description": "Meldung „Steckdosenstromkreis mit 1,5 mm²“: warum Steckdosen 2,5 mm² verlangen, die Ausnahmen, und wie Sie den Stromkreis vorschriftsmäßig machen.",
+  "plain": "Dieser Stromkreis versorgt Steckdosen, aber sein Kabel ist dünner als 2,5 mm² (oft 1,5 mm²). Steckdosenstromkreise verlangen mindestens 2,5 mm².",
+  "why": [
+    "An eine Steckdose schließt man leistungsstarke Geräte an (Zusatzheizung, Wasserkocher, Staubsauger), deren Summe nicht im Voraus bekannt ist. Die A.O.E.A. legt daher 2,5 mm² für Steckdosenstromkreise fest, unabhängig von der tatsächlichen Nutzung, außer in den weiter unten beschriebenen Ausnahmen (einzelne einfache, im Verteiler eingebaute Steckdose, Teil von vor 1981). Ein Kabel mit 1,5 mm² muss durch einen Leitungsschutzschalter von höchstens 16 A geschützt sein: Der Stromkreis bietet weniger Leistung, und das Kabel verträgt eine Überlast schlechter. Der Strom, den ein Kabel verträgt, hängt auch von seiner Verlegung ab (unter Putz, im Rohr, mit anderen gebündelt).",
+    "Die A.O.E.A. verlangt mindestens 2,5 mm², sobald ein Stromkreis eine Steckdose enthält; nur Stromkreise ohne Steckdose dürfen auf 1,5 mm² heruntergehen (A.O.E.A., 5.2.1.2). Bei 2,5 mm² beträgt der Schutz höchstens 20 A mit Leitungsschutzschalter oder 16 A mit Sicherung (A.O.E.A., 4.4.1.4, Tabelle 4.11)."
+  ],
+  "solutions": [
+    {
+      "title": "Das Kabel durch 2,5 mm² ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Das 1,5-mm²-Kabel entfernen und 2,5 mm² einziehen (oft in den vorhandenen Rohren möglich).",
+        "Einen Leitungsschutzschalter von höchstens 20 A beibehalten oder einbauen.",
+        "In Ampliplan: Schaltfläche „Kabel mit 2,5 mm²“ unter der Meldung."
+      ]
+    },
+    {
+      "title": "Die Steckdosen aus dem Stromkreis nehmen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Ist der Stromkreis hauptsächlich ein Beleuchtungsstromkreis, die Steckdosen auf einen bestehenden Steckdosenstromkreis mit 2,5 mm² verlegen."
+      ]
+    },
+    {
+      "title": "Im Verteiler eingebaute Steckdose oder Teil von vor 1981",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Ein im Verteiler eingebauter Stromkreis, der eine einzelne einfache Steckdose versorgt, darf 0,75 mm² haben, wenn sein Schutz an diesen Querschnitt angepasst ist. Geben Sie die Anzahl der Steckdosen an.",
+        "Für einen Teil von vor 1981 bleibt ein kleinerer Querschnitt <strong>unter Bedingungen</strong> zulässig: mindestens 1 mm², und ein Kabel mit 1 mm² muss durch einen Leitungsschutzschalter von höchstens 10 A oder eine Sicherung von höchstens 6 A geschützt sein. Ein Schild an der Verteilertür muss außerdem darauf hinweisen.",
+        "Liegt der Querschnitt unter 1 mm², oder ist ein Kabel mit 1 mm² mit mehr als 10 A (Leitungsschutzschalter) oder 6 A (Sicherung) abgesichert, gilt die Ausnahme nicht: Das Kabel muss ersetzt werden."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

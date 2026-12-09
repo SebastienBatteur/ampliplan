@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-RCD30-MAX",
+  "title": "Meer dan 8 stroombanen achter een 30 mA",
+  "description": "Melding “meer dan 8 stroombanen achter een differentieel 30 mA”: waarom het AREI beperkt tot 8, en hoe u de stroombanen verdeelt.",
+  "plain": "Er zijn meer dan 8 eindstroombanen aangesloten achter hetzelfde differentieel van 30 mA (een eindstroombaan vertrekt van de laatste vermogensschakelaar of zekering). Het maximum is 8 wanneer dit differentieel contactdozen, de verlichting, de badkamer of de wastoestellen beveiligt.",
+  "why": [
+    "De kleine normale lekstromen van de toestellen tellen op: met te veel stroombanen springt het differentieel zonder zichtbare reden. En als het springt, valt een groot deel van de woning zonder stroom.",
+    "Het AREI beperkt tot 8 eindstroombanen per differentieel van 30 mA of minder dat deze stroombanen beveiligt (AREI, 4.2.4.3 b); een 30 mA die aan de oorsprong alleen voor vaste toestellen is toegevoegd, is niet beperkt. Een installatie waarvan de uitvoering vóór 1/6/2023 begonnen is, mag meer dan 8 stroombanen in dienst houden (AREI, 6.5.8.1 punt 1; 8.2.1 punt 16; 8.2.2 punt 10)."
+  ],
+  "solutions": [
+    {
+      "title": "Een differentieel van 30 mA toevoegen en verdelen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een tweede differentieel van 30 mA, type A, toevoegen.",
+        "De stroombanen over beide verdelen, bijvoorbeeld de contactdozen aan de ene kant en de verlichting aan de andere, of per verdieping.",
+        "De verdeling opnieuw tekenen in het eendraadsschema."
+      ]
+    },
+    {
+      "title": "Werken begonnen vóór 1/6/2023: dat aangeven",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Zijn de werken aan dit bord vóór 1/6/2023 begonnen en is er sindsdien geen stroombaan bijgekomen, dan mogen meer dan 8 stroombanen in dienst blijven: vul in de eigenschappen van het bord “Werken aan dit bord begonnen: Vóór 1/6/2023” in. Een stroombaan die na die datum is toegevoegd, moet de grens volgen."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

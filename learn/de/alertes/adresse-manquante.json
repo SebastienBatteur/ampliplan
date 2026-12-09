@@ -1,0 +1,22 @@
+{
+  "ruleId": "R-DOC-ADDRESS",
+  "title": "Adresse der Anlage fehlt",
+  "description": "Meldung „Adresse der Anlage fehlt“: warum die Adresse auf Schaltplänen und Lageplänen Pflicht ist und wo Sie sie ergänzen.",
+  "plain": "Die Adresse, an der sich die Anlage befindet, ist nicht angegeben. Sie muss auf den Einstrich-Schemas und den Lageplänen stehen.",
+  "why": [
+    "Die A.O.E.A. verlangt, dass die Einstrich-Schemas und die Lagepläne den Namen und die Eigenschaft des Verantwortlichen der Arbeiten sowie die Adresse der Anlage tragen; Spannung und Stromart stehen auf dem Einstrich-Schema (A.O.E.A., 3.1.2.1). Schemas, Pläne und Unterlagen tragen eine Nummer, eine Version und das Datum dieser Version (A.O.E.A., 3.1.2). Eine fehlende Angabe kann bei der Prüfung als Verstoß festgestellt werden. Es ist kein Mangel der Anlage selbst."
+  ],
+  "solutions": [
+    {
+      "title": "Adresse ergänzen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie die Registerkarte <strong>Projekt</strong> und tragen Sie die Baustellenadresse ein (Straße, Hausnummer, Postleitzahl, Gemeinde)."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

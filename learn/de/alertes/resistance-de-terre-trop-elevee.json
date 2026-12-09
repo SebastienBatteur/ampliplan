@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EARTH-VALUE",
+  "title": "Erdungswiderstand zu hoch (100 Ω oder mehr)",
+  "description": "Meldung „Erdungswiderstand zu hoch“: was ein Erdungswiderstand von 100 Ω oder mehr bedeutet, warum er gefährlich ist und wie man ihn verbessert.",
+  "plain": "Der gemessene Erder leitet den Strom „schlecht“ ins Erdreich ab: Sein Widerstand erreicht oder überschreitet 100 Ω, die Grenze der A.O.E.A. für eine Wohnung. Die Erdung ist vorhanden, aber nicht gut genug.",
+  "why": [
+    "Je höher der Erdungswiderstand, desto höher die Spannung, die an einem fehlerhaften Gehäuse auftritt, und desto schwächer der Fehlerstrom. Eine zu „widerstandsfähige“ Erdung schützt Personen schlecht.",
+    "Die A.O.E.A. verlangt für eine Hausinstallation einen Erdungswiderstand unter 100 Ω (A.O.E.A., 4.2.3.2). Bei der Prüfung ist das eine Nichtkonformität."
+  ],
+  "solutions": [
+    {
+      "title": "Den Erder verbessern",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Zusätzliche Erder hinzufügen, die mit dem bestehenden Erder verbunden sind. Staberder oder Erdstangen von mindestens 1,50 m einschlagen, davon mindestens 1,50 m unterhalb von 0,60 m Tiefe; oder einen blanken Kupferleiter von mindestens 35 mm² auf mindestens 15 m Länge in mindestens 0,80 m Tiefe vergraben.",
+        "In trockenem oder felsigem Boden bringen ein im Graben verlegter Leiter oder längere Staberder oft ein besseres Ergebnis.",
+        "Die Verbindungen prüfen: Ein oxidierter Anschluss am Staberder oder am Erdungsschalter genügt, um den Wert zu verfälschen.",
+        "Die Messung wiederholen und sie im Reiter <strong>Projekt</strong>, Rubrik „Messungen“, eintragen."
+      ]
+    },
+    {
+      "title": "Die Messung prüfen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Ein Eingabefehler (Komma, Einheit) passiert schnell: Vergleichen Sie den erfassten Wert mit dem Messprotokoll.",
+        "Wenn die Messung bei sehr trockenem Wetter gemacht wurde, kann sie wiederholt werden: Der Wert hängt von der Bodenfeuchte ab."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,27 @@
+{
+  "ruleId": "R-COUNTRY-OPTION",
+  "title": "Wert, der zu einem anderen Land gehört",
+  "description": "Meldung „Wert, der im Regelwerk des Landes nicht existiert“: warum man das Material zweier Länder nicht mischt und wie man korrigiert.",
+  "plain": "Eine Eigenschaft des Projekts hat einen Wert, der in den Regeln des gewählten Landes nicht existiert (zum Beispiel eine ausländische Kabelbezeichnung oder Materialart).",
+  "why": [
+    "Bezeichnungen und Material sind nicht von Land zu Land austauschbar: Ein anderswo zugelassenes Kabel oder Gerät ist es hier nicht unbedingt, und die Regeln können es nicht prüfen."
+  ],
+  "solutions": [
+    {
+      "title": "Einen Wert des Landes wählen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wählen Sie das betreffende Element aus und wählen Sie einen Wert aus der angebotenen Liste."
+      ]
+    },
+    {
+      "title": "Das Land des Projekts prüfen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn das Projekt ein anderes Land betrifft, wählen Sie es im Reiter <strong>Projekt</strong>, Feld „Land und Vorschriften“."
+      ]
+    }
+  ],
+  "related": [],
+  "updated": "2026-12-09"
+}

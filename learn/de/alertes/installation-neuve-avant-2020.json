@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-INSTALL-DATE",
+  "title": "Neue Anlage mit Datum vor 2020",
+  "description": "Meldung „neue Anlage vor dem 1.6.2020 ausgeführt“: warum das Datum Fragen aufwirft und wie Sie es korrigieren oder bestätigen lassen.",
+  "plain": "Das Projekt ist als „neue Anlage“ gekennzeichnet, aber sein Ausführungsdatum liegt vor dem 1.6.2020, dem Inkrafttreten der aktuellen A.O.E.A. (Buch 1). Prüfen Sie das Datum: Es bestimmt die angewandten Regeln.",
+  "why": [
+    "Das Datum bestimmt die angewandten Regeln. Ist das Datum falsch, kann die Prüfung zu streng oder zu nachsichtig sein."
+  ],
+  "solutions": [
+    {
+      "title": "Das Datum oder die Art korrigieren",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie die Registerkarte <strong>Projekt</strong>: Prüfen Sie das „Ausführungsdatum“ und die „Art der Anlage“ (neu oder bestehend)."
+      ]
+    },
+    {
+      "title": "Die zugelassene Stelle fragen",
+      "who": "Sie, mit der zugelassenen Stelle",
+      "steps": [
+        "Ist das Datum richtig (Arbeiten vor dem 1.6.2020 begonnen, nie geprüft), behandelt die A.O.E.A. sie nicht als bestehende Anlage: Die Abweichungen für Anlagen nach „alter A.O.E.A.“ gelten nicht (A.O.E.A., 8.2.2). Fragen Sie die zugelassene Stelle, welche Regeln sie anwenden wird."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

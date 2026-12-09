@@ -1,0 +1,53 @@
+{
+  "ruleId": "R-EARTH-MISSING",
+  "title": "No earth electrode",
+  "description": "“No earth electrode” alert: what the earth electrode is for, why it is compulsory and how to install one or confirm it is there.",
+  "plain": "The project contains no earth electrode: the buried electrode (loop or rod) that connects the installation to the ground. Without it, appliances and sockets are not protected by the earth.",
+  "why": [
+    "When a fault makes a metal casing live, the earth electrode gives the current an easy path to the ground. The leakage current then trips the <a href=\"differentiel.html\">RCD</a> before anyone touches the appliance. Without an earth, this current flows through the person.",
+    "Every domestic installation must have an earth electrode to which the exposed conductive parts are connected (RGIE, 4.2.3.2). Not having one is a serious non-compliance."
+  ],
+  "solutions": [
+    {
+      "title": "If the earth electrode exists: draw it",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "In the single-line diagram, add an <strong>Earth bar</strong> and an <strong>Earth electrode</strong> to the main board.",
+        "Enter the measured resistance in the <strong>Project</strong> tab, “Measurements” section."
+      ]
+    },
+    {
+      "title": "Existing installation, not sure: check on site",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Open the board door (without removing the cover): look for a thick green-and-yellow wire leaving the earth bar, often via a small terminal that can be opened (earth disconnector), towards the floor or the wall.",
+        "Have its resistance measured by an electrician (earth tester).",
+        "In the RGIE check panel, click “Confirm present” or “Confirm absent” under the alert."
+      ]
+    },
+    {
+      "title": "Create an earth electrode (existing house)",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Drive in earth rods or bars at least 1.50 m long, with at least 1.50 m below a depth of 0.60 m; or bury a bare copper conductor of at least 35 mm², at least 15 m long, at a depth of at least 0.80 m.",
+        "Connect them to the earth disconnector, then to the earth bar of the board.",
+        "Measure the earth electrode resistance: less than 100 Ω is required, and more than 30 Ω calls for additional RCDs."
+      ]
+    },
+    {
+      "title": "New build: foundation earth loop",
+      "who": "The contractor, before the foundations, with the electrician",
+      "steps": [
+        "Compulsory for a new building whose foundations go down at least 60 cm: a copper loop of at least 35 mm², at the bottom of the foundation trench, vertically below the outer walls.",
+        "Lay it against the bare soil and cover it with good soil: it must never touch concrete, mortar or reinforcement.",
+        "Leave its ends accessible, near the location of the board, then have the earth resistance measured."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "resistance-de-terre",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

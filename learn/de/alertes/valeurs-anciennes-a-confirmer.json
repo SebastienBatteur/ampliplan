@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-HISTORIC",
+  "title": "Werte einer alten Bestandsaufnahme zu bestätigen",
+  "description": "Meldung „Werte gespeichert, bevor ihre Herkunft erfasst wurde“: warum Ampliplan darum bittet, sie zu bestätigen, und wie man das macht.",
+  "plain": "Diese Bestandsaufnahme wurde mit einer alten Version von Ampliplan gespeichert, die die Herkunft der Werte nicht festhielt. Man weiß nicht, ob sie eingegeben, von einem Foto abgelesen oder als Standard belassen wurden.",
+  "why": [
+    "Ein Standardwert kann glauben lassen, ein Punkt sei in Ordnung, obwohl niemand ihn geprüft hat. Gefundene Nichtkonformitäten bleiben gemeldet; aber das Fehlen einer Meldung ist kein Nachweis der Konformität."
+  ],
+  "solutions": [
+    {
+      "title": "Die Werte bestätigen",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Prüfen Sie die aufgelisteten Werte vor Ort.",
+        "Bestätigen Sie sie (oder korrigieren Sie sie) in den Eigenschaften jedes Elements: Der Zähler der Meldung sinkt."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

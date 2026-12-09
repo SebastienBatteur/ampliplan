@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-CONTRADICTION",
+  "title": "Tegenstrijdige informatie in de bronnen",
+  "description": "Melding “tegenstrijdige informatie”: waarom de controle van een element opgeschort wordt wanneer twee bronnen niet hetzelfde zeggen.",
+  "plain": "Twee foto’s, of een foto en de al ingevoerde waarde, geven verschillende waarden voor dit element. Zolang daarover niet beslist is, schort Ampliplan het controleresultaat voor dit element op.",
+  "why": [
+    "Willekeurig een van de twee waarden kiezen zou een gebrek kunnen verbergen. Beter is het één keer ter plaatse na te gaan."
+  ],
+  "solutions": [
+    {
+      "title": "Over de tegenstrijdigheid beslissen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Open de Assistent: de open vraag toont de twee waarden en hun herkomst.",
+        "Kies de juiste waarde (zo nodig na controle ter plaatse): de controle van het element wordt hervat."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

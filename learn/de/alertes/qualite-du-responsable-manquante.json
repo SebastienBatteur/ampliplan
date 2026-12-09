@@ -1,0 +1,22 @@
+{
+  "ruleId": "R-DOC-QUALITY",
+  "title": "Eigenschaft des Verantwortlichen für die Arbeiten fehlt",
+  "description": "Meldung „Eigenschaft des Verantwortlichen für die Arbeiten fehlt“: was mit Eigenschaft gemeint ist (Installateur, Privatperson …) und wo man sie eingibt.",
+  "plain": "Der Name des Verantwortlichen für die Arbeiten ist angegeben, aber nicht seine Eigenschaft: Elektroinstallateur, Unternehmen, Privatperson …",
+  "why": [
+    "Die A.O.E.A. verlangt, dass die Einstrich-Schemata und die Lagepläne den Namen und die Eigenschaft des Verantwortlichen für die Arbeiten sowie die Adresse der Anlage tragen; Spannung und Stromart stehen auf dem Einstrich-Schema (A.O.E.A., 3.1.2.1). Schemata, Pläne und Dokumente tragen eine Nummer, eine Version und das Datum dieser Version (A.O.E.A., 3.1.2). Eine fehlende Angabe kann bei der Prüfung als Verstoß festgestellt werden. Es ist kein Mangel der Anlage selbst."
+  ],
+  "solutions": [
+    {
+      "title": "Die Eigenschaft angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Öffnen Sie den Reiter <strong>Projekt</strong>, Rubrik „Installateur“, Feld „Eigenschaft“: zum Beispiel „Elektroinstallateur“, „Generalunternehmen“ oder „Privatperson (Arbeiten in Eigenleistung)“."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

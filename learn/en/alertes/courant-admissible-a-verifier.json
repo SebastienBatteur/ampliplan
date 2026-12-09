@@ -1,0 +1,26 @@
+{
+  "ruleId": "R-CABLE-IZ",
+  "title": "Large cable: current-carrying capacity to check",
+  "description": "“Current-carrying capacity to check” alert: why Ampliplan cannot conclude for large cross-sections, and how to check the cable.",
+  "plain": "The cross-section of this cable is beyond what the simplified RGIE table covers (above 35 mm²). Ampliplan cannot tell on its own whether the rating of the protection is suitable: it must be checked with the cable data.",
+  "why": [
+    "The current a cable can carry without overheating depends on its cross-section, but also on how it is laid (embedded, in conduit, buried), on the number of cables side by side and on the temperature. The rating of the protection must be lower than this current-carrying capacity (RGIE, 4.4.3.2). For a dwelling, table 4.11 gives a maximum rating up to 35 mm²; above that, the current-carrying capacity has to be calculated."
+  ],
+  "solutions": [
+    {
+      "title": "Check with the cable documentation",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Note the cable type, the cross-section, the installation method and the number of grouped cables.",
+        "Read the current-carrying capacity in the manufacturer’s data sheet, applying the grouping and temperature factors.",
+        "Check that the rating of the protection is lower than this current-carrying capacity, and that its conventional operating current does not exceed 1.45 times this current (to check especially with fuses). Otherwise, reduce the rating or increase the cross-section."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables",
+    "disjoncteur"
+  ],
+  "updated": "2026-12-09"
+}

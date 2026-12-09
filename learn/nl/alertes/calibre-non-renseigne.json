@@ -1,0 +1,27 @@
+{
+  "ruleId": "R-PROT-RATING-MISSING",
+  "title": "Kaliber van de beveiliging niet ingevuld",
+  "description": "Melding “kaliber niet ingevuld”: waar u het kaliber van een vermogensschakelaar of zekering leest, waarom het op het schema hoort en hoe u het invoert.",
+  "plain": "Het kaliber (in ampère) van deze vermogensschakelaar of smeltzekering is niet bekend. Het eendraadsschema moet het vermelden.",
+  "why": [
+    "Het kaliber is de nominale stroom van de beveiliging: de stroom die ze blijvend doorlaat in referentievoorwaarden die haar norm vastlegt (onder meer de omgevingstemperatuur). Daarboven schakelt ze des te sneller uit naarmate de overschrijding groter is; haar curve (B, C of D) bepaalt de drempel voor onmiddellijke uitschakeling bij kortsluiting. Het is dit kaliber dat de kabel tegen opwarming beschermt: zonder het kaliber kan Ampliplan niet nagaan of de kabel goed beveiligd is, en kan het erkend organisme het schema niet lezen.",
+    "Het eendraadsschema moet de beveiligingen met hun kenmerken weergeven (AREI, 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Het kaliber aflezen en invoeren",
+      "who": "U, door naar de toestellen in het verdeelbord te kijken",
+      "steps": [
+        "Zoek op de voorkant van de vermogensschakelaar een opschrift zoals “B16”, “C20” of “16 A”: het getal is het kaliber, de letter de curve.",
+        "Op een smeltzekering staat het kaliber op de patroon of op de voet.",
+        "Selecteer in Ampliplan de beveiliging en vul het kaliber in bij haar eigenschappen."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "courbes-disjoncteur",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

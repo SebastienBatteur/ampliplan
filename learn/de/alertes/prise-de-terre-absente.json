@@ -1,0 +1,53 @@
+{
+  "ruleId": "R-EARTH-MISSING",
+  "title": "Kein Erder",
+  "description": "Meldung „Kein Erder“: wozu der Erder dient, warum er vorgeschrieben ist und wie man einen anlegt oder sein Vorhandensein bestätigt.",
+  "plain": "Das Projekt enthält keinen Erder: die vergrabene Elektrode (Ring oder Staberder), die die Anlage mit dem Erdreich verbindet. Ohne ihn sind Geräte und Steckdosen nicht durch die Erdung geschützt.",
+  "why": [
+    "Wenn ein Fehler ein Metallgehäuse unter Spannung setzt, bietet der Erder dem Strom einen leichten Weg ins Erdreich. Der Fehlerstrom lässt dann die <a href=\"differentiel.html\">Differenzstrom-Schutzeinrichtung</a> auslösen, bevor jemand das Gerät berührt. Ohne Erdung fließt dieser Strom durch die Person.",
+    "Jede Hausinstallation muss einen Erder haben, an den die Körper angeschlossen sind (A.O.E.A., 4.2.3.2). Sein Fehlen ist eine schwere Nichtkonformität."
+  ],
+  "solutions": [
+    {
+      "title": "Wenn der Erder vorhanden ist: ihn einzeichnen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Fügen Sie im Einstrich-Schema dem Hauptverteiler eine <strong>Erdungsschiene</strong> und einen <strong>Erder</strong> hinzu.",
+        "Geben Sie den gemessenen Widerstand im Reiter <strong>Projekt</strong>, Rubrik „Messungen“, an."
+      ]
+    },
+    {
+      "title": "Bestehende Anlage, unbekannt: vor Ort prüfen",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Öffnen Sie die Tür des Verteilers (ohne die Abdeckung abzunehmen): Suchen Sie einen dicken grün-gelben Leiter, der von der Erdungsschiene ausgeht, oft über eine kleine Klemme, die man öffnen kann (Erdungsschalter), zum Boden oder zur Wand.",
+        "Lassen Sie seinen Widerstand von einem Elektriker messen (Erdungsmessgerät).",
+        "Klicken Sie im Bereich A.O.E.A.-Prüfung unter der Meldung auf „Als vorhanden bestätigen“ oder „Als fehlend bestätigen“."
+      ]
+    },
+    {
+      "title": "Einen Erder anlegen (bestehendes Haus)",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Staberder oder Erdstangen von mindestens 1,50 m einschlagen, davon mindestens 1,50 m unterhalb von 0,60 m Tiefe; oder einen blanken Kupferleiter von mindestens 35 mm² auf mindestens 15 m Länge in mindestens 0,80 m Tiefe vergraben.",
+        "Sie mit dem Erdungsschalter und dann mit der Erdungsschiene des Verteilers verbinden.",
+        "Den Erdungswiderstand messen: weniger als 100 Ω vorgeschrieben, und über 30 Ω sind zusätzliche Differenzstrom-Schutzeinrichtungen erforderlich."
+      ]
+    },
+    {
+      "title": "Neubau: Ringerder auf der Grabensohle",
+      "who": "Der Bauunternehmer, vor den Fundamenten, mit dem Elektriker",
+      "steps": [
+        "Vorgeschrieben für ein neues Gebäude, dessen Fundamente mindestens 60 cm tief reichen: ein Kupferring von mindestens 35 mm² auf der Grabensohle, senkrecht unter den Außenmauern.",
+        "Ihn gegen das blanke Erdreich verlegen und mit guter Erde bedecken: Er darf nie Beton, Mörtel oder Bewehrung berühren.",
+        "Seine Enden in der Nähe des Verteilerstandorts zugänglich lassen und dann den Erdungswiderstand messen lassen."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "resistance-de-terre",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-SOCKET-CHILD",
+  "title": "Socket without child safety (shutters)",
+  "description": "“Socket without child safety” alert: what the shutters of a socket are for, why this is checked and how to make sure they are there.",
+  "plain": "This socket has no shutters: the small internal flaps that block the entrance of the holes until a real plug is pushed in. Or it is not yet known whether it has them.",
+  "why": [
+    "Shutters prevent a child from pushing a metal object (key, hairpin) into a single hole of the socket.",
+    "This point is “to check”: its exact content for sockets installed before 1/3/2025 has not been found in the 2026 text. For sockets installed since, see the <a href=\"alerte-prise-sans-obturateurs-ipxx-d.html\">socket without shutters (IPXX-D)</a> alert."
+  ],
+  "solutions": [
+    {
+      "title": "Check the socket",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Look into the holes: if you see plastic flaps closing off access to the metal, the socket has shutters.",
+        "In Ampliplan, tick “Child safety shutters” in the socket’s properties (or use the “Socket with shutters” button)."
+      ]
+    },
+    {
+      "title": "Replace the socket",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Fit a socket with shutters and an earth contact. The swap is done with the circuit switched off, in a few minutes."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

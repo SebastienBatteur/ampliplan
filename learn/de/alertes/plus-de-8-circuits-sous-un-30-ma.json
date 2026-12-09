@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-RCD30-MAX",
+  "title": "Mehr als 8 Stromkreise hinter einem 30-mA-Schutz",
+  "description": "Meldung „mehr als 8 Stromkreise hinter einer 30-mA-Differenzstrom-Schutzeinrichtung“: warum die A.O.E.A. auf 8 begrenzt und wie man verteilt.",
+  "plain": "Hinter derselben 30-mA-Differenzstrom-Schutzeinrichtung sind mehr als 8 Endstromkreise angeschlossen (ein Endstromkreis geht vom letzten Leitungsschutzschalter oder von der letzten Sicherung ab). Das Maximum ist 8, wenn diese Schutzeinrichtung Steckdosen, Beleuchtung, das Badezimmer oder die Waschgeräte schützt.",
+  "why": [
+    "Die kleinen, normalen Ableitströme der Geräte addieren sich: Bei zu vielen Stromkreisen löst die Differenzstrom-Schutzeinrichtung ohne erkennbaren Grund aus. Und wenn sie auslöst, ist ein großer Teil des Hauses ohne Strom.",
+    "Die A.O.E.A. begrenzt die Endstromkreise je Differenzstrom-Schutzeinrichtung von 30 mA oder weniger, die diese Stromkreise schützt, auf 8 (A.O.E.A., 4.2.4.3 b); eine am Anlagenanfang nur für ortsfeste Geräte hinzugefügte 30-mA-Schutzeinrichtung ist nicht begrenzt. Eine Anlage, deren Ausführung vor dem 1.6.2023 begonnen hat, darf mehr als 8 Stromkreise in Betrieb behalten (A.O.E.A., 6.5.8.1 Punkt 1; 8.2.1 Punkt 16; 8.2.2 Punkt 10)."
+  ],
+  "solutions": [
+    {
+      "title": "Eine 30-mA-Differenzstrom-Schutzeinrichtung hinzufügen und verteilen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Eine zweite 30-mA-Differenzstrom-Schutzeinrichtung vom Typ A hinzufügen.",
+        "Die Stromkreise auf beide verteilen, zum Beispiel die Steckdosen auf der einen und die Beleuchtung auf der anderen Seite, oder nach Stockwerk.",
+        "Die Verteilung im Einstrich-Schema neu zeichnen."
+      ]
+    },
+    {
+      "title": "Arbeiten vor dem 1.6.2023 begonnen: angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn die Arbeiten an diesem Verteiler vor dem 1.6.2023 begonnen haben und seitdem kein Stromkreis hinzugefügt wurde, dürfen mehr als 8 Stromkreise in Betrieb bleiben: Geben Sie in den Eigenschaften des Verteilers „Arbeiten an diesem Verteiler begonnen: Vor dem 1.6.2023“ an. Ein nach diesem Datum hinzugefügter Stromkreis muss die Grenze einhalten."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

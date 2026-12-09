@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-WETROOM-NAME",
+  "title": "Wahrscheinlich Badezimmer ohne 30-mA-Schutzeinrichtung",
+  "description": "Meldung „der Name deutet auf ein Badezimmer hin“: warum Ampliplan nach den 30 mA fragt und wie man bestätigt oder korrigiert.",
+  "plain": "Der Name des Stromkreises oder des Raums lässt an ein Badezimmer oder eine Dusche denken, aber der Stromkreis liegt nicht hinter einer 30-mA-Differenzstrom-Schutzeinrichtung. Ampliplan bittet Sie um Bestätigung.",
+  "why": [
+    "Die Stromkreise eines Raums mit Badewanne oder Dusche müssen durch eine 30-mA-Differenzstrom-Schutzeinrichtung geschützt sein (A.O.E.A., 4.2.4.3 b). Ampliplan verlässt sich nicht allein auf den Namen: Die Bestätigung liegt bei Ihnen."
+  ],
+  "solutions": [
+    {
+      "title": "Bestätigen: Es ist ein Badezimmer",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Setzen Sie in den Eigenschaften des Stromkreises oder Punktes „Raum mit Badewanne oder Dusche“ auf „Ja“.",
+        "Folgen Sie dann der Meldung <a href=\"alerte-differentiel-30-ma-exige.html\">30-mA-Differenzstrom-Schutzeinrichtung erforderlich</a>, um den Stromkreis hinter eine 30-mA-Schutzeinrichtung zu setzen."
+      ]
+    },
+    {
+      "title": "Es ist kein Badezimmer",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Setzen Sie „Raum mit Badewanne oder Dusche“ auf „Nein“ (zum Beispiel bei einem separaten WC ohne Dusche): Die Meldung verschwindet."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

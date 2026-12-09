@@ -1,0 +1,58 @@
+{
+  "ruleId": "R-SOCKET-EARTH",
+  "title": "Socket without an earth contact",
+  "description": "“Socket without an earth contact” alert: why every socket must have its earth pin connected, and how to replace the socket to comply.",
+  "plain": "This socket has no earth pin (the small metal pin sticking out of the socket), or it is not connected to the green-and-yellow earth wire. In Belgium, every socket in a home must have one, connected to earth.",
+  "why": [
+    "Appliances with a metal casing (washing machine, oven, fridge, tools…) are connected to earth through the socket. If a wire inside is stripped and touches the casing, the current flows away through the earth and the <a href=\"differentiel.html\">RCD</a> cuts off immediately. Without an earth, the casing stays live: the person who touches it becomes the path for the current to the ground.",
+    "That is why the RGIE requires an earth contact on the socket-outlets of domestic installations (RGIE, 5.3.5.2 b). Exceptions: sockets on safety extra-low voltage (SELV), and those supplied by an individual isolating transformer, such as a shaver socket. In a part dating from before 1/10/1981, a socket without an earth contact may stay in service if its cable has no earth conductor and if it is protected by an RCD of 30 mA or less (RGIE, 8.2.1 point 6). An earth pin that is connected to nothing is never allowed."
+  ],
+  "solutions": [
+    {
+      "title": "Replace the socket with an earthed socket",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Check that a green-and-yellow wire arrives in the socket box. If it is there, changing the socket is enough.",
+        "Switch off the circuit at the board and check that no voltage is present.",
+        "Fit a socket with an earth pin (and with shutters, compulsory since 1/3/2025) and connect the green-and-yellow wire to it.",
+        "Check the continuity of the earth up to the earth bar of the board (see <a href=\"continuite.html\">the continuity measurement</a>)."
+      ]
+    },
+    {
+      "title": "Run a new cable with an earth conductor",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If no green-and-yellow wire arrives in the box (old 2-wire cable), the circuit cable must be replaced by a 3-conductor cable (e.g. XVB 3G2.5) or by 3 single-core VOB 2.5 mm² wires in conduit.",
+        "The simplest is often to redo the whole circuit from the board: take the opportunity to check that it is behind a 30 mA RCD."
+      ]
+    },
+    {
+      "title": "Remove the socket",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "If the socket is no longer used, it can be removed: disconnect the wires and insulate them in a box closed with a cover, or remove the cable."
+      ]
+    },
+    {
+      "title": "Part from before 1981: check the derogation",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Check that no green-and-yellow wire arrives in the socket box and that the circuit is behind an RCD of 30 mA or less.",
+        "If so, the socket may stay in service; if not, see the solutions above."
+      ]
+    },
+    {
+      "title": "Correct the project if the socket does have an earth",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If the real socket has a connected earth pin, it is the drawing that is wrong: click the “Socket with earth” button under the alert, or select the socket and tick “Earthed” in its properties."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "mise-a-la-terre",
+    "couleurs-des-fils"
+  ],
+  "updated": "2026-12-09"
+}

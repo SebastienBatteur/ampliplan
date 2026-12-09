@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-BATH-IP",
+  "title": "Non-splash-proof equipment in the bathroom",
+  "description": "Bathroom “equipment not marked splash-proof” alert: what IPX4 means, where it is required and how to check it.",
+  "plain": "A light fitting, a switch or an appliance is in a room with a bath or shower, and nothing shows that it is protected against splashing water (at least IPX4). Depending on where it is, this may be required.",
+  "why": [
+    "Splashes and steam can reach the live parts of an appliance that is not splash-proof. In zones 1 and 2, equipment must be at least IPX4; in zone 0, only fixed equipment at safety extra-low voltage is allowed (RGIE, 7.1.5.2). In zone 1, being splash-proof is not enough: a switch there must be SELV, and a 230 V appliance must be fixed, permanently connected and designed for that zone.",
+    "Outside the zones, but in the room, equipment must still be protected against dripping water (at least IPX1). A ceiling light point more than 2.25 m above the bottom of the bath or the shower floor, and higher than the fixed water inlets, is outside the zones."
+  ],
+  "solutions": [
+    {
+      "title": "Read the IP rating",
+      "who": "You, on site (by looking, without opening the board)",
+      "steps": [
+        "Look on the appliance or its packaging for the “IP” rating: the second digit must be 4 or more (IP44, IP65…).",
+        "If so, tick “Splash-proof (IP44+)” in its properties. For a switch near the shower or bath, also check that it is outside zone 1."
+      ]
+    },
+    {
+      "title": "Replace or move",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Replace the appliance with a model of at least IPX4, or move it outside the zones."
+      ]
+    },
+    {
+      "title": "Specify the room in Ampliplan",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Enter the measured ceiling height in the room’s properties, and place the shower taps (blue point) on the plan."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "liaisons-equipotentielles"
+  ],
+  "updated": "2026-12-09"
+}

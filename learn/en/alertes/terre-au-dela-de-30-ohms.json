@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EARTH-30",
+  "title": "Earth above 30 Ω: measures to add",
+  "description": "“Earth above 30 Ω” alert: why an earth between 30 and 100 Ω calls for extra RCDs, and how to bring the installation into line.",
+  "plain": "The earth measures more than 30 Ω (but less than 100 Ω). This is allowed, provided protections are added: at least two 30 mA RCDs (16 sockets at most on each) and, in addition to the main RCD, an RCD of 100 mA or less for the other circuits. These conditions are not all met.",
+  "why": [
+    "With a mediocre earth, a fault leaves a higher voltage on the casings. The RGIE compensates with more sensitive RCDs, which cut off sooner, and by spreading the sockets so that a single trip does not cut everything (RGIE, 4.2.4.3 b).",
+    "Installation whose execution started before 1/6/2023: it may keep in service a 30 mA RCD for all the lighting and a 30 mA RCD per circuit or group of circuits with 16 socket-outlets at most (RGIE, 6.5.8.1 point 1; 8.2.1 point 16; 8.2.2 point 10). Ampliplan then switches the alert to “to check”."
+  ],
+  "solutions": [
+    {
+      "title": "Bring the earth down to 30 Ω or less",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Add extra earth electrodes, as for an earth that is too high: rods of at least 1.50 m or a 35 mm² copper conductor buried at 0.80 m over at least 15 m.",
+        "At 30 Ω or less, the additional measures are no longer needed: the RGIE requires them above 30 Ω."
+      ]
+    },
+    {
+      "title": "Add the required protections",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Provide at least two 30 mA RCDs and spread the sockets: at most 16 single or multiple socket-outlets on each. A fixed appliance counts as one socket-outlet; several fixed appliances controlled by the same switch also count as a single socket-outlet.",
+        "Place the other circuits (those not behind a 30 mA RCD) behind an RCD of 100 mA or less, added in addition to the main RCD, per circuit or per group of circuits.",
+        "Draw these changes in the single-line diagram: the alert disappears when the conditions are met."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

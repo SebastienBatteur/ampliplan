@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-SOCKET-CHILD",
+  "title": "Steckdose ohne Kindersicherung (Shutter)",
+  "description": "Meldung „Steckdose ohne Kindersicherung“: wozu die Shutter einer Steckdose dienen, warum das geprüft wird und wie man sich vergewissert.",
+  "plain": "Diese Steckdose hat keine Shutter: die kleinen inneren Klappen, die den Zugang zu den Löchern versperren, solange kein echter Stecker hineingesteckt wird. Oder man weiß noch nicht, ob sie welche hat.",
+  "why": [
+    "Die Shutter verhindern, dass ein Kind einen Metallgegenstand (Schlüssel, Haarnadel) in nur ein Loch der Steckdose steckt.",
+    "Dieser Punkt ist „zu prüfen“: Sein genauer Inhalt für vor dem 1.3.2025 gesetzte Steckdosen wurde im Text von 2026 nicht wiedergefunden. Für seitdem gesetzte Steckdosen siehe die Meldung <a href=\"alerte-prise-sans-obturateurs-ipxx-d.html\">Steckdose ohne Shutter (IPXX-D)</a>."
+  ],
+  "solutions": [
+    {
+      "title": "Die Steckdose prüfen",
+      "who": "Sie, vor Ort (nur hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Schauen Sie in die Löcher: Wenn Sie Kunststoffklappen sehen, die den Zugang zum Metall verschließen, hat die Steckdose Shutter.",
+        "Kreuzen Sie in Ampliplan in den Eigenschaften der Steckdose „Kindersicherung“ an (oder Schaltfläche „Steckdose mit Kindersicherung“)."
+      ]
+    },
+    {
+      "title": "Die Steckdose ersetzen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Eine Steckdose mit Shuttern und Schutzkontakt setzen. Der Austausch erfolgt bei abgeschaltetem Stromkreis in wenigen Minuten."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

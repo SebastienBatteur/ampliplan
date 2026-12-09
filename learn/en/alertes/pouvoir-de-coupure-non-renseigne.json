@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-PROT-KA-MISSING",
+  "title": "Breaking capacity not given",
+  "description": "“Breaking capacity not given” alert: where to read it on a circuit breaker, what it is for and how to enter it in the project.",
+  "plain": "The breaking capacity of this protective device is not known: the highest short-circuit current it can break without being destroyed.",
+  "why": [
+    "During a short circuit, the current can reach thousands of amperes. A protective device whose breaking capacity is too low may fail to break the circuit, or even burst. Knowing it lets you check the choice of equipment.",
+    "This is not blocking: it is useful information for the file."
+  ],
+  "solutions": [
+    {
+      "title": "Read the value and enter it",
+      "who": "You, looking at the devices in the board",
+      "steps": [
+        "On the front of the circuit breaker, look for a number in a small rectangle, for example “3000”, “4500” or “6000”: this is the breaking capacity in amperes (3000 = 3 kA).",
+        "In Ampliplan, select the protective device and enter the “Breaking capacity” in its properties."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

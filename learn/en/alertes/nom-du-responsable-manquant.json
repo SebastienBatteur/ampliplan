@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-DOC-INSTALLER",
+  "title": "Name of the person responsible for the work missing",
+  "description": "“Name of the person responsible for the work missing” alert: why this name must appear on the diagrams and plans, and where to fill it in.",
+  "plain": "The name of the person or company responsible for the electrical work is not given. It must appear on the single-line diagrams and the position plans.",
+  "why": [
+    "The RGIE requires the single-line diagrams and the position plans to show the name and capacity of the person responsible for the work, as well as the address of the installation; the voltage and the type of current appear on the single-line diagram (RGIE, 3.1.2.1). Diagrams, plans and documents carry a number, a version and the date of that version (RGIE, 3.1.2). A missing entry can be recorded as an infringement during the inspection. It is not a fault in the installation itself."
+  ],
+  "solutions": [
+    {
+      "title": "Complete the project",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the <strong>Project</strong> tab, “Installer” section: name, capacity and VAT number.",
+        "If you are doing the work yourself, enter your own name."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

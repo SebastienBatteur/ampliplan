@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-SECTION-MISSING",
+  "title": "Doorsnede van de kabel niet ingevuld",
+  "description": "Melding “doorsnede niet ingevuld”: hoe u de doorsnede van een elektrische kabel vindt, waarom het schema ze moet vermelden en waar u ze invult.",
+  "plain": "De doorsnede (de dikte van het koper, in mm²) van deze kabel is niet bekend. Ze is verplicht op het eendraadsschema.",
+  "why": [
+    "De doorsnede bepaalt hoeveel stroom de kabel verdraagt. Zonder doorsnede kunnen Ampliplan noch het erkend organisme nakijken of de kabel goed beveiligd is (AREI, 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "De doorsnede aflezen en invullen",
+      "who": "U (indien nodig met een elektricien)",
+      "steps": [
+        "De doorsnede staat vaak op de mantel van de kabel gedrukt, bijvoorbeeld “3G2,5” (3 geleiders van 2,5 mm²) of “3G1,5”.",
+        "Voor een geïsoleerde draad in een buis: vergelijk met een draad die u kent: 1,5 mm² voor de verlichting, 2,5 mm² voor de contactdozen in de meeste woningen.",
+        "Selecteer in Ampliplan de leiding en vul de “Doorsnede” in."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

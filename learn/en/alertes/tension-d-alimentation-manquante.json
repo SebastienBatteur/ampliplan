@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-DOC-SUPPLY",
+  "title": "Voltage and type of current missing",
+  "description": "“Voltage and type of current not given” alert: what to write on the single-line diagram (230 V, 400 V…) and where to find it.",
+  "plain": "The single-line diagram does not show the voltage or the type of current of the supply, for example “2 × 230 V ~ 50 Hz”.",
+  "why": [
+    "The RGIE requires the single-line diagrams and the position plans to show the name and capacity of the person responsible for the work, as well as the address of the installation; the voltage and the type of current appear on the single-line diagram (RGIE, 3.1.2.1). Diagrams, plans and documents carry a number, a version and the date of that version (RGIE, 3.1.2). A missing entry can be recorded as an infringement during the inspection. It is not a fault in the installation itself."
+  ],
+  "solutions": [
+    {
+      "title": "Enter the supply",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Read the markings on your meter: single-phase 230 V, three-phase 3 × 230 V or 3N × 400 V.",
+        "Open the <strong>Project</strong> tab and enter the “Supply”, for example “2 × 230 V ~ 50 Hz” or “3N × 400 V ~ 50 Hz”."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

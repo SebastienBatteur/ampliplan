@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-SOCKET-MAX",
+  "title": "Mehr als 8 Steckdosen oder Punkte an einem Stromkreis",
+  "description": "Meldung „mehr als 8 Punkte an einem Stromkreis“: wie die A.O.E.A. Steckdosen und Geräte eines Stromkreises zählt und wie man verteilt.",
+  "plain": "Dieser Stromkreis hat mehr als 8 „Punkte“. Jede Steckdose, ob Einfach- oder Mehrfachsteckdose, zählt als ein Punkt; in einem gemischten Stromkreis zählt auch jedes ortsfeste Gerät oder jede gemeinsam gesteuerte Gerätegruppe.",
+  "why": [
+    "Zu viele Steckdosen an einem Stromkreis bedeuten zu viele gleichzeitig angeschlossene Geräte: Der Leitungsschutzschalter löst aus, oder das Kabel ist oft an seiner Grenze.",
+    "Die A.O.E.A. begrenzt die Steckdosen je Endstromkreis auf 8 (A.O.E.A., 5.3.5.2 b). Eine Zweifachsteckdose zählt als eine.",
+    "In einer vor dem 1.6.2020 ausgeführten Anlage dürfen mehr als 8 Steckdosen an einem Stromkreis bleiben, wenn die Leistung der angeschlossenen ortsfesten Geräte nicht über das hinausgeht, was das Kabel tragen kann (A.O.E.A., 8.2.1 Punkt 6; 8.2.2 Punkt 6). Ampliplan berechnet diese Bedingung nicht: Die Meldung wechselt auf „zu prüfen“."
+  ],
+  "solutions": [
+    {
+      "title": "Einen zusätzlichen Stromkreis anlegen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Einen neuen Stromkreis vom Verteiler aus ziehen und einen Teil der Steckdosen darauf übernehmen (zum Beispiel die eines anderen Raums).",
+        "Seinen Leitungsschutzschalter hinzufügen und ihn hinter eine 30-mA-Differenzstrom-Schutzeinrichtung setzen.",
+        "Die Verteilung in Ampliplan neu zeichnen."
+      ]
+    },
+    {
+      "title": "Steckdosen zusammenfassen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Zwei nebeneinanderliegende Einfachsteckdosen können durch eine Zweifachsteckdose ersetzt werden, die als ein einziger Punkt zählt."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

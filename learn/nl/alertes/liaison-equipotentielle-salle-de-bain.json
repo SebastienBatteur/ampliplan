@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-BONDING-SUPP",
+  "title": "Equipotentiaalverbinding van de badkamer",
+  "description": "Melding “bijkomende equipotentiaalverbinding” van de badkamer: wat ze verbindt, waarom water ze verplicht maakt en hoe u ze uitvoert.",
+  "plain": "In een badkamer of douche moeten alle metalen delen die men tegelijk kan aanraken (buizen, metalen bad, radiator, behuizingen van toestellen) ter plaatse met elkaar en met de aarde verbonden zijn. Deze verbinding ontbreekt, is onvolledig of is nog niet gecontroleerd.",
+  "why": [
+    "Nat geleidt het lichaam de stroom veel beter: een klein spanningsverschil tussen twee metalen voorwerpen kan volstaan om te verwonden. De plaatselijke verbinding neemt dat verschil weg.",
+    "Het AREI eist ze in elke ruimte met een bad of een douche (AREI, 7.1.4.4).",
+    "Bestaande installatie: zijn de werken aan de badkamer vóór 1/3/2025 begonnen, dan mag een onvolledige verbinding in gebruik blijven (AREI, 6.5.8.1). In een deel van vóór 1/10/1981 mag ze ontbreken als volume 2 tot 1 m vergroot wordt (AREI, 8.2.1 punt 15)."
+  ],
+  "solutions": [
+    {
+      "title": "De verbinding uitvoeren",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Elk bereikbaar metalen element (metalen aan- en afvoerleidingen, metalen bad of douchebak, radiator, massa’s van de toestellen) verbinden met een groen-gele geleider: minstens 2,5 mm² als hij mechanisch beschermd is, anders 4 mm². Niet te verbinden zijn: materieel op ZLVS, materieel van klasse II, kunststof buizen en een radiator die alleen via kunststof buizen gevoed wordt.",
+        "Deze verbinding aansluiten op de beschermingsgeleider van de stroombaan van de badkamer.",
+        "De continuïteit tussen de elementen meten."
+      ]
+    },
+    {
+      "title": "Ter plaatse nakijken en het resultaat noteren",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Zoek groen-gele draden die met klemmen op de buizen bevestigd zijn (vaak onder het bad of achter een luikje).",
+        "Noteer het resultaat in de metingen van het project: de melding gaat van “te controleren” naar conform of niet conform."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

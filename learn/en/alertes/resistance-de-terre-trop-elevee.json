@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EARTH-VALUE",
+  "title": "Earth resistance too high (100 Ω or more)",
+  "description": "“Earth resistance too high” alert: what an earth of 100 Ω or more means, why it is dangerous and how to improve it.",
+  "plain": "The measured earth electrode “conducts” current to the ground poorly: its resistance reaches or exceeds 100 Ω, the RGIE limit for a home. The earth exists, but it is not good enough.",
+  "why": [
+    "The higher the earth resistance, the higher the voltage that appears on a faulty casing, and the weaker the leakage current. An earth with too much “resistance” protects people poorly.",
+    "The RGIE requires an earth electrode resistance below 100 Ω for a domestic installation (RGIE, 4.2.3.2). At the inspection, this is a non-compliance."
+  ],
+  "solutions": [
+    {
+      "title": "Improve the earth electrode",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Add extra earth electrodes connected to the existing earth electrode. Drive in earth rods or bars at least 1.50 m long, with at least 1.50 m below a depth of 0.60 m; or bury a bare copper conductor of at least 35 mm², at least 15 m long, at a depth of at least 0.80 m.",
+        "In dry or rocky soil, a conductor buried in a trench or longer rods often give a better result.",
+        "Check the connections: an oxidised joint at the rod or at the earth disconnector is enough to distort the value.",
+        "Redo the measurement and record it in the <strong>Project</strong> tab, “Measurements” section."
+      ]
+    },
+    {
+      "title": "Check the measurement",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Input errors (decimal point, unit) happen easily: compare the value entered with the measurement report.",
+        "If the measurement was taken in very dry weather, it can be redone: the value depends on how damp the soil is."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

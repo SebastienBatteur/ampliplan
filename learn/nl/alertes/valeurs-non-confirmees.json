@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-UNCONFIRMED",
+  "title": "Gelezen of geïmporteerde waarden, niet bevestigd",
+  "description": "Melding “waarden niet bevestigd”: waarom Ampliplan de controle van een element dat van een foto gelezen is als indicatief beschouwt, en hoe u het bevestigt.",
+  "plain": "Sommige waarden zijn van een foto of document gelezen, uit een ander programma geïmporteerd, of afgeleid, en niemand heeft ze al bevestigd. De resultaten van de controle die ervan afhangen, zijn dus indicatief.",
+  "why": [
+    "Een onscherpe foto of een oud document kan misleiden. Ampliplan wil niet beweren dat een installatie conform is (of niet) op basis van een onzekere lezing."
+  ],
+  "solutions": [
+    {
+      "title": "Nakijken en bevestigen",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Bekijk het element ter plaatse en vergelijk met de voorgestelde waarden.",
+        "Bevestig ze in de Assistent, of verbeter ze in de eigenschappen van het element."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

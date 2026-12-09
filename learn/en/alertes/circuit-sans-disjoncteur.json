@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-CABLE-NO-OVERCURRENT",
+  "title": "Circuit without circuit breaker or fuse",
+  "description": "“Circuit without overcurrent protection” alert: why an RCD on its own is not enough, and how to protect the circuit.",
+  "plain": "No circuit breaker or fuse protects this circuit. There may be an RCD, but it does not trip in the event of an overload or short circuit.",
+  "why": [
+    "A cable carrying too much current heats up, melts its insulation and can start a fire. Only a circuit breaker or a fuse cuts off in that case.",
+    "Each circuit must have, at its origin, protection against short circuits and against overloads (RGIE, 4.4.4.1 and 4.4.3.2).",
+    "Exception: the short-circuit protection may be placed further upstream, for example at the start of a sub-board, provided it is checked that it still protects this circuit (RGIE, 4.4.2.2 a). When an upstream protection is drawn, Ampliplan compares it with the cross-section of the cable."
+  ],
+  "solutions": [
+    {
+      "title": "Add a circuit breaker",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Fit a circuit breaker at the head of the circuit, with a rating suited to the cable cross-section: at most 16 A for 1.5 mm² and 20 A for 2.5 mm² (RGIE, 4.4.1.4, table 4.11).",
+        "Or use an RCBO, which does both."
+      ]
+    },
+    {
+      "title": "Correct the diagram",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If a circuit breaker exists but is not drawn, add it to the single-line diagram above the circuit.",
+        "For the first cable after the meter box: the grid operator’s protection may be enough up to the first connection point, if the nature, composition and cross-section of the cable do not change (RGIE, 5.3.5.5 j)."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

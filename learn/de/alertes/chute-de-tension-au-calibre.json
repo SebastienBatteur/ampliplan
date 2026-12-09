@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-VDROP-RATING",
+  "title": "Spannungsfall in Ordnung, aber nicht beim Nennstrom",
+  "description": "Meldung „Spannungsfall beim Nennstrom“: warum der Stromkreis mit den eingegebenen Leistungen konform ist und was sich bei weiteren Geräten ändern würde.",
+  "plain": "Mit den eingegebenen Geräten ist der Spannungsfall in Ordnung. Würde der Stromkreis aber bis zum Nennstrom seines Leitungsschutzschalters belastet, wäre er zu hoch. Das ist eine Information, kein Mangel.",
+  "why": [
+    "Stromkreise verändern sich: ein stärkeres Gerät oder eine Steckdose mehr kann die Grenze überschreiten lassen. Diese Information hilft, das bei künftigen Arbeiten nicht zu vergessen."
+  ],
+  "solutions": [
+    {
+      "title": "Die Leistungen aktuell halten",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Diese Berechnung verlangt für die derzeit eingegebenen Geräte keine Korrektur. Wenn Sie ein Gerät hinzufügen oder austauschen, geben Sie es ein: Ampliplan rechnet neu."
+      ]
+    },
+    {
+      "title": "Reserve einplanen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Bei Arbeiten erledigt ein größerer Querschnitt auf diesem Stromkreis die Frage."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension"
+  ],
+  "updated": "2026-12-09"
+}

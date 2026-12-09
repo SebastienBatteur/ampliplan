@@ -1,0 +1,42 @@
+{
+  "ruleId": "R-INSULATION",
+  "title": "Insufficient insulation resistance",
+  "description": "“Insufficient insulation resistance” alert: what insulation measures, why 0.5 MΩ is the minimum, and how to find and repair the fault.",
+  "plain": "The insulation measurement is too low: somewhere, current “leaks” between the wires or to earth, through damaged insulation, moisture or a faulty appliance. The minimum is 0.5 MΩ for a 230 V or 400 V circuit.",
+  "why": [
+    "Poor insulation is the beginning of a fault: it makes the RCD trip at random, heats up and can end in a short circuit or a fire. It can also make an exposed conductive part live.",
+    "The RGIE sets, for each circuit with appliances disconnected, a minimum equal to 1,000 times the test voltage. At 230 V or 400 V, the test is done at 500 V DC: the minimum is therefore 0.5 MΩ. For extra-low voltage supplied by a safety transformer, it is 0.25 MΩ at 250 V, and the measurement may be omitted (RGIE, 6.4.5.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Find the faulty circuit",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Disconnect all current-using appliances, including those connected directly: the RGIE measures insulation with appliances disconnected.",
+        "Measure circuit by circuit with an insulation tester (500 V).",
+        "On the faulty circuit, open the boxes one by one to isolate the faulty section."
+      ]
+    },
+    {
+      "title": "Repair the cause",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Common causes: water in a box or an outdoor light fitting, a cable pierced by a nail or a screw, a water heater or oven element at the end of its life, a damp garden socket.",
+        "Dry out and replace the boxes or appliances involved; replace the damaged section of cable.",
+        "Repeat the measurement."
+      ]
+    },
+    {
+      "title": "Enter the values per circuit",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "In the <strong>Project</strong> tab, “Measurements” section, record the value of each circuit (“Insulation per circuit”): Ampliplan then shows which circuit is the problem."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-isolement",
+    "differentiel-qui-saute"
+  ],
+  "updated": "2026-12-09"
+}

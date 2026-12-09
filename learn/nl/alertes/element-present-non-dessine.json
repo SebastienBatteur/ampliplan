@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-DOC-NOT-DRAWN",
+  "title": "Element ter plaatse aanwezig maar niet getekend",
+  "description": "Melding “ter plaatse aanwezig bevestigd maar niet getekend”: waarom het schema moet tonen wat bestaat en hoe u het aanvult.",
+  "plain": "U hebt bevestigd dat een uitrusting ter plaatse bestaat (aardverbinding, differentieel…), maar ze is niet getekend. De installatie is op dit punt in orde, maar het schema is onvolledig.",
+  "why": [
+    "Het AREI vraagt dat het eendraadsschema minstens de beveiligingen en de differentiëlen toont, met hun type en hun kenmerken (AREI, 3.1.2.2 a). Een uitrusting die aanwezig is maar niet getekend, maakt het schema onvolledig. Het is geen non-conformiteit van de installatie."
+  ],
+  "solutions": [
+    {
+      "title": "Het element tekenen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Voeg het op zijn plaats toe in het eendraadsschema (bijvoorbeeld de aardverbinding onder de aardingsstrip, het algemene differentieel aan het begin van het verdeelbord).",
+        "Vul de kenmerken ervan in (gevoeligheid, kaliber, gemeten weerstand…)."
+      ]
+    }
+  ],
+  "related": [
+    "lire-unifilaire",
+    "symboles-electriques"
+  ],
+  "updated": "2026-12-09"
+}

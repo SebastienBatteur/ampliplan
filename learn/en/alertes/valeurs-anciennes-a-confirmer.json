@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-HISTORIC",
+  "title": "Values from an old survey to confirm",
+  "description": "“Values saved before their origin was tracked” alert: why Ampliplan asks you to confirm them, and how to do it.",
+  "plain": "This survey was saved with an old version of Ampliplan, which did not keep track of where values came from. It is not known whether they were entered, read from a photo or left at their default.",
+  "why": [
+    "A default value can suggest that a point is in order when nobody has checked it. Non-compliances found are still reported; but the absence of an alert is not proof of compliance."
+  ],
+  "solutions": [
+    {
+      "title": "Confirm the values",
+      "who": "You, on site (looking only, without opening the board)",
+      "steps": [
+        "Check the listed values on site.",
+        "Confirm them (or correct them) in the properties of each element: the alert’s counter goes down."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

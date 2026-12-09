@@ -1,0 +1,38 @@
+{
+  "ruleId": "R-RCD-SELECTIVITY",
+  "title": "Twee differentiëlen in cascade, niet selectief",
+  "description": "Melding “geen selectiviteit” tussen twee differentiëlen: waarom één fout alles kan uitschakelen, en hoe u de differentiëlen kiest om dat te vermijden.",
+  "plain": "Twee differentiëlen met dezelfde gevoeligheid staan achter elkaar (bijvoorbeeld een 300 mA achter een andere 300 mA). Bij een lek dreigen beide tegelijk uit te schakelen, en zit het hele huis in het donker.",
+  "why": [
+    "Dit is geen non-conformiteit: de veiligheid is verzekerd. Het is een kwestie van comfort en van het opsporen van storingen: men wil dat alleen het differentieel dat het dichtst bij de fout staat, uitschakelt.",
+    "Het AREI eist selectiviteit alleen voor veiligheidsstroombanen en kritieke stroombanen; in een woning is het een goede praktijk."
+  ],
+  "solutions": [
+    {
+      "title": "Een gevoeliger differentieel stroomafwaarts plaatsen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Het stroomafwaartse differentieel moet gevoeliger zijn: bijvoorbeeld een 30 mA achter de algemene 300 mA. Dat beperkt het risico dat beide samen uitschakelen, zonder het weg te nemen bij een grote fout."
+      ]
+    },
+    {
+      "title": "Een selectief differentieel stroomopwaarts gebruiken",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Het hoofddifferentieel vervangen door een selectief model (gemerkt “S”), dat even wacht voor het uitschakelt en het stroomafwaartse laat werken."
+      ]
+    },
+    {
+      "title": "Het schema verbeteren",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Staan de twee differentiëlen in werkelijkheid naast elkaar (parallel) en niet achter elkaar, teken ze dan zo opnieuw in het eendraadsschema."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

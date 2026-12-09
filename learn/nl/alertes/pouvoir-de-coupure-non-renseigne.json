@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-PROT-KA-MISSING",
+  "title": "Onderbrekingsvermogen niet ingevuld",
+  "description": "Melding “onderbrekingsvermogen niet ingevuld”: waar u het afleest op een vermogensschakelaar, waarvoor het dient en hoe u het in het project invult.",
+  "plain": "Het onderbrekingsvermogen van deze beveiliging is niet bekend: de hoogste kortsluitstroom die ze kan onderbreken zonder zelf stuk te gaan.",
+  "why": [
+    "Bij een kortsluiting kan de stroom duizenden ampère bereiken. Een beveiliging met een te klein onderbrekingsvermogen onderbreekt misschien niet, of kan zelfs ontploffen. Als u het kent, kunt u de keuze van het materieel nakijken.",
+    "Dit is niet blokkerend: het is nuttige informatie voor het dossier."
+  ],
+  "solutions": [
+    {
+      "title": "De waarde aflezen en invullen",
+      "who": "U, door naar de toestellen in het verdeelbord te kijken",
+      "steps": [
+        "Zoek op de voorkant van de vermogensschakelaar een getal in een kleine rechthoek, bijvoorbeeld “3000”, “4500” of “6000”: dat is het onderbrekingsvermogen in ampère (3000 = 3 kA).",
+        "Selecteer in Ampliplan de beveiliging en vul het “Onderbrekingsvermogen” in bij haar eigenschappen."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

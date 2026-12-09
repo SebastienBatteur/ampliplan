@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-POLES-NO-NEUTRAL",
+  "title": "Vermogensschakelaar 1P+N op een net 3 × 230 V",
+  "description": "Melding “net zonder nulgeleider”: waarom een vermogensschakelaar 1P+N op een net 3 × 230 V niet voldoende beveiligt, en waardoor u hem vervangt.",
+  "plain": "Uw net is van het type 3 × 230 V, zonder nulgeleider: de twee draden van elke stroombaan zijn fasen. Deze stroombaan is echter beveiligd door een vermogensschakelaar die maar een van de twee draden bewaakt (1P of 1P+N), of waarvan het aantal polen niet vermeld is.",
+  "why": [
+    "Op een net 3 × 230 V is de blauwe draad van een stroombaan geen nulgeleider op 0 V: hij staat onder spanning. Een vermogensschakelaar 1P+N bewaakt die tweede draad niet; een fout op die draad wordt misschien niet uitgeschakeld.",
+    "Elke fasegeleider moet een eigen overstroomdetectie hebben (AREI, 4.4.4.1 en 4.4.4.2). Enige uitzondering: een differentiële vermogensschakelaar die één geleider bewaakt en beide uitschakelt; Ampliplan meldt die als “te controleren”.",
+    "Is het aantal polen niet vermeld, dan is de melding “aan te vullen”: Ampliplan besluit niet tot een non-conformiteit, het vraagt de informatie."
+  ],
+  "solutions": [
+    {
+      "title": "Vervangen door een tweepolige vermogensschakelaar (2P)",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "De installatie uitschakelen, de vermogensschakelaar vervangen door een tweepolige 2P met hetzelfde kaliber en dezelfde curve.",
+        "In Ampliplan: klik op de knop « Tweepolige vermogensschakelaar (2P) » onder de melding, of kies 2P in de eigenschappen van de beveiliging."
+      ]
+    },
+    {
+      "title": "Het net verbeteren als het een vergissing is",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Vermeldt uw meter 230/400 V of “3N”, dan heeft het net een nulgeleider: verbeter het type net in het tabblad <strong>Project</strong>."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "disjoncteur"
+  ],
+  "updated": "2026-12-09"
+}

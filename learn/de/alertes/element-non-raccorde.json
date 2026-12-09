@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-DOC-LOOSE",
+  "title": "Element nicht an einen Stromkreis angeschlossen",
+  "description": "Meldung „Element nicht an einen Stromkreis angeschlossen“: warum ein Element des Lageplans mit seinem Stromkreis verbunden sein muss und wie Sie es anschließen.",
+  "plain": "Dieses Element (Steckdose, Lichtpunkt, Schalter …) ist gezeichnet, aber keinem Stromkreis zugeordnet. Es erscheint daher nicht im Einstrich-Schema, hat keine Nummer und wird nicht geprüft.",
+  "why": [
+    "Jeder Lichtpunkt, jede Steckdose und jede Bedieneinrichtung muss im Einstrich-Schema erscheinen, nummeriert in seinem Stromkreis (A.O.E.A., 3.1.2.1). Ein „schwebendes“ Element ist oft ein beim Zeichnen vergessenes Element."
+  ],
+  "solutions": [
+    {
+      "title": "Es an seinen Stromkreis anschließen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Rechtsklick auf das Element, dann „An Stromkreis anschließen…“, und wählen Sie den Stromkreis.",
+        "Oder wählen Sie es aus und füllen Sie das Feld „Stromkreis“ in seinen Eigenschaften aus."
+      ]
+    },
+    {
+      "title": "Es löschen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Wenn das Element in Wirklichkeit nicht existiert, löschen Sie es aus dem Plan."
+      ]
+    }
+  ],
+  "related": [
+    "plan-de-position",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

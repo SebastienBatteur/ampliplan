@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-PV-MANUAL",
+  "title": "Solarmodule: zu prüfende Punkte",
+  "description": "Meldung „Photovoltaikanlage“: die besonderen Maßnahmen für Solarmodule, die zu prüfen sind (Kennzeichnung, Schilder, Erdung der Rahmen).",
+  "plain": "Das Projekt enthält Photovoltaikmodule. Ihre besonderen Regeln (Unterlagen, Kennzeichnung der Leitungen, Warnschilder, Erdung der Rahmen) werden nicht automatisch geprüft. Diese Regeln betreffen Hausinstallationen von höchstens 10 kVA.",
+  "why": [
+    "Solarmodule erzeugen Strom, sobald es hell ist: Auch bei abgeschaltetem Verteiler bleibt ein Teil der Anlage unter Spannung. Schilder und Kennzeichnung schützen die Personen, die daran arbeiten; die A.O.E.A. schreibt sie vor (A.O.E.A., 7.112.2)."
+  ],
+  "solutions": [
+    {
+      "title": "Die Punkte von 7.112 kontrollieren",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Unterlagen verfügbar: Bedienungsanleitungen (Betrieb und Wartung), Sicherheitshinweise für Eingriffe, Referenzen und Kenndaten des Materials (A.O.E.A., 9.1.2).",
+        "Gleichstrom- und Wechselstromleiter gekennzeichnet.",
+        "Warnschilder für elektrische Gefahr an den richtigen Stellen angebracht, mit „Nicht unter Last ausschalten“ und „Elektrische Anlage steht immer unter Spannung“ (oder gleichwertigen Hinweisen).",
+        "Metallrahmen der Module und ihre Gestelle geerdet, sofern der Hersteller es nicht verbietet. Der Leiter hat mindestens den Querschnitt des Schutzleiters der Wechselstromversorgung und nie weniger als 2,5 mm² mit mechanischem Schutz oder 4 mm² ohne."
+      ]
+    },
+    {
+      "title": "Das Projekt vervollständigen",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Zeichnen Sie die Module, den Wechselrichter und ihre Leitungen und geben Sie für jede Leitung AC oder DC an."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

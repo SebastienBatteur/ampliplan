@@ -1,0 +1,26 @@
+{
+  "ruleId": "R-EARTHING-UNKNOWN",
+  "title": "Art des geerdeten Systems unbekannt",
+  "description": "Meldung „Art des geerdeten Systems unbekannt“: was TT, TN und IT bedeuten, wie man erfährt, welches man hat, und wo man es angibt.",
+  "plain": "Das Projekt sagt nicht, wie das Netz geerdet ist (TT, TN oder IT). Ampliplan nimmt es nicht an: Es muss geprüft und angegeben werden.",
+  "why": [
+    "Die Art des geerdeten Systems sagt, wie das Netz und die Körper der Anlage mit der Erde verbunden sind, also wie ein Fehler beseitigt wird. Sie wird im Schriftfeld des Dossiers gedruckt.",
+    "Die A.O.E.A. unterscheidet drei Systeme: <strong>TT</strong>, ein Punkt des Netzes ist geerdet und die Körper sind mit einem eigenen Erder verbunden, unabhängig von dem des Netzes; <strong>TN</strong>, die Körper sind mit dem geerdeten Punkt des Netzes verbunden; <strong>IT</strong>, kein Punkt des Netzes ist direkt geerdet (oder nur über eine hohe Impedanz)."
+  ],
+  "solutions": [
+    {
+      "title": "Prüfen und angeben",
+      "who": "Sie, in Ampliplan",
+      "steps": [
+        "Fragen Sie den Verteilnetzbetreiber oder Ihren Elektriker nach dem System Ihres Netzes: Es hängt vom Netz ab, das die Straße versorgt.",
+        "Auch das Protokoll einer früheren Prüfung gibt es oft an.",
+        "Öffnen Sie den Reiter <strong>Projekt</strong> und wählen Sie die „Art des geerdeten Systems“."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}

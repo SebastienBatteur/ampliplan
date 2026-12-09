@@ -1,0 +1,27 @@
+{
+  "ruleId": "R-PROT-RATING-MISSING",
+  "title": "Nennstrom der Schutzeinrichtung nicht angegeben",
+  "description": "Meldung „Nennstrom nicht angegeben“: wo Sie ihn auf Leitungsschutzschalter oder Sicherung ablesen, warum das Schema ihn braucht und wie Sie ihn eingeben.",
+  "plain": "Der Nennstrom (in Ampere) dieses Leitungsschutzschalters oder dieser Sicherung ist unbekannt. Das Einstrich-Schema muss ihn angeben.",
+  "why": [
+    "Der Nennstrom ist der Bemessungsstrom der Schutzeinrichtung: der Strom, den sie unter den in ihrer Norm festgelegten Referenzbedingungen (insbesondere der Umgebungstemperatur) dauerhaft durchlässt. Darüber schaltet sie umso schneller ab, je stärker die Überschreitung ist; ihre Charakteristik (B, C oder D) legt die Schwelle für die sofortige Abschaltung bei Kurzschluss fest. Dieser Nennstrom schützt das Kabel vor Erwärmung: Ohne ihn kann Ampliplan nicht prüfen, ob das Kabel richtig geschützt ist, und die zugelassene Stelle kann das Schema nicht lesen.",
+    "Das Einstrich-Schema muss die Schutzeinrichtungen mit ihren Kenndaten darstellen (A.O.E.A., 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Nennstrom ablesen und eingeben",
+      "who": "Sie, durch einen Blick auf die Geräte im Verteiler",
+      "steps": [
+        "Suchen Sie auf der Vorderseite des Leitungsschutzschalters einen Aufdruck wie „B16“, „C20“ oder „16 A“: Die Zahl ist der Nennstrom, der Buchstabe die Charakteristik.",
+        "Bei einer Sicherung ist der Nennstrom auf der Patrone oder auf ihrem Sockel aufgedruckt.",
+        "Wählen Sie in Ampliplan die Schutzeinrichtung aus und geben Sie den Nennstrom in ihren Eigenschaften an."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "courbes-disjoncteur",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

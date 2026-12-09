@@ -1,0 +1,45 @@
+{
+  "ruleId": "R-VDROP",
+  "title": "Voltage drop too high",
+  "description": "“Voltage drop” alert: what it means, why a long circuit loses voltage, and practical solutions to reduce it.",
+  "plain": "Between the meter (or the start of the circuit, if the upstream cables are not known) and the farthest point, the voltage falls too much: more than 3 % for a lighting-only circuit, 5 % for the others. The cable is too long or too thin for the current drawn.",
+  "why": [
+    "An appliance that gets too low a voltage works badly (a struggling motor, dim lighting) and the cable loses energy as heat.",
+    "The RGIE requires the voltage drop to be limited to the values of good practice, for safe operation of the appliances (RGIE, 5.2.5); it sets no figure. The 3 % and 5 % thresholds are reference values from the IEC 60364-5-52 standard, which Ampliplan has not been able to consult. The calculation also rests on assumptions: the lengths entered, the power values (or the rating of the protection if they are missing). Exceeding these thresholds is therefore not, on its own, a non-compliance: it is a warning, to be confirmed."
+  ],
+  "solutions": [
+    {
+      "title": "Enter the actual power values",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Without power values, Ampliplan calculates at the rating of the protection, the worst case. Enter the power of each appliance on the circuit: the calculation becomes realistic and the alert often disappears."
+      ]
+    },
+    {
+      "title": "Enter the lengths",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "If a cable length is missing, Ampliplan cannot calculate the drop and shows the “to check” alert. Enter the length of each cable on the circuit."
+      ]
+    },
+    {
+      "title": "Increase the cross-section",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Move up to the next cable size (e.g. 2.5 → 4 mm²) on the longest section."
+      ]
+    },
+    {
+      "title": "Shorten or split the circuit",
+      "who": "An electrician (work in the board or on the circuits)",
+      "steps": [
+        "Bring the start of the circuit closer (a sub-board near the appliances) or split the circuit into two shorter circuits."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

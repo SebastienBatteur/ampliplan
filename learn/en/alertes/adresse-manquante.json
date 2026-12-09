@@ -1,0 +1,22 @@
+{
+  "ruleId": "R-DOC-ADDRESS",
+  "title": "Installation address missing",
+  "description": "“Installation address missing” alert: why the address is required on the diagrams and plans, and where to fill it in.",
+  "plain": "The address of the installation is not given. It must appear on the single-line diagrams and the position plans.",
+  "why": [
+    "The RGIE requires the single-line diagrams and position plans to show the name and capacity of the person responsible for the work, and the address of the installation; the voltage and type of current are shown on the single-line diagram (RGIE, 3.1.2.1). Diagrams, plans and documents carry a number, a version and the date of that version (RGIE, 3.1.2). A missing entry can be recorded as an infringement at the inspection. It is not a fault in the installation itself."
+  ],
+  "solutions": [
+    {
+      "title": "Fill in the address",
+      "who": "You, in Ampliplan",
+      "steps": [
+        "Open the <strong>Project</strong> tab and fill in the site address (street, number, postcode, municipality)."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

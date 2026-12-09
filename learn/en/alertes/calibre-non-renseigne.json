@@ -1,0 +1,27 @@
+{
+  "ruleId": "R-PROT-RATING-MISSING",
+  "title": "Protection rating not entered",
+  "description": "“Rating not entered” alert: where to read the rating of a circuit breaker or fuse, why the diagram must show it and how to enter it.",
+  "plain": "The rating (in amperes) of this circuit breaker or fuse is not known. The single-line diagram must show it.",
+  "why": [
+    "The rating is the rated current of the protection: the current it lets through continuously under reference conditions set by its standard (in particular the ambient temperature). Above it, it trips all the faster as the overload is large; its curve (B, C or D) sets the instantaneous tripping threshold in the event of a short circuit. It is this rating that protects the cable against overheating: without it, Ampliplan cannot check that the cable is properly protected, and the approved body cannot read the diagram.",
+    "The single-line diagram must show the protections with their characteristics (RGIE, 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Read the rating and enter it",
+      "who": "You, by looking at the devices in the board",
+      "steps": [
+        "On the front of the circuit breaker, find the marking such as “B16”, “C20” or “16 A”: the number is the rating, the letter the curve.",
+        "On a fuse, the rating is printed on the cartridge or on its base.",
+        "In Ampliplan, select the protection and enter the rating in its properties."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "courbes-disjoncteur",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

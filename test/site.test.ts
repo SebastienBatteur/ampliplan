@@ -10,13 +10,16 @@ const read = (rel: string) => readFileSync(join(SITE, rel), 'utf8');
 const pages = htmlFiles(SITE).map((rel) => ({ rel, html: read(rel) }));
 const indexable = pages.filter((p) => !/<meta name="robots" content="[^"]*noindex/.test(p.html));
 const one = (html: string, re: RegExp) => re.exec(html)?.[1] ?? null;
-/** Section « Apprendre » : en français seulement (pas de versions linguistiques). */
-const frOnly = (rel: string) => rel.startsWith('apprendre/');
+/**
+ * Section « Apprendre » : articles en français seulement ; fiches d'alerte, page des alertes et lexique aussi en
+ * néerlandais, anglais et allemand (site/<langue>/apprendre/), avec leurs versions linguistiques.
+ */
+const learn = (rel: string) => /^(?:(?:nl|en|de)\/)?apprendre\//.test(rel);
 const urlOf = (rel: string) => BASE + rel.replace(/(^|\/)index\.html$/, '$1');
 
 describe('site public : référencement', () => {
   it('a les 20 pages indexables attendues (5 pages × 4 langues) hors section Apprendre', () => {
-    expect(indexable.filter((p) => !frOnly(p.rel)).length).toBe(20);
+    expect(indexable.filter((p) => !learn(p.rel)).length).toBe(20);
   });
 
   it.each(indexable.map((p) => [p.rel, p.html]))('%s : titre, description, H1, canonical, hreflang, Open Graph', (rel, html) => {
@@ -27,8 +30,13 @@ describe('site public : référencement', () => {
     expect(html.match(/<h1[\s>]/g)?.length, 'un seul H1').toBe(1);
     expect(one(html, /<link rel="canonical" href="([^"]*)">/)).toBe(urlOf(rel));
     const alt = [...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)">/g)].map((m) => m[1]);
-    if (frOnly(rel)) expect(alt).toEqual([]);
-    else {
+    if (learn(rel)) {
+      // Page traduite (fiche, alertes, lexique) : toutes ses langues ; sinon (article, accueil) aucune.
+      if (alt.length) {
+        expect(alt).toContain(one(html, /<html lang="([^"]+)"/));
+        expect(alt.includes('fr')).toBe(alt.includes('x-default'));
+      }
+    } else {
       expect(alt.sort()).toEqual(['de', 'en', 'fr', 'nl', 'x-default']);
       expect(html).toContain(`hreflang="${one(html, /<html lang="([^"]+)"/)}" href="${urlOf(rel)}"`);
     }

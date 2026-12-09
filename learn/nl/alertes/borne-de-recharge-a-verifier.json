@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EV-MANUAL",
+  "title": "Laadinrichting: te controleren punten",
+  "description": "Melding “laadinrichting”: de eigen regels voor het laden van elektrische auto’s die u moet nagaan, en hoe u de laadinrichting goed plaatst.",
+  "plain": "Het project bevat een laadinrichting voor een elektrisch voertuig. De eigen regels ervan (toegekende stroombaan, differentieel, detectie van gelijkstroom) worden niet automatisch gecontroleerd: u moet ze zelf nagaan.",
+  "why": [
+    "Een elektrische auto trekt urenlang veel stroom, en zijn lader kan lekstromen in gelijkstroom veroorzaken die een gewoon differentieel “verblinden”.",
+    "Hoofdstuk 7.22 van het AREI geldt voor de laadinrichtingen waarvan de uitvoering of de vervanging vanaf 1/11/2022 begonnen is (AREI, 7.22.3; 7.22.4.1). Is de datum onbekend, dan toont Ampliplan de melding uit voorzorg.",
+    "Hoofdstuk 7.22 gaat over laadinrichtingen: vaste uitrusting, vast aangesloten. Een auto laden aan een gewone contactdoos, met de kabel die bij het voertuig geleverd wordt, is geen laadinrichting: die stroombaan volgt de algemene regels van het AREI (AREI, 7.22.3). Een laadinrichting die vóór 1/11/2022 begonnen is, volgt ook de algemene regels, tenzij ze aan hoofdstuk 7.22 is aangepast."
+  ],
+  "solutions": [
+    {
+      "title": "De installatie van de laadinrichting controleren",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "De laadinrichting heeft haar eigen stroombaan (een toegekende stroombaan per verbindingspunt); ze wordt nooit via een contactdoos aangesloten.",
+        "Gebeurt de bescherming door automatische onderbreking (het gewone geval), dan heeft elke toegekende stroombaan in wisselstroom een eigen differentieel van ten hoogste 30 mA, en is het TN-C-stelsel voor die stroombaan verboden. Andere toegelaten oplossing: veiligheidsscheiding met een scheidingstransformator.",
+        "Het verbindingspunt is ook beschermd tegen fouten met een gelijkstroomcomponent: ofwel door een differentieel dat in dat geval werkzaam blijft (bijvoorbeeld een type B; het AREI noemt geen type), ofwel door een differentieel samen met een detectieapparaat voor gelijkstroom dat de laadinrichting uitschakelt. Deze beveiligingen kunnen in het verdeelbord of in de laadinrichting zitten: controleer de technische fiche ervan.",
+        "Elke toegekende stroombaan heeft ook een eigen beveiliging tegen overstroom, in het verdeelbord of in de laadinrichting."
+      ]
+    },
+    {
+      "title": "Het schema aanvullen",
+      "who": "U, in Ampliplan",
+      "steps": [
+        "Teken de laadinrichting op haar toegekende stroombaan met haar differentieel, en vul het « Type differentieel » in."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-BONDING-SUPP",
+  "title": "Potentialausgleichsverbindung des Badezimmers",
+  "description": "Meldung „zusätzliche Potentialausgleichsverbindung“ des Badezimmers: was sie verbindet, warum Wasser sie zur Pflicht macht und wie sie ausgeführt wird.",
+  "plain": "In einem Badezimmer oder einer Dusche müssen alle Metallteile, die man gleichzeitig berühren kann (Rohre, Metallbadewanne, Heizkörper, Gehäuse der Geräte), vor Ort miteinander und mit der Erde verbunden sein. Diese Verbindung fehlt, ist unvollständig oder noch nicht geprüft.",
+  "why": [
+    "Nass leitet der Körper den Strom viel besser: Ein kleiner Spannungsunterschied zwischen zwei Metallgegenständen kann genügen, um zu verletzen. Die örtliche Verbindung beseitigt diesen Unterschied.",
+    "Die A.O.E.A. verlangt sie in jedem Raum mit Badewanne oder Dusche (A.O.E.A., 7.1.4.4).",
+    "Bestehende Anlage: Haben die Arbeiten im Badezimmer vor dem 1.3.2025 begonnen, darf eine unvollständige Verbindung in Betrieb bleiben (A.O.E.A., 6.5.8.1). In einem Teil von vor dem 1.10.1981 darf sie fehlen, wenn Bereich 2 auf 1 m erweitert wird (A.O.E.A., 8.2.1 Punkt 15)."
+  ],
+  "solutions": [
+    {
+      "title": "Die Verbindung ausführen",
+      "who": "Ein Elektriker (Arbeiten im Verteiler oder an den Stromkreisen)",
+      "steps": [
+        "Jedes berührbare Metallteil (metallene Zu- und Abflussleitungen, Metallbadewanne oder -duschwanne, Heizkörper, Körper der Geräte) mit einem grün-gelben Leiter verbinden: mindestens 2,5 mm² mit mechanischem Schutz, sonst 4 mm². Nicht zu verbinden sind: SELV-Betriebsmittel, Betriebsmittel der Klasse II, Kunststoffrohre und ein Heizkörper, der nur über Kunststoffrohre versorgt wird.",
+        "Diese Verbindung an den Schutzleiter des Badezimmer-Stromkreises anschließen.",
+        "Die Durchgängigkeit zwischen den Teilen messen."
+      ]
+    },
+    {
+      "title": "Vor Ort prüfen und das Ergebnis notieren",
+      "who": "Sie, vor Ort (durch Hinsehen, ohne den Verteiler zu öffnen)",
+      "steps": [
+        "Suchen Sie grün-gelbe Leiter, die mit Schellen an den Rohren befestigt sind (oft unter der Badewanne oder hinter einer Revisionsklappe).",
+        "Notieren Sie das Ergebnis in den Messungen des Projekts: Die Meldung wechselt von „zu prüfen“ zu konform oder nicht konform."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

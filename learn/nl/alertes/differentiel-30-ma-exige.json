@@ -1,0 +1,47 @@
+{
+  "ruleId": "R-RCD30",
+  "title": "Stroombaan die achter een 30 mA moet staan",
+  "description": "Melding “differentieel 30 mA vereist”: welke stroombanen in België met 30 mA beveiligd moeten zijn, waarom, en hoe u deze stroombaan in orde brengt.",
+  "plain": "Deze stroombaan moet beveiligd zijn door een differentieel van 30 mA (met hoge gevoeligheid), en dat is niet zo. Altijd betrokken zijn de badkamer, de wasmachine, de droogkast en de vaatwasmachine. Ook de contactdozen (behalve die voorbehouden voor vaste toestellen) en de verlichting zijn betrokken bij een installatie die vanaf 1/6/2023 begonnen is, en bij elke stroombaan die sindsdien toegevoegd of belangrijk gewijzigd is.",
+  "why": [
+    "Een stroom van 30 mA door het lichaam kan al gevaarlijk zijn. Een differentieel van 30 mA schakelt vroeg genoeg uit om het ergste te vermijden daar waar het risico op aanraking het grootst is: water, toestellen die men vastneemt, contactdozen.",
+    "Het AREI legt deze beveiliging op voor deze stroombanen, onmiddellijk stroomafwaarts van het differentieel aan het begin van de installatie (AREI, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "De stroombaan achter een bestaande 30 mA aansluiten",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Is er al een differentieel van 30 mA met minder dan 8 stroombanen, verplaats deze stroombaan daarnaartoe.",
+        "In Ampliplan: knop « Onder de 30 mA plaatsen » onder de melding, wanneer die wordt voorgesteld."
+      ]
+    },
+    {
+      "title": "Een differentieel van 30 mA toevoegen",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "Een differentieelschakelaar 30 mA type A in het verdeelbord toevoegen en deze stroombaan erop aansluiten (en andere, ten hoogste 8).",
+        "In Ampliplan: knop « Differentieel 30 mA toevoegen »."
+      ]
+    },
+    {
+      "title": "Een differentiële vermogensschakelaar gebruiken",
+      "who": "Een elektricien (werk in het verdeelbord of aan de stroombanen)",
+      "steps": [
+        "De vermogensschakelaar van de stroombaan vervangen door een differentiële vermogensschakelaar 30 mA (beveiliging en differentieel in één toestel). Handig wanneer er in het verdeelbord plaats tekort is."
+      ]
+    },
+    {
+      "title": "Bestaande installatie: nakijken",
+      "who": "U, ter plaatse (door te kijken, zonder het verdeelbord te openen)",
+      "steps": [
+        "Volg de stroombaan terug in het verdeelbord: beveiligt een toestel met de vermelding 30 mA (0,03 A) haar? Bevestig de aanwezigheid of afwezigheid ervan in het paneel AREI-controle."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}
