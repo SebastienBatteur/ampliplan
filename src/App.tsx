@@ -558,10 +558,12 @@ export function App() {
           <RefreshCw /> {t('sync.button')}
         </button>
         <span className="sep wide-only" />
-        <button onClick={s.undo} disabled={!s.past.length} title="Ctrl+Z" className="wide-only" aria-label={t('menu.undo')}>
+        {/* Annuler et Rétablir restent dans la barre au doigt (téléphone, tablette : pas de Ctrl+Z) ; sur un
+            téléphone étroit, Rétablir passe dans le menu « ⋯ » (styles.css, `.redo-button`) */}
+        <button onClick={s.undo} disabled={!s.past.length} title={t('menu.undo') + ' (Ctrl+Z)'} className="undo-button" aria-label={t('menu.undo')}>
           <Undo2 />
         </button>
-        <button onClick={s.redo} disabled={!s.future.length} title="Ctrl+Y" className="wide-only" aria-label={t('menu.redo')}>
+        <button onClick={s.redo} disabled={!s.future.length} title={t('menu.redo') + ' (Ctrl+Y)'} className="redo-button" aria-label={t('menu.redo')}>
           <Redo2 />
         </button>
         <span className="sep wide-only" />
@@ -611,7 +613,6 @@ export function App() {
         <ThemeChoice button />
         <ToolbarMore
           actions={[
-            { label: t('menu.undo'), icon: <Undo2 />, shortcut: 'Ctrl+Z', run: s.undo, disabled: !s.past.length },
             { label: t('menu.redo'), icon: <Redo2 />, shortcut: 'Ctrl+Y', run: s.redo, disabled: !s.future.length },
             { label: t('sync.button'), icon: <RefreshCw />, run: () => setSyncOpen(true) },
             { label: t('ai.button') + (aiUnlocked ? ` — ${t('ai.on')}` : ''), icon: <Sparkles />, run: () => setAiOpen(true) },

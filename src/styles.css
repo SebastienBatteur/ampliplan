@@ -2408,6 +2408,12 @@ body.resizing-h * {
     border-top: 1px solid var(--border);
   }
 }
+/* Téléphone étroit : Annuler reste dans la barre, Rétablir passe dans le menu « ⋯ » (App.tsx) */
+@media (max-width: 480px) {
+  .toolbar .redo-button {
+    display: none;
+  }
+}
 /* Hors téléphone et tablette en portrait, le panneau n'est jamais affiché (la colonne montre les propriétés) */
 @media (min-width: 801px) and (min-height: 501px) and (orientation: landscape), (min-width: 1101px) {
   .props-sheet {
