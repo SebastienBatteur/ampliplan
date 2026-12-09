@@ -1405,6 +1405,8 @@ export const de: Partial<Dict> = {
   "advice.R-TNC.old": "Prüfen Sie, dass nur bestehende Stromkreise betroffen sind und die Abweichung der zugelassenen Stelle gemeldet wird. Jeder neue Stromkreis muss TN-S oder TN-C-S sein.",
   "rule.R-TNC.date": "TN-C-System in einer bestehenden Anlage unbekannten Datums: verboten, außer bestehenden, vor dem 1.4.2026 begonnenen Stromkreisen (RGIE 4.2.3.4 e; 6.5.8.2, 5.1). Zu prüfen.",
   "advice.R-TNC.date": "Geben Sie das Datum der Anlage im Reiter Projekt an, um zu wissen, ob die Abweichung gelten kann.",
+  "rule.R-TNC.circuit": "TN-C-System: Dieser Stromkreis ist neu oder ab dem 1.4.2026 begonnen; die Abweichung für bestehende Stromkreise gilt nicht (RGIE 4.2.3.4 b.3 und e).",
+  "advice.R-TNC.circuit": "Versorgen Sie diesen Stromkreis in TN-S oder TN-C-S: Lassen Sie den PEN vorgelagert in Neutral- und Schutzleiter aufteilen.",
   "rule.R-TNC.ev": "Ladestation in einem TN-C-S-System: Der eigene Stromkreis einer Ladestation darf nicht TN-C sein (RGIE 4.2.3.4 b.3). Zu prüfen.",
   "advice.R-TNC.ev": "Prüfen Sie, dass der PEN vor dem eigenen Stromkreis der Ladestation in Neutral- und Schutzleiter aufgeteilt ist.",
   "rule.R-KIND-UNKNOWN": "Es ist nicht bekannt, ob die Anlage neu oder bestehend ist: sie wird als neue Anlage geprüft, der strengste Fall.",

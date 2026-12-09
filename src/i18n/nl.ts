@@ -1513,6 +1513,8 @@ export const nl: Partial<Dict> = {
   'advice.R-TNC.old': "Controleer dat alleen bestaande stroombanen betrokken zijn en dat de afwijking aan het erkend organisme gemeld wordt. Elke nieuwe stroombaan moet TN-S of TN-C-S zijn.",
   'rule.R-TNC.date': "TN-C-stelsel in een bestaande installatie van onbekende datum: verboden, behalve bestaande stroombanen begonnen vóór 1/4/2026 (AREI 4.2.3.4 e; 6.5.8.2, 5.1). Te controleren.",
   'advice.R-TNC.date': "Vul de datum van de installatie in het tabblad Project in om te weten of de afwijking kan gelden.",
+  'rule.R-TNC.circuit': "TN-C-stelsel: deze stroombaan is nieuw of begonnen op of na 1/4/2026; de afwijking voor bestaande stroombanen geldt niet (AREI 4.2.3.4 b.3 en e).",
+  'advice.R-TNC.circuit': "Voed deze stroombaan in TN-S of TN-C-S: laat de PEN stroomopwaarts splitsen in nul- en beschermingsgeleider.",
   'rule.R-TNC.ev': "Laadpaal in een TN-C-S-stelsel: de toegewezen stroombaan van een laadpaal mag niet TN-C zijn (AREI 4.2.3.4 b.3). Te controleren.",
   'advice.R-TNC.ev': "Controleer dat de PEN vóór de toegewezen stroombaan van de laadpaal gesplitst is in nul- en beschermingsgeleider.",
   'rule.R-KIND-UNKNOWN': "Het is niet bekend of de installatie nieuw of bestaand is: ze wordt gecontroleerd als nieuwe installatie, het strengste geval.",

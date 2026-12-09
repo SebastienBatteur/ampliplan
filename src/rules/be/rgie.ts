@@ -434,11 +434,21 @@ function checkRgie(project: Project): Finding[] {
     else if (meta.tnVariant === 'TN-C') {
       const before = ctx.isNew ? 'no' : sinceDate(project, [], DATES.value.tnc2026) === 'yes' ? 'no' : sinceDate(project, [], DATES.value.tnc2026) === 'no' ? 'yes' : 'unknown';
       if (before === 'no') add('R-TNC', nc);
-      else if (before === 'yes') add('R-TNC', nc, undefined, { variant: 'old' }, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '4.2.3.4 e ; 6.5.8.2, 5.1' } });
-      else add('R-TNC', nc, undefined, { variant: 'date' }, { status: 'manualCheck', knowledge: 'unknown' });
+      else {
+        if (before === 'yes')
+          add('R-TNC', nc, undefined, { variant: 'old' }, { status: 'manualCheck', knowledge: 'measureNeeded', derogation: { reason: 'RGIE', reference: '4.2.3.4 e ; 6.5.8.2, 5.1' } });
+        else add('R-TNC', nc, undefined, { variant: 'date' }, { status: 'manualCheck', knowledge: 'unknown' });
+        // La dérogation ne couvre que ce qui existait : un circuit neuf, ou commencé à partir du 1/4/2026, n'en profite
+        // pas (son propre contexte prime sur celui du projet).
+        for (const { node, ancestors } of infos) {
+          if (!isCircuit(node)) continue;
+          const chain = [...ancestors, node];
+          if (partContext(project, belgium, chain).isNew || sinceDate(project, chain, DATES.value.tnc2026) === 'yes') add('R-TNC', nc, node.id, { variant: 'circuit' });
+        }
+      }
     } else if (meta.tnVariant === 'TN-C-S') {
-      const ev = infos.find((i) => i.node.kind === 'appliance' && i.node.props.applianceType === 'evCharger');
-      if (ev) add('R-TNC', nc, ev.node.id, { variant: 'ev' }, { status: 'manualCheck' });
+      for (const ev of infos.filter((i) => i.node.kind === 'appliance' && i.node.props.applianceType === 'evCharger'))
+        add('R-TNC', nc, ev.node.id, { variant: 'ev' }, { status: 'manualCheck', knowledge: 'measureNeeded' });
     }
   }
   if (!meta.installationKind) add('R-KIND-UNKNOWN', nc);

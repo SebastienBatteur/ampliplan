@@ -1519,6 +1519,8 @@ export const fr = {
   'advice.R-TNC.old': "Vérifiez que seuls des circuits existants sont concernés et que la dérogation est signalée à l’organisme agréé. Tout circuit nouveau doit être en TN-S ou TN-C-S.",
   'rule.R-TNC.date': "Schéma TN-C dans une installation existante de date inconnue : il est interdit, sauf pour des circuits existants commencés avant le 1/4/2026 (RGIE 4.2.3.4 e ; 6.5.8.2, 5.1). À vérifier.",
   'advice.R-TNC.date': "Indiquez la date de l’installation dans l’onglet Projet pour savoir si la dérogation peut s’appliquer.",
+  'rule.R-TNC.circuit': "Schéma TN-C : ce circuit est neuf ou commencé à partir du 1/4/2026 ; la dérogation des circuits existants ne s’applique pas (RGIE 4.2.3.4 b.3 et e).",
+  'advice.R-TNC.circuit': "Alimentez ce circuit en TN-S ou TN-C-S : faites séparer le PEN en neutre et conducteur de protection en amont.",
   'rule.R-TNC.ev': "Borne de charge en schéma TN-C-S : le circuit dédié d’une borne ne peut pas être en TN-C (RGIE 4.2.3.4 b.3). À vérifier.",
   'advice.R-TNC.ev': "Vérifiez que le PEN est séparé en neutre et protection en amont du circuit dédié de la borne.",
   'rule.R-KIND-UNKNOWN': "On ne sait pas si l'installation est neuve ou existante : elle est contrôlée comme une nouvelle installation, le cas le plus strict.",

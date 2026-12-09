@@ -1513,6 +1513,8 @@ export const en: Partial<Dict> = {
   'advice.R-TNC.old': "Check that only existing circuits are concerned and that the derogation is reported to the approved body. Any new circuit must be TN-S or TN-C-S.",
   'rule.R-TNC.date': "TN-C system in an existing installation of unknown date: forbidden, except existing circuits started before 1/4/2026 (RGIE 4.2.3.4 e; 6.5.8.2, 5.1). To be checked.",
   'advice.R-TNC.date': "Enter the installation date in the Project tab to know whether the derogation can apply.",
+  'rule.R-TNC.circuit': "TN-C system: this circuit is new or started on or after 1/4/2026; the derogation for existing circuits does not apply (RGIE 4.2.3.4 b.3 and e).",
+  'advice.R-TNC.circuit': "Supply this circuit in TN-S or TN-C-S: have the PEN split into neutral and protective conductors upstream.",
   'rule.R-TNC.ev': "EV charger in a TN-C-S system: the dedicated circuit of a charger cannot be TN-C (RGIE 4.2.3.4 b.3). To be checked.",
   'advice.R-TNC.ev': "Check that the PEN is split into neutral and protective conductors upstream of the charger’s dedicated circuit.",
   'rule.R-KIND-UNKNOWN': "It is not known whether the installation is new or existing: it is checked as a new installation, the strictest case.",
