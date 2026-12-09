@@ -13,7 +13,7 @@ import {
   githubLoad,
   githubSave,
   loadGithubSettings,
-  parseProject,
+  parseProjectChecked,
   safeName,
   saveGithubSettings,
   setGithubToken,
@@ -23,6 +23,7 @@ import {
 } from '../io/storage';
 import { seal, unseal } from '../ai/secureStore';
 import { uid } from '../model/tree';
+import type { MigrationWarning } from '../model/migrate';
 import { FILE_EXT } from '../brand';
 import type { Project } from '../model/types';
 import { download } from '../io/files';
@@ -69,7 +70,8 @@ export function StorageDialog({
   mode: 'open' | 'save';
   onClose: () => void;
   onDevice: () => void;
-  onOpened: (p: Project, name: string, loc: Location) => void;
+  /** `warnings` : remarques d'ouverture (ex. gamme compacte cochée sur un ancien tableau), à afficher. */
+  onOpened: (p: Project, name: string, loc: Location, warnings?: MigrationWarning[]) => void;
   onSaved: (name: string, loc: Location) => void;
 }) {
   const dialogRef = useModalDialog(onClose);
@@ -260,7 +262,8 @@ export function StorageDialog({
                         ? run(async () => {
                             const e = await browserLoad(i.id);
                             if (!e) return;
-                            onOpened(parseProject(e.data, i.name), i.name, { kind: 'browser', id: i.id, rev: e.rev ?? 0 });
+                            const r = parseProjectChecked(e.data, i.name);
+                            onOpened(r.project, i.name, { kind: 'browser', id: i.id, rev: e.rev ?? 0 }, r.warnings);
                             onClose();
                           })
                         : setName(i.name)

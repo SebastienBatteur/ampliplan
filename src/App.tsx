@@ -25,6 +25,7 @@ import {
   loadGithubSettings,
   orphanDrafts,
   parseProject,
+  parseProjectChecked,
   setPending,
   startTabHeartbeat,
   type Location,
@@ -499,9 +500,12 @@ export function App() {
           return;
         }
         resetHandle();
-        s.loadProject(parseProject(entry.data, entry.name), entry.name);
+        const opened = parseProjectChecked(entry.data, entry.name);
+        s.loadProject(opened.project, entry.name);
         location.current = { kind: 'browser', id: entry.id, rev: entry.rev };
         setSaveState(null);
+        // Remarques d'ouverture (ex. gamme compacte cochée sur un ancien tableau)
+        if (opened.warnings.length) setToast({ text: entry.name, warnings: opened.warnings.map((w) => t(w.key, w.params)) });
       } catch (err) {
         setToast({ text: errorText(err, t) });
       }
@@ -659,11 +663,12 @@ export function App() {
                 })
                 .catch((e) => setToast({ text: errorText(e, t) }));
           }}
-          onOpened={async (p, name, loc) => {
+          onOpened={async (p, name, loc, warnings) => {
             if (!(await confirmDiscard())) return;
             s.loadProject(p, name);
             location.current = loc;
             setSaveState(null);
+            if (warnings?.length) setToast({ text: name, warnings: warnings.map((w) => t(w.key, w.params)) });
           }}
           onSaved={(name, loc) => {
             location.current = loc;

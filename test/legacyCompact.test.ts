@@ -50,6 +50,13 @@ describe('ancien tableau en disjoncteurs 1P+N d’un module', () => {
     expect(board.props.compactDevices).toBeUndefined();
   });
 
+  it('appareils sur une rangée absente du tableau : rien ne change', () => {
+    const { p, board } = project({}, [0, 1]);
+    for (const slot of Object.values(p.boards![board.id].slots)) slot.row = 1;
+    expect(keepCompactLayouts(p)).toEqual([]);
+    expect(board.props.compactDevices).toBeUndefined();
+  });
+
   it('à l’ouverture d’un fichier : remarque jointe aux autres', () => {
     const { p } = project({ name: 'Garage' }, [0, 1, 2]);
     const r = parseProjectChecked(JSON.stringify(p));

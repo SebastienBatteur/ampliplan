@@ -11,12 +11,12 @@ import type { MigrationWarning } from '../model/migrate';
 import type { BoardLayout, ElNode, Project } from '../model/types';
 import { boardSize, enclosures, placed, type Enclosure } from './model';
 
-/** La disposition tient-elle : aucun appareil sur un autre, aucun au-delà de la rangée ? */
+/** La disposition tient-elle : aucun appareil sur un autre, aucun hors des rangées ou au-delà de leur longueur ? */
 export function layoutFits(enc: Enclosure, layout: BoardLayout): boolean {
-  const { perRow } = boardSize(enc.board);
+  const { rows: rowCount, perRow } = boardSize(enc.board);
   const rows = new Map<number, { col: number; end: number }[]>();
   for (const p of placed(enc, layout).placed) {
-    if (p.col < 0 || p.col + p.width > perRow) return false;
+    if (p.row < 0 || p.row >= rowCount || p.col < 0 || p.col + p.width > perRow) return false;
     const row = rows.get(p.row) ?? [];
     if (row.some((o) => p.col < o.end && o.col < p.col + p.width)) return false;
     row.push({ col: p.col, end: p.col + p.width });
