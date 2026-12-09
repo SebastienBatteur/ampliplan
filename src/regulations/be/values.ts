@@ -84,6 +84,9 @@ export const DATES = p(
     evCharger722: '2022-11-01',
     /** 8.2.2 point 5 : câbles de 1 mm² (EMCB, EMCVB) ou 0,75 mm² (CTLB, VTLB) d'une exécution entamée avant cette date. */
     oldSection1986: '1986-05-17',
+    /** Schéma TN-C (4.2.3.4 b.3) : circuits existants laissés en service si l'exécution est entamée avant cette date
+     *  (4.2.3.4 e ; 6.5.8.2, 5.1, modifications du 1/4/2026). */
+    tnc2026: '2026-04-01',
   },
   'date',
   'RGIE 8.2.1, 8.2.2, 4.2.4.3 b, 5.3.5.2 c, 6.5.8.1 ; version 07',

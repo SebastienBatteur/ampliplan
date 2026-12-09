@@ -2,7 +2,7 @@ import { X } from 'lucide-react';
 import { useDerived } from './derived';
 import { isCircuit, walk } from '../model/tree';
 import type { ElNode } from '../model/types';
-import type { Revision } from '../model/types';
+import type { Revision, TnVariant } from '../model/types';
 import { RULE_PACKS, findRulePack, getRulePack, packLabel, projectContext } from '../rules';
 import { useStore } from '../store';
 import type { Address } from '../model/types';
@@ -154,6 +154,17 @@ export function ProjectPanel() {
             <option>IT</option>
           </select>
         </label>
+        {meta.earthing === 'TN' && (
+          <label className="field">
+            <span>{t('project.tnVariant')}</span>
+            <select value={meta.tnVariant ?? ''} onChange={(e) => setMeta({ tnVariant: (e.target.value || undefined) as TnVariant | undefined })}>
+              <option value="">{t('project.unknown')}</option>
+              <option>TN-S</option>
+              <option>TN-C-S</option>
+              <option>TN-C</option>
+            </select>
+          </label>
+        )}
         <label className="field">
           <span>{t('project.mainCurrent')}</span>
           <input type="number" min={0} value={meta.mainCurrent ?? ''} onChange={(e) => setMeta({ mainCurrent: e.target.value === '' ? undefined : Number(e.target.value) })} />

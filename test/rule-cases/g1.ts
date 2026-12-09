@@ -464,6 +464,66 @@ export const CASES: RuleCase[] = [
     build: () => tweak(existing(base(), '2010'), (x) => delete x.meta.earthing),
     expect: DOC_EXISTING,
   },
+  // ---------------------------------------------------------------- R-TNC (4.2.3.4 b.3 ; transitoire 4.2.3.4 e, 6.5.8.2, 5.1)
+  {
+    rule: 'R-TNC',
+    kind: 'compliant',
+    title: 'schéma TN-S : rien',
+    build: () => tweak(base(), (x) => ((x.meta.earthing = 'TN'), (x.meta.tnVariant = 'TN-S'))),
+    expect: 'silent',
+  },
+  {
+    rule: 'R-TNC',
+    kind: 'notApplicable',
+    title: 'schéma TT : sans objet',
+    build: () => tweak(base(), (x) => (x.meta.earthing = 'TT')),
+    expect: 'silent',
+  },
+  {
+    rule: 'R-TNC',
+    kind: 'nonCompliant',
+    title: 'installation neuve en TN-C : interdit en domestique, bloquant',
+    build: () => tweak(base(), (x) => ((x.meta.earthing = 'TN'), (x.meta.tnVariant = 'TN-C'))),
+    expect: { status: 'nonCompliant', blocking: true },
+  },
+  {
+    rule: 'R-TNC',
+    kind: 'missingData',
+    title: 'schéma TN sans variante : à préciser',
+    build: () => tweak(base(), (x) => (x.meta.earthing = 'TN')),
+    expect: DOC_NEW,
+  },
+  {
+    rule: 'R-TNC',
+    kind: 'boundary',
+    title: 'existante commencée le 31/3/2026 en TN-C : dérogation possible, à vérifier',
+    build: () => tweak(existing(base(), '2026-03-31'), (x) => ((x.meta.earthing = 'TN'), (x.meta.tnVariant = 'TN-C'))),
+    expect: { status: 'manualCheck', blocking: false, params: { variant: 'old' } },
+  },
+  {
+    rule: 'R-TNC',
+    kind: 'boundary',
+    title: 'existante commencée le 1/4/2026 en TN-C : non conforme',
+    build: () => tweak(existing(base(), '2026-04-01'), (x) => ((x.meta.earthing = 'TN'), (x.meta.tnVariant = 'TN-C'))),
+    expect: { status: 'nonCompliant' },
+  },
+  {
+    rule: 'R-TNC',
+    kind: 'transitional',
+    title: 'existante de 2010 en TN-C : circuits laissés en service (6.5.8.2, 5.1), jamais acquis',
+    build: () => tweak(existing(base(), '2010'), (x) => ((x.meta.earthing = 'TN'), (x.meta.tnVariant = 'TN-C'))),
+    expect: { status: 'manualCheck', blocking: false },
+  },
+  {
+    rule: 'R-TNC',
+    kind: 'exception',
+    title: 'TN-C-S avec une borne : circuit dédié de la borne à vérifier (pas en TN-C)',
+    build: () => {
+      const b = project(circuit('mcb', 32, 6, [node('appliance', { applianceType: 'evCharger' })], 'Borne'));
+      return tweak(b, (x) => ((x.meta.earthing = 'TN'), (x.meta.tnVariant = 'TN-C-S')));
+    },
+    expect: { status: 'manualCheck', blocking: false, params: { variant: 'ev' } },
+  },
   // ---------------------------------------------------------------- R-KIND-UNKNOWN
   {
     rule: 'R-KIND-UNKNOWN',

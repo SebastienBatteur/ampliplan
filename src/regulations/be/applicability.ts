@@ -28,6 +28,7 @@ const always = { applies: () => 'yes' as const, hasData: () => true };
 
 export const CHECKS: Record<string, ApplicabilityCheck> = {
   'BE-TOOL-RULESET': always,
+  'BE-TNC': { applies: (p) => (p.meta.earthing === 'TN' ? 'yes' : p.meta.earthing ? 'no' : 'unknown'), hasData: (p) => !!p.meta.tnVariant },
   'BE-TOOL-CONTEXT': { applies: () => 'yes', hasData: (p) => !!p.meta.earthing && !!p.meta.installationKind },
   'BE-TOOL-EDITION': { applies: () => 'yes', hasData: (p) => p.meta.installationKind === 'new' || filled(p.meta.installationDate) },
   'BE-DOC-MENTIONS': always,

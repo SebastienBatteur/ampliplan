@@ -8,6 +8,7 @@ export const ALERT_PAGES: Readonly<Record<string, string>> = {
   'R-OLD-RGIE': 'projet-ancien-rgie',
   'R-INSTALL-DATE': 'installation-neuve-avant-2020',
   'R-EARTHING-UNKNOWN': 'schema-de-liaison-a-la-terre-inconnu',
+  'R-TNC': 'schema-tn-c-interdit',
   'R-KIND-UNKNOWN': 'installation-neuve-ou-existante',
   'R-DOC-INSTALLER': 'nom-du-responsable-manquant',
   'R-DOC-ADDRESS': 'adresse-manquante',

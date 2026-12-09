@@ -425,6 +425,22 @@ function checkRgie(project: Project): Finding[] {
   if (!meta.supply?.trim()) add('R-DOC-SUPPLY', nc);
   // Contexte inconnu (ancien fichier, import) : jamais « TT » ni « neuve » supposés (revue du 29/11/2026, point 6)
   if (!meta.earthing) add('R-EARTHING-UNKNOWN', nc);
+  // Schéma TN-C (4.2.3.4 b.3, p. 92) : interdit dans les installations domestiques (2°) et pour le circuit dédié d'une
+  // borne de charge (4°). Exécution entamée avant le 1/4/2026 : circuits laissés en service (4.2.3.4 e ; 6.5.8.2, 5.1),
+  // à vérifier. TN-C-S avec une borne : le PEN doit être séparé en amont de son circuit dédié, à vérifier.
+  if (meta.earthing === 'TN') {
+    const ctx = partContext(project, belgium, []);
+    if (!meta.tnVariant) add('R-TNC', nc, undefined, { variant: 'unknown' }, { knowledge: 'unknown' });
+    else if (meta.tnVariant === 'TN-C') {
+      const before = ctx.isNew ? 'no' : sinceDate(project, [], DATES.value.tnc2026) === 'yes' ? 'no' : sinceDate(project, [], DATES.value.tnc2026) === 'no' ? 'yes' : 'unknown';
+      if (before === 'no') add('R-TNC', nc);
+      else if (before === 'yes') add('R-TNC', nc, undefined, { variant: 'old' }, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '4.2.3.4 e ; 6.5.8.2, 5.1' } });
+      else add('R-TNC', nc, undefined, { variant: 'date' }, { status: 'manualCheck', knowledge: 'unknown' });
+    } else if (meta.tnVariant === 'TN-C-S') {
+      const ev = infos.find((i) => i.node.kind === 'appliance' && i.node.props.applianceType === 'evCharger');
+      if (ev) add('R-TNC', nc, ev.node.id, { variant: 'ev' }, { status: 'manualCheck' });
+    }
+  }
   if (!meta.installationKind) add('R-KIND-UNKNOWN', nc);
   // RGIE 3.1.2 : « numéro, version et date de la version » ; 3.1.2.1 : « nom, qualité » du responsable
   if (!meta.docNumber?.trim()) add('R-DOC-NUMBER', nc);

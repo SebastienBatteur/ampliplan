@@ -214,7 +214,7 @@ function Cartouche({ ctx, title, page, pages }: { ctx: Ctx; title: string; page:
         {/* RGIE 3.1.2.1 : tension et nature du courant, mentionnées sur le schéma unifilaire (figure 3.1) */}
         <div>
           {t('print.supply')} : {m.supply || '—'}
-          {m.mainCurrent ? ` — ${m.mainCurrent} A` : ''} — {t('project.earthing')} {m.earthing ?? t('project.unknown')}
+          {m.mainCurrent ? ` — ${m.mainCurrent} A` : ''} — {t('project.earthing')} {m.earthing === 'TN' && m.tnVariant ? m.tnVariant : (m.earthing ?? t('project.unknown'))}
         </div>
         {m.ean && <div>EAN {m.ean}</div>}
         {ctx.labelFn.marked && <div className="c-mark">{t('marks.short')}</div>}
@@ -518,7 +518,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
             </div>
             <div>
               {t('print.boardLabel.earthing')}
-              {t('punct.colon')} {m.earthing ??
+              {t('punct.colon')} {(m.earthing === 'TN' && m.tnVariant ? m.tnVariant : m.earthing) ??
                 EARTHINGS.map((e) => (
                   <span key={e} className="opt">
                     ☐ {e}

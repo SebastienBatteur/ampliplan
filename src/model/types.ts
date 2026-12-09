@@ -74,6 +74,8 @@ export interface Revision {
   description: string;
 }
 
+export type TnVariant = 'TN-C' | 'TN-S' | 'TN-C-S';
+
 export interface ProjectMeta {
   title: string;
   client: { name?: string; email?: string; address: Address };
@@ -86,6 +88,11 @@ export interface ProjectMeta {
   supply: string; // ex. "2 x 230V ~ 50Hz", "1N x 230V ~ 50Hz" (phase et neutre), "3 x 230V ~ 50Hz" (sans neutre) ou "3N x 400V ~ 50Hz"
   /** Schéma de liaison à la terre ; absent = inconnu (jamais « TT » supposé : constat R-EARTHING-UNKNOWN). */
   earthing?: 'TT' | 'TN' | 'IT';
+  /**
+   * Variante du schéma TN (RGIE 2.3.2) ; seulement si `earthing` vaut 'TN'. Absente = inconnue (constat R-TNC). Le
+   * schéma TN-C est interdit dans les installations domestiques et pour le circuit dédié d'une borne (4.2.3.4 b.3).
+   */
+  tnVariant?: TnVariant;
   /** Code EAN du point de raccordement (demandé par les organismes agréés). */
   ean?: string;
   /** Courant nominal du raccordement (A). */

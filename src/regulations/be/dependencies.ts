@@ -46,6 +46,7 @@ export const BE_DEPENDENCIES: Record<string, RuleDependencies> = {
   'R-DOC-ADDRESS': d({ meta: ['site.street', 'site.city'] }),
   'R-DOC-SUPPLY': d({ meta: ['supply'] }),
   'R-EARTHING-UNKNOWN': d({ meta: ['earthing'] }),
+  'R-TNC': d({ node: ['applianceType'], meta: ['earthing', 'tnVariant', ...PART_META] }),
   'R-KIND-UNKNOWN': d({ meta: ['installationKind'] }),
   'R-DOC-NUMBER': d({ meta: ['docNumber'] }),
   'R-DOC-QUALITY': d({ meta: ['installer.name', 'installer.quality'] }),

@@ -110,6 +110,7 @@ const projectSchema = z.looseObject({
     supply: z.string().default(''),
     // Absents = inconnus (revue du 29/11/2026, point 6) : jamais « TT » ni « neuve » supposés.
     earthing: z.enum(['TT', 'TN', 'IT']).optional(),
+    tnVariant: z.enum(['TN-C', 'TN-S', 'TN-C-S']).optional(),
     installationKind: z.enum(['new', 'existing']).optional(),
     rgieVersion: z.enum(['new', 'old']).default('new'),
   }),

@@ -1,0 +1,43 @@
+{
+  "ruleId": "R-TNC",
+  "title": "Schéma TN-C interdit",
+  "description": "Alerte « schéma TN-C » : pourquoi le TN-C est interdit dans un logement et sur le circuit d’une borne, et comment passer en TN-C-S ou TN-S.",
+  "plain": "Dans un schéma TN-C, un seul conducteur (le PEN) sert à la fois de neutre et de conducteur de protection. Le RGIE l’interdit dans les installations domestiques et pour le circuit dédié d’une borne de recharge.",
+  "why": [
+    "Si le PEN se coupe ou se desserre, le courant ne retourne plus par le neutre : les masses des appareils (carcasses métalliques) peuvent se retrouver sous tension, sans qu’aucun différentiel ne réagisse, car il n’y a pas de conducteur de protection séparé.",
+    "Le RGIE interdit donc le TN-C dans les installations domestiques, les parties communes d’un immeuble à appartements et pour le circuit dédié d’une borne de charge (RGIE, 4.2.3.4 b.3). Il faut séparer le PEN en un neutre et un conducteur de protection : c’est le schéma TN-C-S (séparation en un point) ou TN-S (séparés dès le réseau).",
+    "Pour une installation existante dont les travaux ont commencé avant le 1/4/2026, des circuits biphasés dont le PEN fait moins de 10 mm² en cuivre (16 mm² en aluminium) peuvent rester en service (RGIE, 4.2.3.4 e ; RGIE, 6.5.8.2, 5.1). Ampliplan le signale « à vérifier » : la dérogation doit être annoncée à l’organisme agréé, et tout circuit nouveau suit la règle.",
+    "Ampliplan ne connaît que la variante indiquée pour tout le projet. Quand elle n’est pas indiquée, il la demande. En TN-C-S, il demande aussi de vérifier, s’il y a une borne de recharge, que la séparation du PEN se fait bien en amont de son circuit."
+  ],
+  "solutions": [
+    {
+      "title": "Vérifier et indiquer la variante",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Demandez au gestionnaire de réseau ou à votre électricien comment le réseau est raccordé : le PEN est-il séparé en neutre et protection, et où ?",
+        "Ouvrez l’onglet <strong>Projet</strong>, choisissez le schéma « TN », puis la « Variante du schéma TN » : TN-S, TN-C-S ou TN-C."
+      ]
+    },
+    {
+      "title": "Passer en TN-C-S ou TN-S",
+      "who": "Un électricien, avec le gestionnaire de réseau",
+      "steps": [
+        "L’électricien sépare le PEN en un conducteur neutre et un conducteur de protection à l’origine de l’installation, puis relie le conducteur de protection à la barrette de terre.",
+        "À partir de ce point, neutre et protection ne doivent plus jamais être reliés entre eux.",
+        "Un organisme agréé contrôle ensuite l’installation."
+      ]
+    },
+    {
+      "title": "Borne de recharge en TN-C-S",
+      "who": "Un électricien",
+      "steps": [
+        "Vérifiez que la séparation du PEN se trouve en amont du tableau qui alimente la borne, et que son circuit dédié a bien un conducteur de protection séparé."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}
