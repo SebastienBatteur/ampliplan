@@ -5,7 +5,8 @@
   "plain": "On ne sait pas si l’exécution de cette partie de l’installation a commencé avant ou après le 1/6/2023. Les règles 30 mA pour les prises et l’éclairage, et la limite de 8 circuits par 30 mA, s’appliquent aux installations commencées à partir de cette date. Elles s’appliquent aussi aux modifications et extensions importantes faites depuis, par exemple l’ajout d’un circuit ou le remplacement du tableau par un modèle différent.",
   "why": [
     "Une installation commencée avant le 1/6/2023 peut garder ses circuits de prises et d’éclairage sans 30 mA, et plus de 8 circuits par 30 mA. Cela vaut aussi après de petites modifications, pas après une modification ou une extension importante (RGIE, 6.5.8.1 point 1 ; 8.2.1 point 16 ; 8.2.2 point 10).",
-    "Projet ou travaux commencés avant le 1/6/2023, mais contrôlés après : l’ancienne règle reste possible, à condition d’en informer l’organisme agréé, qui le note dans le rapport (RGIE, 4.2.4.3 b, dernier alinéa). Sans cette date, Ampliplan ne suppose rien et vous la demande."
+    "Projet ou travaux commencés avant le 1/6/2023, mais contrôlés après : l’ancienne règle reste possible, à condition d’en informer l’organisme agréé, qui le note dans le rapport (RGIE, 4.2.4.3 b, dernier alinéa). Sans cette date, Ampliplan ne suppose rien et vous la demande.",
+    "Le niveau de danger affiché est celui des protections 30 mA en jeu, pas celui de la date elle-même : tant que la date manque, Ampliplan ne peut pas dire si ces protections sont exigées."
   ],
   "solutions": [
     {

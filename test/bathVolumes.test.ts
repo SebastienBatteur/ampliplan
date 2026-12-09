@@ -105,4 +105,14 @@ describe('constats d’après les volumes du plan', () => {
     const f = checkProject(placedProject([shower()], [{ n: wall, at: { x: 3550, y: 2000 } }])).find((x) => x.ruleId === 'R-BATH-IP');
     expect(f).toMatchObject({ params: { variant: 'v01' }, inferred: true });
   });
+
+  it('matériel indiqué étanche en volume 0 ou 1 : l’indice IP ne suffit pas, à vérifier (7.1.5.2 a et c)', () => {
+    const sw = node('switch', { splashProof: true });
+    const f = checkProject(placedProject([shower({ x: 0, y: -450 })], [{ n: sw, at: { x: 3550, y: 2000 } }])).find((x) => x.ruleId === 'R-BATH-IP');
+    expect(f).toMatchObject({ params: { variant: 'sp01' }, status: 'manualCheck', blocking: false });
+    // En volume 2, l’étanchéité (IPX4) suffit : rien.
+    const near = node('light', { lightType: 'wall', splashProof: true });
+    const ids = checkProject(placedProject([tub], [{ n: near, at: { x: 800, y: 1300 } }])).map((x) => x.ruleId);
+    expect(ids).not.toContain('R-BATH-IP');
+  });
 });

@@ -11,7 +11,7 @@
  */
 import { BE_RULES } from '../src/rules/be/catalog';
 import { checkProject, draftLevel, DRAFT_KEYS, isBlocking } from '../src/rules';
-import { createNode as baseNode, emptyProject, walk } from '../src/model/tree';
+import { createNode as baseNode, emptyProject, findNode, walk } from '../src/model/tree';
 import type { ElNode, NodeKind, Project } from '../src/model/types';
 import { emptyEvidence } from '../src/assist/evidence';
 import { surveyQuestions } from '../src/assist/unconfirmed';
@@ -192,6 +192,7 @@ describe('matrice RGIE — installations existantes et anciennes', () => {
   it('date de réalisation : 1995 → édition 1981, 2022 → Livre 1', () => {
     const { p, sockets } = compliant();
     sockets.props.ratedCurrent = 25;
+    p.meta.installationKind = 'existing';
     p.meta.installationDate = '1995';
     expect(get(p, 'R-CABLE-PROT')?.edition).toBe('1981');
     p.meta.installationDate = '2022-05-01';
@@ -202,6 +203,16 @@ describe('matrice RGIE — installations existantes et anciennes', () => {
     const { p } = compliant();
     p.meta.installationDate = '2020-05-15';
     expect(get(p, 'R-INSTALL-DATE')).toMatchObject({ status: 'manualCheck', blocking: false });
+  });
+
+  it('nouvelle installation datée d’avant le 1/6/2020 : règles actuelles, pas de dérogation (8.1.1 ; 8.2.2)', () => {
+    const { p, sockets } = compliant();
+    sockets.props.ratedCurrent = 25;
+    p.meta.installationDate = '1995';
+    expect(get(p, 'R-CABLE-PROT')?.edition).toBe('2020');
+    expect(get(p, 'R-CABLE-PROT')).toMatchObject({ status: 'nonCompliant' });
+    expect(ids(p)).not.toContain('R-OLD-RGIE');
+    expect(ids(p)).toContain('R-INSTALL-DATE');
   });
 });
 
@@ -653,7 +664,24 @@ describe('matrice RGIE — existant sans date : question « tableau fait ou refa
     expect(ids(p)).toContain('R-RCD30');
     board.props.rgie2023 = 'before';
     expect(ids(p)).not.toContain('R-RCD30-DATE');
-    expect(ids(p)).not.toContain('R-RCD30');
+    // Dérogation des circuits laissés en service : un circuit sans date propre a pu être ajouté depuis → à vérifier
+    // (6.5.8.1, 1), jamais une non-conformité.
+    expect(checkProject(p).filter((f) => f.ruleId === 'R-RCD30').every((f) => f.status === 'manualCheck' && !f.blocking)).toBe(true);
+  });
+
+  it('« avant » mais circuit daté après le 1/6/2023 : règles 30 mA ; daté avant : rien à vérifier', () => {
+    const { p, board } = undated();
+    board.props.rgie2023 = 'before';
+    const circuits = checkProject(p).filter((f) => f.ruleId === 'R-RCD30').map((f) => f.nodeId);
+    expect(circuits.length).toBeGreaterThan(0);
+    const circuit = findNode(p.roots, circuits[0]!)!;
+    circuit.props.installedOn = '2024-02-01';
+    // Règle de 2023 appliquée (30 mA non dessiné dans un existant : inconnu, pas « à vérifier » au titre de la dérogation)
+    const added = checkProject(p).find((f) => f.ruleId === 'R-RCD30' && f.nodeId === circuit.id);
+    expect(added?.params?.variant).toBeUndefined();
+    expect(added?.status).toBe('insufficientData');
+    circuit.props.installedOn = '2019';
+    expect(checkProject(p).find((f) => f.ruleId === 'R-RCD30' && f.nodeId === circuit.id)).toBeUndefined();
   });
 
   it('question pour l’assistant, une seule fois par tableau', () => {

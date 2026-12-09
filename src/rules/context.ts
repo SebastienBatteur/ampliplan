@@ -112,6 +112,11 @@ export function partContext(project: Project, pack: RulePack, chain: ElNode[]): 
   if (edition === undefined) {
     edition = editionOf(editions, meta.installationDate)?.id;
     if (edition !== undefined) dated = true;
+    // Projet déclaré « nouvelle installation » mais daté d'avant le Livre 1 : une installation dont l'exécution a
+    // commencé avant le 1/6/2020 et qui passe son contrôle de conformité maintenant n'est pas une « installation
+    // existante » (8.1.1), et les dérogations « ancien RGIE » demandent un examen selon l'ancien RGIE (8.2.2) → règles
+    // actuelles. R-INSTALL-DATE signale la date à vérifier (audit des fiches du 9/12/2026, C1).
+    if (edition !== undefined && cur && edition !== cur.id && kind === undefined && meta.installationKind === 'new') edition = cur.id;
   }
   if (edition === undefined) {
     // Ancien modèle : « new » = édition en vigueur, « old » = édition précédente.

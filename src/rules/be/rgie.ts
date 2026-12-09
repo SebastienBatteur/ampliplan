@@ -122,6 +122,20 @@ function since2023(project: Project, chain: ElNode[]): 'yes' | 'no' | 'unknown' 
   return sinceDate(project, chain, RCD30_2023);
 }
 
+/**
+ * La dispense des règles du 1/6/2023 ne vient que de la réponse « tableau fait ou refait avant le 1/6/2023 », sans
+ * date ni nature propres à la partie. Or la dérogation ne vaut que pour les circuits laissés en service : un circuit
+ * ajouté depuis est une extension importante (définitions ; 6.5.8.1, 1) et suit les nouvelles règles. La réponse du
+ * tableau ne dit pas si le circuit a été ajouté → à vérifier (audit des fiches du 9/12/2026, C1).
+ */
+function dispensedByBoardAnswer(chain: ElNode[]): boolean {
+  for (const x of [...chain].reverse()) {
+    if (x.props.oldPart === true || (x.props.installedOn ?? '') !== '' || x.props.installationKind === 'new' || x.props.installationKind === 'existing') return false;
+    if (x.props.rgie2023 === 'before') return true;
+  }
+  return false;
+}
+
 /** Modifications du Livre 1 applicables à partir du 1/3/2025 (AR du 3/10/2024 : prises, salles de bain, piscines). */
 export const RGIE_2025 = DATES.value.rgie2025;
 
@@ -144,7 +158,10 @@ function sinceDate(project: Project, chain: ElNode[], date: string): 'yes' | 'no
     // clôture RGIE, H) — jamais la date du projet ancien qui l'entoure.
     if (x.props.installationKind === 'new') return 'yes';
   }
-  const v = onOrAfter(project.meta.installationDate, date);
+  // Nouvelle installation datée d'avant le Livre 1 : la date du projet ne donne aucune dérogation (8.1.1, voir
+  // partContext) ; les règles actuelles s'appliquent.
+  const newBeforeLivre1 = project.meta.installationKind === 'new' && onOrAfter(project.meta.installationDate, DATES.value.livre1From) === 'no';
+  const v = newBeforeLivre1 ? undefined : onOrAfter(project.meta.installationDate, date);
   if (v) return v;
   const ctx = partContext(project, belgium, chain);
   // Sans date : l'ancien modèle « ancien RGIE » (rgieVersion « old ») n'est qu'une hypothèse → inconnu, pas une dérogation.
@@ -541,6 +558,11 @@ function checkRgie(project: Project): Finding[] {
     const extra: Extra = { knowledge: 'measureNeeded', ...(guess ? { inferred: true } : {}) };
     if (node.kind === 'socket') add('R-BATH-SOCKET', nc, node.id, params, extra);
     else if (node.props.splashProof !== true) add('R-BATH-IP', nc, node.id, params, extra);
+    // Étanche, mais dans le volume 0 ou 1 : l'indice IP ne suffit pas. Volume 0 : seulement du matériel fixe en TBTS,
+    // pas de boîte de dérivation (7.1.5.2 a) ; volume 1 : commande seulement en TBTS, appareil en basse tension fixe,
+    // raccordé à demeure et prévu pour ce volume (7.1.5.2 c). Le modèle ne connaît pas la TBTS → à vérifier (audit des
+    // fiches du 9/12/2026, C2). Un point lumineux au plafond peut être au-dessus des volumes : variante « plafond ».
+    else if (v === '01' && !ceiling) add('R-BATH-IP', nc, node.id, { variant: 'sp01' }, extra);
   }
   // Prise portant plus d'appareils qu'elle n'a de socles : le schéma ne correspond pas à l'installation.
   for (const { node } of infos) {
@@ -827,6 +849,8 @@ function checkRgie(project: Project): Finding[] {
         addPresence('R-RCD30', k, 'rcd30', circuit.id, { reason });
       }
     // La déclaration globale « 30 mA présent » (relevé) ne dit pas quels circuits il protège : l'indice reste.
+    } else if (when === 'no' && !(minRcd <= RCD_HIGH_SENSITIVITY.value) && dispensedByBoardAnswer([...ancestors, circuit])) {
+      add('R-RCD30', nc, circuit.id, { reason: generalSocket ? 'sockets' : 'lighting', variant: 'board2023' }, { status: 'manualCheck' });
     } else if (wetByName && !(minRcd <= RCD_HIGH_SENSITIVITY.value)) add('R-WETROOM-NAME', 'info', circuit.id, undefined, { knowledge: 'deduced' });
   }
 
@@ -834,6 +858,7 @@ function checkRgie(project: Project): Finding[] {
   for (const { rcd, ancestors, count, when } of overflowingRcd30(project, infos)) {
     if (when === 'yes') add('R-RCD30-MAX', nc, rcd.id, { count });
     else if (when === 'unknown') askDate([...ancestors, rcd]);
+    else if (dispensedByBoardAnswer([...ancestors, rcd])) add('R-RCD30-MAX', nc, rcd.id, { count, variant: 'board2023' }, { status: 'manualCheck' });
   }
   for (const [boardId, count] of dateNeeded) add('R-RCD30-DATE', nc, boardId, { count, board2023: boardId }, { knowledge: 'unknown' });
 

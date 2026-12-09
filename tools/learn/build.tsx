@@ -459,6 +459,7 @@ ${solutions}
   </ol>
   <h2 id="regle">La règle</h2>
   ${rule}
+  <p class="muted">Classement de cette fiche, propre à Ampliplan et non au RGIE : « ${KIND_LABEL[kind]} » dit ce que le contrôle peut conclure${hazard ? ` ; « ${esc(hazard)} » estime le risque électrique en jeu si le défaut est réel` : ''}. Quand une information manque ou n’est pas confirmée, Ampliplan l’affiche « à compléter » ou « à vérifier », jamais comme une non-conformité.</p>
   <p class="muted">L’interprétation de cette règle par Ampliplan n’a pas encore été validée par un spécialiste. Le texte officiel du RGIE et l’organisme agréé ont le dernier mot. <a href="${TRANSPARENCY_FILE}">Ce qu’Ampliplan vérifie du RGIE</a>.</p>
   </article>
   ${related.length ? `<section class="learn-more"><h2 id="complements">Pour comprendre</h2><ul class="learn-list">${related.map((x) => `<li><a href="${x.slug}.html">${esc(plain(x.title))}</a><span>${esc(x.description)}</span></li>`).join('')}</ul></section>` : ''}

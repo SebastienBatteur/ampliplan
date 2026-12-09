@@ -154,7 +154,15 @@ Bilan : 14 fiches conformes et 43 corrigées. Les 3 autres sont laissées telles
 
 ## 4. Écarts du moteur à traiter (non corrigés dans cette passe)
 
-Ces écarts touchent le code. Ils sont notés ici pour une prochaine passe, par ordre d’importance.
+Ces écarts touchent le code. Ils sont classés par ordre d’importance. Les points 1 à 3 sont corrigés sur la branche
+`claude/moteur-ecarts-audit` :
+
+- **point 1** : un circuit sans date propre, sous un tableau « avant le 1/6/2023 », donne R-RCD30 ou R-RCD30-MAX
+  « à vérifier » (variante `board2023`) ;
+- **point 2** : le matériel étanche en volume 0 ou 1 donne R-BATH-IP « à vérifier » (variante `sp01`) ;
+- **point 3** : une nouvelle installation datée d’avant le 1/6/2020 suit les règles actuelles.
+
+Les autres points restent ouverts.
 
 1. **Circuit ajouté après le 1/6/2023 sous un tableau « avant »** (`sinceDate`) : la réponse du tableau dispense tous ses circuits
    sans date propre. Or un circuit ajouté est une extension importante (p. 47). **Faux négatif** possible pour
