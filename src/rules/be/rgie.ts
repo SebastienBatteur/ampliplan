@@ -26,7 +26,7 @@ import { calcProject, roundTo } from '../../calc/electrical';
 import { derogationsFor, DEROGATIONS } from '../../regulations/be/derogations';
 import { BE_DEPENDENCIES } from '../../regulations/be/dependencies';
 import { isSelectiveRcd } from '../../model/rcd';
-import { placedZone } from '../../plan/bathVolumes';
+import { isWetFixture, placedZone } from '../../plan/bathVolumes';
 import {
   CIRCUITS_PER_RCD30_MAX,
   DATES,
@@ -136,6 +136,20 @@ function dispensedByBoardAnswer(chain: ElNode[]): boolean {
   return false;
 }
 
+/**
+ * Circuit visé au 5e alinéa de 4.2.4.3 b (à placer sous un 30 mA immédiatement en aval de l'origine) : prises non
+ * destinées à un appareil fixe, éclairage, local avec baignoire ou douche, lave-linge, sèche-linge, lave-vaisselle.
+ * Un 30 mA qui n'alimente aucun de ces circuits est un dispositif « supplémentaire » (8e alinéa) : la limite de 8
+ * circuits ne le vise pas, et il ne compte pas parmi les deux 30 mA d'une terre de plus de 30 Ω (audit, C4).
+ */
+function alinea5Circuit(circuit: ElNode): boolean {
+  const content = circuitContent(circuit);
+  if ([circuit, ...content].some((c) => c.props.wetRoom === 'yes')) return true;
+  if (content.some((c) => c.kind === 'light')) return true;
+  if (content.some((c) => c.kind === 'socket' && !(c.children.length === 1 && c.children[0].kind === 'appliance'))) return true;
+  return content.some((c) => c.kind === 'appliance' && RCD30_APPLIANCES.has(String(c.props.applianceType)));
+}
+
 /** Modifications du Livre 1 applicables à partir du 1/3/2025 (AR du 3/10/2024 : prises, salles de bain, piscines). */
 export const RGIE_2025 = DATES.value.rgie2025;
 
@@ -181,7 +195,7 @@ function overflowingRcd30(project: Project, infos: ReturnType<typeof collect> = 
   for (const { node: rcd, ancestors } of infos) {
     if (!isRcd(rcd) || !((n(rcd.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value)) continue;
     const counted = collect(rcd.children).filter((i) => isCircuit(i.node));
-    if (counted.length <= CIRCUITS_PER_RCD30_MAX.value) continue;
+    if (counted.length <= CIRCUITS_PER_RCD30_MAX.value || !counted.some((i) => alinea5Circuit(i.node))) continue;
     const circuitDates = counted.map((i) => {
       const full = byId.get(i.node.id);
       return since2023(project, full ? [...full.ancestors, full.node] : [...ancestors, rcd, i.node]);
@@ -439,7 +453,11 @@ function checkRgie(project: Project): Finding[] {
       // chacun (un appareil fixe ou un groupe commandé ensemble compte pour un socle), et un différentiel de 100 mA au plus
       // par circuit ou groupe de circuits pour les circuits raccordés à l'origine sans 30 mA.
       const all = collect(project.roots);
-      const hs = all.filter((i) => isRcd(i.node) && (n(i.node.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value);
+      // Seuls les 30 mA « visés au 5e alinéa » comptent (ceux qui protègent prises, éclairage, salle de bain ou lavage) :
+      // un 30 mA supplémentaire réservé à des appareils fixes n'en est pas un (8e alinéa).
+      const hs = all.filter(
+        (i) => isRcd(i.node) && (n(i.node.props.residualCurrent) ?? Infinity) <= RCD_HIGH_SENSITIVITY.value && collect(i.node.children).some((x) => isCircuit(x.node) && alinea5Circuit(x.node)),
+      );
       // Points par différentiel : socles, plus chaque appareil fixe ou ensemble commandé en commun (fixedPoints).
       const points = (rcd: ElNode) =>
         collect(rcd.children)
@@ -504,7 +522,12 @@ function checkRgie(project: Project): Finding[] {
     }
     else if (regime === 'pre1981') add('R-BONDING-SUPP', nc, undefined, params, { status: 'manualCheck', derogation: { reason: 'RGIE', reference: '8.2.1, 15.2' } });
     else add('R-BONDING-SUPP', nc, undefined, params);
-  } else if (supp === undefined && infos.some((i) => i.node.props.wetRoom === 'yes')) {
+  } else if (
+    supp === undefined &&
+    (infos.some((i) => i.node.props.wetRoom === 'yes') ||
+      // Salle de bain reconnue sur le plan : pièce indiquée, ou baignoire ou douche dessinée (audit, C7).
+      (project.plan?.pages ?? []).some((pg) => (pg.furniture ?? []).some(isWetFixture) || (pg.rooms ?? []).some((r) => r.wetRoom === 'yes' || (r.wetRoom === undefined && r.type === 'bathroom'))))
+  ) {
     // Local avec baignoire ou douche, liaison supplémentaire non renseignée : vérification sur place (relecture RGIE, E3).
     add('R-BONDING-SUPP', nc, undefined, undefined, { knowledge: 'measureNeeded' });
   }
@@ -529,7 +552,7 @@ function checkRgie(project: Project): Finding[] {
   // ou une douche dessinée, ou nom évocateur), sinon par le nom ou l'emplacement de l'élément (indice à confirmer).
   // Volume : d'après la baignoire ou la douche dessinée dans la pièce (src/plan/bathVolumes.ts) ; hors de tout volume,
   // rien ; sans meuble dessiné, volume inconnu. La hauteur (2,25 m) n'est pas dessinée : toujours à vérifier sur place.
-  for (const { node } of infos) {
+  for (const { node, ancestors } of infos) {
     if (!BATH_KINDS.has(node.kind) || node.props.wetRoom === 'no') continue;
     const placed = placedZone(project.plan?.pages ?? [], node.id);
     const room = placed?.room;
@@ -555,7 +578,14 @@ function checkRgie(project: Project): Finding[] {
     const ceiling = !!zone && node.kind === 'light' && String(node.props.lightType ?? 'standard') !== 'wall';
     const params = v ? { variant: (ceiling ? 'ceiling' : 'v') + v, ...(ceiling ? { h: placed!.ceiling / 1000 } : {}) } : outAssumed ? { variant: 'outAssumed' } : undefined;
     const guess = inferred || (!!placed?.hasFixtures && placed.assumed) || (ceiling && placed!.ceilingAssumed);
-    const extra: Extra = { knowledge: 'measureNeeded', ...(guess ? { inferred: true } : {}) };
+    // Volumes calculés selon les règles du 1/3/2025. Travaux commencés avant (ou date inconnue) : les anciens volumes
+    // peuvent s'appliquer (7.1.1.2 ; 6.5.8.1, 3.2), plus favorables → dérogation possible, à vérifier (audit, C5).
+    const oldVolumes = !!zone && !partContext(project, belgium, [...ancestors, node]).isNew && sinceDate(project, [...ancestors, node], RGIE_2025) !== 'yes';
+    const extra: Extra = {
+      knowledge: 'measureNeeded',
+      ...(guess ? { inferred: true } : {}),
+      ...(oldVolumes ? { derogation: { reason: 'RGIE', reference: '7.1.1.2 ; 6.5.8.1, 3.2' } } : {}),
+    };
     if (node.kind === 'socket') add('R-BATH-SOCKET', nc, node.id, params, extra);
     else if (node.props.splashProof !== true) add('R-BATH-IP', nc, node.id, params, extra);
     // Étanche, mais dans le volume 0 ou 1 : l'indice IP ne suffit pas. Volume 0 : seulement du matériel fixe en TBTS,
@@ -796,7 +826,16 @@ function checkRgie(project: Project): Finding[] {
     const appliances = content.filter((c) => c.kind === 'appliance' || c.kind === 'motor');
     for (const ap of appliances) {
       const type = ap.kind === 'motor' ? 'motor' : String(ap.props.applianceType);
-      const need = dedicatedNeed(ap);
+      let need = dedicatedNeed(ap);
+      // Borne de recharge : le circuit dédié par point de connexion (7.22.3) ne vaut que pour une borne réalisée ou
+      // remplacée à partir du 1/11/2022 (7.22.1), et n'a pas de dérogation « circuits existants » (8.2.x point 5).
+      // Avant : règle générale de 5.2.1.2 (appareil à poste fixe de 2 600 W ou plus). Date inconnue : à vérifier
+      // (audit des fiches du 9/12/2026, C8).
+      const ev722 = type === 'evCharger' ? sinceDate(project, [...(byId.get(ap.id)?.ancestors ?? [...ancestors, circuit]), ap], DATES.value.evCharger722) : undefined;
+      if (ev722 === 'no' || ev722 === 'unknown') {
+        const w = n(ap.props.power);
+        need = w === undefined ? 'ifPowerKnown' : w >= DEDICATED_POWER_W ? 'yes' : ev722 === 'unknown' ? 'ifPowerKnown' : 'no';
+      }
       if (need === 'no') continue;
       // L'appareil et la prise qui l'alimente comptent pour un seul point ; les appareils d'un chauffage électrique
       // fixe peuvent partager leur(s) circuit(s) dédié(s) (« un ou plusieurs circuits dédiés »).
@@ -809,7 +848,7 @@ function checkRgie(project: Project): Finding[] {
       // Puissance inconnue d'un appareil qui n'est pas dans la liste nommée : à vérifier, jamais bloquant.
       if (need === 'ifPowerKnown') add('R-DEDICATED-CIRCUIT', nc, ap.id, { appliance: type, others: others.length }, { status: 'manualCheck' });
       // 8.2.1 / 8.2.2 point 5 : circuits existants non dédiés laissés en service (parties antérieures au Livre 1).
-      else add('R-DEDICATED-CIRCUIT', nc, ap.id, { appliance: type, others: others.length }, derogationExtra('R-DEDICATED-CIRCUIT', regimeOf(project, [...ancestors, circuit]), true));
+      else add('R-DEDICATED-CIRCUIT', nc, ap.id, { appliance: type, others: others.length }, ev722 === 'yes' ? undefined : derogationExtra('R-DEDICATED-CIRCUIT', regimeOf(project, [...ancestors, circuit]), true));
     }
 
     // Différentiels (ADR-0007). Sensibilité inconnue d'un différentiel dessiné : valeur inconnue (pas une violation).

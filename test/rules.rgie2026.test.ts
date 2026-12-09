@@ -389,7 +389,7 @@ describe('Audit des 47 règles (2026) : dérogations réelles, terre > 30 Ω, c�
     });
     it('deux 30 mA, 16 socles au plus chacun, aucun circuit hors 100 mA : satisfait (aucun constat)', () => {
       const f = withEarth(50, ({ main, rcd30 }) => {
-        const second = createNode('protection', { device: 'rcd', ratedCurrent: 40, residualCurrent: 30, poles: '2P', rcdType: 'A' }, [createNode('board', {}, [])]);
+        const second = createNode('protection', { device: 'rcd', ratedCurrent: 40, residualCurrent: 30, poles: '2P', rcdType: 'A' }, [createNode('board', {}, [circuit('mcb', 20, 2.5)])]);
         main.children[0].children.push(second);
         void rcd30;
       });
@@ -466,5 +466,63 @@ describe('Catalogue : chaque règle corrigée garde une fiche et reste à faire 
       expect(translate(l, 'rule.R-RCD-HEAD-RATING', { value: 25 })).not.toBe('rule.R-RCD-HEAD-RATING');
       expect(translate(l, 'advice.R-RCD-HEAD-RATING')).not.toBe('advice.R-RCD-HEAD-RATING');
     }
+  });
+});
+
+describe('Audit des fiches du 9/12/2026 — écarts du moteur, suite', () => {
+  // C4 : 4.2.4.3 b, 8e alinéa — un 30 mA supplémentaire réservé à des appareils fixes n'est pas limité à 8 circuits.
+  it('30 mA qui n’alimente que des fours : dispositif supplémentaire, pas de limite de 8 circuits', () => {
+    const ovens = Array.from({ length: 9 }, (_, i) => circuit('mcb', 20, 2.5, [createNode('appliance', { applianceType: 'oven' })], `Four ${i + 1}`));
+    expect(has(project(...ovens).p, 'R-RCD30-MAX')).toBe(false);
+  });
+  it('30 mA avec 9 circuits dont un circuit de prises : limite de 8 appliquée', () => {
+    const ovens = Array.from({ length: 8 }, (_, i) => circuit('mcb', 20, 2.5, [createNode('appliance', { applianceType: 'oven' })], `Four ${i + 1}`));
+    expect(has(project(...ovens, circuit('mcb', 20, 2.5)).p, 'R-RCD30-MAX')).toBe(true);
+  });
+  it('terre > 30 Ω : un 30 mA réservé à des appareils fixes ne compte pas parmi les deux exigés', () => {
+    const x = project(circuit('mcb', 20, 2.5));
+    x.p.measurements.earthResistanceOhm = 50;
+    const second = createNode('protection', { device: 'rcd', ratedCurrent: 40, residualCurrent: 30, poles: '2P', rcdType: 'A' }, [
+      createNode('board', {}, [circuit('mcb', 20, 2.5, [createNode('appliance', { applianceType: 'oven' })], 'Four')]),
+    ]);
+    x.main.children[0].children.push(second);
+    expect(findings(x.p, 'R-EARTH-30')[0]).toMatchObject({ params: { rcd30: 1 } });
+  });
+
+  // C6 : 5.3.5.5 h — résistance des conducteurs à 1,5 × R20 pour le court-circuit minimal.
+  it('court-circuit : 2,5 mm², C20, 45 m dépasse Lmax (42,6 m à 1,5 × R20)', () => {
+    const c = circuit('mcb', 20, 2.5);
+    c.children[0].props.length = 45;
+    expect(findings(project(c).p, 'R-ICC-LMAX')[0]).toMatchObject({ status: 'warning', params: { lmax: 42.6 } });
+  });
+
+  // C7 : liaison supplémentaire demandée aussi pour une salle de bain reconnue sur le plan.
+  it('baignoire dessinée sur le plan, liaison supplémentaire non renseignée : vérification sur place', () => {
+    const { p } = project(circuit('mcb', 20, 2.5));
+    p.plan.pages[0].furniture = [{ id: 'b1', kind: 'bathtub', center: { x: 1000, y: 1000 }, w: 1700, h: 750, angle: 0 }];
+    expect(findings(p, 'R-BONDING-SUPP')[0]).toMatchObject({ status: 'manualCheck', knowledge: 'measureNeeded' });
+  });
+  it('sans salle de bain, liaison supplémentaire non renseignée : rien', () => {
+    expect(has(project(circuit('mcb', 20, 2.5)).p, 'R-BONDING-SUPP')).toBe(false);
+  });
+
+  // C8 : borne de recharge — circuit dédié de 7.22.3 seulement à partir du 1/11/2022 (7.22.1).
+  const evShared = (date: string | undefined, power?: number) => {
+    const ev = createNode('appliance', { applianceType: 'evCharger', ...(power ? { power } : {}) });
+    const { p } = project(circuit('mcb', 20, 2.5, [ev, createNode('socket', {})], 'Garage'));
+    p.meta.installationKind = 'existing';
+    if (date) p.meta.installationDate = date;
+    return findings(p, 'R-DEDICATED-CIRCUIT').filter((f) => f.nodeId === ev.id);
+  };
+  it('borne de 2023 sur un circuit partagé : circuit dédié exigé, sans dérogation « circuits existants »', () => {
+    const f = evShared('2023-05-01');
+    expect(f).toHaveLength(1);
+    expect(f[0].derogation).toBeUndefined();
+  });
+  it('borne de 2020 de 2 300 W sur un circuit partagé : pas de circuit dédié exigé (règle générale, sous 2 600 W)', () => {
+    expect(evShared('2020-05-01', 2300)).toEqual([]);
+  });
+  it('borne de 2020 de puissance inconnue : à vérifier', () => {
+    expect(evShared('2020-05-01')[0]).toMatchObject({ status: 'manualCheck' });
   });
 });

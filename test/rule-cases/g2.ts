@@ -1132,8 +1132,9 @@ export const CASES: RuleCase[] = [
     kind: 'missingData',
     title: 'plus de 8 circuits sous un 30 mA (R-RCD30-MAX seul), sans date → question',
     build: () => {
-      const ovens = Array.from({ length: 9 }, (_, i) => circuit('mcb', 20, 2.5, [node('appliance', { applianceType: 'oven' })], `Four ${i + 1}`));
-      return existing(project(...ovens)).p;
+      // Lave-vaisselle : circuits visés au 5e alinéa de 4.2.4.3 b (des fours seuls relèveraient du 8e alinéa, sans limite).
+      const washers = Array.from({ length: 9 }, (_, i) => circuit('mcb', 20, 2.5, [node('appliance', { applianceType: 'dishwasher' })], `Lave-vaisselle ${i + 1}`));
+      return existing(project(...washers)).p;
     },
     expect: { status: 'insufficientData', blocking: false, params: { count: 1 } },
   },

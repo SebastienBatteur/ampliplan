@@ -152,52 +152,55 @@ Bilan : 14 fiches conformes et 43 corrigées. Les 3 autres sont laissées telles
 - R-OLD-RGIE, R-INSTALL-DATE, R-KIND-UNKNOWN : le contrôle à la vente ne vise que les installations d’avant 1981. Une installation commencée avant 2020 et jamais contrôlée n’est pas « existante » (8.1.1).
 - R-RULESET-UNKNOWN, R-COUNTRY-OPTION, R-UNCONFIRMED, R-CONTRADICTION : libellés et comportement alignés sur l’application.
 
-## 4. Écarts du moteur à traiter (non corrigés dans cette passe)
+## 4. Écarts du moteur
 
-Ces écarts touchent le code. Ils sont classés par ordre d’importance. Les points 1 à 3 sont corrigés sur la branche
-`claude/moteur-ecarts-audit` :
+Ces écarts touchent le code. Ils sont classés par ordre d’importance, avec leur suite.
 
-- **point 1** : un circuit sans date propre, sous un tableau « avant le 1/6/2023 », donne R-RCD30 ou R-RCD30-MAX
-  « à vérifier » (variante `board2023`) ;
-- **point 2** : le matériel étanche en volume 0 ou 1 donne R-BATH-IP « à vérifier » (variante `sp01`) ;
-- **point 3** : une nouvelle installation datée d’avant le 1/6/2020 suit les règles actuelles.
-
-Les autres points restent ouverts.
-
-1. **Circuit ajouté après le 1/6/2023 sous un tableau « avant »** (`sinceDate`) : la réponse du tableau dispense tous ses circuits
-   sans date propre. Or un circuit ajouté est une extension importante (p. 47). **Faux négatif** possible pour
-   R-RCD30, R-RCD30-MAX et R-EARTH-30.
-2. **R-BATH-IP** : un matériel coché « étanche » en volume 0 ou 1 ne donne plus d’alerte. Or un interrupteur en
-   basse tension est interdit en volume 1, et une boîte de dérivation en volume 0 (7.1.5.2 a et c). **Faux négatif.**
-   Hors volumes, l’exigence IPX1 n’est pas contrôlée.
-3. **Installation « nouvelle » datée d’avant le 1/6/2020** (`partContext`) : elle est contrôlée comme existante, avec
-   les dérogations « à vérifier ». Or 8.1.1 et 8.2.2 les lui refusent si elle n’a jamais été contrôlée. **Faux négatifs** possibles.
-4. **R-RCD30-MAX** : les 30 mA « supplémentaires placés à l’origine » sont comptés, alors que le 8e alinéa de 4.2.4.3 b les exclut.
-   **Faux positif** possible.
-5. **R-BATH-SOCKET / R-BATH-IP, salle de bain d’avant le 1/3/2025** : seuls les volumes de 2025 sont calculés. Le message
-   peut être trop sévère (sans effet bloquant).
-6. **R-ICC-LMAX** : la résistance est comptée à 1,25 × R20, alors que 5.3.5.5 h dit 1,5 × R20. Le courant minimal est donc
-   surestimé d’environ 20 %. En sens inverse, le seuil magnétique est plus strict que le Ia en 5 s du RGIE.
-7. **R-BONDING-SUPP** : la vérification ne part que si `wetRoom === 'yes'`, pas pour une pièce ou une baignoire dessinée.
-8. **R-DEDICATED-CIRCUIT, borne** : elle est exigée sur circuit dédié quelle que soit sa date (7.22 vaut à partir du 1/11/2022).
-   Une borne soumise à 7.22 peut recevoir à tort la dérogation 8.2.x point 5.
-9. **R-SOCKET-IPXXD** : tout appareil dessiné sous une prise la rend « réservée ». C’est une lecture large, et la question est ouverte au registre.
-10. **R-EARTH-30** :
+1. **Circuit ajouté après le 1/6/2023 sous un tableau « avant »** (`sinceDate`) : la réponse du tableau dispensait tous
+   ses circuits sans date propre, alors qu’un circuit ajouté est une extension importante (p. 47). **Corrigé** (PR #111) :
+   R-RCD30 et R-RCD30-MAX « à vérifier » (variante `board2023`).
+2. **R-BATH-IP** : un matériel coché « étanche » en volume 0 ou 1 ne donnait plus d’alerte, alors qu’un interrupteur en
+   basse tension est interdit en volume 1, et une boîte de dérivation en volume 0 (7.1.5.2 a et c). **Corrigé** (PR #111) :
+   « à vérifier » (variante `sp01`). Hors volumes, l’exigence IPX1 n’est toujours pas contrôlée.
+3. **Installation « nouvelle » datée d’avant le 1/6/2020** (`partContext`) : elle était contrôlée comme existante.
+   **Corrigé** (PR #111) : elle suit les règles actuelles.
+4. **R-RCD30-MAX** : les 30 mA « supplémentaires placés à l’origine » étaient comptés, alors que le 8e alinéa de
+   4.2.4.3 b les exclut. **Corrigé** : un 30 mA qui n’alimente aucun circuit visé au 5e alinéa (prises non réservées,
+   éclairage, salle de bain, lave-linge, sèche-linge, lave-vaisselle) n’est pas limité à 8 circuits (`alinea5Circuit`).
+5. **R-BATH-SOCKET / R-BATH-IP, salle de bain d’avant le 1/3/2025** : seuls les volumes de 2025 sont calculés.
+   **Corrigé** : sur une partie existante commencée avant le 1/3/2025 (ou de date inconnue), le constat « à vérifier »
+   mentionne que les anciens volumes peuvent s’appliquer (7.1.1.2 ; 6.5.8.1, 3.2). Les anciens volumes ne sont pas
+   calculés.
+6. **R-ICC-LMAX** : la résistance était comptée à 1,25 × R20, alors que 5.3.5.5 h (p. 173) dit 1,5 × R20.
+   **Corrigé** : facteur `SHORT_CIRCUIT_RESISTANCE_FACTOR` (1,5 / 1,25). Les longueurs maximales baissent d’environ
+   17 % (2,5 mm², C20 : 42,6 m au lieu de 51,1 m). Reste : le seuil magnétique est plus strict que le Ia en 5 s du RGIE
+   (choix prudent, inchangé).
+7. **R-BONDING-SUPP** : la vérification ne partait que si `wetRoom === 'yes'`. **Corrigé** : aussi pour une baignoire
+   ou une douche dessinée sur le plan, ou une pièce indiquée « salle de bain ».
+8. **R-DEDICATED-CIRCUIT, borne** : le circuit dédié était exigé quelle que soit la date, et la dérogation 8.2.x point 5
+   pouvait s’appliquer à une borne soumise à 7.22. **Corrigé** : à partir du 1/11/2022 (7.22.1), circuit dédié exigé
+   sans dérogation ; avant, règle générale de 5.2.1.2 (2 600 W) ; date inconnue, « à vérifier ».
+9. **R-SOCKET-IPXXD** : tout appareil dessiné sous une prise la rend « réservée ». Lecture large ; **question ouverte au
+   registre, laissée au spécialiste**.
+10. **R-EARTH-30** : **corrigé en partie** : un 30 mA réservé à des appareils fixes ne compte plus parmi les deux exigés.
+    Restent à soumettre à un spécialiste :
     - les 30 mA sont comptés n’importe où, pas seulement « immédiatement en aval » ;
     - le différentiel d’origine de 100 mA au plus est accepté comme complément.
-
-    Lecture à soumettre à un spécialiste.
-11. **R-PV-MANUAL** : le domaine des 10 kVA est testé par onduleur, pas par installation.
+11. **R-PV-MANUAL** : le domaine des 10 kVA est testé par onduleur, pas par installation. **Gardé** : c’est un choix
+    prudent déjà tranché (question 17, `test/assuranceFinale.test.ts`). Le constat n’est qu’un rappel ; le garder pour
+    deux onduleurs de 6 kVA ne cache aucun problème.
 12. **Interface** :
-    - le champ « Pays et réglementation » ne permet pas de corriger un référentiel inconnu (R-RULESET-UNKNOWN) ;
-    - R-COUNTRY-OPTION ne peut jamais se déclencher ;
-    - le libellé « Tableau fait ou refait » devrait dire « Travaux commencés » ;
-    - le message `rule.R-EV-MANUAL` cite le « sectionnement », alors que la coupure d’urgence ne s’applique pas aux logements (7.22.5.2).
-13. **Pages du registre** :
-    - `CIRCUITS_PER_RCD30_MAX` est en p. 101, pas en p. 100 ;
-    - 5.3.5.5 e commence en p. 170 ;
-    - 5.2.1.2 couvre les p. 129-130 ;
-    - ajouter 8.2.1 point 5 aux références de `BE-DEDICATED-CIRCUITS`.
+    - le champ « Pays et réglementation » affiche maintenant un référentiel inconnu (R-RULESET-UNKNOWN), qu’un choix
+      dans la liste corrige ;
+    - R-COUNTRY-OPTION ne peut se déclencher que si un référentiel restreint ses listes : sans objet tant qu’il n’y a
+      que la Belgique, **gardé** ;
+    - le libellé « Tableau fait ou refait » devient « Travaux de ce tableau commencés », et les deux fiches qui le citent
+      sont mises à jour ;
+    - le message `rule.R-EV-MANUAL` ne parle plus de « sectionnement » (la coupure d’urgence ne vise pas les logements,
+      7.22.5.2), mais du circuit dédié par point de connexion.
+13. **Pages du registre** : relues dans le texte (le numéro termine chaque page). `CIRCUITS_PER_RCD30_MAX` est bien en
+    p. 101, la citation de 5.3.5.5 e en p. 171 (son titre est en p. 170), celles de 5.2.1.2 en p. 129. **Corrigé** :
+    8.2.1 point 5 (p. 274) ajouté aux références de `BE-DEDICATED-CIRCUITS`.
 
 ## 5. Non trouvé dans le texte
 

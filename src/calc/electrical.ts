@@ -39,7 +39,8 @@
  *    calibre que la méthode détaillée ne confirme pas reste signalé (information), jamais passé sous silence.
  *
  * Court-circuit minimal en bout de circuit (tension réduite à 80 % par l'amont non modélisé)
- *    Icc min = 0,8 · U / (b · (R amont + R circuit)), R = Σ ρ·L/S par conducteur ; il doit dépasser le
+ *    Icc min = 0,8 · U / (b · (R amont + R circuit)), R = Σ ρ·L/S par conducteur, à 1,5 × R20 (RGIE 5.3.5.5 h,
+ *    facteur SHORT_CIRCUIT_RESISTANCE_FACTOR sur les résistivités de service) ; il doit dépasser le
  *    seuil magnétique du disjoncteur (courbe B : 5 In, C : 10 In, D : 20 In). Les câbles amont connus
  *    (alimentation de sous-tableau) sont inclus ; l'impédance du réseau et du transformateur ne l'est pas.
  *    Longueur maximale (dans la section/matière la plus défavorable du circuit) :
@@ -51,6 +52,13 @@
  */
 import type { ElNode, Project } from '../model/types';
 import { ancestors, isCircuit, isSeries, walk } from '../model/tree';
+
+/**
+ * Court-circuit : résistance des conducteurs « pour la température moyenne pendant la durée du court-circuit, soit 1,5
+ * fois la résistance à 20 °C » (RGIE 5.3.5.5 h, p. 173), et non 1,25 × R20 comme pour la chute de tension. Facteur
+ * appliqué aux résistivités ci-dessous (audit des fiches du 9/12/2026, C6).
+ */
+export const SHORT_CIRCUIT_RESISTANCE_FACTOR = 1.5 / 1.25;
 
 /** Résistivités conventionnelles à la température de service (1,25 × ρ20), Ω·mm²/m. */
 export const RHO_CU = 0.0225;
@@ -355,9 +363,10 @@ export function calcCircuit(circuit: ElNode, project: Project): CircuitCalc {
   const device = String(circuit.props.device ?? 'mcb');
   if (I && MAGNETIC[curve] && (device === 'mcb' || device === 'rcbo')) {
     assumptions.add('noUpstreamImpedance');
-    const rUp = up.missing ? 0 : up.r;
+    const k = SHORT_CIRCUIT_RESISTANCE_FACTOR;
+    const rUp = (up.missing ? 0 : up.r) * k;
     res.magnetic = MAGNETIC[curve] * I;
-    const rTot = rUp + worst.rl;
+    const rTot = rUp + worst.rl * k;
     // Courant de court-circuit minimal = défaut le plus faible du circuit : phase-neutre (230 V, boucle de deux
     // conducteurs) en monophasé et en 3N × 400 V ; phase-phase (230 V entre phases, deux conducteurs) en 3 × 230 V sans
     // neutre. Dans tous ces cas U = 230 V et la boucle compte deux conducteurs (b = 2). Le défaut triphasé symétrique
@@ -365,7 +374,7 @@ export function calcCircuit(circuit: ElNode, project: Project): CircuitCalc {
     const uFault = 230;
     const bFault = 2;
     res.iccMin = rTot > 0 ? (0.8 * uFault) / (bFault * rTot) : undefined;
-    res.lmax = Math.max(0, (0.8 * uFault) / (bFault * res.magnetic) - rUp) / worstRhoS;
+    res.lmax = Math.max(0, (0.8 * uFault) / (bFault * res.magnetic) - rUp) / (worstRhoS * k);
   }
   return finish();
 }

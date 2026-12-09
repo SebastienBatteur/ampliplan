@@ -1181,41 +1181,42 @@ export const CASES: RuleCase[] = [
   },
 
   // --- R-ICC-LMAX : longueur maximale protégée (4.4.2.2 c « règles de l'art ») ; défaut phase-neutre à 230 V ---
-  // 2,5 mm² Cu, C20 : seuil magnétique 200 A, Lmax = 0,8 × 230 × 2,5 / (2 × 0,0225 × 200) = 51,1 m.
+  // 2,5 mm² Cu, C20 : seuil magnétique 200 A ; résistance à 1,5 × R20 (5.3.5.5 h), ρ = 0,027 :
+  // Lmax = 0,8 × 230 × 2,5 / (2 × 0,027 × 200) = 42,6 m.
   {
     rule: 'R-ICC-LMAX',
     kind: 'boundary',
-    title: '2,5 mm², courbe C 20 A, 51 m (Lmax 51,1 m) : Icc min au-dessus du seuil',
-    build: () => prj(long(circuit('mcb', 20, 2.5), 51)),
+    title: '2,5 mm², courbe C 20 A, 42 m (Lmax 42,6 m) : Icc min au-dessus du seuil',
+    build: () => prj(long(circuit('mcb', 20, 2.5), 42)),
     expect: 'silent',
   },
   {
     rule: 'R-ICC-LMAX',
     kind: 'boundary',
-    title: '2,5 mm², courbe C 20 A, 52 m : Icc min sous le seuil magnétique → avertissement, non bloquant',
-    build: () => prj(long(circuit('mcb', 20, 2.5), 52)),
-    expect: { status: 'warning', blocking: false, params: { magnetic: 200, length: 52, lmax: 51.1 } },
+    title: '2,5 mm², courbe C 20 A, 43 m : Icc min sous le seuil magnétique → avertissement, non bloquant',
+    build: () => prj(long(circuit('mcb', 20, 2.5), 43)),
+    expect: { status: 'warning', blocking: false, params: { magnetic: 200, length: 43, lmax: 42.6 } },
   },
   {
     rule: 'R-ICC-LMAX',
     kind: 'compliant',
-    title: 'courbe B (seuil 5 In) : 60 m acceptés (Lmax 102 m)',
+    title: 'courbe B (seuil 5 In) : 60 m acceptés (Lmax 85,2 m)',
     build: () => prj(long(circuit('mcb', 20, 2.5, undefined, 'Circuit', { curve: 'B' }), 60)),
     expect: 'silent',
   },
   {
     rule: 'R-ICC-LMAX',
     kind: 'nonCompliant',
-    title: 'courbe D (seuil 20 In) : 30 m dépassent Lmax (25,6 m)',
+    title: 'courbe D (seuil 20 In) : 30 m dépassent Lmax (21,3 m)',
     build: () => prj(long(circuit('mcb', 20, 2.5, undefined, 'Circuit', { curve: 'D' }), 30)),
     expect: { status: 'warning', blocking: false, params: { magnetic: 400 } },
   },
   {
     rule: 'R-ICC-LMAX',
     kind: 'boundary',
-    title: 'triphasé avec neutre 3N × 400 V, 6 mm², C32, 75 m : défaut phase-neutre à 230 V, Lmax 76,7 m',
+    title: 'triphasé avec neutre 3N × 400 V, 6 mm², C32, 63 m : défaut phase-neutre à 230 V, Lmax 63,9 m',
     build: () => {
-      const p = prj(long(circuit('mcb', 32, 6, [node('socket', { threePhase: true })], 'Triphasé', { poles: '3P+N' }), 75));
+      const p = prj(long(circuit('mcb', 32, 6, [node('socket', { threePhase: true })], 'Triphasé', { poles: '3P+N' }), 63));
       p.meta.supply = '3N x 400V ~ 50Hz';
       return p;
     },
@@ -1224,26 +1225,26 @@ export const CASES: RuleCase[] = [
   {
     rule: 'R-ICC-LMAX',
     kind: 'boundary',
-    title: 'triphasé avec neutre 3N × 400 V, 6 mm², C32, 80 m : au-delà de Lmax (76,7 m) → avertissement',
+    title: 'triphasé avec neutre 3N × 400 V, 6 mm², C32, 64 m : au-delà de Lmax (63,9 m) → avertissement',
     build: () => {
-      const p = prj(long(circuit('mcb', 32, 6, [node('socket', { threePhase: true })], 'Triphasé', { poles: '3P+N' }), 80));
+      const p = prj(long(circuit('mcb', 32, 6, [node('socket', { threePhase: true })], 'Triphasé', { poles: '3P+N' }), 64));
       p.meta.supply = '3N x 400V ~ 50Hz';
       return p;
     },
-    expect: { status: 'warning', blocking: false, params: { magnetic: 320, lmax: 76.7 } },
+    expect: { status: 'warning', blocking: false, params: { magnetic: 320, lmax: 63.9 } },
   },
   {
     rule: 'R-ICC-LMAX',
     kind: 'nonCompliant',
-    title: 'câble amont connu : 45 m (seul : Icc 227 A) derrière une alimentation 10 mm² de 40 m → Icc 186 A < 200 A',
-    build: () => behindFeeder(40, long(circuit('mcb', 20, 2.5), 45)),
+    title: 'câble amont connu : 35 m (seul : Icc 243 A) derrière une alimentation 10 mm² de 40 m → Icc 189 A < 200 A',
+    build: () => behindFeeder(40, long(circuit('mcb', 20, 2.5), 35)),
     expect: { status: 'warning', blocking: false },
   },
   {
     rule: 'R-ICC-LMAX',
     kind: 'compliant',
-    title: 'le même circuit de 45 m sans câble amont : Icc 227 A ≥ 200 A',
-    build: () => prj(long(circuit('mcb', 20, 2.5), 45)),
+    title: 'le même circuit de 35 m sans câble amont : Icc 243 A ≥ 200 A',
+    build: () => prj(long(circuit('mcb', 20, 2.5), 35)),
     expect: 'silent',
   },
   {

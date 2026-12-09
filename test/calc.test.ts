@@ -26,18 +26,19 @@ describe('chute de tension et court-circuit (méthode conventionnelle)', () => {
     expect(r.dropPct).toBeCloseTo((100 * 10.8) / 230, 6); // 4,6957 %, non arrondi
     expect(r.dropLimit).toBe(5);
     expect(r.method).toBe('conservative');
-    // Icc min = 0,8·230 / (2·0,0225·30/2,5) = 184 / 0,54 = 340,74 A > 10·20 = 200 A
-    expect(r.iccMin).toBeCloseTo(184 / 0.54, 6);
+    // Court-circuit à 1,5 × R20 (RGIE 5.3.5.5 h) : ρ = 1,5 × 0,018 = 0,027 Ω·mm²/m.
+    // Icc min = 0,8·230 / (2·0,027·30/2,5) = 184 / 0,648 = 283,95 A > 10·20 = 200 A
+    expect(r.iccMin).toBeCloseTo(184 / 0.648, 6);
     expect(r.magnetic).toBe(200);
-    // Lmax = 0,8·230·2,5 / (2·0,0225·200) = 460 / 9 = 51,11 m
-    expect(r.lmax).toBeCloseTo(460 / 9, 6);
+    // Lmax = 0,8·230·2,5 / (2·0,027·200) = 460 / 10,8 = 42,59 m
+    expect(r.lmax).toBeCloseTo(460 / 10.8, 6);
     expect(r.assumptions).not.toContain('copperAssumed');
     expect(r.assumptions).toContain('ratingCurrent');
   });
-  it('courbe B : Lmax = 0,8·230·2,5 / (2·0,0225·5·20) = 102,2 m', () => {
+  it('courbe B : Lmax = 0,8·230·2,5 / (2·0,027·5·20) = 85,19 m', () => {
     const r = calcCircuit(circuit(30, 2.5, 20, 'B', { material: undefined }), project);
     expect(r.magnetic).toBe(100);
-    expect(r.lmax).toBeCloseTo(920 / 9, 6);
+    expect(r.lmax).toBeCloseTo(920 / 10.8, 6);
     expect(r.assumptions).toContain('copperAssumed');
   });
   it('aluminium 16 mm², 63 A, 40 m : ΔU = 2·0,036·40·63/16 = 11,34 V = 4,930 %', () => {
@@ -45,8 +46,8 @@ describe('chute de tension et court-circuit (méthode conventionnelle)', () => {
     expect(cableRho(createNode('cable')).rho).toBe(RHO_CU);
     const r = calcCircuit(circuit(40, 16, 63, 'C', { material: 'Al' }), project);
     expect(r.dropPct).toBeCloseTo((100 * 11.34) / 230, 6);
-    // Lmax = 0,8·230·16 / (2·0,036·630) = 2944 / 45,36 = 64,90 m
-    expect(r.lmax).toBeCloseTo(2944 / 45.36, 6);
+    // Lmax = 0,8·230·16 / (2·0,0432·630) = 2944 / 54,432 = 54,09 m (ρ Al à 1,5 × R20 = 0,0432)
+    expect(r.lmax).toBeCloseTo(2944 / 54.432, 6);
   });
   it('triphasé 3N × 400 V, 6 mm², 32 A, 50 m : ΔU = √3·0,0225·50·32/6 = 10,39 V = 2,598 %', () => {
     const p3 = emptyProject();
@@ -55,11 +56,11 @@ describe('chute de tension et court-circuit (méthode conventionnelle)', () => {
     expect(r.threePhase).toBe(true);
     expect(r.voltage).toBe(400);
     expect(r.dropPct).toBeCloseTo((100 * Math.sqrt(3) * 6) / 400, 6);
-    // Icc min : défaut phase-neutre (le plus faible), 0,8·230 / (2·0,0225·50/6) = 490,7 A
+    // Icc min : défaut phase-neutre (le plus faible), 0,8·230 / (2·0,027·50/6) = 408,9 A
     // (et non le défaut triphasé 0,8·400/(√3·R), qui surestimait Lmax d'un facteur 2) ;
-    // Lmax = 0,8·230·6 / (2·0,0225·320) = 76,67 m
-    expect(r.iccMin).toBeCloseTo(184 / (2 * 0.1875), 6);
-    expect(r.lmax).toBeCloseTo(1104 / (2 * 0.0225 * 320), 6);
+    // Lmax = 0,8·230·6 / (2·0,027·320) = 63,89 m
+    expect(r.iccMin).toBeCloseTo(184 / (2 * 0.225), 6);
+    expect(r.lmax).toBeCloseTo(1104 / (2 * 0.027 * 320), 6);
   });
 
   it('triphasé 3 × 230 V sans neutre : défaut phase-phase à 230 V, boucle de deux conducteurs', () => {
@@ -67,8 +68,8 @@ describe('chute de tension et court-circuit (méthode conventionnelle)', () => {
     p3.meta.supply = '3 x 230V ~ 50Hz';
     const r = calcCircuit(circuit(50, 6, 32, 'C', {}, '3P'), p3);
     expect(r.threePhase).toBe(true);
-    expect(r.iccMin).toBeCloseTo(184 / (2 * 0.1875), 6);
-    expect(r.lmax).toBeCloseTo(1104 / (2 * 0.0225 * 320), 6);
+    expect(r.iccMin).toBeCloseTo(184 / (2 * 0.225), 6);
+    expect(r.lmax).toBeCloseTo(1104 / (2 * 0.027 * 320), 6);
   });
   it('trop long : Icc min sous le seuil magnétique', () => {
     const r = calcCircuit(circuit(80, 2.5, 20), project);
@@ -117,10 +118,10 @@ describe('chute cumulée depuis l’origine', () => {
     expect(r.upstreamDropPct).toBeCloseTo((100 * 4.5) / 230, 6);
     expect(r.totalDropPct).toBeCloseTo((100 * 15.3) / 230, 6); // 4,5 + 10,8 V = 6,652 %
     expect(r.checkDropPct).toBe(r.totalDropPct);
-    // Icc avec l'amont : R = 0,0225·25/10 + 0,0225·30/2,5 = 0,05625 + 0,27 ; Icc = 184 / (2·0,32625) = 281,99 A
-    expect(r.iccMin).toBeCloseTo(184 / (2 * 0.32625), 6);
-    // Lmax = (184/(2·200) − 0,05625) · 2,5/0,0225 = 44,86 m
-    expect(r.lmax).toBeCloseTo((0.46 - 0.05625) * (2.5 / 0.0225), 6);
+    // Icc avec l'amont, à 1,5 × R20 : R = 0,027·25/10 + 0,027·30/2,5 = 0,0675 + 0,324 ; Icc = 184 / (2·0,3915) = 235,0 A
+    expect(r.iccMin).toBeCloseTo(184 / (2 * 0.3915), 6);
+    // Lmax = (184/(2·200) − 0,0675) · 2,5/0,027 = 36,34 m
+    expect(r.lmax).toBeCloseTo((0.46 - 0.0675) * (2.5 / 0.027), 6);
     const f = checkProject(p).find((x) => x.ruleId === 'R-VDROP' && x.nodeId === c.id);
     expect(f?.params?.value).toBe(6.65);
   });

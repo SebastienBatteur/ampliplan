@@ -115,4 +115,15 @@ describe('constats d’après les volumes du plan', () => {
     const ids = checkProject(placedProject([tub], [{ n: near, at: { x: 800, y: 1300 } }])).map((x) => x.ruleId);
     expect(ids).not.toContain('R-BATH-IP');
   });
+
+  it('partie existante d’avant le 1/3/2025 : les anciens volumes peuvent s’appliquer (7.1.1.2), mentionné ; neuf : non', () => {
+    const wall = () => node('light', { lightType: 'wall' });
+    const old = placedProject([shower({ x: 0, y: -450 })], [{ n: wall(), at: { x: 3550, y: 2000 } }]);
+    old.meta.installationKind = 'existing';
+    old.meta.installationDate = '2020-01-01';
+    const f = checkProject(old).find((x) => x.ruleId === 'R-BATH-IP');
+    expect(f).toMatchObject({ status: 'manualCheck', derogation: { reference: '7.1.1.2 ; 6.5.8.1, 3.2' } });
+    const fresh = checkProject(placedProject([shower({ x: 0, y: -450 })], [{ n: wall(), at: { x: 3550, y: 2000 } }])).find((x) => x.ruleId === 'R-BATH-IP');
+    expect(fresh?.derogation).toBeUndefined();
+  });
 });

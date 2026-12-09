@@ -21,7 +21,7 @@
       "title": "Travaux commencés avant le 1/6/2023 : l’indiquer",
       "who": "Vous, dans Ampliplan",
       "steps": [
-        "Si les travaux de ce tableau ont commencé avant le 1/6/2023 et qu’aucun circuit n’a été ajouté depuis, plus de 8 circuits peuvent rester en service : dans les propriétés du tableau, indiquez « Tableau fait ou refait : Avant le 1/6/2023 ». Un circuit ajouté après cette date doit suivre la limite."
+        "Si les travaux de ce tableau ont commencé avant le 1/6/2023 et qu’aucun circuit n’a été ajouté depuis, plus de 8 circuits peuvent rester en service : dans les propriétés du tableau, indiquez « Travaux de ce tableau commencés : Avant le 1/6/2023 ». Un circuit ajouté après cette date doit suivre la limite."
       ]
     }
   ],

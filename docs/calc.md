@@ -102,7 +102,13 @@ tant que les charges ne dépassent pas les puissances saisies).
 
 ## 5. Court-circuit minimal et longueur maximale protégée
 
-    Icc min = 0,8 · 230 / (2 · (R amont + R circuit))        R = Σ ρ·L/S (par conducteur)
+    Icc min = 0,8 · 230 / (2 · (R amont + R circuit))        R = Σ ρcc·L/S (par conducteur)
+
+La résistance des conducteurs est prise « pour la température moyenne pendant la durée du court-circuit, soit 1,5 fois
+la résistance à 20 °C » (RGIE 5.3.5.5 h) : ρcc = 1,5 × 0,018 = 0,027 Ω·mm²/m pour le cuivre, 1,5 × 0,0288 = 0,0432 pour
+l'aluminium (facteur `SHORT_CIRCUIT_RESISTANCE_FACTOR` = 1,5 / 1,25 appliqué aux résistivités de service). Jusqu'au
+9/12/2026, le calcul reprenait la résistivité de la chute de tension (1,25 × R20), ce qui surestimait Icc min et Lmax
+de 20 %.
 
 Le défaut retenu est le plus faible du circuit : phase-neutre (230 V, boucle de deux conducteurs) en monophasé et en
 3N × 400 V, phase-phase (230 V entre phases) en 3 × 230 V sans neutre ; dans tous ces cas U = 230 V et b = 2. Jusqu'au
@@ -112,13 +118,13 @@ Lmax d'un facteur 2 (2/√3 sans neutre). Le neutre est supposé de même sectio
 Le disjoncteur (mcb, rcbo, courbe B/C/D) doit déclencher magnétiquement : Icc min ≥ Ia = k · In
 (k = 5, 10, 20). Sinon `R-ICC-LMAX` (comparaison sur la valeur brute).
 
-    Lmax = (S/ρ) · (0,8 · 230 / (2 · Ia) − R amont)
+    Lmax = (S/ρcc) · (0,8 · 230 / (2 · Ia) − R amont)
 
-avec le ρ/S le plus défavorable du circuit ; sans amont : Lmax = 0,8·230·S / (2·ρ·Ia).
+avec le ρcc/S le plus défavorable du circuit ; sans amont : Lmax = 0,8·230·S / (2·ρcc·Ia).
 
-Exemples (2,5 mm² Cu, 20 A, monophasé) : courbe C (Ia = 200 A) Lmax = 0,8 × 230 × 2,5 / (2 × 0,0225 ×
-200) = 51,1 m ; courbe B (Ia = 100 A) 102,2 m. Avec 10 mm² 25 m en amont (R = 0,05625 Ω) : courbe C
-Lmax = (0,46 − 0,05625) × 2,5 / 0,0225 = 44,9 m.
+Exemples (2,5 mm² Cu, 20 A, monophasé) : courbe C (Ia = 200 A) Lmax = 0,8 × 230 × 2,5 / (2 × 0,027 ×
+200) = 42,6 m ; courbe B (Ia = 100 A) 85,2 m. Avec 10 mm² 25 m en amont (R = 0,0675 Ω) : courbe C
+Lmax = (0,46 − 0,0675) × 2,5 / 0,027 = 36,3 m.
 
 Les câbles amont connus (alimentation de sous-tableau) sont inclus dans R ; l'impédance du réseau, du
 transformateur et du raccordement ne l'est pas (hypothèse `noUpstreamImpedance`, couverte

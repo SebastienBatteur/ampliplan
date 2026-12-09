@@ -60,7 +60,13 @@ export function ProjectPanel() {
 
       <label className="field">
         <span>{t('project.ruleset')}</span>
-        <select value={getRulePack(meta.ruleset).id} onChange={(e) => setMeta({ ruleset: e.target.value })}>
+        {/* Référentiel inconnu (R-RULESET-UNKNOWN) : affiché tel quel, pour qu'un choix dans la liste le corrige. */}
+        <select value={findRulePack(meta.ruleset) ? getRulePack(meta.ruleset).id : String(meta.ruleset)} onChange={(e) => setMeta({ ruleset: e.target.value })}>
+          {!findRulePack(meta.ruleset) && (
+            <option value={String(meta.ruleset)} disabled>
+              {t('project.rulesetUnknown')} ({String(meta.ruleset)})
+            </option>
+          )}
           {RULE_PACKS.map((p) => (
             <option key={p.id} value={p.id}>
               {packLabel(p, lang)}
