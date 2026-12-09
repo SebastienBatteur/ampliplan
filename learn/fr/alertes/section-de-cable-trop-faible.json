@@ -27,7 +27,9 @@
       "title": "Partie d’avant 1981",
       "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
       "steps": [
-        "Pour une partie d’installation d’avant 1981, ces sections restent admises, mais une affichette doit le signaler sur la porte du tableau. Vérifiez sa présence."
+        "Pour une partie d’avant 1981, une section plus faible reste admise <strong>sous conditions</strong> : au moins 1 mm², et un câble de 1 mm² doit être protégé par un disjoncteur de 10 A ou un fusible de 6 A au plus. Une affichette doit aussi le signaler sur la porte du tableau.",
+        "Vérifiez sur place la section, le calibre de la protection et la présence de l’affichette.",
+        "Si la section est sous 1 mm², ou si un câble de 1 mm² est protégé au-delà de 10 A (disjoncteur) ou de 6 A (fusible), l’exception ne s’applique pas : remplacer le câble, ou réduire le calibre de la protection pour un câble de 1 mm²."
       ]
     }
   ],
