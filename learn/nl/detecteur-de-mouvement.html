@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "De bewegingsmelder",
+  "pageTitle": "Een bewegingsmelder aansluiten (2 of 3 draden) — Ampliplan",
+  "description": "Bewegingsmelder: infraroodprincipe, aansluiting met 3 draden (fase, nulgeleider, uitgang) of 2 draden, instellingen, leds en interactieve bedradingsoefening.",
+  "rubrique": "cablages",
+  "order": 7,
+  "exercise": "detecteur-de-mouvement",
+  "related": ["minuterie", "simple-allumage", "scenarios-home-assistant", "couleurs-des-fils"],
+  "retenir": [
+    "Een bewegingsmelder vervangt de schakelaar: hij schakelt de lamp in wanneer hij een warmtebron ziet bewegen, en daarna na een instelbare tijd weer uit.",
+    "Het model met <strong>3 draden</strong> krijgt de fase en de nulgeleider, en stuurt de fase via zijn uitgang naar de lamp: er is een nulgeleider nodig op zijn plaats.",
+    "Het model met <strong>2 draden</strong> wordt aangesloten in plaats van een enkelpolige schakelaar, zonder nulgeleider, maar het is lastiger met kleine ledbelastingen.",
+    "De gebruikelijke instellingen: inschakelduur, lichtdrempel, gevoeligheid of bereik."
+  ],
+  "faq": [
+    { "q": "Mijn melder met 2 draden doet de leds knipperen of nagloeien: waarom?", "a": "Een melder met 2 draden voedt zich met een kleine stroom die door de lamp gaat, ook wanneer ze uit is. Bij leds met een klein vermogen volstaat die stroom om ze te laten nagloeien of knipperen. Respecteer de minimale belasting die de fabrikant opgeeft; sommige bieden een compensatiemodule aan om bij de lamp te plaatsen. Anders lost een melder met 3 draden het probleem op, op voorwaarde dat er een nulgeleider is." },
+    { "q": "Kan men de verlichting met een melder permanent laten branden?", "a": "Ja. Veel melders hebben een stand voor geforceerd aan of een ingang voor een drukknop. Men kan ook een schakelaar parallel plaatsen op de uitgang van de melder, tussen de fase en de lampdraad, om permanent in te schakelen: volg de handleiding van de melder." },
+    { "q": "Wat is het verschil tussen een bewegingsmelder en een aanwezigheidsmelder?", "a": "Beide gebruiken vaak hetzelfde infraroodprincipe. De aanwezigheidsmelder is gevoeliger: hij neemt kleine bewegingen waar, zoals van iemand die aan een bureau zit. De bewegingsmelder is geschikt voor doorgangsplaatsen: oprit, garage, gang." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van melders (aansluiting met 2 en 3 draden, minimale en maximale belasting, instellingen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De <a href="lexique.html#detecteur-de-mouvement">bewegingsmelder</a> schakelt de verlichting in wanneer iemand voorbijkomt en schakelt ze vanzelf uit wanneer er niemand meer is. Men plaatst hem op een oprit, aan een voordeur, in een garage, een kelder of een gang. Elektrisch neemt hij de plaats van de <a href="lexique.html#interrupteur">schakelaar</a> in.</p>
+
+<h2 id="principe">Hoe hij detecteert</h2>
+<p>De meeste huishoudelijke melders werken met <strong>passief infrarood</strong>: een sensor achter een lens met facetten neemt de warmtestraling van mensen en dieren waar. Hij reageert niet op stilstaande warmte, maar op een warmtebron die <strong>zich verplaatst</strong> van de ene zone van zijn veld naar de andere. Hij detecteert dus beter iemand die vóór hem voorbijloopt dan iemand die recht op hem afkomt.</p>
+<p>Wanneer hij een beweging detecteert, sluit de melder een intern contact dat de lamp voedt. Hij laat ze branden gedurende de ingestelde tijd, en start die tijd opnieuw zolang hij beweging ziet. Op het einde schakelt hij ze uit.</p>
+
+<h2 id="trois-fils">De melder met 3 draden</h2>
+<p>Het is het eenvoudigste model om te begrijpen, en dat van de oefening hieronder. Hij heeft drie klemmen:</p>
+<table>
+  <thead><tr><th>Klem</th><th>Rol</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>L</td><td>Aanvoer van de fase, die de melder en zijn contact voedt</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>N</td><td>Nulgeleider: voedt de elektronica van de melder</td><td>Blauw</td></tr>
+    <tr><td>Uitgang (vaak gemerkt met een pijl, L’ of R)</td><td>Geschakelde fase naar de lamp: dat is de lampdraad</td><td>Zwart of grijs</td></tr>
+  </tbody>
+</table>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Bedradingsschema van een bewegingsmelder met 3 draden: de fase gaat van het verdeelbord naar klem L van de melder, de nulgeleider naar zijn klem N en naar de lamp; de uitgang van de melder, gemerkt met een pijl, gaat via de lampdraad naar de lamp; de aarde gaat van het verdeelbord naar de lamp. Er wordt een beweging gedetecteerd: het interne contact verbindt L met de uitgang en de lamp brandt.">
+    <rect class="box" x="20" y="40" width="130" height="230" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Verdeelbord</text>
+    <text x="132" y="135" text-anchor="end">L</text>
+    <text x="132" y="180" text-anchor="end">N</text>
+    <text x="132" y="240" text-anchor="end">PE</text>
+    <rect class="box" x="250" y="20" width="170" height="90" rx="10"/>
+    <text class="b" x="335" y="42" text-anchor="middle">Melder</text>
+    <circle cx="275" cy="90" r="3"/>
+    <circle cx="335" cy="90" r="3"/>
+    <circle cx="400" cy="70" r="3"/>
+    <path d="M275 87 V70 H397"/>
+    <text class="s" x="263" y="94" text-anchor="end">L</text>
+    <text class="s" x="347" y="94">N</text>
+    <text class="s" x="400" y="58" text-anchor="middle">→</text>
+    <text class="s" x="335" y="62" text-anchor="middle">contact gesloten</text>
+    <rect class="box" x="480" y="150" width="140" height="110" rx="10"/>
+    <circle class="f-lit" cx="550" cy="205" r="22"/>
+    <path d="M533 188 L567 222 M533 222 L567 188"/>
+    <text class="b" x="550" y="250" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M150 130 H275 V110"/>
+    <path class="n" d="M150 175 H480"/>
+    <path class="n" d="M335 175 V110"/>
+    <circle class="f-ink" cx="335" cy="175" r="4"/>
+    <path class="rt" d="M420 70 H590 V150"/>
+    <path class="pe" d="M150 235 H480"/>
+    <path class="pe2" d="M150 235 H480"/>
+    <text class="m" x="165" y="122">fase (bruin)</text>
+    <text class="m" x="165" y="167">nulgeleider (blauw)</text>
+    <text class="m" x="440" y="62">lampdraad</text>
+    <text class="m" x="165" y="227">aarde (groen-geel)</text>
+  </svg>
+  <figcaption>De melder met 3 draden krijgt de fase (L) en de nulgeleider (N) om zijn elektronica te voeden; wanneer hij een beweging ziet, verbindt hij L met zijn uitgang, die de lamp via de lampdraad voedt.</figcaption>
+</figure>
+<p>De lamp krijgt de lampdraad vanuit de uitgang van de melder, de <a href="lexique.html#neutre">nulgeleider</a> en de aarde. Zo onderbreekt de melder de <a href="lexique.html#phase">fase</a>, zoals een schakelaar. Het kernpunt is dat er een nulgeleider nodig is op de plaats van de melder: voorzie dat al bij de bekabeling, door de fase, de nulgeleider en de lampdraad tot bij hem te brengen. Voorzie ook de aarde in de kabel: ze is onmisbaar als de melder van klasse I is (met aardklem), en een kabel die ze bevat, laat alle mogelijkheden open.</p>
+<p>Let op: de melder schakelt alleen als hij gevoed is. Zonder nulgeleider blijft hij werkloos. De oefening bootst dat na: zolang L en N niet correct verbonden zijn, schakelt een beweging niets in.</p>
+
+<h2 id="deux-fils">De melder met 2 draden</h2>
+<p>De melder met 2 draden wordt precies in plaats van een enkelpolige schakelaar aangesloten: de fase komt op de ene klem toe, de lampdraad vertrekt van de andere. Geen nulgeleider nodig, wat hem handig maakt bij renovatie, wanneer men een bestaande schakelaar vervangt.</p>
+<p>Om zijn elektronica te voeden, laat hij een kleine permanente stroom door de lamp gaan, ook wanneer ze uit is. Bij een gloeilamp zag men die stroom niet. Bij leds met een klein vermogen kan hij ze laten nagloeien of knipperen. De fabrikanten vermelden daarom een <strong>minimale belasting</strong>, bijvoorbeeld enkele watt, en bieden soms een compensatiemodule aan om parallel op de lamp te plaatsen. Lees de handleiding vóór de aankoop: het is de meest voorkomende bron van problemen.</p>
+<p>Gevolg voor de veiligheid: met een melder met 2 draden blijft de uitgeschakelde lamp via de elektronica van de melder met de fase verbonden. Schakel de stroombaan uit aan het verdeelbord voordat u de lamp of haar fitting aanraakt, zoals bij elke andere schakeling.</p>
+<p>Samengevat: als u een nulgeleider hebt op het bedieningspunt, kies dan de melder met 3 draden; zo niet, kies een melder met 2 draden die compatibel is met uw leds.</p>
+
+<h2 id="reglages">De instellingen</h2>
+<ul>
+  <li><strong>Tijd</strong>: van enkele seconden tot meerdere minuten, afhankelijk van het model. Voor een oprit volstaan vaak een à twee minuten.</li>
+  <li><strong>Lichtdrempel</strong> (in lux): alleen onder die drempel schakelt de melder in. Zo vermijdt men dat hij in vol daglicht inschakelt.</li>
+  <li><strong>Gevoeligheid of bereik</strong>: te verminderen als de melder reageert op een kat, takken in de wind of de auto’s op straat.</li>
+</ul>
+<p>Stel overdag het bereik en de richting in, en dan de lichtdrempel bij het vallen van de avond.</p>
+
+<h2 id="installation">Waar en hoe hem plaatsen</h2>
+<ul>
+  <li><strong>Hoogte en richting</strong>: respecteer de hoogte die de fabrikant aanraadt, en richt hem zo dat men <em>vóór</em> hem voorbijloopt in plaats van naar hem toe.</li>
+  <li><strong>Buiten</strong>: kies een model met een <a href="lexique.html#indice-de-protection">beschermingsgraad</a> die geschikt is voor regen, en een waterdichte aansluitdoos.</li>
+  <li><strong>Meerdere melders</strong> voor eenzelfde lamp: afhankelijk van het model verbindt men hun uitgangen parallel, of gebruikt men een master-slavesysteem. De handleiding vermeldt wat toegelaten is.</li>
+  <li><strong>Maximale belasting</strong>: het toegelaten lampvermogen staat in de handleiding, vaak lager voor leds dan voor klassieke lampen.</li>
+</ul>
+
+<h2 id="etapes">Een melder met 3 draden stap voor stap bedraden</h2>
+<ol>
+  <li><strong>Schakel de stroombaan uit</strong> aan het verdeelbord, verhinder dat iemand ze per vergissing weer inschakelt, en ga dan met een geschikte tester na dat er geen spanning meer is.</li>
+  <li>Sluit de fase (bruin) aan op klem L van de melder en de nulgeleider (blauw) op zijn klem N.</li>
+  <li>Verbind de uitgang van de melder met klem L van de lamp (lampdraad zwart of grijs).</li>
+  <li>Breng de nulgeleider en de aarde (groen-geel) naar de lamp.</li>
+  <li>Schakel de stroom weer in en loop voor de melder voorbij.</li>
+</ol>
+<p>De melder laat zich goed combineren met de <a href="minuterie.html">minuterie</a> en met domotica, waar hij ook als aanwezigheidssensor dient: zie <a href="scenarios-home-assistant.html">Scenario’s, sensoren en Home Assistant</a>. Elke nieuwe installatie, net als elke belangrijke wijziging of uitbreiding, wordt gecontroleerd door een <a href="controle-organisme-agree.html">erkend organisme</a>.</p>

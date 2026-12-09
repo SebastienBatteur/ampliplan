@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Scenario’s, sensoren en Home Assistant",
+  "pageTitle": "Domoticascenario’s en Home Assistant: lokaal, energie — Ampliplan",
+  "description": "Domoticascenario’s maken met sensoren, kiezen tussen lokale sturing en cloud, uw privacy beschermen en de energie sturen met Home Assistant.",
+  "rubrique": "domotique",
+  "order": 6,
+  "related": ["sans-fil-zigbee-wifi", "domotique-introduction", "puissance-energie", "contacteur-jour-nuit"],
+  "retenir": [
+    "Een scenario volgt altijd dezelfde logica: een <strong>trigger</strong>, <strong>voorwaarden</strong>, <strong>acties</strong>.",
+    "Een <strong>lokale</strong> sturing blijft werken zonder internet en houdt uw gegevens bij u thuis; de cloud hangt af van een externe dienst.",
+    "Home Assistant is vrije software die toestellen van veel merken en protocollen samenbrengt op een kleine computer die thuis geïnstalleerd is.",
+    "Het sturen van de energie (meter, zonnepanelen, boiler) bedient grote verbruikers: contactoren en beveiligingen moeten daarop gedimensioneerd zijn.",
+    "Veiligheidsfuncties en de basisverlichting mogen nooit uitsluitend van software afhangen."
+  ],
+  "faq": [
+    { "q": "Moet ik informaticus zijn om Home Assistant te gebruiken?", "a": "Niet voor gewoon gebruik: de installatie op een speciaal kastje wordt begeleid, en de scenario’s worden in een grafische interface gemaakt. De geavanceerde functies vragen wat oefening, en de gemeenschap publiceert veel voorbeelden." },
+    { "q": "Wat gebeurt er als de domoticaserver uitvalt?", "a": "De scenario’s stoppen, maar een goed ontworpen installatie blijft manueel werken: de schakelaars werken rechtstreeks op de relais, en de essentiële functies hangen niet van de server af. Maak regelmatig back-ups van de configuratie." },
+    { "q": "Kan men het verbruik van de Belgische digitale meter uitlezen?", "a": "Ja, via de P1-poort van de digitale meter, na activering bij de distributienetbeheerder. Een kleine module die op die poort aangesloten is, stuurt de gegevens door naar Home Assistant of naar andere software." }
+  ],
+  "sources": [
+    { "label": "Officiële documentatie van Home Assistant (vrije domoticasoftware)." },
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Zodra de relais en de sensoren geplaatst zijn, komt <a href="lexique.html#domotique">domotica</a> pas echt tot haar recht met <strong>scenario’s</strong>: regels die automatisch acties na elkaar uitvoeren. Om ze te maken, gebruikt men de app van de fabrikant of software die alle toestellen samenbrengt, zoals Home Assistant. De keuze tussen lokale sturing en cloud telt even zwaar als de keuze van de toestellen.</p>
+
+<h2 id="scenario">Anatomie van een scenario</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 145" role="img" aria-label="Een scenario in drie vakken: als er in de gang een beweging gedetecteerd wordt (trigger), en alleen als het nacht is (optionele voorwaarde), dan de verlichting twee minuten lang op 20 % aanzetten (actie).">
+    <text class="b t-acc" x="110" y="22" text-anchor="middle">ALS</text>
+    <text class="b t-acc" x="325" y="22" text-anchor="middle">EN ALS</text>
+    <text class="b t-acc" x="535" y="22" text-anchor="middle">DAN</text>
+    <rect class="box" x="20" y="34" width="180" height="96" rx="10"/>
+    <text class="b" x="110" y="58" text-anchor="middle">Trigger</text>
+    <text x="110" y="88" text-anchor="middle">beweging</text>
+    <text x="110" y="106" text-anchor="middle">in de gang</text>
+    <path d="M200 82 H236 M236 82 l-8 -5 M236 82 l-8 5"/>
+    <rect class="box dash" x="240" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="325" y="58" text-anchor="middle">Voorwaarde</text>
+    <text x="325" y="88" text-anchor="middle">alleen</text>
+    <text x="325" y="106" text-anchor="middle">als het nacht is</text>
+    <text class="m" x="325" y="122" text-anchor="middle">optioneel</text>
+    <path d="M410 82 H446 M446 82 l-8 -5 M446 82 l-8 5"/>
+    <rect class="box" x="450" y="34" width="170" height="96" rx="10"/>
+    <rect class="f-acc" x="450" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="535" y="58" text-anchor="middle">Actie</text>
+    <text x="535" y="88" text-anchor="middle">aanzetten op 20 %</text>
+    <text x="535" y="106" text-anchor="middle">twee minuten lang</text>
+  </svg>
+  <figcaption>Een scenario leest als een zin: een trigger, optionele voorwaarden, en dan acties. Hier zet een beweging in de gang ’s nachts de verlichting twee minuten lang op 20 % aan.</figcaption>
+</figure>
+<p>Elk scenario bestaat uit drie delen:</p>
+<ul>
+  <li>een <strong>trigger</strong>: een ingedrukte knop, een tijdstip, zonsondergang, een gedetecteerde beweging, een open raam, een gemeten vermogen;</li>
+  <li>optionele <strong>voorwaarden</strong>: “alleen als het nacht is”, “alleen als er niemand thuis is”;</li>
+  <li><strong>acties</strong>: aanzetten, uitzetten, sluiten, een melding sturen.</li>
+</ul>
+<p>Concrete voorbeelden:</p>
+<ul>
+  <li>“Bij zonsondergang de rolluiken van de benedenverdieping sluiten” (zie <a href="volets-domotique.html">Rolluiken en domotica</a>);</li>
+  <li>“Als een raam langer dan tien minuten openstaat, de thermostaat van de ruimte uitschakelen”;</li>
+  <li>“Lang drukken op de knop van de inkomhal zet het hele huis uit”;</li>
+  <li>“’s Nachts zet een beweging in de gang de verlichting twee minuten lang op 20 % aan”.</li>
+</ul>
+
+<h2 id="capteurs">De sensoren</h2>
+<p>Scenario’s zijn maar zo goed als de beschikbare informatie. Gangbare sensoren zijn <a href="detecteur-de-mouvement.html">bewegingsmelders</a> en aanwezigheidsmelders, temperatuur- en vochtigheidssensoren, deur- en raamcontacten, lichtsensoren, waterlekdetectoren en <a href="lexique.html#puissance">vermogensmetingen</a> die in sommige relais of contactdozen ingebouwd zijn. Veel ervan werken op batterijen en communiceren draadloos: zie <a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, wifi: draadloos</a>.</p>
+
+<h2 id="local-cloud">Lokaal of cloud?</h2>
+<table>
+  <thead><tr><th></th><th>Lokale sturing</th><th>Sturing via de cloud</th></tr></thead>
+  <tbody>
+    <tr><td>Zonder internet</td><td>Blijft werken</td><td>Beperkte of uitgevallen functies</td></tr>
+    <tr><td>Reactiesnelheid</td><td>Onmiddellijk</td><td>Hangt af van de verbinding en de server</td></tr>
+    <tr><td>Gegevens</td><td>Blijven bij u thuis</td><td>Gaan via de servers van de fabrikant</td></tr>
+    <tr><td>Levensduur</td><td>Onafhankelijk van de fabrikant</td><td>Gebonden aan het voortbestaan van de dienst</td></tr>
+    <tr><td>Opstarten</td><td>Vraagt een server thuis</td><td>Een app volstaat</td></tr>
+  </tbody>
+</table>
+<p>Een onlinedienst kan zijn voorwaarden wijzigen, betalend worden of stoppen: perfect werkende toestellen worden dan onbruikbaar. Voor uitrusting die voor vijftien jaar in de muren zit, is lokale sturing een zekerheid.</p>
+
+<h2 id="vie-privee">Privacy en informaticaveiligheid</h2>
+<p>Een aanwezigheidsmelder verraadt wanneer u thuis bent; een verbruikscurve verraadt uw dagritme. Die gegevens verdienen bescherming:</p>
+<ul>
+  <li>kies bij voorkeur toestellen en software die lokaal werken, en lees wat de fabrikant met de gegevens doet;</li>
+  <li>gebruik voor toegang op afstand een versleutelde oplossing in plaats van een poort van uw router open te zetten;</li>
+  <li>installeer de updates, gebruik sterke wachtwoorden en, indien mogelijk, een apart netwerk voor de verbonden toestellen;</li>
+  <li>vermijd verbonden camera’s en microfoons in de leefruimtes als hun werking u ondoorzichtig lijkt.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant</h2>
+<p>Home Assistant is vrije en gratis software die op een kleine computer thuis draait (speciaal kastje, mini-pc, bordje van het type Raspberry Pi). Het brengt toestellen van veel merken en protocollen samen: wifirelais, een Zigbee- of Z-Wave-netwerk via een radiostick, Matter-toestellen, een KNX-interface, een omvormer, een laadpaal. Het maakt dashboards, scenario’s (automatiseringen genoemd) en een energieopvolging mogelijk. Het werkt zonder internet; toegang op afstand is optioneel mogelijk.</p>
+<p>Er bestaat andere software (bijvoorbeeld Jeedom, openHAB of Domoticz), met dezelfde filosofie van lokale sturing.</p>
+
+<h2 id="energie">De energie sturen</h2>
+<p>Domotica wordt erg nuttig met een digitale meter en zonnepanelen: men kan het verbruik in real time volgen en de grote verbruikers verschuiven naar de uren met zonneproductie of naar de daluren. Voorbeelden: de boiler starten wanneer de panelen een overschot produceren, de auto opladen volgens de zon, de vermogenspieken beperken.</p>
+<p>Wie verder wil gaan, vindt in deze pagina’s van dezelfde auteur meer over het energiedeel:</p>
+<ul>
+  <li>de digitale meter uitlezen via zijn P1-poort: <a href="https://sbg-energy.com/port-p1-compteur">de P1-poort van de meter</a>;</li>
+  <li>de gegevens van de meter ophalen in Home Assistant: <a href="https://sbg-energy.com/donnees-compteur/#home-assistant">metergegevens en Home Assistant</a>;</li>
+  <li>de energie van een installatie met zonnepanelen beheren: <a href="https://sbg-energy.com/ems-photovoltaique">EMS en zonnepanelen</a>;</li>
+  <li>het zonne-overschot naar de boiler sturen: <a href="https://sbg-energy.com/routeur-solaire">de zonnerouter</a>.</li>
+</ul>
+<p>Aan de elektrische kant: let op de vermogens. Een boiler van 2 400 W trekt ongeveer 10 A, een laadpaal veel meer. Zulke verbruikers stuurt men niet met een kleine slimme stekker. Voor een boiler gebruikt men een <a href="lexique.html#contacteur">contactor</a> in het verdeelbord, gestuurd door de domoticamodule, zoals bij de <a href="contacteur-jour-nuit.html">dag/nachtcontactor van de boiler</a>. Een laadpaal daarentegen stuurt men via zijn eigen interface (instelling van de laadstroom, door de fabrikant voorzien) in plaats van zijn voeding te onderbreken. De stroombaan behoudt zijn vermogensschakelaar die bij de doorsnede past, en de contactor staat op het <a href="lire-unifilaire.html">eendraadsschema</a>.</p>
+
+<h2 id="garde-fous">De vangrails</h2>
+<ul>
+  <li>De verlichting moet altijd met een knop aangezet kunnen worden, zonder de server.</li>
+  <li>De elektrische beveiligingen (vermogensschakelaars, <a href="differentiel.html">differentiëlen</a>) worden nooit door software vervangen.</li>
+  <li>Een scenario dat een motor of een verwarming stuurt, moet voorzien in een veilige stop bij een storing.</li>
+  <li>Elke wijziging van de bekabeling om relais of contactoren toe te voegen gebeurt met uitgeschakelde stroom, beveiligd tegen opnieuw inschakelen en na controle van de afwezigheid van spanning; een nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een <a href="lexique.html#organisme-agree">erkend organisme</a>.</li>
+</ul>

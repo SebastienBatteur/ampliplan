@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Dimmer: Verdrahtung und LED — Ampliplan</title>
+<meta name="description" content="Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/variateur.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/variateur.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/variateur.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/variateur.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/variateur.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/variateur.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Der Dimmer","description":"Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/variateur.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Der Dimmer","item":"https://ampliplan.org/de/apprendre/variateur.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Dimmer: Verdrahtung und LED — Ampliplan">
+<meta property="og:description" content="Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/variateur.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/variateur.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/variateur.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/variateur.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#cablages">Beleuchtung und Steckdosen anschließen</a></nav>
+  <article>
+  <h1>Der Dimmer</h1>
+  <p class="lead">Ein <a href="lexique.html#variateur">Dimmer</a> ersetzt einen Schalter und erlaubt, die Helligkeit des Lichts einzustellen. Die Verdrahtung ist fast dieselbe wie bei einer <a href="simple-allumage.html">Ausschaltung</a>; die eigentliche Schwierigkeit liegt woanders: einen Dimmer zu wählen, der sich mit den heutigen LED-Lampen gut verträgt.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Wie ein <a href="lexique.html#interrupteur">Schalter</a> sitzt der Dimmer <strong>in der Phase</strong>, zwischen dem Verteiler und der Lampe. Statt den Stromkreis einfach zu öffnen oder zu schließen, „schneidet“ er die Wechselspannung: Bei jeder Halbwelle lässt er nur einen Teil der Welle durch. Je weniger er durchlässt, desto schwächer ist das Licht.</p>
+<p>Es gibt zwei grundlegende Arten, die Welle zu schneiden:</p>
+<ul>
+  <li><strong>Phasenanschnitt</strong> (der Dimmer wartet, bevor er den Strom durchlässt): die ursprüngliche Technik, vorgesehen für Glühlampen und bestimmte Transformatoren;</li>
+  <li><strong>Phasenabschnitt</strong> (er lässt den Strom durch und schaltet vor dem Ende der Halbwelle ab): oft besser geeignet für LED-Lampen und elektronische Netzteile.</li>
+</ul>
+<p>Viele neuere Dimmer heißen <strong>Universaldimmer</strong>: Sie wählen das Verfahren automatisch oder werden von Hand eingestellt. Die Anleitung des Herstellers gibt an, welches Verfahren zu welchen Lampen passt.</p>
+
+<h2 id="deux-ou-trois-fils">2-Draht- oder 3-Draht-Dimmer</h2>
+<p>Das ist beim Kauf die wichtigste praktische Frage.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Zwei Schemas nebeneinander. Links ein 2-Draht-Dimmer: Die Phase geht in den Dimmer, der Schaltdraht kommt heraus zur Lampe, der Neutralleiter geht direkt zur Lampe, ohne über den Dimmer zu laufen; seine Elektronik wird über die Lampe versorgt. Rechts ein 3-Draht-Dimmer: dieselbe Verdrahtung, zusätzlich mit einer Neutralleiterader bis zur Klemme N des Dimmers; seine Elektronik wird zwischen Phase und Neutralleiter versorgt.">
+    <text class="b" x="165" y="35" text-anchor="middle">2-Draht-Dimmer</text>
+    <text class="b" x="475" y="35" text-anchor="middle">3-Draht-Dimmer</text>
+    <line class="thin dash" x1="320" y1="20" x2="320" y2="305"/>
+    <rect class="box" x="90" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="140" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="98" y="112">L</text>
+    <rect class="box" x="215" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="257" cy="210" r="20"/>
+    <path d="M243 196 L271 224 M243 224 L271 196"/>
+    <text class="b" x="257" y="255" text-anchor="middle">Lampe</text>
+    <path class="ph" d="M40 95 H90"/>
+    <path class="rt" d="M190 95 H245 V170"/>
+    <path class="n" d="M40 210 H215"/>
+    <text x="30" y="100" text-anchor="end">L</text>
+    <text x="30" y="215" text-anchor="end">N</text>
+    <text class="m" x="45" y="87">Phase</text>
+    <text class="m" x="195" y="87">Schaltdraht</text>
+    <text class="m" x="45" y="202">Neutralleiter</text>
+    <text class="m" x="165" y="288" text-anchor="middle">Elektronik versorgt</text>
+    <text class="m" x="165" y="303" text-anchor="middle">über die Lampe</text>
+    <rect class="box" x="400" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="450" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="408" y="112">L</text>
+    <text class="s" x="455" y="122" text-anchor="middle">N</text>
+    <rect class="box" x="525" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="567" cy="210" r="20"/>
+    <path d="M553 196 L581 224 M553 224 L581 196"/>
+    <text class="b" x="567" y="255" text-anchor="middle">Lampe</text>
+    <path class="ph" d="M350 95 H400"/>
+    <path class="rt" d="M500 95 H555 V170"/>
+    <path class="n" d="M350 210 H525"/>
+    <path class="n" d="M455 210 V130"/>
+    <circle class="f-ink" cx="455" cy="210" r="4"/>
+    <text x="340" y="100" text-anchor="end">L</text>
+    <text x="340" y="215" text-anchor="end">N</text>
+    <text class="m" x="355" y="87">Phase</text>
+    <text class="m" x="505" y="87">Schaltdraht</text>
+    <text class="m" x="355" y="202">Neutralleiter</text>
+    <text class="m" x="475" y="288" text-anchor="middle">Elektronik versorgt</text>
+    <text class="m" x="475" y="303" text-anchor="middle">zwischen Phase und N</text>
+  </svg>
+  <figcaption>Der 3-Draht-Dimmer erhält zusätzlich den Neutralleiter: Seine Elektronik hängt nicht mehr von der Lampe ab, was ihn mit kleinen LED-Lasten stabiler macht. Die Erde der Lampe, unverändert, ist nicht gezeichnet.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>2-Draht-Dimmer</th><th>3-Draht-Dimmer</th></tr></thead>
+  <tbody>
+    <tr><td>Klemmen</td><td>Phasenzuleitung, Abgang zur Lampe</td><td>Phasenzuleitung, Abgang zur Lampe, <strong>Neutralleiter</strong></td></tr>
+    <tr><td>Wo einbauen</td><td>Direkt anstelle eines vorhandenen Schalters</td><td>Nur, wenn der Neutralleiter in der Dose vorhanden ist</td></tr>
+    <tr><td>Versorgung seiner Elektronik</td><td>Über die Lampe, auch wenn sie aus ist</td><td>Zwischen Phase und Neutralleiter, ohne über die Lampe zu laufen</td></tr>
+    <tr><td>Kleine LED-Lasten</td><td>Gefahr von Flackern oder Nachglimmen</td><td>In der Regel stabiler</td></tr>
+  </tbody>
+</table>
+<p>In einer gewöhnlichen Schalterdose findet man oft nur die Phase und den <a href="lexique.html#retour-lampe">Schaltdraht</a>: Der <a href="lexique.html#neutre">Neutralleiter</a> geht direkt von der Abzweigdose zur Lampe. Ein 3-Draht-Dimmer verlangt dann, den Neutralleiter <strong>desselben Stromkreises</strong> bis zum Schalter zu führen (eine blaue Ader mehr im Rohr oder ein neues Kabel), nie den eines anderen Stromkreises: Er bliebe unter Spannung, wenn man diesen Stromkreis abschaltet, und die Differenzstrom-Schutzeinrichtung könnte ohne erkennbaren Grund auslösen. Wenn Sie eine Renovierung vorbereiten, erleichtert ein Neutralleiter in jeder Schalterdose später die Wahl (Dimmer, vernetztes Modul, Melder). Siehe <a href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten</a>.</p>
+
+<h2 id="led">Die Eignung für LED</h2>
+<p>Eine Glühlampe von 60 W verhielt sich wie ein einfacher Widerstand: Jeder Dimmer konnte sie dimmen. Eine LED-Lampe von 6 W enthält ein kleines elektronisches Netzteil, das es nicht unbedingt mag, wenn seine Spannung geschnitten wird. Drei Prüfungen vermeiden die meisten Probleme:</p>
+<ol>
+  <li><strong>Die Lampe ist als „dimmbar“ gekennzeichnet</strong> (ein Piktogramm auf der Verpackung). Eine nicht dimmbare Lampe an einem Dimmer kann flackern, brummen oder schnell kaputtgehen.</li>
+  <li><strong>Der Dimmer gibt eine LED-Leistung an</strong>, und nicht nur eine Leistung für Glühlampen. Die zulässige LED-Leistung ist oft viel kleiner als die groß aufgedruckte „klassische“ Leistung: Lesen Sie die Tabelle in der Anleitung.</li>
+  <li><strong>Die Mindestlast ist erreicht.</strong> Viele Dimmer brauchen eine Mindestleistung, um richtig zu funktionieren. Mit zwei LED-Spots von einigen Watt kann man darunter liegen: Das Licht flackert, lässt sich nicht weit herunterdimmen oder leuchtet „ausgeschaltet“ noch schwach.</li>
+</ol>
+<p>Manche Dimmer haben eine Einstellung der unteren Schwelle (ein kleines Potentiometer oder ein Menü): Sie verhindert, dass die Lampe am unteren Ende des Bereichs ausgeht oder flimmert. Die Lampenhersteller veröffentlichen manchmal Listen geprüfter Dimmer: Das ist die zuverlässigste Information.</p>
+
+<h2 id="cablage">Einen Dimmer Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Im Verteiler den Stromkreis abschalten</strong>, ein Wiedereinschalten während der Arbeit verhindern und an jeder Ader mit einem geeigneten Spannungsprüfer die Spannungsfreiheit feststellen.</li>
+  <li>Die Adern des alten Schalters kennzeichnen: die Zuleitung der <a href="lexique.html#phase">Phase</a> und den Abgang zur Lampe. Notieren Sie sie, bevor Sie sie abklemmen.</li>
+  <li>Die Phase an die Eingangsklemme des Dimmers (oft mit L gekennzeichnet) anschließen und den Schaltdraht an die Ausgangsklemme (oft mit einem Pfeil oder einem Lampensymbol gekennzeichnet).</li>
+  <li>Bei einem 3-Draht-Modell den Neutralleiter (blau) an die Klemme N anschließen.</li>
+  <li>Den Dimmer befestigen, ohne die Adern zu quetschen, den Strom wieder einschalten und dann den ganzen Einstellbereich ausprobieren.</li>
+</ol>
+<p>Neutralleiter und Erde der Lampe ändern sich nicht: Sie bleiben wie bei einer Ausschaltung angeschlossen.</p>
+
+<h2 id="plusieurs-points">Von mehreren Stellen aus dimmen</h2>
+<p>Ein Dimmer allein ersetzt einen Schalter einer <a href="va-et-vient.html">Wechselschaltung</a> nicht ohne Weiteres. Je nach Modell kann man:</p>
+<ul>
+  <li>an einer Stelle einen für die Wechselschaltung vorgesehenen Dimmer und an der anderen einen Wechselschalter einbauen;</li>
+  <li>einen Dimmer mit <strong>Nebenstellen</strong> verwenden (zusätzliche Bedienelemente, die mit dem Hauptdimmer verbunden sind);</li>
+  <li>einen Reiheneinbau-Dimmer im Verteiler setzen, der über <a href="lexique.html#bouton-poussoir">Taster</a> bedient wird, nach demselben Prinzip wie ein <a href="telerupteur.html">Stromstoßschalter</a>.</li>
+</ul>
+<p>Jeder Hersteller hat sein Schema: Folgen Sie der Anleitung, und mischen Sie keine Marken, die nicht für das Zusammenspiel vorgesehen sind. Wie jedes Schaltgerät muss der Dimmer der für ihn geltenden Norm entsprechen (A.O.E.A., 5.3.5.4 a): Bevorzugen Sie ein Modell einer anerkannten Marke, das mit einer vollständigen Anleitung verkauft wird.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Nicht dimmbare Lampen</strong>: Sie flackern oder altern schlecht, selbst mit einem guten Dimmer.</li>
+  <li><strong>Überlasteter Dimmer</strong>: Er erwärmt sich und nimmt Schaden. Addieren Sie die Leistung aller Lampen und vergleichen Sie sie mit der LED-Leistung in der Anleitung, unter Berücksichtigung der angegebenen Verringerungen, wenn mehrere Dimmer nebeneinander eingebaut sind.</li>
+  <li><strong>Dimmer an einer Steckdose</strong>: Ein Lichtdimmer ist nicht dafür gemacht, eine Steckdose zu schalten, an die man einen Staubsauger oder einen Heizlüfter anschließen könnte.</li>
+  <li><strong>Neutralleiter mit der Phase vertauscht</strong> bei einem 3-Draht-Modell: Der Dimmer funktioniert nicht oder nimmt Schaden.</li>
+</ul>
+
+<h2 id="unifilaire">Im Einstrich-Schema</h2>
+<p>Im <a href="lexique.html#schema-unifilaire">Einstrich-Schema</a> ist der Dimmer ein Schalter mit einem besonderen Symbol. Wählen Sie in Ampliplan beim Schalter den Typ „Dimmer“: Der Stromkreis bleibt ein Beleuchtungsstromkreis, im Verteiler durch einen zum Kabelquerschnitt passenden Leitungsschutzschalter und in einer neuen Haushaltsanlage durch eine Differenzstrom-Schutzeinrichtung von 30 mA geschützt.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Ein Dimmer wird anstelle des Schalters verdrahtet, <strong>in der Phase</strong>: Eingangsklemme und Ausgangsklemme zur Lampe.</li><li>Die Lampen müssen als <strong>dimmbar</strong> gekennzeichnet sein, und der Dimmer muss eine passende LED-Leistung angeben.</li><li>Viele Dimmer haben eine <strong>Mindestlast</strong>: Darunter flackert das Licht oder geht nicht ganz aus.</li><li>Ein 3-Draht-Dimmer (mit Neutralleiter) funktioniert mit kleinen LED-Lasten in der Regel besser als ein 2-Draht-Dimmer.</li><li>Die Unterlagen des Herstellers sind maßgebend: Leistungen, Lampentypen, Einbau in eine Wechselschaltung.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Warum flackern meine LEDs mit meinem Dimmer?</summary><div>Meist ist die Leistung der Lampen kleiner als die Mindestlast des Dimmers, oder das Dimmverfahren passt nicht zu den Lampen. Prüfen Sie, ob die Lampen dimmbar sind, fügen Sie dem Stromkreis eine Lampe hinzu, stellen Sie die untere Schwelle ein, wenn der Dimmer es erlaubt, oder wählen Sie einen Dimmer für LEDs (oft mit Phasenabschnitt oder mit Neutralleiter).</div></details>
+    <details><summary>Kann man einen Dimmer in eine Wechselschaltung einbauen?</summary><div>Ja, mit dafür vorgesehenem Material: Manche Dimmer ersetzen einen der beiden Schalter der Wechselschaltung, andere erlauben Taster oder Nebenstellen. Das Schema hängt vom Modell ab: Folgen Sie der Anleitung des Herstellers.</div></details>
+    <details><summary>Mein Dimmer wird warm, ist das normal?</summary><div>Ein Dimmer gibt etwas Wärme ab, das ist normal. Wird er sehr heiß, ist er wahrscheinlich überlastet oder in einer zu engen Dose eingebaut, neben anderen Dimmern. Die Anleitung gibt für diese Fälle oft eine verringerte Leistung an: Halten Sie sie ein.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>Unterlagen der Hersteller von Dimmern und LED-Lampen (Leistungen, Mindestlasten, Kompatibilität).</li><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="detecteur-de-mouvement.html">← Der Bewegungsmelder</a><a class="next" href="prise-de-courant.html">Die Steckdose →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="relais-connectes.html">Vernetzte Relais und Module</a><span>Ein vernetztes Relais hinter einem Schalter oder ein Modul auf der Hutschiene einbauen: warum der Neutralleiter nötig ist, Verdrahtung, Stromgrenzen, Fehler.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Beleuchtung und Steckdosen anschließen</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="double-allumage.html">Die Serienschaltung</a><span>Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><span>Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.</span></li><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="minuterie.html">Der Treppenlichtautomat</a><span>Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.</span></li><li><a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a><span>Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.</span></li><li><a href="prise-de-courant.html">Die Steckdose</a><span>Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.</span></li><li><a href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose</a><span>Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.</span></li><li><a href="sonnette.html">Die Klingel und ihr Transformator</a><span>Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.</span></li><li><a href="contacteur-jour-nuit.html">Das Tag/Nacht-Schütz des Warmwasserspeichers</a><span>Wie ein elektrischer Warmwasserspeicher im Niedertarif heizt: Rolle des Schützes, Signal des Zählers, Stellungen Auto und Dauer-Ein, Vorsichtsmaßnahmen.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

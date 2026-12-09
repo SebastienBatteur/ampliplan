@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Einen Rollladen anschließen (Schema und Übung) — Ampliplan</title>
+<meta name="description" content="Rollladenschalter und Rohrmotor anschließen: Auf, Ab, Neutralleiter und Erde, Aderfarben, zu vermeidende Fehler, Übung und Einstrich-Schema.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/volet-roulant.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/volet-roulant.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/volet-roulant.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/volet-roulant.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/volet-roulant.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/volet-roulant.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Einen Rollladen anschließen","description":"Rollladenschalter und Rohrmotor anschließen: Auf, Ab, Neutralleiter und Erde, Aderfarben, zu vermeidende Fehler, Übung und Einstrich-Schema.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/volet-roulant.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Einen Rollladen anschließen","item":"https://ampliplan.org/de/apprendre/volet-roulant.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Einen Rollladen anschließen (Schema und Übung) — Ampliplan">
+<meta property="og:description" content="Rollladenschalter und Rohrmotor anschließen: Auf, Ab, Neutralleiter und Erde, Aderfarben, zu vermeidende Fehler, Übung und Einstrich-Schema.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/volet-roulant.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/volet-roulant.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/volet-roulant.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/volet-roulant.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#volets">Rollläden und motorisierte Fensterflügel</a></nav>
+  <article>
+  <h1>Einen Rollladen anschließen</h1>
+  <p class="lead">Ein elektrischer <a href="lexique.html#volet-roulant">Rollladen</a> wird mit <strong>einem Rollladenschalter</strong> mit zwei Tasten bedient: Die eine fährt den Panzer hoch, die andere herunter. Die Verdrahtung ähnelt einer <a href="double-allumage.html">Serienschaltung</a>, mit einem wesentlichen Unterschied: Die beiden Ausgänge dürfen <strong>nie</strong> gleichzeitig versorgt werden.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Der Motor eines Rollladens ist ein Rohrmotor, der in der Wickelwelle verborgen ist. Er hat zwei Wicklungen, eine je Drehrichtung, und einen gemeinsamen Neutralleiter. Um ihn zu drehen, schickt man die <a href="lexique.html#phase">Phase</a> auf den Eingang „Auf“ oder auf den Eingang „Ab“; der <a href="lexique.html#neutre">Neutralleiter</a> bleibt immer angeschlossen.</p>
+<p>Der Rollladenschalter spielt die Rolle einer Weiche: Er erhält die Phase an seiner Klemme L und leitet sie zu einem seiner beiden Ausgänge weiter. In Ruhe (Stellung Halt) wird kein Ausgang versorgt und der Motor dreht sich nicht. Oben oder unten angekommen, hält der Motor dank seiner <a href="lexique.html#fin-de-course">Endschalter</a> von selbst an, auch wenn Sie die Taste gedrückt halten. Siehe <a href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter</a>.</p>
+
+<h2 id="fils">Die Aufgabe jedes Drahts</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Verdrahtungsschema eines Rollladens: Die Phase geht vom Verteiler zur Klemme L des Rollladenschalters; der Schalter, hier in Stellung Auf, leitet die Phase entweder zum Ausgang Auf oder zum Ausgang Ab weiter, die jeweils mit ihrem Draht am Motor verbunden sind; Neutralleiter und Erde gehen direkt vom Verteiler zum Motor.">
+    <rect class="box" x="20" y="40" width="120" height="220" rx="10"/>
+    <text class="b" x="80" y="66" text-anchor="middle">Verteiler</text>
+    <text x="122" y="144" text-anchor="end">L</text>
+    <text x="122" y="204" text-anchor="end">N</text>
+    <text x="122" y="244" text-anchor="end">PE</text>
+    <rect class="box" x="250" y="20" width="150" height="90" rx="10"/>
+    <text class="b" x="325" y="42" text-anchor="middle">Rollladenschalter</text>
+    <text x="275" y="78" text-anchor="middle">L</text>
+    <text x="325" y="78" text-anchor="middle">▲</text>
+    <text x="375" y="78" text-anchor="middle">▼</text>
+    <circle cx="275" cy="92" r="3"/>
+    <circle cx="325" cy="92" r="3"/>
+    <circle cx="375" cy="92" r="3"/>
+    <line x1="275" y1="92" x2="325" y2="92"/>
+    <rect class="box" x="480" y="110" width="140" height="150" rx="10"/>
+    <text class="b" x="550" y="132" text-anchor="middle">Motor</text>
+    <text x="490" y="154">▼</text>
+    <text x="490" y="179">▲</text>
+    <text x="490" y="204">N</text>
+    <text x="490" y="244">PE</text>
+    <circle cx="560" cy="195" r="26"/>
+    <text class="b" x="560" y="200" text-anchor="middle">M</text>
+    <path class="acc" d="M605 190 V160 M605 160 l-5 8 M605 160 l5 8"/>
+    <path class="thin dash" d="M605 200 V230 M605 230 l-5 -8 M605 230 l5 -8"/>
+    <path class="ph" d="M140 140 H275 V110"/>
+    <path class="rt" d="M375 110 V150 H480"/>
+    <path class="rt" d="M325 110 V175 H480"/>
+    <path class="n" d="M140 200 H480"/>
+    <path class="pe" d="M140 240 H480"/>
+    <path class="pe2" d="M140 240 H480"/>
+    <text class="m" x="160" y="132">Phase (braun)</text>
+    <text class="m" x="390" y="142">Ab (▼)</text>
+    <text class="m" x="335" y="167">Auf (▲)</text>
+    <text class="m" x="160" y="192">Neutralleiter (blau)</text>
+    <text class="m" x="160" y="232">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Der Schalter leitet die Phase auf Auf oder auf Ab, nie auf beide (hier Stellung Auf). Neutralleiter und Erde gehen direkt zum Motor: vier Leiter zwischen Schalter und Motor.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Draht</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → Schalter (Klemme L)</td><td>Braun (oder Schwarz, Grau)</td></tr>
+    <tr><td>Auf</td><td>Schalter (Ausgang ▲) → Motor (Auf)</td><td>Schwarz, Grau oder Braun</td></tr>
+    <tr><td>Ab</td><td>Schalter (Ausgang ▼) → Motor (Ab)</td><td>Schwarz, Grau oder Braun, wenn möglich anders als Auf</td></tr>
+    <tr><td>Neutralleiter</td><td>Verteiler → Motor (N)</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Verteiler → Motor (Erde)</td><td>Nur Grün-Gelb</td></tr>
+  </tbody>
+</table>
+<p>Zwischen Schalter und Motor braucht es also <strong>vier Leiter</strong>: Auf, Ab, Neutralleiter und Erde. Der Motor wird mit einem eigenen Kabel geliefert, das man in einer Dose anschließt, oft nahe dem Rollladenkasten. Blau ist in einem Stromkreis mit Neutralleiter dem Neutralleiter vorbehalten, Grün-Gelb der Erde (A.O.E.A., 5.1.6.2); bei den Richtungsdrähten sind die Farben der Tabelle nur eine Gewohnheit. In einer bestehenden Anlage beweist eine Farbe nie die Funktion eines Drahts: Kennzeichnen Sie die Drähte im spannungsfreien Zustand und prüfen Sie nach. Siehe <a href="couleurs-des-fils.html">Die Farben der Adern</a>.</p>
+
+<h2 id="materiel">Das Material</h2>
+<ul>
+  <li>Ein <strong>Rollladenschalter</strong>: Schalter mit zwei verriegelten Tasten oder Wippe mit drei Stellungen (Auf, Halt, Ab). Seine Klemmen sind oft mit L, ▲ und ▼ oder mit L, 1 und 2 gekennzeichnet.</li>
+  <li>Ein <strong>Rohrmotor</strong>, passend zu Gewicht und Größe des Panzers. Bei einem Rollladen im Wohnhaus liegt die elektrische Leistung bei etwa 100 bis 300 W, also etwa 0,5 bis 1,2 A bei 230 V je nach Kraft des Motors (Größenordnung aus Herstellerdatenblättern); der genaue Wert steht auf dem Typenschild und in der Anleitung des Motors.</li>
+  <li><strong>Kabel</strong>: 3 Leiter (Phase, Neutralleiter, Erde) bis zum Schalter, wenn Neutralleiter und Erde dort durchlaufen, und 4 Leiter vom Schalter zum Motor. 1,5 mm² ist in einer Wohnung mit einem Leitungsschutzschalter von höchstens 16 A zulässig (A.O.E.A., 4.4.1.4, Tabelle 4.11), an einem Stromkreis ohne Steckdose (A.O.E.A., 5.2.1.2, Tabelle 5.1); versorgt der Stromkreis auch Steckdosen, braucht es 2,5 mm². Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a>.</li>
+  <li>Eine zugängliche <a href="lexique.html#boite-de-derivation">Abzweigdose</a> nahe dem Rollladen, um das Kabel des Motors anzuschließen.</li>
+</ul>
+
+<h2 id="etapes">Schritt für Schritt anschließen</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong>, im Verteiler, gegen Wiedereinschalten sichern (Leitungsschutzschalter gekennzeichnet oder verriegelt) und mit einem geeigneten Gerät die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>Phase</strong> (braun) vom Verteiler zur Klemme L des Schalters führen.</li>
+  <li>Den Ausgang Auf des Schalters mit dem Auf-Draht des Motors verbinden (zum Beispiel schwarz).</li>
+  <li>Den Ausgang Ab des Schalters mit dem Ab-Draht des Motors verbinden (zum Beispiel grau).</li>
+  <li>Den <strong>Neutralleiter</strong> (blau) direkt zum Neutralleiter des Motors führen.</li>
+  <li>Die <strong>Erde</strong> (grün-gelb) an den grün-gelben Draht des Motors anschließen.</li>
+  <li>Den Strom wieder einschalten und ausprobieren: Fährt der Rollladen herunter, wenn Sie auf Auf drücken, schalten Sie den Strom ab und tauschen Sie die beiden Richtungsdrähte.</li>
+</ol>
+<p>Die Endschalter werden danach nach der Anleitung des Motors eingestellt (Einstellschrauben oder Verfahren mit einem Einstellkabel oder -werkzeug). Lassen Sie den Motor nie gegen den Anschlag drücken.</p>
+
+<h2 id="deux-sens">Warum nie beide Richtungen gleichzeitig</h2>
+<p>Kommt die Phase gleichzeitig auf Auf und auf Ab an, arbeiten die beiden Wicklungen gegeneinander. Der Motor dreht sich nicht oder kaum, er erhitzt sich, und sein Kondensator oder seine Wicklungen können zerstört werden. Deshalb ist ein Rollladenschalter <strong>verriegelt</strong>: Das Drücken einer Taste gibt die andere frei, oder eine Wippe kann nur eine Stellung einnehmen.</p>
+<p>Versuchen Sie in der Übung unten zum Beispiel, die Phase direkt an beide Richtungsklemmen des Motors anzuschließen oder die beiden Ausgänge des Schalters zu überbrücken: Die Prüfung zeigt dann „Motor des Rollladens erhält gleichzeitig Auf und Ab: Der Motor kann beschädigt werden“ an. In einer echten Anlage würde Sie nichts warnen.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Gewöhnlicher Serienschalter</strong> statt eines Rollladenschalters: Beide Tasten können zusammen gedrückt werden, mit dem oben beschriebenen Risiko.</li>
+  <li><strong>Zwei Motoren parallel</strong> am selben Schalter: Außer bei ausdrücklicher Angabe des Herstellers wird davon abgeraten. Siehe <a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a>.</li>
+  <li><strong>Schalter im Neutralleiter</strong>: Der Motor bleibt auch im Stillstand unter Spannung. Das ist verboten: Eine einpolige Bedienung wird nicht in den Neutralleiter gesetzt (A.O.E.A., 5.3.3.2 c).</li>
+  <li><strong>Vergessene Erde</strong>: Hat das Kabel des Motors einen grün-gelben Draht (Motor der Schutzklasse I, der übliche Fall), muss er an den Schutzleiter des Stromkreises angeschlossen werden (A.O.E.A., 4.2.4.3 a).</li>
+  <li><strong>Ausgang des Schalters mit dem Neutralleiter verbunden</strong>, versehentlich: Sobald man diese Taste drückt, trifft die Phase direkt auf den Neutralleiter. Das ist ein <a href="lexique.html#court-circuit">Kurzschluss</a>, und der Leitungsschutzschalter löst aus.</li>
+</ul>
+
+<h2 id="tableau">Verteiler und Schema</h2>
+<p>Der Stromkreis ist im Verteiler durch einen zum Kabelquerschnitt passenden <a href="disjoncteur.html">Leitungsschutzschalter</a> geschützt und liegt hinter einer <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> (teilt er einen Beleuchtungs- oder Steckdosenstromkreis, hinter einer Differenzstrom-Schutzeinrichtung von höchstens 30 mA: A.O.E.A., 4.2.4.3 b). Im Einstrich-Schema wird der Rollladenschalter als Schalter mit zwei kleinen entgegengesetzten Pfeilen gezeichnet und der Motor als Kreis mit M. Siehe <a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a>. Eine neue Anlage muss, wie jede wichtige Änderung oder Erweiterung, von einer zugelassenen Stelle kontrolliert werden.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Ein Rollladenmotor hat <strong>zwei Phaseneingänge</strong> (Auf und Ab), einen gemeinsamen Neutralleiter und eine Erde.</li><li>Der Rollladenschalter schickt die Phase <strong>entweder</strong> auf Auf <strong>oder</strong> auf Ab, nie auf beide.</li><li>Der Neutralleiter (blau) und die Erde (grün-gelb) gehen direkt zum Motor, ohne über den Schalter zu laufen.</li><li>Man verwendet keinen gewöhnlichen Serienschalter: Nichts würde verhindern, beide Richtungen gleichzeitig zu versorgen.</li><li>Nur ein Motor je Schalter, außer die Anleitung des Herstellers erlaubt den Parallelanschluss.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Übung: einen Rollladen anschließen</h2>
+    <p>Verbinden Sie die Zuleitung vom Verteiler, den Rollladenschalter und den Motor so, dass die Taste „Auf“ den Rollladen hochfahren und die Taste „Ab“ ihn herunterfahren lässt. Wählen Sie die Farbe jedes Drahts, probieren Sie die drei Stellungen aus (Halt, Auf, Ab) und klicken Sie dann auf „Prüfen“.</p>
+    <div class="exo"><script type="application/json">{"id":"volet-roulant","title":"einen Rollladen anschließen","task":"Verbinden Sie die Zuleitung vom Verteiler, den Rollladenschalter und den Motor so, dass die Taste „Auf“ den Rollladen hochfahren und die Taste „Ab“ ihn herunterfahren lässt. Wählen Sie die Farbe jedes Drahts, probieren Sie die drei Stellungen aus (Halt, Auf, Ab) und klicken Sie dann auf „Prüfen“.","devices":[{"id":"src","type":"supply","label":"Zuleitung (Verteiler)","x":10,"y":10},{"id":"cmd","type":"shutterSwitch","label":"Rollladenschalter","x":168,"y":10},{"id":"motor","type":"motor","label":"Motor des Rollladens","x":326,"y":10}],"h":190,"cases":[{"set":{"cmd":"stop"},"expect":{"motor":{"up":false,"down":false}}},{"set":{"cmd":"up"},"expect":{"motor":{"up":true,"down":false}}},{"set":{"cmd":"down"},"expect":{"motor":{"up":false,"down":true}}}],"solution":[{"a":"src.L","b":"cmd.L","color":"brown"},{"a":"cmd.up","b":"motor.up","color":"black"},{"a":"cmd.down","b":"motor.down","color":"grey"},{"a":"src.N","b":"motor.N","color":"blue"},{"a":"src.PE","b":"motor.PE","color":"gy"}]}</script><p class="muted">Die interaktive Übung benötigt JavaScript. Die Lösung ist im Artikel oben beschrieben.</p></div>
+    <h3 id="unifilaire">Derselbe Stromkreis im Einstrich-Schema</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 265.36 214" width="531" role="img" aria-label="Leitungsschutzschalter 16 A, Kabel 3G1,5 mm² bis zum Rollladenschalter (Schaltersymbol mit zwei Pfeilen), dann Kabel mit 4 Leitern (Auf, Ab, Neutralleiter, Erde) bis zum Motor, dargestellt durch ein M in einem Kreis."><g transform="translate(32,114)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="128" font-size="11" text-anchor="start" class="bold ">A · Rollläden</text><text x="50" y="140" font-size="10" text-anchor="start" class="muted">C16 A · 1P+N</text><text x="50" y="152" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,74)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="95" font-size="10" text-anchor="start" class="muted">XVB 3G1,5</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><g><circle cx="14" cy="0" r="4" class="bg"></circle><line x1="16" y1="-3.48" x2="21" y2="-16"></line><line x1="21" y1="-16" x2="26" y2="-16"></line><path d="M24 -2 l3 -4 l3 4 z M24 2 l3 4 l3 -4 z" class="nofill"></path></g></g></g><text x="64" y="23" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="80" y1="42" x2="92" y2="42" class="wire"></line><g transform="translate(92,42)" class="sym"><g><line x1="0" y1="0" x2="44" y2="0"></line><line x1="19" y1="4" x2="25" y2="-4"></line></g></g><text x="118.68" y="36" font-size="9" text-anchor="middle" class="muted">XVB 4G1,5</text><line x1="145.36" y1="42" x2="157.36" y2="42" class="wire"></line><g transform="translate(157.36,42)" class="sym"><g><line x1="0" y1="0" x2="6" y2="0"></line><circle cx="17" cy="0" r="10" class="bg"></circle><text x="17" y="4" font-size="11" text-anchor="middle" font-weight="bold">M</text></g></g><text x="171.36" y="27" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="32" y1="74" x2="32" y2="42" class="wire"></line><line x1="32" y1="114" x2="32" y2="108" class="wire"></line></svg><figcaption>Leitungsschutzschalter 16 A, Kabel 3G1,5 mm² bis zum Rollladenschalter (Schaltersymbol mit zwei Pfeilen), dann Kabel mit 4 Leitern (Auf, Ab, Neutralleiter, Erde) bis zum Motor, dargestellt durch ein M in einem Kreis.</figcaption></figure>
+    <p><a class="btn" href="../../app/">Diesen Stromkreis in Ampliplan zeichnen</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Kann man den Rollladenschalter durch einen Serienschalter ersetzen?</summary><div>Nein. Bei einem Serienschalter kann man beide Wippen gleichzeitig drücken: Der Motor erhielte die Phase auf Auf und auf Ab, was ihn beschädigen kann. Ein Rollladenschalter ist mechanisch oder elektrisch verriegelt, damit immer nur eine Richtung versorgt wird.</div></details>
+    <details><summary>Der Rollladen fährt herunter, wenn ich auf Auf drücke: Was tun?</summary><div>Die beiden Richtungsdrähte des Motors sind einfach vertauscht. Schalten Sie den Stromkreis ab, stellen Sie die Spannungsfreiheit fest und tauschen Sie dann die Drähte an den Klemmen Auf und Ab des Schalters (oder in der Anschlussdose des Motors).</div></details>
+    <details><summary>Braucht es einen eigenen Stromkreis für die Rollläden?</summary><div>Die A.O.E.A. schreibt es nicht vor: Rollläden gehören nicht zu den Geräten, die einen eigenen Stromkreis verlangen (A.O.E.A., 5.2.1.2). Man schließt sie oft an einen Beleuchtungsstromkreis oder an einen separaten Stromkreis an. Bei 1,5 mm² hat der Leitungsschutzschalter in einer Wohnung höchstens 16 A (A.O.E.A., 4.4.1.4, Tabelle 4.11), und der Stromkreis darf keine Steckdose versorgen (A.O.E.A., 5.2.1.2, Tabelle 5.1). An einem Stromkreis, der auch Steckdosen versorgt, braucht es 2,5 mm², und jeder Rollladen mit seinem Schalter zählt als eine Steckdose innerhalb der Grenze von acht (A.O.E.A., 5.3.5.2 b). Ein separater Stromkreis erleichtert die Zentralsteuerung und die Fehlersuche.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li><li>A.O.E.A., Buch 1, Fassung 07: 4.2.4.3 a (Körper von Geräten der Schutzklasse I mit dem Schutzleiter verbunden), 5.2.1.2 und Tabelle 5.1 (Querschnitte), 4.4.1.4 und Tabelle 4.11 (maximaler Nennstrom je nach Querschnitt), 5.3.3.2 c (keine einpolige Bedienung im Neutralleiter), 5.3.5.2 b (Anzahl der Steckdosen je Stromkreis).</li><li>Anschlussanleitungen der Hersteller von Rohrmotoren und Rollladenschaltern; Größenordnung der Leistungen: Broschüre Somfy Oximo RTS (Motoren mit 50 mm, 90 bis 270 W, 0,45 bis 1,2 A bei 230 V).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><span></span><a class="next" href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter</a><span>Der Rohrmotor eines Rollladens: seine 4 Adern (Auf, Ab, Neutralleiter, Erde), die Endschalter und warum man nie beide Richtungen versorgen darf.</span></li><li><a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a><span>Mehrere Rollläden mit einem Handgriff bedienen: warum man zwei Motoren nicht parallel schaltet, Zentralsteuerrelais und Steuermodule.</span></li><li><a href="double-allumage.html">Die Serienschaltung</a><span>Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.</span></li><li><a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a><span>Steckdose, Schalter, Lichtpunkt, LS-Schalter, Differenzstrom-Schutzeinrichtung: belgische Schaltzeichen und wann eine Legende nötig ist.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Rollläden und motorisierte Fensterflügel</h2><ul class="learn-list"><li><a href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter</a><span>Der Rohrmotor eines Rollladens: seine 4 Adern (Auf, Ab, Neutralleiter, Erde), die Endschalter und warum man nie beide Richtungen versorgen darf.</span></li><li><a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a><span>Mehrere Rollläden mit einem Handgriff bedienen: warum man zwei Motoren nicht parallel schaltet, Zentralsteuerrelais und Steuermodule.</span></li><li><a href="fenetre-motorisee.html">Motorisierte Fenster, Lichtkuppeln und Fensterflügel</a><span>Eine Lichtkuppel, ein Dachfenster oder einen Flügel mit Motor für zwei Richtungen und Öffnen/Schließen verdrahten: wie ein Rollladen, mit Übung und Schema.</span></li><li><a href="volets-domotique.html">Rollläden und Hausautomation</a><span>Rollläden vernetzen: Module hinter der Bedienung, Szenen, Wind- und Sonnensensoren und die nötige Verkabelung (Neutralleiter und Erde in der Dose).</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

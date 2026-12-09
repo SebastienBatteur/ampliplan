@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Dag/nachtcontactor van de elektrische boiler — Ampliplan</title>
+<meta name="description" content="Hoe een elektrische boiler tijdens de daluren opwarmt: rol van de contactor, signaal van de meter, standen auto en geforceerd, voorzorgen.">
+<link rel="canonical" href="https://ampliplan.org/nl/apprendre/contacteur-jour-nuit.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/contacteur-jour-nuit.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/contacteur-jour-nuit.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/contacteur-jour-nuit.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/contacteur-jour-nuit.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/contacteur-jour-nuit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"De dag/nachtcontactor van de boiler","description":"Hoe een elektrische boiler tijdens de daluren opwarmt: rol van de contactor, signaal van de meter, standen auto en geforceerd, voorzorgen.","inLanguage":"nl","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/nl/apprendre/contacteur-jour-nuit.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/nl/"},{"@type":"ListItem","position":2,"name":"Leren","item":"https://ampliplan.org/nl/apprendre/"},{"@type":"ListItem","position":3,"name":"De dag/nachtcontactor van de boiler","item":"https://ampliplan.org/nl/apprendre/contacteur-jour-nuit.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Dag/nachtcontactor van de elektrische boiler — Ampliplan">
+<meta property="og:description" content="Hoe een elektrische boiler tijdens de daluren opwarmt: rol van de contactor, signaal van de meter, standen auto en geforceerd, voorzorgen.">
+<meta property="og:url" content="https://ampliplan.org/nl/apprendre/contacteur-jour-nuit.html">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Handleiding</a>
+    <a href="./">Leren</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Broncode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan steunen via GitHub Sponsors (vrijblijvend)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Steunen</span></a>
+    <a class="btn primary" href="../../app/">Toepassing openen</a>
+    <details class="lang"><summary aria-label="Taal : Nederlands"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>NL</summary><div class="lang-menu"><a href="../../apprendre/contacteur-jour-nuit.html" lang="fr" hreflang="fr">Français</a><a href="./" aria-current="true" lang="nl">Nederlands</a><a href="../../en/apprendre/contacteur-jour-nuit.html" lang="en" hreflang="en">English</a><a href="../../de/apprendre/contacteur-jour-nuit.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="../">Home</a> › <a href="./">Leren</a> › <a href="./#cablages">Bedrading van verlichting en contactdozen</a></nav>
+  <article>
+  <h1>De dag/nachtcontactor van de boiler</h1>
+  <p class="lead">Een elektrische boiler verbruikt veel, maar hij hoeft niet op te warmen op het moment dat men een douche neemt: het volstaat dat het water warm is wanneer men het nodig heeft. Met een meter met twee tarieven laat men hem dus tijdens de daluren opwarmen. Dat is de rol van de <strong>dag/nachtcontactor</strong>, die in het verdeelbord geplaatst is.</p>
+
+<h2 id="pourquoi">Waarom een contactor?</h2>
+<p>Een gewone elektrische boiler heeft een <a href="lexique.html#puissance">vermogen</a> in de orde van 2 000 tot 3 000 W. Bij 2 400 W trekt hij ongeveer 10 A (2 400 ÷ 230). Hij warmt soms meerdere uren na elkaar op: over een jaar zijn dat veel <a href="lexique.html#kilowattheure">kilowatturen</a>. Die tegen het daltarief laten lopen verlaagt de factuur, zonder iets aan het comfort te veranderen.</p>
+<p>Er is dus een toestel nodig dat de boiler alleen voedt wanneer het lage tarief actief is. Een gewone schakelaar zou niet volstaan: niemand wil opstaan om hem aan te zetten. De <a href="lexique.html#contacteur">contactor</a> doet dat werk automatisch, op basis van een signaal.</p>
+
+<h2 id="principe">Het principe van de contactor</h2>
+<p>Een contactor lijkt op een groot <a href="lexique.html#relais">relais</a>:</p>
+<ul>
+  <li>een <strong>spoel</strong> (klemmen vaak gemerkt A1 en A2): wanneer ze gevoed wordt, trekt ze de contacten aan;</li>
+  <li><strong>vermogenscontacten</strong> die de stroombaan van de boiler sluiten.</li>
+</ul>
+<p>De spoel verbruikt zeer weinig; de contacten laten de volledige stroom van de boiler door. Zo stuurt een klein signaal een groot toestel. Het verschil met de <a href="telerupteur.html">teleruptor</a>: de contactor heeft geen geheugen. Hij blijft gesloten zolang de spoel gevoed wordt en opent zodra het signaal wegvalt.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Schema van de dag/nachtcontactor. Bovenaan het stuurcircuit: het daltariefsignaal komt op de spoel van de contactor. De contactor heeft vooraan een keuzeschakelaar met drie standen: 0, auto en I, hier op auto. De spoel bedient het vermogenscontact. Onderaan het vermogenscircuit: de fase vertrekt van de vermogensschakelaar, gaat door het gesloten contact en voedt het verwarmingselement van de boiler; de nulgeleider gaat rechtstreeks naar het verwarmingselement, de groen-gele aarde naar de kuip.">
+    <text class="b t-acc" x="95" y="30" text-anchor="middle">Stuurcircuit</text>
+    <rect class="box" x="20" y="40" width="150" height="60" rx="10"/>
+    <text class="b" x="95" y="65" text-anchor="middle">Signaal</text>
+    <text class="m" x="95" y="85" text-anchor="middle">daluren</text>
+    <path d="M170 70 H210 V132 H298 M298 132 l-8 -5 M298 132 l-8 5"/>
+    <rect class="box" x="240" y="40" width="160" height="190" rx="10"/>
+    <text class="b" x="320" y="62" text-anchor="middle">Contactor</text>
+    <rect class="f-acc thin" x="296" y="75" width="48" height="20" rx="5"/>
+    <text class="s" x="280" y="89" text-anchor="middle">0</text>
+    <text class="s b" x="320" y="89" text-anchor="middle">auto</text>
+    <text class="s" x="360" y="89" text-anchor="middle">I</text>
+    <text class="s" x="320" y="110" text-anchor="middle">keuzeschakelaar</text>
+    <rect x="300" y="120" width="40" height="25"/>
+    <text class="s" x="348" y="137">spoel</text>
+    <path class="thin dash" d="M320 145 V196"/>
+    <circle cx="300" cy="205" r="3"/>
+    <circle cx="340" cy="205" r="3"/>
+    <line x1="300" y1="205" x2="340" y2="205"/>
+    <text class="s" x="320" y="224" text-anchor="middle">contact</text>
+    <text class="b" x="95" y="150" text-anchor="middle">Vermogenscircuit</text>
+    <rect class="box" x="20" y="160" width="150" height="120" rx="10"/>
+    <text class="b" x="95" y="185" text-anchor="middle">Automaat</text>
+    <text x="162" y="210" text-anchor="end">L</text>
+    <text x="162" y="250" text-anchor="end">N</text>
+    <text x="162" y="275" text-anchor="end">PE</text>
+    <rect class="box" x="500" y="120" width="120" height="160" rx="10"/>
+    <text class="b" x="560" y="145" text-anchor="middle">Boiler</text>
+    <rect x="548" y="180" width="24" height="50"/>
+    <path class="ph" d="M170 205 H300"/>
+    <path class="ph" d="M340 205 H460 V165 H560 V180"/>
+    <path class="n" d="M170 245 H560 V230"/>
+    <path class="pe" d="M170 270 H600 V230"/>
+    <path class="pe2" d="M170 270 H600 V230"/>
+    <circle class="f-ink" cx="600" cy="230" r="4"/>
+    <text class="s" x="606" y="220" text-anchor="middle">kuip</text>
+    <text class="m" x="178" y="197">fase</text>
+    <text class="m" x="178" y="237">nul</text>
+    <text class="m" x="178" y="262">aarde</text>
+  </svg>
+  <figcaption>Het kleine daltariefsignaal voedt de spoel; de spoel sluit het contact, dat de volledige stroom van de boiler doorlaat. Met de keuzeschakelaar vooraan kan men de werking (I) of de uitschakeling (0) forceren.</figcaption>
+</figure>
+
+<h2 id="signal">Waar komt het signaal vandaan?</h2>
+<p>Het signaal “daluren” wordt gegeven door de distributienetbeheerder. Volgens de <a href="lexique.html#compteur">meter</a> en de periode waarin de installatie werd aangelegd, komt het op verschillende manieren aan: een aparte ontvanger naast de meter, een contact dat in de meter ingebouwd is, of een relais van de digitale meter. In alle gevallen dient dat contact om de spoel van de contactor te voeden (of te onderbreken).</p>
+<p>Dat deel van de installatie hangt af van de meter, het gekozen tarief en de regels van de distributienetbeheerder. Het verandert soms bij de vervanging van een oude meter door een digitale meter. Pas het niet zelf aan: doe een beroep op een elektricien, en bij twijfel op de distributienetbeheerder. Om de digitale meters in het algemeen te begrijpen, kunt u <a href="https://sbg-energy.com/compteur-communicant">deze uitlegpagina over de digitale meter</a> raadplegen.</p>
+
+<h2 id="selecteur">Auto, geforceerde werking, uit</h2>
+<p>Veel modulaire contactoren die voor dit gebruik bedoeld zijn, hebben vooraan een kleine keuzeschakelaar:</p>
+<table>
+  <thead><tr><th>Stand</th><th>Effect</th><th>Wanneer gebruiken</th></tr></thead>
+  <tbody>
+    <tr><td>Auto</td><td>De boiler warmt alleen op wanneer het signaal aanwezig is</td><td>Normaal</td></tr>
+    <tr><td>Geforceerde werking (I)</td><td>De boiler wordt permanent gevoed, ongeacht het tarief</td><td>Af en toe, wanneer er warm water tekortschiet (gasten, terug van vakantie)</td></tr>
+    <tr><td>Uit (0)</td><td>De boiler wordt nooit gevoed</td><td>Langdurige afwezigheid, onderhoud</td></tr>
+  </tbody>
+</table>
+<p>Bij sommige modellen keert de geforceerde werking vanzelf terug naar de stand auto; bij andere moet u eraan denken. Een vergeten geforceerde werking laat het water opwarmen tegen het volle tarief. De precieze standen hangen af van de fabrikant: de handleiding en de markering vooraan zijn bepalend.</p>
+
+<h2 id="circuit">De stroombaan van de boiler</h2>
+<p>De boiler heeft zijn <strong>eigen stroombaan</strong> in het verdeelbord, die door de contacten van de contactor loopt. In een huishoudelijke installatie legt het AREI een aparte stroombaan op voor elk toestel met vaste standplaats van 2 600 W of meer (AREI, 5.2.1.2); daaronder is het de gebruikelijke praktijk, en in elk geval nodig opdat de contactor alleen de boiler zou sturen:</p>
+<ul>
+  <li>een <a href="disjoncteur.html">vermogensschakelaar</a> waarvan het kaliber overeenkomt met de doorsnede van de kabel en het vermogen van het toestel: in een huishoudelijke installatie hoogstens 20 A voor 2,5 mm², hoogstens 16 A voor 1,5 mm² (AREI, 4.4.1.4, tabel 4.11), waarbij een lager kaliber nodig kan zijn volgens de plaatsingswijze en de handleiding;</li>
+  <li>een differentieel stroomopwaarts: minstens het hoofddifferentieel van de installatie (hoogstens 300 mA). De 30 mA is niet opgelegd voor een vast toestel zoals de boiler, tenzij zijn stroombaan een badkamer of een douche bedient; en als de spreidingsweerstand van de aarding hoger is dan 30 ohm, wordt deze stroombaan bovendien beschermd door een differentieel van hoogstens 100 mA (AREI, 4.2.4.3 b). Volg ook de handleiding;</li>
+  <li>een groen-gele beschermingsgeleider die aangesloten is op de kuip, die van metaal is;</li>
+  <li>de contactor, met een nominale stroom die volstaat voor de boiler.</li>
+</ul>
+<p>De thermostaat van de boiler blijft zijn rol spelen: wanneer het water de ingestelde temperatuur bereikt heeft, onderbreekt hij het verwarmingselement, ook als de contactor gesloten is. De contactor beslist <em>wanneer</em> de boiler mag opwarmen; de thermostaat beslist <em>of</em> hij het nodig heeft.</p>
+
+<h2 id="securite">Voorzorgen</h2>
+<ul>
+  <li><strong>De juiste stroombaan uitschakelen</strong>, het opnieuw inschakelen verhinderen en met een geschikte detector nagaan dat er geen spanning is vóór elke ingreep aan de boiler: de spoel van de contactor en de boiler kunnen door verschillende stroombanen gevoed worden.</li>
+  <li><strong>Een boiler die niet opwarmt, staat niet noodzakelijk spanningsloos</strong>: de contactor kan op elk moment sluiten wanneer het signaal aankomt.</li>
+  <li><strong>De contactor aanduiden</strong> in het verdeelbord, met een duidelijk etiket. Zie <a href="organiser-tableau.html">Het verdeelbord organiseren</a>.</li>
+</ul>
+<p>Wordt de boiler gevoed door een aparte meter met een ander tarief (bijvoorbeeld “exclusief nacht”), dan vraagt het AREI de beveiligingen van deze stroombaan te groeperen op een apart paneel, op minstens 10 cm van de andere, of in een apart verdeelbord, behalve met toestemming of volgens voorschriften van de distributienetbeheerder (AREI, 5.3.5.1 c).</p>
+<p>Een nieuwe installatie moet, net als elke belangrijke wijziging of uitbreiding, vóór de ingebruikname gecontroleerd worden door een <a href="lexique.html#organisme-agree">erkend organisme</a>.</p>
+
+<h2 id="autres-usages">Andere manieren om de boiler te sturen</h2>
+<p>Dezelfde contactor kan door iets anders dan het signaal van de meter gestuurd worden: een schakelklok, een domoticamodule, of een energiebeheerder die het water opwarmt wanneer zonnepanelen meer produceren dan de woning verbruikt. Het elektrische principe verandert niet: een contact stuurt de spoel, de spoel sluit de stroombaan van de boiler.</p>
+  <section class="retenir"><h2 id="a-retenir">Om te onthouden</h2><ul><li>De contactor is een <strong>gestuurde schakelaar</strong>: een kleine spoel bedient contacten die een groot toestel kunnen onderbreken.</li><li>Het signaal dat de spoel stuurt komt van de <strong>meter</strong> (of van een aparte ontvanger), volgens de meter en het tarief.</li><li>De boiler staat op een <strong>eigen stroombaan</strong>, met een vermogensschakelaar en een doorsnede die bij zijn vermogen passen; vanaf 2 600 W legt het AREI de aparte stroombaan op.</li><li>Veel contactoren hebben een stand <strong>auto</strong>, een <strong>geforceerde werking</strong> en een stand <strong>uit</strong>.</li><li>De aansluiting aan de kant van de meter hangt af van de distributienetbeheerder: laat ze over aan een vakman.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Veelgestelde vragen</h2>
+    <details><summary>Mijn boiler warmt 's nachts niet meer op: wat controleren?</summary><div>Kijk eerst naar de stand van de keuzeschakelaar van de contactor (auto, geforceerde werking, uit) en naar de vermogensschakelaar van de stroombaan. Warmt de geforceerde werking het water op, maar de stand auto niet, dan komt het stuursignaal misschien niet meer aan: dat gebeurt vaak na een vervanging van de meter. Laat de aansluiting controleren door een elektricien of de distributienetbeheerder.</div></details>
+    <details><summary>Verandert de digitale meter iets?</summary><div>Hij kan de manier veranderen waarop het daltariefsignaal gegeven wordt: sommige meters hebben daarvoor een contact of een relais, en de aansluiting van de oude ontvanger moet bij de vervanging soms aangepast worden. Informeer bij uw distributienetbeheerder of bij een elektricien.</div></details>
+    <details><summary>Heb ik een contactor nodig als ik alleen een enkelvoudig tarief heb?</summary><div>Nee, de boiler kan dan permanent gevoed worden en door zijn thermostaat geregeld. De contactor blijft nuttig om de boiler te sturen met een schakelklok of met zonneproductie, maar dat is een andere instelling.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Bronnen</h2><ul><li>AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie.</li><li>Documentatie van fabrikanten van modulaire contactoren en elektrische boilers.</li><li><a href="https://sbg-energy.com/compteur-communicant">SBG Energy: de digitale meter (algemene uitleg).</a></li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In de rubriek"><a class="prev" href="sonnette.html">← De deurbel en zijn transformator</a><span></span></nav>
+  <section class="learn-more"><h2 id="complements">Aanvullende artikels</h2><ul class="learn-list"><li><a href="puissance-energie.html">Vermogen en energie (W, kWh)</a><span>Watt en kilowattuur zonder verwarring: P = U × I, berekening van het verbruik van een waterkoker, een ledlamp, een stand-by, en het aflezen van de meter.</span></li><li><a href="telerupteur.html">Drukknoppen en teleruptor</a><span>De teleruptor: spoel, contact, drukknoppen in parallel, stap voor stap bekabelen, en waarom hij vanaf drie punten de wisselschakeling vervangt.</span></li><li><a href="organiser-tableau.html">Het verdeelbord indelen</a><span>Hoofddifferentieel, differentiëlen van 30 mA, vermogensschakelaars, reserve, etiketten: een Belgisch verdeelbord duidelijk, veilig en handig indelen.</span></li><li><a href="disjoncteur.html">De vermogensschakelaar (en de smeltzekering)</a><span>Waarvoor een vermogensschakelaar dient, hoe u zijn kaliber en zijn onderbrekingsvermogen in kA leest, en wat hem onderscheidt van oude smeltzekeringen.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In dezelfde rubriek: Bedrading van verlichting en contactdozen</h2><ul class="learn-list"><li><a href="simple-allumage.html">De enkelpolige schakeling</a><span>Een enkelpolige schakelaar bedraden die een lamp bedient: rol van elke draad, kleuren, te vermijden fouten, interactieve oefening en eendraadsschema.</span></li><li><a href="double-allumage.html">De serieschakeling</a><span>Een dubbele schakelaar om twee lampen afzonderlijk te bedienen: klemmen, lampdraden, kleuren, varianten en interactieve bedradingsoefening.</span></li><li><a href="va-et-vient.html">De wisselschakeling</a><span>Een lamp vanaf twee plaatsen bedienen: gemeenschappelijke klem, wisseldraden, lampdraad, bekabelingsvarianten, vaak voorkomende fouten en interactieve oefening.</span></li><li><a href="va-et-vient-trois-points.html">Bedienen vanaf drie of meer plaatsen (kruisschakelaar)</a><span>Een lamp bedienen vanaf drie of meer plaatsen: rol van de kruisschakelaar op de wisseldraden, bekabeling, fouten en wanneer een teleruptor beter is.</span></li><li><a href="telerupteur.html">Drukknoppen en teleruptor</a><span>De teleruptor: spoel, contact, drukknoppen in parallel, stap voor stap bekabelen, en waarom hij vanaf drie punten de wisselschakeling vervangt.</span></li><li><a href="minuterie.html">De trapminuterie</a><span>De minuterie schakelt in voor een instelbare duur en daarna vanzelf uit: principe, bedrading met drukknoppen, instellingen en verschil met de teleruptor.</span></li><li><a href="detecteur-de-mouvement.html">De bewegingsmelder</a><span>Bewegingsmelder: infraroodprincipe, aansluiting met 3 draden (fase, nulgeleider, uitgang) of 2 draden, instellingen, leds en interactieve bedradingsoefening.</span></li><li><a href="variateur.html">De lichtdimmer</a><span>Een schakelaar door een dimmer vervangen: 2-draads- of 3-draadsdimmer, compatibiliteit met leds, minimale belasting, knipperen en te vermijden fouten.</span></li><li><a href="prise-de-courant.html">Het stopcontact</a><span>Stopcontacten bedraden in België: aarding verplicht, 2,5 mm² en 20 A, 8 punten per stroombaan, 30 mA, afsluitklepjes, doorlussen of aftakdoos.</span></li><li><a href="prise-commandee.html">De contactdoos geschakeld met een schakelaar</a><span>Een staande lamp aansteken met de schakelaar bij de deur: een geschakelde contactdoos bekabelen, doorsnede en schakelaar kiezen, fouten vermijden.</span></li><li><a href="sonnette.html">De deurbel en zijn transformator</a><span>Hoe een bedrade deurbel werkt: veiligheidstransformator, zeer lage spanning, drukknop en bel, bekabeling stap voor stap en vaak voorkomende storingen.</span></li></ul></section>
+  <p class="note learn-note">Deze pagina’s leggen de principes uit. Ze vervangen noch de officiële tekst van het AREI noch een bekwame elektricien. Vóór elke ingreep: schakel de stroombaan uit aan het bord, verhinder dat iemand ze tijdens het werk weer inschakelt, en controleer de afwezigheid van spanning met een geschikt toestel. Een nieuwe installatie, en elke belangrijke wijziging of uitbreiding (bijvoorbeeld een toegevoegde stroombaan), wordt vóór de ingebruikname gecontroleerd door een erkend organisme.</p>
+</main>
+<footer>Ampliplan — gratis en open source — <a href="./">Leren</a> — <a href="lexique.html">Woordenlijst</a> — <a href="alertes.html">Meldingen van de controle</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Wat Ampliplan van het AREI controleert (Frans)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Gebruiksvoorwaarden</a> — licentie <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">broncode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

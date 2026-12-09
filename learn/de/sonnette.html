@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Die Klingel und ihr Transformator",
+  "pageTitle": "Eine Klingel und ihren Transformator anschließen — Ampliplan",
+  "description": "Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.",
+  "rubrique": "cablages",
+  "order": 11,
+  "related": ["telerupteur", "tension", "types-de-cables", "symboles-electriques"],
+  "retenir": [
+    "Die klassische Klingel arbeitet mit <strong>Kleinspannung</strong>: Ein Transformator senkt die 230 V auf einige Volt.",
+    "Der <strong>Sicherheitstransformator</strong> trennt den Klingelstromkreis vom Netz: Im Normalbetrieb führt der Taster draußen keine 230 V.",
+    "Der Taster liegt in <strong>Reihe</strong> mit der Klingel, an der Sekundärseite des Transformators.",
+    "Die 230-V-Seite des Transformators ist ein Stromkreis wie jeder andere: im Verteiler geschützt, mit den üblichen Farben verdrahtet. Die Klingeldrähte bleiben von den 230-V-Drähten getrennt.",
+    "Wählen Sie die Spannung des Transformators passend zur Klingel (vom Hersteller angegeben)."
+  ],
+  "faq": [
+    { "q": "Welche Spannung für eine Klingel?", "a": "Die auf der Klingel oder dem Gong angegebene. Klingeltransformatoren haben oft mehrere Ausgänge mit einigen Volt (zum Beispiel 8 V und 12 V): Man wählt den Ausgang, der zur Klingel passt. Eine zu niedrige Spannung ergibt einen schwachen Ton; eine zu hohe verschleißt die Klingel." },
+    { "q": "Meine Klingel klingelt nicht mehr: Wo fange ich an?", "a": "Prüfen Sie zuerst, ob der Leitungsschutzschalter des Transformatorstromkreises eingeschaltet ist. Sehen Sie sich danach den Taster draußen an, der dem Regen ausgesetzt ist: Ein oxidierter Kontakt ist eine häufige Störung. Schließlich kann der Transformator selbst defekt sein; seine Prüfung auf der 230-V-Seite erfolgt bei abgeschaltetem Stromkreis oder durch eine Fachkraft." },
+    { "q": "Kann man eine verdrahtete Klingel durch ein Funkmodell ersetzen?", "a": "Ja. Eine batteriebetriebene Funkklingel braucht keine Verdrahtung. Wird der Transformator nicht mehr verwendet, lassen Sie ihn sauber entfernen oder abklemmen und vermerken Sie die Änderung im Dossier der Anlage." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Hersteller von Klingeltransformatoren und Gongs." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Die Klingel ist oft die erste Schaltung, die man aus Neugier zerlegt. Sie ist auch ein gutes Beispiel für <strong>Kleinspannung</strong>: Der Taster an der Haustür, dem Regen ausgesetzt und von allen Besuchern berührt, ist nie mit den 230 V verbunden. Darum kümmert sich ein kleiner Transformator.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Eine verdrahtete Klingel besteht aus drei Teilen:</p>
+<ul>
+  <li>einem <strong>Klingeltransformator</strong>, oft im <a href="lexique.html#tableau-electrique">Verteiler</a> (ein Reiheneinbaugerät auf der Schiene) oder in einer Dose nahe der Klingel;</li>
+  <li>einem <a href="lexique.html#bouton-poussoir">Taster</a> neben der Tür;</li>
+  <li>einer <strong>Klingel</strong> oder einem Gong im Inneren.</li>
+</ul>
+<p>Der Transformator senkt die <a href="lexique.html#tension">Spannung</a> des Netzes (230 V) auf einige Volt. Taster und Klingel sind <a href="serie-et-parallele.html">in Reihe</a> an diese niedrige Spannung angeschlossen: Solange niemand drückt, ist der Stromkreis offen; ein Druck schließt den Stromkreis und die Klingel ertönt. Anders als beim <a href="telerupteur.html">Stromstoßschalter</a> bleibt nichts gespeichert: Die Klingel funktioniert nur, solange gedrückt wird.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Schema einer Klingel. Links die Netzseite mit 230 V: Phase und Neutralleiter gehen vom Verteiler zur Primärwicklung des Transformators. Die beiden Wicklungen sind durch eine doppelte Isolationsbarriere getrennt. Rechts die Klingelseite mit Kleinspannung: Sekundärwicklung, Taster und Klingel bilden eine Schleife in Reihe; der Taster ist offen, solange niemand drückt.">
+    <text class="b" x="165" y="30" text-anchor="middle">Netzseite: 230 V</text>
+    <text class="b t-acc" x="475" y="30" text-anchor="middle">Klingelseite: Kleinspannung</text>
+    <line class="thin dash" x1="320" y1="40" x2="320" y2="70"/>
+    <line class="thin dash" x1="320" y1="210" x2="320" y2="260"/>
+    <rect class="box" x="20" y="70" width="100" height="140" rx="10"/>
+    <text class="b" x="70" y="95" text-anchor="middle">Verteiler</text>
+    <text x="112" y="115" text-anchor="end">L</text>
+    <text x="112" y="179" text-anchor="end">N</text>
+    <rect class="box" x="255" y="70" width="130" height="140" rx="10"/>
+    <text class="b" x="320" y="92" text-anchor="middle">Transformator</text>
+    <path d="M300 110 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16"/>
+    <path d="M340 110 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16"/>
+    <line x1="316" y1="105" x2="316" y2="185"/>
+    <line x1="324" y1="105" x2="324" y2="185"/>
+    <path class="ph" d="M120 110 H300"/>
+    <path class="n" d="M120 174 H300"/>
+    <text class="m" x="135" y="102">Phase</text>
+    <text class="m" x="135" y="166">Neutralleiter</text>
+    <path d="M340 110 H430"/>
+    <circle cx="430" cy="110" r="3"/>
+    <circle cx="480" cy="110" r="3"/>
+    <path d="M425 98 H485 M455 98 V84 M447 84 H463"/>
+    <text class="m" x="455" y="72" text-anchor="middle">Taster</text>
+    <path d="M480 110 H575 V130"/>
+    <rect class="box" x="530" y="130" width="90" height="70" rx="10"/>
+    <text class="b" x="575" y="170" text-anchor="middle">Klingel</text>
+    <path d="M340 174 V230 H575 V200"/>
+    <text class="m" x="165" y="255" text-anchor="middle">im Verteiler geschützter Kreis</text>
+    <text class="m" x="480" y="255" text-anchor="middle">einige Volt, vom Netz getrennt</text>
+  </svg>
+  <figcaption>Der Transformator trennt zwei Welten: Die 230 V bleiben links, im Verteiler; der Taster an der Tür und die Klingel, in Reihe, sehen nur einige Volt. Die Klingel ertönt nur, wenn man auf den Taster drückt.</figcaption>
+</figure>
+
+<h2 id="tbts">Die Sicherheitskleinspannung</h2>
+<p>Die A.O.E.A. spricht bei Wechselstrom bis 50 V von Kleinspannung. Eine Klingel arbeitet weit darunter, mit einigen Volt. Die Spannung allein reicht aber nicht: Dieser Stromkreis darf auch nicht versehentlich die 230 V erhalten können.</p>
+<p>Das ist die Aufgabe des <strong>Sicherheitstransformators</strong>. Seine beiden Wicklungen sind durch eine verstärkte Isolierung getrennt: Selbst bei einem Fehler im Inneren gelangen die 230 V nicht auf die Klingelseite. Der so versorgte Stromkreis, vom Netz und von der Erde getrennt, heißt <a href="lexique.html#tbts">SELV</a> (Sicherheitskleinspannung). Seine aktiven Teile sind weder mit der Erde noch mit einem anderen Stromkreis verbunden. Bei einer Spannung von einigen Volt (höchstens 25 V Wechselspannung bei trockener Haut, 12 V bei nasser Haut) verlangt die A.O.E.A. keinen zusätzlichen Schutz gegen direktes Berühren (A.O.E.A., 4.2.2.2): Deshalb kann man draußen einen einfachen Taster und für die Klingel dünnen Draht verwenden.</p>
+<p>Ein Sicherheitstransformator trägt ein eigenes Symbol auf seinem Gehäuse. Verwenden Sie stattdessen kein altes Ladegerät und kein beliebiges Netzteil: Nichts garantiert dieselbe Trennung.</p>
+
+<h2 id="deux-cotes">Die beiden Seiten des Transformators</h2>
+<table>
+  <thead><tr><th></th><th>Netzseite (primär)</th><th>Klingelseite (sekundär)</th></tr></thead>
+  <tbody>
+    <tr><td>Spannung</td><td>230 V</td><td>Einige Volt (je nach gewähltem Ausgang)</td></tr>
+    <tr><td>Angeschlossen an</td><td>Phase und Neutralleiter eines im Verteiler geschützten Stromkreises</td><td>Taster und Klingel, in Reihe</td></tr>
+    <tr><td>Kabel</td><td>Übliches Installationskabel, genormte Farben</td><td>Klingeldraht oder kleines Signalkabel</td></tr>
+    <tr><td>Eingriff</td><td>Stromkreis im Verteiler abgeschaltet, Spannungsfreiheit festgestellt</td><td>Ohne nennenswerte elektrische Gefahr, aber trotzdem abschalten</td></tr>
+  </tbody>
+</table>
+<p>Die Primärseite wird über einen Stromkreis versorgt, der durch einen Leitungsschutzschalter und eine Differenzstrom-Schutzeinrichtung geschützt ist, wie jedes andere Gerät. Die Klingeldrähte müssen von den 230-V-Leitern getrennt bleiben. Die A.O.E.A. lässt dafür drei Wege zu (A.O.E.A., 4.2.5.3 c): mindestens 10 mm Abstand zwischen beiden, eine zusätzliche Isolierung um die Klingeldrähte (Mantel, separates Rohr) oder Klingeldrähte, die für die höchste vorhandene Spannung isoliert sind, wenn sie ein Kabel oder ein Rohr mit den 230 V teilen. Ein gewöhnlicher Klingeldraht ist dafür in der Regel nicht vorgesehen: Schieben Sie ihn nicht in ein Rohr, das 230 V führt.</p>
+
+<h2 id="cablage">Eine Klingel Schritt für Schritt anschließen</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong>, der den Transformator versorgen wird, ihn während der Arbeit gegen Wiedereinschalten sichern und mit einem geeigneten Prüfgerät die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>Primärseite</strong> des Transformators an die <a href="lexique.html#phase">Phase</a> und den <a href="lexique.html#neutre">Neutralleiter</a> anschließen (Klemmen auf dem Gehäuse gekennzeichnet, oft 230 V oder L und N).</li>
+  <li>Den <strong>Sekundärausgang</strong> wählen, der zur Spannung der Klingel passt (auf der Klingel oder in ihrer Anleitung angegeben).</li>
+  <li>Eine Klemme der Sekundärseite mit einer Klemme der Klingel verbinden.</li>
+  <li>Die andere Klemme der Sekundärseite mit dem Taster verbinden, dann den Taster mit der zweiten Klemme der Klingel.</li>
+  <li>Den Strom wieder einschalten und ausprobieren.</li>
+</ol>
+<p>Um von zwei Türen aus zu klingeln, setzt man zwei Taster parallel: Jeder schließt denselben Stromkreis. Manche Gongs haben getrennte Eingänge, um je nach Tür einen anderen Ton zu geben: Folgen Sie dann der Anleitung.</p>
+
+<h2 id="pannes">Häufige Störungen</h2>
+<ul>
+  <li><strong>Nichts klingelt</strong>: Leitungsschutzschalter ausgelöst, Draht unterbrochen, Taster oxidiert oder Transformator defekt.</li>
+  <li><strong>Die Klingel schnarrt schwach</strong>: Spannung zu niedrig (falscher Ausgang des Transformators) oder schlechter Kontakt.</li>
+  <li><strong>Die Klingel klingelt ununterbrochen</strong>: Taster klemmt oder Drähte des Tasters berühren sich, oft wegen Feuchtigkeit.</li>
+</ul>
+
+<h2 id="modernes">Moderne Klingeln und Videosprechanlagen</h2>
+<p>Videosprechanlagen und vernetzte Klingeln haben oft eine eigene Versorgung und manchmal ein spezielles Kabel zwischen der Tür und dem Bildschirm im Inneren. Manche Modelle verwenden den Transformator und die Drähte einer alten Klingel weiter, andere nicht: Die Anleitung des Herstellers gibt die nötige Spannung und Leistung an. Eine batteriebetriebene Funkklingel schließlich braucht keine Verdrahtung.</p>
+
+<h2 id="schemas">In den Schemata</h2>
+<p>Im <a href="lexique.html#schema-unifilaire">Einstrich-Schema</a> wird der Transformator unter dem Stromkreis gezeichnet, der ihn versorgt, gefolgt vom Taster und von der Klingel. Fügen Sie in Ampliplan einen Transformator unter dem Kabel des Stromkreises hinzu, dann einen Taster und eine Klingel; das Symbol der Klingel gehört zu den Symbolen der A.O.E.A. Siehe <a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a>.</p>

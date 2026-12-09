@@ -1,0 +1,10 @@
+[
+  { "id": "bases", "title": "Die Grundlagen der Elektrizität", "intro": "Spannung, Strom, Widerstand, Leistung: die vier Größen, die alles Weitere erklären, und wie sie in einem Stromkreis zusammenwirken." },
+  { "id": "cables", "title": "Kabel und Leiter", "intro": "Aderfarben, Kabeltypen, Querschnitt und Spannungsfall: für jeden Stromkreis das richtige Kabel wählen." },
+  { "id": "protections", "title": "Schutzeinrichtungen", "intro": "Leitungsschutzschalter, Differenzstrom-Schutzeinrichtungen, Erde und Überspannungsschutz: was die Kabel, die Geräte und vor allem die Personen schützt." },
+  { "id": "controles", "title": "Kontrollen, Messungen und Störungen", "intro": "Was die zugelassene Stelle misst, was die Werte bedeuten und wie man die Ursache eines auslösenden Leitungsschutzschalters oder einer auslösenden Differenzstrom-Schutzeinrichtung sucht." },
+  { "id": "cablages", "title": "Beleuchtung und Steckdosen anschließen", "intro": "Ausschaltung, Wechselschaltung, Stromstoßschalter, Melder, Steckdosen: jede Schaltung mit ihrer Verdrahtungsübung und ihrem Einstrich-Schema." },
+  { "id": "volets", "title": "Rollläden und motorisierte Fensterflügel", "intro": "Motoren mit zwei Drehrichtungen, Rollladenschalter, Gruppensteuerungen: einen Rollladen anschließen, ohne je Auf und Ab gleichzeitig zu versorgen." },
+  { "id": "domotique", "title": "Hausautomation", "intro": "Vom Stromstoßschalter zu vernetzten Relais und verkabelten Bussen: eine steuerbare Anlage vorbereiten und verdrahten." },
+  { "id": "schemas", "title": "Verteiler und Schemas", "intro": "Ein Einstrich-Schema und einen Lageplan lesen und zeichnen, den Verteiler einteilen und das Dossier für die zugelassene Stelle vorbereiten." }
+]

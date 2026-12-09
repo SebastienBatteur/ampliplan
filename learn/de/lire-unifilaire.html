@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "Ein Einstrich-Schema lesen",
+  "pageTitle": "Ein belgisches Einstrich-Schema lesen (A.O.E.A.) — Ampliplan",
+  "description": "Wie man das Einstrich-Schema einer belgischen Anlage liest: Leserichtung, Verteiler, FI-Schalter, Stromkreise A, B, C, Punkte A1, A2 und Kabelbeschriftungen.",
+  "rubrique": "schemas",
+  "order": 1,
+  "related": ["plan-de-position", "symboles-electriques", "dossier-installation", "types-de-cables"],
+  "retenir": [
+    "Das Einstrich-Schema stellt jeden Stromkreis mit <strong>einem einzigen Strich</strong> dar, unabhängig von der Anzahl der Leiter.",
+    "In Belgien liest man es üblicherweise <strong>von unten nach oben</strong>, wie das Beispiel der Abbildung 3.1 der A.O.E.A.: die Versorgung unten, die Punkte oben.",
+    "Jeder Stromkreis hat einen <strong>Buchstaben</strong> (A, B, C…) und jeder Punkt eine <strong>Nummer</strong> in der Reihenfolge ab der Schutzeinrichtung (A1, A2…).",
+    "Ein Schalter trägt die Nummer des Punktes, den er steuert.",
+    "Die Beschriftungen geben Typ und Querschnitt der Kabel, den Nennstrom der Leitungsschutzschalter und die Empfindlichkeit der Differenzstrom-Schutzeinrichtungen an."
+  ],
+  "faq": [
+    { "q": "Muss das Schema zwingend von unten nach oben gezeichnet werden?", "a": "Die A.O.E.A. schreibt den Inhalt des Schemas und seine Symbole vor, nicht ausdrücklich die Zeichenrichtung. Aber ihr offizielles Beispiel (Abbildung 3.1) ist von unten nach oben gezeichnet, und das ist die übliche belgische Praxis. Ampliplan zeichnet es standardmäßig so, mit einer Option für die umgekehrte Richtung." },
+    { "q": "Was bedeutet ein kleiner Schrägstrich mit einer Zahl auf einem Stromkreis?", "a": "Er gibt die Anzahl der Leiter der Leitung an. Da das Einstrich-Schema einen einzigen Strich pro Stromkreis zeichnet, sagt diese Markierung, wie viele Drähte tatsächlich im Kabel verlaufen." },
+    { "q": "Wo finde ich das Einstrich-Schema meines Hauses?", "a": "Es gehört zum Dossier der Anlage: Vom Installateur und der zugelassenen Stelle unterzeichnet, wird es dem Eigentümer mit dem Kontrollbericht übergeben. Die zugelassene Stelle bewahrt fünf Jahre lang eine Kopie auf und kann ein Duplikat ausstellen (A.O.E.A., 3.1.2.1). Ist es verloren oder entspricht es nicht mehr der Wirklichkeit, kann ein Elektriker es nach einer Bestandsaufnahme der Anlage neu erstellen." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft (Unterabschnitt 3.1.2.1, Abbildung 3.1, Tabelle 2.23)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Das <a href="lexique.html#schema-unifilaire">Einstrich-Schema</a> ist der elektrische Personalausweis eines Hauses: Es zeigt, ab dem Zähler, jede Schutzeinrichtung des Verteilers, jeden Stromkreis und jeden Punkt, den er versorgt. Die zugelassene Stelle vergleicht es bei der Prüfung mit der Anlage, und es ist die nützlichste Unterlage, um eine Anlage zu verstehen, ohne die Wände zu öffnen.</p>
+
+<h2 id="un-seul-trait">Ein einziger Strich pro Stromkreis</h2>
+<p>Ein echter Stromkreis enthält drei oder mehr Drähte: Phase, Neutralleiter, Erde, manchmal Schaltdrähte. Sie alle zu zeichnen, würde das Schema unlesbar machen. Das Einstrich-Schema stellt deshalb jede Leitung mit <strong>einem einzigen Strich</strong> dar. Eine kleine Markierung auf dem Strich (ein Schrägstrich gefolgt von einer Zahl, oder drei kleine Schrägstriche für drei Leiter) gibt die Gesamtzahl der Leiter an.</p>
+<p>Dieses Schema zeigt also nicht, <em>wie</em> ein Schalter verdrahtet wird, sondern <em>was</em> womit verbunden ist: welche Schutzeinrichtung welches Kabel versorgt und welche Punkte an diesem Kabel liegen. Die ausführliche Verdrahtung jeder Schaltung wird in der Rubrik über die Verdrahtungen behandelt.</p>
+
+<h2 id="sens">Die Leserichtung: von unten nach oben</h2>
+<p>In Belgien wird das Einstrich-Schema üblicherweise <strong>von unten nach oben</strong> gezeichnet, wie in der Abbildung 3.1 der A.O.E.A., ihrem offiziellen Beispiel eines Einstrich-Schemas. Man liest es also von unten beginnend:</p>
+<ol>
+  <li>der <strong>Ursprung</strong> der Anlage (der Hausanschlusskasten und der Zähler), mit der Spannung und der Stromart, zum Beispiel „2 x 230V ~ 50Hz“;</li>
+  <li>die Verbindung zum <strong>Verteiler</strong>, dann die <a href="differentiel.html">Haupt-Differenzstrom-Schutzeinrichtung</a> (höchstens 300 mA);</li>
+  <li>die Differenzstrom-Schutzeinrichtungen 30 mA und unter jeder die <a href="disjoncteur.html">Leitungsschutzschalter</a> der Stromkreise, die sie schützt;</li>
+  <li>über jedem Leitungsschutzschalter das <strong>Kabel</strong> des Stromkreises, dann die <strong>Punkte</strong>, die es versorgt, in der Reihenfolge, in der man auf sie trifft.</li>
+</ol>
+<p>Die <a href="lexique.html#terre">Erde</a> ist ebenfalls dargestellt: der Erder, der Erdungsschalter und die Erdungsschiene des Verteilers.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 415" role="img" aria-label="Vereinfachtes Einstrich-Schema, von unten nach oben gelesen: der Zähler, die Haupt-Differenzstrom-Schutzeinrichtung von 300 mA, eine Differenzstrom-Schutzeinrichtung 30 mA, dann zwei Leitungsschutzschalter. Über dem Leitungsschutzschalter C20 versorgt ein Kabel XVB 3G2,5 fünf Schutzkontakt-Steckdosen, nummeriert von C1 bis C5. Über dem Leitungsschutzschalter von 16 A versorgt ein Kabel von 1,5 mm² den Schalter D1 und dann den Lichtpunkt D1, ein Kreuz am Ende des Strichs.">
+    <path class="acc" d="M48 395 V40 M48 40 l-6 10 M48 40 l6 10"/>
+    <text class="m t-acc" x="30" y="218" text-anchor="middle" transform="rotate(-90 30 218)">von unten nach oben lesen</text>
+    <rect class="box" x="120" y="350" width="200" height="50" rx="10"/>
+    <text class="b" x="220" y="370" text-anchor="middle">Zähler</text>
+    <text class="m" x="220" y="388" text-anchor="middle">2 x 230V ~ 50Hz</text>
+    <line x1="220" y1="350" x2="220" y2="320"/>
+    <rect class="box" x="140" y="290" width="160" height="30" rx="10"/>
+    <text x="220" y="310" text-anchor="middle">FI-Schalter 300 mA</text>
+    <line x1="220" y1="290" x2="220" y2="260"/>
+    <rect class="box" x="140" y="230" width="160" height="30" rx="10"/>
+    <text x="220" y="250" text-anchor="middle">FI-Schalter 30 mA</text>
+    <path d="M220 230 V215 M180 215 H420 M180 215 V205 M420 215 V205"/>
+    <rect class="box" x="145" y="175" width="70" height="30" rx="10"/>
+    <text class="b" x="180" y="195" text-anchor="middle">C20</text>
+    <rect class="box" x="385" y="175" width="70" height="30" rx="10"/>
+    <text class="b" x="420" y="195" text-anchor="middle">16 A</text>
+    <line x1="180" y1="175" x2="180" y2="55"/>
+    <text class="m" x="170" y="113" text-anchor="end">XVB 3G2,5</text>
+    <path class="acc" d="M180 155 H190 M190 149 V161 M196 149 A6 6 0 0 0 196 161"/>
+    <path class="acc" d="M180 130 H190 M190 124 V136 M196 124 A6 6 0 0 0 196 136"/>
+    <path class="acc" d="M180 105 H190 M190 99 V111 M196 99 A6 6 0 0 0 196 111"/>
+    <path class="acc" d="M180 80 H190 M190 74 V86 M196 74 A6 6 0 0 0 196 86"/>
+    <path class="acc" d="M180 55 H190 M190 49 V61 M196 49 A6 6 0 0 0 196 61"/>
+    <text class="b" x="208" y="159">C1</text>
+    <text class="b" x="208" y="134">C2</text>
+    <text class="b" x="208" y="109">C3</text>
+    <text class="b" x="208" y="84">C4</text>
+    <text class="b" x="208" y="59">C5</text>
+    <text class="m" x="180" y="32" text-anchor="middle">Stromkreis C: Steckdosen</text>
+    <path d="M420 175 V134 M420 126 V70"/>
+    <text class="m" x="410" y="160" text-anchor="end">1,5 mm²</text>
+    <circle cx="420" cy="130" r="4"/>
+    <path d="M422 126.5 L427 114 M427 114 H432"/>
+    <text class="b" x="440" y="134">D1</text>
+    <text class="m" x="462" y="134">Schalter</text>
+    <path d="M411 61 L429 79 M411 79 L429 61"/>
+    <text class="b" x="438" y="74">D1</text>
+    <text class="m" x="460" y="74">Lichtpunkt</text>
+    <text class="m" x="420" y="32" text-anchor="middle">Stromkreis D: Licht</text>
+    <text class="b" x="480" y="196">Kennzeichnung</text>
+    <text class="m" x="480" y="214">Buchstabe = Kreis</text>
+    <text class="m" x="480" y="230">Nummer = Reihenfolge</text>
+    <text class="m" x="480" y="246">ab dem Schutz</text>
+  </svg>
+  <figcaption>Man beginnt unten: Zähler, Haupt-Differenzstrom-Schutzeinrichtung, Differenzstrom-Schutzeinrichtung 30 mA, Leitungsschutzschalter, dann jedes Kabel und seine Punkte der Reihe nach. Jeder Punkt trägt den Buchstaben seines Stromkreises und seine Nummer; der Schalter übernimmt die Nummer des Punktes, den er steuert.</figcaption>
+</figure>
+
+<h2 id="numerotation">Buchstaben und Nummern: A1, A2…</h2>
+<p>Die A.O.E.A. verlangt eine genaue Kennzeichnung (3.1.2.1). Jeder <strong>Stromkreis</strong> erhält einen <strong>Buchstaben</strong>: A, B, C… Jeder Lichtpunkt, jede Wandsteckdose und jedes Steuerwerk dieses Stromkreises erhält eine <strong>laufende Nummer</strong>, beginnend bei der Schutzeinrichtung: A1, A2, A3…</p>
+<p>Ein <strong>Schalter</strong> erhält keine eigene Nummer: Er trägt den Buchstaben des Stromkreises und die <strong>Nummer des Punktes, den er steuert</strong>. Die A.O.E.A. schreibt das für den Lageplan vor, und ihre Abbildung 3.1 wendet dieselbe Regel auf das Einstrich-Schema an. Schaltet der Küchenschalter den Lichtpunkt B3, wird er ebenfalls mit B3 gekennzeichnet. Diese Kennzeichnung wird unverändert auf den <a href="plan-de-position.html">Lageplan</a> übernommen: So findet man auf dem Plan jeden Punkt wieder, den man im Einstrich-Schema sieht, und umgekehrt.</p>
+
+<h2 id="etiquettes">Die Beschriftungen</h2>
+<p>Die A.O.E.A. legt den Mindestinhalt des Einstrich-Schemas einer Haushaltsanlage fest (A.O.E.A., 3.1.2.2 a): die Leitungen (Typ, Querschnitt, Anzahl der Leiter) und ihre Verlegeart, Typ und Eigenschaften der Differenzstrom-Schutzeinrichtungen und der Überstrom-Schutzeinrichtungen, die Schalter, die Verbindungs- und Abzweigdosen, die Wandsteckdosen, die Lichtpunkte, die ortsfesten Maschinen und Geräte und die Quellen (Wechselrichter, Module, Batterie…). Neben den Symbolen geben Beschriftungen diese Eigenschaften an:</p>
+<table>
+  <thead><tr><th>Element</th><th>Beispiel einer Beschriftung</th><th>Was sie aussagt</th></tr></thead>
+  <tbody>
+    <tr><td>Differenzstrom-Schutzeinrichtung</td><td>40 A · 2P / 300 mA Typ A</td><td>Bemessungsstrom, Anzahl der Pole, Empfindlichkeit, Typ</td></tr>
+    <tr><td>Leitungsschutzschalter</td><td>C20</td><td>Charakteristik C (der Typ), Nennstrom 20 A</td></tr>
+    <tr><td>Leitung</td><td>XVB 3G2,5</td><td>Kabeltyp, 3 Leiter einschließlich Erde, 2,5 mm²</td></tr>
+    <tr><td>Verlegeart</td><td>Symbol auf dem Strich</td><td>Unterputz, Aufputz, im Erdreich, in einem Rohr…</td></tr>
+  </tbody>
+</table>
+<p>Die Symbole selbst stammen aus der Tabelle 2.23 der A.O.E.A.: siehe <a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a>. Ein Teil der Anlage, der älter ist als der 1. Oktober 1981, wird mit „alter Teil“ gekennzeichnet.</p>
+
+<h2 id="exemple">Beispiel einer Lesung</h2>
+<p>Stellen wir uns über einer Differenzstrom-Schutzeinrichtung 30 mA einen Leitungsschutzschalter mit der Aufschrift C20 vor, darüber ein Strich „XVB 3G2,5“, der fünf Steckdosensymbole mit den Nummern C1 bis C5 trägt. Man liest: Der Stromkreis C ist ein Stromkreis mit fünf Steckdosen, in einem XVB-Kabel mit drei Leitern von 2,5 mm², geschützt durch einen Leitungsschutzschalter von 20 A mit Charakteristik C, der selbst hinter einer Differenzstrom-Schutzeinrichtung 30 mA liegt. Auf dem Plan findet man C1 bis C5 in den Räumen, in denen die Steckdosen angebracht sind.</p>
+<p>Ein anderer Stromkreis, D, hat einen Leitungsschutzschalter von 16 A, ein Kabel mit 1,5 mm², einen Lichtpunkt D1 und einen mit D1 gekennzeichneten Schalter: Das ist eine <a href="simple-allumage.html">Ausschaltung</a>.</p>
+
+<h2 id="limites">Was das Einstrich-Schema nicht zeigt</h2>
+<p>Das Einstrich-Schema sagt nicht, wo sich die Elemente im Haus befinden: Das ist die Aufgabe des Lageplans. Es zeigt auch nicht den Verlauf der Kabel in den Wänden noch die Art, wie jede Klemme angeschlossen wird. Schließlich garantiert es allein nichts: Ein Schema kann falsch sein oder nach Arbeiten nicht mehr der Wirklichkeit entsprechen. Schalten Sie vor jedem Eingriff den Stromkreis im Verteiler ab, sichern Sie ihn gegen Wiedereinschalten und stellen Sie vor Ort die Spannungsfreiheit fest, selbst wenn das Schema angibt, dass der Punkt an einem anderen Stromkreis liegt.</p>
+
+<h2 id="voltaplan">Ein Einstrich-Schema mit Ampliplan zeichnen</h2>
+<p>In <a href="../app/">Ampliplan</a> beschreiben Sie die Anlage als Baum (Verteiler, Differenzstrom-Schutzeinrichtungen, Leitungsschutzschalter, Kabel, Punkte), und das Einstrich-Schema zeichnet sich automatisch, standardmäßig von unten nach oben, mit den Symbolen der Tabelle 2.23. Die Nummerierung A, B, C und A1, A2… wird nach den obigen Regeln berechnet, und die Beschriftungen übernehmen die eingegebenen Eigenschaften. Die Prüfung meldet fehlende Angaben (Nennstrom, Querschnitt, Empfindlichkeit) und Widersprüche, zum Beispiel ein Kabel von 1,5 mm² hinter einem Leitungsschutzschalter von 20 A.</p>
+<p>Dieses Schema ist eine Unterlage: Es ersetzt nicht die Prüfung der Anlage durch eine zugelassene Stelle, die vor Ort kontrolliert, ob es der Wirklichkeit entspricht.</p>

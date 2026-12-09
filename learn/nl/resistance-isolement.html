@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "De isolatieweerstand",
+  "pageTitle": "Isolatieweerstand: principe en waarden — Ampliplan",
+  "description": "Wat de isolatieweerstand van een elektrische installatie meet, waarom ze daalt (vocht, beschadigde kabel) en welke waarde het AREI vereist.",
+  "rubrique": "controles",
+  "order": 3,
+  "related": ["differentiel-qui-saute", "controle-organisme-agree", "types-de-cables", "resistance-loi-ohm"],
+  "retenir": [
+    "De isolatieweerstand meet de kwaliteit van de scheiding tussen de geleiders, en tussen de geleiders en de aarde.",
+    "Ze wordt uitgedrukt in <strong>megohm</strong> (MΩ): hoe hoger, hoe beter.",
+    "Voor een stroombaan op 230 V of 400 V vereist het AREI <strong>minstens 0,5 MΩ</strong>, gemeten onder 500 V gelijkspanning, met losgekoppelde toestellen; Ampliplan meldt elke lagere waarde.",
+    "Vocht, een geplette of doorboorde kabel, een defect toestel doen de isolatie dalen.",
+    "De meting gebeurt spanningsloos, met een specifiek toestel, door een bekwaam persoon."
+  ],
+  "faq": [
+    { "q": "Doet een slechte isolatie het differentieel springen?", "a": "Vaak wel: een isolatiefout naar de aarde laat stroom weglekken, en het differentieel schakelt uit wanneer dat lek te groot wordt. Een differentieel dat bij vochtig weer uitschakelt, is een klassieke aanwijzing." },
+    { "q": "Kan men de isolatie meten met een multimeter?", "a": "Nee. Een multimeter meet met een zeer lage spanning en brengt geen isolatiemateriaal aan het licht dat onder spanning bezwijkt. De isolatiemeting gebeurt met een specifiek toestel, dat een testspanning in gelijkspanning aanlegt." },
+    { "q": "Waarom moeten de toestellen vóór de meting losgekoppeld worden?", "a": "De testspanning zou gevoelige elektronica kunnen beschadigen, en aangesloten toestellen vervalsen de meting. De controleur zegt wat losgekoppeld moet worden." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Ampliplan: regel “Isolatieweerstand onvoldoende” en pagina “Metingen en testen” van het afgedrukte dossier." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Een elektrische kabel bestaat uit koperen geleiders omringd door isolatiemateriaal. Zolang het isolatiemateriaal zijn werk doet, blijft de stroom in de draden. De <strong><a href="lexique.html#isolement">isolatieweerstand</a></strong> meet de kwaliteit van die scheiding, stroombaan per stroombaan. Het is een van de metingen die het erkend organisme bij de keuring uitvoert.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een perfect isolatiemateriaal zou een oneindige <a href="lexique.html#resistance">weerstand</a> hebben: er zou geen enkele stroom door gaan. In werkelijkheid gaat er altijd een heel klein stroompje door het isolatiemateriaal en langs de oppervlakken. Zolang het piepklein blijft, is de installatie gezond.</p>
+<p>De meting bestaat erin, terwijl de installatie <strong>spanningsloos</strong> is, een testspanning in gelijkspanning aan te leggen tussen twee elementen die elkaar nooit zouden mogen raken:</p>
+<ul>
+  <li>tussen de actieve geleiders (<a href="lexique.html#phase">fase</a> en <a href="lexique.html#neutre">nulgeleider</a>) en de aarde;</li>
+  <li>tussen de actieve geleiders onderling.</li>
+</ul>
+<p>Het toestel meet de lekstroom en leidt er een weerstand uit af, volgens de <a href="resistance-loi-ohm.html">wet van Ohm</a>. Het resultaat wordt uitgedrukt in <strong>megohm</strong> (MΩ): 1 MΩ = 1 000 000 Ω. Een recente, droge installatie toont gewoonlijk waarden die veel hoger liggen dan het vereiste minimum.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 230" role="img" aria-label="Principe van de isolatiemeting op een spanningsloze kabel: de isolatiemeter legt een testspanning in gelijkspanning aan tussen de fase en de nulgeleider, samen verbonden aan de ene kant, en de aardgeleider aan de andere kant. Door het isolatiemateriaal is de lekstroom bijna nul; het toestel leidt er een weerstand in megohm uit af.">
+    <rect class="box" x="20" y="60" width="150" height="110" rx="10"/>
+    <text class="b" x="95" y="88" text-anchor="middle">Isolatie-</text>
+    <text class="b" x="95" y="106" text-anchor="middle">meter</text>
+    <text class="m" x="95" y="132" text-anchor="middle">testspanning</text>
+    <text class="m" x="95" y="148" text-anchor="middle">gelijkspanning</text>
+    <text class="m" x="95" y="195" text-anchor="middle">resultaat in MΩ</text>
+    <text class="b" x="445" y="42" text-anchor="middle">Kabel, spanningsloos</text>
+    <rect class="box" x="270" y="55" width="350" height="150" rx="10"/>
+    <text class="m" x="300" y="80">fase</text>
+    <text class="m" x="300" y="125">nulgeleider</text>
+    <text class="m" x="300" y="170">aarde</text>
+    <path class="ph" d="M290 90 H600"/>
+    <path class="n" d="M290 135 H600"/>
+    <path class="pe" d="M290 180 H600"/>
+    <path class="pe2" d="M290 180 H600"/>
+    <path class="acc" d="M170 100 H240 V90 H290 M240 100 V135 H290"/>
+    <path class="acc" d="M170 150 H220 V180 H290"/>
+    <path class="thin dash" d="M400 143 V171 M400 171 l -4 -7 M400 171 l 4 -7"/>
+    <text class="m" x="412" y="161">lekstroom bijna nul</text>
+  </svg>
+  <figcaption>Spanningsloos legt het toestel een testspanning aan tussen geleiders die elkaar nooit zouden mogen raken, hier de actieve geleiders en de aarde (men meet ook tussen fase en nulgeleider). Een goed isolatiemateriaal laat maar een piepkleine lekstroom door: de weerstand, in MΩ, is hoog.</figcaption>
+</figure>
+<h2 id="valeur">Welke waarde?</h2>
+<p>Het AREI legt de regel vast: voor elke stroombaan, met afgekoppelde verbruikstoestellen, moet de isolatieweerstand in ohm minstens 1 000 keer de testspanning in volt bedragen. De meting gebeurt in gelijkstroom, onder een testspanning die van de stroombaan afhangt (AREI, 6.4.5.1, tabel 6.1):</p>
+<table>
+  <thead><tr><th>Stroombaan</th><th>Testspanning (gelijkstroom)</th><th>Minimale weerstand</th></tr></thead>
+  <tbody>
+    <tr><td>Zeer lage spanning gevoed door een veiligheidstransformator</td><td>250 V</td><td>250 kΩ (0,25 MΩ)</td></tr>
+    <tr><td>Tot 500 V (de stroombanen op 230 V en 400 V van een huis)</td><td>500 V</td><td>500 kΩ (0,5 MΩ)</td></tr>
+    <tr><td>Van 500 V tot 1 000 V</td><td>1 000 V</td><td>1 000 kΩ (1 MΩ)</td></tr>
+  </tbody>
+</table>
+<p>In Ampliplan voert u de isolatieweerstand in het tabblad Project in, in MΩ, stroombaan per stroombaan of als één algemene waarde (stroombanen samen gemeten), en de toepassing past de drempel toe van de stroombanen op 230 V en 400 V:</p>
+<table>
+  <thead><tr><th>Ingevoerde waarde</th><th>Wat Ampliplan toont</th></tr></thead>
+  <tbody>
+    <tr><td>0,5 MΩ of meer</td><td>Conform op de pagina “Metingen en testen” (vereiste: ≥ 0,5 MΩ).</td></tr>
+    <tr><td>Minder dan 0,5 MΩ</td><td>Niet-conformiteit van de gemeten stroombaan: “Isolatieweerstand onvoldoende”. Bij een algemene waarde vraagt Ampliplan om stroombaan per stroombaan te meten om de stroombaan met de fout te vinden.</td></tr>
+    <tr><td>Niet ingevoerd</td><td>Informatie: meting uit te voeren en in te voeren.</td></tr>
+  </tbody>
+</table>
+<p>Een waarde die nauwelijks boven het minimum ligt, is daarom nog geen goed nieuws: ze toont vaak dat er een fout begint. De stroombanen onderling vergelijken is leerrijk: als ze allemaal hoge waarden tonen behalve één, is dat degene die onderzocht moet worden.</p>
+
+<h2 id="causes">Waarom de isolatie daalt</h2>
+<ul>
+  <li><strong>Vocht</strong>: een slecht gesloten aftakdoos buiten, een tuincontactdoos, een vochtige kelder, een ingebouwde buis waarin water blijft staan. Dat is de meest voorkomende oorzaak.</li>
+  <li><strong>Een beschadigde kabel</strong>: geplet onder een plint, doorboord door een schroef of een nagel, ingesneden bij het trekken van de draden in een buis, aangevreten door knaagdieren.</li>
+  <li><strong>Een verouderd isolatiemateriaal</strong>: in oude installaties worden sommige isolatiematerialen bros en barsten ze.</li>
+  <li><strong>Een defect toestel</strong>: een verwarmingsweerstand van een boiler, een oven of een wasmachine waarvan het omhulsel gebarsten is, laat stroom weglekken naar de behuizing.</li>
+  <li><strong>Een slechte aansluiting</strong>: een koperdraadje dat uit een klem steekt en de doos of de aarddraad raakt.</li>
+</ul>
+<p>Ook de keuze van de kabel telt: elk type heeft zijn toepassingsgebied (ingebouwd, opbouw, ingegraven, buiten). Zie <a href="types-de-cables.html">De soorten kabels</a>.</p>
+
+<h2 id="consequences">De gevolgen van een slechte isolatie</h2>
+<p>Een stroom die naar de aarde weglekt, is eerst en vooral een <a href="differentiel.html">differentieel</a> dat uitschakelt, soms op een onvoorspelbare manier (bij regenweer, wanneer een toestel opwarmt). Zie <a href="differentiel-qui-saute.html">Het differentieel springt: wat doen?</a></p>
+<p>Erger nog, een lek kan een bereikbaar metalen deel onder spanning zetten, of plaatselijk opwarmen en het isolatiemateriaal verder beschadigen. Een fout tussen fase en nulgeleider kan ook uitgroeien tot een <a href="lexique.html#court-circuit">kortsluiting</a>. Vandaar het belang van meten vóór de ingebruikname, en telkens wanneer er twijfel ontstaat.</p>
+
+<h2 id="mesure">Wie meet, en hoe?</h2>
+<p>De isolatiemeting gebeurt met een <strong>specifiek toestel</strong> (een isolatiemeter, vaak ingebouwd in een installatietester, die de testspanning kan leveren met een stroom van 1 tot 5 mA). Bij de gelijkvormigheidscontrole wordt ze uitgevoerd door het erkend organisme (AREI, 6.4.5.1); de installateur doet ze in het algemeen ook vóór het bezoek. Het is geen meting om te improviseren:</p>
+<ul>
+  <li>de installatie moet uitgeschakeld zijn, beveiligd tegen opnieuw onder spanning brengen, en de afwezigheid van spanning moet nagegaan zijn;</li>
+  <li>de testspanning is hoger dan die van het net: ze kan de elektronische toestellen beschadigen die aangesloten gebleven zijn (dimmers, melders, voedingen, internetmodem);</li>
+  <li>de verbruikstoestellen worden afgekoppeld, en sommige elementen (bijvoorbeeld de overspanningsbeveiliging) geïsoleerd, om het resultaat niet te vervalsen;</li>
+  <li>de testspanning blijft na de meting nog even op de geleiders staan (condensatoreffect): het toestel moet ze ontladen voordat men ze aanraakt;</li>
+  <li>men moet een lage waarde kunnen interpreteren en lokaliseren.</li>
+</ul>
+<p>Om een fout te lokaliseren, meet de elektricien stroombaan per stroombaan, en dan stuk per stuk, door de aftakdozen te openen tot het betrokken deel geïsoleerd is.</p>
+<p>Voor een particulier ligt de nuttige rol elders: de tekenen van een isolatie die achteruitgaat opmerken (een differentieel dat springt bij vochtig weer, een buitencontactdoos die nat blijft, een zichtbaar beschadigde kabel) en ze aan de elektricien melden. Probeer niet een doos of een contactdoos onder spanning te “drogen”: schakel eerst de stroombaan uit aan het verdeelbord.</p>
+
+<h2 id="voltaplan">In Ampliplan</h2>
+<p>De ingevoerde waarde verschijnt in het afgedrukte dossier, op de pagina “Metingen en testen”, met de vereiste en het resultaat. Zolang de isolatieweerstand (of de aardingsweerstand) niet ingevoerd is, toont <a href="../app/">Ampliplan</a> “Metingen niet ingevoerd”. Het zijn waarden die de installateur opgemeten heeft: de gelijkvormigheidscontrole blijft het werk van het erkend organisme (zie <a href="controle-organisme-agree.html">De keuring door een erkend organisme</a>).</p>

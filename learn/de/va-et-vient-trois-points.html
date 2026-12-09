@@ -1,0 +1,182 @@
+<!--
+{
+  "title": "Von drei oder mehr Stellen aus schalten (Kreuzschalter)",
+  "pageTitle": "Kreuzschaltung mit drei Stellen: Kreuzschalter verdrahten — Ampliplan",
+  "description": "Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.",
+  "rubrique": "cablages",
+  "order": 4,
+  "exercise": "va-et-vient-trois-points",
+  "related": ["va-et-vient", "telerupteur", "lire-unifilaire"],
+  "retenir": [
+    "Für eine dritte Bedienstelle behält man die beiden Wechselschalter an den Enden und setzt einen <strong>Kreuzschalter</strong> in die korrespondierenden Leitungen ein.",
+    "Der Kreuzschalter hat vier Klemmen: Zwei nehmen die korrespondierenden Leitungen des ersten Wechselschalters auf, zwei führen zum zweiten weiter.",
+    "Jede zusätzliche Stelle erfordert einen weiteren Kreuzschalter, immer zwischen den beiden Wechselschaltern angeordnet.",
+    "Ab mehr als drei Stellen ist der Stromstoßschalter in der Regel einfacher und günstiger zu verdrahten."
+  ],
+  "faq": [
+    { "q": "Kreuzschalter, Zwischenschalter, Kreuzungsschalter: Ist das dasselbe Gerät?", "a": "In der Umgangssprache ja: Je nach Katalog und Region heißt der Zwischenschalter mit vier Klemmen Kreuzschalter, Zwischenschalter oder Kreuzungsschalter; die Schaltzeichen der A.O.E.A. nennen ihn „Kreuzschalter“. Prüfen Sie im technischen Datenblatt, ob er wirklich vier Klemmen hat und zum Schalten von drei oder mehr Stellen aus dient." },
+    { "q": "Kann man den Kreuzschalter an den Anfang oder an das Ende der Kette setzen?", "a": "Nein. Beide Enden müssen Wechselschalter sein: Der eine erhält die Phase an seiner gemeinsamen Klemme, der andere gibt den Schaltdraht über seine gemeinsame Klemme ab. Die Kreuzschalter sitzen immer dazwischen, in den korrespondierenden Leitungen." },
+    { "q": "Wie viele Kreuzschalter kann man einsetzen?", "a": "Theoretisch so viele, wie es zusätzliche Bedienstellen gibt. In der Praxis bringt jeder Kreuzschalter weitere korrespondierende Leitungen zum Ziehen und weitere Anschlüsse mit sich; ab vier Stellen wählen die meisten Elektriker einen Stromstoßschalter." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Hersteller von Installationsgeräten (Kreuzschalter, Kennzeichnung der Klemmen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Ein langer Flur mit drei Türen, ein Durchgangsraum, eine Treppe über drei Etagen: Manchmal muss man dieselbe Lampe von <strong>drei oder mehr Stellen</strong> aus schalten. Die <a href="va-et-vient.html">Wechselschaltung</a> reicht dann nicht mehr, aber es genügt, ein Gerät hinzuzufügen: den <a href="lexique.html#inverseur">Kreuzschalter</a>.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Man geht von einer klassischen Wechselschaltung aus: die <a href="lexique.html#phase">Phase</a> an der gemeinsamen Klemme des ersten Schalters, zwei <a href="lexique.html#navette">korrespondierende Leitungen</a> zwischen den beiden Schaltern, der Schaltdraht an der gemeinsamen Klemme des zweiten. Für eine dritte Stelle trennt man die beiden korrespondierenden Leitungen auf und setzt den Kreuzschalter in die Mitte.</p>
+<p>Der Kreuzschalter hat zwei Stellungen:</p>
+<ul>
+  <li><strong>gerade</strong>: Die korrespondierende Leitung 1 setzt sich in der Leitung 1 fort, die Leitung 2 in der Leitung 2;</li>
+  <li><strong>gekreuzt</strong>: Die korrespondierenden Leitungen werden vertauscht, die 1 geht auf die 2 und die 2 auf die 1.</li>
+</ul>
+<p>Die korrespondierenden Leitungen zu vertauschen bedeutet, den Zustand der Lampe umzukehren. So ändert jede der drei Bedienstellen den Zustand der Lampe, egal in welcher Stellung die beiden anderen sind. In der Übung unten werden alle acht Kombinationen geprüft.</p>
+
+<h2 id="bornes">Die Klemmen des Kreuzschalters</h2>
+<p>Der Kreuzschalter hat <strong>vier Klemmen</strong>, paarweise gruppiert: ein Eingangspaar (die beiden korrespondierenden Leitungen vom ersten Wechselschalter) und ein Ausgangspaar (die beiden korrespondierenden Leitungen zum zweiten). Die Kennzeichnung hängt vom Hersteller ab: Ziffern, Pfeile oder Paare auf beiden Seiten des Schaltwerks. Das Schema auf der Rückseite des Geräts oder die Anleitung gibt an, welche Klemmen ein Paar bilden; das ist der wichtigste Punkt der Schaltung.</p>
+<p>In der Übung nehmen die Klemmen 1 und 2 die korrespondierenden Leitungen des Wechselschalters 1 auf, und die Klemmen 3 und 4 führen zum Wechselschalter 2 weiter. In gerader Stellung ist 1 mit 3 und 2 mit 4 verbunden; in gekreuzter Stellung 1 mit 4 und 2 mit 3.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 215" role="img" aria-label="Die beiden Stellungen des Kreuzschalters. Gerade Stellung: Klemme 1 ist mit Klemme 3 verbunden und Klemme 2 mit Klemme 4. Gekreuzte Stellung: Klemme 1 ist mit Klemme 4 verbunden und Klemme 2 mit Klemme 3. Die korrespondierenden Leitungen des Wechselschalters 1 kommen an den Klemmen 1 und 2 an, die des Wechselschalters 2 gehen von den Klemmen 3 und 4 ab.">
+    <text class="b" x="170" y="35" text-anchor="middle">Gerade Stellung</text>
+    <rect class="box" x="90" y="50" width="160" height="120" rx="10"/>
+    <circle cx="112" cy="85" r="3"/>
+    <circle cx="112" cy="135" r="3"/>
+    <circle cx="228" cy="85" r="3"/>
+    <circle cx="228" cy="135" r="3"/>
+    <line x1="115" y1="85" x2="225" y2="85"/>
+    <line x1="115" y1="135" x2="225" y2="135"/>
+    <text class="s" x="112" y="75" text-anchor="middle">1</text>
+    <text class="s" x="112" y="125" text-anchor="middle">2</text>
+    <text class="s" x="228" y="75" text-anchor="middle">3</text>
+    <text class="s" x="228" y="125" text-anchor="middle">4</text>
+    <path class="rt" d="M30 85 H90"/>
+    <path class="rt" d="M30 135 H90"/>
+    <path class="rt" d="M250 85 H300"/>
+    <path class="rt" d="M250 135 H300"/>
+    <text class="m" x="60" y="160" text-anchor="middle">Eingang</text>
+    <text class="m" x="275" y="160" text-anchor="middle">Ausgang</text>
+    <text x="170" y="195" text-anchor="middle">1 → 3, 2 → 4</text>
+    <text class="b" x="490" y="35" text-anchor="middle">Gekreuzte Stellung</text>
+    <rect class="box" x="410" y="50" width="160" height="120" rx="10"/>
+    <circle cx="432" cy="85" r="3"/>
+    <circle cx="432" cy="135" r="3"/>
+    <circle cx="548" cy="85" r="3"/>
+    <circle cx="548" cy="135" r="3"/>
+    <line x1="435" y1="87" x2="545" y2="133"/>
+    <line x1="435" y1="133" x2="545" y2="87"/>
+    <text class="s" x="432" y="75" text-anchor="middle">1</text>
+    <text class="s" x="432" y="125" text-anchor="middle">2</text>
+    <text class="s" x="548" y="75" text-anchor="middle">3</text>
+    <text class="s" x="548" y="125" text-anchor="middle">4</text>
+    <path class="rt" d="M350 85 H410"/>
+    <path class="rt" d="M350 135 H410"/>
+    <path class="rt" d="M570 85 H620"/>
+    <path class="rt" d="M570 135 H620"/>
+    <text class="m" x="380" y="160" text-anchor="middle">Eingang</text>
+    <text class="m" x="595" y="160" text-anchor="middle">Ausgang</text>
+    <text x="490" y="195" text-anchor="middle">1 → 4, 2 → 3</text>
+  </svg>
+  <figcaption>Die korrespondierenden Leitungen des Wechselschalters 1 kommen an den Klemmen 1 und 2 an, die des Wechselschalters 2 gehen von den Klemmen 3 und 4 ab. In gekreuzter Stellung vertauscht der Kreuzschalter die beiden Leitungen: Die Lampe wechselt ihren Zustand.</figcaption>
+</figure>
+<h2 id="fils">Die Aufgabe jeder Ader</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Verdrahtungsschema einer Schaltung von drei Stellen aus: Die Phase geht vom Verteiler zur gemeinsamen Klemme C des Wechselschalters 1; zwei korrespondierende Leitungen gehen von seinen Klemmen 1 und 2 zu den Klemmen 1 und 2 des Kreuzschalters; zwei korrespondierende Leitungen gehen von den Klemmen 3 und 4 des Kreuzschalters zu den Klemmen 1 und 2 des Wechselschalters 2; der Schaltdraht geht von der gemeinsamen Klemme C des Wechselschalters 2 zur Lampe; Neutralleiter und Erde gehen vom Verteiler zur Lampe. Der Kreuzschalter steht in gerader Stellung, und die Lampe leuchtet.">
+    <rect class="box" x="15" y="40" width="90" height="230" rx="10"/>
+    <text class="b" x="60" y="66" text-anchor="middle">Verteiler</text>
+    <text x="95" y="87" text-anchor="end">L</text>
+    <text x="95" y="220" text-anchor="end">N</text>
+    <text x="95" y="257" text-anchor="end">PE</text>
+    <rect class="box" x="195" y="20" width="110" height="110" rx="10"/>
+    <text class="b" x="250" y="42" text-anchor="middle">Wechsler 1</text>
+    <circle cx="213" cy="82" r="3"/>
+    <circle cx="288" cy="66" r="3"/>
+    <circle cx="288" cy="98" r="3"/>
+    <line x1="213" y1="82" x2="285" y2="67"/>
+    <text class="s" x="213" y="104" text-anchor="middle">C</text>
+    <text class="s" x="288" y="57" text-anchor="middle">1</text>
+    <text class="s" x="288" y="117" text-anchor="middle">2</text>
+    <rect class="box" x="345" y="20" width="90" height="110" rx="10"/>
+    <text class="b" x="390" y="42" text-anchor="middle">Kreuzschalter</text>
+    <circle cx="362" cy="66" r="3"/>
+    <circle cx="362" cy="98" r="3"/>
+    <circle cx="418" cy="66" r="3"/>
+    <circle cx="418" cy="98" r="3"/>
+    <line x1="365" y1="66" x2="415" y2="66"/>
+    <line x1="365" y1="98" x2="415" y2="98"/>
+    <text class="s" x="362" y="57" text-anchor="middle">1</text>
+    <text class="s" x="362" y="117" text-anchor="middle">2</text>
+    <text class="s" x="418" y="57" text-anchor="middle">3</text>
+    <text class="s" x="418" y="117" text-anchor="middle">4</text>
+    <rect class="box" x="475" y="20" width="110" height="110" rx="10"/>
+    <text class="b" x="530" y="42" text-anchor="middle">Wechsler 2</text>
+    <circle cx="492" cy="66" r="3"/>
+    <circle cx="492" cy="98" r="3"/>
+    <circle cx="567" cy="82" r="3"/>
+    <line x1="567" y1="82" x2="495" y2="67"/>
+    <text class="s" x="492" y="57" text-anchor="middle">1</text>
+    <text class="s" x="492" y="117" text-anchor="middle">2</text>
+    <text class="s" x="567" y="104" text-anchor="middle">C</text>
+    <rect class="box" x="450" y="180" width="170" height="95" rx="10"/>
+    <circle class="f-lit" cx="535" cy="222" r="22"/>
+    <path d="M518 205 L552 239 M518 239 L552 205"/>
+    <text class="b" x="535" y="266" text-anchor="middle">Lampe</text>
+    <path class="ph" d="M105 82 H195"/>
+    <path class="rt" d="M305 66 H345"/>
+    <path class="rt" d="M305 98 H345"/>
+    <path class="rt" d="M435 66 H475"/>
+    <path class="rt" d="M435 98 H475"/>
+    <path class="rt" d="M585 82 H610 V180"/>
+    <path class="n" d="M105 215 H450"/>
+    <path class="pe" d="M105 252 H450"/>
+    <path class="pe2" d="M105 252 H450"/>
+    <text class="m" x="112" y="76">Phase (braun)</text>
+    <text class="m" x="325" y="150" text-anchor="middle">Korrespondierende</text>
+    <text class="m" x="455" y="150" text-anchor="middle">Korrespondierende</text>
+    <text class="m" x="602" y="165" text-anchor="end">Schaltdraht</text>
+    <text class="m" x="115" y="207">Neutralleiter (blau)</text>
+    <text class="m" x="115" y="244">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Der Kreuzschalter ist in der Mitte der korrespondierenden Leitungen eingesetzt. Hier steht er in gerader Stellung, und beide Wechselschalter stehen auf der Leitung 1: Die Lampe leuchtet. Das Umlegen einer beliebigen der drei Bedienstellen schaltet sie aus.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Ader</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → gemeinsame Klemme des Wechselschalters 1</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>Korrespondierende Leitungen (2)</td><td>Wechselschalter 1 → Kreuzschalter (Eingangspaar)</td><td>Zum Beispiel schwarz und grau</td></tr>
+    <tr><td>Korrespondierende Leitungen (2)</td><td>Kreuzschalter (Ausgangspaar) → Wechselschalter 2</td><td>Zum Beispiel schwarz und grau; nie blau oder grün-gelb</td></tr>
+    <tr><td>Schaltdraht</td><td>Gemeinsame Klemme des Wechselschalters 2 → Lampe</td><td>Schwarz, grau oder braun</td></tr>
+    <tr><td>Neutralleiter und Erde</td><td>Verteiler → Lampe</td><td>Blau; grün-gelb</td></tr>
+  </tbody>
+</table>
+
+<h2 id="etapes">Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong> (im Verteiler), verhindern, dass er versehentlich wieder eingeschaltet wird, und dann mit einem geeigneten Spannungsprüfer die Spannungsfreiheit feststellen.</li>
+  <li>Die beiden Wechselschalter an den Enden und den Kreuzschalter dazwischen anordnen.</li>
+  <li>Die Phase zur gemeinsamen Klemme des Wechselschalters 1 führen.</li>
+  <li>Seine Klemmen 1 und 2 mit dem Eingangspaar des Kreuzschalters verbinden.</li>
+  <li>Das Ausgangspaar des Kreuzschalters mit den Klemmen 1 und 2 des Wechselschalters 2 verbinden.</li>
+  <li>Die gemeinsame Klemme des Wechselschalters 2 mit der Lampe verbinden; Neutralleiter und Erde zur Lampe führen.</li>
+  <li>Den Strom wieder einschalten und jede Bedienstelle in mehreren Stellungen der anderen ausprobieren.</li>
+</ol>
+<p>Wie bei der Wechselschaltung spielt die Reihenfolge der beiden Adern eines Paares keine Rolle: Zwei korrespondierende Leitungen zu vertauschen kehrt nur die Bedeutung der Stellungen um. Die Übung akzeptiert das.</p>
+
+<h2 id="quatre-points">Vier Stellen und mehr</h2>
+<p>Für jede zusätzliche Bedienstelle fügt man der Kette einen weiteren Kreuzschalter hinzu: Wechselschalter, Kreuzschalter, Kreuzschalter, Wechselschalter für vier Stellen. Das Prinzip bleibt dasselbe, aber die Verdrahtung wird aufwendiger: Jeder Kreuzschalter nimmt zwei korrespondierende Leitungen auf und gibt zwei weiter, und jeder Anschluss ist eine Gelegenheit für einen Fehler.</p>
+
+<h2 id="telerupteur">Wann ein Stromstoßschalter besser ist</h2>
+<p>Ab mehr als drei Bedienstellen wechseln die meisten Installateure zum <a href="telerupteur.html">Stromstoßschalter</a>. Mit ihm ist jede Bedienstelle ein einfacher <a href="lexique.html#bouton-poussoir">Taster</a>, der nur über zwei Leiter angeschlossen ist, und alle Taster werden parallel geschaltet. Eine Stelle hinzuzufügen bedeutet, einen Taster hinzuzufügen, ohne die anderen anzufassen. Ein Taster kostet in der Regel auch weniger als ein Kreuzschalter.</p>
+<p>Bei drei Stellen haben beide Lösungen ihre Berechtigung: Der Kreuzschalter erspart ein Gerät im Verteiler und das leise Klacken des Stromstoßschalters; der Stromstoßschalter vereinfacht die Kabel und hält den Weg zu einer Zentralsteuerung oder zur <a href="domotique-introduction.html">Hausautomation</a> offen.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Falsch bestimmte Paare</strong> am Kreuzschalter: Die beiden korrespondierenden Leitungen desselben Wechselschalters kommen an einer Eingangs- und einer Ausgangsklemme an. Der Kreuzschalter verbindet dann in einer Stellung die korrespondierenden Leitungen miteinander, und die Lampe reagiert nicht mehr richtig.</li>
+  <li><strong>Kreuzschalter am Ende der Kette</strong>: Er kann weder die Phase richtig aufnehmen noch die Lampe richtig versorgen.</li>
+  <li><strong>Neutralleiter in den Schaltern</strong>: Ein einpoliger Schalter wird nie in den Neutralleiter gesetzt (A.O.E.A., 5.3.3.2 c); der Neutralleiter geht direkt zur Lampe.</li>
+</ul>
+<p>In einem <a href="lire-unifilaire.html">Einstrich-Schema</a> liest sich die Schaltung wie eine Kette: Wechselschalter, Kreuzschalter, Wechselschalter, dann der Lichtpunkt. Jede neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="controle-organisme-agree.html">zugelassenen Stelle</a> kontrolliert.</p>

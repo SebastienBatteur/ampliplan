@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Testing an RCD: test button and measurement — Ampliplan</title>
+<meta name="description" content="An RCD’s test button, the test with a tester and the tripping time: what each test checks and what Ampliplan expects.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/test-differentiel.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/test-differentiel.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/test-differentiel.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/test-differentiel.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/test-differentiel.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/test-differentiel.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Testing an RCD","description":"An RCD’s test button, the test with a tester and the tripping time: what each test checks and what Ampliplan expects.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/test-differentiel.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Testing an RCD","item":"https://ampliplan.org/en/apprendre/test-differentiel.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Testing an RCD: test button and measurement — Ampliplan">
+<meta property="og:description" content="An RCD’s test button, the test with a tester and the tripping time: what each test checks and what Ampliplan expects.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/test-differentiel.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/test-differentiel.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/test-differentiel.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/test-differentiel.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#controles">Inspections, measurements and faults</a></nav>
+  <article>
+  <h1>Testing an RCD</h1>
+  <p class="lead">The <a href="lexique.html#differentiel">RCD</a> is the protective device that limits the danger when current escapes to earth, for example through a person touching a live part. It greatly reduces the risk, without being an absolute guarantee: it does not react, for example, to contact between the phase and the neutral. And it still has to work on the day it is needed. There are two ways to test it: the <strong>test button</strong>, which anyone can use, and the <strong>test with a measuring instrument</strong>, carried out by the installer and by the approved body.</p>
+
+<h2 id="rappel">Reminder: what an RCD does</h2>
+<p>An RCD constantly compares the current leaving through the <a href="lexique.html#phase">phase</a> with the current returning through the <a href="lexique.html#neutre">neutral</a>. If part of it is missing, it is escaping elsewhere, to earth or through a person. As soon as this difference reaches its sensitivity (30 mA or 300 mA, for example), it trips. See <a href="differentiel.html">The RCD</a>.</p>
+<p>In a new installation in Belgium, there is a main RCD of 300 mA at most, and RCDs of 30 mA at most (high sensitivity) for the circuits of sockets (except sockets reserved for fixed appliances), lighting, the bathroom, the washing machine, the tumble dryer and the dishwasher (RGIE, 4.2.4.3 b).</p>
+
+<h2 id="bouton">The test button</h2>
+<p>Each RCD has a button marked “T” or “Test”. When you press it, you deliberately create a small internal leak: the RCD must trip immediately, and all the circuits it protects are switched off.</p>
+<ol>
+  <li>Warn the occupants and switch off sensitive appliances (a computer in use, for example).</li>
+  <li>Press the test button briefly.</li>
+  <li>The lever must flip to the down position.</li>
+  <li>Raise the lever to reset.</li>
+  <li>Reset the clocks on the appliances that need it (oven, alarm clock).</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="The test button in three steps: 1, press the T button on the RCD, which simulates an internal leak; 2, the RCD trips, its lever drops to the down position and the circuits are switched off; 3, raise the lever to reset and the power comes back.">
+    <rect class="box" x="40" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="80" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="84" y="60" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="75" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="95" y="149" text-anchor="middle">T</text>
+    <text class="s" x="95" y="176" text-anchor="middle">30 mA</text>
+    <rect class="box" x="265" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="305" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="309" y="90" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="300" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="320" y="149" text-anchor="middle">T</text>
+    <text class="s" x="320" y="176" text-anchor="middle">30 mA</text>
+    <rect class="box" x="490" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="530" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="534" y="60" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="525" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="545" y="149" text-anchor="middle">T</text>
+    <text class="s" x="545" y="176" text-anchor="middle">30 mA</text>
+    <path class="acc" d="M20 144 H70 M70 144 l -7 -5 M70 144 l -7 5"/>
+    <path d="M162 115 H253 M253 115 l -8 -5 M253 115 l -8 5"/>
+    <path d="M387 115 H478 M478 115 l -8 -5 M478 115 l -8 5"/>
+    <text class="b" x="95" y="214" text-anchor="middle">1. Press T</text>
+    <text class="m" x="95" y="232" text-anchor="middle">simulated internal leak</text>
+    <text class="b" x="320" y="214" text-anchor="middle">2. It trips</text>
+    <text class="m" x="320" y="232" text-anchor="middle">circuits switched off</text>
+    <text class="b" x="545" y="214" text-anchor="middle">3. Reset</text>
+    <text class="m" x="545" y="232" text-anchor="middle">raise the lever</text>
+  </svg>
+  <figcaption>Pressing “T” must make the lever drop at once. If it does not flip, the RCD must be checked by an electrician.</figcaption>
+</figure>
+<p>The test button checks that <strong>the tripping mechanism works</strong>. An RCD that is never used can seize up: testing it regularly, as manufacturers recommend, keeps it in working order. If the lever does not flip, the RCD must be checked by an electrician without delay.</p>
+
+<h2 id="limites">What the button does not tell you</h2>
+<p>The test button simulates a fixed leak, inside the device. It does not check:</p>
+<ul>
+  <li>that the RCD trips <strong>at the right current</strong> (for example 30 mA, and not 60 mA);</li>
+  <li>that it trips <strong>fast enough</strong>;</li>
+  <li>that the downstream installation is properly connected to earth.</li>
+</ul>
+<p>For that, a test with a measuring instrument is needed.</p>
+
+<h2 id="mesure">The test with a measuring instrument</h2>
+<p>The installer and the approved body use an RCD tester (often built into an installation tester). Plugged into a socket or connected to a protected circuit, the instrument creates a controlled leak to earth, of a precise value, and measures two things:</p>
+<ul>
+  <li>the <strong>current</strong> at which the RCD trips;</li>
+  <li>the <strong>tripping time</strong>, in milliseconds (ms), at the rated residual current (the sensitivity marked on the device).</li>
+</ul>
+<p>This test is carried out live: it is reserved for a competent person with the right equipment. It is not a test to do yourself, nor with a simple plug-in socket tester with indicator lights: even though some of these testers have an “RCD” button, they do not measure the tripping time and do not replace the test with a measuring instrument.</p>
+
+<h2 id="valeurs">The values expected in Ampliplan</h2>
+<p>The RGIE does not set a maximum time per type of RCD: it imposes a general safety curve (permissible duration according to the touch voltage). Ampliplan uses the usual maximum values from the RCD product standards, at the rated residual current:</p>
+<table>
+  <thead><tr><th>RCD</th><th>Maximum tripping time (Ampliplan)</th></tr></thead>
+  <tbody>
+    <tr><td>Ordinary RCD (30 mA, 300 mA…)</td><td>300 ms</td></tr>
+    <tr><td>Selective RCD (marked “S”)</td><td>500 ms</td></tr>
+  </tbody>
+</table>
+<p>A selective RCD is deliberately delayed: placed at the head of the installation, it gives the 30 mA RCDs below it time to trip first. That way, a fault on one circuit does not leave the whole house without power.</p>
+<p>Example: a 30 mA RCD that trips in 25 ms complies. An ordinary 300 mA RCD that takes 420 ms exceeds the reference value: Ampliplan displays “Trip time of 420 ms, above the reference value of 300 ms” and advises having the RCD checked, then repeating the test.</p>
+
+<h2 id="voltaplan">Entering the tests in Ampliplan</h2>
+<p>In the Project tab of <a href="../../app/">Ampliplan</a>, each RCD drawn in the diagram has its own test line: tripping time in ms and result (compliant or non-compliant).</p>
+<ul>
+  <li>With no test entered, the application indicates that the test and the tripping time still have to be checked on site.</li>
+  <li>A test entered as “non-compliant” is flagged as a non-compliance, with the advice to replace or check the RCD, then repeat the test.</li>
+  <li>A time above the reference value is flagged as a warning, to be confirmed: repeat the test, then have the RCD checked. These values come from the device standards, not from the RGIE.</li>
+</ul>
+<p>The printed file lists each RCD on the “Measurements and tests” page, with the circuits it protects, the measured time and the requirement. These values prepare the inspection; it is the approved body that carries out the official inspection, and its report certifies that the RCDs are suited to the earth resistance (RGIE, 6.4.6.4) (see <a href="controle-organisme-agree.html">The inspection by an approved body</a>).</p>
+
+<h2 id="echec">If the test fails</h2>
+<p>An RCD that does not trip, or trips too late, no longer protects properly. It must be replaced with an equivalent device (same sensitivity, same type, suitable rating) by an electrician. Never try to bypass it in the meantime: without it, contact with a live part can be fatal. If, on the contrary, your RCD trips too often, see <a href="differentiel-qui-saute.html">The RCD keeps tripping: what to do?</a></p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>The <strong>test button</strong> checks that the RCD’s mechanism works; it should be pressed regularly.</li><li>It measures neither the actual sensitivity nor the tripping time: that is the job of a <strong>measuring instrument</strong>.</li><li>In Ampliplan, the RCD must trip at its rated current within <strong>300 ms at most</strong> (500 ms for a selective “S” RCD).</li><li>An RCD that does not trip during the test must be checked or replaced.</li><li>During the inspection, the approved body checks the RCDs and whether they suit the earth resistance.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>How often should the test button be pressed?</summary><div>Regularly, at the frequency stated in the manufacturer’s instructions. The button exercises the mechanism, which can seize up if it is never used. Warn the occupants: the circuits concerned will be switched off for a moment.</div></details>
+    <details><summary>The RCD will not reset after the test: what should I do?</summary><div>Push the lever firmly down and then up again. If it refuses to stay on even though no appliance is faulty, call an electrician: the RCD or a downstream circuit needs to be examined.</div></details>
+    <details><summary>Why does my RCD not trip when I press test?</summary><div>It is a sign of failure: it might not trip during a real fault either. Have it checked and, if necessary, replaced by an electrician, without delay.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy.</li><li>Documentation from manufacturers of residual current devices.</li><li>Ampliplan: rules on RCD testing and the “Measurements and tests” page of the printed file.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="resistance-de-terre.html">← Earth electrode resistance</a><a class="next" href="differentiel-qui-saute.html">The RCD keeps tripping: what to do? →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="differentiel.html">The RCD (30 mA, 300 mA)</a><span>How an RCD works, why 300 mA at the origin and 30 mA for some circuits in Belgium, and what types AC, A, F and B mean.</span></li><li><a href="differentiel-qui-saute.html">The RCD keeps tripping: what to do?</a><span>Your RCD trips and will not stay on? A simple, careful method to find the appliance or circuit at fault, and when to call an electrician.</span></li><li><a href="controle-organisme-agree.html">Inspection by an approved body</a><span>New installation, modification or sale: what the inspection by an approved body is for, which documents to prepare and which measurements are made.</span></li><li><a href="organiser-tableau.html">Organising the electrical board</a><span>Main RCD, 30 mA RCDs, circuit breakers, spare space and labels: how to organise a Belgian electrical board that is clear, safe and easy to troubleshoot.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Inspections, measurements and faults</h2><ul class="learn-list"><li><a href="controle-organisme-agree.html">Inspection by an approved body</a><span>New installation, modification or sale: what the inspection by an approved body is for, which documents to prepare and which measurements are made.</span></li><li><a href="continuite.html">The continuity test</a><span>What the continuity test of protective conductors and equipotential bonding is for, how it works and what makes it fail.</span></li><li><a href="resistance-isolement.html">Insulation resistance</a><span>What the insulation resistance of an electrical installation measures, why it drops (damp, damaged cable) and what value the RGIE requires.</span></li><li><a href="resistance-de-terre.html">Earth electrode resistance</a><span>Earth electrode resistance: what it measures, how it is measured, and how Ampliplan reads the 30 Ω and 100 Ω thresholds.</span></li><li><a href="differentiel-qui-saute.html">The RCD keeps tripping: what to do?</a><span>Your RCD trips and will not stay on? A simple, careful method to find the appliance or circuit at fault, and when to call an electrician.</span></li><li><a href="disjoncteur-qui-saute.html">The circuit breaker keeps tripping: what to do?</a><span>A circuit breaker that trips signals an overload or a short circuit. How to tell them apart, find the appliance at fault and when to call an electrician.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

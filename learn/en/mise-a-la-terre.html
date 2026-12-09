@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Earthing",
+  "pageTitle": "Earthing: earth loop, earth rod, disconnector — Ampliplan",
+  "description": "What an installation’s earth is for, earth loop or earth rod, the role of the earth disconnector and of the earth bar, and earth resistance values to aim for.",
+  "rubrique": "protections",
+  "order": 5,
+  "related": ["resistance-de-terre", "differentiel", "liaisons-equipotentielles", "couleurs-des-fils"],
+  "retenir": [
+    "The earth gives the fault current a safe path, so that it does not flow through a person touching a faulty appliance.",
+    "It works <strong>together with the RCD</strong>: the leakage current flows away through the earth and the RCD trips.",
+    "The earth electrode is an <strong>earth loop</strong> at the bottom of the foundation trench, mandatory for a domestic installation in a new building whose foundation trenches reach at least 60 cm, supplemented where necessary, or replaced when it is impossible, by <strong>earth rods</strong> or a buried conductor.",
+    "The earth disconnector makes it possible to separate the earth electrode from the installation in order to measure its resistance.",
+    "In a home, the RGIE requires an earth resistance <strong>below 100 Ω</strong>; above 30 Ω, it also requires additional RCDs (RGIE, 4.2.4.3 b)."
+  ],
+  "faq": [
+    { "q": "My old house has no earth: is it dangerous?", "a": "Without an earth, a faulty metal casing can remain live until someone touches it; a 30 mA RCD greatly reduces this risk but does not replace the earth. Having an earth electrode installed by an electrician is a major improvement. The inspection by an approved body will tell you what is required in your case." },
+    { "q": "Can the earth be connected to a water pipe?", "a": "A water pipe must not be used as an earth electrode: it may be plastic along part of its route, or be replaced one day. On the other hand, the metal pipes entering the building are connected to the earth by the equipotential bonding." },
+    { "q": "Why is the earth always green-and-yellow?", "a": "So that nobody confuses it with another conductor: in a compliant installation, green-and-yellow is reserved for the protective conductor, and the insulated protective conductor is green-and-yellow, with a few exceptions provided for by the RGIE (certain flexible or pre-assembled cables). An old installation may also have an earth of another colour, or even a misused green-and-yellow wire. The colour therefore never proves what a wire does: only a check with a suitable instrument can." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "RGIE, Book 1: 4.2.3.2 (earth electrode resistance below 100 Ω), 4.2.4.3 b (above 30 Ω), 5.4.2.1 (earth loop and supplementary earth electrodes), 5.4.3 (protective conductors, earth disconnector)." },
+    { "label": "Ampliplan: rules R-EARTH-MISSING, R-EARTH-30 and R-EARTH-VALUE of the inspection aid (src/rules/be/rgie.ts)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead"><strong>Earthing</strong> connects the metal parts of the installation and of the appliances to the ground, through a network of green-and-yellow conductors. Invisible day to day, it becomes essential the day an appliance develops a fault: it prevents its casing from remaining live, and it allows the <a href="differentiel.html">RCD</a> to trip.</p>
+
+<h2 id="pourquoi">Why an earth?</h2>
+<p>Imagine a washing machine with a metal casing in which a worn internal wire touches the metal sheet. Without an earth, the casing ends up at 230 V relative to the ground. Nothing happens… until someone touches it while standing on damp tiles: the current then flows through their body to reach the ground. This is an <a href="lexique.html#electrisation">electric shock</a>, sometimes fatal.</p>
+<p>With an earth, the casing is connected to the ground by a conductor of very low resistance. When the fault occurs, the current flows away along this path: the casing voltage stays limited and the RCD, which sees that part of the current is not returning through the neutral, cuts off the circuit. The earth and the RCD therefore work as a pair: one opens the path, the other cuts off.</p>
+
+<h2 id="elements">The parts of an earthing installation</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Cross-section of a house. At the bottom of the foundation trench, below the outer walls, the earth loop (the earth electrode). The earthing conductor runs up to the earth bar in the board, through the earth disconnector. From the earth bar, the green-and-yellow protective conductors go to the light point, to the socket, and through the socket to the casing of the washing machine.">
+    <rect class="f-warn" x="15" y="230" width="610" height="75"/>
+    <path class="thin" d="M60 230 V70 L320 20 L580 70 V230"/>
+    <path d="M15 230 H625"/>
+    <rect class="box" x="60" y="230" width="30" height="40"/>
+    <rect class="box" x="550" y="230" width="30" height="40"/>
+    <rect class="box" x="100" y="100" width="120" height="110" rx="10"/>
+    <path class="pe" d="M55 282 H585"/>
+    <path class="pe2" d="M55 282 H585"/>
+    <path class="pe" d="M130 190 V282"/>
+    <path class="pe2" d="M130 190 V282"/>
+    <path class="pe" d="M180 100 V80 H400 V88"/>
+    <path class="pe2" d="M180 100 V80 H400 V88"/>
+    <path class="pe" d="M205 185 H290 M330 185 H430"/>
+    <path class="pe2" d="M205 185 H290 M330 185 H430"/>
+    <text class="b" x="160" y="122" text-anchor="middle">Board</text>
+    <text class="m" x="160" y="172" text-anchor="middle">earth bar</text>
+    <rect class="f-ink" x="115" y="180" width="90" height="10"/>
+    <rect class="box" x="122" y="213" width="16" height="12" rx="2"/>
+    <text class="m" x="145" y="224">disconnector</text>
+    <circle cx="400" cy="100" r="12"/>
+    <path d="M392 92 L408 108 M392 108 L408 92"/>
+    <text class="m" x="420" y="104">light point</text>
+    <text class="m" x="200" y="70">protective conductors</text>
+    <rect class="box" x="290" y="165" width="40" height="40" rx="8"/>
+    <circle cx="303" cy="185" r="4"/>
+    <circle cx="317" cy="185" r="4"/>
+    <text class="m" x="310" y="222" text-anchor="middle">socket</text>
+    <rect class="box" x="430" y="140" width="100" height="90" rx="10"/>
+    <text class="b" x="480" y="190" text-anchor="middle">Washer</text>
+    <text class="m" x="140" y="262">earthing conductor</text>
+    <text class="m" x="320" y="302" text-anchor="middle">earth loop (earth electrode)</text>
+  </svg>
+  <figcaption>The whole earth network ends at the earth bar in the board: on one side the earth loop laid at the bottom of the foundation trench, through the disconnector; on the other the green-and-yellow protective conductors of each circuit.</figcaption>
+</figure>
+<ul>
+  <li><strong>The earth electrode</strong>: the buried part, in contact with the ground.</li>
+  <li><strong>The earthing conductor</strong>: it connects the earth electrode to the board, through the earth disconnector.</li>
+  <li><strong>The earth bar</strong> (or main earthing terminal): in the board, this is where the earthing conductor, the circuits’ <a href="lexique.html#conducteur-de-protection">protective conductors</a> and the <a href="liaisons-equipotentielles.html">equipotential bonding</a> meet.</li>
+  <li><strong>The protective conductors</strong>: the green-and-yellow wire of each cable, which runs to each socket, each light point and each <a href="lexique.html#classe-i">Class I</a> appliance (appliance with a metal casing connected to earth).</li>
+</ul>
+
+<h2 id="boucle-piquet">Earth loop or earth rod</h2>
+<p>The <a href="lexique.html#boucle-de-terre">earth loop</a> is a bare copper conductor (or lead-sheathed in corrosive ground) of at least 35 mm², laid at the bottom of the foundation trench vertically below the outer walls, running all the way round the building. It is covered with good soil and touches neither the concrete nor the reinforcement of the foundations, and its ends remain accessible. For a domestic installation, in any new building where the trenches for all or part of the foundations reach at least 60 cm, it is <strong>mandatory</strong> (RGIE, 5.4.2.1 b): it is laid at the start of the building work, before the foundations are poured, and it offers a large contact area with the ground. So it is not the electrician arriving at the end of the works who can lay it: it has to be planned from the structural work stage.</p>
+<p>The <a href="lexique.html#piquet-de-terre">earth rod</a> is a metal rod driven vertically into the ground, over at least 1.50 m. The RGIE classes it among the “supplementary earth electrodes”, together with the horizontally buried conductor: it is used when a loop cannot be laid, for example in an existing building, or when the loop does not give a low enough value. If a single rod is not enough, others are added, spaced apart and connected together.</p>
+<p>The quality of the earth electrode depends a lot on the soil: damp, clayey soil conducts better than dry, sandy or rocky soil.</p>
+
+<h2 id="sectionneur">The earth disconnector</h2>
+<p>The earth disconnector is a removable device fitted on the earthing conductor, between the earth electrode and the earth bar. By opening it, which is only possible with a tool (RGIE, 5.4.3.5), the earth electrode is separated from the rest of the installation: this is essential to measure its resistance correctly. It must remain accessible; its location is in fact one of the project details in Ampliplan. In normal service, it obviously remains closed.</p>
+
+<h2 id="valeurs">What earth resistance to aim for?</h2>
+<p>The <a href="lexique.html#resistance-de-terre">earth resistance</a> (or earth electrode resistance), in <a href="lexique.html#ohm">ohms</a>, shows how easily current passes from the earth electrode into the ground. The RGIE requires it to be “as low as possible” and, in a domestic installation, <strong>below 100 Ω</strong> (RGIE, 4.2.3.2). Here is what this implies:</p>
+<table>
+  <thead><tr><th>Measured resistance</th><th>What the RGIE requires (domestic installation)</th></tr></thead>
+  <tbody>
+    <tr><td>30 Ω or less</td><td>No additional requirement on this point.</td></tr>
+    <tr><td>More than 30 Ω, but less than 100 Ω</td><td>At least <strong>two</strong> 30 mA RCDs for the circuits that must have one, each with <strong>16 sockets at most</strong> (a fixed appliance, or a group of fixed appliances under the same control, counts as one socket); and, for the circuits connected directly downstream of the main RCD (fixed appliances…), an RCD of <strong>100 mA at most</strong> per circuit or group of circuits (RGIE, 4.2.4.3 b). An installation started before 1<sup>st</sup> June 2023 may keep one 30 mA RCD for all the lighting and one 30 mA RCD for each other circuit or group of circuits with 16 sockets at most (RGIE, 6.5.8.1; for older installations, 8.2.1 and 8.2.2).</td></tr>
+    <tr><td>100 Ω or more</td><td>Non-compliant: for a domestic installation, the RGIE requires an earth electrode resistance <strong>below 100 Ω</strong> (RGIE, 4.2.3.2). The earth electrode must be improved before the inspection.</td></tr>
+  </tbody>
+</table>
+<p>Above 30 Ω, Ampliplan checks that the additional measures are drawn and flags those that are missing; from 100 Ω, it flags a non-compliance. The measurement is made with a suitable instrument, during the inspection by the <a href="lexique.html#organisme-agree">approved body</a> or by the installer. See <a href="resistance-de-terre.html">Measuring the earth resistance</a>.</p>
+
+<h2 id="erreurs">Mistakes to avoid</h2>
+<ul>
+  <li><strong>Using green-and-yellow for anything</strong> other than the earth, or a wire of another colour for the earth. See <a href="couleurs-des-fils.html">Wire colours</a>.</li>
+  <li><strong>Connecting the earth to the neutral</strong> in a socket or an appliance: this is forbidden downstream of the RCD (RGIE, 5.3.5.3 g); the RCD would trip, or might no longer do its job, and a broken neutral could make the casings live.</li>
+  <li><strong>Leaving out the earth</strong> at a light point “because the current lamp does not need it”: in a domestic installation, all wiring systems include a protective conductor, except those ending at switches, those at safety extra-low voltage and those upstream of the main RCD (RGIE, 5.4.3.6). A future metal light fitting will need it.</li>
+  <li><strong>Interrupting the protective conductor</strong> with a switch or a fuse: this is forbidden, the only exception being the earth disconnector provided for the measurement (RGIE, 5.4.3.5).</li>
+</ul>
+<p>As always, before working on a circuit, switch off the power and check that there is no voltage. Work on the earth electrode and on the earth bar is done with the installation switched off.</p>

@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Der Spannungsfall",
+  "pageTitle": "Spannungsfall in einem Kabel: einfach berechnet — Ampliplan",
+  "description": "Warum die Spannung am Ende eines langen Kabels sinkt, die einfache Formel zur Berechnung mit Zahlenbeispiel und was Ampliplan für jeden Stromkreis prüft.",
+  "rubrique": "cables",
+  "order": 4,
+  "related": ["section-des-cables", "resistance-loi-ohm", "tension", "disjoncteur"],
+  "retenir": [
+    "Das Kabel hat einen Widerstand: Ein Teil der Spannung geht unterwegs verloren, und zwar umso mehr, je länger und dünner das Kabel ist.",
+    "Einfache Formel bei Einphasenstrom, für eine ohmsche Last: ΔU = 2 × ρ × L × I ÷ S (ρ ≈ 0,0225 Ω·mm²/m für Kupfer im Betrieb).",
+    "Doppelte Länge bedeutet doppelten Spannungsfall; doppelter Querschnitt halbiert ihn.",
+    "Die A.O.E.A. legt keinen Prozentsatz fest: Sie verweist auf die Regeln der Technik. Ampliplan wendet 3 % (Beleuchtung) und 5 % (andere Verwendungen) an, Richtwerte der IEC 60364-5-52.",
+    "Abhilfen: größerer Querschnitt, kürzerer Stromkreis oder ein in zwei geteilter Stromkreis."
+  ],
+  "faq": [
+    { "q": "Ist ein Spannungsfall gefährlich?", "a": "Nicht direkt, aber er weist auf einen zu langen oder zu dünnen Stromkreis hin: Die Geräte erhalten weniger Spannung (Motoren, die sich abmühen, weniger wirksame Beleuchtung), und das Kabel gibt Energie als Wärme ab. Ein sehr langer Stromkreis kann außerdem verhindern, dass der Leitungsschutzschalter bei einem Kurzschluss an seinem Ende schnell genug abschaltet." },
+    { "q": "Warum in der Formel mit 2 multiplizieren?", "a": "Der Strom fließt über die Phase hin und über den Neutralleiter zurück: Er legt die Länge des Kabels zweimal zurück. Bei symmetrischem Drehstrom verwendet man √3 (etwa 1,73) statt 2 und vergleicht das Ergebnis mit 400 V statt 230 V." },
+    { "q": "Schreibt die A.O.E.A. einen höchstzulässigen Spannungsfall vor?", "a": "Sie schreibt keine Zahl vor. Sie verlangt, dass der Spannungsfall mit einem sicheren Betrieb der Geräte vereinbar bleibt und auf die Werte der Regeln der Technik begrenzt wird (A.O.E.A., 5.2.1.2 b und 5.2.5). Die oft genannten 3 % und 5 % stammen aus einem informativen Anhang der Norm IEC 60364-5-52: Es sind Richtwerte, keine belgischen Grenzwerte aus der Vorschrift." },
+    { "q": "Muss man die genaue Länge der Kabel kennen?", "a": "Eine gute Schätzung genügt, um ein Problem zu erkennen. Ampliplan kann jede Länge anhand des Lageplans schätzen (Weg entlang der Wände, Auf- und Abstiege, 10 % Zuschlag); eine gemessene und eingegebene Länge hat immer Vorrang." }
+  ],
+  "sources": [
+    { "label": "Ampliplan, Dokumentation der Berechnungen (docs/calc.md): konventionelles Verfahren der IEC 60364-5-52, Anhang G, spezifischer Widerstand von Kupfer im Betrieb 0,0225 Ω·mm²/m." },
+    { "label": "IEC 60364-5-52 (Errichten von Niederspannungsanlagen, Auswahl und Errichtung elektrischer Betriebsmittel, Kabel- und Leitungsanlagen), Anhang G." },
+    { "label": "A.O.E.A., Buch 1: Unterabschnitt 5.2.1.2 b (Auswahl der Leitungen, S. 129) und Abschnitt 5.2.5 (Spannungsfall begrenzt auf die Werte der Regeln der Technik, S. 138)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Schließen Sie eine Bohrmaschine am Ende einer 50-Meter-Verlängerung an: Sie dreht etwas langsamer als neben dem Verteiler. Der Grund ist der <strong>Spannungsfall</strong>: Das Kabel selbst verbraucht einen Teil der Spannung. Dieser Artikel erklärt, woher er kommt, wie man ihn mit einer einfachen Formel abschätzt und wie Ampliplan ihn für jeden Stromkreis prüft.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Ein Kupferleiter ist nicht perfekt: Er hat einen kleinen <a href="resistance-loi-ohm.html">Widerstand</a>. Nach dem ohmschen Gesetz erzeugt ein Strom, der durch einen Widerstand fließt, eine Spannungsdifferenz an dessen Klemmen (U = R × I). Ein Teil der 230 V des Verteilers bleibt also „im Kabel“, und das Gerät am Ende erhält etwas weniger.</p>
+<p>Dieser Verlust hängt von drei Dingen ab:</p>
+<ul>
+  <li>der <strong>Länge</strong> des Kabels: Je länger es ist, desto größer ist sein Widerstand;</li>
+  <li>dem <a href="lexique.html#section">Querschnitt</a>: Je kleiner er ist, desto größer ist der Widerstand;</li>
+  <li>dem <strong>Strom</strong>: Je leistungsstärker das Gerät ist, desto größer ist der Verlust.</li>
+</ul>
+
+<h2 id="formule">Die einfache Formel</h2>
+<p>Für einen einphasigen Stromkreis mit 230 V lässt sich der <a href="lexique.html#chute-de-tension">Spannungsfall</a> so abschätzen:</p>
+<p><strong>ΔU = 2 × ρ × L × I ÷ S</strong></p>
+<ul>
+  <li>ΔU: Spannungsfall, in Volt;</li>
+  <li>2: Der Strom fließt über die Phase hin und über den Neutralleiter zurück;</li>
+  <li>ρ (rho): der spezifische Widerstand von Kupfer, etwa <strong>0,0225 Ω·mm²/m</strong> bei Betriebstemperatur (kaltes Kupfer ist etwas besser, aber ein Kabel im Betrieb erwärmt sich);</li>
+  <li>L: die Länge des Kabels, in Metern (einfach, nicht hin und zurück);</li>
+  <li>I: der Strom, in Ampere;</li>
+  <li>S: der Querschnitt, in mm².</li>
+</ul>
+<p>Das Ergebnis wird oft in Prozent der Spannung angegeben: ΔU % = 100 × ΔU ÷ 230.</p>
+<p>Diese Formel gilt für eine ohmsche Last (Wasserkocher, Heizkörper, Warmwasserbereiter) und für die kleinen Querschnitte eines Hauses. Für einen Motor oder ein Kabel mit großem Querschnitt fügt das vollständige Verfahren einen Term hinzu, der vom Leistungsfaktor und von der Reaktanz des Kabels abhängt: Die einfache Formel gibt dann eine Größenordnung.</p>
+
+<h2 id="exemples">Zwei Zahlenbeispiele</h2>
+<p><strong>Ein Wasserkocher mit 2 000 W</strong> am Ende eines Steckdosenstromkreises in 2,5 mm², 30 Meter vom Verteiler entfernt. Der Strom beträgt etwa 2 000 ÷ 230 ≈ 8,7 A. Der Spannungsfall beträgt 2 × 0,0225 × 30 × 8,7 ÷ 2,5 ≈ 4,7 V, also etwa 2 % von 230 V.</p>
+<p><strong>Derselbe Stromkreis, bis zum Nennstrom</strong> seines Leitungsschutzschalters (20 A) belastet: 2 × 0,0225 × 30 × 20 ÷ 2,5 = 10,8 V, also 4,7 %. Das ist der ungünstigste Fall: Der Stromkreis führt alles, was seine Schutzeinrichtung zulässt.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 295" role="img" aria-label="Ein Kabel von 2,5 mm² und 30 Metern verbindet den Verteiler mit einem Gerät. Unter dem Kabel zeigt ein Diagramm die Spannung, die mit der Entfernung gleichmäßig sinkt: Am Ende fehlen 4,7 Volt mit einem Wasserkocher von 8,7 Ampere und 10,8 Volt mit 20 Ampere, dem Nennstrom des Leitungsschutzschalters.">
+    <rect class="box" x="20" y="30" width="100" height="50" rx="10"/>
+    <text class="b" x="70" y="60" text-anchor="middle">Verteiler</text>
+    <rect class="box" x="520" y="30" width="100" height="50" rx="10"/>
+    <text class="b" x="570" y="60" text-anchor="middle">Gerät</text>
+    <line class="ph" x1="120" y1="55" x2="520" y2="55"/>
+    <text class="m" x="320" y="45" text-anchor="middle">Kabel 2,5 mm², 30 m</text>
+    <line x1="120" y1="110" x2="120" y2="262"/>
+    <line x1="120" y1="262" x2="525" y2="262"/>
+    <text class="m" x="112" y="129" text-anchor="end">230 V</text>
+    <text class="m" x="112" y="200" text-anchor="end">Spannung</text>
+    <line class="thin dash" x1="120" y1="125" x2="520" y2="125"/>
+    <text class="m" x="530" y="129">ohne Strom</text>
+    <line class="acc" x1="120" y1="125" x2="520" y2="177"/>
+    <text class="b" x="530" y="175">−4,7 V</text>
+    <text class="m" x="530" y="190">8,7 A</text>
+    <line class="bad" x1="120" y1="125" x2="520" y2="245"/>
+    <text class="b t-bad" x="530" y="243">−10,8 V</text>
+    <text class="m" x="530" y="258">20 A</text>
+    <text class="m" x="120" y="279" text-anchor="middle">0 m</text>
+    <text class="m" x="320" y="279" text-anchor="middle">Entfernung vom Verteiler</text>
+    <text class="m" x="520" y="279" text-anchor="middle">30 m</text>
+  </svg>
+  <figcaption>Entlang des Kabels sinkt die Spannung gleichmäßig. Nach 30 m in 2,5 mm² fehlen 4,7 V mit dem Wasserkocher (8,7 A) und 10,8 V beim Nennstrom von 20 A. Der senkrechte Maßstab ist vergrößert.</figcaption>
+</figure>
+<p>Diese Beispiele zeigen die beiden Stellschrauben: Der Spannungsfall ist <strong>proportional zur Länge</strong> (60 Meter ergäben das Doppelte) und <strong>umgekehrt proportional zum Querschnitt</strong> (4 mm² statt 2,5 würden ihn um mehr als ein Drittel verringern).</p>
+
+<h2 id="cumul">Der Spannungsfall summiert sich ab dem Zähler</h2>
+<p>Der Strom eines Stromkreises beginnt nicht am Leitungsschutzschalter: Er kommt vom Zähler, läuft über die Verbindung zum Verteiler, manchmal über die Zuleitung eines Unterverteilers. Jedes dieser Kabel hat seinen eigenen Spannungsfall, der zu dem des Stromkreises hinzukommt. Ein Unterverteiler in einer entfernten Garage, der über ein schon langes Kabel versorgt wird, lässt seinen Stromkreisen weniger Spielraum.</p>
+
+<h2 id="voltaplan">Was Ampliplan berechnet</h2>
+<p>In <a href="../app/">Ampliplan</a> berechnet die Ansicht A.O.E.A.-Prüfung für jeden Stromkreis, sobald die Länge der Kabel bekannt ist:</p>
+<ul>
+  <li>den <strong>Spannungsfall beim Nennstrom</strong> der Schutzeinrichtung, auf dem ungünstigsten Weg des Stromkreises (dem entferntesten Punkt): Das ist die vorsichtige Berechnung, die immer verfügbar ist;</li>
+  <li>den <strong>kumulierten Spannungsfall ab dem Zähler</strong>, unter Hinzunahme der bekannten vorgeschalteten Kabel (Verbindung zum Verteiler, Zuleitung eines Unterverteilers);</li>
+  <li>den <strong>Spannungsfall mit dem tatsächlichen Strom</strong>, wenn die Leistung jedes Geräts des Stromkreises eingegeben ist: Jeder Kabelabschnitt führt dann nur den Strom der Geräte, die hinter ihm liegen.</li>
+</ul>
+<p>Die A.O.E.A. legt keinen höchstzulässigen Prozentsatz fest: Sie verlangt, dass der Spannungsfall mit einem sicheren Betrieb der Geräte vereinbar bleibt, und begrenzt ihn auf die Werte der Regeln der Technik (A.O.E.A., 5.2.1.2 b und 5.2.5). Ampliplan vergleicht das Ergebnis daher mit anerkannten Richtwerten: 3 % für einen reinen Beleuchtungsstromkreis und 5 % für die anderen Verwendungen, Referenzwerte, die gemeinhin dem Anhang G (informativ) der IEC 60364-5-52 zugeschrieben werden, den Ampliplan nicht einsehen konnte, für eine Anlage, die aus dem öffentlichen Niederspannungsnetz versorgt wird. Eine Überschreitung wird als Warnung gemeldet, nicht als Verstoß gegen die A.O.E.A. Wenn die Berechnung beim Nennstrom den Grenzwert überschreitet, die Berechnung mit den eingegebenen Leistungen aber darunter bleibt, gilt der Stromkreis nicht als fehlerhaft, doch ein Hinweis erinnert daran, dass dies nur so lange gilt, wie die Lasten diese Leistungen nicht überschreiten.</p>
+<p>Die Längen können eingegeben oder <strong>anhand des Lageplans geschätzt</strong> werden: rechtwinkliger Weg entlang der Wände, Auf- und Abstiege je nach Höhe jedes Punktes, 10 % Zuschlag. Eine geschätzte Länge ist mit „≈“ gekennzeichnet.</p>
+<p>Diese Berechnungen sind <strong>Schätzungen nach dem konventionellen Verfahren</strong>. Sie helfen, einen zu langen Stromkreis oder einen zu kleinen Querschnitt zu erkennen, ersetzen aber weder eine vollständige Studie noch die Beurteilung der <a href="controle-organisme-agree.html">zugelassenen Stelle</a>.</p>
+
+<h2 id="remedes">Was tun, wenn der Spannungsfall zu hoch ist?</h2>
+<ul>
+  <li><strong>Den Querschnitt vergrößern</strong>: zum Beispiel auf einem langen Stromkreis von 2,5 auf 4 mm² wechseln.</li>
+  <li><strong>Den Weg verkürzen</strong>: Ein Kabel, das um das ganze Haus herumführt, lässt sich oft direkter verlegen.</li>
+  <li><strong>Den Stromkreis in zwei teilen</strong>: Jede Hälfte führt weniger Strom über eine kürzere Länge.</li>
+  <li><strong>Die Quelle näher heranbringen</strong>: ein Unterverteiler in der Nähe der entfernten Stromkreise, versorgt über ein Kabel mit großem Querschnitt.</li>
+</ul>
+<p>Ein zu hoher Spannungsfall geht oft mit einem anderen Problem einher: Bei einem Kurzschluss am Ende eines sehr langen Kabels kann der Fehlerstrom zu schwach bleiben, um den Leitungsschutzschalter unverzüglich auslösen zu lassen. Ampliplan berechnet auch diese maximal geschützte Länge. Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a>.</p>

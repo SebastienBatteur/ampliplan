@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Serienschaltung verdrahten (Schema und Übung) — Ampliplan</title>
+<meta name="description" content="Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/double-allumage.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/double-allumage.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/double-allumage.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/double-allumage.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/double-allumage.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/double-allumage.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Die Serienschaltung","description":"Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/double-allumage.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Die Serienschaltung","item":"https://ampliplan.org/de/apprendre/double-allumage.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Serienschaltung verdrahten (Schema und Übung) — Ampliplan">
+<meta property="og:description" content="Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/double-allumage.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/double-allumage.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/double-allumage.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/double-allumage.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#cablages">Beleuchtung und Steckdosen anschließen</a></nav>
+  <article>
+  <h1>Die Serienschaltung</h1>
+  <p class="lead">Mit der Serienschaltung schaltet man <strong>zwei Lampen oder zwei Lampengruppen getrennt</strong> von derselben Stelle aus, mit einem einzigen Gerät: dem Serienschalter. Man findet sie überall, wo sich zwei Beleuchtungen eine Wand teilen: Deckenleuchte und Wandleuchten im Wohnzimmer, Allgemeinbeleuchtung und Spots in der Küche, Lampe und Lüfter im Badezimmer.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Ein Serienschalter besteht aus zwei einfachen <a href="lexique.html#interrupteur">Schaltern</a> unter einer gemeinsamen Abdeckung, mit zwei Tasten. Innen teilen sich die beiden Schalter dieselbe <a href="lexique.html#phase">Phasenzuleitung</a>: Man führt also nur eine einzige Phasenader heran. Jede Taste hat dann ihren eigenen Abgang, der zu „ihrer“ Lampe führt.</p>
+<p>Die Schaltung ist nichts anderes als zwei <a href="simple-allumage.html">Ausschaltungen</a> nebeneinander. Wenn Sie eine Ausschaltung verdrahten können, können Sie auch eine Serienschaltung verdrahten: Man darf nur die beiden Abgänge nicht verwechseln.</p>
+
+<h2 id="bornes">Die Klemmen des Serienschalters</h2>
+<p>Ein Serienschalter hat in der Regel drei Klemmen:</p>
+<ul>
+  <li><strong>L</strong> (oder eine mit einem eingehenden Pfeil gekennzeichnete Klemme): die Phasenzuleitung, gemeinsam für beide Tasten. Bei manchen Modellen gibt es zwei innen miteinander verbundene L-Klemmen; man benutzt nur eine davon, oder die andere dient zum Weiterführen zu einem anderen Gerät.</li>
+  <li><strong>1</strong>: der Abgang der Taste 1, zur Lampe 1.</li>
+  <li><strong>2</strong>: der Abgang der Taste 2, zur Lampe 2.</li>
+</ul>
+<p>Die Kennzeichnung ist von Hersteller zu Hersteller verschieden (L, 1, 2 oder Pfeile, manchmal ein kleines Schema auf der Rückseite des Geräts). Im Zweifel ist die Anleitung oder das auf dem Einsatz aufgedruckte Schema maßgebend.</p>
+
+<h2 id="fils">Die Aufgabe jeder Ader</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Verdrahtungsschema einer Serienschaltung: Die Phase geht vom Verteiler zur Klemme L des Serienschalters; Klemme 1 führt über Schaltdraht 1 zur Lampe 1, Klemme 2 über Schaltdraht 2 zur Lampe 2; Neutralleiter und Erde gehen vom Verteiler zur Lampe 1 und dann zur Lampe 2. Taste 1 ist geschlossen und Lampe 1 leuchtet; Taste 2 ist offen und Lampe 2 aus.">
+    <rect class="box" x="20" y="40" width="130" height="230" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Verteiler</text>
+    <text x="132" y="115" text-anchor="end">L</text>
+    <text x="132" y="205" text-anchor="end">N</text>
+    <text x="132" y="245" text-anchor="end">PE</text>
+    <rect class="box" x="240" y="20" width="170" height="78" rx="10"/>
+    <text class="b" x="325" y="40" text-anchor="middle">Serienschalter</text>
+    <path class="thin" d="M262 73 V60 H358"/>
+    <circle cx="262" cy="76" r="3"/>
+    <circle cx="322" cy="76" r="3"/>
+    <circle cx="380" cy="76" r="3"/>
+    <line x1="300" y1="60" x2="320" y2="73"/>
+    <line x1="358" y1="60" x2="384" y2="52"/>
+    <text class="s" x="254" y="80" text-anchor="end">L</text>
+    <text class="s" x="314" y="80" text-anchor="end">1</text>
+    <text class="s" x="372" y="80" text-anchor="end">2</text>
+    <rect class="box" x="300" y="170" width="130" height="100" rx="10"/>
+    <circle class="f-lit" cx="365" cy="210" r="22"/>
+    <path d="M348 193 L382 227 M348 227 L382 193"/>
+    <text class="b" x="365" y="262" text-anchor="middle">Lampe 1</text>
+    <rect class="box" x="480" y="170" width="130" height="100" rx="10"/>
+    <circle cx="545" cy="210" r="22"/>
+    <path d="M528 193 L562 227 M528 227 L562 193"/>
+    <text class="b" x="545" y="262" text-anchor="middle">Lampe 2</text>
+    <path class="ph" d="M150 110 H262 V98"/>
+    <path class="rt" d="M322 98 V170"/>
+    <path class="rt" d="M380 98 V120 H545 V170"/>
+    <path class="n" d="M150 200 H300"/>
+    <path class="n" d="M430 200 H480"/>
+    <path class="pe" d="M150 240 H300"/>
+    <path class="pe2" d="M150 240 H300"/>
+    <path class="pe" d="M430 240 H480"/>
+    <path class="pe2" d="M430 240 H480"/>
+    <text class="m" x="160" y="102">Phase (braun)</text>
+    <text class="m" x="330" y="150">Schaltdr. 1 (schwarz)</text>
+    <text class="m" x="440" y="112">Schaltdr. 2 (grau)</text>
+    <text class="m" x="160" y="192">Neutralleiter (blau)</text>
+    <text class="m" x="160" y="232">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Zwei Ausschaltungen, die sich dieselbe Phase teilen: Jede Taste hat ihren eigenen Schaltdraht zu ihrer Lampe. Hier ist Taste 1 geschlossen (Lampe 1 leuchtet) und Taste 2 offen (Lampe 2 aus).</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Ader</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → Schalter (Klemme L)</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>Schaltdraht Lampe 1</td><td>Schalter (Klemme 1) → Lampe 1 (Klemme L)</td><td>Schwarz</td></tr>
+    <tr><td>Schaltdraht Lampe 2</td><td>Schalter (Klemme 2) → Lampe 2 (Klemme L)</td><td>Grau (oder schwarz, markiert)</td></tr>
+    <tr><td>Neutralleiter</td><td>Verteiler → Lampe 1 → Lampe 2</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Verteiler → jeder Lichtpunkt</td><td>Grün-gelb, ausschließlich</td></tr>
+  </tbody>
+</table>
+<p>Die beiden Adern, die aus dem Schalter kommen, sind <a href="lexique.html#retour-lampe">Schaltdrähte</a>. Zwei verschiedene Farben (zum Beispiel schwarz und grau) verhindern, dass man sie in der Deckendose verwechselt, und helfen der Person, die in zehn Jahren eingreift. Blau bleibt dem Neutralleiter vorbehalten, da der Stromkreis einen hat, und Grün-gelb der Erde (A.O.E.A., 5.1.6.2): siehe <a href="couleurs-des-fils.html">Die Farben der Adern</a>.</p>
+
+<h2 id="etapes">Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Im Verteiler den Stromkreis abschalten</strong>, ein versehentliches Wiedereinschalten verhindern, dann mit einem geeigneten Prüfgerät die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>Phase</strong> (braun) zur Klemme L des Serienschalters führen.</li>
+  <li>Klemme 1 mit der Klemme L der Lampe 1 verbinden (schwarzer Schaltdraht).</li>
+  <li>Klemme 2 mit der Klemme L der Lampe 2 verbinden (grauer Schaltdraht).</li>
+  <li>Den <strong>Neutralleiter</strong> (blau) zur Lampe 1 führen, dann von Lampe 1 zu Lampe 2, oder von der <a href="lexique.html#boite-de-derivation">Abzweigdose</a> zu jeder Lampe.</li>
+  <li>Die <strong>Erde</strong> (grün-gelb) zu jedem Lichtpunkt führen.</li>
+  <li>Den Strom wieder einschalten und jede Taste einzeln ausprobieren, dann beide zusammen.</li>
+</ol>
+<p>In der Übung unten werden die vier Kombinationen geprüft: alles aus, nur Taste 1, nur Taste 2, beide Tasten.</p>
+
+<h2 id="cables">Wie viele Leiter zwischen Schalter und Lampen?</h2>
+<p>Zwischen dem Schalter und der Deckendose braucht man mindestens <strong>drei Leiter</strong>: die Phase und die beiden Schaltdrähte. Der Neutralleiter hat im Schalter nichts zu suchen: Er geht direkt zu den Lampen. Auf der Lampenseite erhält jeder Lichtpunkt seinen Schaltdraht, den Neutralleiter und die Erde.</p>
+<p>Bei Adern, die in Rohr eingezogen werden, wählt man die Farben frei: eine braune, eine schwarze, eine graue. Bei einem Kabel wählen Sie eines, dessen Farben es erlauben, Blau für den Neutralleiter und Grün-gelb für die Erde zu behalten. Siehe <a href="types-de-cables.html">Die Kabeltypen</a> und <a href="tubes-et-boites.html">Rohre, Leerrohre und Dosen</a>.</p>
+
+<h2 id="variantes">Die Varianten</h2>
+<ul>
+  <li><strong>Zwei Lampengruppen</strong>: Jede Taste kann mehrere Lampen schalten, die <a href="serie-et-parallele.html">parallel</a> an ihren Schaltdraht angeschlossen sind. Zum Beispiel Taste 1 für drei Spots zu 5 W über der Arbeitsplatte, Taste 2 für die Deckenleuchte.</li>
+  <li><strong>Lampe und Lüfter</strong>: Die zweite Taste schaltet den Abluftventilator eines Badezimmers. Manche Abluftventilatoren mit Nachlauf brauchen zusätzlich eine Dauerphase: Folgen Sie der Anleitung.</li>
+  <li><strong>Doppelwechselschaltung</strong>: zwei <a href="va-et-vient.html">Wechselschalter</a> in einem Gehäuse, um zwei Lampen von zwei Stellen aus zu schalten. Jede Taste hat dann ihre gemeinsame Klemme und ihre zwei korrespondierenden Leitungen.</li>
+</ul>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Vertauschte Schaltdrähte</strong>: Die linke Taste schaltet die rechte Lampe. Das ist nicht gefährlich, aber verwirrend; markieren Sie die Adern, bevor Sie die Dosen schließen.</li>
+  <li><strong>Neutralleiter über den Schalter geführt</strong>: Eine Taste würde den Neutralleiter statt der Phase unterbrechen, und die ausgeschaltete Lampe bliebe unter Spannung. Die A.O.E.A. verbietet das (A.O.E.A., 5.3.3.2 c).</li>
+  <li><strong>Phase an einer Abgangsklemme</strong> statt an der Klemme L: Die Lampe dieses Abgangs leuchtet ständig, und die andere Lampe leuchtet nur, wenn beide Tasten gedrückt sind.</li>
+  <li><strong>Vergessene Erde</strong> an einem der beiden Lichtpunkte, oft am zweiten, der nachträglich hinzugefügt wurde.</li>
+</ul>
+<p>Wie bei jedem Beleuchtungsstromkreis wird die Kontrolle einer neuen Anlage, ebenso wie die einer wichtigen Änderung oder Erweiterung, von einer <a href="controle-organisme-agree.html">zugelassenen Stelle</a> durchgeführt.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Ein Serienschalter besteht aus zwei einfachen Schaltern in einem Gehäuse, mit einer <strong>gemeinsamen Phasenzuleitung</strong>.</li><li>Jede Taste hat ihren eigenen <strong>Schaltdraht</strong>: Zwischen Schalter und Lampen braucht man also drei Leiter (Phase, Schaltdraht 1, Schaltdraht 2), dazu auf der Lampenseite Neutralleiter und Erde.</li><li>Neutralleiter und Erde gehen direkt zu den Lampen, ohne über den Schalter zu laufen.</li><li>Die Schaltdrähte unterscheidet man an ihrer Farbe (schwarz, grau) oder an einer Markierung: nie in Blau oder Grün-gelb.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Übung: eine Serienschaltung anschließen</h2>
+    <p>Verbinden Sie Zuleitung, Serienschalter und die beiden Lampen so, dass Taste 1 die Lampe 1 und Taste 2 die Lampe 2 schaltet. Wählen Sie die Farbe jedes Drahts, probieren Sie beide Tasten aus und klicken Sie dann auf „Prüfen“.</p>
+    <div class="exo"><script type="application/json">{"id":"double-allumage","title":"eine Serienschaltung anschließen","task":"Verbinden Sie Zuleitung, Serienschalter und die beiden Lampen so, dass Taste 1 die Lampe 1 und Taste 2 die Lampe 2 schaltet. Wählen Sie die Farbe jedes Drahts, probieren Sie beide Tasten aus und klicken Sie dann auf „Prüfen“.","devices":[{"id":"src","type":"supply","label":"Zuleitung (Verteiler)","x":10,"y":10},{"id":"d1","type":"double","label":"Serienschalter","x":200,"y":10},{"id":"lamp1","type":"lamp","label":"Lampe 1","x":10,"y":250,"side":"top"},{"id":"lamp2","type":"lamp","label":"Lampe 2","x":200,"y":250,"side":"top"}],"h":350,"cases":[{"set":{"d1":"00"},"expect":{"lamp1":false,"lamp2":false}},{"set":{"d1":"10"},"expect":{"lamp1":true,"lamp2":false}},{"set":{"d1":"01"},"expect":{"lamp1":false,"lamp2":true}},{"set":{"d1":"11"},"expect":{"lamp1":true,"lamp2":true}}],"solution":[{"a":"src.L","b":"d1.L","color":"brown"},{"a":"d1.1","b":"lamp1.L","color":"black"},{"a":"d1.2","b":"lamp2.L","color":"grey"},{"a":"src.N","b":"lamp1.N","color":"blue"},{"a":"lamp1.N","b":"lamp2.N","color":"blue"},{"a":"src.PE","b":"lamp1.PE","color":"gy"},{"a":"lamp1.PE","b":"lamp2.PE","color":"gy"}]}</script><p class="muted">Die interaktive Übung benötigt JavaScript. Die Lösung ist im Artikel oben beschrieben.</p></div>
+    <h3 id="unifilaire">Derselbe Stromkreis im Einstrich-Schema</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 222.4 260" width="445" role="img" aria-label="Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², Serienschalter und zwei Lichtpunkte. Beide Lampen sind hinter demselben Symbol des Serienschalters gezeichnet: Jede hängt von ihrer Taste ab."><g transform="translate(32,160)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="174" font-size="11" text-anchor="start" class="bold ">A · Beleuchtung</text><text x="50" y="186" font-size="10" text-anchor="start" class="muted">C16 A · 1P+N</text><text x="50" y="198" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,120)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="141" font-size="10" text-anchor="start" class="muted">XVB 3G1,5</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><g><circle cx="14" cy="0" r="4" class="bg"></circle><line x1="16" y1="-3.48" x2="21" y2="-16"></line><line x1="12" y1="-3.48" x2="7" y2="-16"></line><line x1="21" y1="-16" x2="26" y2="-16"></line><line x1="7" y1="-16" x2="2" y2="-16"></line></g></g></g><text x="64" y="23" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="80" y1="42" x2="88" y2="42" class="wire"></line><line x1="88" y1="42" x2="98" y2="42" class="wire"></line><g transform="translate(98,42)" class="sym"><g><line x1="0" y1="0" x2="17" y2="0"></line><line x1="9" y1="-8" x2="25" y2="8"></line><line x1="25" y1="-8" x2="9" y2="8"></line></g></g><text x="114" y="27" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="88" y1="88" x2="98" y2="88" class="wire"></line><g transform="translate(98,88)" class="sym"><g><line x1="0" y1="0" x2="17" y2="0"></line><line x1="9" y1="-8" x2="25" y2="8"></line><line x1="25" y1="-8" x2="9" y2="8"></line></g></g><text x="114" y="73" font-size="9" text-anchor="middle" class="bold ">A2</text><line x1="88" y1="42" x2="88" y2="88" class="wire"></line><line x1="32" y1="120" x2="32" y2="42" class="wire"></line><line x1="32" y1="160" x2="32" y2="154" class="wire"></line></svg><figcaption>Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², Serienschalter und zwei Lichtpunkte. Beide Lampen sind hinter demselben Symbol des Serienschalters gezeichnet: Jede hängt von ihrer Taste ab.</figcaption></figure>
+    <p><a class="btn" href="../../app/">Diesen Stromkreis in Ampliplan zeichnen</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Was ist der Unterschied zwischen einem Serienschalter und einem Doppelwechselschalter?</summary><div>Der Serienschalter schaltet zwei Stromkreise von einer einzigen Stelle aus. Der Doppelwechselschalter vereint zwei Wechselschalter in einem Gehäuse: Jede Taste schaltet ihre Lampe von zwei Stellen aus, mit zwei korrespondierenden Leitungen pro Taste.</div></details>
+    <details><summary>Kann man mit einem Serienschalter eine Lampe und einen Lüfter schalten?</summary><div>Ja, das ist üblich, zum Beispiel in einem Badezimmer oder einem WC: eine Taste für die Beleuchtung, die andere für den Abluftventilator. Das Prinzip ist dasselbe, der Lüfter tritt an die Stelle der zweiten Lampe; prüfen Sie seine Anleitung, manche Modelle brauchen zusätzlich eine Dauerversorgung.</div></details>
+    <details><summary>Braucht man für eine Serienschaltung zwei Leitungsschutzschalter?</summary><div>Nein. Die beiden Lampen liegen in der Regel am selben Beleuchtungsstromkreis, der im Verteiler durch einen einzigen Leitungsschutzschalter geschützt ist. Der Serienschalter trennt nur die Bedienung.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li><li>Unterlagen der Hersteller von Installationsmaterial (Serienschalter, Klemmen und Kennzeichnung).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="simple-allumage.html">← Die Ausschaltung</a><a class="next" href="va-et-vient.html">Die Wechselschaltung →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="couleurs-des-fils.html">Die Farben der Adern</a><span>Braun, Blau, Grün-Gelb, Schwarz, Grau: wofür jede Aderfarbe in Belgien steht und warum man sich nie allein auf die Farbe verlassen darf.</span></li><li><a href="serie-et-parallele.html">Reihen- und Parallelschaltung</a><span>Reihe oder parallel: was sich für Spannung und Strom ändert, warum Lampen und Steckdosen im Haus parallel geschaltet sind und wo man die Reihenschaltung findet.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Beleuchtung und Steckdosen anschließen</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><span>Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.</span></li><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="minuterie.html">Der Treppenlichtautomat</a><span>Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.</span></li><li><a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a><span>Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.</span></li><li><a href="variateur.html">Der Dimmer</a><span>Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.</span></li><li><a href="prise-de-courant.html">Die Steckdose</a><span>Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.</span></li><li><a href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose</a><span>Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.</span></li><li><a href="sonnette.html">Die Klingel und ihr Transformator</a><span>Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.</span></li><li><a href="contacteur-jour-nuit.html">Das Tag/Nacht-Schütz des Warmwasserspeichers</a><span>Wie ein elektrischer Warmwasserspeicher im Niedertarif heizt: Rolle des Schützes, Signal des Zählers, Stellungen Auto und Dauer-Ein, Vorsichtsmaßnahmen.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

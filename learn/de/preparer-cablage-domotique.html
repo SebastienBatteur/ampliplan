@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "Die Verkabelung für die Hausautomation vorbereiten",
+  "pageTitle": "Die Hausverkabelung für Hausautomation vorbereiten — Ampliplan",
+  "description": "Bauen oder renovieren mit Blick auf Hausautomation: Neutralleiter in jeder Dose, Sternverkabelung, tiefe Dosen, Leerrohre, Netzwerk, großer Verteiler.",
+  "rubrique": "domotique",
+  "order": 5,
+  "related": ["tubes-et-boites", "organiser-tableau", "bus-knx", "plan-de-position"],
+  "retenir": [
+    "Führen Sie einen <strong>Neutralleiter in jede Schalterdose</strong>: Das ist die Grundvoraussetzung für fast alle Hausautomationsmodule.",
+    "Die <strong>Sternverkabelung</strong> (jeder Punkt mit dem Verteiler verbunden) lässt die Wahl zwischen Stromstoßschaltern, Modulen auf Hutschiene und Bus.",
+    "Tiefe Dosen, Leerrohre und ein überdimensionierter Verteiler kosten während der Arbeiten wenig und danach viel.",
+    "Sehen Sie das Computernetzwerk vor: ein Kabel bis zum Platz des Gateways oder des Servers und Rohre zu den Räumen.",
+    "Alles, was verlegt wird, muss im Lageplan und im Einstrich-Schema stehen."
+  ],
+  "faq": [
+    { "q": "Ich weiß noch nicht, welches Hausautomationssystem ich wähle. Was soll ich vorsehen?", "a": "Eine Sternverkabelung zum Verteiler, einen Neutralleiter in jeder Schalterdose, tiefe Dosen, ein zusätzliches leeres Rohr zu jeder Bedienstelle und einen Verteiler mit viel freiem Platz. Mit dieser Vorbereitung können Sie heute Stromstoßschalter einbauen und später auf Module auf Hutschiene, einen Bus oder Funk umsteigen." },
+    { "q": "Kostet die Sternverkabelung viel mehr?", "a": "Sie braucht mehr Kabel und mehr Platz im Verteiler, aber nicht unbedingt viel mehr Arbeitszeit in einem Neubau, wo die Rohre vor dem Verputzen verlegt werden. Die Mehrkosten sind gering im Vergleich dazu, die Wände später zu öffnen." },
+    { "q": "Muss man ein Buskabel ziehen, auch wenn man auf Funk setzt?", "a": "Das ist nicht Pflicht. Ein leeres Rohr zu jeder Bedienstelle erlaubt es, später eines nachzuziehen. Manche verlegen lieber direkt das preiswerte Buskabel, um die Möglichkeit eines verkabelten Systems zu behalten." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Hersteller von Hausautomationsgeräten und Unterputzdosen." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead"><a href="lexique.html#domotique">Hausautomation</a> lässt sich leicht installieren … wenn die Verkabelung für sie geplant wurde. Bei einem Neubau oder einer umfassenden Renovierung ersparen einige einfache Entscheidungen (ein Neutralleiter mehr, eine tiefere Dose, ein leeres Rohr), die Wände in fünf Jahren öffnen zu müssen. Hier steht, was vorzusehen ist, unabhängig vom System, das später gewählt wird.</p>
+
+<h2 id="neutre">Ein Neutralleiter in jeder Schalterdose</h2>
+<p>Das ist die wichtigste Regel. <a href="relais-connectes.html">Vernetzte Relais</a>, elektronische Dimmer, Schalter mit Melder und viele vernetzte Taster müssen dauerhaft versorgt werden, brauchen also die <a href="lexique.html#phase">Phase</a> und den <a href="lexique.html#neutre">Neutralleiter</a>. In einer herkömmlichen Anlage erhält die Schalterdose nur die Phase und den <a href="lexique.html#retour-lampe">Schaltdraht</a>.</p>
+<p>Ziehen Sie daher grundsätzlich einen blauen Leiter bis zu jeder Bedienstellendose, auch wenn der heute eingebaute Schalter ihn nicht braucht. Der Neutralleiter bleibt isoliert in einer Klemme in Reserve, bereit für ein künftiges Modul. Er muss zum selben Stromkreis gehören wie die Phase in der Dose: Die A.O.E.A. verlangt, dass kein Stromkreis unbeabsichtigt von einem anderen versorgt werden kann (A.O.E.A., 3.2.4.1). Den Neutralleiter eines Stromkreises mit der Phase eines anderen zu mischen kann eine Differenzstrom-Schutzeinrichtung auslösen lassen und lässt einen Leiter unter Spannung, wenn man glaubt, den Stromkreis abgeschaltet zu haben.</p>
+
+<h2 id="etoile">Die Sternverkabelung</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Vergleich zweier Verkabelungen. Links die herkömmliche Verkabelung: Ein Kabel geht vom Verteiler zum Schalter, dann zu einer ersten Lampe, dann zur nächsten. Rechts die Sternverkabelung: Der Taster und jede Lampe haben ihr eigenes Kabel bis zum Verteiler.">
+    <text class="b" x="160" y="24" text-anchor="middle">Herkömmliche Verkabelung</text>
+    <text class="b" x="480" y="24" text-anchor="middle">Sternverkabelung</text>
+    <path class="thin dash" d="M320 15 V270"/>
+    <path d="M95 125 H115 V63 H135 M185 63 H236 M250 77 V176"/>
+    <rect class="box" x="25" y="110" width="70" height="60" rx="10"/>
+    <text class="b" x="60" y="145" text-anchor="middle">Verteiler</text>
+    <rect class="box" x="135" y="45" width="50" height="36" rx="10"/>
+    <text class="m" x="160" y="98" text-anchor="middle">Schalter</text>
+    <circle cx="250" cy="63" r="14"/>
+    <path d="M240 53 L260 73 M240 73 L260 53"/>
+    <circle cx="250" cy="190" r="14"/>
+    <path d="M240 180 L260 200 M240 200 L260 180"/>
+    <text class="m" x="270" y="67">Lampe</text>
+    <text class="m" x="270" y="194">Lampe</text>
+    <text class="m" x="160" y="262" text-anchor="middle">der Stromkreis geht von Dose zu Dose</text>
+    <path class="acc" d="M415 120 H460 V58 H500 M415 140 H546 M415 160 H460 V215 H516"/>
+    <rect class="box" x="345" y="110" width="70" height="60" rx="10"/>
+    <text class="b" x="380" y="145" text-anchor="middle">Verteiler</text>
+    <rect class="box" x="500" y="40" width="50" height="36" rx="10"/>
+    <text class="m" x="525" y="94" text-anchor="middle">Taster</text>
+    <circle cx="560" cy="140" r="14"/>
+    <path d="M550 130 L570 150 M550 150 L570 130"/>
+    <circle cx="530" cy="215" r="14"/>
+    <path d="M520 205 L540 225 M520 225 L540 205"/>
+    <text class="m" x="582" y="144">Lampe</text>
+    <text class="m" x="552" y="219">Lampe</text>
+    <text class="m" x="480" y="262" text-anchor="middle">ein Kabel je Punkt bis zum Verteiler</text>
+  </svg>
+  <figcaption>Bei der herkömmlichen Verkabelung geht der Stromkreis vom Schalter zur Lampe, dann zur nächsten. Bei der Sternverkabelung hat jeder Lichtpunkt und jeder Taster sein eigenes Kabel bis zum Verteiler, wo sich alle Leistungsgeräte befinden.</figcaption>
+</figure>
+<p>Bei einer herkömmlichen Verkabelung gehen die Stromkreise von Dose zu Dose: Die Phase geht vom Schalter zur Lampe, dann zur nächsten Lampe. Bei einer <strong>Sternverkabelung</strong> hat jeder Lichtpunkt (oder jede Gruppe gemeinsam geschalteter Punkte) sein eigenes Kabel bis zum <a href="lexique.html#tableau-electrique">Verteiler</a>, und jeder Taster hat seine eigenen Steuerleiter zum Verteiler.</p>
+<p>Der Vorteil: Alle Leistungsgeräte sitzen im Verteiler. Heute <a href="telerupteur.html">Stromstoßschalter</a> und Taster; morgen Module auf Hutschiene oder <a href="bus-knx.html">Bus</a>-Aktoren, ohne die Wände anzufassen. Auch die Fehlersuche ist einfacher: Alles lässt sich im Verteiler messen.</p>
+<p>Die Sternverkabelung unterliegt weiterhin den üblichen Regeln: Jeder Stromkreis ist durch einen an den Querschnitt angepassten <a href="disjoncteur.html">Leitungsschutzschalter</a> geschützt (höchstens 16 A bei 1,5 mm², höchstens 20 A bei 2,5 mm²), und die Beleuchtungs- und Steckdosenstromkreise liegen bei Neuanlagen hinter einer <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> von 30 mA (A.O.E.A., 4.2.4.3 b), mit höchstens 8 Endstromkreisen je 30-mA-Differenzstrom-Schutzeinrichtung. Die A.O.E.A. lässt mehrere Stromkreise im selben Kabel oder Rohr zu, wenn alle Leiter für die höchste vorhandene Spannung isoliert sind (A.O.E.A., 5.2.1.3), aber jeder Leiter muss dem Stromkreis seiner Schutzeinrichtung zugeordnet bleiben: Kennzeichnen Sie sie an beiden Enden, damit man immer weiß, was abzuschalten ist.</p>
+
+<h2 id="boites">Tiefe Dosen</h2>
+<p>Ein Hausautomationsmodul ist oft zwei Zentimeter dick oder mehr. In einer Standard-Unterputzdose, die schon mit Drähten und Klemmen gefüllt ist, passt es nicht hinein, oder es wird gegen die Leiter gedrückt und wird heiß. Setzen Sie <strong>tiefe Dosen</strong> für die Schalter und die Bedienstellen und Abzweigdosen, die groß genug sind, um ein Modul aufzunehmen. Siehe <a href="tubes-et-boites.html">Rohre, Schläuche und Dosen</a>.</p>
+
+<h2 id="tubes">Leerrohre</h2>
+<p>Ein heute verlegtes leeres Rohr ist das billigste Mittel, sich Möglichkeiten offenzuhalten. Sehen Sie insbesondere vor:</p>
+<ul>
+  <li>ein zusätzliches Rohr zu jeder Bedienstelle, für ein künftiges Buskabel oder einen Steuerleiter;</li>
+  <li>Rohre zu den Fenstern, für <a href="volets-domotique.html">motorisierte Rollläden</a> oder Öffnungskontakte;</li>
+  <li>Rohre zur Decke der Haupträume, für einen Präsenzmelder oder einen Fühler;</li>
+  <li>ein Rohr nach draußen (Tor, Gartenbeleuchtung, Ladestation) und zum Dachboden;</li>
+  <li>ein Rohr zum Zähler, um später die Datenschnittstelle des digitalen Zählers anzuschließen.</li>
+</ul>
+<p>Lassen Sie in jedem leeren Rohr einen Einziehdraht: Er dient später dazu, das Kabel hindurchzuziehen.</p>
+
+<h2 id="reseau">Das Computernetzwerk</h2>
+<p>Moderne Hausautomation lebt auch vom Netzwerk: Funk-Gateways, Home-Assistant-Server, Busschnittstelle, Photovoltaik-Wechselrichter, Ladestation. Sehen Sie vor:</p>
+<ul>
+  <li>einen Technikplatz, nahe beim Verteiler oder in einem Schrank, mit einigen Steckdosen und einem Netzwerkkabel zum Router;</li>
+  <li>Netzwerkkabel (Kategorie 6 oder höher) sternförmig zu den Wohnräumen, zum Büro, zu den WLAN-Zugangspunkten an der Decke;</li>
+  <li>Netzwerkkabel getrennt von den 230-V-Kabeln, in eigenen Rohren. Die A.O.E.A. verlangt eine ausreichende Trennung zwischen Telekommunikationskabeln und Energieleitungen (A.O.E.A., 3.3.3); getrennte Rohre sind der einfachste Weg, sie zu erreichen.</li>
+</ul>
+
+<h2 id="tableau">Ein ausreichend großer Verteiler</h2>
+<p>Module auf Hutschiene, Busversorgung, Schütze, Gateways: Ein Hausautomationsverteiler füllt sich schnell. Sehen Sie deutlich mehr Reihen vor, als heute nötig sind, und Platz für die Verdrahtung der Steuerungen. Siehe <a href="organiser-tableau.html">Den Verteiler einteilen</a>.</p>
+
+<h2 id="documenter">Dokumentieren, was verlegt wird</h2>
+<p>Ein leeres Rohr oder ein Neutralleiter in Reserve, den man nicht mehr findet, nützt nichts. Tragen Sie jede Dose, jedes Leerrohr und jedes Netzwerkkabel in den <a href="plan-de-position.html">Lageplan</a> ein und kennzeichnen Sie die Kabel an beiden Enden. Das <a href="lire-unifilaire.html">Einstrich-Schema</a> zeigt die Stromkreise mit ihren Stromstoßschaltern, Relais oder Aktoren. Eine neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, auf Grundlage dieser Unterlagen von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert.</p>
+<p>Und wie immer: Schalten Sie den Strom ab, sichern Sie ihn während der Arbeit gegen Wiedereinschalten und stellen Sie die Spannungsfreiheit fest, bevor Sie in einer Dose oder im Verteiler arbeiten.</p>

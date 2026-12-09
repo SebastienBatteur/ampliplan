@@ -1,0 +1,140 @@
+{
+  "detecteur-de-mouvement": {
+    "title": "wire a motion detector",
+    "task": "This detector is connected with three wires: phase (L), neutral (N) and output to the lamp. Connect the supply, the detector and the lamp so that the lamp comes on when movement is detected, then click “Check”.",
+    "unifilarCaption": "16 A circuit breaker, 3G1,5 mm² cable, motion detector and light point. The detector takes the place of the switch in the chain: it is the detector that controls the lamp.",
+    "labels": {
+      "src": "Supply (board)",
+      "det": "Detector",
+      "lamp": "Lamp"
+    },
+    "circuitNames": {
+      "Éclairage extérieur": "Outdoor lighting"
+    }
+  },
+  "double-allumage": {
+    "title": "wire two-gang switching",
+    "task": "Connect the supply, the two-gang switch and the two lamps so that button 1 controls lamp 1 and button 2 controls lamp 2. Choose the colour of each wire, try both buttons, then click “Check”.",
+    "unifilarCaption": "16 A circuit breaker, 3G1,5 mm² cable, two-gang switch and two light points. Both lamps are drawn behind the same two-gang switch symbol: each one depends on its own button.",
+    "labels": {
+      "src": "Supply (board)",
+      "d1": "Two-gang switch",
+      "lamp1": "Lamp 1",
+      "lamp2": "Lamp 2"
+    },
+    "circuitNames": {
+      "Éclairage": "Lighting"
+    }
+  },
+  "fenetre-motorisee": {
+    "title": "wire a motorised rooflight",
+    "task": "The rooflight motor has two directions: “open” (up terminal) and “close” (down terminal). Go through the junction box to connect the supply from the board, the control and the motor. Try the three positions of the control (stop, open, close), then click “Check”.",
+    "unifilarCaption": "The same diagram as for a shutter: 16 A circuit breaker, 3G1,5 mm² cable, two-direction control (two arrows), then a 4-conductor cable to the opening’s motor. The junction box is not drawn here, to keep the diagram readable.",
+    "labels": {
+      "src": "Supply (board)",
+      "box": "Junction box",
+      "cmd": "Open / close control",
+      "motor": "Rooflight motor"
+    },
+    "circuitNames": {
+      "Coupole": "Rooflight"
+    }
+  },
+  "prise-commandee": {
+    "title": "wire a switched socket",
+    "task": "The switch must turn socket 1 on and off (a floor lamp is plugged into it); socket 2 always stays live. Both sockets receive the neutral and the earth. Choose the colour of each wire, try the switch, then click “Check”.",
+    "unifilarCaption": "Socket circuit (20 A circuit breaker, 2.5 mm²): one permanent socket and, behind the one-way switch, a switched socket. The whole circuit, including the wire that goes through the switch, is in 2.5 mm².",
+    "labels": {
+      "src": "Supply (board)",
+      "s1": "Switch",
+      "p1": "Socket 1 (switched)",
+      "p2": "Socket 2 (permanent)"
+    },
+    "circuitNames": {
+      "Prises salon": "Living room sockets"
+    }
+  },
+  "prise-de-courant": {
+    "title": "wire two sockets",
+    "task": "Supply both sockets from the board supply: each socket must receive the phase, the neutral and the earth. You can loop the second socket from the first. Choose the colour of each wire, then click “Check”.",
+    "unifilarCaption": "20 A circuit breaker, 3G2,5 mm² cable and two socket points on the same circuit. A double socket would be drawn as a single point, with the number 2 next to the symbol.",
+    "labels": {
+      "src": "Supply (board)",
+      "p1": "Socket 1",
+      "p2": "Socket 2"
+    },
+    "circuitNames": {
+      "Prises": "Sockets"
+    }
+  },
+  "simple-allumage": {
+    "title": "wire one-way switching",
+    "task": "Connect the board supply, the switch and the lamp so that the switch turns the lamp on and off. Choose the colour of each wire, try the switch, then click “Check”.",
+    "unifilarCaption": "16 A circuit breaker, 3G1,5 mm² cable, one-way switch and light point. The single-line diagram shows the circuit on a single line: the number of conductors is given by the cable, not drawn wire by wire.",
+    "labels": {
+      "src": "Supply (board)",
+      "s1": "Switch",
+      "lamp": "Lamp"
+    },
+    "circuitNames": {
+      "Éclairage": "Lighting"
+    }
+  },
+  "telerupteur": {
+    "title": "wire an impulse relay and two push buttons",
+    "task": "Connect the supply, the two push buttons, the impulse relay and the lamp: each press, on either button, must turn the lamp on if it is off and off if it is on. The buttons supply the coil (A1, A2); the contact (1, 2) supplies the lamp. Press the buttons to try, then click “Check”.",
+    "unifilarCaption": "16 A circuit breaker, 3G1,5 mm² cable, two push buttons, the impulse relay (in the board) and the light point. For one more control point, simply add a push button to the chain.",
+    "labels": {
+      "src": "Supply (board)",
+      "p1": "Push button 1",
+      "p2": "Push button 2",
+      "tl": "Impulse relay",
+      "lamp": "Lamp"
+    },
+    "circuitNames": {
+      "Éclairage": "Lighting"
+    }
+  },
+  "va-et-vient-trois-points": {
+    "title": "control a lamp from three places",
+    "task": "Connect the supply, the two two-way switches, the intermediate switch between them and the lamp so that <strong>each</strong> of the three controls changes the state of the lamp, whatever the position of the other two. The strappers go through the intermediate switch. Try all the positions, then click “Check”.",
+    "unifilarCaption": "16 A circuit breaker, 3G1,5 mm² cable, then the chain of two-way switch, intermediate switch, two-way switch and the light point. For a fourth control point, a second intermediate switch would be added to the chain.",
+    "labels": {
+      "src": "Supply (board)",
+      "s1": "Two-way switch 1",
+      "inv": "Intermediate switch",
+      "lamp": "Lamp",
+      "s2": "Two-way switch 2"
+    },
+    "circuitNames": {
+      "Éclairage": "Lighting"
+    }
+  },
+  "va-et-vient": {
+    "title": "wire two-way switching",
+    "task": "Connect the supply, the two two-way switches and the lamp so that <strong>each</strong> switch turns the lamp on or off, whatever the position of the other. Remember the two strappers between the switches, try all the positions, then click “Check”.",
+    "unifilarCaption": "16 A circuit breaker, 3G1,5 mm² cable, two two-way switches in a chain, then the light point. The strappers are not drawn one by one: the single-line diagram only shows that both switches control the same lamp.",
+    "labels": {
+      "src": "Supply (board)",
+      "s1": "Two-way switch 1",
+      "lamp": "Lamp",
+      "s2": "Two-way switch 2"
+    },
+    "circuitNames": {
+      "Éclairage": "Lighting"
+    }
+  },
+  "volet-roulant": {
+    "title": "wire a roller shutter",
+    "task": "Connect the board supply, the shutter control and the motor so that the “up” button raises the shutter and the “down” button lowers it. Choose the colour of each wire, try the three positions (stop, up, down), then click “Check”.",
+    "unifilarCaption": "16 A circuit breaker, 3G1,5 mm² cable to the shutter control (switch symbol with two arrows), then a 4-conductor cable (up, down, neutral, earth) to the motor, shown as an M in a circle.",
+    "labels": {
+      "src": "Supply (board)",
+      "cmd": "Shutter control",
+      "motor": "Shutter motor"
+    },
+    "circuitNames": {
+      "Volets": "Shutters"
+    }
+  }
+}

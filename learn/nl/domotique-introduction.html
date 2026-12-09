@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "Domotica: de principes",
+  "pageTitle": "Domotica eenvoudig uitgelegd (principes, keuzes) — Ampliplan",
+  "description": "Domotica begrijpen: van teleruptor tot slimme relais, bedrade en draadloze bussen, wat er verandert aan de bekabeling en wat het AREI altijd oplegt.",
+  "rubrique": "domotique",
+  "order": 1,
+  "related": ["telerupteur", "relais-connectes", "bus-knx", "preparer-cablage-domotique"],
+  "retenir": [
+    "Domotica scheidt de <strong>bediening</strong> (drukknop, sensor, app) van het <strong>vermogensorgaan</strong> (relais) dat de lamp of de motor voedt.",
+    "Er zijn drie grote families: slimme relais bij het toestel, modules op DIN-rail in het verdeelbord, en een bedrade bus zoals KNX.",
+    "De regels van het AREI gelden voor domoticastroombanen net als voor andere: vermogensschakelaar aangepast aan de doorsnede, differentieel, aarding, bijgewerkte schema’s.",
+    "Goede domotica blijft werken met een gewone drukknop wanneer het netwerk, de app of het internet uitvalt."
+  ],
+  "faq": [
+    { "q": "Is domotica veel duurder dan een klassieke installatie?", "a": "Dat hangt af van de oplossing. Enkele slimme relais achter bestaande schakelaars kosten weinig. Een volledig bedraad systeem in een nieuwe woning vraagt een duidelijk hoger budget, voor materiaal en programmatie. De bekabeling voorbereiden tijdens de werken kost weinig en houdt alle keuzes open." },
+    { "q": "Kan ik domotica installeren in een bestaande woning?", "a": "Ja. Draadloze modules en relais die in een schakelaardoos passen, zijn daarvoor gemaakt. De belangrijkste beperking is vaak het ontbreken van een nulgeleider in de schakelaardozen van oudere installaties." },
+    { "q": "Moet een domotica-installatie gecontroleerd worden?", "a": "Ja, zoals elke elektrische installatie: een nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding (een toegevoegde stroombaan, bijvoorbeeld), gecontroleerd door een erkend organisme. De geschakelde stroombanen, de dozen met modules en de sturingseenheden voor domotica (tabel 2.23 van het AREI voorziet er een symbool voor) moeten op de schema’s en plannen staan die bij de controle worden voorgelegd." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van domoticamateriaal (relais, modules op DIN-rail, KNX-systemen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead"><a href="lexique.html#domotique">Domotica</a> is de automatisering van de woning: de verlichting vanaf meerdere plaatsen aansteken zonder extra draad, alle rolluiken met één handeling sluiten, de verwarming uitschakelen wanneer een raam opengaat. Achter die functies zit altijd hetzelfde idee: <strong>wat bedient</strong> scheiden van <strong>wat voedt</strong>.</p>
+
+<h2 id="du-simple-au-connecte">Van eenvoudig tot slim</h2>
+<p>Misschien gebruikt u al domotica zonder het te weten. Een <a href="telerupteur.html">teleruptor</a> bedient een lamp vanaf meerdere drukknoppen: de drukknoppen sturen een eenvoudige impuls, en het is de teleruptor, in het verdeelbord of in een doos, die het vermogenscontact sluit of opent. Een <a href="lexique.html#minuterie">minuterie</a> voor de trap voegt een tijdsbegrip toe: het licht gaat na twee of drie minuten vanzelf uit. Een <a href="detecteur-de-mouvement.html">bewegingsmelder</a> vervangt de drukknop door een sensor.</p>
+<p>Moderne domotica trekt die logica verder door. Het vermogenscontact wordt aangestuurd door een kleine elektronische module, die gehoorzaamt aan drukknoppen, aan sensoren (temperatuur, lichtsterkte, openen van een raam), aan een tijdschema of aan een app. Zo kunt u informatie combineren: “als er niemand thuis is en het donker is, de rolluiken sluiten”.</p>
+
+<h2 id="commande-et-puissance">Bediening en vermogen</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Principe van domotica: een drukknop, een sensor of een telefoon stuurt een eenvoudige informatie naar een module of een centrale, die een relais aanstuurt; enkel het relais, gevoed op 230 V, laat de stroom door naar de lamp of de motor.">
+    <text class="b" x="90" y="24" text-anchor="middle">Bediening</text>
+    <text class="b" x="280" y="24" text-anchor="middle">Logica</text>
+    <text class="b" x="455" y="24" text-anchor="middle">Vermogen</text>
+    <text class="b" x="585" y="24" text-anchor="middle">Toestel</text>
+    <rect class="box" x="20" y="50" width="140" height="40" rx="10"/>
+    <text x="90" y="75" text-anchor="middle">Drukknop</text>
+    <rect class="box" x="20" y="110" width="140" height="40" rx="10"/>
+    <text x="90" y="135" text-anchor="middle">Sensor</text>
+    <rect class="box" x="20" y="170" width="140" height="40" rx="10"/>
+    <text x="90" y="195" text-anchor="middle">Telefoon</text>
+    <path class="dash acc" d="M160 70 H185 V190 H160 M160 130 H213"/>
+    <path class="acc" d="M213 130 l-8 -5 M213 130 l-8 5"/>
+    <rect class="box" x="215" y="90" width="130" height="80" rx="10"/>
+    <text class="b" x="280" y="125" text-anchor="middle">Module</text>
+    <text class="m" x="280" y="145" text-anchor="middle">of centrale</text>
+    <path class="dash acc" d="M345 130 H398"/>
+    <path class="acc" d="M398 130 l-8 -5 M398 130 l-8 5"/>
+    <path class="ph" d="M455 38 V90"/>
+    <text class="m" x="463" y="62">230 V</text>
+    <rect class="box" x="400" y="90" width="110" height="80" rx="10"/>
+    <text class="b" x="455" y="125" text-anchor="middle">Relais</text>
+    <text class="m" x="455" y="145" text-anchor="middle">contact</text>
+    <path class="rt" d="M510 130 H563"/>
+    <circle class="f-lit" cx="585" cy="130" r="22"/>
+    <path d="M569 114 L601 146 M569 146 L601 114"/>
+    <text class="b" x="585" y="172" text-anchor="middle">Lamp</text>
+    <text class="m" x="585" y="188" text-anchor="middle">of motor</text>
+    <path class="dash acc" d="M20 228 H60"/>
+    <text class="m" x="70" y="232">informatie (draad, bus of radio)</text>
+    <path class="ph" d="M330 228 H370"/>
+    <text class="m" x="380" y="232">stroom van de lamp</text>
+  </svg>
+  <figcaption>De drukknop, de sensor of de telefoon stuurt enkel informatie. Het is het relais, dat permanent gevoed wordt, dat de stroom van de lamp doorlaat.</figcaption>
+</figure>
+<p>Bij een <a href="simple-allumage.html">enkelvoudige schakeling</a> doet de schakelaar alles: hij is tegelijk het bedieningsorgaan en het onderbrekingsorgaan, en de stroom van de lamp loopt erdoor. Bij domotica zijn die twee rollen gescheiden:</p>
+<ul>
+  <li>het <strong>bedieningsorgaan</strong>: drukknop, schakelaar, sensor, schakelklok, telefoon. Het transporteert enkel informatie;</li>
+  <li>het <strong>vermogensorgaan</strong>: een <a href="lexique.html#relais">relais</a>, een teleruptor, een dimmer of een <a href="lexique.html#contacteur">contactor</a>. Dat sluit de stroombaan van de lamp, de contactdoos of de motor;</li>
+  <li>daartussen een <strong>logica</strong>: een module, een server of een centrale die beslist wanneer er iets moet gebeuren.</li>
+</ul>
+<p>Die scheiding verklaart waarom de bekabeling verandert: de draad die van de drukknop vertrekt, transporteert niet noodzakelijk nog de stroom van de lamp, en het relais moet permanent gevoed worden, dus de <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a> ter beschikking hebben.</p>
+
+<h2 id="trois-familles">De drie grote families</h2>
+<table>
+  <thead><tr><th>Familie</th><th>Waar zit het relais?</th><th>Typisch gebruik</th></tr></thead>
+  <tbody>
+    <tr><td>Slimme relais</td><td>In de schakelaardoos of bij het lichtpunt</td><td>Renovatie, plaatselijke toevoeging</td></tr>
+    <tr><td>Modules op DIN-rail</td><td>In het verdeelbord</td><td>Nieuwbouw of grote renovatie, stervormige bekabeling</td></tr>
+    <tr><td>Bedrade bus (KNX en andere)</td><td>In het verdeelbord, aangestuurd via een buskabel</td><td>Nieuwbouw, uitgebreide en duurzame installaties</td></tr>
+  </tbody>
+</table>
+<p><a href="relais-connectes.html">Slimme relais</a> communiceren meestal draadloos: zie <a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, wifi: draadloos</a>. <a href="bus-knx.html">Bedrade bussen</a> gebruiken een eigen kabel op zeer lage spanning die alle drukknoppen en alle modules verbindt. Beide benaderingen kunnen in eenzelfde woning naast elkaar bestaan.</p>
+
+<h2 id="ce-qui-ne-change-pas">Wat niet verandert: de regels van de elektriciteit</h2>
+<p>Een slim relais blijft een toestel dat op 230 V is aangesloten. De stroombaan die het voedt, volgt dezelfde regels als elke andere stroombaan:</p>
+<ul>
+  <li>elke stroombaan is beveiligd door een <a href="disjoncteur.html">vermogensschakelaar</a> aangepast aan de <a href="section-des-cables.html">doorsnede van de kabels</a>: ten hoogste 16 A in 1,5 mm², ten hoogste 20 A in 2,5 mm²;</li>
+  <li>de stroombanen voor verlichting en contactdozen worden in een nieuwe installatie achter een <a href="differentiel.html">differentieel</a> van 30 mA geplaatst (AREI, 4.2.4.3 b);</li>
+  <li>de geschakelde stroom overschrijdt nooit de stroom die het relais toelaat: een module die voor 10 A wordt opgegeven, mag geen radiator van 3 000 W (ongeveer 13 A) voeden;</li>
+  <li>de aarding, de kleuren van de geleiders en de aansluitdozen volgen de gewone regels.</li>
+</ul>
+<p>Ook de schema’s moeten volgen: het <a href="lire-unifilaire.html">eendraadsschema</a> toont de geschakelde stroombanen en hun sturingseenheden (tabel 2.23 van het AREI heeft een symbool “domotica” voor een draadloze, geprogrammeerde of door detectie werkende bediening), en het <a href="plan-de-position.html">situatieplan</a> toont waar de drukknoppen, de sensoren en de dozen met een module zich bevinden. Ook de relais en teleruptoren aanduiden, zelfs als ze verborgen zitten, is een goede gewoonte: wie na u komt, begrijpt zo waarom een lamp gevoed blijft. Een nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een <a href="lexique.html#organisme-agree">erkend organisme</a>, dat er zijn weg in moet kunnen vinden.</p>
+
+<h2 id="bonnes-questions">De juiste vragen vóór u begint</h2>
+<ul>
+  <li><strong>Wat gebeurt er bij een storing?</strong> Als de wifi, de server of het internet uitvalt, moet u het licht met een drukknop kunnen aansteken. Kies bij voorkeur oplossingen waarbij de drukknop rechtstreeks op het relais inwerkt, zonder langs een onlinedienst te gaan.</li>
+  <li><strong>Nieuw of bestaand?</strong> Bij nieuwbouw bereidt u de bekabeling voor om later alles mogelijk te maken (zie <a href="preparer-cablage-domotique.html">De bekabeling voorbereiden voor domotica</a>). Bij een lichte renovatie vermijdt draadloos dat u muren moet openmaken.</li>
+  <li><strong>Wie zal de installatie kunnen onderhouden?</strong> Een installatie die op een open en gedocumenteerde norm steunt, zal over vijftien jaar makkelijker door een andere elektricien over te nemen zijn.</li>
+  <li><strong>Lokaal of in de cloud?</strong> Sommige oplossingen werken enkel via de servers van de fabrikant. Andere, zoals Home Assistant, draaien bij u thuis. Zie <a href="scenarios-home-assistant.html">Scenario’s, sensoren en Home Assistant</a>.</li>
+</ul>
+
+<h2 id="securite">Veiligheid voor alles</h2>
+<p>Een relais achter een schakelaar installeren betekent werken aan 230 V. Schakel de stroombaan uit in het verdeelbord, verhinder dat ze tijdens het werk opnieuw wordt ingeschakeld (etiket, hangslot als de vermogensschakelaar dat toelaat) en controleer met een geschikte detector de afwezigheid van spanning vóór u een doos opent. Een schakelaardoos bevat soms geleiders van een andere stroombaan: controleer elke draad, niet enkel die waarvan u denkt dat u hem hebt uitgeschakeld.</p>

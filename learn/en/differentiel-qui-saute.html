@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "The RCD keeps tripping: what to do?",
+  "pageTitle": "The RCD keeps tripping: find the cause step by step — Ampliplan",
+  "description": "Your RCD trips and will not stay on? A simple, careful method to find the appliance or circuit at fault, and when to call an electrician.",
+  "rubrique": "controles",
+  "order": 6,
+  "related": ["differentiel", "disjoncteur-qui-saute", "resistance-isolement", "test-differentiel"],
+  "retenir": [
+    "An RCD that trips signals a <strong>leakage current</strong>: it is doing its job, and it must never be bypassed.",
+    "Start by <strong>unplugging all the appliances</strong> of the group concerned, then plug them back in one by one.",
+    "If the fault persists with no appliance, look for the <strong>circuit</strong> at fault by switching the circuit breakers off and then back on one by one.",
+    "Damp (outdoor sockets, bathroom) and heating appliances (water heater, washing machine, oven) are the most frequent causes.",
+    "As soon as the board, a box or a socket has to be opened, call an electrician."
+  ],
+  "faq": [
+    { "q": "The RCD trips at night or when it rains: why?", "a": "Damp is the most likely cause: an outdoor socket or light fitting, a junction box that is not watertight, a damp cellar. The leak appears when water gets in, then disappears as it dries. Note when the tripping happens: it is a valuable clue for the electrician." },
+    { "q": "Can I replace my 30 mA RCD with a 300 mA so that it trips less?", "a": "No. The 30 mA is there to protect people; a 300 mA does not protect them in the same way. The leak must be found and removed, not the protection reduced." },
+    { "q": "My RCD has been tripping for no apparent reason for years: is it faulty?", "a": "It is possible, but less often than people think. Often, too many electronic appliances are grouped behind the same RCD, and their small normal leaks add up. An electrician can check this by measurement and, if needed, share out the circuits." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Manufacturers’ documentation for residual current devices." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The power has gone off in part of the house, and at the board it is the <a href="lexique.html#differentiel">RCD</a> that is down. You switch it back on, it drops again straight away, or it holds for an hour and then trips again. Before calling an electrician, a simple method often finds the cause, without opening anything.</p>
+
+<h2 id="comprendre">What an RCD that trips means</h2>
+<p>The RCD trips when part of the current does not come back through the neutral: it escapes to earth, through damaged insulation, water or a person. Tripping is therefore not a failure of the RCD: it is a sign that it has detected a <strong>leak</strong>. See <a href="differentiel.html">The RCD</a>.</p>
+<p><strong>Never bypass, bridge or replace an RCD with a less sensitive model</strong> to stop the tripping. A leak that trips a 30 mA can, on the day someone touches the faulty appliance, cause a serious <a href="lexique.html#electrisation">electric shock</a>.</p>
+
+<h2 id="identifier">First, identify what has tripped</h2>
+<p>At the board, find the device in the down position:</p>
+<ul>
+  <li>an <strong>RCD</strong> has a test button (“T”) and a sensitivity in mA (30 mA, 300 mA); when it trips, all the circuits behind it are cut off;</li>
+  <li>a <strong>circuit breaker</strong> only protects one circuit and is marked with a rating in amperes (C16, C20): in that case, see <a href="disjoncteur-qui-saute.html">The circuit breaker keeps tripping: what to do?</a> instead</li>
+</ul>
+<p>A well-labelled board makes this step much easier. See <a href="organiser-tableau.html">Organising the board</a>.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 415" role="img" aria-label="Troubleshooting tree for an RCD that keeps tripping. Step 1: unplug all the appliances, then switch the RCD back on. If it holds: plug the appliances back in one by one; the last one plugged in before it trips is the suspect. If it does not hold: step 2, switch off all the circuit breakers and switch the RCD back on. If it holds: switch the circuit breakers back on one by one; the last one switched on shows the circuit at fault. If it still does not hold: the fault is upstream or in the RCD, and an electrician must be called.">
+    <rect class="f-acc" x="140" y="15" width="360" height="55" rx="10"/>
+    <text x="320" y="38" text-anchor="middle">Step 1: unplug all the appliances,</text>
+    <text x="320" y="56" text-anchor="middle">switch the RCD back on. Does it hold?</text>
+    <path d="M240 70 V110 H160 V160 M160 160 l -5 -8 M160 160 l 5 -8"/>
+    <text class="s t-good" x="200" y="103" text-anchor="middle">yes</text>
+    <path d="M400 70 V110 H480 V160 M480 160 l -5 -8 M480 160 l 5 -8"/>
+    <text class="s t-bad" x="440" y="103" text-anchor="middle">no</text>
+    <rect class="f-good" x="20" y="160" width="280" height="65" rx="10"/>
+    <text x="160" y="180" text-anchor="middle">Plug back in one by one.</text>
+    <text x="160" y="197" text-anchor="middle">The last one plugged in</text>
+    <text x="160" y="214" text-anchor="middle">is the suspect.</text>
+    <rect class="box" x="340" y="160" width="280" height="65" rx="10"/>
+    <text x="480" y="180" text-anchor="middle">Step 2: switch off all the</text>
+    <text x="480" y="197" text-anchor="middle">circuit breakers, switch the</text>
+    <text x="480" y="214" text-anchor="middle">RCD back on.</text>
+    <path d="M480 225 V250 M480 250 l -5 -8 M480 250 l 5 -8"/>
+    <rect class="f-acc" x="420" y="250" width="120" height="30" rx="10"/>
+    <text x="480" y="270" text-anchor="middle">Does it hold?</text>
+    <path d="M420 265 H325 V325 M325 325 l -5 -8 M325 325 l 5 -8"/>
+    <text class="s t-good" x="372" y="258" text-anchor="middle">yes</text>
+    <path d="M540 265 H560 V325 M560 325 l -5 -8 M560 325 l 5 -8"/>
+    <text class="s t-bad" x="560" y="257" text-anchor="middle">no</text>
+    <rect class="f-good" x="200" y="325" width="250" height="75" rx="10"/>
+    <text x="325" y="346" text-anchor="middle">Switch the breakers back on</text>
+    <text x="325" y="363" text-anchor="middle">one by one: the last one on</text>
+    <text x="325" y="380" text-anchor="middle">shows the circuit at fault.</text>
+    <rect class="f-bad" x="470" y="325" width="150" height="75" rx="10"/>
+    <text x="545" y="343" text-anchor="middle">Fault upstream</text>
+    <text x="545" y="359" text-anchor="middle">or in the</text>
+    <text x="545" y="375" text-anchor="middle">RCD:</text>
+    <text x="545" y="391" text-anchor="middle">electrician</text>
+  </svg>
+  <figcaption>The method without dismantling anything: first the appliances, then the circuits. If the RCD refuses to reset even with all the circuit breakers off, it is a job for an electrician.</figcaption>
+</figure>
+<h2 id="appareils">Step 1: unplug the appliances</h2>
+<p>In the vast majority of cases, the leak comes from a plugged-in appliance. Proceed as follows:</p>
+<ol>
+  <li><strong>Unplug all the appliances</strong> in the rooms concerned: pull the plugs out of the sockets (switching the appliance off is not always enough). Leave the permanently connected appliances for the next step.</li>
+  <li><strong>Switch the RCD back on.</strong></li>
+  <li>If it holds, <strong>plug the appliances back in one by one</strong>, switching them on, and wait a little between each one.</li>
+  <li>When the RCD trips, the last appliance plugged back in is the suspect. Check by plugging it back in on its own.</li>
+</ol>
+<p>Appliances that heat water or air are often to blame: washing machine, dishwasher, kettle, oven, water heater, tumble dryer. Their heating element can crack and let current leak. A suspect appliance must not be used again until it has been repaired or replaced.</p>
+
+<h2 id="circuits">Step 2: go through circuit by circuit</h2>
+<p>If the RCD trips when no appliance is plugged in, the leak is on a fixed circuit or on a permanently connected appliance. At the board, without dismantling anything:</p>
+<ol>
+  <li><strong>Switch off all the circuit breakers</strong> below the RCD.</li>
+  <li><strong>Switch the RCD back on.</strong></li>
+  <li><strong>Switch the circuit breakers back on one by one.</strong></li>
+  <li>When the RCD trips, the last circuit breaker switched on shows the <a href="lexique.html#circuit">circuit</a> at fault. Leave it off and switch the others back on.</li>
+</ol>
+<p>This way you get the power back in the rest of the house, and you know where to look. If the RCD refuses to reset even with all the circuit breakers off, the fault is upstream, in the RCD itself, or on a conductor that the circuit breakers do not break (a neutral in contact with earth, for example): it is time to call an electrician.</p>
+
+<h2 id="causes">Frequent causes</h2>
+<table>
+  <thead><tr><th>Symptom</th><th>Likely cause</th></tr></thead>
+  <tbody>
+    <tr><td>Trips in rain or fog, or at night</td><td>Damp in an outdoor socket, light fitting or box; damp cellar or garage.</td></tr>
+    <tr><td>Trips when an appliance heats up</td><td>Faulty heating element (washing machine, water heater, oven).</td></tr>
+    <tr><td>Trips after building work</td><td>Cable pierced by a screw or nail, badly connected wire, neutral in contact with earth in a box.</td></tr>
+    <tr><td>Trips during a thunderstorm</td><td>Overvoltage on the network; a <a href="parafoudre.html">surge protective device</a> can limit its effects.</td></tr>
+    <tr><td>Trips “now and then”, with no pattern</td><td>Too many electronic appliances behind the same RCD: their small normal leaks add up.</td></tr>
+  </tbody>
+</table>
+<p>A leak through the insulation can be measured: this is the <a href="resistance-isolement.html">insulation resistance</a>. The electrician measures it circuit by circuit to locate the fault precisely.</p>
+
+<h2 id="electricien">When to call an electrician</h2>
+<ul>
+  <li>The RCD will not reset, even with all the circuit breakers off.</li>
+  <li>The fault is on a fixed circuit: sockets, boxes or the board have to be opened.</li>
+  <li>A socket, a switch or the board shows burn marks, a smell or water.</li>
+  <li>The RCD no longer trips when you press its test button (see <a href="test-differentiel.html">Testing an RCD</a>).</li>
+  <li>The tripping keeps coming back without you finding a cause.</li>
+</ul>
+<p>Any work on the installation is done after <strong>switching off the power, preventing it from being switched back on (lockout) and verifying the absence of voltage</strong> on all the live conductors with a suitable instrument (RGIE, 9.3.4.2 a). Opening the board exposes parts that remain live even when the RCD is off: leave this work to a competent person.</p>
+
+<h2 id="eviter">Limiting tripping in the future</h2>
+<p>In a well-designed installation, the circuits are spread over several 30 mA RCDs; in a new installation, the RGIE limits to 8 the final circuits behind a 30 mA RCD that protects sockets, lighting or wet rooms (RGIE, 4.2.4.3 b). A fault then only cuts off part of the house. If your whole installation depends on a single RCD that trips often, talk to an electrician.</p>

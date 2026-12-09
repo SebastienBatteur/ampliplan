@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "Vernetzte Relais und Module",
+  "pageTitle": "Vernetztes Relais am Schalter: Neutralleiter, Verdrahtung — Ampliplan",
+  "description": "Ein vernetztes Relais hinter einem Schalter oder ein Modul auf der Hutschiene einbauen: warum der Neutralleiter nötig ist, Verdrahtung, Stromgrenzen, Fehler.",
+  "rubrique": "domotique",
+  "order": 2,
+  "related": ["domotique-introduction", "simple-allumage", "telerupteur", "tubes-et-boites"],
+  "retenir": [
+    "Ein vernetztes Relais muss ständig versorgt werden: Es braucht die <strong>Phase</strong> und fast immer den <strong>Neutralleiter</strong> in der Dose.",
+    "Der vorhandene Schalter wird zu einem einfachen Steuereingang; das Relais versorgt die Lampe.",
+    "Der geschaltete Strom darf nie den vom Hersteller des Moduls angegebenen Strom überschreiten, und der Stromkreis behält seinen zum Querschnitt passenden Leitungsschutzschalter.",
+    "Im Verteiler ersetzen oder ergänzen Module auf der Hutschiene die Stromstoßschalter, wenn die Stromkreise sternförmig verdrahtet sind."
+  ],
+  "faq": [
+    { "q": "In meiner Schalterdose gibt es keinen Neutralleiter. Was tun?", "a": "Es gibt Module „ohne Neutralleiter“, die einen kleinen Strom über die Lampe beziehen. Sie verlangen oft eine Mindestleistung und können manche LED flackern lassen. Die Alternative ist, das Modul am Lichtpunkt einzubauen, wo der Neutralleiter vorhanden ist, oder einen Neutralleiter bis zur Dose zu ziehen." },
+    { "q": "Soll man den vorhandenen Schalter behalten?", "a": "Das ist empfehlenswert. Am Eingang des Moduls angeschlossen, schaltet er die Lampe auch ohne Netzwerk weiter ein und aus. Ein Taster eignet sich ebenfalls, sofern das Modul entsprechend eingestellt wird." },
+    { "q": "Kann ein vernetztes Relais einen Warmwasserbereiter oder einen Heizkörper steuern?", "a": "Nur wenn seine Strombelastbarkeit es zulässt, mit einer Reserve. Bei großen Lasten verwendet man das Modul eher, um die Spule eines Schützes im Verteiler anzusteuern, das den Strom aushält." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Hersteller von vernetzten Relais und Hutschienenmodulen (Anschlussschemas, Strombelastbarkeit)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Das vernetzte Relais ist der einfachste Einstieg in die <a href="lexique.html#domotique">Hausautomation</a>: ein kleines Modul, das hinter einen Schalter oder an den Lichtpunkt geschoben wird und mit dem man die Lampe zugleich über den gewohnten Schalter, über eine App und über Szenarien steuern kann. Sein Einbau erfordert dennoch, gut zu verstehen, was in der Dose geschieht.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Ein vernetztes Relais enthält drei Elemente: eine elektronische Stromversorgung, eine Kommunikationsschaltung (Funk oder kabelgebunden) und ein <a href="lexique.html#relais">Relais</a>, also einen elektrisch gesteuerten Kontakt. Der Schalter unterbricht die Lampe nicht mehr direkt: Er ist mit einem <strong>Eingang</strong> des Moduls verbunden, das seine Stellungsänderung erkennt und den Kontakt schließt oder öffnet.</p>
+<p>Da die Elektronik ständig auf das Netzwerk und den Schalter hören muss, wird das Modul <strong>dauernd versorgt</strong>, auch bei ausgeschalteter Lampe. Das ist der große Unterschied zu einer <a href="simple-allumage.html">Ausschaltung</a>, bei der der Schalter nur die Phase braucht.</p>
+
+<h2 id="neutre">Warum der Neutralleiter nötig ist</h2>
+<p>Um versorgt zu werden, muss das Modul wie jedes Gerät zwischen der <a href="lexique.html#phase">Phase</a> und dem <a href="lexique.html#neutre">Neutralleiter</a> angeschlossen werden. In vielen Anlagen enthält die Schalterdose jedoch nur zwei Drähte: die ankommende Phase und den abgehenden <a href="lexique.html#retour-lampe">Schaltdraht</a>. Der Neutralleiter führt direkt vom Verteiler oder von der Abzweigdose zur Leuchte.</p>
+<p>Es gibt drei Lösungen:</p>
+<ul>
+  <li><strong>einen Neutralleiter nachziehen</strong> bis in die Schalterdose, wenn ein Rohr es erlaubt, einen zusätzlichen blauen Leiter einzuziehen;</li>
+  <li><strong>das Modul am Lichtpunkt einbauen</strong> oder in der <a href="lexique.html#boite-de-derivation">Abzweigdose</a>, wo Phase und Neutralleiter vorhanden sind; der Schalter steuert das Modul dann aus der Ferne über den vorhandenen Schaltdraht;</li>
+  <li><strong>ein Modul ohne Neutralleiter verwenden</strong>, das sich über einen schwachen Strom durch die Lampe versorgt. Es verlangt oft eine Mindestlast und kann ein leichtes Flackern der LED verursachen; der Hersteller liefert manchmal ein Zubehör (einen sogenannten „Bypass“), um das zu beheben.</li>
+</ul>
+
+<h2 id="raccordement">Der typische Anschluss</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Anschluss eines vernetzten Relais in der Schalterdose: Die Phase kommt am Schalter und an der Klemme L des Moduls an, der Neutralleiter an der Klemme N; der Schalter schickt die Phase zum Eingang S zurück; der Ausgang O versorgt die Lampe. Neutralleiter und Erde führen auch direkt zur Lampe.">
+    <text class="m" x="312" y="22" text-anchor="middle">Schalterdose</text>
+    <rect class="thin dash" x="200" y="32" width="225" height="190" rx="10"/>
+    <rect class="box" x="20" y="60" width="110" height="210" rx="10"/>
+    <text class="b" x="75" y="86" text-anchor="middle">Verteiler</text>
+    <text x="118" y="139" text-anchor="end">L</text>
+    <text x="118" y="194" text-anchor="end">N</text>
+    <text x="118" y="259" text-anchor="end">PE</text>
+    <rect class="box" x="215" y="44" width="130" height="48" rx="10"/>
+    <text class="b" x="280" y="62" text-anchor="middle">Schalter</text>
+    <circle cx="250" cy="78" r="3"/>
+    <circle cx="320" cy="78" r="3"/>
+    <line x1="250" y1="78" x2="320" y2="78"/>
+    <rect class="box" x="290" y="110" width="120" height="100" rx="10"/>
+    <text class="s" x="298" y="139">L</text>
+    <text class="s" x="298" y="194">N</text>
+    <text class="s" x="320" y="126" text-anchor="middle">S</text>
+    <text class="s" x="402" y="164" text-anchor="end">O</text>
+    <text class="b" x="350" y="160" text-anchor="middle">Modul</text>
+    <text class="m" x="350" y="178" text-anchor="middle">vernetzt</text>
+    <path class="ph" d="M130 135 H290 M250 135 V92"/>
+    <circle class="f-ink" cx="250" cy="135" r="4"/>
+    <path class="rt" d="M320 92 V110"/>
+    <path class="rt" d="M410 160 H500"/>
+    <path class="n" d="M130 190 H290 M170 190 V240 H470 V200 H500"/>
+    <circle class="f-ink" cx="170" cy="190" r="4"/>
+    <path class="pe" d="M130 255 H485 V230 H500"/>
+    <path class="pe2" d="M130 255 H485 V230 H500"/>
+    <rect class="box" x="500" y="130" width="120" height="120" rx="10"/>
+    <circle class="f-lit" cx="565" cy="180" r="22"/>
+    <path d="M549 164 L581 196 M549 196 L581 164"/>
+    <text class="b" x="565" y="240" text-anchor="middle">Lampe</text>
+    <text class="m" x="140" y="127">Phase</text>
+    <text class="m" x="182" y="182">Neutralleiter</text>
+    <text class="m" x="430" y="152">Ausgang</text>
+    <text class="m" x="200" y="271">Erde</text>
+  </svg>
+  <figcaption>Das Modul wird ständig über Phase und Neutralleiter versorgt. Der Schalter schickt nur noch die Phase zum Eingang S; der Ausgang O des Moduls versorgt die Lampe.</figcaption>
+</figure>
+<p>Die Klemmen sind je nach Hersteller unterschiedlich, aber man findet fast immer dieselbe Logik:</p>
+<table>
+  <thead><tr><th>Klemme des Moduls</th><th>Angeschlossen an</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>L (Versorgung)</td><td>Phase des Stromkreises</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>N</td><td>Neutralleiter des Stromkreises</td><td>Blau</td></tr>
+    <tr><td>Eingang (S, SW…)</td><td>Ausgangsklemme des Schalters; die andere Klemme des Schalters erhält die Phase</td><td>Schwarz oder grau</td></tr>
+    <tr><td>Ausgang (O, Q…)</td><td>Klemme L der Lampe</td><td>Schwarz oder grau</td></tr>
+  </tbody>
+</table>
+<p>Die Erde (grün-gelb) führt nicht über das Modul: Sie geht direkt zur Leuchte. Bei manchen Modellen muss der Eingang eine Phase erhalten; bei anderen akzeptiert er einen potentialfreien Kontakt oder eine Kleinspannung. Lesen Sie immer die Anleitung: Ein falscher Eingang kann das Modul zerstören.</p>
+<p>Schalten Sie vor jedem Eingriff den Stromkreis im Verteiler ab, sichern Sie ihn während der Arbeit gegen Wiedereinschalten (Schild, wenn möglich Vorhängeschloss) und stellen Sie mit einem geeigneten Prüfer an allen Drähten der Dose die Spannungsfreiheit fest.</p>
+
+<h2 id="limites">Die Grenzen des Moduls einhalten</h2>
+<ul>
+  <li><strong>Strombelastbarkeit</strong>: Jedes Modul gibt einen Höchststrom an, oft je nach Lastart verschieden. LED und elektronische Transformatoren verursachen beim Einschalten eine hohe Stromspitze; Motoren ebenfalls. Lassen Sie eine Reserve.</li>
+  <li><strong>Schutz des Stromkreises</strong>: Das Modul ersetzt nicht den <a href="disjoncteur.html">Leitungsschutzschalter</a>. Der Stromkreis bleibt entsprechend dem Querschnitt geschützt: höchstens 16 A bei 1,5 mm². Ein Modul von 10 A an einem Steckdosenstromkreis von 20 A kann also nicht die gesamte Last steuern, die der Stromkreis zulässt.</li>
+  <li><strong>Wärme</strong>: Ein in einer Dose mit mehreren Verbindern eingeschlossenes Modul erwärmt sich, und seine Strombelastbarkeit sinkt oft, wenn die Umgebungstemperatur steigt. Halten Sie die Einbaubedingungen der Anleitung ein (Dosentyp, Temperatur, Last); eine tiefe Dose lässt Platz und erleichtert das Unterbringen der Drähte (siehe <a href="tubes-et-boites.html">Rohre, Schläuche und Dosen</a>). Die Verbindungen müssen zugänglich bleiben (A.O.E.A., 5.1.5.1): Man vergräbt ein Modul nicht im Gips.</li>
+  <li><strong>Konformes Material</strong>: Die A.O.E.A. vermutet, dass Material, das den belgischen Regeln für das Inverkehrbringen entspricht, sicher ist (A.O.E.A., 5.1.3.1). Wählen Sie ein in der Europäischen Union verkauftes Modul mit CE-Kennzeichnung, Anleitung und vollständigen Eigenschaften; seien Sie vorsichtig bei Modulen ohne Marke und ohne Unterlagen.</li>
+  <li><strong>Große Lasten</strong>: Bei einem Warmwasserbereiter oder einer Elektroheizung steuert das Modul eher die Spule eines <a href="lexique.html#contacteur">Schützes</a> im Verteiler an, das für den tatsächlichen Strom bemessen ist.</li>
+</ul>
+
+<h2 id="rail-din">Die Module auf der Hutschiene</h2>
+<p>Dieselbe Elektronik gibt es auch als Reiheneinbaugerät, das auf der Schiene des <a href="lexique.html#tableau-electrique">Verteilers</a> befestigt wird. Die Relais sind dann im Verteiler zusammengefasst, neben den <a href="telerupteur.html">Stromstoßschaltern</a>, die sie ersetzen oder ergänzen. Dieser Ansatz setzt eine <strong>sternförmige</strong> Verdrahtung voraus: Jeder Lichtpunkt und jede Steckdosengruppe hat ein eigenes Kabel zum Verteiler, und die Taster haben eigene Steuerleiter.</p>
+<p>Vorteile: keine Wärme und kein Platzbedarf in den Wanddosen, leichter Zugang zur Fehlersuche und ein übersichtliches Schema. Nachteil: Diese Verdrahtung muss schon bei den Bauarbeiten vorgesehen werden, was bei einer leichten Renovierung selten möglich ist.</p>
+
+<h2 id="schemas">In den Schemas</h2>
+<p>Ein hinzugefügtes Relais verändert die Funktionsweise des Stromkreises. Die A.O.E.A. verlangt, dass die Verbindungsdosen im Einstrich-Schema und im <a href="plan-de-position.html">Lageplan</a> erscheinen, und die Tabelle 2.23 sieht ein Symbol für ein „Steuerwerk“ der Hausautomation vor (das Schaltersymbol, darüber die Art der Steuerung: drahtlos, programmiert, durch Erfassung). Im <a href="lire-unifilaire.html">Einstrich-Schema</a> stellt man also den gesteuerten Punkt mit diesem Symbol dar und, als gute Praxis, das Modul selbst; im Plan die Dose, die es enthält. So weiß der nächste Elektriker, warum eine Lampe versorgt bleibt, obwohl der Schalter offen ist. Und wie immer wird eine neue Anlage, wie jede wichtige Änderung oder Erweiterung, von einer zugelassenen Stelle geprüft.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Den Schaltdraht für einen Neutralleiter halten</strong>: Das Modul scheint nicht zu funktionieren, oder die Lampe leuchtet schwach weiter. Identifizieren Sie jeden Draht vor dem Anschließen.</li>
+  <li><strong>Zwei Stromkreise vermischen</strong>: Die Phase eines Stromkreises und den Neutralleiter eines anderen zu nehmen, kann eine Differenzstrom-Schutzeinrichtung auslösen lassen und macht das Abschalten eines Stromkreises unvollständig.</li>
+  <li><strong>Den Schalter entfernen</strong>: Ohne örtliche Bedienung lässt ein Ausfall des Funknetzes den Raum im Dunkeln.</li>
+  <li><strong>Einen blauen Draht zum Steuern verwenden</strong>: In einem Stromkreis mit Neutralleiter ist Blau diesem vorbehalten (A.O.E.A., 5.1.6.2), auch für wenige Zentimeter. Und die Farbe eines Drahtes beweist nie seine Funktion: Messen Sie vor dem Anschließen.</li>
+</ul>

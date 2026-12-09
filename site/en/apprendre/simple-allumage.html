@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Wiring one-way switching (diagram and exercise) — Ampliplan</title>
+<meta name="description" content="Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/simple-allumage.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/simple-allumage.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/simple-allumage.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/simple-allumage.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/simple-allumage.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/simple-allumage.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"One-way switching","description":"Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/simple-allumage.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"One-way switching","item":"https://ampliplan.org/en/apprendre/simple-allumage.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Wiring one-way switching (diagram and exercise) — Ampliplan">
+<meta property="og:description" content="Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/simple-allumage.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/simple-allumage.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/simple-allumage.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/simple-allumage.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#cablages">Wiring lighting and sockets</a></nav>
+  <article>
+  <h1>One-way switching</h1>
+  <p class="lead">One-way switching is the basic lighting arrangement: <strong>one switch</strong>, in a single place, turns <strong>one or more lamps</strong> on and off. It is the first circuit to learn to wire, and all the other arrangements (two-gang switching, two-way switching, impulse relay) build on its principle.</p>
+
+<h2 id="principe">The principle</h2>
+<p>A lamp lights up when it is connected to both the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a>: the current goes in through one and comes out through the other. The switch is placed <strong>on the phase</strong>, between the board and the lamp. Closed, it lets the current through; open, it interrupts it.</p>
+<p>The phase is broken rather than the neutral for safety reasons: if the switch broke the neutral, the lamp would stay connected to the phase when off. Touching the lamp holder while changing the bulb could then cause an electric shock. The RGIE puts it this way: a single-pole control device is not placed on the neutral conductor (RGIE, 5.3.3.2 c).</p>
+<p>On a <strong>3 × 230 V</strong> supply there is no neutral: the lamp is supplied between two phases, and a simple switch breaks only one of them. The lamp, when off, then stays connected to the other phase. See <a href="couleurs-des-fils.html#reseau-3x230">Watch out for the 3 × 230 V supply</a>. On every supply, the switch is there to control the lamp, not to make it dead for working on it: for that, you switch off at the board.</p>
+
+<h2 id="fils">The role of each wire</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Wiring diagram for one-way switching: the phase goes from the board to the switch, the switched live from the switch to the lamp, the neutral and the earth go straight from the board to the lamp.">
+    <rect class="box" x="20" y="40" width="130" height="210" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Board</text>
+    <text x="132" y="95" text-anchor="end">L</text>
+    <text x="132" y="155" text-anchor="end">N</text>
+    <text x="132" y="215" text-anchor="end">PE</text>
+    <rect class="box" x="290" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="345" y="42" text-anchor="middle">Switch</text>
+    <circle cx="322" cy="64" r="3"/>
+    <circle cx="368" cy="64" r="3"/>
+    <line x1="322" y1="64" x2="368" y2="64"/>
+    <rect class="box" x="500" y="130" width="120" height="120" rx="10"/>
+    <circle class="f-lit" cx="575" cy="190" r="24"/>
+    <path d="M558 173 L592 207 M558 207 L592 173"/>
+    <text class="b" x="575" y="242" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M150 90 H322 V82"/>
+    <path class="rt" d="M368 82 V112 H470 V160 H500"/>
+    <path class="n" d="M150 150 H450 V190 H500"/>
+    <path class="pe" d="M150 210 H430 V225 H500"/>
+    <path class="pe2" d="M150 210 H430 V225 H500"/>
+    <text class="m" x="200" y="82">phase (brown)</text>
+    <text class="m" x="378" y="128">switched live (black or grey)</text>
+    <text class="m" x="200" y="142">neutral (blue)</text>
+    <text class="m" x="200" y="202">earth (green-and-yellow)</text>
+  </svg>
+  <figcaption>One-way switching wire by wire: only the phase passes through the switch. The neutral and the earth go straight from the board to the lamp.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → switch (terminal L)</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Switched live</td><td>Switch (terminal 1) → lamp (terminal L)</td><td>Black, grey or brown; never green-and-yellow, nor blue in a circuit that has a neutral</td></tr>
+    <tr><td>Neutral</td><td>Board → lamp (terminal N)</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Board → lamp (earth terminal)</td><td>Green-and-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>Green-and-yellow is reserved for the <a href="lexique.html#conducteur-de-protection">protective conductor</a> (the earth): in a home, it is never used for anything else. Blue is reserved for the neutral in a circuit that includes a neutral (RGIE, 5.1.6.2). The other colours (brown, black, grey) are only custom: colour alone never proves the role of a wire. See <a href="couleurs-des-fils.html">Wire colours</a>.</p>
+
+<h2 id="materiel">The equipment</h2>
+<ul>
+  <li>A <strong>simple switch</strong> (known as single-pole): two terminals, often marked L (incoming phase) and 1 or an arrow (outgoing to the lamp).</li>
+  <li>A <strong>light point</strong>: a box in the ceiling or wall, with terminals for the lamp or light fitting.</li>
+  <li><strong>Cable</strong>: on a domestic lighting circuit, 1.5 mm² is commonly used. In a domestic installation, the RGIE limits its protection to a 16 A circuit breaker or a 10 A fuse (RGIE, 4.4.1.4, table 4.11). See <a href="section-des-cables.html">Cable cross-section</a>.</li>
+  <li><strong>Connectors</strong> (lever or push-in) in a junction box, when several wires need to be joined.</li>
+</ul>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on by mistake (label, padlock if the circuit breaker allows it), then verify the absence of voltage with a suitable tester.</li>
+  <li>Run the <strong>phase</strong> (brown) from the board to terminal L of the switch.</li>
+  <li>Connect terminal 1 of the switch to terminal L of the lamp: this is the <strong>switched live</strong> (black or grey).</li>
+  <li>Run the <strong>neutral</strong> (blue) from the board straight to terminal N of the lamp.</li>
+  <li>Run the <strong>earth</strong> (green-and-yellow) to the earth terminal of the light point, even if the current lamp does not need it. This is not optional: in a domestic installation, wiring systems include a protective conductor, except those that go only to a switch (RGIE, 5.4.3.6), and the casing of a class I light fitting is connected to it (RGIE, 4.2.4.3 a).</li>
+  <li>Switch the power back on and test.</li>
+</ol>
+
+<h2 id="plusieurs-lampes">Several lamps on the same switch</h2>
+<p>To light several lamps together (for example two wall lights), they are connected <a href="serie-et-parallele.html">in parallel</a>: the switched live goes to each lamp, so does the neutral, and every light point gets the earth. Each lamp thus receives the full mains voltage (230 V). In series, on the other hand, they would share the voltage and give little light, or none at all for many LED lamps.</p>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Switch on the neutral</strong>: the lamp turns on and off normally, but stays live once off. The mistake does not show in use, hence the value of checking for it; it is prohibited by the RGIE (5.3.3.2 c).</li>
+  <li><strong>Phase connected straight to the neutral</strong> (for example by connecting both incoming terminals to the switch): this is a <a href="lexique.html#court-circuit">short circuit</a> as soon as the switch closes, and the circuit breaker trips.</li>
+  <li><strong>Earth forgotten</strong> on a metal light fitting: in the event of a fault, the casing can become dangerous to touch.</li>
+  <li><strong>Colours misused</strong>: a blue wire used as a switched live misleads whoever works on it later, and the RGIE prohibits it in a circuit that includes a neutral (RGIE, 5.1.6.2).</li>
+</ul>
+
+<h2 id="tableau">At the board</h2>
+<p>The lighting circuit is protected at the board by a <a href="disjoncteur.html">circuit breaker</a> suited to the cable cross-section, and by an <a href="differentiel.html">RCD</a>. In a new domestic installation in Belgium, lighting is connected behind a high-sensitivity RCD (30 mA at most), placed downstream of the main RCD (RGIE, 4.2.4.3 b). This rule applies to installations whose execution began on or after 1<sup>st</sup> June 2023, and to any circuit added or significantly modified since then. Such an RCD protects at most eight final circuits.</p>
+<p>A dwelling with more than two rooms has at least two separate lighting circuits, so that a single trip does not plunge the whole dwelling into darkness. Lamps and sockets may share the same circuit: that circuit then follows the rules for socket circuits, and a lamp or group of lamps controlled by the same switch counts as one socket within the limit of eight per circuit (RGIE, 5.3.5.2 b). In an old installation (executed before 1<sup>st</sup> October 1981), a single existing lighting circuit may be left in service (RGIE, 8.2.1).</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>The switch goes on the <strong>phase</strong>, never on the neutral (RGIE, 5.3.3.2 c). It controls the lamp, but does not replace switching off at the board before working on it.</li><li>The neutral (blue) and the earth (green-and-yellow) go straight to the lamp, without passing through the switch; every light point gets the earth.</li><li>The wire between the switch and the lamp is called the <strong>switched live</strong>.</li><li>Several lamps controlled together are connected in parallel on the same switched live.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Exercise: wire one-way switching</h2>
+    <p>Connect the board supply, the switch and the lamp so that the switch turns the lamp on and off. Choose the colour of each wire, try the switch, then click “Check”.</p>
+    <div class="exo"><script type="application/json">{"id":"simple-allumage","title":"wire one-way switching","task":"Connect the board supply, the switch and the lamp so that the switch turns the lamp on and off. Choose the colour of each wire, try the switch, then click “Check”.","devices":[{"id":"src","type":"supply","label":"Supply (board)","x":10,"y":10},{"id":"s1","type":"switch","label":"Switch","x":170,"y":10},{"id":"lamp","type":"lamp","label":"Lamp","x":310,"y":10}],"h":190,"cases":[{"set":{"s1":"off"},"expect":{"lamp":false}},{"set":{"s1":"on"},"expect":{"lamp":true}}],"solution":[{"a":"src.L","b":"s1.L","color":"brown"},{"a":"s1.1","b":"lamp.L","color":"black"},{"a":"src.N","b":"lamp.N","color":"blue"},{"a":"src.PE","b":"lamp.PE","color":"gy"}]}</script><p class="muted">The interactive exercise needs JavaScript. The solution is described in the article above.</p></div>
+    <h3 id="unifilaire">The same circuit in a single-line diagram</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 204 214" width="408" role="img" aria-label="16 A circuit breaker, 3G1,5 mm² cable, one-way switch and light point. The single-line diagram shows the circuit on a single line: the number of conductors is given by the cable, not drawn wire by wire."><g transform="translate(32,114)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="128" font-size="11" text-anchor="start" class="bold ">A · Lighting</text><text x="50" y="140" font-size="10" text-anchor="start" class="muted">C16 A · 1P+N</text><text x="50" y="152" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,74)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="95" font-size="10" text-anchor="start" class="muted">XVB 3G1.5</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><g><circle cx="14" cy="0" r="4" class="bg"></circle><line x1="16" y1="-3.48" x2="21" y2="-16"></line><line x1="21" y1="-16" x2="26" y2="-16"></line></g></g></g><text x="64" y="23" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="80" y1="42" x2="92" y2="42" class="wire"></line><g transform="translate(92,42)" class="sym"><g><line x1="0" y1="0" x2="17" y2="0"></line><line x1="9" y1="-8" x2="25" y2="8"></line><line x1="25" y1="-8" x2="9" y2="8"></line></g></g><text x="108" y="27" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="32" y1="74" x2="32" y2="42" class="wire"></line><line x1="32" y1="114" x2="32" y2="108" class="wire"></line></svg><figcaption>16 A circuit breaker, 3G1,5 mm² cable, one-way switch and light point. The single-line diagram shows the circuit on a single line: the number of conductors is given by the cable, not drawn wire by wire.</figcaption></figure>
+    <p><a class="btn" href="../../app/">Draw this circuit in Ampliplan</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Can two lamps be connected to a single switch?</summary><div>Yes. The lamps are connected in parallel: each one gets the switched live and the neutral, and each one is connected to the earth. The switch turns them on and off together.</div></details>
+    <details><summary>Why does the lamp stay faintly lit when the switch is open?</summary><div>This is common with some LED lamps: a small current flows through the capacitance of the cables, or through the indicator light of a switch. It is not in itself a sign of a fault, and a switch without an indicator or a compatible lamp often solves the problem. But this glow shows that the lamp is still connected to the mains: before touching it, switch the circuit off at the board.</div></details>
+    <details><summary>Should the circuit breaker be switched off to change a bulb?</summary><div>That is good practice. Even when the switch breaks the phase, a wiring mistake is always possible: switch the circuit off at the board before any work.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><span></span><a class="next" href="double-allumage.html">Two-gang switching →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="double-allumage.html">Two-gang switching</a><span>A two-gang switch to control two lamps separately: terminals, switched lives, colours, variants and an interactive wiring exercise.</span></li><li><a href="va-et-vient.html">Two-way switching</a><span>Controlling a lamp from two places: common, strappers, switched live, wiring variants, frequent mistakes and an interactive exercise.</span></li><li><a href="couleurs-des-fils.html">Wire colours</a><span>Brown, blue, green-and-yellow, black, grey: what each electrical wire colour is for in Belgium, and why you should never rely on colour alone.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Wiring lighting and sockets</h2><ul class="learn-list"><li><a href="double-allumage.html">Two-gang switching</a><span>A two-gang switch to control two lamps separately: terminals, switched lives, colours, variants and an interactive wiring exercise.</span></li><li><a href="va-et-vient.html">Two-way switching</a><span>Controlling a lamp from two places: common, strappers, switched live, wiring variants, frequent mistakes and an interactive exercise.</span></li><li><a href="va-et-vient-trois-points.html">Controlling from three or more places (intermediate switch)</a><span>Switching a lamp from three or more places: the role of the intermediate switch on the strappers, wiring, mistakes, and when an impulse relay is better.</span></li><li><a href="telerupteur.html">Push buttons and impulse relay</a><span>The impulse relay: coil, contact, push buttons in parallel, step-by-step wiring, and why it replaces two-way switching beyond three points.</span></li><li><a href="minuterie.html">The staircase timer</a><span>A staircase timer turns the light on for a set time, then off by itself: principle, wiring with push buttons, settings and the difference from an impulse relay.</span></li><li><a href="detecteur-de-mouvement.html">The motion detector</a><span>Motion detector: infrared principle, 3-wire (phase, neutral, output) or 2-wire connection, settings, LEDs and an interactive wiring exercise.</span></li><li><a href="variateur.html">The light dimmer</a><span>Replacing a switch with a dimmer: 2-wire or 3-wire dimmer, LED compatibility, minimum load, flickering and mistakes to avoid.</span></li><li><a href="prise-de-courant.html">The socket</a><span>Wiring sockets in Belgium: earth compulsory, 2.5 mm² and 20 A, 8 points per circuit, 30 mA, shutters, looping or junction box.</span></li><li><a href="prise-commandee.html">The socket controlled by a switch</a><span>Switching on a floor lamp from the switch by the door: wiring a switched socket, choosing the cross-section and the switch, avoiding mistakes.</span></li><li><a href="sonnette.html">The doorbell and its transformer</a><span>How a wired doorbell works: safety transformer, extra-low voltage, push button and bell, step-by-step wiring and common faults.</span></li><li><a href="contacteur-jour-nuit.html">The water heater’s day/night contactor</a><span>How an electric water heater heats during off-peak hours: the contactor’s role, the meter signal, auto and forced-on positions, precautions.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

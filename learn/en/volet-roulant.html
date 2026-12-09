@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "Wiring a roller shutter",
+  "pageTitle": "Wiring a roller shutter (diagram and exercise) — Ampliplan",
+  "description": "Wiring a shutter switch and a tubular motor: up, down, neutral and earth, wire colours, mistakes to avoid, exercise and single-line diagram.",
+  "rubrique": "volets",
+  "order": 1,
+  "exercise": "volet-roulant",
+  "related": ["moteur-de-volet", "commande-groupee-volets", "double-allumage", "symboles-electriques"],
+  "retenir": [
+    "A shutter motor has <strong>two phase inputs</strong> (up and down), a shared neutral and an earth.",
+    "The shutter switch sends the phase <strong>either</strong> to up <strong>or</strong> to down, never to both.",
+    "The neutral (blue) and the earth (green-yellow) go directly to the motor, without passing through the switch.",
+    "An ordinary double switch is not used: nothing would prevent both directions from being supplied at the same time.",
+    "Only one motor per switch, unless the manufacturer’s instructions allow connection in parallel."
+  ],
+  "faq": [
+    { "q": "Can the shutter switch be replaced by a double switch?", "a": "No. A double switch lets you press both rockers at the same time: the motor would receive the phase on up and on down, which can damage it. A shutter switch is interlocked, mechanically or electrically, so that only one direction is supplied at a time." },
+    { "q": "The shutter goes down when I press up: what should I do?", "a": "The motor’s two direction wires are simply swapped. Switch off the circuit, check that there is no voltage, then swap the wires connected to the up and down terminals of the switch (or in the motor’s connection box)." },
+    { "q": "Do shutters need a separate circuit?", "a": "The RGIE does not require it: shutters are not among the appliances that need a dedicated circuit (RGIE, 5.2.1.2). They are often connected to a lighting circuit or to a separate circuit. In 1.5 mm², the circuit breaker is 16 A at most in a home (RGIE, 4.4.1.4, table 4.11), and the circuit must not supply any socket (RGIE, 5.2.1.2, table 5.1). On a circuit that also supplies sockets, 2.5 mm² is needed, and each shutter with its switch counts as one socket within the limit of eight (RGIE, 5.3.5.2 b). A separate circuit makes central control and troubleshooting easier." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy." },
+    { "label": "RGIE, Book 1, version 07: 4.2.4.3 a (exposed conductive parts of class I appliances connected to the protective conductor), 5.2.1.2 and table 5.1 (cross-sections), 4.4.1.4 and table 4.11 (maximum rating according to cross-section), 5.3.3.2 c (no single-pole switching on the neutral), 5.3.5.2 b (number of sockets per circuit)." },
+    { "label": "Connection instructions from manufacturers of tubular motors and shutter switches; order of magnitude of power ratings: Somfy Oximo RTS brochure (50 mm motors, 90 to 270 W, 0.45 to 1.2 A at 230 V)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">An electric <a href="lexique.html#volet-roulant">roller shutter</a> is controlled with <strong>a shutter switch</strong> with two buttons: one raises the curtain, the other lowers it. The wiring looks like <a href="double-allumage.html">two-gang switching</a>, with one essential difference: the two outputs must <strong>never</strong> be supplied at the same time.</p>
+
+<h2 id="principe">The principle</h2>
+<p>The motor of a roller shutter is a tubular motor hidden in the roller tube. It has two windings, one per direction of rotation, and a shared neutral. To make it turn, the <a href="lexique.html#phase">phase</a> is sent to the “up” input or to the “down” input; the <a href="lexique.html#neutre">neutral</a> always stays connected.</p>
+<p>The shutter switch acts as a changeover: it receives the phase on its L terminal and sends it on to one of its two outputs. At rest (stop position), no output is supplied and the motor does not turn. Once at the top or bottom, the motor stops by itself thanks to its <a href="lexique.html#fin-de-course">limit switches</a>, even if you keep holding the button. See <a href="moteur-de-volet.html">The shutter motor and its limit switches</a>.</p>
+
+<h2 id="fils">The role of each wire</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Wiring diagram of a roller shutter: the phase runs from the board to the L terminal of the shutter switch; the switch, here in the up position, sends the phase either to the up output or to the down output, each connected to its wire on the motor; the neutral and the earth run directly from the board to the motor.">
+    <rect class="box" x="20" y="40" width="120" height="220" rx="10"/>
+    <text class="b" x="80" y="66" text-anchor="middle">Board</text>
+    <text x="122" y="144" text-anchor="end">L</text>
+    <text x="122" y="204" text-anchor="end">N</text>
+    <text x="122" y="244" text-anchor="end">PE</text>
+    <rect class="box" x="250" y="20" width="150" height="90" rx="10"/>
+    <text class="b" x="325" y="42" text-anchor="middle">Shutter switch</text>
+    <text x="275" y="78" text-anchor="middle">L</text>
+    <text x="325" y="78" text-anchor="middle">▲</text>
+    <text x="375" y="78" text-anchor="middle">▼</text>
+    <circle cx="275" cy="92" r="3"/>
+    <circle cx="325" cy="92" r="3"/>
+    <circle cx="375" cy="92" r="3"/>
+    <line x1="275" y1="92" x2="325" y2="92"/>
+    <rect class="box" x="480" y="110" width="140" height="150" rx="10"/>
+    <text class="b" x="550" y="132" text-anchor="middle">Motor</text>
+    <text x="490" y="154">▼</text>
+    <text x="490" y="179">▲</text>
+    <text x="490" y="204">N</text>
+    <text x="490" y="244">PE</text>
+    <circle cx="560" cy="195" r="26"/>
+    <text class="b" x="560" y="200" text-anchor="middle">M</text>
+    <path class="acc" d="M605 190 V160 M605 160 l-5 8 M605 160 l5 8"/>
+    <path class="thin dash" d="M605 200 V230 M605 230 l-5 -8 M605 230 l5 -8"/>
+    <path class="ph" d="M140 140 H275 V110"/>
+    <path class="rt" d="M375 110 V150 H480"/>
+    <path class="rt" d="M325 110 V175 H480"/>
+    <path class="n" d="M140 200 H480"/>
+    <path class="pe" d="M140 240 H480"/>
+    <path class="pe2" d="M140 240 H480"/>
+    <text class="m" x="160" y="132">phase (brown)</text>
+    <text class="m" x="390" y="142">down (▼)</text>
+    <text class="m" x="335" y="167">up (▲)</text>
+    <text class="m" x="160" y="192">neutral (blue)</text>
+    <text class="m" x="160" y="232">earth (green-yellow)</text>
+  </svg>
+  <figcaption>The switch routes the phase to up or to down, never to both (here, up position). The neutral and the earth go directly to the motor: four conductors between the switch and the motor.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → switch (terminal L)</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Up</td><td>Switch (output ▲) → motor (up)</td><td>Black, grey or brown</td></tr>
+    <tr><td>Down</td><td>Switch (output ▼) → motor (down)</td><td>Black, grey or brown, different from up if possible</td></tr>
+    <tr><td>Neutral</td><td>Board → motor (N)</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Board → motor (earth)</td><td>Green-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>Between the switch and the motor, <strong>four conductors</strong> are therefore needed: up, down, neutral and earth. The motor is supplied with its own cable, which is connected in a box, often near the shutter housing. Blue is reserved for the neutral in a circuit that has one, and green-yellow for earth (RGIE, 5.1.6.2); for the direction wires, the colours in the table are only a habit. In an existing installation, a colour never proves a wire’s function: identify the wires with the power off and check. See <a href="couleurs-des-fils.html">Wire colours</a>.</p>
+
+<h2 id="materiel">The equipment</h2>
+<ul>
+  <li>A <strong>shutter switch</strong>: a switch with two interlocked buttons or a three-position rocker (up, stop, down). Its terminals are often marked L, ▲ and ▼, or L, 1 and 2.</li>
+  <li>A <strong>tubular motor</strong> suited to the weight and size of the curtain. For a house shutter, the electrical power is around 100 to 300 W, i.e. about 0.5 to 1.2 A at 230 V depending on the motor’s strength (order of magnitude taken from manufacturers’ data sheets); the exact value is on the motor’s label and in its instructions.</li>
+  <li><strong>Cable</strong>: 3 conductors (phase, neutral, earth) up to the switch if the neutral and the earth pass through it, and 4 conductors from the switch to the motor. 1.5 mm² is allowed with a circuit breaker of 16 A at most in a home (RGIE, 4.4.1.4, table 4.11), on a circuit with no socket (RGIE, 5.2.1.2, table 5.1); if the circuit also supplies sockets, 2.5 mm² is needed. See <a href="section-des-cables.html">Cable cross-sections</a>.</li>
+  <li>An accessible <a href="lexique.html#boite-de-derivation">junction box</a> near the shutter, to connect the motor cable.</li>
+</ul>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on (circuit breaker marked or locked) and check that there is no voltage with a suitable device.</li>
+  <li>Bring the <strong>phase</strong> (brown) from the board to the L terminal of the switch.</li>
+  <li>Connect the up output of the switch to the motor’s up wire (for example in black).</li>
+  <li>Connect the down output of the switch to the motor’s down wire (for example in grey).</li>
+  <li>Bring the <strong>neutral</strong> (blue) directly to the motor’s neutral.</li>
+  <li>Connect the <strong>earth</strong> (green-yellow) to the motor’s green-yellow wire.</li>
+  <li>Switch the power back on and try it: if the shutter goes down when you press up, switch off the power and swap the two direction wires.</li>
+</ol>
+<p>The limit switches are then adjusted according to the motor’s instructions (adjustment screws or a procedure with a cable or a setting tool). Never let the motor strain against the end stop.</p>
+
+<h2 id="deux-sens">Why never both directions at once</h2>
+<p>If the phase arrives at the same time on up and on down, the two windings work against each other. The motor does not turn, or barely, it heats up, and its capacitor or windings can be destroyed. That is why a shutter switch is <strong>interlocked</strong>: pressing one button releases the other, or a rocker can only occupy one position.</p>
+<p>In the exercise below, try for example connecting the phase directly to the motor’s two direction terminals, or bridging the switch’s two outputs: the check then displays “Shutter motor receives up and down at the same time: the motor may be damaged”. In a real installation, nothing would warn you.</p>
+
+<h2 id="erreurs">Frequent mistakes</h2>
+<ul>
+  <li><strong>Ordinary double switch</strong> instead of a shutter switch: the two rockers can be pressed together, with the risk described above.</li>
+  <li><strong>Two motors in parallel</strong> on the same switch: unless the manufacturer says otherwise, this is not recommended. See <a href="commande-groupee-volets.html">Controlling several shutters together</a>.</li>
+  <li><strong>Switch placed on the neutral</strong>: the motor stays live even when stopped. This is forbidden: a single-pole switch is not placed on the neutral (RGIE, 5.3.3.2 c).</li>
+  <li><strong>Earth forgotten</strong>: when the motor cable has a green-yellow wire (class I motor, the usual case), it must be connected to the circuit’s protective conductor (RGIE, 4.2.4.3 a).</li>
+  <li><strong>Switch output connected to the neutral</strong> by mistake: as soon as this button is pressed, the phase joins the neutral directly. This is a <a href="lexique.html#court-circuit">short circuit</a>, and the circuit breaker trips.</li>
+</ul>
+
+<h2 id="tableau">At the board and on the diagram</h2>
+<p>The circuit is protected at the board by a <a href="disjoncteur.html">circuit breaker</a> suited to the cable’s cross-section, and sits behind an <a href="differentiel.html">RCD</a> (if it shares a lighting or socket circuit, behind an RCD of 30 mA at most: RGIE, 4.2.4.3 b). On the single-line diagram, the shutter switch is drawn as a switch with two small opposing arrows, and the motor as a circle marked M. See <a href="symboles-electriques.html">Electrical symbols</a>. A new installation, like any significant modification or extension, must be inspected by an approved body.</p>

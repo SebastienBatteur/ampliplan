@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Reihen- und Parallelschaltung",
+  "pageTitle": "Reihen- und Parallelschaltung: Lampen und Steckdosen — Ampliplan",
+  "description": "Reihe oder parallel: was sich für Spannung und Strom ändert, warum Lampen und Steckdosen im Haus parallel geschaltet sind und wo man die Reihenschaltung findet.",
+  "rubrique": "bases",
+  "order": 7,
+  "related": ["resistance-loi-ohm", "simple-allumage", "prise-de-courant", "lire-unifilaire"],
+  "retenir": [
+    "In <strong>Reihe</strong> gibt es nur einen Weg: Derselbe Strom fließt durch alles, die Spannungen teilen sich auf, und wenn ein Element öffnet, steht alles still.",
+    "<strong>Parallel</strong> gibt es mehrere Wege: Jeder Zweig erhält die volle Spannung, und die Ströme addieren sich.",
+    "Die Lampen und Steckdosen eines Hauses sind parallel geschaltet: Jede erhält 230 V und funktioniert unabhängig.",
+    "Schalter, Leitungsschutzschalter und Differenzstrom-Schutzeinrichtung liegen in Reihe mit dem, was sie schalten oder schützen.",
+    "Je mehr Geräte man parallel hinzufügt, desto mehr steigt der Gesamtstrom des Stromkreises: Genau das überwacht der Leitungsschutzschalter."
+  ],
+  "faq": [
+    { "q": "Warum geht die ganze Lichterkette aus, wenn eine Birne durchbrennt?", "a": "Weil die Birnen mancher Lichterketten in Reihe geschaltet sind: Der Strom fließt nacheinander durch jede. Eine durchgebrannte Birne öffnet den Stromkreis, und es fließt kein Strom mehr. Im Haus sind die Lampen parallel geschaltet, daher schaltet eine durchgebrannte Lampe die anderen nicht aus." },
+    { "q": "Schaltet man mit einer Mehrfachsteckdose Geräte in Reihe?", "a": "Nein, eine Mehrfachsteckdose schaltet die Geräte parallel: Jedes erhält 230 V. Aber ihre Ströme addieren sich in der Zuleitung und in der Wandsteckdose. Eine Mehrfachsteckdose, die einen Heizkörper und einen Wasserkocher versorgt, kann so mehr führen, als sie verträgt, und warm werden." },
+    { "q": "Kann man zwei 115-V-Lampen in Reihe an 230 V anschließen?", "a": "Das ist keine gute Idee. Die Spannung teilt sich nur dann gleichmäßig auf, wenn beide Lampen identisch sind, und wenn eine durchbrennt, geht auch die andere aus. Verwenden Sie immer Geräte, die für die Netzspannung ausgelegt sind." }
+  ],
+  "sources": [
+    { "label": "Lehrbücher der Grundlagen der Elektrotechnik (Zusammenschaltung von Widerständen, Gesetze der Stromkreise)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Sobald ein Stromkreis mehr als ein Element enthält, muss man wissen, wie sie miteinander verbunden sind: <strong>in Reihe</strong>, eines nach dem anderen, oder <strong>parallel</strong>, nebeneinander. Diese Wahl ändert alles: die Spannung, die jedes Gerät erhält, den Strom in den Kabeln und was passiert, wenn ein Element ausfällt. Eine Hausinstallation verwendet beides, jedes an seinem Platz.</p>
+
+<h2 id="serie">Die Reihenschaltung</h2>
+<p>In Reihe sind die Elemente hintereinander verbunden, auf <strong>einem einzigen Weg</strong>. Der Strom, der aus dem ersten kommt, fließt in das zweite und so weiter. Drei Folgen:</p>
+<ul>
+  <li>derselbe <strong>Strom</strong> fließt durch alle Elemente;</li>
+  <li>die <strong>Spannung verteilt sich</strong> auf sie: Die Summe ihrer Spannungen ist gleich der Versorgungsspannung;</li>
+  <li>wenn ein Element öffnet (durchgebrannte Birne, durchtrennter Draht), <strong>steht alles still</strong>.</li>
+</ul>
+<p>Im Wasserbild ist das ein einziges Rohr, das nacheinander durch mehrere Hähne führt: Es genügt, einen zu schließen, damit das Wasser nirgends mehr fließt.</p>
+<p><a href="lexique.html#resistance">Widerstände</a> in Reihe addieren sich: <strong>R = R1 + R2 + …</strong> Je mehr man hinzufügt, desto kleiner wird der Strom.</p>
+
+<h2 id="exemple-serie">Beispiel: zwei Lampen in Reihe</h2>
+<p>Nehmen wir zwei identische Glühlampen mit 60 W, ausgelegt für 230 V. Jede hat im warmen Zustand einen Widerstand von etwa 880 Ω (R = U² ÷ P = 230 × 230 ÷ 60). In Reihe an 230 V:</p>
+<ul>
+  <li>erhält jede Lampe nur die Hälfte der Spannung, 115 V;</li>
+  <li>wird der Strom halbiert, etwa 0,13 A statt 0,26 A;</li>
+  <li>setzt jede nur noch etwa ein Viertel ihrer Leistung um: Sie leuchten schwach.</li>
+</ul>
+<p>Diese Rechnung ist eine Näherung (der Widerstand eines Glühfadens ändert sich mit seiner Temperatur), aber die Schlussfolgerung ist klar: Lampen in Reihe funktionieren am Netz nicht normal. Mit LED-Lampen ist das Ergebnis noch weniger vorhersehbar, denn ihre Elektronik verhält sich nicht wie ein einfacher Widerstand.</p>
+
+<h2 id="parallele">Die Parallelschaltung</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Vergleich nebeneinander. In Reihe: zwei Lampen auf einem einzigen Weg, jede erhält nur 115 Volt, der Strom beträgt etwa 0,13 Ampere, und sie leuchten schwach. Parallel: Jede Lampe ist mit beiden Leitern verbunden, erhält 230 Volt und leuchtet normal.">
+    <rect class="box" x="20" y="15" width="285" height="270" rx="10"/>
+    <rect class="box" x="335" y="15" width="285" height="270" rx="10"/>
+    <text class="b" x="162" y="42" text-anchor="middle">In Reihe</text>
+    <text class="b" x="477" y="42" text-anchor="middle">Parallel</text>
+    <rect class="box" x="122" y="220" width="80" height="36" rx="8"/>
+    <text x="162" y="243" text-anchor="middle">230 V</text>
+    <path d="M122 238 H50 V100 H95 M135 100 H190 M230 100 H275 V238 H202"/>
+    <circle class="f-warn" cx="115" cy="100" r="20"/>
+    <path d="M101 86 L129 114 M101 114 L129 86"/>
+    <circle class="f-warn" cx="210" cy="100" r="20"/>
+    <path d="M196 86 L224 114 M196 114 L224 86"/>
+    <text class="m" x="115" y="140" text-anchor="middle">115 V</text>
+    <text class="m" x="210" y="140" text-anchor="middle">115 V</text>
+    <path class="acc" d="M50 165 l-6 10 M50 165 l6 10"/>
+    <text class="m" x="60" y="175">0,13 A</text>
+    <text class="m" x="162" y="192" text-anchor="middle">leuchten schwach</text>
+    <rect class="box" x="437" y="220" width="80" height="36" rx="8"/>
+    <text x="477" y="243" text-anchor="middle">230 V</text>
+    <path d="M437 238 H375 V75 H540 M440 75 V110 M440 150 V185 M540 75 V110 M540 150 V185 M440 185 H600 V238 H517"/>
+    <circle class="f-lit" cx="440" cy="130" r="20"/>
+    <path d="M426 116 L454 144 M426 144 L454 116"/>
+    <circle class="f-lit" cx="540" cy="130" r="20"/>
+    <path d="M526 116 L554 144 M526 144 L554 116"/>
+    <text class="m" x="468" y="135">230 V</text>
+    <text class="m" x="568" y="135">230 V</text>
+    <text class="m" x="477" y="208" text-anchor="middle">leuchten normal</text>
+  </svg>
+  <figcaption>In Reihe teilen sich die beiden Lampen die 230 V und leuchten schwach. Parallel erhält jede die volle Spannung und funktioniert normal: So ist das Haus verdrahtet.</figcaption>
+</figure>
+<p>Parallel ist jedes Element direkt mit den beiden Versorgungsleitern verbunden. Es gibt <strong>mehrere Wege</strong>:</p>
+<ul>
+  <li>jeder Zweig erhält <strong>die volle Spannung</strong> (230 V);</li>
+  <li>jedes Gerät nimmt seinen eigenen Strom auf, und die <strong>Ströme addieren sich</strong> in den gemeinsamen Leitern;</li>
+  <li>wenn ein Zweig öffnet, <strong>funktionieren die anderen weiter</strong>.</li>
+</ul>
+<p>Beim Wasser ist das eine Hauptleitung, an die man mehrere Hähne anschließt: Jeder erhält den vollen Druck und öffnet oder schließt unabhängig, aber die Hauptleitung führt den gesamten Durchfluss.</p>
+<p>Parallel sinkt der Gesamtwiderstand, wenn man Zweige hinzufügt: <strong>1/R = 1/R1 + 1/R2 + …</strong> Zwei identische Widerstände parallel ergeben die Hälfte. Zum Beispiel entsprechen zwei gemeinsam angeschlossene Wasserkocher von 26 Ω einem Widerstand von 13 Ω: Der Stromkreis führt dann 230 ÷ 13 ≈ 17,7 A.</p>
+
+<h2 id="maison">Warum das Haus parallel verdrahtet ist</h2>
+<p>Alle Lampen und alle <a href="lexique.html#prise-de-courant">Steckdosen</a> eines Hauses sind parallel zwischen <a href="lexique.html#phase">Phase</a> und <a href="lexique.html#neutre">Neutralleiter</a> geschaltet (in einem 3 × 230-V-Netz zwischen zwei Phasen). Das ist die einzig vernünftige Lösung:</p>
+<ul>
+  <li>jedes Gerät erhält die 230 V, für die es ausgelegt ist, egal wie viele Geräte angeschlossen sind;</li>
+  <li>man kann das Licht in der Küche einschalten, ohne das im Wohnzimmer einzuschalten, einen Staubsauger anschließen, ohne den Kühlschrank auszuschalten;</li>
+  <li>eine durchgebrannte Lampe oder ein ausgestecktes Gerät unterbricht den Rest des Stromkreises nicht.</li>
+</ul>
+<p>In einem Steckdosenstromkreis sind die Steckdosen also miteinander verbunden (jeder Leiter mit dem Leiter derselben Funktion: Phase mit Phase, Neutralleiter mit Neutralleiter, Erde mit Erde), und jede erhält 230 V. Siehe <a href="prise-de-courant.html">Die Steckdose</a>. Ebenso sind mehrere Lampen, die ein Schalter schaltet, parallel an denselben <a href="lexique.html#retour-lampe">Schaltdraht</a> angeschlossen: siehe <a href="simple-allumage.html">Die Ausschaltung</a>.</p>
+<p>Die Kehrseite der Medaille: Die Ströme addieren sich. Ein Steckdosenstromkreis, der einen Wasserkocher (8,7 A), einen Toaster (3,9 A) und eine Mikrowelle (5,2 A) versorgt, führt fast 18 A. Diesen Gesamtstrom überwacht der <a href="disjoncteur.html">Leitungsschutzschalter</a>.</p>
+
+<h2 id="serie-maison">Wo findet man die Reihenschaltung im Haus?</h2>
+<p>Die Reihenschaltung ist nicht verschwunden: Sie wird jedes Mal verwendet, wenn ein Element alles, was hinter ihm liegt, <strong>schalten oder schützen</strong> soll.</p>
+<ul>
+  <li>Der <a href="lexique.html#interrupteur">Schalter</a> liegt in Reihe mit der Lampe: Offen unterbricht er den einzigen Weg des Stroms.</li>
+  <li>Der <a href="lexique.html#disjoncteur">Leitungsschutzschalter</a> und die Sicherung liegen in Reihe mit dem Stromkreis, den sie schützen: Wenn sie öffnen, ist der ganze Stromkreis abgeschaltet.</li>
+  <li>Die <a href="lexique.html#differentiel">Differenzstrom-Schutzeinrichtung</a> liegt in Reihe mit den Stromkreisen, die hinter ihr angeordnet sind.</li>
+  <li>Die Kabel selbst liegen in Reihe mit den Geräten: Ihr Widerstand nimmt einen kleinen Teil der Spannung auf, das ist der Spannungsfall.</li>
+</ul>
+
+<h2 id="mesures">Reihe, parallel und Messungen</h2>
+<p>Die Messgeräte folgen derselben Logik: Das Voltmeter wird <strong>parallel</strong> zu dem angeschlossen, was man misst (siehe <a href="tension.html">Die Spannung</a>), das klassische Amperemeter <strong>in Reihe</strong> (siehe <a href="courant.html">Der Strom</a>). Ein <a href="lexique.html#court-circuit">Kurzschluss</a> schließlich ist nichts anderes als ein paralleler Weg mit fast null Widerstand: Fast der ganze Strom stürzt sich hinein, und der Leitungsschutzschalter muss abschalten.</p>
+
+<h2 id="schema">Im Schema</h2>
+<p>In einem <a href="lire-unifilaire.html">Einstrich-Schema</a> werden die Punkte eines Stromkreises (Steckdosen, Lichtpunkte) nacheinander entlang des Kabels gezeichnet. Diese Darstellung bedeutet nicht, dass sie in Reihe liegen: Elektrisch sind sie alle parallel. Und wie immer gilt vor jeder Änderung an einem Stromkreis: <strong>Schalten Sie den Strom ab und stellen Sie die Spannungsfreiheit fest</strong>.</p>

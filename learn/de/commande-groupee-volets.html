@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Mehrere Rollläden gemeinsam bedienen",
+  "pageTitle": "Gruppensteuerung von Rollläden — Ampliplan",
+  "description": "Mehrere Rollläden mit einem Handgriff bedienen: warum man zwei Motoren nicht parallel schaltet, Zentralsteuerrelais und Steuermodule.",
+  "rubrique": "volets",
+  "order": 3,
+  "related": ["volet-roulant", "moteur-de-volet", "volets-domotique", "relais-connectes"],
+  "retenir": [
+    "Man schließt zwei Rollladenmotoren nicht parallel an eine einfache Bedienung an, es sei denn, der Hersteller erlaubt es ausdrücklich.",
+    "Jeder Motor behält <strong>seine eigene Bedienung oder sein eigenes Relais</strong>; die Zentralsteuerung wirkt auf diese Relais.",
+    "Ein <strong>Zentralsteuerrelais</strong> pro Motor ermöglicht eine Einzelbedienung und eine Zentralsteuerung ohne Konflikt.",
+    "Funk- oder Busmotoren werden durch Programmierung gruppiert, ohne zusätzliche Steuerdrähte."
+  ],
+  "faq": [
+    { "q": "Ich habe zwei Rollläden nebeneinander. Kann ich sie an denselben Schalter anschließen?", "a": "Bei klassischen verdrahteten Motoren ist davon abzuraten: Über die Kondensatoren der Motoren kann einer den anderen in beiden Richtungen versorgen, wodurch sie heiß werden und Schaden nehmen. Verwenden Sie ein Zentralsteuerrelais pro Motor oder einen Motor, dessen Anleitung den Parallelanschluss ausdrücklich erlaubt." },
+    { "q": "Kann man die Einzelbedienungen zusammen mit einer Zentralsteuerung behalten?", "a": "Ja, genau das ist die Aufgabe der Zentralsteuerrelais: Jeder Rollladen wird in seinem Raum bedient, und eine Zentralsteuerung (oft nahe der Haustür) fährt alle gemeinsam hoch oder herunter." },
+    { "q": "Braucht man für mehrere Rollläden einen größeren Kabelquerschnitt?", "a": "Selten: Ein Rollladenmotor nimmt etwa 0,5 bis 1,2 A auf (siehe sein Typenschild). Addieren Sie die Ströme der Motoren, die gleichzeitig laufen können: Rund zehn Motoren bleiben in der Regel unter 16 A, dem maximalen Nennstrom eines Stromkreises mit 1,5 mm² in einer Wohnung (A.O.E.A., 4.4.1.4, Tabelle 4.11), vorausgesetzt, dieser Stromkreis versorgt keine Steckdose (A.O.E.A., 5.2.1.2, Tabelle 5.1). Wichtiger ist, den Weg der Steuerdrähte vorzusehen." }
+  ],
+  "sources": [
+    { "label": "Anleitungen der Hersteller von Rohrmotoren, Zentralsteuerrelais und Rollladen-Steuermodulen (der Parallelanschluss ist je nach Modell und Art des Endschalters ausgeschlossen oder erlaubt)." },
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft; 5.3.3.2 d (eine Vorrichtung darf mehrere gleichzeitig arbeitende Geräte steuern), 5.2.1.2 und Tabelle 5.1, Tabelle 4.11." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Abends alle Rollläden im Erdgeschoss mit einem Handgriff zu schließen, ist praktisch. Man kann aber nicht einfach mehrere Motoren an dieselbe <a href="volet-roulant.html">Rollladenbedienung</a> anschließen: Klassische Rohrmotoren würden sich gegenseitig versorgen. Die Lösung ist ein <a href="lexique.html#relais">Relais</a> pro Motor oder Motoren, die per Funk oder Bus gesteuert werden.</p>
+
+<h2 id="besoin">Einzelbedienung und Zentralsteuerung</h2>
+<p>Man unterscheidet zwei Ebenen:</p>
+<ul>
+  <li>die <strong>Einzelbedienung</strong>: die Rollladenbedienung in jedem Raum, die nur den Rollladen dieses Raums steuert;</li>
+  <li>die <strong>Zentralsteuerung</strong> (oder zentrale Bedienung): eine Bedienstelle, oft nahe dem Eingang oder im Wohnzimmer, die alle Rollläden einer Gruppe hoch- oder herunterfährt.</li>
+</ul>
+<p>Man kann auch Zwischengruppen vorsehen: alle Rollläden einer Fassade, alle im Obergeschoss. Das Prinzip bleibt gleich: Die Zentralsteuerung sendet einen Befehl, und jeder Motor wird von seinem eigenen Steuerorgan angesteuert.</p>
+
+<h2 id="parallele">Warum nicht zwei Motoren parallel</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Vergleich. Links, falsch: eine einzige Rollladenbedienung, deren Ausgänge Auf und Ab parallel mit beiden Motoren verbunden sind; ein Motor kann den anderen über seinen Kondensator versorgen. Rechts, richtig: eine Zentralsteuerung sendet nur Befehle an zwei Relais, und jedes Relais versorgt seinen eigenen Motor.">
+    <line class="thin dash" x1="320" y1="15" x2="320" y2="265"/>
+    <text class="b t-bad" x="162" y="28" text-anchor="middle">Falsch: zwei Motoren parallel</text>
+    <rect class="box" x="112" y="70" width="100" height="44" rx="10"/>
+    <text x="162" y="97" text-anchor="middle">Bedienung</text>
+    <path class="rt" d="M162 70 V50 M60 170 V50 H265 V170"/>
+    <path class="rt" d="M162 114 V135 M100 170 V135 H225 V170"/>
+    <circle class="f-ink" cx="162" cy="50" r="3"/>
+    <circle class="f-ink" cx="162" cy="135" r="3"/>
+    <text class="s" x="162" y="44" text-anchor="middle">Auf</text>
+    <text class="s" x="162" y="152" text-anchor="middle">Ab</text>
+    <rect class="box bad" x="50" y="170" width="60" height="50" rx="10"/>
+    <text class="b" x="80" y="201" text-anchor="middle">M</text>
+    <rect class="box bad" x="215" y="170" width="60" height="50" rx="10"/>
+    <text class="b" x="245" y="201" text-anchor="middle">M</text>
+    <text class="t-bad" x="162" y="245" text-anchor="middle">Ein Motor versorgt den anderen</text>
+    <text class="m" x="162" y="262" text-anchor="middle">über seinen Kondensator</text>
+    <text class="b t-good" x="477" y="28" text-anchor="middle">Richtig: ein Relais pro Motor</text>
+    <rect class="box" x="402" y="45" width="150" height="40" rx="10"/>
+    <text x="477" y="70" text-anchor="middle">Zentralsteuerung</text>
+    <path class="thin" d="M477 85 V102 M400 120 V102 H555 V120"/>
+    <circle class="f-ink" cx="477" cy="102" r="3"/>
+    <text class="m" x="477" y="118" text-anchor="middle">Befehle</text>
+    <rect class="box good" x="350" y="120" width="100" height="40" rx="10"/>
+    <text x="400" y="145" text-anchor="middle">Relais</text>
+    <rect class="box good" x="505" y="120" width="100" height="40" rx="10"/>
+    <text x="555" y="145" text-anchor="middle">Relais</text>
+    <path class="rt" d="M390 160 V195 M410 160 V195"/>
+    <path class="rt" d="M545 160 V195 M565 160 V195"/>
+    <rect class="box" x="370" y="195" width="60" height="45" rx="10"/>
+    <text class="b" x="400" y="222" text-anchor="middle">M</text>
+    <rect class="box" x="525" y="195" width="60" height="45" rx="10"/>
+    <text class="b" x="555" y="222" text-anchor="middle">M</text>
+    <text class="t-good" x="477" y="262" text-anchor="middle">Jeder Motor bleibt getrennt</text>
+  </svg>
+  <figcaption>Zwei Motoren an derselben Bedienung stören sich über ihre Kondensatoren. Mit einem Relais pro Motor überträgt die Zentralsteuerung nur einen Befehl, und jeder Motor hält an seinen eigenen Endschaltern an.</figcaption>
+</figure>
+<p>Am einfachsten wäre es, den Auf-Ausgang der Bedienung mit den Auf-Drähten beider Motoren zu verbinden und den Ab-Ausgang mit ihren Ab-Drähten. Bei den meisten verdrahteten Motoren ist das eine schlechte Idee, und zwar wegen ihrer Bauweise (siehe <a href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter</a>).</p>
+<p>Jeder Motor enthält einen <strong>Kondensator zwischen seinen beiden Richtungsdrähten</strong>. Angenommen, beide Rollläden fahren hoch. Der erste kommt oben an: Sein <a href="lexique.html#fin-de-course">Endschalter</a> schaltet seine Auf-Wicklung ab. Der zweite Motor läuft aber noch, und über seinen Kondensator entsteht eine Spannung auf seinem Ab-Draht, also auch auf dem Ab-Draht des ersten Motors, der damit verbunden ist. Der erste Motor erhält dann Spannung auf seiner Ab-Richtung, obwohl er stillstehen sollte: Er kann wieder anlaufen, vibrieren oder heiß werden, und die beiden Motoren stören sich.</p>
+<p>Das Ergebnis ist dasselbe wie bei einer Bedienung, die <strong>beide Richtungen gleichzeitig</strong> versorgen würde: Erwärmung, Verschleiß und auf Dauer ein zerstörter Motor oder Kondensator. Manche elektronischen Motoren sind für den Parallelanschluss vorgesehen; in diesem Fall steht es ausdrücklich in der Anleitung. Ohne diesen Hinweis rechnen Sie mit <strong>einem Motor pro Steuerkontakt</strong>.</p>
+<p>Verboten wird das nicht von der A.O.E.A.: Sie lässt zu, dass eine Vorrichtung mehrere gleichzeitig arbeitende Geräte steuert (A.O.E.A., 5.3.3.2 d). Die Grenze ergibt sich aus der Bauweise der Motoren, und deshalb entscheidet die Anleitung des Herstellers.</p>
+<p>Es gibt einen zweiten, einfacheren Grund: Der Kontakt der Rollladenbedienung ist für einen Motor bemessen. Mehrere daran anzuschließen, lässt ihn schneller altern.</p>
+
+<h2 id="relais">Die Zentralsteuerrelais</h2>
+<p>Ein Zentralsteuerrelais (man sagt auch Modul oder Gruppensteuergerät) wird nahe jedem Motor angebracht, in einer <a href="lexique.html#boite-de-derivation">Abzweigdose</a>, hinter der Einzelbedienung oder im Rollladenkasten. Es erhält:</p>
+<ul>
+  <li>die Dauerversorgung: <a href="lexique.html#phase">Phase</a>, Neutralleiter, Erde;</li>
+  <li>die Befehle der Einzelbedienung des Rollladens;</li>
+  <li>die Befehle der Zentralsteuerung über zwei Drähte (Auf, Ab), die von einem Relais zum nächsten laufen.</li>
+</ul>
+<p>Das Relais versorgt allein seinen Motor, mit einer Verriegelung, die gleichzeitiges Auf und Ab verhindert. So bleiben die Motoren <strong>elektrisch getrennt</strong>: Jeder hält an seinen eigenen Endschaltern an, ohne die anderen zu stören. Die Drähte der Zentralsteuerung übertragen nur einen Befehl, nicht den Strom der Motoren.</p>
+<p>Je nach Modell kann die Zentralsteuerung Vorrang haben (sie setzt sich gegen die Einzelbedienungen durch) oder nicht. Der Anschlussplan ist von Hersteller zu Hersteller verschieden: Folgen Sie der Anleitung des Moduls, das Sie einbauen.</p>
+
+<h2 id="alternatives">Die anderen Lösungen</h2>
+<ul>
+  <li><strong>Funkmotoren</strong>: Jeder Motor erhält eine Dauerversorgung und gehorcht Fernbedienungen. Eine „zentrale“ Fernbedienung wird einfach auf alle Motoren programmiert. Kein Steuerdraht muss gezogen werden.</li>
+  <li><strong>Vernetzte Module</strong>: ein Modul pro Rollladen hinter der Einzelbedienung, verbunden über WLAN oder <a href="lexique.html#zigbee">Zigbee</a>; die Gruppen werden in einer App angelegt. Siehe <a href="volets-domotique.html">Rollläden und Hausautomation</a> und <a href="relais-connectes.html">Vernetzte Relais</a>.</li>
+  <li><strong>Drahtbus</strong> (zum Beispiel <a href="lexique.html#knx">KNX</a>): Rollladenaktoren im Verteiler, ein Buskabel zu den Tastern; die Gruppen werden bei der Programmierung festgelegt.</li>
+</ul>
+
+<h2 id="cablage">Die Verkabelung vorsehen</h2>
+<p>Über eine Zentralsteuerung entscheidet man am besten <strong>vor den Arbeiten</strong>. Um alle Möglichkeiten offenzuhalten, sieht man üblicherweise vor:</p>
+<ul>
+  <li>ein 4-adriges Kabel zwischen der Dose des Rollladens und seiner Einzelbedienung sowie Neutralleiter und Erde in der Bedienungsdose;</li>
+  <li>ein freies Rohr zwischen den Dosen der Rollläden einer Gruppe, für die Drähte der Zentralsteuerung oder ein Buskabel;</li>
+  <li>eine zugängliche Abzweigdose nahe jedem Rollladenkasten.</li>
+</ul>
+<p>Ein eigener Stromkreis für die Rollläden mit 1,5 mm², im Verteiler durch einen <a href="disjoncteur.html">Leitungsschutzschalter</a> von höchstens 16 A geschützt (ohne Steckdose an diesem Stromkreis), vereinfacht auch die Fehlersuche; die A.O.E.A. schreibt ihn nicht vor. Wie bei jeder Elektroarbeit gilt: Schalten Sie den Stromkreis ab, sichern Sie ihn gegen Wiedereinschalten und stellen Sie die Spannungsfreiheit fest, bevor Sie eingreifen; eine neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer zugelassenen Stelle kontrolliert.</p>

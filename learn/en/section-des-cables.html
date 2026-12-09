@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "Cable cross-section",
+  "pageTitle": "Cable size: 1.5 or 2.5 mm², which circuit breaker? — Ampliplan",
+  "description": "1.5 mm² for lighting, 2.5 mm² for sockets: how a cable’s cross-section is chosen together with the circuit breaker rating, with a table of matches.",
+  "rubrique": "cables",
+  "order": 3,
+  "related": ["disjoncteur", "chute-de-tension", "types-de-cables", "puissance-energie"],
+  "retenir": [
+    "The cross-section is the copper area of a conductor, in mm²: the larger it is, the more current the cable can carry.",
+    "It is the <strong>circuit breaker</strong> that protects the cable: its rating must never exceed what the cross-section can carry.",
+    "RGIE maxima for a circuit breaker in a dwelling: 1.5 mm² → 16 A, 2.5 mm² → 20 A, 4 mm² → 25 A, 6 mm² → 40 A, 10 mm² → 63 A. The installation method may require less.",
+    "Circuits with sockets: 2.5 mm² minimum except for rare exceptions, at most 8 sockets (single or multiple) per circuit.",
+    "A long circuit may need a larger cross-section because of the voltage drop."
+  ],
+  "faq": [
+    { "q": "Can a 20 A circuit breaker be used on 1.5 mm²?", "a": "No. The cable could heat up beyond what it can withstand without the circuit breaker tripping. In a domestic installation, the RGIE limits the circuit breaker to 16 A on 1.5 mm² (RGIE, 4.4.1.4). If the circuit breaker trips too often, the appliances need to be spread over several circuits, not the rating increased." },
+    { "q": "Why do sockets need 2.5 mm²?", "a": "It is an RGIE requirement: an insulated conductor of less than 2.5 mm² is only allowed in a circuit without sockets, with rare exceptions such as a small 2.5 A socket built into a light fitting (RGIE, 5.2.1.2, table 5.1). The reason is practical: you do not know what will be plugged in (kettle, vacuum cleaner, portable heater), and 2.5 mm² allows a 20 A circuit breaker. Ampliplan flags a socket circuit with a smaller cross-section." },
+    { "q": "Is using a larger cross-section than needed a problem?", "a": "Not for safety: a larger cable heats up less and the voltage drop is lower. It costs more and is harder to pull through conduits, and the terminals of the devices must accept that cross-section." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "RGIE, Book 1: subsection 4.4.1.4 and table 4.11 (maximum rating according to cross-section, domestic installations, pp. 116-117); subsection 5.2.1.2 and table 5.1 (minimum cross-sections and dedicated circuits, pp. 128-130); subsection 5.3.5.2 b (eight socket-outlets per circuit, p. 167)." },
+    { "label": "Ampliplan, inspection rules (file src/rules/be/rgie.ts in the source code): cross-section ↔ maximum rating table." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The <strong>cross-section</strong> of a cable is the copper area of each conductor, expressed in square millimetres (mm²). It determines the current the cable can carry without heating up dangerously. Choosing the cross-section therefore means, first of all, choosing the right <a href="disjoncteur.html">circuit breaker</a> to protect it.</p>
+
+<h2 id="pourquoi">Why a cable heats up</h2>
+<p>Copper has a small <a href="resistance-loi-ohm.html">resistance</a>. When a <a href="lexique.html#courant">current</a> flows through it, part of the energy turns into heat. The stronger the current and the thinner the conductor, the more it heats up. Above a certain temperature, the insulation ages quickly, softens, and can end up causing a short circuit or a fire.</p>
+<p>A larger conductor offers more copper for the current to flow through: it heats up less for the same current. That is why a circuit supplying a hob uses a larger cross-section than a lighting circuit.</p>
+
+<h2 id="calibre">The circuit breaker protects the cable</h2>
+<p>The circuit breaker does not primarily protect the plugged-in appliance: it protects <strong>the cable</strong>. It must cut off before the cable gets too hot. Its <a href="lexique.html#calibre">rating</a> (16 A, 20 A…) must therefore never exceed what the cross-section can carry.</p>
+<p>For domestic installations, the RGIE itself sets the maximum rating of the protection according to the cross-section of the copper conductors (RGIE, 4.4.1.4, table 4.11). Here are its main rows:</p>
+<table>
+  <thead><tr><th>Cross-section (mm²)</th><th>Maximum circuit breaker rating</th><th>Maximum fuse rating</th><th>Typical domestic use</th></tr></thead>
+  <tbody>
+    <tr><td>1.5</td><td>16 A</td><td>10 A</td><td>Lighting, controls</td></tr>
+    <tr><td>2.5</td><td>20 A</td><td>16 A</td><td>Sockets, washing machine, dishwasher</td></tr>
+    <tr><td>4</td><td>25 A</td><td>20 A</td><td>Powerful appliances, long circuits</td></tr>
+    <tr><td>6</td><td>40 A</td><td>32 A</td><td>Cooker, hob, depending on the power</td></tr>
+    <tr><td>10</td><td>63 A</td><td>50 A</td><td>Supply to a sub-board</td></tr>
+    <tr><td>16</td><td>80 A</td><td>63 A</td><td>Supply to a board, link from the meter</td></tr>
+  </tbody>
+</table>
+<p>These values are <strong>maxima</strong>, not values to aim for. The RGIE also requires the current-carrying capacity of the cable to be sufficient for the circuit, and this current-carrying capacity depends on the insulation, the cable construction, the installation method and the ambient temperature (RGIE, 4.4.1.4). A cable laid in thermal insulation, grouped with many others or in a hot room gets rid of its heat less well: it may need a lower rating or a larger cross-section. The current-carrying capacity tables and the manufacturer’s instructions then are what count.</p>
+<p>Ampliplan applies these maxima from table 4.11, the circuit breaker column or the fuse column depending on the protection drawn. Above 35 mm², the table no longer gives a value: the current-carrying capacity of the cable must be checked according to its installation method.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 240" role="img" aria-label="Six copper cross-sections drawn with proportional areas: 1.5 mm² for 16 A, 2.5 mm² for 20 A, 4 mm² for 25 A, 6 mm² for 40 A, 10 mm² for 63 A and 16 mm² for 80 A (maximum circuit breaker rating according to the RGIE, domestic installations), with their typical use.">
+    <text class="m" x="15" y="30">Copper area of one conductor (to scale)</text>
+    <circle class="f-warn" cx="140" cy="95" r="9.8"/>
+    <circle class="f-warn" cx="230" cy="95" r="12.6"/>
+    <circle class="f-warn" cx="320" cy="95" r="16"/>
+    <circle class="f-warn" cx="410" cy="95" r="19.6"/>
+    <circle class="f-warn" cx="500" cy="95" r="25.3"/>
+    <circle class="f-warn" cx="590" cy="95" r="32"/>
+    <text class="m" x="15" y="165">Section</text>
+    <text class="m" x="15" y="190">Max. MCB</text>
+    <text class="m" x="15" y="215">Use</text>
+    <text class="b" x="140" y="165" text-anchor="middle">1.5 mm²</text>
+    <text class="b" x="230" y="165" text-anchor="middle">2.5 mm²</text>
+    <text class="b" x="320" y="165" text-anchor="middle">4 mm²</text>
+    <text class="b" x="410" y="165" text-anchor="middle">6 mm²</text>
+    <text class="b" x="500" y="165" text-anchor="middle">10 mm²</text>
+    <text class="b" x="590" y="165" text-anchor="middle">16 mm²</text>
+    <text class="b t-acc" x="140" y="190" text-anchor="middle">16 A</text>
+    <text class="b t-acc" x="230" y="190" text-anchor="middle">20 A</text>
+    <text class="b t-acc" x="320" y="190" text-anchor="middle">25 A</text>
+    <text class="b t-acc" x="410" y="190" text-anchor="middle">40 A</text>
+    <text class="b t-acc" x="500" y="190" text-anchor="middle">63 A</text>
+    <text class="b t-acc" x="590" y="190" text-anchor="middle">80 A</text>
+    <text class="m" x="140" y="215" text-anchor="middle">Lighting</text>
+    <text class="m" x="230" y="215" text-anchor="middle">Sockets</text>
+    <text class="m" x="320" y="215" text-anchor="middle">Large appl.</text>
+    <text class="m" x="410" y="215" text-anchor="middle">Cooking</text>
+    <text class="m" x="500" y="215" text-anchor="middle">Sub-board</text>
+    <text class="m" x="590" y="215" text-anchor="middle">Board</text>
+  </svg>
+  <figcaption>The more copper there is, the more current the cable can carry. The circuit breaker rating never exceeds the value written under the cross-section of the cable it protects (RGIE maximum for a dwelling); the installation method may require less.</figcaption>
+</figure>
+
+<h2 id="minimum">The minimums to know</h2>
+<ul>
+  <li>In principle, the RGIE prohibits insulated conductors of less than <strong>2.5 mm²</strong> in a fixed installation. It allows <strong>1.5 mm²</strong> for a circuit that has no sockets at all, such as a lighting-only circuit, and smaller cross-sections in two cases: <strong>0.75 mm²</strong> for a circuit built into a board that supplies a single single socket-outlet, with suitable protection, and <strong>0.5 mm²</strong> for control, monitoring, signalling and measuring circuits (RGIE, 5.2.1.2, table 5.1).</li>
+  <li>Apart from these two cases and parts of installations from before 1981 (under conditions), a circuit that includes a socket is made in at least <strong>2.5 mm²</strong> (RGIE, 5.2.1.2), protected for 2.5 mm² by 20 A at most (RGIE, 4.4.1.4, table 4.11). In a dwelling, it has <strong>at most 8 socket-outlets</strong>, single or multiple: a double socket counts as one (RGIE, 5.3.5.2 b). A circuit that mixes sockets and lighting follows the rules for sockets.</li>
+  <li>Some appliances require a <strong>dedicated circuit</strong>: in a dwelling, the RGIE lists the washing machine, the dishwasher, the tumble dryer, the cooker, the hob, the oven, fixed electric heating, and any fixed appliance of 2,600 W or more, which often concerns a water heater or a heat pump (RGIE, 5.2.1.2); a charging station installed or replaced since 1<sup>st</sup> November 2022 has, for its part, a dedicated circuit per connection point, whatever its power (RGIE, 7.22.3). The cross-section then depends on their power and their instructions.</li>
+</ul>
+
+<h2 id="exemple">Worked example</h2>
+<p>A 2,000 W kettle plugged into 230 V draws a current of about 2,000 ÷ 230 ≈ 8.7 A (see <a href="puissance-energie.html">Power and energy</a>). A 2,000 W portable heater on the same line doubles this current: about 17.4 A. On a 2.5 mm² socket circuit protected by 20 A, this is still acceptable. Add a 2,000 W iron and the total exceeds 26 A: the circuit breaker will cut off, all the faster the greater the overload (a slight overload can last several minutes before tripping, which the cable is designed to withstand). That is exactly what it is there for.</p>
+<p>The right reaction is never to put a 25 A circuit breaker on this cable, but to spread the powerful appliances over other circuits.</p>
+
+<h2 id="longueur">Length counts too</h2>
+<p>A long cable has more resistance: the voltage available at the end drops. This is the <a href="chute-de-tension.html">voltage drop</a>. On a very long circuit (a garage at the bottom of the garden, a large floor), it is sometimes necessary to go up to the next cross-section even if the rating does not require it. A great length can also prevent the circuit breaker from tripping quickly enough in the event of a distant short circuit.</p>
+
+<h2 id="voltaplan">What Ampliplan checks</h2>
+<p>In <a href="../app/">Ampliplan</a>, each wiring system carries its cross-section, and each circuit breaker its rating. The check reports:</p>
+<ul>
+  <li>a cable protected by a rating too high for its cross-section according to table 4.11 (for example 1.5 mm² under 20 A, or under a 16 A fuse);</li>
+  <li>a cross-section of less than 1.5 mm² on a final circuit;</li>
+  <li>a socket circuit below 2.5 mm², or with more than 8 points;</li>
+  <li>an appliance that should have its own circuit but shares its circuit;</li>
+  <li>a warning for a voltage drop that exceeds the reference values, or for a circuit that may be too long for the circuit breaker to cut a short circuit quickly (to be confirmed), when the length of the cables is known or estimated from the plan.</li>
+</ul>
+<p>These checks help to spot a mistake; they do not replace the inspection of the installation by an <a href="controle-organisme-agree.html">approved body</a>. And before replacing a cable or a circuit breaker, switch off the power and verify the absence of voltage.</p>

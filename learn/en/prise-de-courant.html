@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "The socket",
+  "pageTitle": "Wiring a socket (diagram and exercise) — Ampliplan",
+  "description": "Wiring sockets in Belgium: earth compulsory, 2.5 mm² and 20 A, 8 points per circuit, 30 mA, shutters, looping or junction box.",
+  "rubrique": "cablages",
+  "order": 9,
+  "exercise": "prise-de-courant",
+  "related": ["prise-commandee", "section-des-cables", "differentiel", "mise-a-la-terre"],
+  "retenir": [
+    "Each socket receives the <strong>phase</strong>, the <strong>neutral</strong> and the <strong>earth</strong>; the earth (green-and-yellow) is never optional.",
+    "A socket circuit is at least <strong>2.5 mm²</strong>, protected by a circuit breaker of <strong>20 A</strong> at most (or a fuse of 16 A at most).",
+    "At most <strong>8 socket points</strong> per circuit; a double or triple socket counts as a single point.",
+    "In new installations, socket circuits are behind a <strong>30 mA</strong> RCD, and sockets of 16 A at most have shutters (IPXX-D protection).",
+    "Sockets are connected in parallel: by looping from one socket to the next, or from a junction box."
+  ],
+  "faq": [
+    { "q": "Does a double socket count as one point or two?", "a": "As a single point. In a domestic installation, the RGIE limits to eight per circuit the number of “single or multiple socket-outlets” (RGIE, 5.3.5.2 b): a double or triple socket, which forms a single multiple socket-outlet, therefore counts as one point." },
+    { "q": "Can a socket be looped from another socket?", "a": "Yes, it is common: the second socket is supplied from the terminals of the first. The terminals must accept two conductors (many sockets have double terminals designed for this) and be properly tightened, because they carry the current of all the following sockets." },
+    { "q": "Can a socket without earth still be installed?", "a": "No: in a domestic installation, every new socket has an earth contact connected to the protective conductor (RGIE, 5.3.5.2 b), except safety extra-low voltage sockets and those supplied by an individual isolating transformer. In an old installation (executed before 1 October 1981), the RGIE allows sockets without an earth contact to be left in service when the wiring system has no protective conductor, provided they are protected by a high or very high sensitivity RCD (30 mA at most) (RGIE, 8.2.1). These derogations allow existing sockets to be kept, not new ones to be installed. A socket with an earth pin that is not connected to the earth is, for its part, always prohibited." },
+    { "q": "How many appliances can be plugged into a socket circuit?", "a": "It is the total power that counts: a circuit protected by 20 A carries at most about 4,600 W at the same time (20 A × 230 V). A 2,000 W kettle and a 2,000 W portable heater fit; add a 1,000 W vacuum cleaner and the circuit breaker will end up tripping. Large appliances such as the oven or the washing machine have their own circuit anyway." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Ampliplan: inspection-aid rules for sockets (earth, cross-section, number of points, shutters)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The <a href="lexique.html#prise-de-courant">socket</a> is the most used point in the home. Wiring it is not difficult; what needs attention are the rules around it: the earth, the cable cross-section, the number of sockets per circuit and the protection at the board.</p>
+
+<h2 id="principe">The principle</h2>
+<p>A socket makes the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a> available: the plugged-in appliance sits between the two and receives 230 V. The Belgian socket (type E) also has an <strong>earth pin</strong> that goes into the appliance’s plug. It connects the metal casing of appliances (washing machine, toaster, desktop computer…) to the <a href="lexique.html#conducteur-de-protection">protective conductor</a>.</p>
+<p>On a 3 × 230 V supply without neutral, still common in Belgium, the socket does not receive a neutral but two phases, still with 230 V between them: both terminals of the socket are then live with respect to earth.</p>
+<p>If a wire comes loose inside an appliance and touches its casing, the fault current goes to earth and the <a href="differentiel.html">RCD</a> cuts the circuit. Earth and RCD greatly reduce the risk, without removing it completely. Without earth, the casing would stay live, until someone touched it. That is why, in a domestic installation, every new socket has a connected earth contact; an earth pin connected to nothing is prohibited, because it gives a false impression of safety. Old installations (before 1 October 1981) benefit from derogations, under conditions: see the question at the bottom of the page.</p>
+
+<h2 id="fils">The three wires</h2>
+<table>
+  <thead><tr><th>Wire</th><th>Socket terminal</th><th>Colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>L (or manufacturer’s marking)</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Neutral</td><td>N</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Earth terminal (symbol ⏚), connected to the pin</td><td>Green-and-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>For an ordinary socket, the phase / neutral order does not stop the appliance from working, but follow the manufacturer’s marking and keep the same habit throughout the installation: it is clearer for whoever works on it next. The colour of a wire indicates its intended function, it does not prove it: an old mistake is always possible, and only a check with a suitable device tells you whether voltage is present. See <a href="couleurs-des-fils.html">Wire colours</a>.</p>
+
+<h2 id="circuit">The socket circuit: cross-section, rating, number of points</h2>
+<ul>
+  <li><strong>Cross-section</strong>: a circuit that includes sockets is wired with a <a href="lexique.html#section">cross-section</a> of at least 2.5 mm² (for example an XVB 3G2,5 cable); 1.5 mm² is reserved for circuits without sockets, except special cases such as a socket built into the board or a part of an installation from before 1981 (RGIE, 5.2.1.2).</li>
+  <li><strong>Protection</strong>: in a domestic installation, a circuit breaker of 20 A at most (or a fuse of 16 A at most) for 2.5 mm² (RGIE, 4.4.1.4, table 4.11). This is a maximum: depending on how the cable is installed (thermal insulation, many cables grouped together), a lower rating may be needed. The rating protects the cable: a cable that is too thin behind a circuit breaker that is too large could overheat without anything cutting off. See <a href="section-des-cables.html">Cable cross-section</a>.</li>
+  <li><strong>Number of points</strong>: in a domestic installation, at most <strong>8 socket points</strong> per circuit (RGIE, 5.3.5.2 b). A double or triple socket (a multiple socket-outlet) counts as <strong>one</strong> point. A kitchen with six double sockets and two single ones therefore already reaches the limit.</li>
+</ul>
+<p>The same circuit can supply both sockets and lighting points (mixed circuit). The whole circuit then follows the rules for sockets (2.5 mm², 20 A at most), and each fixed appliance, or group of fixed appliances controlled by the same switch, counts as one socket within the limit of 8 (RGIE, 5.3.5.2 b).</p>
+<p>The number of points says nothing about the power. On 20 A, about 4,600 W can be drawn at the same time. That is why, in a domestic installation, the RGIE requires a <strong>dedicated circuit</strong> (a circuit for that appliance alone) for the washing machine, the tumble dryer, the dishwasher, the electric cooker, hob and oven, as well as for any fixed appliance of 2,600 W or more; fixed electric heating also has one or more dedicated circuits (RGIE, 5.2.1.2).</p>
+
+<h2 id="protections">30 mA RCD and shutters</h2>
+<p>In a new domestic installation in Belgium, general-purpose socket circuits (those not intended for a fixed appliance) have been placed behind a 30 mA RCD since 1<sup>st</sup> June 2023, with at most 8 circuits per 30 mA RCD (RGIE, 4.2.4.3 b). The washing machine, the tumble dryer and the dishwasher are also behind a 30 mA RCD.</p>
+<p>Sockets of 16 A and 250 V at most must offer <strong>IPXX-D</strong> protection: shutters (the “child safety”) close the openings as long as a plug is not pushed in. Every socket is at least IPXX-B, and domestic sockets must comply with the Belgian standard NBN C 61-112-1 (RGIE, 5.3.5.2 a, in its version applicable since 1<sup>st</sup> March 2025). Exceptions exist, for example for a socket reserved exclusively for an appliance with a specific use. Sockets installed before 1<sup>st</sup> March 2025 according to the rules of the time may remain in service. In practice, the sockets sold today almost all have shutters; check this if you reuse old equipment. See also the <a href="lexique.html#indice-de-protection">degree of protection</a>.</p>
+
+<h2 id="cablage">Looping or junction box</h2>
+<p>The sockets of the same circuit are connected <a href="serie-et-parallele.html">in parallel</a>: each one receives the phase, the neutral and the earth. There are two ways of doing it:</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 245" role="img" aria-label="Diagram of three sockets wired by looping: the brown phase, the blue neutral and the green-and-yellow earth leave the board for socket 1 in a first cable, then continue from the terminals of socket 1 to socket 2 in a second cable, and from socket 2 to socket 3 in a third cable. Each socket receives all three wires.">
+    <rect class="box" x="20" y="25" width="110" height="170" rx="10"/>
+    <text class="b" x="75" y="50" text-anchor="middle">Board</text>
+    <text x="122" y="90" text-anchor="end">L</text>
+    <text x="122" y="130" text-anchor="end">N</text>
+    <text x="122" y="170" text-anchor="end">PE</text>
+    <rect class="box" x="210" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="245" y="50" text-anchor="middle">Socket 1</text>
+    <rect class="box" x="365" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="400" y="50" text-anchor="middle">Socket 2</text>
+    <rect class="box" x="520" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="555" y="50" text-anchor="middle">Socket 3</text>
+    <path class="ph" d="M130 85 H555"/>
+    <path class="n" d="M130 125 H555"/>
+    <path class="pe" d="M130 165 H555"/>
+    <path class="pe2" d="M130 165 H555"/>
+    <circle class="f-ink" cx="245" cy="85" r="4"/>
+    <circle class="f-ink" cx="245" cy="125" r="4"/>
+    <circle class="f-ink" cx="245" cy="165" r="4"/>
+    <circle class="f-ink" cx="400" cy="85" r="4"/>
+    <circle class="f-ink" cx="400" cy="125" r="4"/>
+    <circle class="f-ink" cx="400" cy="165" r="4"/>
+    <circle class="f-ink" cx="555" cy="85" r="4"/>
+    <circle class="f-ink" cx="555" cy="125" r="4"/>
+    <circle class="f-ink" cx="555" cy="165" r="4"/>
+    <text class="m" x="170" y="70" text-anchor="middle">cable 1</text>
+    <text class="m" x="322" y="70" text-anchor="middle">cable 2</text>
+    <text class="m" x="477" y="70" text-anchor="middle">cable 3</text>
+    <path class="ph" d="M20 225 H50"/>
+    <text class="m" x="58" y="229">phase (brown)</text>
+    <path class="n" d="M200 225 H230"/>
+    <text class="m" x="238" y="229">neutral (blue)</text>
+    <path class="pe" d="M380 225 H410"/>
+    <path class="pe2" d="M380 225 H410"/>
+    <text class="m" x="418" y="229">earth (green-and-yellow)</text>
+  </svg>
+  <figcaption>When looping, each cable continues from the terminals of the previous socket: all the sockets are in parallel, and the terminals of socket 1 carry the current of sockets 2 and 3.</figcaption>
+</figure>
+<ul>
+  <li><strong>By looping</strong>: the cable arrives at the first socket, and a second cable leaves its terminals for the next socket. It is simple and saves cable. It needs terminals that accept two conductors and careful tightening, because the terminals of the first socket carry the current of all the following ones.</li>
+  <li><strong>From a <a href="lexique.html#boite-de-derivation">junction box</a></strong>: the cable from the board arrives in a box, and one cable leaves for each socket. The connections are made with connectors (lever or push-in). A socket can then be replaced without touching the others.</li>
+</ul>
+<p>Both methods give the same electrical circuit; the exercise below accepts either one.</p>
+
+<h2 id="etapes">Wiring a socket step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on during the work (label, circuit breaker padlock if possible), then verify the absence of voltage on each wire with a suitable voltage detector (two-pole, not a screwdriver tester).</li>
+  <li>Strip the conductors to the length given by the manufacturer (often marked on the back of the socket).</li>
+  <li>Connect the <strong>earth</strong> (green-and-yellow) first, then the neutral (blue) and the phase (brown).</li>
+  <li>For looping, insert the second conductor of each colour into the same terminal or into the double terminal provided.</li>
+  <li>Pull gently on each wire to check that it holds, fold the wires away without bending them sharply, fix the socket.</li>
+  <li>Switch the power back on and check the socket with a socket tester or an appliance. This test shows that the socket works; it proves neither the quality of the earth nor compliance, which are measured with suitable instruments.</li>
+</ol>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Earth not connected</strong>, or a green-and-yellow wire used as a phase: a danger that cannot be seen in use.</li>
+  <li><strong>Sockets added to a 1.5 mm² lighting circuit</strong>: prohibited, even if that circuit is protected by 16 A; a circuit that includes a socket is at least 2.5 mm².</li>
+  <li><strong>Too many points on a circuit</strong>: more than 8, a double socket counting as one.</li>
+  <li><strong>Large appliance on the socket circuit</strong>: the washing machine, the oven or the hob must have their own dedicated circuit.</li>
+  <li><strong>Loose wire</strong> in a looping terminal: it heats up and can melt the socket; all the following sockets stop if the contact breaks.</li>
+</ul>
+<p>A new installation, like any significant modification or extension, must be inspected by an <a href="lexique.html#organisme-agree">approved body</a> before it is put into service.</p>

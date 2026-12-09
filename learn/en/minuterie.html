@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "The staircase timer",
+  "pageTitle": "The staircase timer: principle and connection — Ampliplan",
+  "description": "A staircase timer turns the light on for a set time, then off by itself: principle, wiring with push buttons, settings and the difference from an impulse relay.",
+  "rubrique": "cablages",
+  "order": 6,
+  "related": ["telerupteur", "detecteur-de-mouvement", "organiser-tableau"],
+  "retenir": [
+    "A staircase timer turns the lighting on when a push button is pressed and <strong>turns it off by itself</strong> after an adjustable time.",
+    "As with the impulse relay, the push buttons are connected <strong>in parallel</strong> and need only two conductors each.",
+    "Impulse relay: one press turns on, another turns off. Staircase timer: one press turns on, time turns off.",
+    "The exact connection (so-called “3-wire” or “4-wire” arrangement, illuminated push buttons) depends on the model: the instructions are what count."
+  ],
+  "faq": [
+    { "q": "Can an impulse relay be replaced by a staircase timer?", "a": "Often yes, because both are controlled by push buttons in parallel and are installed in the board. Check the connection diagram and the number of illuminated push buttons allowed in the timer’s instructions, then have the modification inspected if it is part of work subject to inspection." },
+    { "q": "The light goes off while I am still on the stairs: what can I do?", "a": "Lengthen the time with the timer’s adjustment knob, or press a button again: most timers then restart the time delay. Some models also have a switch-off warning, which dims or flashes the light before turning it off." },
+    { "q": "Staircase timer or motion detector?", "a": "The timer needs an action (pressing), the detector switches on as soon as it sees someone. In a shared stairwell, the two principles are sometimes combined; in a cellar or garage where your hands are full, the detector is often more practical." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy (single-line diagram symbols)." },
+    { "label": "Documentation from manufacturers of modular staircase timers (connection, settings, illuminated push buttons)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">On a staircase, in a cellar or in a corridor of a block of flats, it is easy to forget to switch off. The <a href="lexique.html#minuterie">staircase timer</a> solves the problem: pressing a button turns the light on, and it goes off by itself after a time set in advance, for example two minutes.</p>
+
+<h2 id="principe">The principle</h2>
+<p>A staircase timer is a device, usually modular and installed in the board, that contains a contact controlled by a time delay. It is controlled by <a href="lexique.html#bouton-poussoir">push buttons</a>, like an <a href="telerupteur.html">impulse relay</a>:</p>
+<ol>
+  <li>you press a button: the timer receives a pulse and closes its contact;</li>
+  <li>the lamp comes on and the time delay starts;</li>
+  <li>at the end of the set time, the timer opens its contact and the lamp goes off.</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 235" role="img" aria-label="Timeline of a staircase timer: at the top, the push button receives a brief press; at the bottom, the lamp comes on when the button is pressed, stays on for the set time, then goes off by itself at the end of that time.">
+    <text class="b" x="110" y="70" text-anchor="end">Button</text>
+    <text class="b" x="110" y="150" text-anchor="end">Lamp</text>
+    <path d="M125 80 H180 V50 H194 V80 H615"/>
+    <rect class="f-lit" x="180" y="120" width="340" height="50"/>
+    <path d="M125 170 H180 V120 H520 V170 H615"/>
+    <path class="thin dash" d="M180 50 V200 M520 112 V200"/>
+    <path class="acc" d="M186 195 H514 M186 195 l8 -5 M186 195 l8 5 M514 195 l-8 -5 M514 195 l-8 5"/>
+    <text class="t-acc" x="350" y="215" text-anchor="middle">set time</text>
+    <text class="b" x="187" y="38" text-anchor="middle">1. pulse</text>
+    <text class="on-lit" x="350" y="150" text-anchor="middle">2. on, the time is running</text>
+    <text class="b" x="520" y="105" text-anchor="middle">3. switch-off</text>
+    <text class="m" x="152" y="160" text-anchor="middle">off</text>
+    <text class="m" x="567" y="160" text-anchor="middle">off</text>
+  </svg>
+  <figcaption>A brief press is enough: the timer turns the lamp on, counts the set time, then turns it off by itself, with no further press.</figcaption>
+</figure>
+<p>On most models, a new press while the light is on restarts the time delay from the beginning: the timer is said to be retriggerable.</p>
+<p>Many electronic timers also keep counting if a button stays pressed in, jammed or deliberately blocked: the light goes off in the end all the same. This is useful in the common parts of a block of flats, where nobody watches every button. Check this function on the data sheet if it matters to you.</p>
+
+<h2 id="difference">Impulse relay or staircase timer: the difference</h2>
+<table>
+  <thead><tr><th></th><th>Impulse relay</th><th>Staircase timer</th></tr></thead>
+  <tbody>
+    <tr><td>One press</td><td>Changes the state: on if off, off if on</td><td>Turns on (or restarts the time)</td></tr>
+    <tr><td>Switching off</td><td>By another press</td><td>Automatic, at the end of the time</td></tr>
+    <tr><td>Light left on</td><td>Stays on</td><td>Goes off by itself</td></tr>
+    <tr><td>Typical use</td><td>Corridor, hall, living room with several entrances</td><td>Staircase, cellar, common parts</td></tr>
+  </tbody>
+</table>
+<p>The two devices look alike in the board and are controlled in the same way. It is the behaviour that differs: the impulse relay obeys, the timer decides when to switch off. In a home, the impulse relay suits rooms where people stay; the timer suits places people pass through.</p>
+
+<h2 id="raccordement">The connection</h2>
+<p>The principle is the same as for the impulse relay:</p>
+<ul>
+  <li><strong>control</strong>: the <a href="lexique.html#phase">phase</a> goes to each push button; the other terminal of each button goes to the timer’s control input. The buttons are in parallel, with two conductors each;</li>
+  <li><strong>supply</strong>: the timer receives the phase and the <a href="lexique.html#neutre">neutral</a>, because its electronics or its timing motor must be supplied permanently;</li>
+  <li><strong>power</strong>: the timer’s output goes to the lamps; neutral and earth go straight to each light point.</li>
+</ul>
+<p>Many timers accept two connections, called the “3-wire arrangement” and the “4-wire arrangement”, which differ in how the push buttons and the lamps share the conductors. The choice depends in particular on the existing installation and on the illuminated push buttons. The terminals and diagrams vary from one manufacturer to another: follow the one in the instructions, without improvising.</p>
+<p>Before any work, <strong>switch off the circuit at the board, prevent it from being switched back on by mistake and verify the absence of voltage</strong> with a suitable tester, including on the buttons: in a block of flats, they may be supplied by a circuit other than that of your home.</p>
+
+<h2 id="reglages">Common settings</h2>
+<ul>
+  <li><strong>Time</strong>: adjustable with a knob on the front, typically from a few tens of seconds to several minutes depending on the model. Set it to the real time a trip takes, without overdoing it.</li>
+  <li><strong>Permanent on</strong>: a selector often lets you keep the light on permanently, for a house move or building work.</li>
+  <li><strong>Switch-off warning</strong>: on some models, the light dims or flashes briefly before going off, to leave time to press again.</li>
+  <li><strong>Illuminated push buttons</strong>: their indicator lights help you find the button in the dark, but the timer accepts only a limited number of them; it is given in the instructions.</li>
+</ul>
+
+<h2 id="lampes">Staircase timers and LED lamps</h2>
+<p>LEDs cope well with frequent switching, which makes them a good choice behind a timer. On the other hand, check the power and type of lamps the timer accepts: LED drivers cause a high inrush current at switch-on, and manufacturers often state a lower maximum LED power than for conventional lamps. For a staircase with ten 6 W spotlights, that is 60 W, most modular timers are suitable, but the instructions remain the reference.</p>
+
+<h2 id="schema">On the single-line diagram</h2>
+<p>Among its graphical symbols, the RGIE provides a specific symbol for the staircase timer, different from that of the impulse relay and that of the push button. In Ampliplan, it is placed as a relay of the Timer type, with the push buttons upstream and the light points downstream, like the impulse relay. See <a href="lire-unifilaire.html">Reading a single-line diagram</a>.</p>
+<p>If you would rather the light came on without a button, as soon as someone passes, see <a href="detecteur-de-mouvement.html">The motion detector</a>. Any new installation, like any significant modification or extension, is inspected by an <a href="controle-organisme-agree.html">approved body</a>.</p>

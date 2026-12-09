@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "Der Widerstand und das Ohmsche Gesetz",
+  "pageTitle": "Widerstand und Ohmsches Gesetz (U = R × I) — Ampliplan",
+  "description": "Der elektrische Widerstand in Ohm und das Ohmsche Gesetz U = R × I, mit konkreten Rechnungen: Wasserkocher, Kabel 1,5 mm², Kurzschluss und Körper.",
+  "rubrique": "bases",
+  "order": 4,
+  "related": ["courant", "puissance-energie", "chute-de-tension", "resistance-isolement"],
+  "retenir": [
+    "Der Widerstand (R) misst, wie schwer der Strom durchkommt; er wird in <strong>Ohm</strong> (Ω) ausgedrückt.",
+    "Ohmsches Gesetz: <strong>U = R × I</strong>, also I = U ÷ R und R = U ÷ I.",
+    "Ein Kabel hat einen umso größeren Widerstand, je <strong>länger</strong> und <strong>dünner</strong> es ist: Das ist die Ursache des Spannungsfalls.",
+    "Ein Widerstand von fast null zwischen Phase und Neutralleiter ist ein Kurzschluss: Der Strom wird enorm.",
+    "Man misst einen Widerstand nur an einem <strong>spannungsfreien</strong> Stromkreis."
+  ],
+  "faq": [
+    { "q": "Warum erwärmt sich ein zu dünnes Kabel?", "a": "Weil sein Widerstand höher ist. Die in einem Leiter erzeugte Wärme beträgt R × I²: Bei gleichem Strom erwärmt sich ein Kabel mit doppeltem Widerstand doppelt so stark. Deshalb wählt man den Querschnitt nach dem Strom des Stromkreises." },
+    { "q": "Gilt das Ohmsche Gesetz für eine LED-Lampe oder ein Ladegerät?", "a": "Nicht direkt. Es beschreibt Widerstände, Kabel und Heizgeräte gut. Eine LED, ein Ladegerät oder ein Motor verhalten sich komplizierter: Ihr Strom folgt nicht einfach der Spannung. Bei ihnen rechnet man eher mit der auf dem Typenschild angegebenen Leistung." },
+    { "q": "Was misst man mit einem Ohmmeter an einer Anlage?", "a": "Die Durchgängigkeit der Leiter (ein sehr kleiner Widerstand, zum Beispiel der des Erdungsdrahtes) und, mit einem speziellen Gerät, den Isolationswiderstand zwischen Leitern, der im Gegenteil sehr hoch sein muss. Diese Messungen erfolgen immer bei abgeschaltetem Stromkreis." }
+  ],
+  "sources": [
+    { "label": "Grundlagenlehrbücher der Elektrotechnik (Ohmsches Gesetz, spezifischer Widerstand von Kupfer, Joulesche Wärme)." },
+    { "label": "A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Warum erwärmt sich ein Wasserkocher, warum lässt ein langes Kabel die Spannung sinken, warum lässt ein Kurzschluss den Leitungsschutzschalter blitzschnell auslösen? All das erklärt sich durch den <a href="lexique.html#resistance">Widerstand</a> und durch eine sehr einfache Formel, das Ohmsche Gesetz, das Spannung, Strom und Widerstand miteinander verbindet.</p>
+
+<h2 id="resistance">Was ist der Widerstand?</h2>
+<p>Der Widerstand, mit <strong>R</strong> bezeichnet, misst, wie schwer es der Strom hat, ein Material zu durchqueren. Er wird in <a href="lexique.html#ohm">Ohm</a> ausgedrückt (Symbol Ω, der griechische Buchstabe Omega). Im Bild des Wassers ist er die Enge des Rohrs: Ein dünnes und langes Rohr bremst die Durchflussmenge stärker als ein breites und kurzes Rohr.</p>
+<p>Größenordnungen:</p>
+<ul>
+  <li>einige Hundertstel bis einige Zehntel Ohm für einen Kupferdraht im Haus;</li>
+  <li>einige zehn Ohm für das Heizelement eines Wasserkochers oder eines Heizkörpers;</li>
+  <li>Millionen Ohm (Megaohm, MΩ) für einen guten Isolierstoff zwischen zwei Leitern.</li>
+</ul>
+
+<h2 id="loi-ohm">Das Ohmsche Gesetz: U = R × I</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 240" role="img" aria-label="Dreieck des Ohmschen Gesetzes: U oben, R und I unten nebeneinander. Deckt man die gesuchte Größe ab, liest man die Formel: U gleich R mal I, I gleich U geteilt durch R, R gleich U geteilt durch I. Beispiel Wasserkocher: 230 geteilt durch 8,7 ergibt etwa 26 Ohm.">
+    <path class="f-acc acc" d="M160 40 L260 210 H60 Z"/>
+    <path class="acc" d="M107 130 H213 M160 130 V210"/>
+    <text class="b" x="160" y="100" text-anchor="middle">U</text>
+    <text class="m" x="160" y="118" text-anchor="middle">Volt</text>
+    <text class="b" x="124" y="170" text-anchor="middle">R</text>
+    <text class="m" x="124" y="188" text-anchor="middle">Ohm</text>
+    <text class="b" x="196" y="170" text-anchor="middle">I</text>
+    <text class="m" x="196" y="188" text-anchor="middle">Ampere</text>
+    <text class="m" x="320" y="40">Gesuchte Größe abdecken:</text>
+    <text class="b" x="320" y="85">U = R × I</text>
+    <text class="m" x="420" y="85">R neben I: multiplizieren</text>
+    <text class="b" x="320" y="130">I = U ÷ R</text>
+    <text class="m" x="420" y="130">U über R: dividieren</text>
+    <text class="b" x="320" y="175">R = U ÷ I</text>
+    <text class="m" x="420" y="175">Wasserkocher: 230 ÷ 8,7 ≈ 26 Ω</text>
+  </svg>
+  <figcaption>Das Dreieck des Ohmschen Gesetzes: Decken Sie die gesuchte Größe ab, und es bleibt die Formel. Nebeneinander wird multipliziert; übereinander wird dividiert.</figcaption>
+</figure>
+<p>Bei einem Leiter oder einem Widerstand sind Spannung, Strom und Widerstand verbunden durch:</p>
+<p><strong>U = R × I</strong> &nbsp; (Volt = Ohm × Ampere)</p>
+<p>Man verwendet es in alle drei Richtungen:</p>
+<ul>
+  <li><strong>I = U ÷ R</strong>: Bei gleicher Spannung ist der Strom umso stärker, je kleiner der Widerstand ist;</li>
+  <li><strong>R = U ÷ I</strong>: Man leitet den Widerstand aus einer Messung von Spannung und Strom ab;</li>
+  <li><strong>U = R × I</strong>: die von einem stromdurchflossenen Widerstand „verbrauchte“ Spannung.</li>
+</ul>
+<p>Mit Wasser: Bei gleichem Druck lässt ein enges Rohr weniger Durchfluss durch. Aber auch hier hat der Vergleich eine Grenze: In einem elektrischen Draht wandelt der Widerstand die Energie in <strong>Wärme</strong> um, was ein Rohr nicht in spürbarer Weise tut.</p>
+
+<h2 id="bouilloire">Beispiel 1: der Wasserkocher</h2>
+<p>Ein Wasserkocher von 2 000 W an 230 V zieht etwa 8,7 A (siehe <a href="courant.html">Der Strom</a>). Sein Heizwiderstand beträgt also:</p>
+<p>R = U ÷ I = 230 ÷ 8,7 ≈ <strong>26 Ω</strong></p>
+<p>Würde man denselben Widerstand an 115 V anschließen, wäre der Strom halbiert (4,35 A) und die Leistung geviertelt: Das Wasser bräuchte etwa viermal so lange, um warm zu werden. Deshalb muss ein Gerät mit seiner Nennspannung betrieben werden.</p>
+
+<h2 id="cable">Beispiel 2: der Widerstand eines Kabels</h2>
+<p>Der Widerstand eines Drahtes hängt von drei Dingen ab: dem Material, der Länge und dem <a href="lexique.html#section">Querschnitt</a>. Für Kupfer rechnet man mit einem spezifischen Widerstand von etwa 0,0175 Ω für einen Draht von 1 m Länge und 1 mm² Querschnitt bei 20 °C. Daraus die Formel:</p>
+<p>R ≈ 0,0175 × Länge (m) ÷ Querschnitt (mm²)</p>
+<p>Nehmen wir einen Stromkreis mit 1,5 mm² und 20 m Länge. Der Strom fließt über die Phase hin und über den Neutralleiter zurück, also 40 m Draht:</p>
+<p>R ≈ 0,0175 × 40 ÷ 1,5 ≈ <strong>0,47 Ω</strong></p>
+<p>Führt dieser Stromkreis 10 A, beträgt die im Kabel verlorene Spannung U = R × I = 0,47 × 10 ≈ <strong>4,7 V</strong>. Das Gerät am Ende erhält nur noch etwa 225 V. Das ist der <a href="lexique.html#chute-de-tension">Spannungsfall</a>; man verringert ihn mit einem dickeren oder kürzeren Kabel. Siehe <a href="chute-de-tension.html">Der Spannungsfall</a>.</p>
+<p>Der Widerstand steigt auch mit der Temperatur: Ein warmes Kabel leitet etwas schlechter. Für ein Kabel in Betrieb rechnet man eher mit 0,0225: Das ist der Wert, den Ampliplan zur Berechnung des Spannungsfalls verwendet.</p>
+
+<h2 id="court-circuit">Beispiel 3: der Kurzschluss</h2>
+<p>Bei einem <a href="lexique.html#court-circuit">Kurzschluss</a> berührt die Phase den Neutralleiter ohne Gerät dazwischen. Es bleibt nur der Widerstand der Kabel und des Netzes, einige Zehntel Ohm. Mit insgesamt 0,5 Ω:</p>
+<p>I = U ÷ R = 230 ÷ 0,5 = <strong>460 A</strong></p>
+<p>Das ist das Zigfache des normalen Stroms eines Stromkreises. Der <a href="disjoncteur.html">Leitungsschutzschalter</a> muss in einem Bruchteil einer Sekunde abschalten, bevor die Kabel beschädigt werden. Je kleiner der Widerstand der Schleife ist, desto höher ist dieser Strom.</p>
+
+<h2 id="corps">Beispiel 4: der menschliche Körper</h2>
+<p>Der menschliche Körper leitet den Strom, mit einem Widerstand, der stark schwankt: höher bei trockener Haut, viel niedriger bei nasser Haut oder einer großen Kontaktfläche. Das ist nur eine Größenordnung, kein sicherer Wert: Nehmen wir 1 000 Ω. An 230 V:</p>
+<p>I = 230 ÷ 1 000 = <strong>0,23 A</strong>, also 230 mA</p>
+<p>Das liegt weit über den einigen zehn Milliampere, die tödlich sein können. Das ist der Grund für die <a href="differentiel.html">Differenzstrom-Schutzeinrichtungen</a> von 30 mA und die <a href="lexique.html#terre">Erde</a>, und der Grund, warum man immer im spannungsfreien Zustand arbeitet.</p>
+
+<h2 id="chaleur">Widerstand und Wärme</h2>
+<p>Jeder stromdurchflossene Widerstand erwärmt sich. Die in Wärme umgewandelte Leistung beträgt <strong>P = R × I²</strong> (Joulesche Wärme). Das Quadrat zählt: Den Strom zu verdoppeln, vervierfacht die Wärme. Im Kabel aus Beispiel 2 bei 10 A: 0,47 × 10 × 10 ≈ 47 W, die entlang der Wände als Wärme verloren gehen. Bei 20 A wären es fast 190 W. Um diese Erwärmung zu begrenzen, wird in einer Wohnung der Nennstrom je nach Querschnitt begrenzt: höchstens 16 A für einen Leitungsschutzschalter an einem Stromkreis mit 1,5 mm² (A.O.E.A., 4.4.1.4).</p>
+
+<h2 id="mesurer">Einen Widerstand messen</h2>
+<p>Man misst einen Widerstand mit einem Ohmmeter (oder einem Multimeter in Stellung Ω), das selbst einen kleinen Strom aussendet. Die Messung erfolgt also <strong>immer an einem abgeschalteten und auf Spannungsfreiheit geprüften Stromkreis</strong>, sonst kann das Gerät zerstört werden und die Messung ist falsch. An einer Anlage prüft man so die <a href="continuite.html">Durchgängigkeit</a> der Schutzleiter und, mit einem speziellen Gerät, den <a href="resistance-isolement.html">Isolationswiderstand</a>.</p>

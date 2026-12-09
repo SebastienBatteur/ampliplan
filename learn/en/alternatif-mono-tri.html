@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "Alternating current, single-phase and three-phase",
+  "pageTitle": "Alternating current, single and three-phase in Belgium — Ampliplan",
+  "description": "AC at 50 Hz, 230 V single-phase, Belgian 3 × 230 V networks without neutral and 3N × 400 V, three-phase power, cos φ and volt-amperes explained.",
+  "rubrique": "bases",
+  "order": 6,
+  "related": ["tension", "puissance-energie", "couleurs-des-fils", "organiser-tableau"],
+  "retenir": [
+    "Mains current is <strong>alternating</strong>: it changes direction 100 times per second (50 Hz).",
+    "<strong>Single-phase</strong> uses two live conductors (phase and neutral, or two phases) with 230 V between them.",
+    "In Belgium, two networks coexist: <strong>3N × 400 V</strong> (three phases and a neutral) and <strong>3 × 230 V</strong> (three phases, no neutral).",
+    "In three-phase, P = √3 × U × I × cos φ: with cos φ = 1, 16 A per phase gives about 11 kW on 3N × 400 V, but only 6.4 kW on 3 × 230 V.",
+    "The cos φ links the real power (W) to the apparent power (VA) that loads the cables."
+  ],
+  "faq": [
+    { "q": "How do I know whether my network is 3 × 230 V or 3N × 400 V?", "a": "It is often shown on the meter or on the main circuit breaker, and your grid operator can tell you. An electrician can also measure: on 3N × 400 V, there is 230 V between a phase and the neutral and 400 V between two phases; on 3 × 230 V, 230 V between two phases and, normally, about 133 V between a phase and earth (this value is not fixed: it can rise to 230 V during a fault on the network)." },
+    { "q": "Do I need three-phase at home?", "a": "Not always. Three-phase becomes useful for high power: a fast charging station, a large heat pump, a big workshop. For an ordinary home, a single-phase connection is often enough. The choice depends on the total power and the appliances planned." },
+    { "q": "Why is the voltage alternating and not direct?", "a": "Because alternating current is very easy to transform: transformers raise the voltage for transmission over long distances, with few losses, then lower it to 230 V near homes. Power-station alternators also naturally produce alternating current." }
+  ],
+  "sources": [
+    { "label": "Electrical engineering textbooks (alternating current, three-phase systems, power factor)." },
+    { "label": "Single-phase or three-phase connection: sbg-energy.com", "url": "https://sbg-energy.com/raccordement-mono-tri" },
+    { "label": "The 3 × 230 V network without neutral: sbg-energy.com", "url": "https://sbg-energy.com/3x230-sans-neutre" },
+    { "label": "The 50 Hz frequency: sbg-energy.com", "url": "https://sbg-energy.com/frequence-50hz" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">A battery gives a current that always flows in the same direction. The electricity network, on the other hand, supplies <a href="lexique.html#alternatif">alternating</a> current, distributed as <a href="lexique.html#monophase">single-phase</a> or <a href="lexique.html#triphase">three-phase</a>. In Belgium, two types of network coexist, and the difference matters when choosing an appliance, a charging station or a protective device.</p>
+
+<h2 id="alternatif">Direct and alternating</h2>
+<p>With <strong>direct</strong> current (batteries, solar panels before the inverter), the voltage always keeps the same sign and the current flows in one direction only. With <strong>alternating</strong> current, the voltage swings regularly between a positive and a negative value, passing through zero: the current changes direction with each half-cycle.</p>
+<p>The European network runs at a <a href="lexique.html#frequence">frequency</a> of <strong>50 Hz</strong>: the voltage makes 50 complete cycles per second, so it changes direction 100 times per second. One cycle lasts 20 milliseconds. The <a href="https://sbg-energy.com/frequence-50hz">50 Hz frequency</a> page explains how this value is maintained across the whole network.</p>
+<p>Why alternating? Because it is easy to transform: a transformer raises the voltage to carry energy over long distances with few losses, then lowers it near homes. 230 V is an RMS value; the voltage actually peaks at about 325 V in each half-cycle (see <a href="tension.html">Voltage</a>).</p>
+
+<h2 id="monophase">Single-phase</h2>
+<p>A single-phase circuit uses two live conductors with 230 V available between them. This is the case for all the sockets and the lighting in a house. Depending on the network, these two conductors are:</p>
+<ul>
+  <li>a <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a> (3N × 400 V network);</li>
+  <li>two phases (3 × 230 V network, no neutral).</li>
+</ul>
+<p>For the appliance plugged in, this changes nothing: it receives 230 V. For the installation, it does: with two phases, both conductors are live with respect to earth.</p>
+
+<h2 id="triphase">Three-phase</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 265" role="img" aria-label="The voltages of the three phases L1, L2 and L3 over a 20-millisecond cycle: three curves of the same height, each shifted by a third of a cycle, so that they never reach their maximum at the same time.">
+    <path d="M90 40 V220 M90 130 H610"/>
+    <text class="m" x="82" y="134" text-anchor="end">0</text>
+    <text class="m" x="610" y="150" text-anchor="end">time</text>
+    <polyline class="ph" points="90 130 100 119.6 110 109.3 120 99.4 130 90 140 81.3 150 73.4 160 66.5 170 60.7 180 56.1 190 52.7 200 50.7 210 50 220 50.7 230 52.7 240 56.1 250 60.7 260 66.5 270 73.4 280 81.3 290 90 300 99.4 310 109.3 320 119.6 330 130 340 140.4 350 150.7 360 160.6 370 170 380 178.7 390 186.6 400 193.5 410 199.3 420 203.9 430 207.3 440 209.3 450 210 460 209.3 470 207.3 480 203.9 490 199.3 500 193.5 510 186.6 520 178.7 530 170 540 160.6 550 150.7 560 140.4 570 130"/>
+    <polyline points="90 199.3 100 203.9 110 207.3 120 209.3 130 210 140 209.3 150 207.3 160 203.9 170 199.3 180 193.5 190 186.6 200 178.7 210 170 220 160.6 230 150.7 240 140.4 250 130 260 119.6 270 109.3 280 99.4 290 90 300 81.3 310 73.4 320 66.5 330 60.7 340 56.1 350 52.7 360 50.7 370 50 380 50.7 390 52.7 400 56.1 410 60.7 420 66.5 430 73.4 440 81.3 450 90 460 99.4 470 109.3 480 119.6 490 130 500 140.4 510 150.7 520 160.6 530 170 540 178.7 550 186.6 560 193.5 570 199.3"/>
+    <polyline class="rt" points="90 60.7 100 66.5 110 73.4 120 81.3 130 90 140 99.4 150 109.3 160 119.6 170 130 180 140.4 190 150.7 200 160.6 210 170 220 178.7 230 186.6 240 193.5 250 199.3 260 203.9 270 207.3 280 209.3 290 210 300 209.3 310 207.3 320 203.9 330 199.3 340 193.5 350 186.6 360 178.7 370 170 380 160.6 390 150.7 400 140.4 410 130 420 119.6 430 109.3 440 99.4 450 90 460 81.3 470 73.4 480 66.5 490 60.7 500 56.1 510 52.7 520 50.7 530 50 540 50.7 550 52.7 560 56.1 570 60.7"/>
+    <text class="b" x="210" y="38" text-anchor="middle">L1</text>
+    <text class="b" x="370" y="38" text-anchor="middle">L2</text>
+    <text class="b" x="530" y="38" text-anchor="middle">L3</text>
+    <path class="thin" d="M90 225 V235 M90 230 H570 M570 225 V235"/>
+    <text class="m" x="330" y="252" text-anchor="middle">one cycle: 20 ms</text>
+  </svg>
+  <figcaption>The three phases have the same voltage, but shifted by a third of a cycle: when one is at its maximum, the other two are rising or falling.</figcaption>
+</figure>
+<p>Three-phase uses three phases, labelled L1, L2 and L3. Their voltages have the same value, but they are shifted by a third of a cycle: when one is at its maximum, the other two are falling or rising. The voltage <strong>between two phases</strong> is greater than the voltage between a phase and the neutral point, by a factor of √3 (about 1.73).</p>
+<p>This shift has two big advantages: more power can be carried with few extra conductors, and it easily creates a rotating field that starts three-phase motors without any tricks.</p>
+
+<h2 id="reseaux-belges">The two Belgian networks</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 265" role="img" aria-label="Comparison of the two Belgian networks. On the left, 3N × 400 V: three phases and a neutral, 400 volts between two phases and 230 volts between a phase and the neutral; a socket uses a phase and the neutral. On the right, 3 × 230 V: three phases without neutral, 230 volts between two phases; a socket uses two phases.">
+    <rect class="box" x="20" y="15" width="285" height="235" rx="10"/>
+    <rect class="box" x="335" y="15" width="285" height="235" rx="10"/>
+    <text class="b" x="162" y="45" text-anchor="middle">3N × 400 V</text>
+    <text class="b" x="477" y="45" text-anchor="middle">3 × 230 V</text>
+    <path class="ph" d="M60 80 H285"/>
+    <path d="M60 116 H285"/>
+    <path class="rt" d="M60 152 H285"/>
+    <path class="n" d="M60 188 H285"/>
+    <text x="50" y="85" text-anchor="end">L1</text>
+    <text x="50" y="121" text-anchor="end">L2</text>
+    <text x="50" y="157" text-anchor="end">L3</text>
+    <text x="50" y="193" text-anchor="end">N</text>
+    <path class="acc" d="M120 84 V112 M120 84 l-4 7 M120 84 l4 7 M120 112 l-4 -7 M120 112 l4 -7"/>
+    <text class="t-acc b" x="130" y="103">400 V</text>
+    <path class="acc" d="M210 156 V184 M210 156 l-4 7 M210 156 l4 7 M210 184 l-4 -7 M210 184 l4 -7"/>
+    <text class="t-acc b" x="220" y="175">230 V</text>
+    <text class="m" x="162" y="230" text-anchor="middle">socket: one phase + the neutral</text>
+    <path class="ph" d="M375 80 H600"/>
+    <path d="M375 116 H600"/>
+    <path class="rt" d="M375 152 H600"/>
+    <text x="365" y="85" text-anchor="end">L1</text>
+    <text x="365" y="121" text-anchor="end">L2</text>
+    <text x="365" y="157" text-anchor="end">L3</text>
+    <path class="acc" d="M450 84 V112 M450 84 l-4 7 M450 84 l4 7 M450 112 l-4 -7 M450 112 l4 -7"/>
+    <text class="t-acc b" x="460" y="103">230 V</text>
+    <text class="m" x="477" y="193" text-anchor="middle">no neutral</text>
+    <text class="m" x="477" y="230" text-anchor="middle">socket: two phases</text>
+  </svg>
+  <figcaption>A socket receives 230 V on both networks, but not in the same way: on 3 × 230 V, its two conductors are phases, both live with respect to earth.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>3N × 400 V</th><th>3 × 230 V</th></tr></thead>
+  <tbody>
+    <tr><td>Conductors</td><td>3 phases + neutral</td><td>3 phases, no neutral</td></tr>
+    <tr><td>Between two phases</td><td>400 V</td><td>230 V</td></tr>
+    <tr><td>Between a phase and the neutral</td><td>230 V</td><td>no neutral</td></tr>
+    <tr><td>Between a phase and earth</td><td>about 230 V</td><td>about 133 V normally, up to 230 V in the event of a fault</td></tr>
+    <tr><td>230 V single-phase obtained from</td><td>one phase + the neutral</td><td>two phases</td></tr>
+  </tbody>
+</table>
+<p>3N × 400 V is the most widespread standard in Europe. 3 × 230 V, without neutral, is still very common in many Belgian municipalities. Its particular features are detailed on the <a href="https://sbg-energy.com/3x230-sans-neutre">3 × 230 V without neutral</a> page.</p>
+<p>The practical consequence on 3 × 230 V: there is no neutral at earth potential, and both conductors of a single-phase circuit are phases. This network is usually operated as an IT system: no point is connected directly to earth, and the voltage between a phase and earth is not fixed (about 133 V normally, up to 230 V if another phase has an earth fault somewhere on the network). So protective devices that break both conductors are used, and a three-phase appliance designed for 400 V between phases cannot be connected to it as it is. Always check the compatibility stated by the manufacturer.</p>
+
+<h2 id="puissance-tri">Power in three-phase</h2>
+<p>In single-phase, P = U × I × cos φ (cos φ is explained below; it equals 1 for a heating appliance). In balanced three-phase, the voltage between phases is used:</p>
+<p><strong>P = √3 × U × I × cos φ</strong> &nbsp; (√3 ≈ 1.73)</p>
+<p>Let us compare two three-phase connections of 16 A per phase, with cos φ = 1:</p>
+<ul>
+  <li>on 3N × 400 V: 1.73 × 400 × 16 ≈ <strong>11,000 W</strong> (11 kW);</li>
+  <li>on 3 × 230 V: 1.73 × 230 × 16 ≈ <strong>6,400 W</strong> (6.4 kW).</li>
+</ul>
+<p>That is why an 11 kW charging station, common on 3N × 400 V, does not deliver the same power on a 3 × 230 V network. The connection choices are explained on the <a href="https://sbg-energy.com/raccordement-mono-tri">single or three-phase connection</a> page.</p>
+<p>In a three-phase installation, the single-phase circuits are spread over the three phases so that they are loaded evenly. See <a href="organiser-tableau.html">Organising the board</a>.</p>
+
+<h2 id="cos-phi">Cos φ and volt-amperes</h2>
+<p>For a radiator or a kettle, the current follows the voltage exactly: P = U × I. For a motor, a transformer or some electronic appliances, the current is shifted relative to the voltage. Part of the current flows back and forth without doing any useful work. For electronics, the current is also distorted: we then rather speak of the <em>power factor</em>, which takes both effects into account.</p>
+<p>We then distinguish:</p>
+<ul>
+  <li>the <strong>apparent power</strong> S = U × I, in volt-amperes (VA): this is what the cables and the protective devices must carry;</li>
+  <li>the <strong>active power</strong> P = U × I × cos φ, in watts (W): the power that heats, lights or turns.</li>
+</ul>
+<p>The <strong>cos φ</strong> (power factor) is between 0 and 1. Example: a motor drawing 5 A at 230 V represents 230 × 5 = 1,150 VA. With a cos φ of 0.8, it only absorbs 1,150 × 0.8 = 920 W of active power (its mechanical power is a little lower still, because of its efficiency). The cable, however, does carry 5 A. That is why the power of a connection or a transformer is expressed in VA or kVA: 9.2 kVA for a 40 A single-phase connection at 230 V.</p>
+
+<h2 id="securite">What about safety?</h2>
+<p>Whatever the network, every live conductor can be dangerous. On 3 × 230 V, do not imagine that one of the two wires of a single-phase circuit is “harmless”: they are two phases. Before any work, <strong>switch off the circuit at the board, prevent it from being switched back on and verify the absence of voltage</strong> on all the conductors, with a suitable instrument.</p>

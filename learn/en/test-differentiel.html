@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "Testing an RCD",
+  "pageTitle": "Testing an RCD: test button and measurement — Ampliplan",
+  "description": "An RCD’s test button, the test with a tester and the tripping time: what each test checks and what Ampliplan expects.",
+  "rubrique": "controles",
+  "order": 5,
+  "related": ["differentiel", "differentiel-qui-saute", "controle-organisme-agree", "organiser-tableau"],
+  "retenir": [
+    "The <strong>test button</strong> checks that the RCD’s mechanism works; it should be pressed regularly.",
+    "It measures neither the actual sensitivity nor the tripping time: that is the job of a <strong>measuring instrument</strong>.",
+    "In Ampliplan, the RCD must trip at its rated current within <strong>300 ms at most</strong> (500 ms for a selective “S” RCD).",
+    "An RCD that does not trip during the test must be checked or replaced.",
+    "During the inspection, the approved body checks the RCDs and whether they suit the earth resistance."
+  ],
+  "faq": [
+    { "q": "How often should the test button be pressed?", "a": "Regularly, at the frequency stated in the manufacturer’s instructions. The button exercises the mechanism, which can seize up if it is never used. Warn the occupants: the circuits concerned will be switched off for a moment." },
+    { "q": "The RCD will not reset after the test: what should I do?", "a": "Push the lever firmly down and then up again. If it refuses to stay on even though no appliance is faulty, call an electrician: the RCD or a downstream circuit needs to be examined." },
+    { "q": "Why does my RCD not trip when I press test?", "a": "It is a sign of failure: it might not trip during a real fault either. Have it checked and, if necessary, replaced by an electrician, without delay." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Documentation from manufacturers of residual current devices." },
+    { "label": "Ampliplan: rules on RCD testing and the “Measurements and tests” page of the printed file." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The <a href="lexique.html#differentiel">RCD</a> is the protective device that limits the danger when current escapes to earth, for example through a person touching a live part. It greatly reduces the risk, without being an absolute guarantee: it does not react, for example, to contact between the phase and the neutral. And it still has to work on the day it is needed. There are two ways to test it: the <strong>test button</strong>, which anyone can use, and the <strong>test with a measuring instrument</strong>, carried out by the installer and by the approved body.</p>
+
+<h2 id="rappel">Reminder: what an RCD does</h2>
+<p>An RCD constantly compares the current leaving through the <a href="lexique.html#phase">phase</a> with the current returning through the <a href="lexique.html#neutre">neutral</a>. If part of it is missing, it is escaping elsewhere, to earth or through a person. As soon as this difference reaches its sensitivity (30 mA or 300 mA, for example), it trips. See <a href="differentiel.html">The RCD</a>.</p>
+<p>In a new installation in Belgium, there is a main RCD of 300 mA at most, and RCDs of 30 mA at most (high sensitivity) for the circuits of sockets (except sockets reserved for fixed appliances), lighting, the bathroom, the washing machine, the tumble dryer and the dishwasher (RGIE, 4.2.4.3 b).</p>
+
+<h2 id="bouton">The test button</h2>
+<p>Each RCD has a button marked “T” or “Test”. When you press it, you deliberately create a small internal leak: the RCD must trip immediately, and all the circuits it protects are switched off.</p>
+<ol>
+  <li>Warn the occupants and switch off sensitive appliances (a computer in use, for example).</li>
+  <li>Press the test button briefly.</li>
+  <li>The lever must flip to the down position.</li>
+  <li>Raise the lever to reset.</li>
+  <li>Reset the clocks on the appliances that need it (oven, alarm clock).</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="The test button in three steps: 1, press the T button on the RCD, which simulates an internal leak; 2, the RCD trips, its lever drops to the down position and the circuits are switched off; 3, raise the lever to reset and the power comes back.">
+    <rect class="box" x="40" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="80" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="84" y="60" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="75" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="95" y="149" text-anchor="middle">T</text>
+    <text class="s" x="95" y="176" text-anchor="middle">30 mA</text>
+    <rect class="box" x="265" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="305" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="309" y="90" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="300" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="320" y="149" text-anchor="middle">T</text>
+    <text class="s" x="320" y="176" text-anchor="middle">30 mA</text>
+    <rect class="box" x="490" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="530" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="534" y="60" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="525" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="545" y="149" text-anchor="middle">T</text>
+    <text class="s" x="545" y="176" text-anchor="middle">30 mA</text>
+    <path class="acc" d="M20 144 H70 M70 144 l -7 -5 M70 144 l -7 5"/>
+    <path d="M162 115 H253 M253 115 l -8 -5 M253 115 l -8 5"/>
+    <path d="M387 115 H478 M478 115 l -8 -5 M478 115 l -8 5"/>
+    <text class="b" x="95" y="214" text-anchor="middle">1. Press T</text>
+    <text class="m" x="95" y="232" text-anchor="middle">simulated internal leak</text>
+    <text class="b" x="320" y="214" text-anchor="middle">2. It trips</text>
+    <text class="m" x="320" y="232" text-anchor="middle">circuits switched off</text>
+    <text class="b" x="545" y="214" text-anchor="middle">3. Reset</text>
+    <text class="m" x="545" y="232" text-anchor="middle">raise the lever</text>
+  </svg>
+  <figcaption>Pressing “T” must make the lever drop at once. If it does not flip, the RCD must be checked by an electrician.</figcaption>
+</figure>
+<p>The test button checks that <strong>the tripping mechanism works</strong>. An RCD that is never used can seize up: testing it regularly, as manufacturers recommend, keeps it in working order. If the lever does not flip, the RCD must be checked by an electrician without delay.</p>
+
+<h2 id="limites">What the button does not tell you</h2>
+<p>The test button simulates a fixed leak, inside the device. It does not check:</p>
+<ul>
+  <li>that the RCD trips <strong>at the right current</strong> (for example 30 mA, and not 60 mA);</li>
+  <li>that it trips <strong>fast enough</strong>;</li>
+  <li>that the downstream installation is properly connected to earth.</li>
+</ul>
+<p>For that, a test with a measuring instrument is needed.</p>
+
+<h2 id="mesure">The test with a measuring instrument</h2>
+<p>The installer and the approved body use an RCD tester (often built into an installation tester). Plugged into a socket or connected to a protected circuit, the instrument creates a controlled leak to earth, of a precise value, and measures two things:</p>
+<ul>
+  <li>the <strong>current</strong> at which the RCD trips;</li>
+  <li>the <strong>tripping time</strong>, in milliseconds (ms), at the rated residual current (the sensitivity marked on the device).</li>
+</ul>
+<p>This test is carried out live: it is reserved for a competent person with the right equipment. It is not a test to do yourself, nor with a simple plug-in socket tester with indicator lights: even though some of these testers have an “RCD” button, they do not measure the tripping time and do not replace the test with a measuring instrument.</p>
+
+<h2 id="valeurs">The values expected in Ampliplan</h2>
+<p>The RGIE does not set a maximum time per type of RCD: it imposes a general safety curve (permissible duration according to the touch voltage). Ampliplan uses the usual maximum values from the RCD product standards, at the rated residual current:</p>
+<table>
+  <thead><tr><th>RCD</th><th>Maximum tripping time (Ampliplan)</th></tr></thead>
+  <tbody>
+    <tr><td>Ordinary RCD (30 mA, 300 mA…)</td><td>300 ms</td></tr>
+    <tr><td>Selective RCD (marked “S”)</td><td>500 ms</td></tr>
+  </tbody>
+</table>
+<p>A selective RCD is deliberately delayed: placed at the head of the installation, it gives the 30 mA RCDs below it time to trip first. That way, a fault on one circuit does not leave the whole house without power.</p>
+<p>Example: a 30 mA RCD that trips in 25 ms complies. An ordinary 300 mA RCD that takes 420 ms exceeds the reference value: Ampliplan displays “Trip time of 420 ms, above the reference value of 300 ms” and advises having the RCD checked, then repeating the test.</p>
+
+<h2 id="voltaplan">Entering the tests in Ampliplan</h2>
+<p>In the Project tab of <a href="../app/">Ampliplan</a>, each RCD drawn in the diagram has its own test line: tripping time in ms and result (compliant or non-compliant).</p>
+<ul>
+  <li>With no test entered, the application indicates that the test and the tripping time still have to be checked on site.</li>
+  <li>A test entered as “non-compliant” is flagged as a non-compliance, with the advice to replace or check the RCD, then repeat the test.</li>
+  <li>A time above the reference value is flagged as a warning, to be confirmed: repeat the test, then have the RCD checked. These values come from the device standards, not from the RGIE.</li>
+</ul>
+<p>The printed file lists each RCD on the “Measurements and tests” page, with the circuits it protects, the measured time and the requirement. These values prepare the inspection; it is the approved body that carries out the official inspection, and its report certifies that the RCDs are suited to the earth resistance (RGIE, 6.4.6.4) (see <a href="controle-organisme-agree.html">The inspection by an approved body</a>).</p>
+
+<h2 id="echec">If the test fails</h2>
+<p>An RCD that does not trip, or trips too late, no longer protects properly. It must be replaced with an equivalent device (same sensitivity, same type, suitable rating) by an electrician. Never try to bypass it in the meantime: without it, contact with a live part can be fatal. If, on the contrary, your RCD trips too often, see <a href="differentiel-qui-saute.html">The RCD keeps tripping: what to do?</a></p>

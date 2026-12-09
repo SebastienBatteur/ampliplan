@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Home-automation scenes and Home Assistant: local, energy — Ampliplan</title>
+<meta name="description" content="Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/scenarios-home-assistant.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/scenarios-home-assistant.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/scenarios-home-assistant.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/scenarios-home-assistant.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/scenarios-home-assistant.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/scenarios-home-assistant.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Scenes, sensors and Home Assistant","description":"Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/scenarios-home-assistant.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Scenes, sensors and Home Assistant","item":"https://ampliplan.org/en/apprendre/scenarios-home-assistant.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Home-automation scenes and Home Assistant: local, energy — Ampliplan">
+<meta property="og:description" content="Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/scenarios-home-assistant.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/scenarios-home-assistant.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/scenarios-home-assistant.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/scenarios-home-assistant.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#domotique">Home automation</a></nav>
+  <article>
+  <h1>Scenes, sensors and Home Assistant</h1>
+  <p class="lead">Once the relays and sensors are in place, <a href="lexique.html#domotique">home automation</a> really comes into its own with <strong>scenes</strong>: rules that chain actions together automatically. To create them, you use the manufacturer’s app or software that brings all the devices together, such as Home Assistant. The choice between local and cloud control matters as much as the choice of devices.</p>
+
+<h2 id="scenario">Anatomy of a scene</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 145" role="img" aria-label="A scene in three boxes: if motion is detected in the hallway (trigger), and only if it is dark (optional condition), then switch on the lighting at 20% for two minutes (action).">
+    <text class="b t-acc" x="110" y="22" text-anchor="middle">IF</text>
+    <text class="b t-acc" x="325" y="22" text-anchor="middle">AND IF</text>
+    <text class="b t-acc" x="535" y="22" text-anchor="middle">THEN</text>
+    <rect class="box" x="20" y="34" width="180" height="96" rx="10"/>
+    <text class="b" x="110" y="58" text-anchor="middle">Trigger</text>
+    <text x="110" y="88" text-anchor="middle">motion</text>
+    <text x="110" y="106" text-anchor="middle">in the hallway</text>
+    <path d="M200 82 H236 M236 82 l-8 -5 M236 82 l-8 5"/>
+    <rect class="box dash" x="240" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="325" y="58" text-anchor="middle">Condition</text>
+    <text x="325" y="88" text-anchor="middle">only</text>
+    <text x="325" y="106" text-anchor="middle">if it is dark</text>
+    <text class="m" x="325" y="122" text-anchor="middle">optional</text>
+    <path d="M410 82 H446 M446 82 l-8 -5 M446 82 l-8 5"/>
+    <rect class="box" x="450" y="34" width="170" height="96" rx="10"/>
+    <rect class="f-acc" x="450" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="535" y="58" text-anchor="middle">Action</text>
+    <text x="535" y="88" text-anchor="middle">switch on at 20%</text>
+    <text x="535" y="106" text-anchor="middle">for two minutes</text>
+  </svg>
+  <figcaption>A scene reads like a sentence: a trigger, optional conditions, then actions. Here, at night, motion in the hallway switches on the lighting at 20% for two minutes.</figcaption>
+</figure>
+<p>Every scene breaks down into three parts:</p>
+<ul>
+  <li>a <strong>trigger</strong>: a button pressed, a time, sunset, motion detected, a window opened, a measured power;</li>
+  <li>optional <strong>conditions</strong>: “only if it is dark”, “only if nobody is at home”;</li>
+  <li><strong>actions</strong>: switch on, switch off, close, send a notification.</li>
+</ul>
+<p>Concrete examples:</p>
+<ul>
+  <li>“At sunset, close the ground-floor shutters” (see <a href="volets-domotique.html">Shutters and home automation</a>);</li>
+  <li>“If a window stays open for more than ten minutes, turn off the room’s thermostat”;</li>
+  <li>“A long press on the entrance button switches off the whole house”;</li>
+  <li>“At night, motion in the hallway switches on the lighting at 20% for two minutes”.</li>
+</ul>
+
+<h2 id="capteurs">Sensors</h2>
+<p>Scenes are only as good as the information available. Common sensors are <a href="detecteur-de-mouvement.html">motion</a> and presence detectors, temperature and humidity probes, door and window contacts, light sensors, water leak detectors and the <a href="lexique.html#puissance">power</a> measurements built into some relays or sockets. Many run on batteries and communicate wirelessly: see <a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, Wi-Fi: wireless</a>.</p>
+
+<h2 id="local-cloud">Local or cloud?</h2>
+<table>
+  <thead><tr><th></th><th>Local control</th><th>Cloud control</th></tr></thead>
+  <tbody>
+    <tr><td>Without the Internet</td><td>Keeps working</td><td>Reduced or stopped functions</td></tr>
+    <tr><td>Responsiveness</td><td>Immediate</td><td>Depends on the connection and the server</td></tr>
+    <tr><td>Data</td><td>Stays at home</td><td>Passes through the manufacturer’s servers</td></tr>
+    <tr><td>Lifespan</td><td>Independent of the manufacturer</td><td>Tied to the survival of the service</td></tr>
+    <tr><td>Setting up</td><td>Requires a server at home</td><td>An app is enough</td></tr>
+  </tbody>
+</table>
+<p>An online service can change its terms, start charging or shut down: perfectly working devices then become unusable. For equipment fixed in the walls for fifteen years, local control is a safeguard.</p>
+
+<h2 id="vie-privee">Privacy and IT security</h2>
+<p>A presence detector reveals when you are at home; a consumption curve reveals your routine. This data deserves to be protected:</p>
+<ul>
+  <li>prefer devices and software that work locally, and read what the manufacturer does with the data;</li>
+  <li>for remote access, use an encrypted solution rather than opening a port on your router;</li>
+  <li>install updates, use strong passwords and, if possible, a separate network for connected devices;</li>
+  <li>avoid connected cameras and microphones in living areas if how they work seems unclear to you.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant</h2>
+<p>Home Assistant is free, open-source software that runs on a small computer at home (dedicated box, mini PC, Raspberry Pi-type board). It brings together devices from many brands and protocols: Wi-Fi relays, a Zigbee or Z-Wave network via a radio dongle, Matter devices, a KNX interface, an inverter, a charging station. It lets you create dashboards, scenes (called automations) and energy monitoring. It works without the Internet; remote access is available as an option.</p>
+<p>Other software exists (for example Jeedom, openHAB or Domoticz), with the same philosophy of local control.</p>
+
+<h2 id="energie">Managing energy</h2>
+<p>Home automation becomes very useful with a digital meter and solar panels: you can follow consumption in real time and move the big consumers to the hours of solar production or to off-peak hours. Examples: start the water heater when the panels produce a surplus, charge the car according to the sun, limit power peaks.</p>
+<p>To go further, these pages by the same author cover the energy side in detail:</p>
+<ul>
+  <li>reading the digital meter through its P1 port: <a href="https://sbg-energy.com/port-p1-compteur">the meter’s P1 port</a>;</li>
+  <li>getting the meter data into Home Assistant: <a href="https://sbg-energy.com/donnees-compteur/#home-assistant">meter data and Home Assistant</a>;</li>
+  <li>managing the energy of a solar installation: <a href="https://sbg-energy.com/ems-photovoltaique">EMS and solar panels</a>;</li>
+  <li>sending the solar surplus to the water heater: <a href="https://sbg-energy.com/routeur-solaire">the solar diverter</a>.</li>
+</ul>
+<p>On the electrical side, watch the power ratings: a 2,400 W water heater draws about 10 A, a charging station much more. These loads are not controlled with a small smart plug. For a water heater, you use a <a href="lexique.html#contacteur">contactor</a> in the board, driven by the home-automation module, as with the <a href="contacteur-jour-nuit.html">water heater’s day/night contactor</a>. A charging station, on the other hand, is controlled through its own interface (charging current setting provided by the manufacturer) rather than by cutting its supply. The circuit keeps its circuit breaker suited to the cross-section, and the contactor appears on the <a href="lire-unifilaire.html">single-line diagram</a>.</p>
+
+<h2 id="garde-fous">Safeguards</h2>
+<ul>
+  <li>The lighting must always be able to be switched on with a button, without the server.</li>
+  <li>Electrical protections (circuit breakers, <a href="differentiel.html">RCDs</a>) are never replaced by software.</li>
+  <li>A scene that controls a motor or heating must provide for a safe stop in the event of a failure.</li>
+  <li>Any change to the wiring to add relays or contactors is done with the power off, reconnection prevented and absence of voltage verified; a new installation, like any significant modification or extension, is inspected by an <a href="lexique.html#organisme-agree">approved body</a>.</li>
+</ul>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>A scene always follows the same logic: a <strong>trigger</strong>, <strong>conditions</strong>, <strong>actions</strong>.</li><li><strong>Local</strong> control keeps working without the Internet and keeps your data at home; the cloud depends on an outside service.</li><li>Home Assistant is free, open-source software that brings together devices from many brands and protocols on a small computer installed at home.</li><li>Energy management (meter, solar panels, water heater) controls large loads: contactors and protections must be sized accordingly.</li><li>Safety functions and basic lighting must never depend solely on software.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Do you need to be a computer expert to use Home Assistant?</summary><div>Not for everyday use: installation on a dedicated box is guided, and scenes are created in a graphical interface. Advanced features take a little practice, and the community publishes many examples.</div></details>
+    <details><summary>What happens if the home-automation server breaks down?</summary><div>The scenes stop, but a well-designed installation keeps working manually: the switches act directly on the relays, and essential functions do not depend on the server. Back up the configuration regularly.</div></details>
+    <details><summary>Can you read the consumption from the Belgian digital meter?</summary><div>Yes, through the digital meter’s P1 port, after activation with the grid operator. A small module connected to this port sends the data to Home Assistant or other software.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>Official Home Assistant documentation (free, open-source home-automation software).</li><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="preparer-cablage-domotique.html">← Preparing the wiring for home automation</a><span></span></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, Wi-Fi: wireless</a><span>Zigbee, Z-Wave, Wi-Fi, Thread and Matter explained: mesh, batteries, range, strengths and limits of each wireless protocol for home automation.</span></li><li><a href="domotique-introduction.html">Home automation: the principles</a><span>Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.</span></li><li><a href="puissance-energie.html">Power and energy (W, kWh)</a><span>Watts and kilowatt-hours without confusion: P = U × I, working out the consumption of a kettle, an LED lamp, standby, and reading the meter.</span></li><li><a href="contacteur-jour-nuit.html">The water heater’s day/night contactor</a><span>How an electric water heater heats during off-peak hours: the contactor’s role, the meter signal, auto and forced-on positions, precautions.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Home automation</h2><ul class="learn-list"><li><a href="domotique-introduction.html">Home automation: the principles</a><span>Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.</span></li><li><a href="relais-connectes.html">Smart relays and modules</a><span>Fitting a smart relay behind a switch or a DIN rail module: why the neutral is needed, wiring, current limits and mistakes.</span></li><li><a href="bus-knx.html">Wired buses (KNX and others)</a><span>How a wired home-automation bus such as KNX works: dedicated bus cable, extra-low-voltage supply, addresses, programming and installation rules.</span></li><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, Wi-Fi: wireless</a><span>Zigbee, Z-Wave, Wi-Fi, Thread and Matter explained: mesh, batteries, range, strengths and limits of each wireless protocol for home automation.</span></li><li><a href="preparer-cablage-domotique.html">Preparing the wiring for home automation</a><span>Building or renovating with home automation in mind: neutral in every box, star wiring, deep boxes, spare conduits, network, large board.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

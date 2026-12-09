@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "Die Charakteristiken B, C und D der Leitungsschutzschalter",
+  "pageTitle": "Charakteristik B, C oder D: welcher LS-Schalter? — Ampliplan",
+  "description": "Was der Buchstabe B, C oder D auf einem Leitungsschutzschalter bedeutet, die magnetischen Auslöseschwellen und welche Charakteristik bei Ihnen passt.",
+  "rubrique": "protections",
+  "order": 2,
+  "related": ["disjoncteur", "surcharge-court-circuit", "disjoncteur-qui-saute", "moteur-de-volet"],
+  "retenir": [
+    "Der Buchstabe (B, C oder D) gibt an, ab welchem Strom der <strong>magnetische Auslöser</strong> unverzögert abschaltet.",
+    "Größenordnungen: B zwischen dem 3- und 5-Fachen des Nennstroms, C zwischen dem 5- und 10-Fachen, D zwischen dem 10- und 20-Fachen.",
+    "Die Charakteristik ändert nichts am Überlastschutz: Ein C16 und ein B16 lassen dauerhaft denselben Strom durch.",
+    "In Wohnungen ist die Charakteristik <strong>C</strong> am häufigsten; D wird vor allem für Geräte mit hohem Anlaufstrom verwendet. Die A.O.E.A. schreibt keine Charakteristik vor: Sie schreibt vor, dass der Kurzschluss schnell genug abgeschaltet wird, um das Kabel zu schützen."
+  ],
+  "faq": [
+    { "q": "Ist ein C-Leitungsschutzschalter weniger sicher als ein B?", "a": "Nein. Beide schützen das Kabel auf dieselbe Weise gegen Überlast. Der B reagiert früher auf Kurzschlüsse, was bei einer sehr langen Leitung nützlich sein kann, löst aber auch leichter beim Einschalten mancher Geräte aus. Der Installateur wählt je nach Stromkreis." },
+    { "q": "Mein Leitungsschutzschalter fällt beim Einschalten eines Geräts, danach ist alles gut: Liegt es an der Charakteristik?", "a": "Das ist möglich, wenn das Gerät beim Anlauf einen hohen Einschaltstrom hat (Motor, großer Transformator, viele LED-Treiber). Zuerst muss aber ein Fehler des Geräts ausgeschlossen werden. Die Charakteristik zu wechseln ist eine Entscheidung des Installateurs, der auch den Schutz des Kabels prüft." },
+    { "q": "Wo lese ich die Charakteristik eines Leitungsschutzschalters ab?", "a": "Auf seiner Vorderseite: Der Buchstabe steht vor dem Nennstrom, zum Beispiel „C16“ oder „B20“. Im Einstrich-Schema steht die Charakteristik bei den Kenndaten der Schutzeinrichtung." }
+  ],
+  "sources": [
+    { "label": "Unterlagen der Hersteller von Reiheneinbau-Leitungsschutzschaltern für den Hausgebrauch (Auslösekennlinien, erstellt nach der Produktnorm für Leitungsschutzschalter)." },
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft (insbesondere 4.4.2.1, Abschaltzeit bei Kurzschluss)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Auf der Vorderseite eines Leitungsschutzschalters steht vor dem Nennstrom fast immer ein Buchstabe: „C16“, „B20“, „D32“. Dieser Buchstabe bezeichnet die <strong>Auslösecharakteristik</strong>. Er gibt an, wann der Leitungsschutzschalter auf einen sehr hohen Strom reagiert, und erlaubt es, den Schutz an den Stromkreis anzupassen.</p>
+
+<h2 id="rappel">Zur Erinnerung: zwei Arten auszulösen</h2>
+<p>Ein <a href="disjoncteur.html">Leitungsschutzschalter</a> enthält einen langsamen <strong>thermischen</strong> Auslöser, der auf <a href="lexique.html#surcharge">Überlast</a> reagiert, und einen unverzögerten <strong>magnetischen</strong> Auslöser, der auf sehr hohe Ströme wie einen <a href="lexique.html#court-circuit">Kurzschluss</a> reagiert. Die <a href="lexique.html#courbe-de-declenchement">Auslösecharakteristik</a> beschreibt für jede Stromstärke, wie lange der Leitungsschutzschalter zum Abschalten braucht. Was der Buchstabe vor allem verändert, ist die <strong>Schwelle des magnetischen Auslösers</strong>.</p>
+
+<h2 id="seuils">Die Schwellen, in Vielfachen des Nennstroms</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 305" role="img" aria-label="Vereinfachtes Diagramm der Abschaltzeit abhängig vom Strom, in Vielfachen des Nennstroms In. Eine einzige thermische Kurve, für alle Charakteristiken gleich, fällt langsam von In bis 3 In. Danach folgen die Bereiche der unverzögerten magnetischen Auslösung: B zwischen 3 und 5 In, C zwischen 5 und 10 In, D zwischen 10 und 20 In.">
+    <path d="M80 250 H610 M610 250 l-8 -4 M610 250 l-8 4"/>
+    <path d="M80 250 V30 M80 30 l-4 8 M80 30 l4 8"/>
+    <text x="45" y="145" text-anchor="middle" transform="rotate(-90 45 145)">Abschaltzeit</text>
+    <rect class="f-good" x="286" y="150" width="82" height="96"/>
+    <rect class="f-acc" x="368" y="150" width="111" height="96"/>
+    <rect class="f-warn" x="479" y="150" width="111" height="96"/>
+    <path class="acc" d="M118 38 C150 110 210 140 286 150"/>
+    <text class="m" x="170" y="78">thermisch (Überlast)</text>
+    <text class="m" x="438" y="138" text-anchor="middle">magnetisch: unverzögert</text>
+    <text class="b" x="327" y="204" text-anchor="middle">B</text>
+    <text class="b" x="423" y="204" text-anchor="middle">C</text>
+    <text class="b" x="534" y="204" text-anchor="middle">D</text>
+    <path class="thin" d="M110 250 v6 M286 250 v6 M368 250 v6 M479 250 v6 M590 250 v6"/>
+    <text class="m" x="110" y="270" text-anchor="middle">In</text>
+    <text class="m" x="286" y="270" text-anchor="middle">3 In</text>
+    <text class="m" x="368" y="270" text-anchor="middle">5 In</text>
+    <text class="m" x="479" y="270" text-anchor="middle">10 In</text>
+    <text class="m" x="590" y="270" text-anchor="middle">20 In</text>
+    <text x="610" y="290" text-anchor="end">Strom (Vielfache des Nennstroms In)</text>
+  </svg>
+  <figcaption>Der thermische Teil ist für B, C und D gleich; nur der Bereich, in dem der magnetische Auslöser unverzögert abschaltet, verschiebt sich. In jedem farbigen Bereich kann die Auslösung erfolgen oder nicht; jenseits seines rechten Rands ist sie sicher.</figcaption>
+</figure>
+<p>Die Schwellen werden in Vielfachen des <a href="lexique.html#calibre">Nennstroms</a> In angegeben. Unterhalb der unteren Schwelle kann nur der thermische Auslöser wirken; oberhalb der oberen Schwelle schaltet der magnetische sicher und praktisch unverzögert ab. Dazwischen kann die magnetische Auslösung je nach Gerät erfolgen oder nicht. Diese Bereiche legt die Herstellungsnorm der Leitungsschutzschalter fest, nicht die A.O.E.A. Die üblichen Größenordnungen für Leitungsschutzschalter im Haushalt sind folgende:</p>
+<table>
+  <thead><tr><th>Charakteristik</th><th>Magnetische Schwelle (Größenordnung)</th><th>Bei einem Nennstrom von 16 A</th></tr></thead>
+  <tbody>
+    <tr><td>B</td><td>3 bis 5 × In</td><td>etwa 48 bis 80 A</td></tr>
+    <tr><td>C</td><td>5 bis 10 × In</td><td>etwa 80 bis 160 A</td></tr>
+    <tr><td>D</td><td>10 bis 20 × In</td><td>etwa 160 bis 320 A</td></tr>
+  </tbody>
+</table>
+<p>Diese Zahlen vermitteln die allgemeine Idee. Die genaue Kennlinie eines Modells steht in den Unterlagen seines Herstellers.</p>
+
+<h2 id="meme-thermique">Der thermische Auslöser ändert sich nicht</h2>
+<p>Ein B16, ein C16 und ein D16 lassen alle dauerhaft 16 A durch und schützen das Kabel auf dieselbe Weise gegen eine länger dauernde Überlast. Mit der Charakteristik kann man einem Stromkreis also nicht „mehr abverlangen“. Wenn ein Steckdosenstromkreis auslöst, weil zu viele Geräte daran hängen, ändert ein Wechsel der Charakteristik nichts: Man muss die Geräte verteilen oder einen zusätzlichen Stromkreis anlegen.</p>
+
+<h2 id="pourquoi">Warum mehrere Charakteristiken?</h2>
+<p>Manche Geräte nehmen beim Einschalten für den Bruchteil einer Sekunde einen viel höheren Strom auf als ihren normalen Strom: Das ist der <strong>Einschaltstrom</strong>. Ein anlaufender Motor, ein großer Transformator oder eine Reihe LED-Leuchten mit ihren Netzteilen können kurz ein Mehrfaches ihres Bemessungsstroms überschreiten. Diese Spitze ist kein Fehler, und der Leitungsschutzschalter darf sie nicht mit einem Kurzschluss verwechseln.</p>
+<ul>
+  <li><strong>Charakteristik B</strong>: niedrige Schwelle. Sie reagiert früh, was nützlich ist, wenn der Kurzschlussstrom gering ist, zum Beispiel am Ende einer sehr langen Leitung. Dafür verträgt sie Einschaltströme schlecht.</li>
+  <li><strong>Charakteristik C</strong>: mittlere Schwelle. Sie ist in Wohnungen die häufigste Wahl: Sie toleriert die Einschaltströme üblicher Haushaltsgeräte und schaltet einen Kurzschluss trotzdem sicher ab. Sie ist auch der Standardwert in Ampliplan.</li>
+  <li><strong>Charakteristik D</strong>: hohe Schwelle. Sie ist Geräten mit sehr hohem Anlaufstrom vorbehalten (große Motoren, manche Transformatoren, Werkstattmaschinen). Man findet sie selten in einem Verteiler im Haushalt.</li>
+</ul>
+
+<h2 id="choisir">Wie wählt man in der Praxis?</h2>
+<p>Die Wahl trifft der Installateur, der die Art der Geräte und die Länge des Stromkreises berücksichtigt. Er muss sicherstellen, dass ein Kurzschluss selbst am Ende der Leitung einen Strom erzeugt, der ausreicht, um die magnetische Schwelle zu erreichen. Je höher die Schwelle, desto anspruchsvoller ist diese Bedingung. Deshalb ersetzt man einen C-Leitungsschutzschalter nicht ohne Prüfung durch einen D, „damit er nicht mehr fällt“: Bei einer langen Leitung oder einem kleinen Querschnitt könnte der Kurzschlussstrom nicht ausreichen, um den magnetischen Auslöser ansprechen zu lassen, und der Fehler würde erst spät vom thermischen abgeschaltet. Die A.O.E.A. verlangt aber, dass ein satter Kurzschluss, wo auch immer er im Stromkreis auftritt, abgeschaltet wird, bevor die Leiter ihre Grenztemperatur erreichen (A.O.E.A., 4.4.2.1).</p>
+<p>Einige übliche Anhaltspunkte in einem Haus:</p>
+<ul>
+  <li>Beleuchtung und Steckdosen: Charakteristik C, manchmal B;</li>
+  <li>Motoren von <a href="moteur-de-volet.html">Rollläden</a>, Haushaltsgeräte: Charakteristik C;</li>
+  <li>Gerät mit hohem Anlaufstrom (Pumpe, Werkstattkompressor): C, manchmal D nach den Angaben des Geräteherstellers.</li>
+</ul>
+
+<h2 id="lire">Die Charakteristik im Schema ablesen</h2>
+<p>Im <a href="lire-unifilaire.html">Einstrich-Schema</a> trägt jede Schutzeinrichtung ihre Kenndaten: Geräteart, Polzahl, Nennstrom, Charakteristik und <a href="lexique.html#pouvoir-de-coupure">Ausschaltvermögen</a>. Wenn Sie einen bestehenden Verteiler aufnehmen, notieren Sie den Buchstaben zusammen mit dem Nennstrom: Er ist nützlich, wenn ein Leitungsschutzschalter eines Tages baugleich ersetzt werden muss.</p>
+<p>Bevor Sie einen Leitungsschutzschalter ausbauen oder ersetzen, schalten Sie die Versorgung des Verteilers ab und stellen Sie die Spannungsfreiheit fest. Einen Leitungsschutzschalter durch ein identisches Modell zu ersetzen ist einfache Wartung. Eine wichtige Änderung, zum Beispiel das Hinzufügen eines Stromkreises oder der nicht identische Austausch eines Verteilers (zwei von der A.O.E.A. genannte Beispiele), wird vor ihrer Inbetriebnahme von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert; bei einem Wechsel der Charakteristik oder des Nennstroms fragen Sie den Installateur, ob es sich um eine wichtige Änderung handelt.</p>

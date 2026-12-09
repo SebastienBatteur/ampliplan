@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "De stroom (I, in ampère)",
+  "pageTitle": "De elektrische stroom (I, in ampère) uitgelegd — Ampliplan",
+  "description": "De stroom in ampère: wat hij meet, de stroom van een ledlamp of een waterkoker, waarom hij kabels opwarmt en een vermogensschakelaar doet uitschakelen.",
+  "rubrique": "bases",
+  "order": 3,
+  "related": ["tension", "puissance-energie", "section-des-cables", "differentiel"],
+  "retenir": [
+    "De stroom (I) is de hoeveelheid lading die elke seconde voorbijkomt; hij wordt gemeten in <strong>ampère</strong> (A).",
+    "Het is het toestel dat de stroom “vraagt”: I = P ÷ U, dus ongeveer 8,7 A voor een waterkoker van 2 000 W op 230 V.",
+    "De stroom warmt de kabels op: de <strong>doorsnede</strong> en het <strong>kaliber van de vermogensschakelaar</strong> worden samen gekozen (maximum met vermogensschakelaar: 1,5 mm² → 16 A, 2,5 mm² → 20 A).",
+    "Dezelfde stroom gaat heen via de fase en komt terug via de nulgeleider: het differentieel bewaakt die gelijkheid.",
+    "Enkele tientallen milliampère door het lichaam kunnen dodelijk zijn, vandaar de differentiëlen van 30 mA, die dat risico verkleinen zonder het weg te nemen."
+  ],
+  "faq": [
+    { "q": "Krijgen een toestel van 2 000 W en een van 20 W op dezelfde contactdoos dezelfde stroom?", "a": "Nee. Ze krijgen dezelfde spanning (230 V), maar elk vraagt de stroom die het nodig heeft: ongeveer 8,7 A voor het toestel van 2 000 W, minder dan 0,1 A voor dat van 20 W. De stroombaan zelf voert de som van beide." },
+    { "q": "Waarom schakelt de vermogensschakelaar uit als ik de bijverwarming en de waterkoker tegelijk aanzet?", "a": "De stromen tellen op in de stroombaan. Een elektrisch bijverwarmingstoestel van 2 000 W (ongeveer 8,7 A), een waterkoker van 2 000 W (ongeveer 8,7 A) en een broodrooster van 900 W (ongeveer 3,9 A) samen geven meer dan 21 A, meer dan de 20 A van een gewone stroombaan voor contactdozen: de vermogensschakelaar schakelt uit om de kabel te beschermen. In een woning moet de oven hoe dan ook een eigen stroombaan hebben (AREI, 5.2.1.2)." },
+    { "q": "Mag ik een grotere vermogensschakelaar plaatsen zodat hij niet meer uitschakelt?", "a": "Nee. Het kaliber van de vermogensschakelaar hangt af van de doorsnede van de kabel: een te grote vermogensschakelaar zou de kabel laten oververhitten zonder uit te schakelen. U moet de toestellen over verschillende stroombanen verdelen, of een aparte stroombaan trekken met de juiste doorsnede." }
+  ],
+  "sources": [
+    { "label": "Basishandboeken elektrotechniek (stroomsterkte, effecten van de stroom)." },
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026, tabel 4.11 (maximaal kaliber volgens de doorsnede): officiële tekst gepubliceerd door de FOD Economie." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Als de spanning de druk is, dan is de <a href="lexique.html#courant">stroom</a> wat werkelijk door de draden vloeit. Hij is het die de kabels opwarmt, die de vermogensschakelaars doet uitschakelen en die gevaarlijk is wanneer hij door het lichaam gaat. Als u hem kunt inschatten, kunt u de juiste kabel kiezen en begrijpen waarom een stroombaan uitschakelt.</p>
+
+<h2 id="definition">Wat de ampère meet</h2>
+<p>De stroom, of stroomsterkte, wordt genoteerd als <strong>I</strong> en gemeten in <a href="lexique.html#ampere">ampère</a> (A). Hij geeft de hoeveelheid lading aan die elke seconde een punt van de draad passeert. Eén ampère komt overeen met ongeveer zes miljard miljard elektronen per seconde: u begrijpt waarom men liever een eenheid gebruikt!</p>
+<p>In het beeld van het water is de stroom het <strong>debiet</strong>: liters per seconde in de buis. Voor kleine stromen spreekt men van milliampère (mA): 1 A = 1 000 mA.</p>
+
+<h2 id="qui-decide">Het toestel vraagt de stroom</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Twee toestellen op dezelfde spanning van 230 volt: een ledlamp van 8 watt vraagt ongeveer 0,035 ampère, voorgesteld door een dunne pijl; een waterkoker van 2 000 watt vraagt ongeveer 8,7 ampère, voorgesteld door een brede pijl.">
+    <rect class="box" x="20" y="40" width="120" height="170" rx="10"/>
+    <text class="b" x="80" y="120" text-anchor="middle">Contactdoos</text>
+    <text x="80" y="140" text-anchor="middle">230 V</text>
+    <path d="M150 75 H438 M440 75 l-10 -6 M440 75 l-10 6"/>
+    <text class="b" x="295" y="62" text-anchor="middle">ongeveer 0,035 A</text>
+    <rect class="box" x="450" y="45" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="70" text-anchor="middle">Ledlamp</text>
+    <text class="m" x="535" y="90" text-anchor="middle">8 W</text>
+    <path class="f-acc acc" d="M150 156 H410 V144 L440 170 L410 196 V184 H150 Z"/>
+    <text class="b" x="280" y="175" text-anchor="middle">ongeveer 8,7 A</text>
+    <rect class="box" x="450" y="140" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="165" text-anchor="middle">Waterkoker</text>
+    <text class="m" x="535" y="185" text-anchor="middle">2 000 W</text>
+    <text class="b" x="320" y="235" text-anchor="middle">I = P ÷ U</text>
+  </svg>
+  <figcaption>De spanning is voor beide toestellen dezelfde; hun vermogen bepaalt de stroom. De waterkoker vraagt veel meer stroom dan de ledlamp.</figcaption>
+</figure>
+<p>De spanning in huis ligt vast: 230 V. De stroom daarentegen hangt af van wat men aansluit. Een krachtig toestel vraagt veel stroom, een klein toestel weinig. Men berekent hem met de formule van het <a href="puissance-energie.html">vermogen</a>: <strong>I = P ÷ U</strong>.</p>
+<table>
+  <thead><tr><th>Toestel (230 V)</th><th>Vermogen</th><th>Stroom</th></tr></thead>
+  <tbody>
+    <tr><td>Ledlamp</td><td>8 W</td><td>ongeveer 0,035 A (35 mA)</td></tr>
+    <tr><td>Televisie</td><td>100 W</td><td>ongeveer 0,43 A</td></tr>
+    <tr><td>Stofzuiger</td><td>800 W</td><td>ongeveer 3,5 A</td></tr>
+    <tr><td>Waterkoker</td><td>2 000 W</td><td>ongeveer 8,7 A</td></tr>
+    <tr><td>Oven</td><td>3 000 W</td><td>ongeveer 13 A</td></tr>
+  </tbody>
+</table>
+<p>Deze waarden zijn benaderend: voor toestellen met een motor of elektronica kan de werkelijke stroom iets hoger liggen (zie de arbeidsfactor in <a href="alternatif-mono-tri.html">Wisselstroom, eenfasig en driefasig</a>).</p>
+<p>In een stroombaan tellen de stromen van de <a href="serie-et-parallele.html">parallel</a> aangesloten toestellen op. Vier ledlampen van 8 W geven samen maar 0,14 A; een waterkoker, een bijverwarmingstoestel van 2 000 W en een broodrooster op dezelfde stroombaan voor contactdozen geven meer dan 21 A.</p>
+
+<h2 id="aller-retour">Dezelfde stroom heen en terug</h2>
+<p>In een stroombaan verdwijnt de stroom niet onderweg. Wat via de <a href="lexique.html#phase">fase</a> vertrekt, komt volledig terug via de <a href="lexique.html#neutre">nulgeleider</a>. Dat principe gebruikt het <a href="differentiel.html">differentieel</a>: het vergelijkt voortdurend de heengaande en de terugkerende stroom. Ontbreken er bij de terugkeer enkele tientallen milliampère, dan ontsnappen die elders, via de aarde of door een persoon, en schakelt het uit.</p>
+
+<h2 id="chaleur">De stroom warmt de kabels op</h2>
+<p>Elke geleider biedt een kleine <a href="resistance-loi-ohm.html">weerstand</a> aan de stroom, en die weerstand zet een deel van de energie om in warmte. In een radiator of een waterkoker is dat de bedoeling, maar niet in een kabel die in een muur ingebouwd is. Hoe sterker de stroom en hoe dunner de kabel, hoe meer hij opwarmt. Een te zwaar belaste kabel veroudert snel, zijn isolatie gaat achteruit, en hij kan brand veroorzaken.</p>
+<p>Daarom wordt elke stroombaan beveiligd door een <a href="disjoncteur.html">vermogensschakelaar</a> waarvan het <a href="lexique.html#calibre">kaliber</a> aangepast is aan de <a href="lexique.html#section">doorsnede</a> van de kabel. Voor huishoudelijke installaties legt het AREI het maximale kaliber vast volgens de doorsnede (AREI, 4.4.1.4, tabel 4.11):</p>
+<table>
+  <thead><tr><th>Doorsnede van de kabel</th><th>Vermogensschakelaar: maximaal kaliber</th><th>Smeltzekering: maximaal kaliber</th><th>Voorbeeld van gebruik</th></tr></thead>
+  <tbody>
+    <tr><td>1,5 mm²</td><td>16 A</td><td>10 A</td><td>Verlichting</td></tr>
+    <tr><td>2,5 mm²</td><td>20 A</td><td>16 A</td><td>Contactdozen</td></tr>
+    <tr><td>4 mm²</td><td>25 A</td><td>20 A</td><td>Grote toestellen</td></tr>
+    <tr><td>6 mm²</td><td>40 A</td><td>32 A</td><td>Kookfornuis</td></tr>
+    <tr><td>10 mm²</td><td>63 A</td><td>50 A</td><td>Voeding van een onderverdeelbord</td></tr>
+  </tbody>
+</table>
+<p>Dit zijn maxima. De kabel moet de stroom ook verdragen volgens zijn plaatsing: ingebouwd in thermische isolatie, gegroepeerd met andere kabels of in een warm lokaal voert hij zijn warmte minder goed af en kan hij een lager kaliber vragen.</p>
+<p>Zie <a href="section-des-cables.html">De doorsnede van kabels</a> voor de details.</p>
+
+<h2 id="defauts">Overbelasting en kortsluiting</h2>
+<p>De vermogensschakelaar reageert op twee verschillende situaties:</p>
+<ul>
+  <li>de <a href="lexique.html#surcharge">overbelasting</a>: te veel toestellen op de stroombaan, de stroom overschrijdt het kaliber een beetje gedurende lange tijd. De vermogensschakelaar schakelt uit na enkele seconden, of pas na een uur of meer bij een kleine overschrijding, des te sneller naarmate de overbelasting groter is, voordat de kabel oververhit raakt;</li>
+  <li>de <a href="lexique.html#court-circuit">kortsluiting</a>: de fase raakt rechtstreeks de nulgeleider of een andere fase, zonder toestel ertussen. De stroom wordt enorm, honderden of zelfs duizenden ampère, en de vermogensschakelaar schakelt onmiddellijk uit.</li>
+</ul>
+<p>Beide gevallen worden uitgelegd in <a href="surcharge-court-circuit.html">Overbelasting en kortsluiting</a>.</p>
+
+<h2 id="mesurer">Een stroom meten</h2>
+<p>Een klassieke ampèremeter wordt <strong>in serie</strong> geplaatst: men moet de stroombaan openen om de stroom door het meettoestel te laten gaan. In de praktijk gebruikt men eerder een <strong>stroomtang</strong>, die de stroom zonder contact meet door één enkele geleider te omsluiten. Opgelet: als men de hele kabel omsluit (fase en nulgeleider samen), heffen de heengaande en terugkerende stroom elkaar op en toont de tang bijna nul.</p>
+
+<h2 id="corps">De stroom en het menselijk lichaam</h2>
+<p>Wat verwondt, is de stroom die door het lichaam gaat. Enkele milliampère voelt men al; enkele tientallen milliampère kunnen de spieren blokkeren, verhinderen dat men de draad loslaat of het hart verstoren. Daarom worden in huishoudelijke installaties de badkamer, de wasmachine, de droogkast en de vaatwasser achter een differentieel van 30 mA geplaatst, net als de contactdozen (behalve die welke voor een vast toestel bestemd zijn) en de verlichting in de installaties die sinds 1 juni 2023 begonnen zijn (AREI, 4.2.4.3 b). Dit differentieel schakelt zeer snel uit wanneer er stroom naar de aarde ontsnapt, wat het risico sterk verkleint, maar het beschermt niet tegen een contact tussen twee geleiders (fase en nulgeleider, of twee fasen) en vervangt de voorzichtigheid niet: <strong>schakel de stroombaan uit, verhinder het opnieuw onder spanning brengen en ga de afwezigheid van spanning na</strong> vóór elke ingreep.</p>

@@ -1,0 +1,98 @@
+<!--
+{
+  "title": "De bekabeling voorbereiden op domotica",
+  "pageTitle": "De bekabeling van een huis voorbereiden op domotica — Ampliplan",
+  "description": "Bouwen of renoveren met domotica in gedachten: nulgeleider in elke doos, stervormige bekabeling, diepe dozen, reservebuizen, netwerk, groot verdeelbord.",
+  "rubrique": "domotique",
+  "order": 5,
+  "related": ["tubes-et-boites", "organiser-tableau", "bus-knx", "plan-de-position"],
+  "retenir": [
+    "Breng een <strong>nulgeleider naar elke schakelaardoos</strong>: dat is de basisvoorwaarde voor bijna alle domoticamodules.",
+    "<strong>Stervormige</strong> bekabeling (elk punt verbonden met het verdeelbord) laat de keuze tussen teleruptoren, modules op DIN-rail en een bus.",
+    "Diepe dozen, reservebuizen en een ruim bemeten verdeelbord kosten weinig tijdens de werken en veel achteraf.",
+    "Voorzie het computernetwerk: een kabel tot de plaats van de gateway of de server, en buizen naar de kamers.",
+    "Alles wat geplaatst is, moet op het situatieplan en het eendraadsschema staan."
+  ],
+  "faq": [
+    { "q": "Ik weet nog niet welk domoticasysteem ik kies. Wat moet ik voorzien?", "a": "Een stervormige bekabeling naar het verdeelbord, een nulgeleider in elke schakelaardoos, diepe dozen, een extra lege buis naar elk bedieningspunt en een verdeelbord met veel vrije ruimte. Met die voorbereiding kunt u vandaag teleruptoren plaatsen en later overstappen op modules op DIN-rail, een bus of draadloos." },
+    { "q": "Kost stervormige bekabeling veel meer?", "a": "Ze vraagt meer kabel en meer plaats in het verdeelbord, maar niet noodzakelijk veel meer werkuren in een nieuwbouw, waar de buizen geplaatst worden vóór het pleisterwerk. De meerkost is klein vergeleken met het later openbreken van de muren." },
+    { "q": "Moet ik een buskabel trekken, ook als ik voor draadloos kies?", "a": "Dat is niet verplicht. Een lege buis naar elk bedieningspunt maakt het mogelijk er later een toe te voegen. Sommigen leggen liever meteen de goedkope buskabel, om de mogelijkheid van een bedraad systeem te behouden." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van domoticamateriaal en inbouwdozen." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead"><a href="lexique.html#domotique">Domotica</a> is gemakkelijk te installeren… als de bekabeling ervoor bedacht is. Tijdens een nieuwbouw of een zware renovatie vermijden enkele eenvoudige keuzes (een nulgeleider meer, een diepere doos, een lege buis) dat u binnen vijf jaar de muren moet openbreken. Dit moet u voorzien, welk systeem u daarna ook kiest.</p>
+
+<h2 id="neutre">Een nulgeleider in elke schakelaardoos</h2>
+<p>Dat is de belangrijkste regel. <a href="relais-connectes.html">Slimme relais</a>, elektronische dimmers, schakelaars met detectie en veel slimme knoppen moeten permanent gevoed worden, en hebben dus de <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a> nodig. In een traditionele installatie krijgt de schakelaardoos alleen de fase en de <a href="lexique.html#retour-lampe">lampdraad</a>.</p>
+<p>Trek dus systematisch een blauwe geleider tot in elke bedieningsdoos, ook als de schakelaar die u vandaag plaatst hem niet nodig heeft. De nulgeleider blijft in reserve in een verbindingsklem, geïsoleerd, klaar voor een toekomstige module. Hij moet tot dezelfde stroombaan behoren als de fase die in de doos aanwezig is: het AREI vraagt dat geen enkele stroombaan onvrijwillig door een andere gevoed kan worden (AREI, 3.2.4.1). De nulgeleider van de ene stroombaan mengen met de fase van een andere kan een differentieel doen uitschakelen, en laat een geleider onder spanning staan wanneer men denkt de stroombaan uitgeschakeld te hebben.</p>
+
+<h2 id="etoile">Stervormige bekabeling</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Vergelijking van twee bekabelingen. Links klassieke bekabeling: een kabel gaat van het verdeelbord naar de schakelaar, dan naar een eerste lamp, dan naar de volgende. Rechts stervormige bekabeling: de knop en elke lamp hebben hun eigen kabel tot het verdeelbord.">
+    <text class="b" x="160" y="24" text-anchor="middle">Klassieke bekabeling</text>
+    <text class="b" x="480" y="24" text-anchor="middle">Stervormige bekabeling</text>
+    <path class="thin dash" d="M320 15 V270"/>
+    <path d="M95 125 H115 V63 H135 M185 63 H236 M250 77 V176"/>
+    <rect class="box" x="25" y="110" width="70" height="60" rx="10"/>
+    <text class="b" x="60" y="145" text-anchor="middle">Bord</text>
+    <rect class="box" x="135" y="45" width="50" height="36" rx="10"/>
+    <text class="m" x="160" y="98" text-anchor="middle">schakelaar</text>
+    <circle cx="250" cy="63" r="14"/>
+    <path d="M240 53 L260 73 M240 73 L260 53"/>
+    <circle cx="250" cy="190" r="14"/>
+    <path d="M240 180 L260 200 M240 200 L260 180"/>
+    <text class="m" x="270" y="67">lamp</text>
+    <text class="m" x="270" y="194">lamp</text>
+    <text class="m" x="160" y="262" text-anchor="middle">de stroombaan gaat van doos tot doos</text>
+    <path class="acc" d="M415 120 H460 V58 H500 M415 140 H546 M415 160 H460 V215 H516"/>
+    <rect class="box" x="345" y="110" width="70" height="60" rx="10"/>
+    <text class="b" x="380" y="145" text-anchor="middle">Bord</text>
+    <rect class="box" x="500" y="40" width="50" height="36" rx="10"/>
+    <text class="m" x="525" y="94" text-anchor="middle">knop</text>
+    <circle cx="560" cy="140" r="14"/>
+    <path d="M550 130 L570 150 M550 150 L570 130"/>
+    <circle cx="530" cy="215" r="14"/>
+    <path d="M520 205 L540 225 M520 225 L540 205"/>
+    <text class="m" x="582" y="144">lamp</text>
+    <text class="m" x="552" y="219">lamp</text>
+    <text class="m" x="480" y="262" text-anchor="middle">één kabel per punt tot het bord</text>
+  </svg>
+  <figcaption>Bij klassieke bekabeling gaat de stroombaan van de schakelaar naar de lamp, en dan naar de volgende. Bij stervormige bekabeling heeft elk lichtpunt en elke knop zijn eigen kabel tot het verdeelbord, waar alle vermogenscomponenten zitten.</figcaption>
+</figure>
+<p>Bij een traditionele bekabeling gaan de stroombanen van doos tot doos: de fase gaat van de schakelaar naar de lamp, en dan naar de volgende lamp. Bij een <strong>stervormige</strong> bekabeling heeft elk lichtpunt (of elke groep punten die samen bediend worden) zijn eigen kabel tot het <a href="lexique.html#tableau-electrique">verdeelbord</a>, en heeft elke knop zijn eigen bedieningsgeleiders naar het verdeelbord.</p>
+<p>Het voordeel: alle vermogenscomponenten zitten in het verdeelbord. Vandaag <a href="telerupteur.html">teleruptoren</a> en drukknoppen; morgen modules op DIN-rail of actoren van een <a href="bus-knx.html">bus</a>, zonder aan de muren te komen. Ook het herstellen is eenvoudiger: alles wordt in het verdeelbord gemeten.</p>
+<p>Stervormige bekabeling blijft onderworpen aan de gewone regels: elke stroombaan wordt beveiligd door een <a href="disjoncteur.html">vermogensschakelaar</a> aangepast aan de doorsnede (ten hoogste 16 A in 1,5 mm², ten hoogste 20 A in 2,5 mm²), en de stroombanen van verlichting en contactdozen zitten bij nieuwbouw achter een <a href="differentiel.html">differentieel</a> van 30 mA (AREI, 4.2.4.3 b), met ten hoogste 8 eindstroombanen per differentieel van 30 mA. Het AREI laat meerdere stroombanen in eenzelfde kabel of buis toe als alle geleiders geïsoleerd zijn voor de hoogste aanwezige spanning (AREI, 5.2.1.3), maar elke geleider moet verbonden blijven met de stroombaan van zijn beveiliging: markeer ze aan beide uiteinden, zodat men altijd weet wat uitgeschakeld moet worden.</p>
+
+<h2 id="boites">Diepe dozen</h2>
+<p>Een domoticamodule is vaak twee centimeter dik of meer. In een standaard inbouwdoos die al vol draden en verbindingsklemmen zit, past hij niet, of wordt hij tegen de geleiders gedrukt en warmt hij op. Plaats <strong>diepe dozen</strong> voor de schakelaars en de bedieningspunten, en aftakdozen die groot genoeg zijn om een module te herbergen. Zie <a href="tubes-et-boites.html">Buizen, mantelbuizen en dozen</a>.</p>
+
+<h2 id="tubes">Reservebuizen</h2>
+<p>Een lege buis die u vandaag legt, is de goedkoopste manier om opties open te houden. Voorzie in het bijzonder:</p>
+<ul>
+  <li>een extra buis naar elk bedieningspunt, voor een toekomstige buskabel of een bedieningsgeleider;</li>
+  <li>buizen naar de ramen, voor <a href="volets-domotique.html">gemotoriseerde rolluiken</a> of openingscontacten;</li>
+  <li>buizen naar het plafond van de hoofdkamers, voor een aanwezigheidsmelder of een sensor;</li>
+  <li>een buis naar buiten (poort, tuinverlichting, laadinrichting) en naar de zolder;</li>
+  <li>een buis naar de meter, om later de datapoort van de digitale meter aan te sluiten.</li>
+</ul>
+<p>Laat een trekveer in elke lege buis: daarmee trekt u er later de kabel in.</p>
+
+<h2 id="reseau">Het computernetwerk</h2>
+<p>Moderne domotica leeft ook op het netwerk: draadloze gateways, Home Assistant-server, businterface, omvormer van de zonnepanelen, laadinrichting. Voorzie:</p>
+<ul>
+  <li>een technische ruimte, bij het verdeelbord of in een kast, met enkele contactdozen en een netwerkkabel naar de router;</li>
+  <li>netwerkkabels (categorie 6 of hoger) in stervorm naar de leefruimten, het bureau, de wifi-toegangspunten aan het plafond;</li>
+  <li>netwerkkabels gescheiden van de 230 V-kabels, in hun eigen buizen. Het AREI vraagt een voldoende scheiding tussen telecommunicatiekabels en energieleidingen (AREI, 3.3.3); aparte buizen zijn de eenvoudigste manier om dat te bereiken.</li>
+</ul>
+
+<h2 id="tableau">Een verdeelbord dat groot genoeg is</h2>
+<p>Modules op DIN-rail, busvoeding, contactoren, gateways: een domoticaverdeelbord raakt snel vol. Voorzie duidelijk meer rijen dan vandaag nodig en ruimte voor de bekabeling van de bediening. Zie <a href="organiser-tableau.html">Het verdeelbord indelen</a>.</p>
+
+<h2 id="documenter">Documenteren wat geplaatst is</h2>
+<p>Een lege buis of een nulgeleider in reserve die men niet meer terugvindt, dient nergens toe. Breng elke doos, elke reservebuis en elke netwerkkabel over op het <a href="plan-de-position.html">situatieplan</a>, en markeer de kabels aan beide uiteinden. Het <a href="lire-unifilaire.html">eendraadsschema</a> toont de stroombanen, met hun teleruptoren, relais of actoren. Een nieuwe installatie, net als elke belangrijke wijziging of uitbreiding, wordt door een <a href="lexique.html#organisme-agree">erkend organisme</a> gecontroleerd op basis van die documenten.</p>
+<p>En zoals altijd: schakel de stroom uit, verhinder dat hij tijdens het werk weer ingeschakeld wordt en ga na dat er geen spanning meer is voordat u in een doos of in het verdeelbord werkt.</p>

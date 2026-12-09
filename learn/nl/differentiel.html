@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Het differentieel (30 mA, 300 mA)",
+  "pageTitle": "Het differentieel 30 mA en 300 mA: werking en regels — Ampliplan",
+  "description": "Hoe een differentieel werkt, waarom 300 mA aan het begin en 30 mA voor bepaalde stroombanen in België, en wat de types AC, A, F en B betekenen.",
+  "rubrique": "protections",
+  "order": 4,
+  "related": ["test-differentiel", "differentiel-qui-saute", "mise-a-la-terre", "organiser-tableau"],
+  "retenir": [
+    "Het differentieel vergelijkt de stroom die via de fase vertrekt met de stroom die via de nulgeleider terugkomt: als er stroom ontbreekt, schakelt het uit.",
+    "Het beschermt <strong>personen</strong> (elektrisering) en beperkt het brandrisico door lekstromen, zonder een absolute waarborg te zijn: het ziet geen contact tussen de fase en de nulgeleider.",
+    "In België: een hoofddifferentieel van <strong>ten hoogste 300 mA</strong> aan het begin van de installatie, en differentiëlen van <strong>ten hoogste 30 mA</strong> voor de badkamer, de wasmachine, de droogkast, de vaatwasmachine en, sinds 1/6/2023 bij nieuwbouw, de contactdozen en de verlichting.",
+    "Ten hoogste 8 eindstroombanen achter het differentieel van 30 mA dat de contactdozen, de verlichting of de natte ruimten beveiligt (AREI, 4.2.4.3 b), in installaties begonnen sinds 1/6/2023.",
+    "Het type geeft aan welke vormen van lekstroom gedetecteerd worden; in een huishoudelijke installatie legt het AREI differentiëlen op van <strong>minstens type A</strong> (AREI, 5.3.5.3 a)."
+  ],
+  "faq": [
+    { "q": "Wat is het verschil tussen een differentieelschakelaar en een differentiële vermogensschakelaar?", "a": "De differentieelschakelaar detecteert alleen lekstromen: hij beveiligt niet tegen overbelasting en kortsluiting, en de stroombanen die hij voedt, hebben elk hun eigen vermogensschakelaar. De differentiële vermogensschakelaar combineert beide functies voor één stroombaan." },
+    { "q": "Volstaat de 30 mA, zonder differentieel van 300 mA?", "a": "Het hoofddifferentieel van ten hoogste 300 mA beveiligt de hele installatie, ook de stroombanen die niet achter een 30 mA zitten. In de meest gangbare opstelling worden de differentiëlen van 30 mA stroomafwaarts van het hoofddifferentieel geplaatst. De precieze indeling hangt af van het verdeelbord: het is aan de installateur om ze te bepalen." },
+    { "q": "Waarvoor dient de knop “T”?", "a": "Hij bootst een lek na om te controleren of het mechanisme werkt. De fabrikanten raden aan hem regelmatig in te drukken. Deze test vervangt niet de proeven die de installateur of de keuring met een meettoestel uitvoert." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie (met name 2.6.4 voor de gevoeligheden, 4.2.4.3 b, 5.3.5.3 voor de keuze en het type, 6.5.8.1, 8.2.1 en 8.2.2 voor bestaande installaties, 7.1.4.3 voor de badkamer)." },
+    { "label": "Ampliplan: regels R-RCD-MAIN, R-RCD30, R-RCD30-MAX, R-RCD-TYPE-A en R-RCD-TRIP van de controlehulp (src/rules/be/rgie.ts)." },
+    { "label": "Documentatie van fabrikanten van differentieelschakelaars (types AC, A, F, B)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Het <strong>differentieel</strong> is de beveiliging die levens redt. Waar de vermogensschakelaar de hoeveelheid stroom bewaakt om de kabels te beschermen, zoekt het differentieel de stroom <strong>die ontsnapt</strong> uit de stroombaan, bijvoorbeeld door het lichaam van een persoon. In België is het verplicht in elke huishoudelijke installatie.</p>
+
+<h2 id="principe">Het principe: vergelijken wat vertrekt en wat terugkomt</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Principe van het differentieel: de fase en de nulgeleider gaan door dezelfde ringkern. De heengaande stroom loopt via de fase naar een toestel waarvan de behuizing een fout vertoont. Een persoon raakt de behuizing aan: een deel van de stroom gaat door het lichaam en lekt weg naar de aarde, zonder terug door het differentieel te gaan. De terugstroom via de nulgeleider is dus kleiner dan de heengaande stroom, en de ringkern detecteert dat verschil.">
+    <rect class="box" x="20" y="40" width="150" height="180" rx="10"/>
+    <text class="b" x="95" y="62" text-anchor="middle">Differentieel</text>
+    <text class="s" x="95" y="85" text-anchor="middle">ringkern</text>
+    <path class="ph" d="M20 115 H430 V125"/>
+    <path class="n" d="M430 155 V165 H20"/>
+    <ellipse class="acc" cx="95" cy="140" rx="35" ry="45"/>
+    <text class="m" x="95" y="207" text-anchor="middle">vergelijkt</text>
+    <text class="m" x="190" y="100">heenstroom</text>
+    <path class="acc" d="M290 96 H330 M330 96 l-7 -4 M330 96 l-7 4"/>
+    <text class="m" x="190" y="184">kleinere terugstroom</text>
+    <path class="acc" d="M360 180 H320 M320 180 l7 -4 M320 180 l7 4"/>
+    <rect class="box" x="400" y="70" width="130" height="130" rx="10"/>
+    <text class="b" x="465" y="92" text-anchor="middle">Toestel</text>
+    <rect class="box" x="420" y="125" width="20" height="30" rx="3"/>
+    <path class="bad" d="M430 115 H490 l6 6 l-10 6 l10 6 l-6 6 V150 H530"/>
+    <text class="s t-bad" x="485" y="190" text-anchor="middle">fout</text>
+    <text class="m" x="575" y="100" text-anchor="middle">persoon</text>
+    <circle cx="575" cy="120" r="10"/>
+    <path d="M575 130 V180 M575 145 L532 150 M575 180 L560 232 M575 180 L590 232"/>
+    <path d="M380 232 H625"/>
+    <path class="bad" d="M598 135 V195 M598 195 l-4 -8 M598 195 l4 -8"/>
+    <path class="bad" d="M600 248 H360 M360 248 l8 -4 M360 248 l8 4"/>
+    <text class="t-bad" x="480" y="268" text-anchor="middle">lek naar de aarde</text>
+  </svg>
+  <figcaption>De stroom die door de persoon weglekt, komt niet terug via de nulgeleider: heen- en terugstroom zijn niet meer gelijk, de ringkern detecteert het en het differentieel schakelt uit.</figcaption>
+</figure>
+<p>In een gezonde stroombaan komt alle stroom die via de <a href="lexique.html#phase">fase</a> vertrekt, terug via de <a href="lexique.html#neutre">nulgeleider</a>. Het differentieel laat die twee geleiders door eenzelfde magnetische ringkern gaan: zolang beide stromen gelijk zijn, heffen hun effecten elkaar op. Als een deel van de stroom naar de <a href="lexique.html#terre">aarde</a> ontsnapt, via een metalen behuizing met een fout of via een persoon, is de terugstroom kleiner dan de vertrekkende stroom. De ringkern detecteert dat verschil en doet het contact openen.</p>
+<p>De <strong>gevoeligheid</strong>, genoteerd IΔn, is de lekstroom vanaf welke het moet uitschakelen: 30 mA, 300 mA… Ze heeft niets te maken met zijn kaliber in ampère (40 A, 63 A), dat aangeeft welke stroom het in normaal bedrijf mag doorlaten.</p>
+<p>Het differentieel reageert op een lek, niet op een overbelasting of een <a href="lexique.html#court-circuit">kortsluiting</a> tussen fase en nulgeleider: in die twee gevallen komt de vertrekkende stroom volledig terug. Vandaar de aanvulling met de <a href="disjoncteur.html">vermogensschakelaar</a>.</p>
+<p><strong>Het is geen absolute waarborg.</strong> Door een persoon die tegelijk de fase en de nulgeleider aanraakt, zonder contact met de aarde, loopt een stroom die volledig via de nulgeleider terugkomt: het differentieel ziet niets. Zelfs wanneer het uitschakelt, gaat de stroom door het lichaam zolang de onderbreking duurt. Het differentieel vult de aarding, de isolatie en de veiligheidshandelingen aan; het vervangt ze niet. Men werkt nooit onder spanning in het vertrouwen dat het differentieel wel zal uitschakelen.</p>
+
+<h2 id="sensibilites">300 mA en 30 mA: twee rollen</h2>
+<ul>
+  <li><strong>Ten hoogste 300 mA, aan het begin van de installatie</strong>: dit hoofddifferentieel dekt alle stroombanen. Het beschermt tegen lekken die opwarming of brand zouden kunnen veroorzaken, en draagt samen met de <a href="mise-a-la-terre.html">aarding</a> bij tot de bescherming van personen. Zijn kaliber is minstens 40 A (AREI, 5.3.5.3 a).</li>
+  <li><strong>30 mA</strong>: een hoge gevoeligheid, voor plaatsen en toepassingen waar het risico op elektrisering groter is. Een stroom van enkele tientallen milliampère door het lichaam kan gevaarlijk zijn; de 30 mA schakelt zeer snel uit zodra het lek dat niveau bereikt, wat het risico sterk vermindert zonder het weg te nemen.</li>
+</ul>
+<p>Het AREI spreekt van <strong>hoge gevoeligheid</strong> voor een differentieel van meer dan 10 mA en ten hoogste 30 mA, en van <strong>zeer hoge gevoeligheid</strong> voor ten hoogste 10 mA (AREI, 2.6.4); zijn regels vragen “hoge of zeer hoge gevoeligheid”, dat wil zeggen ten hoogste 30 mA. Een 300 mA heeft in zijn woordenschat een middelmatige gevoeligheid.</p>
+<p>In een gangbaar verdeelbord voedt het hoofddifferentieel van 300 mA meerdere differentiëlen van 30 mA, die op hun beurt de vermogensschakelaars van de betrokken stroombanen voeden. Zie <a href="organiser-tableau.html">Een verdeelbord indelen</a>.</p>
+
+<h2 id="regles-belges">Welke stroombanen achter een 30 mA?</h2>
+<p>De regels die Ampliplan controleert, zijn de volgende:</p>
+<ul>
+  <li>alle stroombanen zitten achter een differentieel van <strong>ten hoogste 300 mA</strong>;</li>
+  <li>achter een <strong>30 mA</strong> zitten: de stroombanen van een lokaal met bad of douche, en die welke de wasmachine, de droogkast en de vaatwasmachine voeden. Dit differentieel wordt onmiddellijk stroomafwaarts van het hoofddifferentieel geplaatst, en dat van de badkamer wordt buiten het lokaal geïnstalleerd (AREI, 4.2.4.3 b en 7.1.4.3);</li>
+  <li>mogen daarentegen rechtstreeks achter een differentieel aan het begin van de installatie (ten hoogste 300 mA) blijven: de <strong>vaste toestellen</strong> of vast opgestelde toestellen zoals koeltoestellen, het kookfornuis of de elektrische verwarming, de contactdozen gevoed door een individuele scheidingstransformator, en de andere stroombanen die hier niet vermeld zijn. Verwarming met weerstanden ingebed in een wand, gevoed onder meer dan 25 V wisselspanning, heeft een eigen differentieel van <strong>ten hoogste 100 mA</strong>. Uitzondering: een laadinrichting waarvan de installatie of de vervanging begonnen is vanaf 1 november 2022, heeft in het algemeen voor elke aparte stroombaan een eigen differentieel van <strong>ten hoogste 30 mA</strong>, dat doeltreffend blijft bij een gelijkstroomcomponent (of gekoppeld aan een voorziening voor detectie van gelijkstroom, in het verdeelbord of in de laadinrichting); andere maatregelen, zoals een scheidingstransformator, zijn toegelaten (AREI, 7.22.4.1);</li>
+  <li>in een installatie (of een deel van een installatie) waarvan de uitvoering begonnen is op 1 juni 2023 of later, zitten ook de stroombanen van <strong>contactdozen</strong> (behalve die bestemd voor een vast of vast opgesteld toestel) en van <strong>verlichting</strong> achter een 30 mA;</li>
+  <li>sinds dezelfde datum beveiligt het differentieel van 30 mA dat de contactdozen, de verlichting, de badkamer, de wasmachine, de droogkast of de vaatwasmachine beveiligt, <strong>ten hoogste 8 eindstroombanen</strong> (AREI, 4.2.4.3 b); een 30 mA die alleen voor vaste toestellen toegevoegd is, is niet beperkt. Daarboven voegt men een tweede 30 mA toe en verdeelt men de stroombanen. Een installatie begonnen vóór 1 juni 2023 mag haar stroombanen van contactdozen en verlichting buiten de 30 mA houden, en meer dan 8 stroombanen per 30 mA (AREI, 6.5.8.1; voor oudere installaties AREI, 8.2.1 en 8.2.2);</li>
+  <li>als de aardingsweerstand hoger is dan <strong>30 Ω</strong>, gelden strengere regels: zie <a href="mise-a-la-terre.html">De aarding</a>.</li>
+</ul>
+<p>De stroombanen over meerdere 30 mA verdelen heeft een praktisch voordeel: wanneer er een uitschakelt, zit niet het hele huis in het donker.</p>
+
+<h2 id="selectivite">Selectiviteit</h2>
+<p>Wanneer een differentieel van 300 mA een 30 mA voedt, doet een klein lek op een stroomafwaartse stroombaan alleen de 30 mA uitschakelen. Maar het verschil in gevoeligheid <strong>waarborgt geen</strong> volledige selectiviteit: een duidelijk lek, van meerdere honderden milliampère, kan beide tegelijk doen uitschakelen, want geen van beide wacht op het andere. Twee differentiëlen met dezelfde gevoeligheid achter elkaar zijn helemaal niet selectief, en Ampliplan meldt dat. Om te waarborgen dat alleen het stroomafwaartse toestel uitschakelt, kan men stroomopwaarts ook een <strong>selectief</strong> differentieel gebruiken (gemerkt “S”), met een lichte tijdvertraging.</p>
+
+<h2 id="types">De types AC, A, F en B</h2>
+<p>Het type van een differentieel geeft aan welke <strong>vormen van lekstroom</strong> het kan detecteren. Moderne elektronische toestellen kunnen lekken veroorzaken die niet zuiver sinusvormig zijn, en die een te eenvoudig differentieel slecht zou kunnen zien.</p>
+<table>
+  <thead><tr><th>Type</th><th>Samengevat</th></tr></thead>
+  <tbody>
+    <tr><td>AC</td><td>Sinusvormige wisselende lekstromen. Het eenvoudigste.</td></tr>
+    <tr><td>A</td><td>Zoals AC, plus lekstromen met een pulserende gelijkstroomcomponent (toestellen met elektronica).</td></tr>
+    <tr><td>F</td><td>Zoals A, met een betere weerstand tegen lekken met gemengde frequenties (bijvoorbeeld toestellen met variabele snelheid).</td></tr>
+    <tr><td>B</td><td>Detecteert ook lekken in zuivere gelijkstroom; gebruikt voor bepaalde specifieke uitrustingen, volgens de aanwijzingen van hun fabrikant.</td></tr>
+  </tbody>
+</table>
+<p>In een huishoudelijke installatie legt het AREI op dat alle differentiëlen <strong>minstens van type A</strong> zijn, zowel het hoofddifferentieel als de 30 mA (AREI, 5.3.5.3 a): type AC is dus niet geschikt in een nieuwe installatie. Voor een bestaande installatie die er heeft, vraagt u de installateur of het erkend organisme wat van toepassing is. Wanneer een toestel een lek in gelijkstroom kan veroorzaken (sommige laadinrichtingen, warmtepompen, omvormers), vraagt het AREI voorzorgen zodat het differentieel doeltreffend blijft (AREI, 5.3.5.3 f), bijvoorbeeld een differentieel van type B of een detectievoorziening voorzien door de fabrikant: volg de handleiding van het toestel en het advies van de installateur. Ampliplan meldt elk differentieel van type AC, zowel het hoofddifferentieel als de 30 mA (niet-conformiteit in een nieuw deel, te controleren punt in een bestaand deel), en een niet ingevuld type; controleer ook het type van de andere differentiëlen, ook het hoofddifferentieel.</p>
+
+<h2 id="essai">Controleren of het werkt</h2>
+<p>De knop “T” bootst een lek na: het differentieel moet onmiddellijk uitschakelen. Bij de keuring controleert het <a href="lexique.html#organisme-agree">erkend organisme</a> de werking van de differentiëlen met hun testknop en door met een meettoestel een foutstroom te veroorzaken. Wanneer de uitschakeltijd bij de nominale differentiële stroom gemeten is, meldt Ampliplan met een waarschuwing een tijd van meer dan 300 ms (500 ms voor een selectief differentieel): die grenzen komen uit de fabricagenormen van de differentiëlen, niet uit de tekst van het AREI. Zie <a href="test-differentiel.html">Een differentieel testen</a> en, als het zonder duidelijke reden uitschakelt, <a href="differentiel-qui-saute.html">Een differentieel dat springt</a>.</p>
+<p>Zoals bij elke ingreep aan het verdeelbord: schakel de voeding uit en ga na dat er geen spanning meer is voordat u de verbindingen aanraakt.</p>

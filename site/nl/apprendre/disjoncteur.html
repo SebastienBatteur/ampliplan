@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Vermogensschakelaar, zekering: rol, kaliber, onderbreking — Ampliplan</title>
+<meta name="description" content="Waarvoor een vermogensschakelaar dient, hoe u zijn kaliber en zijn onderbrekingsvermogen in kA leest, en wat hem onderscheidt van oude smeltzekeringen.">
+<link rel="canonical" href="https://ampliplan.org/nl/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/disjoncteur.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"De vermogensschakelaar (en de smeltzekering)","description":"Waarvoor een vermogensschakelaar dient, hoe u zijn kaliber en zijn onderbrekingsvermogen in kA leest, en wat hem onderscheidt van oude smeltzekeringen.","inLanguage":"nl","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/nl/apprendre/disjoncteur.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/nl/"},{"@type":"ListItem","position":2,"name":"Leren","item":"https://ampliplan.org/nl/apprendre/"},{"@type":"ListItem","position":3,"name":"De vermogensschakelaar (en de smeltzekering)","item":"https://ampliplan.org/nl/apprendre/disjoncteur.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Vermogensschakelaar, zekering: rol, kaliber, onderbreking — Ampliplan">
+<meta property="og:description" content="Waarvoor een vermogensschakelaar dient, hoe u zijn kaliber en zijn onderbrekingsvermogen in kA leest, en wat hem onderscheidt van oude smeltzekeringen.">
+<meta property="og:url" content="https://ampliplan.org/nl/apprendre/disjoncteur.html">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Handleiding</a>
+    <a href="./">Leren</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Broncode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan steunen via GitHub Sponsors (vrijblijvend)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Steunen</span></a>
+    <a class="btn primary" href="../../app/">Toepassing openen</a>
+    <details class="lang"><summary aria-label="Taal : Nederlands"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>NL</summary><div class="lang-menu"><a href="../../apprendre/disjoncteur.html" lang="fr" hreflang="fr">Français</a><a href="./" aria-current="true" lang="nl">Nederlands</a><a href="../../en/apprendre/disjoncteur.html" lang="en" hreflang="en">English</a><a href="../../de/apprendre/disjoncteur.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="../">Home</a> › <a href="./">Leren</a> › <a href="./#protections">Beveiligingen</a></nav>
+  <article>
+  <h1>De vermogensschakelaar (en de smeltzekering)</h1>
+  <p class="lead">In een verdeelbord begint elke stroombaan met een <strong>vermogensschakelaar</strong>. Zijn rol is eenvoudig uit te leggen: de stroom onderbreken voordat de kabel gevaarlijk warm wordt. Hij vervangt de <strong>smeltzekeringen</strong> die men nog in oude installaties vindt, en hij wordt met één handbeweging opnieuw ingeschakeld in plaats van vervangen.</p>
+
+<h2 id="role">Waarvoor dient een vermogensschakelaar?</h2>
+<p>Een elektrische kabel verdraagt een bepaalde <a href="lexique.html#courant">stroom</a>. Daarboven warmt hij op: de isolatie veroudert, smelt dan, en er ontstaat brandgevaar. De vermogensschakelaar bewaakt de stroom die erdoor gaat en opent de stroombaan wanneer die stroom te groot wordt. Hij beschermt dus in de eerste plaats <strong>de leiding</strong>, en via die leiding het gebouw.</p>
+<p>Hij beschermt personen niet tegen <a href="lexique.html#electrisation">elektrisering</a>: enkele tientallen milliampère volstaan om letsel te veroorzaken, ver onder wat een vermogensschakelaar van 16 A doet reageren. Die bescherming wordt verzekerd door het <a href="differentiel.html">differentieel</a>.</p>
+
+<h2 id="deux-declencheurs">Twee uitschakelaars in eenzelfde behuizing</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 225" role="img" aria-label="Binnenkant van een vermogensschakelaar in blokken: de fase komt binnen, gaat door het contact, de thermische uitschakelaar (een bimetaal dat opwarmt, voor overbelastingen, in seconden of minuten) en dan de magnetische uitschakelaar (een spoel, voor kortsluitingen, in milliseconden), en vertrekt naar de stroombaan. Beide uitschakelaars openen hetzelfde contact.">
+    <rect class="box" x="130" y="30" width="380" height="180" rx="10"/>
+    <text class="b" x="320" y="52" text-anchor="middle">Vermogensschakelaar</text>
+    <path class="dash thin" d="M435 90 V72 H183 V110 M295 90 V72"/>
+    <text class="s" x="380" y="64">opent het contact</text>
+    <path class="ph" d="M20 120 H160 M205 120 H240 M350 120 H380 M490 120 H620"/>
+    <circle cx="160" cy="120" r="3"/>
+    <circle cx="205" cy="120" r="3"/>
+    <line x1="160" y1="120" x2="205" y2="120"/>
+    <text class="m" x="183" y="148" text-anchor="middle">contact</text>
+    <rect class="f-warn" x="240" y="90" width="110" height="60" rx="10"/>
+    <text class="b" x="295" y="112" text-anchor="middle">thermisch</text>
+    <path d="M260 138 Q295 122 330 138 M260 144 Q295 128 330 144"/>
+    <rect class="f-acc" x="380" y="90" width="110" height="60" rx="10"/>
+    <text class="b" x="435" y="112" text-anchor="middle">magnetisch</text>
+    <path d="M405 140 c0 -12 15 -12 15 0 c0 -12 15 -12 15 0 c0 -12 15 -12 15 0 c0 -12 15 -12 15 0"/>
+    <text class="m" x="22" y="108">toevoer</text>
+    <text class="m" x="620" y="108" text-anchor="end">naar de stroombaan</text>
+    <text x="295" y="172" text-anchor="middle">overbelasting</text>
+    <text class="m" x="295" y="190" text-anchor="middle">in seconden of minuten</text>
+    <text x="435" y="172" text-anchor="middle">kortsluiting</text>
+    <text class="m" x="435" y="190" text-anchor="middle">in milliseconden</text>
+  </svg>
+  <figcaption>De stroom gaat na elkaar door beide uitschakelaars. De thermische (bimetaal) reageert traag op overbelastingen, de magnetische (spoel) onmiddellijk op kortsluitingen; beide openen hetzelfde contact.</figcaption>
+</figure>
+<p>Een modulaire vermogensschakelaar bevat twee mechanismen, elk aangepast aan een soort fout (zie <a href="surcharge-court-circuit.html">Overbelasting en kortsluiting</a>):</p>
+<ul>
+  <li><strong>De thermische uitschakelaar</strong> reageert op <a href="lexique.html#surcharge">overbelastingen</a>: een stroom die iets te groot is, maar blijft duren. Een bimetaal warmt op, buigt en ontgrendelt dan het mechanisme. Hoe groter de overbelasting, hoe sneller hij uitschakelt: van enkele minuten tot meer dan een uur bij een lichte overschrijding, enkele seconden bij een grote overschrijding.</li>
+  <li><strong>De magnetische uitschakelaar</strong> reageert op <a href="lexique.html#court-circuit">kortsluitingen</a>: een zeer grote stroom die plots optreedt. Een spoel trekt een kern aan en opent het contact in enkele milliseconden. De drempel van deze uitschakelaar hangt af van de <a href="courbes-disjoncteur.html">karakteristiek</a> van de vermogensschakelaar (B, C of D).</li>
+</ul>
+
+<h2 id="calibre">Het kaliber</h2>
+<p>Het <a href="lexique.html#calibre">kaliber</a>, aangeduid als In en vermeld op de voorkant (bijvoorbeeld “C16”: karakteristiek C, 16 A), is de stroom die de vermogensschakelaar permanent doorlaat zonder uit te schakelen. Men kiest het volgens de <a href="section-des-cables.html">doorsnede van de kabel</a>, nooit volgens de toestellen die men wil aansluiten. Voor huishoudelijke installaties legt het AREI het maximale kaliber vast volgens de doorsnede van de geleiders (AREI, 4.4.1.4, tabel 4.11):</p>
+<table>
+  <thead><tr><th>Doorsnede van de kabel</th><th>Vermogensschakelaar: maximaal kaliber</th><th>Smeltzekering: maximaal kaliber</th><th>Gangbaar gebruik</th></tr></thead>
+  <tbody>
+    <tr><td>1,5 mm²</td><td>16 A</td><td>10 A</td><td>Verlichting (stroombaan zonder contactdoos)</td></tr>
+    <tr><td>2,5 mm²</td><td>20 A</td><td>16 A</td><td>Contactdozen, wasmachine</td></tr>
+    <tr><td>4 mm²</td><td>25 A</td><td>20 A</td><td>Krachtige toestellen</td></tr>
+    <tr><td>6 mm²</td><td>40 A</td><td>32 A</td><td>Elektrisch fornuis, onderverdeelbord</td></tr>
+    <tr><td>10 mm²</td><td>63 A</td><td>50 A</td><td>Voeding van een onderverdeelbord</td></tr>
+  </tbody>
+</table>
+<p>Dit zijn <strong>maxima</strong>. Het kaliber moet ook lager blijven dan de stroom die de kabel werkelijk verdraagt, en die hangt af van zijn plaatsingswijze, zijn groepering met andere kabels en de temperatuur (AREI, 4.4.1.4 en 4.4.3.2): de installateur moet dus soms lager kiezen. Verder is een stroombaan met contactdozen minstens in 2,5 mm² uitgevoerd; 1,5 mm² is voorbehouden aan stroombanen zonder contactdoos, zoals verlichting, behalve in enkele bijzondere gevallen zoals een in het verdeelbord ingebouwde contactdoos of delen van een installatie van vóór 1981 (AREI, 5.2.1.2).</p>
+<p>Voorbeeld: op een contactdozenstroombaan in 2,5 mm², beveiligd met 20 A, kunt u tegelijk een waterkoker van 2 000 W (ongeveer 9 A bij 230 V) en een stofzuiger van 1 000 W (ongeveer 4 A) gebruiken. Voeg een bijverwarming van 2 000 W toe en u komt aan ongeveer 22 A, iets meer dan 20 A. Bij zo’n kleine overschrijding kan de thermische uitschakelaar lang doorlaten, soms meer dan een uur: dat is zo voorzien, want de kabel is gekozen om dat te verdragen. Hoe groter de overschrijding, hoe sneller hij onderbreekt. Hij doet zijn werk.</p>
+
+<h2 id="pouvoir-de-coupure">Het onderbrekingsvermogen</h2>
+<p>Bij een volle kortsluiting kan de stroom gedurende een heel kort ogenblik meerdere duizenden ampère bereiken. De vermogensschakelaar moet die kunnen onderbreken zonder vast te lassen of te ontploffen. Dat vermogen heet het <a href="lexique.html#pouvoir-de-coupure">onderbrekingsvermogen</a> en wordt uitgedrukt in kiloampère (kA): 3 kA, 4,5 kA, 6 kA, 10 kA zijn gangbare waarden, die op het toestel vermeld staan.</p>
+<p>Het nodige onderbrekingsvermogen hangt af van de mogelijke kortsluitstroom ter hoogte van het verdeelbord: hij is groter dicht bij de meter en op een krachtig net. Het is aan de installateur om dat na te gaan: het onderbrekingsvermogen moet minstens gelijk zijn aan de mogelijke kortsluitstroom op de plaats waar het toestel staat (AREI, 4.4.2.1). In een huishoudelijke installatie mag de kortsluitstroom aan de uitgang van de eerste vermogensschakelaars na het algemene differentieel niet groter zijn dan 3 000 A; die vermogensschakelaars, en de beveiligingen stroomopwaarts, hebben een onderbrekingsvermogen van minstens 3 000 A (aanduiding “3000” in een rechthoek), en die van de eerste lijn, net na de beveiliging van de distributienetbeheerder, dragen ook de markering van energiebeperkingsklasse 3, behalve de penautomaten (AREI, 5.3.5.5 e). Onthoud gewoon dat een vermogensschakelaar met een onvoldoende onderbrekingsvermogen vernield kan worden door de fout die hij moet onderbreken. Het eendraadsschema vermeldt die waarde, en Ampliplan meldt wanneer ze niet is ingevuld.</p>
+
+<h2 id="poles">Eenpolig, dubbelpolig, vierpolig</h2>
+<p>In de eenfasige (fase en nulgeleider) of tweefasige (twee fasen) stroombanen van een huishoudelijke installatie vraagt het AREI dat overstromen gedetecteerd worden op <strong>beide geleiders</strong> van de stroombaan (AREI, 4.4.4.2): men gebruikt dus dubbelpolige vermogensschakelaars waarvan beide polen beveiligd zijn. De enige uitzondering is een differentiële vermogensschakelaar die de overstroom op de fase detecteert en beide geleiders onderbreekt. Een model “1P+N”, dat alleen de fase bewaakt, is niet geschikt op een 3 × 230 V-net zonder nulgeleider; op een net met nulgeleider is de lezing van het AREI omstreden: vraag het aan de installateur of aan het erkend organisme. Op een 3 × 230 V-net zonder nulgeleider, frequent in Brussel en op sommige oude netten, zijn de twee geleiders van een stroombaan fasen: ze worden allebei beveiligd en onderbroken. Die netten worden vaak uitgebaat als IT-net; in dat geval moeten de vermogensschakelaars alleen, op één pool, de spanning tussen fasen kunnen onderbreken (AREI, 5.3.5.5 h). In driefasig met nulgeleider (3 N 400 V) komt men driepolige of vierpolige vermogensschakelaars tegen. Zie <a href="alternatif-mono-tri.html">Wisselstroom, eenfasig en driefasig</a>.</p>
+
+<h2 id="fusibles">De smeltzekeringen van oude installaties</h2>
+<p>Voordat vermogensschakelaars algemeen werden, was elke stroombaan beveiligd door een <a href="lexique.html#fusible">smeltzekering</a>: een gekalibreerde draad, ingesloten in een patroon, die smelt wanneer de stroom te groot is. Het beveiligingsprincipe is hetzelfde; het verschil is praktisch:</p>
+<ul>
+  <li>een gesmolten zekering moet <strong>vervangen</strong> worden door een zekering <strong>van hetzelfde kaliber</strong>; in een huishoudelijke installatie zijn de voetstukken trouwens zo ontworpen dat men geen hoger kaliber kan plaatsen op kabels van minder dan 10 mm² (AREI, 5.3.5.5 a);</li>
+  <li>ze laat niet toe een stroombaan gemakkelijk uit te schakelen om eraan te werken (men moet ze verwijderen);</li>
+  <li>de verleiding bestaat om een sterker kaliber te plaatsen, of erger, een stuk draad. Dat is zeer gevaarlijk: de kabel is dan helemaal niet meer beveiligd.</li>
+</ul>
+<p>Smeltzekeringen worden vandaag nog gebruikt, bijvoorbeeld in de kast van de distributienetbeheerder, vóór de meter. In huishoudelijke verdeelborden zijn ze grotendeels vervangen door vermogensschakelaars.</p>
+
+<h2 id="securite">Veiligheid</h2>
+<p>De vermogensschakelaar van een stroombaan uitschakelen is de eerste handeling vóór elke ingreep, maar het volstaat niet: ga altijd met een geschikte tester na dat er geen spanning is, want een verkeerd etiket of een onverwachte bekabeling is snel gebeurd. Als een vermogensschakelaar herhaaldelijk uitschakelt, forceer hem dan niet: zie <a href="disjoncteur-qui-saute.html">Een vermogensschakelaar die uitschakelt</a>. Elke nieuwe installatie, net als elke belangrijke wijziging of uitbreiding, moet daarna gecontroleerd worden door een <a href="lexique.html#organisme-agree">erkend organisme</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Om te onthouden</h2><ul><li>De vermogensschakelaar beschermt <strong>de kabel</strong> tegen overstromen: overbelasting (thermische uitschakeling) en kortsluiting (magnetische uitschakeling).</li><li>Zijn <strong>kaliber</strong> kiest men volgens de doorsnede van de kabel: in woningen legt het AREI bijvoorbeeld hoogstens 16 A vast voor 1,5 mm² en hoogstens 20 A voor 2,5 mm² (AREI, 4.4.1.4).</li><li>Het <strong>onderbrekingsvermogen</strong> (in kA) is de grootste kortsluitstroom die hij kan onderbreken zonder vernield te worden; in woningen bedraagt dat van de vermogensschakelaars net na het algemene differentieel minstens 3 kA (AREI, 5.3.5.5 e).</li><li>Een smeltzekering vervult dezelfde rol maar wordt vernield als ze werkt; men vervangt ze nooit door een hoger kaliber.</li><li>De vermogensschakelaar beschermt personen niet tegen elektrisering door een lekstroom: dat is de rol van het differentieel, samen met de aarding.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Veelgestelde vragen</h2>
+    <details><summary>Mag men een vermogensschakelaar van 16 A vervangen door een van 20 A omdat hij te vaak uitschakelt?</summary><div>Nee, niet zonder de doorsnede van de kabel na te gaan. Als de stroombaan in 1,5 mm² is uitgevoerd, zou een 20 A de kabel warmer laten worden dan hij verdraagt. Eerst moet men begrijpen waarom de vermogensschakelaar uitschakelt: te veel toestellen op de stroombaan, een defect toestel of een bekabelingsfout.</div></details>
+    <details><summary>Wat is het verschil tussen een vermogensschakelaar en een differentieel?</summary><div>De vermogensschakelaar bewaakt de hoeveelheid stroom (hij beschermt de kabels). Het differentieel vergelijkt de stroom die vertrekt met de stroom die terugkomt (het beschermt personen tegen lekstromen). Men combineert ze, en er bestaan toestellen die beide doen: de differentiële vermogensschakelaars.</div></details>
+    <details><summary>Moet een installatie die nog smeltzekeringen heeft, vervangen worden?</summary><div>Niet noodzakelijk omwille van de smeltzekeringen zelf, die correct beveiligen als ze het juiste kaliber hebben. Maar een oude installatie heeft vaak andere zwakke punten (aarding, differentiëlen, kabels). Een controle door een erkend organisme, of het advies van een elektricien, geeft een stand van zaken.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Bronnen</h2><ul><li>AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie.</li><li>Documentatie van fabrikanten van modulaire vermogensschakelaars (markeringen, karakteristieken, onderbrekingsvermogen).</li><li>AREI, Boek 1: onderafdeling 4.4.1.4 en tabel 4.11 (maximaal kaliber volgens de doorsnede), 4.4.4.2 (eenfasige of tweefasige stroombanen), 5.3.5.5 e (onderbrekingsvermogen).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In de rubriek"><span></span><a class="next" href="courbes-disjoncteur.html">De curves B, C en D van vermogensschakelaars →</a></nav>
+  <section class="learn-more"><h2 id="complements">Aanvullende artikels</h2><ul class="learn-list"><li><a href="courbes-disjoncteur.html">De curves B, C en D van vermogensschakelaars</a><span>Wat de letter B, C of D op een vermogensschakelaar betekent, de magnetische drempels als veelvoud van het kaliber, en welke curve u kiest.</span></li><li><a href="surcharge-court-circuit.html">Overbelasting en kortsluiting</a><span>Overbelasting of kortsluiting: oorzaken, gevolgen, hoe de vermogensschakelaar op elk reageert en hoe u herkent welke uw stroombaan deed uitvallen.</span></li><li><a href="section-des-cables.html">De doorsnede van kabels</a><span>1,5 mm² voor verlichting, 2,5 mm² voor stopcontacten: hoe de doorsnede van een kabel samen met het kaliber van de vermogensschakelaar gekozen wordt, met tabel.</span></li><li><a href="disjoncteur-qui-saute.html">De vermogensschakelaar springt: wat doen?</a><span>Een vermogensschakelaar die springt, meldt een overbelasting of een kortsluiting. Hoe u het verschil maakt, het toestel vindt en wanneer u een elektricien belt.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In dezelfde rubriek: Beveiligingen</h2><ul class="learn-list"><li><a href="courbes-disjoncteur.html">De curves B, C en D van vermogensschakelaars</a><span>Wat de letter B, C of D op een vermogensschakelaar betekent, de magnetische drempels als veelvoud van het kaliber, en welke curve u kiest.</span></li><li><a href="surcharge-court-circuit.html">Overbelasting en kortsluiting</a><span>Overbelasting of kortsluiting: oorzaken, gevolgen, hoe de vermogensschakelaar op elk reageert en hoe u herkent welke uw stroombaan deed uitvallen.</span></li><li><a href="differentiel.html">Het differentieel (30 mA, 300 mA)</a><span>Hoe een differentieel werkt, waarom 300 mA aan het begin en 30 mA voor bepaalde stroombanen in België, en wat de types AC, A, F en B betekenen.</span></li><li><a href="mise-a-la-terre.html">De aarding</a><span>Waartoe de aarding van een installatie dient, aardingslus of aardingspen, rol van de aardingsonderbreker en de strip, en na te streven aardingsweerstanden.</span></li><li><a href="liaisons-equipotentielles.html">De equipotentiale verbindingen</a><span>De hoofdequipotentiale en bijkomende equipotentiale verbindingen: welke leidingen en metalen delen met de aarde verbinden, en waarom in de badkamer.</span></li><li><a href="parafoudre.html">De overspanningsbeveiliging</a><span>Hoe een overspanningsbeveiliging uw toestellen beschermt tegen overspanningen door bliksem en het net, wanneer ze nuttig is en hoe ze in het verdeelbord komt.</span></li></ul></section>
+  <p class="note learn-note">Deze pagina’s leggen de principes uit. Ze vervangen noch de officiële tekst van het AREI noch een bekwame elektricien. Vóór elke ingreep: schakel de stroombaan uit aan het bord, verhinder dat iemand ze tijdens het werk weer inschakelt, en controleer de afwezigheid van spanning met een geschikt toestel. Een nieuwe installatie, en elke belangrijke wijziging of uitbreiding (bijvoorbeeld een toegevoegde stroombaan), wordt vóór de ingebruikname gecontroleerd door een erkend organisme.</p>
+</main>
+<footer>Ampliplan — gratis en open source — <a href="./">Leren</a> — <a href="lexique.html">Woordenlijst</a> — <a href="alertes.html">Meldingen van de controle</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Wat Ampliplan van het AREI controleert (Frans)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Gebruiksvoorwaarden</a> — licentie <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">broncode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

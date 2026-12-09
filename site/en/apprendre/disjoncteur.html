@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Circuit breaker and fuse: role, rating, breaking capacity — Ampliplan</title>
+<meta name="description" content="What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/disjoncteur.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/disjoncteur.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The circuit breaker (and the fuse)","description":"What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/disjoncteur.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"The circuit breaker (and the fuse)","item":"https://ampliplan.org/en/apprendre/disjoncteur.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Circuit breaker and fuse: role, rating, breaking capacity — Ampliplan">
+<meta property="og:description" content="What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/disjoncteur.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/disjoncteur.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/disjoncteur.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/disjoncteur.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#protections">Protective devices</a></nav>
+  <article>
+  <h1>The circuit breaker (and the fuse)</h1>
+  <p class="lead">In an electrical board, each circuit starts with a <strong>circuit breaker</strong>. Its role is simple to state: cut off the current before the cable heats up dangerously. It replaces the <strong>fuses</strong> still found in old installations, and it is reset with a flick instead of being replaced.</p>
+
+<h2 id="role">What is a circuit breaker for?</h2>
+<p>An electrical cable can withstand a certain <a href="lexique.html#courant">current</a>. Beyond that, it heats up: the insulation ages, then melts, and there is a risk of fire. The circuit breaker watches the current flowing through it and opens the circuit when that current becomes too high. So it protects <strong>the wiring</strong> first, and through it the building.</p>
+<p>It does not protect people against <a href="lexique.html#electrisation">electric shock</a>: a few tens of milliamperes are enough to injure, far below what makes a 16 A circuit breaker react. That protection is provided by the <a href="differentiel.html">RCD</a>.</p>
+
+<h2 id="deux-declencheurs">Two releases in one case</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 225" role="img" aria-label="Inside a circuit breaker, in blocks: the phase comes in, passes through the contact, the thermal release (a bimetallic strip that heats up, for overloads, in seconds or minutes) then the magnetic release (a coil, for short circuits, in milliseconds), and goes out to the circuit. Both releases open the same contact.">
+    <rect class="box" x="130" y="30" width="380" height="180" rx="10"/>
+    <text class="b" x="320" y="52" text-anchor="middle">Circuit breaker</text>
+    <path class="dash thin" d="M435 90 V72 H183 V110 M295 90 V72"/>
+    <text class="s" x="380" y="64">opens the contact</text>
+    <path class="ph" d="M20 120 H160 M205 120 H240 M350 120 H380 M490 120 H620"/>
+    <circle cx="160" cy="120" r="3"/>
+    <circle cx="205" cy="120" r="3"/>
+    <line x1="160" y1="120" x2="205" y2="120"/>
+    <text class="m" x="183" y="148" text-anchor="middle">contact</text>
+    <rect class="f-warn" x="240" y="90" width="110" height="60" rx="10"/>
+    <text class="b" x="295" y="112" text-anchor="middle">thermal</text>
+    <path d="M260 138 Q295 122 330 138 M260 144 Q295 128 330 144"/>
+    <rect class="f-acc" x="380" y="90" width="110" height="60" rx="10"/>
+    <text class="b" x="435" y="112" text-anchor="middle">magnetic</text>
+    <path d="M405 140 c0 -12 15 -12 15 0 c0 -12 15 -12 15 0 c0 -12 15 -12 15 0 c0 -12 15 -12 15 0"/>
+    <text class="m" x="22" y="108">supply</text>
+    <text class="m" x="620" y="108" text-anchor="end">to the circuit</text>
+    <text x="295" y="172" text-anchor="middle">overload</text>
+    <text class="m" x="295" y="190" text-anchor="middle">in seconds or minutes</text>
+    <text x="435" y="172" text-anchor="middle">short circuit</text>
+    <text class="m" x="435" y="190" text-anchor="middle">in milliseconds</text>
+  </svg>
+  <figcaption>The current passes through both releases one after the other. The thermal release (bimetallic strip) reacts slowly to overloads, the magnetic release (coil) instantly to short circuits; both open the same contact.</figcaption>
+</figure>
+<p>A modular circuit breaker contains two mechanisms, each suited to one type of fault (see <a href="surcharge-court-circuit.html">Overload and short circuit</a>):</p>
+<ul>
+  <li><strong>The thermal release</strong> reacts to <a href="lexique.html#surcharge">overloads</a>: a current that is slightly too high, but lasts. A bimetallic strip heats up and bends, then releases the mechanism. The greater the overload, the faster it trips: from several minutes to more than an hour for a slight excess, a few seconds for a large one.</li>
+  <li><strong>The magnetic release</strong> reacts to <a href="lexique.html#court-circuit">short circuits</a>: a very high current that appears suddenly. A coil pulls in a core and opens the contact in a few milliseconds. The threshold of this release depends on the <a href="courbes-disjoncteur.html">curve</a> of the circuit breaker (B, C or D).</li>
+</ul>
+
+<h2 id="calibre">The rating</h2>
+<p>The <a href="lexique.html#calibre">rating</a>, written In and printed on the front (for example “C16”: curve C, 16 A), is the current that the circuit breaker lets through permanently without tripping. It is chosen according to the <a href="section-des-cables.html">cross-section of the cable</a>, never according to the appliances you want to plug in. For household installations, the RGIE sets the maximum rating according to the cross-section of the conductors (RGIE, 4.4.1.4, table 4.11):</p>
+<table>
+  <thead><tr><th>Cable cross-section</th><th>Circuit breaker: maximum rating</th><th>Fuse: maximum rating</th><th>Typical use</th></tr></thead>
+  <tbody>
+    <tr><td>1.5 mm²</td><td>16 A</td><td>10 A</td><td>Lighting (circuit without sockets)</td></tr>
+    <tr><td>2.5 mm²</td><td>20 A</td><td>16 A</td><td>Sockets, washing machine</td></tr>
+    <tr><td>4 mm²</td><td>25 A</td><td>20 A</td><td>Powerful appliances</td></tr>
+    <tr><td>6 mm²</td><td>40 A</td><td>32 A</td><td>Electric cooker, sub-board</td></tr>
+    <tr><td>10 mm²</td><td>63 A</td><td>50 A</td><td>Supply to a sub-board</td></tr>
+  </tbody>
+</table>
+<p>These are <strong>maximums</strong>. The rating must also stay below the current the cable can actually carry, which depends on how it is laid, on its grouping with other cables and on the temperature (RGIE, 4.4.1.4 and 4.4.3.2): the installer may therefore have to choose lower. In addition, a circuit with sockets is at least 2.5 mm²; 1.5 mm² is reserved for circuits without sockets, such as lighting, except in a few special cases such as a socket-outlet built into the board or parts of an installation from before 1981 (RGIE, 5.2.1.2).</p>
+<p>Example: on a 2.5 mm² socket circuit protected at 20 A, you can use a 2,000 W kettle (about 9 A at 230 V) and a 1,000 W vacuum cleaner (about 4 A) at the same time. Add a 2,000 W portable heater and you reach about 22 A, a little more than 20 A. For such a small excess, the thermal release may hold for a long time, sometimes more than an hour: this is intended, since the cable is chosen to withstand it. The greater the excess, the faster it cuts off. It is doing its job.</p>
+
+<h2 id="pouvoir-de-coupure">The breaking capacity</h2>
+<p>During a dead short circuit, the current can reach several thousand amperes for a very short moment. The circuit breaker must be able to interrupt it without welding shut or exploding. This ability is called the <a href="lexique.html#pouvoir-de-coupure">breaking capacity</a> and is expressed in kiloamperes (kA): 3 kA, 4.5 kA, 6 kA and 10 kA are common values, printed on the device.</p>
+<p>The breaking capacity needed depends on the possible short-circuit current at the location of the board: it is higher near the meter and on a strong network. It is up to the installer to check it: the breaking capacity must be at least equal to the possible short-circuit current where the device is placed (RGIE, 4.4.2.1). In a household installation, the short-circuit current at the output of the first circuit breakers placed after the main RCD cannot exceed 3,000 A; these circuit breakers, and the protective devices placed upstream, have a breaking capacity of at least 3,000 A (marked “3000” in a rectangle), and those in the first row, just after the grid operator’s protection, also carry the marking of energy limitation class 3, except plug-in circuit breakers (RGIE, 5.3.5.5 e). Simply remember that a circuit breaker with too low a breaking capacity can be destroyed by the fault it is meant to cut off. The single-line diagram states this value, and Ampliplan flags it when it is not entered.</p>
+
+<h2 id="poles">Single-pole, two-pole, four-pole</h2>
+<p>In the single-phase (phase and neutral) or two-phase (two phases) circuits of a household installation, the RGIE requires overcurrent to be detected on <strong>both conductors</strong> of the circuit (RGIE, 4.4.4.2): two-pole circuit breakers with both poles protected are therefore used. The only exception is an RCBO that detects overcurrent on the phase and cuts both conductors. A “1P+N” model, which only monitors the phase, is not suitable on a 3 × 230 V network without neutral; on a network with neutral, the reading of the RGIE is debated: ask the installer or the approved body. On a 3 × 230 V network without neutral, common in Brussels and on some older networks, both conductors of a circuit are phases: they are both protected and both cut. These networks are often operated as an IT system; in that case, the circuit breakers must be able to break the phase-to-phase voltage on a single pole on their own (RGIE, 5.3.5.5 h). In three-phase with neutral (3 N 400 V), three-pole or four-pole circuit breakers are used. See <a href="alternatif-mono-tri.html">Alternating current, single-phase and three-phase</a>.</p>
+
+<h2 id="fusibles">Fuses in old installations</h2>
+<p>Before circuit breakers became widespread, each circuit was protected by a <a href="lexique.html#fusible">fuse</a>: a calibrated wire, enclosed in a cartridge, which melts when the current is too high. The principle of protection is the same; the difference is practical:</p>
+<ul>
+  <li>a blown fuse must be <strong>replaced</strong> with a fuse <strong>of the same rating</strong>; in a household installation, the fuse bases are in fact designed to prevent a higher rating from being fitted on cables of less than 10 mm² (RGIE, 5.3.5.5 a);</li>
+  <li>it does not make it easy to switch off a circuit to work on it (it has to be removed);</li>
+  <li>there is a temptation to fit a higher rating, or worse a piece of wire. This is very dangerous: the cable is then no longer protected at all.</li>
+</ul>
+<p>Fuses are still used today, for example in the grid operator’s cabinet, before the meter. In household boards, they have largely been replaced by circuit breakers.</p>
+
+<h2 id="securite">Safety</h2>
+<p>Switching off the circuit breaker of a circuit is the first step before any work, but it is not enough: always check that no voltage is present with a suitable tester, because a wrong label or unexpected wiring can easily happen. If a circuit breaker trips repeatedly, do not force it: see <a href="disjoncteur-qui-saute.html">A circuit breaker that keeps tripping</a>. Any new installation, like any significant modification or extension, must then be inspected by an <a href="lexique.html#organisme-agree">approved body</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>The circuit breaker protects <strong>the cable</strong> against overcurrent: overload (thermal release) and short circuit (magnetic release).</li><li>Its <strong>rating</strong> is chosen according to the cross-section of the cable: in homes, the RGIE sets for example 16 A at most for 1.5 mm² and 20 A at most for 2.5 mm² (RGIE, 4.4.1.4).</li><li>The <strong>breaking capacity</strong> (in kA) is the highest short-circuit current it can interrupt without being destroyed; in homes, that of the circuit breakers placed just after the main RCD is at least 3 kA (RGIE, 5.3.5.5 e).</li><li>A fuse does the same job but is destroyed when it operates; it is never replaced with a higher rating.</li><li>The circuit breaker does not protect people against electric shock from a leakage current: that is the role of the RCD, together with the earth.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Can a 16 A circuit breaker be replaced with a 20 A one because it trips too often?</summary><div>No, not without checking the cross-section of the cable. If the circuit is in 1.5 mm², a 20 A breaker would let the cable heat beyond what it can withstand. First find out why the circuit breaker trips: too many appliances on the circuit, a faulty appliance or a wiring fault.</div></details>
+    <details><summary>What is the difference between a circuit breaker and an RCD?</summary><div>The circuit breaker watches the amount of current (it protects the cables). The RCD compares the current going out with the current coming back (it protects people against leakage currents). They are combined, and some devices do both: RCBOs.</div></details>
+    <details><summary>Should an installation that still has fuses be replaced?</summary><div>Not necessarily because of the fuses themselves, which protect properly if they have the right rating. But an old installation often has other weaknesses (earth, RCDs, cables). An inspection by an approved body, or an electrician’s opinion, lets you take stock.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low-voltage and extra-low-voltage installations), 2026 version: official text published by the FPS Economy.</li><li>Documentation from manufacturers of modular circuit breakers (markings, curves, breaking capacity).</li><li>RGIE, Book 1: subsection 4.4.1.4 and table 4.11 (maximum rating according to the cross-section), 4.4.4.2 (single-phase or two-phase circuits), 5.3.5.5 e (breaking capacity).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><span></span><a class="next" href="courbes-disjoncteur.html">Circuit breaker curves B, C and D →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="courbes-disjoncteur.html">Circuit breaker curves B, C and D</a><span>What the letter B, C or D on a circuit breaker means, the magnetic tripping thresholds as multiples of the rating, and which curve to choose at home.</span></li><li><a href="surcharge-court-circuit.html">Overload and short circuit</a><span>Overload or short circuit: causes, consequences, how the circuit breaker reacts to each one and how to tell which one tripped your circuit.</span></li><li><a href="section-des-cables.html">Cable cross-section</a><span>1.5 mm² for lighting, 2.5 mm² for sockets: how a cable’s cross-section is chosen together with the circuit breaker rating, with a table of matches.</span></li><li><a href="disjoncteur-qui-saute.html">The circuit breaker keeps tripping: what to do?</a><span>A circuit breaker that trips signals an overload or a short circuit. How to tell them apart, find the appliance at fault and when to call an electrician.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Protective devices</h2><ul class="learn-list"><li><a href="courbes-disjoncteur.html">Circuit breaker curves B, C and D</a><span>What the letter B, C or D on a circuit breaker means, the magnetic tripping thresholds as multiples of the rating, and which curve to choose at home.</span></li><li><a href="surcharge-court-circuit.html">Overload and short circuit</a><span>Overload or short circuit: causes, consequences, how the circuit breaker reacts to each one and how to tell which one tripped your circuit.</span></li><li><a href="differentiel.html">The RCD (30 mA, 300 mA)</a><span>How an RCD works, why 300 mA at the origin and 30 mA for some circuits in Belgium, and what types AC, A, F and B mean.</span></li><li><a href="mise-a-la-terre.html">Earthing</a><span>What an installation’s earth is for, earth loop or earth rod, the role of the earth disconnector and of the earth bar, and earth resistance values to aim for.</span></li><li><a href="liaisons-equipotentielles.html">Equipotential bonding</a><span>Main and supplementary equipotential bonding: which metal pipes and parts to connect to earth, and why it matters in the bathroom.</span></li><li><a href="parafoudre.html">The surge protective device</a><span>How a surge protective device protects your appliances against overvoltages from lightning and the network, when it is useful, and where it goes in the board.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+[
+  { "id": "bases", "title": "Electricity basics", "intro": "Voltage, current, resistance, power: the four quantities that explain everything else, and how they combine in a circuit." },
+  { "id": "cables", "title": "Cables and conductors", "intro": "Wire colours, types of cable, cross-section and voltage drop: choosing the right cable for each circuit." },
+  { "id": "protections", "title": "Protective devices", "intro": "Circuit breakers, RCDs, earth and surge protective devices: what protects the cables, the appliances and above all people." },
+  { "id": "controles", "title": "Inspections, measurements and faults", "intro": "What the approved body measures, what the values mean, and how to find the cause of a circuit breaker or an RCD that keeps tripping." },
+  { "id": "cablages", "title": "Wiring lighting and sockets", "intro": "One-way switching, two-way switching, impulse relay, detector, sockets: each arrangement with its wiring exercise and single-line diagram." },
+  { "id": "volets", "title": "Roller shutters and motorised openings", "intro": "Two-direction motors, shutter switches, group controls: wiring a shutter without ever supplying up and down at the same time." },
+  { "id": "domotique", "title": "Home automation", "intro": "From the impulse relay to smart relays and wired buses: preparing and wiring an installation that can be controlled." },
+  { "id": "schemas", "title": "Board and diagrams", "intro": "Reading and drawing a single-line diagram and a position plan, organising the board and preparing the file for the approved body." }
+]

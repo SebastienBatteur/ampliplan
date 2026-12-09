@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "Earth electrode resistance",
+  "pageTitle": "Earth resistance: what do 30 Ω and 100 Ω mean? — Ampliplan",
+  "description": "Earth electrode resistance: what it measures, how it is measured, and how Ampliplan reads the 30 Ω and 100 Ω thresholds.",
+  "rubrique": "controles",
+  "order": 4,
+  "related": ["mise-a-la-terre", "differentiel", "controle-organisme-agree", "liaisons-equipotentielles"],
+  "retenir": [
+    "Earth electrode resistance indicates how easily the fault current passes from the earth electrode into the ground.",
+    "The <strong>lower</strong> it is, the lower the voltage that appears on a faulty exposed part.",
+    "The RGIE requires less than <strong>100 Ω</strong> in a domestic installation; above <strong>30 Ω</strong>, additional RCDs are required. Ampliplan applies these two thresholds.",
+    "The earth electrode is an earth loop at the bottom of the foundation trench (compulsory in a new building with deep enough foundations) or earth rods; the value varies with the moisture in the soil.",
+    "The measurement is made with a dedicated instrument, by the installer or the approved body."
+  ],
+  "faq": [
+    { "q": "My earth is 45 Ω: is that serious?", "a": "A value between 30 and 100 Ω is still accepted by the RGIE provided you have the additional RCDs required for this case (RGIE, 4.2.4.3 b); without them, the installation is not compliant. Ampliplan checks these RCDs on the diagram and points out what is missing. Check the RGIE conditions with your installer or the approved body, and see whether the earth electrode can be improved." },
+    { "q": "How can an earth that is too high be improved?", "a": "Most often by adding one or more earth rods connected together, by checking the connections of the earthing conductor, or by redoing a corroded earth electrode. This is an electrician’s job, followed by a new measurement." },
+    { "q": "Can the earth be connected to a water pipe?", "a": "No, a pipe is not an earth electrode: in a domestic installation, the RGIE only accepts the earth electrodes it describes (earth loop, horizontally buried conductor, bars, rods or vertically driven conductor) (RGIE, 5.4.2.1). Metal pipes are connected to the earth bar by the equipotential bonding." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Ampliplan: earth resistance rules (30 Ω and 100 Ω) and “Measurements and tests” page of the printed file." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The whole effectiveness of protection against faults rests on one last link: the <strong>earth electrode</strong>, buried under the house. Its <a href="lexique.html#resistance-de-terre">earth electrode resistance</a> tells you how easily the fault current can flow away into the ground. It is one of the measurements made by the approved body during the inspection.</p>
+
+<h2 id="principe">What this value represents</h2>
+<p>When a <a href="lexique.html#classe-i">Class I</a> appliance has a fault (a phase touching its metal casing), the fault current takes the <a href="lexique.html#conducteur-de-protection">protective conductor</a> to the earth bar, then the earth electrode, then the ground. The ground is not a perfect conductor: it offers resistance to the flow of current. It is this resistance, between the earth electrode and “remote earth”, that is called the earth electrode resistance. It is expressed in <a href="lexique.html#ohm">ohms</a>.</p>
+<p>During the fault, the appliance casing takes on a voltage relative to the ground. According to <a href="resistance-loi-ohm.html">Ohm’s law</a>, this voltage is roughly the earth resistance multiplied by the leakage current. An example to fix ideas: a leakage of 0.3 A (the threshold of a 300 mA RCD) gives about 9 V on a 30 Ω earth, but 30 V on a 100 Ω earth. A low earth resistance therefore keeps fault voltages low, and the <a href="differentiel.html">RCD</a> trips before the situation becomes dangerous.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Path of the fault current: in a Class I appliance, the phase touches the casing. The current follows the protective conductor to the earth bar, then the earthing conductor to the earth electrode driven into the ground, and spreads out into the ground. The earth electrode resistance is the resistance the ground offers to this current; the casing voltage is roughly the earth resistance multiplied by the leakage current.">
+    <rect class="box" x="20" y="40" width="150" height="90" rx="10"/>
+    <text class="b" x="95" y="68" text-anchor="middle">Appliance</text>
+    <text class="m" x="95" y="88" text-anchor="middle">Class I</text>
+    <text class="s t-bad" x="95" y="112" text-anchor="middle">phase → casing</text>
+    <text class="m" x="235" y="58" text-anchor="middle">protective</text>
+    <text class="m" x="235" y="74" text-anchor="middle">conductor</text>
+    <path class="pe" d="M170 85 H300"/>
+    <path class="pe2" d="M170 85 H300"/>
+    <path class="acc thin" d="M205 100 H265 M265 100 l -7 -4 M265 100 l -7 4"/>
+    <rect class="box" x="300" y="55" width="120" height="60" rx="10"/>
+    <text class="b" x="360" y="80" text-anchor="middle">Earth</text>
+    <text class="m" x="360" y="100" text-anchor="middle">bar</text>
+    <text class="m" x="535" y="70" text-anchor="middle">casing voltage</text>
+    <text class="m" x="535" y="88" text-anchor="middle">≈ earth R × leakage I</text>
+    <path class="pe" d="M360 115 V170"/>
+    <path class="pe2" d="M360 115 V170"/>
+    <path class="acc thin" d="M345 125 V160 M345 160 l -4 -7 M345 160 l 4 -7"/>
+    <text class="m" x="375" y="147">earthing conductor</text>
+    <path class="thin" d="M15 170 H625"/>
+    <text class="m" x="30" y="192">ground</text>
+    <rect class="f-ink" x="355" y="170" width="10" height="70"/>
+    <text class="m" x="380" y="212">earth electrode</text>
+    <path class="acc thin" d="M370 238 L440 262 M440 262 l -9.2 2.1 M440 262 l -5.9 -7.3"/>
+    <path class="acc thin" d="M350 238 L280 262 M280 262 l 9.2 2.1 M280 262 l 5.9 -7.3"/>
+    <path class="acc thin" d="M360 244 V272 M360 272 l -5 -8 M360 272 l 5 -8"/>
+    <text class="m" x="455" y="266">electrode resistance</text>
+  </svg>
+  <figcaption>In the event of a fault, the current passes through the protective conductor and the earth electrode, then spreads out into the ground. The lower the earth electrode resistance, the lower the voltage taken on by the casing.</figcaption>
+</figure>
+<h2 id="seuils">What the RGIE says, and how Ampliplan applies it</h2>
+<p>The RGIE requires an earth electrode resistance “as low as possible” and, for a domestic installation, <strong>below 100 Ω</strong> (RGIE, 4.2.3.2). Above 30 Ω, the installation remains acceptable, but with additional RCDs (RGIE, 4.2.4.3 b). An earth electrode shared by a block of flats (compulsory for those built from 1 June 2020) must, for its part, stay at 30 Ω at most (RGIE, 5.4.2.1 c).</p>
+<p>In Ampliplan’s Project tab, you enter the “Earth resistance” in ohms. The application judges it as follows:</p>
+<table>
+  <thead><tr><th>Measured value</th><th>What Ampliplan shows</th></tr></thead>
+  <tbody>
+    <tr><td>30 Ω or less</td><td>Compliant, with no additional measures (the “Measurements and tests” page shows the requirement “&lt; 100 Ω (above 30 Ω: additional measures)”).</td></tr>
+    <tr><td>More than 30 Ω, less than 100 Ω</td><td>Additional measures required; Ampliplan checks those that are drawn and points out what is missing (non-compliance for an installation started since 1<sup>st</sup> June 2023, point to check before that date). At least <strong>two</strong> 30 mA RCDs for the circuits that must have one, each with <strong>16 sockets at most</strong> (a fixed appliance, or a group of fixed appliances under a single control, counts as one socket); and, for the circuits connected directly behind the main RCD (fixed appliances…), an RCD of <strong>100 mA at most</strong> per circuit or group of circuits (RGIE, 4.2.4.3 b).</td></tr>
+    <tr><td>100 Ω or more</td><td>Non-compliance: for a domestic installation, the RGIE requires an earth electrode resistance below 100 Ω. The earth electrode must be improved before the inspection.</td></tr>
+  </tbody>
+</table>
+<figure class="illu">
+  <svg viewBox="0 0 640 170" role="img" aria-label="Scale of Ampliplan’s thresholds for earth electrode resistance: from 0 to 30 ohms, compliant (requirement 30 ohms or less); from over 30 to 100 ohms, warning, additional measures are required (30 mA RCDs); above 100 ohms, not compliant, the earth electrode must be improved.">
+    <text class="m" x="320" y="36" text-anchor="middle">Earth electrode resistance: Ampliplan thresholds</text>
+    <rect class="f-good thin" x="40" y="50" width="180" height="36"/>
+    <rect class="f-warn thin" x="220" y="50" width="190" height="36"/>
+    <rect class="f-bad thin" x="410" y="50" width="190" height="36"/>
+    <text class="b t-good" x="130" y="73" text-anchor="middle">Compliant</text>
+    <text class="b" x="315" y="73" text-anchor="middle">Warning</text>
+    <text class="b t-bad" x="505" y="73" text-anchor="middle">Not compliant</text>
+    <path class="thin" d="M40 86 V94 M220 86 V94 M410 86 V94"/>
+    <text class="m" x="40" y="110" text-anchor="middle">0 Ω</text>
+    <text class="m" x="220" y="110" text-anchor="middle">30 Ω</text>
+    <text class="m" x="410" y="110" text-anchor="middle">100 Ω</text>
+    <text class="m" x="130" y="134" text-anchor="middle">no additional measures</text>
+    <text class="m" x="315" y="134" text-anchor="middle">additional measures</text>
+    <text class="s" x="315" y="152" text-anchor="middle">(30 mA RCDs)</text>
+    <text class="m" x="505" y="134" text-anchor="middle">improve the earth electrode</text>
+  </svg>
+  <figcaption>The three zones applied by Ampliplan (scale not proportional). Between 30 and 100 Ω, it is the approved body that decides, according to the conditions of the RGIE.</figcaption>
+</figure>
+<p>These thresholds are the ones the application applies to help you prepare for the inspection. The intermediate case, between 30 and 100 Ω, depends on the RCDs actually installed: it is the approved body that decides, since its report certifies that the RCDs are suited to the measured earth resistance (RGIE, 6.4.6.4).</p>
+
+<h2 id="prise-de-terre">The earth electrode itself</h2>
+<p>Two arrangements are common in a house:</p>
+<ul>
+  <li>the <a href="lexique.html#boucle-de-terre">earth loop</a>: a bare copper conductor (at least 35 mm²) laid at the bottom of the foundation trench, vertically below the outer walls, when the house is built. It is <strong>compulsory</strong> for every new building whose foundations go down at least 60 cm (RGIE, 5.4.2.1 b), and offers a large contact area with the ground;</li>
+  <li>the <a href="lexique.html#piquet-de-terre">earth rod</a>: a metal rod driven into the ground (at least 1.50 m). The RGIE treats it as a supplementary earth electrode, used when a loop cannot be laid, often in existing buildings, or when the loop does not give a low enough value. Several rods connected together and spaced far enough apart lower the resistance.</li>
+</ul>
+<p>The earth electrode is connected to the earth bar of the board by the earthing conductor, through an earth disconnector (a removable link) which allows it to be separated from the installation to measure it. See <a href="mise-a-la-terre.html">Earthing</a>.</p>
+
+<h2 id="variations">Why the value varies</h2>
+<ul>
+  <li><strong>The type of soil</strong>: damp clay soil conducts better than sandy, rocky or very dry soil.</li>
+  <li><strong>The season</strong>: after a dry summer, the resistance is often higher than in winter. A value just below the threshold may exceed it a few months later.</li>
+  <li><strong>Ageing</strong>: a corroded connection between the earthing conductor and the rod, or a poorly tightened disconnector, increases the measured value.</li>
+  <li><strong>Building work</strong>: a terrace, a concrete path or drainage sometimes changes the moisture around a rod.</li>
+</ul>
+
+<h2 id="mesure">How it is measured</h2>
+<p>The measurement is made with a <strong>dedicated instrument</strong> (an earth tester or an installation tester). The RGIE provides for it to be measured at each conformity inspection, by the approved body (RGIE, 6.4.5.2); the installer usually measures it too. Several methods exist: with auxiliary electrodes driven into the ground at a distance from the earth electrode, or with a measuring clamp. The principle stays the same: pass a known current between the earth electrode and the ground, measure the resulting voltage, and deduce the resistance from it.</p>
+<p>This is not a measurement to make yourself: opening the earth disconnector deprives the whole installation of its protection during the measurement, and a badly made measurement gives a misleading value.</p>
+
+<h2 id="ameliorer">If the earth resistance is too high</h2>
+<p>The electrician first checks the connections (disconnector, connection to the rod), then if necessary adds extra rods connected to the existing electrode. A new measurement confirms the result. <a href="liaisons-equipotentielles.html">Equipotential bonding</a> does not replace a good earth electrode: it connects the exposed parts to each other, but the flow into the ground remains the job of the earth electrode.</p>
+<p>In <a href="../app/">Ampliplan</a>, a new installation with no earth electrode drawn is reported as not compliant; for an existing installation, the application asks you to confirm its presence on site and to measure its resistance. See also <a href="controle-organisme-agree.html">Inspection by an approved body</a>.</p>

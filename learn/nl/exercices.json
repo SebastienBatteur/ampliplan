@@ -1,0 +1,72 @@
+{
+  "detecteur-de-mouvement": {
+    "title": "een bewegingsmelder bedraden",
+    "task": "Deze melder wordt met drie draden aangesloten: fase (L), nulgeleider (N) en uitgang naar de lamp. Verbind de voeding, de melder en de lamp zodat de lamp aangaat wanneer er een beweging gedetecteerd wordt, en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 16 A, kabel 3G1,5 mm², bewegingsmelder en lichtpunt. De melder neemt de plaats van de schakelaar in de keten in: hij bedient de lamp.",
+    "labels": { "src": "Voeding (verdeelbord)", "det": "Melder", "lamp": "Lamp" },
+    "circuitNames": { "Éclairage extérieur": "Buitenverlichting" }
+  },
+  "double-allumage": {
+    "title": "een serieschakeling bedraden",
+    "task": "Verbind de voeding, de serieschakelaar en de twee lampen zodat toets 1 lamp 1 bedient en toets 2 lamp 2. Kies de kleur van elke draad, probeer beide toetsen, en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 16 A, kabel 3G1,5 mm², serieschakelaar en twee lichtpunten. Beide lampen worden getekend achter hetzelfde symbool van de serieschakelaar: elk hangt af van haar toets.",
+    "labels": { "src": "Voeding (verdeelbord)", "d1": "Serieschakelaar", "lamp1": "Lamp 1", "lamp2": "Lamp 2" },
+    "circuitNames": { "Éclairage": "Verlichting" }
+  },
+  "fenetre-motorisee": {
+    "title": "een gemotoriseerde koepel bedraden",
+    "task": "De motor van de koepel heeft twee draairichtingen: “openen” (klem voor omhoog) en “sluiten” (klem voor omlaag). Ga via de aftakdoos om de voeding van het verdeelbord, de bediening en de motor te verbinden. Probeer de drie standen van de bediening (stop, openen, sluiten), en klik dan op “Controleren”.",
+    "unifilarCaption": "Hetzelfde schema als voor een rolluik: vermogensschakelaar 16 A, kabel 3G1,5 mm², bediening met twee richtingen (twee pijlen), en dan een kabel met 4 geleiders naar de motor van het raam. De aftakdoos is hier niet getekend, om het schema leesbaar te houden.",
+    "labels": { "src": "Voeding (verdeelbord)", "box": "Aftakdoos", "cmd": "Bediening openen / sluiten", "motor": "Motor van de koepel" },
+    "circuitNames": { "Coupole": "Koepel" }
+  },
+  "prise-commandee": {
+    "title": "een geschakelde contactdoos bedraden",
+    "task": "De schakelaar moet contactdoos 1 in- en uitschakelen (er is een staande lamp op aangesloten); contactdoos 2 blijft altijd onder spanning. Beide contactdozen krijgen de nulgeleider en de aarde. Kies de kleur van elke draad, probeer de schakelaar, en klik dan op “Controleren”.",
+    "unifilarCaption": "Stroombaan van contactdozen (vermogensschakelaar 20 A, 2,5 mm²): een permanente contactdoos en, achter de enkelpolige schakelaar, een geschakelde contactdoos. De hele stroombaan, ook de draad die via de schakelaar loopt, is in 2,5 mm².",
+    "labels": { "src": "Voeding (verdeelbord)", "s1": "Schakelaar", "p1": "Contactdoos 1 (geschakeld)", "p2": "Contactdoos 2 (permanent)" },
+    "circuitNames": { "Prises salon": "Contactdozen woonkamer" }
+  },
+  "prise-de-courant": {
+    "title": "twee contactdozen bedraden",
+    "task": "Voed beide contactdozen vanuit de voeding van het verdeelbord: elke contactdoos moet de fase, de nulgeleider en de aarde krijgen. U mag de tweede contactdoos doorverbinden vanaf de eerste. Kies de kleur van elke draad, en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 20 A, kabel 3G2,5 mm² en twee contactdoospunten op dezelfde stroombaan. Een dubbele contactdoos zou als één enkel punt getekend worden, met het getal 2 naast het symbool.",
+    "labels": { "src": "Voeding (verdeelbord)", "p1": "Contactdoos 1", "p2": "Contactdoos 2" },
+    "circuitNames": { "Prises": "Contactdozen" }
+  },
+  "simple-allumage": {
+    "title": "een enkelpolige schakeling bedraden",
+    "task": "Verbind de voeding van het verdeelbord, de schakelaar en de lamp zodat de schakelaar de lamp in- en uitschakelt. Kies de kleur van elke draad, probeer de schakelaar, en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 16 A, kabel 3G1,5 mm², enkelpolige schakelaar en lichtpunt. Het eendraadsschema toont de stroombaan met één enkele lijn: het aantal geleiders wordt bij de kabel vermeld, niet draad per draad getekend.",
+    "labels": { "src": "Voeding (verdeelbord)", "s1": "Schakelaar", "lamp": "Lamp" },
+    "circuitNames": { "Éclairage": "Verlichting" }
+  },
+  "telerupteur": {
+    "title": "een teleruptor en twee drukknoppen bedraden",
+    "task": "Verbind de voeding, de twee drukknoppen, de teleruptor en de lamp: elke druk, op de ene of de andere knop, moet de lamp inschakelen als ze uit is en uitschakelen als ze aan is. De knoppen voeden de spoel (A1, A2); het contact (1, 2) voedt de lamp. Druk op de knoppen om te proberen, en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 16 A, kabel 3G1,5 mm², twee drukknoppen, de teleruptor (in het verdeelbord) en het lichtpunt. Voor een extra bedieningspunt volstaat het een drukknop aan de keten toe te voegen.",
+    "labels": { "src": "Voeding (verdeelbord)", "p1": "Drukknop 1", "p2": "Drukknop 2", "tl": "Teleruptor", "lamp": "Lamp" },
+    "circuitNames": { "Éclairage": "Verlichting" }
+  },
+  "va-et-vient-trois-points": {
+    "title": "een lamp vanaf drie plaatsen bedienen",
+    "task": "Verbind de voeding, de twee wisselschakelaars, de kruisschakelaar ertussen en de lamp zodat <strong>elk</strong> van de drie bedieningen de toestand van de lamp verandert, wat de stand van de twee andere ook is. De wisseldraden lopen via de kruisschakelaar. Probeer alle standen, en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 16 A, kabel 3G1,5 mm², dan de keten wisselschakelaar, kruisschakelaar, wisselschakelaar en het lichtpunt. Voor een vierde bedieningspunt zou men een tweede kruisschakelaar aan de keten toevoegen.",
+    "labels": { "src": "Voeding (verdeelbord)", "s1": "Wisselschakelaar 1", "inv": "Kruisschakelaar", "lamp": "Lamp", "s2": "Wisselschakelaar 2" },
+    "circuitNames": { "Éclairage": "Verlichting" }
+  },
+  "va-et-vient": {
+    "title": "een wisselschakeling bedraden",
+    "task": "Verbind de voeding, de twee wisselschakelaars en de lamp zodat <strong>elke</strong> schakelaar de lamp in- of uitschakelt, wat de stand van de andere ook is. Denk aan de twee wisseldraden tussen de schakelaars, probeer alle standen, en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 16 A, kabel 3G1,5 mm², twee wisselschakelaars in een keten en dan het lichtpunt. De wisseldraden worden niet een voor een getekend: het eendraadsschema geeft alleen aan dat beide schakelaars dezelfde lamp bedienen.",
+    "labels": { "src": "Voeding (verdeelbord)", "s1": "Wisselschakelaar 1", "lamp": "Lamp", "s2": "Wisselschakelaar 2" },
+    "circuitNames": { "Éclairage": "Verlichting" }
+  },
+  "volet-roulant": {
+    "title": "een rolluik bedraden",
+    "task": "Verbind de voeding van het verdeelbord, de rolluikbediening en de motor zodat de toets “omhoog” het rolluik omhoog laat gaan en de toets “omlaag” het omlaag laat gaan. Kies de kleur van elke draad, probeer de drie standen (stop, omhoog, omlaag), en klik dan op “Controleren”.",
+    "unifilarCaption": "Vermogensschakelaar 16 A, kabel 3G1,5 mm² tot de rolluikbediening (schakelaarsymbool met twee pijlen), en dan een kabel met 4 geleiders (omhoog, omlaag, nulgeleider, aarde) tot de motor, voorgesteld door een M in een cirkel.",
+    "labels": { "src": "Voeding (verdeelbord)", "cmd": "Rolluikbediening", "motor": "Motor van het rolluik" },
+    "circuitNames": { "Volets": "Rolluiken" }
+  }
+}

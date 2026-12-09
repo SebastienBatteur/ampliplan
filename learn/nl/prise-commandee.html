@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "De contactdoos geschakeld met een schakelaar",
+  "pageTitle": "Een geschakelde contactdoos bekabelen (schema en oefening) — Ampliplan",
+  "description": "Een staande lamp aansteken met de schakelaar bij de deur: een geschakelde contactdoos bekabelen, doorsnede en schakelaar kiezen, fouten vermijden.",
+  "rubrique": "cablages",
+  "order": 10,
+  "exercise": "prise-commandee",
+  "related": ["prise-de-courant", "simple-allumage", "relais-connectes", "plan-de-position"],
+  "retenir": [
+    "Een geschakelde contactdoos wordt bekabeld als een enkelpolige schakeling: de schakelaar onderbreekt de <strong>fase</strong>, de nulgeleider en de aarding gaan rechtstreeks naar de contactdoos.",
+    "Het blijft een contactdoos: <strong>2,5 mm²</strong> over het hele traject, ook tot aan de schakelaar, achter een vermogensschakelaar van hoogstens 20 A.",
+    "De schakelaar moet de stroom verdragen van wat men zal aansluiten: controleer zijn markering.",
+    "Ze telt als één contactdoospunt binnen de grens van 8 per stroombaan.",
+    "Duid ze aan (deksel, etiket, plan) zodat men er geen diepvriezer op aansluit."
+  ],
+  "faq": [
+    { "q": "Mag men een contactdoos schakelen vanaf de verlichtingsstroombaan?", "a": "Niet als die stroombaan in 1,5 mm² is uitgevoerd: het AREI behoudt 1,5 mm² voor aan stroombanen zonder enige contactdoos (AREI, 5.2.1.2), ook als ze met 16 A beveiligd zijn. Een gemengde stroombaan met contactdozen en verlichting is toegelaten, maar volgt dan volledig de regels voor contactdozen: overal 2,5 mm², hoogstens 20 A, hoogstens 8 punten (AREI, 5.3.5.2 b). Het eenvoudigst blijft de geschakelde contactdoos op een contactdozenstroombaan in 2,5 mm² te plaatsen, met een schakeldraad die ook in 2,5 mm² is." },
+    { "q": "Kan men een contactdoos vanaf twee plaatsen schakelen?", "a": "Ja: men vervangt de enkelpolige schakelaar door twee wisselschakelaars, of men gebruikt een teleruptor die met drukknoppen wordt bediend. Het principe blijft hetzelfde: alleen de fase wordt geschakeld." },
+    { "q": "Bestaat er een oplossing zonder nieuwe kabel te trekken?", "a": "Ja: een slimme stekkerdoos of een radiomodule bediend door een draadloze schakelaar. Dat is handig in een huurwoning of bij een lichte renovatie, maar het hangt af van een batterij of een app. Zie het artikel over slimme relais en modules." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van schakelaarfabrikanten (nominale stroom van de contacten)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">In een woonkamer of een slaapkamer is het aangenaam om de staande lamp aan te steken met de schakelaar bij de deur. De klassieke oplossing is de <strong>geschakelde contactdoos</strong>: een gewone contactdoos waarvan de voeding via een schakelaar loopt. De schakeling combineert twee zaken die we al gezien hebben: de <a href="simple-allumage.html">enkelpolige schakeling</a> en de <a href="prise-de-courant.html">contactdoos</a>.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>De <a href="lexique.html#interrupteur">schakelaar</a> staat op de <a href="lexique.html#phase">fase</a>, tussen het verdeelbord en de contactdoos. Wanneer hij open is, wordt de contactdoos niet meer gevoed en gaat de lamp die erop is aangesloten uit. Wanneer hij gesloten is, krijgt de contactdoos de fase en gaat de lamp branden, op voorwaarde dat haar eigen schakelaar in de stand “aan” is gebleven.</p>
+<p>De <a href="lexique.html#neutre">nulgeleider</a> (blauw) en de beschermingsgeleider (groen-geel) gaan niet via de schakelaar: ze gaan rechtstreeks naar de contactdoos. Men onderbreekt nooit alleen de nulgeleider: het AREI verbiedt een eenpolig bedieningstoestel op de nulgeleider te plaatsen (AREI, 5.3.3.2 c), want de “uitgeschakelde” contactdoos zou met de fase verbonden blijven.</p>
+<p>Vaak heeft de kamer ook <strong>permanente</strong> contactdozen, altijd onder spanning, op dezelfde stroombaan. Dat stelt de oefening voor: een geschakelde contactdoos en een permanente contactdoos.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Bekabelingsschema: de bruine fase vertrekt vanuit het verdeelbord naar de schakelaar en, via een aftakking, rechtstreeks naar de permanente contactdoos. De zwarte of grijze schakeldraad gaat van de schakelaar naar de geschakelde contactdoos. De blauwe nulgeleider en de groen-gele aarding gaan van het verdeelbord naar beide contactdozen zonder via de schakelaar te gaan.">
+    <rect class="box" x="20" y="60" width="110" height="210" rx="10"/>
+    <text class="b" x="75" y="85" text-anchor="middle">Verdeelbord</text>
+    <text x="122" y="115" text-anchor="end">L</text>
+    <text x="122" y="215" text-anchor="end">N</text>
+    <text x="122" y="245" text-anchor="end">PE</text>
+    <rect class="box" x="240" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="295" y="42" text-anchor="middle">Schakelaar</text>
+    <circle cx="272" cy="64" r="3"/>
+    <circle cx="318" cy="64" r="3"/>
+    <line x1="272" y1="64" x2="318" y2="64"/>
+    <rect class="box" x="170" y="150" width="100" height="120" rx="10"/>
+    <rect class="box" x="490" y="150" width="110" height="120" rx="10"/>
+    <path class="ph" d="M130 110 H272 V82"/>
+    <path class="ph" d="M220 110 V180"/>
+    <path class="rt" d="M318 82 V110 H545 V180"/>
+    <path class="n" d="M130 210 H545"/>
+    <path class="pe" d="M130 240 H545"/>
+    <path class="pe2" d="M130 240 H545"/>
+    <circle class="f-ink" cx="220" cy="110" r="4"/>
+    <circle class="f-ink" cx="220" cy="180" r="4"/>
+    <circle class="f-ink" cx="220" cy="210" r="4"/>
+    <circle class="f-ink" cx="220" cy="240" r="4"/>
+    <circle class="f-ink" cx="545" cy="180" r="4"/>
+    <circle class="f-ink" cx="545" cy="210" r="4"/>
+    <circle class="f-ink" cx="545" cy="240" r="4"/>
+    <text class="m" x="140" y="102">fase</text>
+    <text class="m" x="360" y="102">schakeldraad (zwart of grijs)</text>
+    <text class="m" x="300" y="202">nulgeleider (blauw)</text>
+    <text class="m" x="300" y="232">aarding (groen-geel)</text>
+    <text class="b" x="220" y="290" text-anchor="middle">Permanente contactdoos</text>
+    <text class="m" x="220" y="307" text-anchor="middle">altijd gevoed</text>
+    <text class="b" x="545" y="290" text-anchor="middle">Geschakelde contactdoos</text>
+    <text class="m" x="545" y="307" text-anchor="middle">volgt de schakelaar</text>
+  </svg>
+  <figcaption>Alleen de fase van de geschakelde contactdoos gaat via de schakelaar; de permanente contactdoos krijgt de fase rechtstreeks. De nulgeleider en de aarding gaan naar beide contactdozen zonder onderbroken te worden.</figcaption>
+</figure>
+
+<h2 id="fils">De rol van elke draad</h2>
+<table>
+  <thead><tr><th>Draad</th><th>Van → naar</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>Verdeelbord → schakelaar (klem L), en naar de permanente contactdozen</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>Schakeldraad (geschakelde draad)</td><td>Schakelaar (klem 1) → geschakelde contactdoos (klem L)</td><td>Zwart of grijs; nooit blauw of groen-geel</td></tr>
+    <tr><td>Nulgeleider</td><td>Verdeelbord → elke contactdoos (klem N)</td><td>Blauw</td></tr>
+    <tr><td>Aarding</td><td>Verdeelbord → elke contactdoos (aardingsklem)</td><td>Groen-geel, uitsluitend</td></tr>
+  </tbody>
+</table>
+<p>De draad tussen de schakelaar en de contactdoos speelt dezelfde rol als de <a href="lexique.html#retour-lampe">lampdraad</a> van een verlichting.</p>
+
+<h2 id="section">Een contactdoos blijft een contactdoos</h2>
+<p>Dit punt vergeet men het vaakst. Ook al denkt u er alleen een lamp van 10 W op aan te sluiten, iemand kan er ooit een bijverwarming van 2 000 W op aansluiten. De geschakelde contactdoos moet dus de regels van een contactdozenstroombaan volgen:</p>
+<ul>
+  <li><strong>doorsnede van 2,5 mm²</strong> over het hele traject, ook de kabel die naar de schakelaar gaat en terug naar de contactdoos;</li>
+  <li><strong>vermogensschakelaar van hoogstens 20 A</strong> (AREI, 4.4.1.4, tabel 4.11), en differentieel van 30 mA in een nieuwe installatie;</li>
+  <li><strong>aarding</strong> aangesloten en contactdoos met afsluitklepjes, zoals elke contactdoos van 16 A;</li>
+  <li><strong>één contactdoospunt</strong> meer binnen de grens van 8 punten van de stroombaan.</li>
+</ul>
+<p>De geschakelde contactdoos aansluiten op de verlichtingsstroombaan, bekabeld in 1,5 mm² en beveiligd met 16 A, is een klassieke fout, en ze is verboden: een stroombaan met een contactdoos is minstens in 2,5 mm² uitgevoerd (AREI, 5.2.1.2). Zie <a href="section-des-cables.html">De doorsnede van de kabels</a>.</p>
+
+<h2 id="interrupteur">De schakelaar kiezen</h2>
+<p>Het contact van de schakelaar laat de volledige stroom van het aangesloten toestel door. De nominale stroom staat op de schakelaar (vaak 10 A of 16 A; de handleiding vermeldt de toegelaten belastingen, bijvoorbeeld voor ledlampen of motoren). Het AREI vraagt dat de schakeltoestellen conform hun norm zijn en voorzien voor het gebruik waarvoor ze bestemd zijn (AREI, 5.3.5.4 a). Een contactdoos kan een toestel van 16 A voeden: een schakelaar van 16 A is dus de veiligste keuze. Kies een model dat geschikt is voor wat op de contactdoos kan worden aangesloten, en niet alleen voor de voorziene lamp. Bij twijfel is de handleiding van de fabrikant doorslaggevend.</p>
+<p>Er bestaan ook <strong>contactdozen met ingebouwde schakelaar</strong>: de schakelaar zit op de contactdoos zelf, en onderbreekt vaak beide polen. Ze dienen eerder om een toestel ter plaatse uit te schakelen dan om een lamp vanaf de deur aan te steken.</p>
+
+<h2 id="etapes">Stap voor stap bekabelen</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze tijdens het werk opnieuw wordt ingeschakeld, en dan met een geschikte spanningsdetector op elke draad nagaan dat er geen spanning is.</li>
+  <li>De <strong>fase</strong> (bruin) naar klem L van de schakelaar brengen. Als op dezelfde plaats een permanente contactdoos gevoed wordt, loopt de fase ook daarheen door.</li>
+  <li>Klem 1 van de schakelaar verbinden met klem L van de geschakelde contactdoos: dat is de <strong>schakeldraad</strong> (zwart of grijs).</li>
+  <li>De <strong>nulgeleider</strong> (blauw) en de <strong>aarding</strong> (groen-geel) naar elke contactdoos brengen, door te lussen of vanuit een <a href="lexique.html#boite-de-derivation">aftakdoos</a>.</li>
+  <li>De stroom opnieuw inschakelen, de schakelaar uitproberen: de geschakelde contactdoos gaat aan en uit, de permanente contactdoos blijft onder spanning.</li>
+</ol>
+
+<h2 id="reperer">De geschakelde contactdoos aanduiden</h2>
+<p>Een geschakelde contactdoos lijkt op elke andere. Als men er een diepvriezer of een internetmodem op aansluit, vallen die uit zodra iemand de kamer binnenkomt. Enkele gewoonten voorkomen die verrassing:</p>
+<ul>
+  <li>een contactdoos in een andere kleur, een merkteken op het deksel of een klein etiket;</li>
+  <li>de geschakelde contactdoos aangeduid op het <a href="plan-de-position.html">situatieplan</a> en in het dossier van de installatie;</li>
+  <li>een logische plaats (bij de plek die voor de lamp voorzien is, bijvoorbeeld naast de zetel).</li>
+</ul>
+
+<h2 id="variantes">De varianten</h2>
+<ul>
+  <li><strong>Bediening vanaf twee plaatsen</strong>: twee schakelaars in <a href="va-et-vient.html">wisselschakeling</a> in plaats van de enkelpolige schakelaar.</li>
+  <li><strong>Meerdere contactdozen samen geschakeld</strong>: ze worden parallel aangesloten op dezelfde schakeldraad, zoals meerdere lampen op een enkelpolige schakeling.</li>
+  <li><strong>Draadloze bediening</strong>: een radiomodule of een slimme stekkerdoos, zonder nieuwe kabel. Zie <a href="relais-connectes.html">Slimme relais en modules</a>.</li>
+</ul>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Schakeldraad in 1,5 mm²</strong>: verboden op een contactdozenstroombaan, wat het kaliber van de vermogensschakelaar ook is.</li>
+  <li><strong>Schakelaar op de nulgeleider</strong>: de contactdoos lijkt uit maar blijft met de fase verbonden.</li>
+  <li><strong>Te zwakke schakelaar</strong> voor het toestel dat men erop aansluit: hij warmt op.</li>
+  <li><strong>Blauwe draad gebruikt als schakeldraad</strong>: de volgende persoon zal hem voor een nulgeleider houden.</li>
+</ul>

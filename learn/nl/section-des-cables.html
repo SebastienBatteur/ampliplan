@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "De doorsnede van kabels",
+  "pageTitle": "Kabeldoorsnede: 1,5 of 2,5 mm², welke beveiliging? — Ampliplan",
+  "description": "1,5 mm² voor verlichting, 2,5 mm² voor stopcontacten: hoe de doorsnede van een kabel samen met het kaliber van de vermogensschakelaar gekozen wordt, met tabel.",
+  "rubrique": "cables",
+  "order": 3,
+  "related": ["disjoncteur", "chute-de-tension", "types-de-cables", "puissance-energie"],
+  "retenir": [
+    "De doorsnede is de koperoppervlakte van een geleider, in mm²: hoe groter ze is, hoe meer stroom de kabel verdraagt.",
+    "Het is de <strong>vermogensschakelaar</strong> die de kabel beschermt: zijn kaliber mag nooit hoger zijn dan wat de doorsnede verdraagt.",
+    "Maxima van het AREI voor een vermogensschakelaar in een woning: 1,5 mm² → 16 A, 2,5 mm² → 20 A, 4 mm² → 25 A, 6 mm² → 40 A, 10 mm² → 63 A. De plaatsingswijze kan minder opleggen.",
+    "Stroombanen met contactdozen: minstens 2,5 mm², op zeldzame uitzonderingen na, ten hoogste 8 contactdozen (enkelvoudig of meervoudig) per stroombaan.",
+    "Een lange stroombaan kan een grotere doorsnede vragen wegens de spanningsval."
+  ],
+  "faq": [
+    { "q": "Mag ik een vermogensschakelaar van 20 A op 1,5 mm² zetten?", "a": "Nee. De kabel zou warmer kunnen worden dan hij verdraagt zonder dat de vermogensschakelaar uitschakelt. In een huishoudelijke installatie beperkt het AREI de vermogensschakelaar tot 16 A op 1,5 mm² (AREI, 4.4.1.4). Als de vermogensschakelaar te vaak uitschakelt, moet u de toestellen over meerdere stroombanen verdelen, niet het kaliber verhogen." },
+    { "q": "Waarom vragen stopcontacten 2,5 mm²?", "a": "Het is een verplichting van het AREI: een geïsoleerde geleider van minder dan 2,5 mm² is alleen toegelaten in een stroombaan zonder contactdoos, op zeldzame uitzonderingen na zoals een klein stopcontact van 2,5 A ingebouwd in een verlichtingstoestel (AREI, 5.2.1.2, tabel 5.1). De reden is praktisch: men weet niet wat er aangesloten zal worden (waterkoker, stofzuiger, bijverwarming), en 2,5 mm² laat een vermogensschakelaar van 20 A toe. Ampliplan meldt een stroombaan met contactdozen met een kleinere doorsnede." },
+    { "q": "Is een grotere doorsnede dan nodig een probleem?", "a": "Niet voor de veiligheid: een dikkere kabel warmt minder op en de spanningsval is kleiner. Hij kost meer en is moeilijker door de buizen te trekken, en de klemmen van de toestellen moeten die doorsnede aanvaarden." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "AREI, Boek 1: onderafdeling 4.4.1.4 en tabel 4.11 (maximaal kaliber in functie van de doorsnede, huishoudelijke installaties, p. 116-117); onderafdeling 5.2.1.2 en tabel 5.1 (minimale doorsneden en aparte stroombanen, p. 128-130); onderafdeling 5.3.5.2 b (acht contactdozen per stroombaan, p. 167)." },
+    { "label": "Ampliplan, controleregels (bestand src/rules/be/rgie.ts van de broncode): overeenkomst doorsnede ↔ maximaal kaliber." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De <strong>doorsnede</strong> van een kabel, dat is de koperoppervlakte van elke geleider, uitgedrukt in vierkante millimeter (mm²). Ze bepaalt de stroom die de kabel kan voeren zonder gevaarlijk op te warmen. De doorsnede kiezen, is dus in de eerste plaats de juiste <a href="disjoncteur.html">vermogensschakelaar</a> kiezen om ze te beschermen.</p>
+
+<h2 id="pourquoi">Waarom een kabel opwarmt</h2>
+<p>Koper heeft een kleine <a href="resistance-loi-ohm.html">weerstand</a>. Wanneer er een <a href="lexique.html#courant">stroom</a> door loopt, wordt een deel van de energie omgezet in warmte. Hoe groter de stroom en hoe dunner de geleider, hoe meer hij opwarmt. Boven een bepaalde temperatuur veroudert de isolatie snel, wordt ze week, en kan ze uiteindelijk een kortsluiting of een brand veroorzaken.</p>
+<p>Een dikkere geleider biedt meer koper aan de stroom: hij warmt minder op bij dezelfde stroom. Daarom gebruikt een stroombaan die een kookplaat voedt een grotere doorsnede dan een verlichtingsstroombaan.</p>
+
+<h2 id="calibre">De vermogensschakelaar beschermt de kabel</h2>
+<p>De vermogensschakelaar beschermt niet in de eerste plaats het aangesloten toestel: hij beschermt <strong>de kabel</strong>. Hij moet uitschakelen voordat de kabel te warm wordt. Zijn <a href="lexique.html#calibre">kaliber</a> (16 A, 20 A…) mag dus nooit hoger zijn dan wat de doorsnede verdraagt.</p>
+<p>Voor huishoudelijke installaties legt het AREI zelf het maximale kaliber van de beveiliging vast in functie van de doorsnede van de koperen geleiders (AREI, 4.4.1.4, tabel 4.11). Dit zijn de belangrijkste lijnen:</p>
+<table>
+  <thead><tr><th>Doorsnede (mm²)</th><th>Maximaal kaliber van de vermogensschakelaar</th><th>Maximaal kaliber van de smeltzekering</th><th>Typisch huishoudelijk gebruik</th></tr></thead>
+  <tbody>
+    <tr><td>1,5</td><td>16 A</td><td>10 A</td><td>Verlichting, bediening</td></tr>
+    <tr><td>2,5</td><td>20 A</td><td>16 A</td><td>Stopcontacten, wasmachine, vaatwasser</td></tr>
+    <tr><td>4</td><td>25 A</td><td>20 A</td><td>Krachtige toestellen, lange stroombanen</td></tr>
+    <tr><td>6</td><td>40 A</td><td>32 A</td><td>Fornuis, kookplaat, naargelang het vermogen</td></tr>
+    <tr><td>10</td><td>63 A</td><td>50 A</td><td>Voeding van een onderverdeelbord</td></tr>
+    <tr><td>16</td><td>80 A</td><td>63 A</td><td>Voeding van een verdeelbord, verbinding vanaf de meter</td></tr>
+  </tbody>
+</table>
+<p>Deze waarden zijn <strong>maxima</strong>, geen waarden om te bereiken. Het AREI vraagt ook dat de toelaatbare stroom van de kabel volstaat voor de stroombaan, en die toelaatbare stroom hangt af van de isolatie, de opbouw van de kabel, de plaatsingswijze en de omgevingstemperatuur (AREI, 4.4.1.4). Een kabel die in thermische isolatie ligt, gegroepeerd is met veel andere of in een warme ruimte ligt, voert zijn warmte minder goed af: hij kan een lager kaliber of een grotere doorsnede vragen. De tabellen van toelaatbare stroom en de handleiding van de fabrikant zijn dan doorslaggevend.</p>
+<p>Ampliplan past deze maxima van tabel 4.11 toe, kolom van de vermogensschakelaars of kolom van de smeltzekeringen naargelang de getekende beveiliging. Boven 35 mm² geeft de tabel geen waarde meer: dan moet u de toelaatbare stroom van de kabel nagaan volgens zijn plaatsingswijze.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 240" role="img" aria-label="Zes koperdoorsneden getekend met een evenredige oppervlakte: 1,5 mm² voor 16 A, 2,5 mm² voor 20 A, 4 mm² voor 25 A, 6 mm² voor 40 A, 10 mm² voor 63 A en 16 mm² voor 80 A (maximaal kaliber van de vermogensschakelaar volgens het AREI, huishoudelijke installaties), met hun typisch gebruik.">
+    <text class="m" x="15" y="30">Koperoppervlakte van een geleider (op schaal)</text>
+    <circle class="f-warn" cx="140" cy="95" r="9.8"/>
+    <circle class="f-warn" cx="230" cy="95" r="12.6"/>
+    <circle class="f-warn" cx="320" cy="95" r="16"/>
+    <circle class="f-warn" cx="410" cy="95" r="19.6"/>
+    <circle class="f-warn" cx="500" cy="95" r="25.3"/>
+    <circle class="f-warn" cx="590" cy="95" r="32"/>
+    <text class="m" x="15" y="165">Doorsnede</text>
+    <text class="m" x="15" y="190">Max. kaliber</text>
+    <text class="m" x="15" y="215">Gebruik</text>
+    <text class="b" x="140" y="165" text-anchor="middle">1,5 mm²</text>
+    <text class="b" x="230" y="165" text-anchor="middle">2,5 mm²</text>
+    <text class="b" x="320" y="165" text-anchor="middle">4 mm²</text>
+    <text class="b" x="410" y="165" text-anchor="middle">6 mm²</text>
+    <text class="b" x="500" y="165" text-anchor="middle">10 mm²</text>
+    <text class="b" x="590" y="165" text-anchor="middle">16 mm²</text>
+    <text class="b t-acc" x="140" y="190" text-anchor="middle">16 A</text>
+    <text class="b t-acc" x="230" y="190" text-anchor="middle">20 A</text>
+    <text class="b t-acc" x="320" y="190" text-anchor="middle">25 A</text>
+    <text class="b t-acc" x="410" y="190" text-anchor="middle">40 A</text>
+    <text class="b t-acc" x="500" y="190" text-anchor="middle">63 A</text>
+    <text class="b t-acc" x="590" y="190" text-anchor="middle">80 A</text>
+    <text class="m" x="140" y="215" text-anchor="middle">Verlichting</text>
+    <text class="m" x="230" y="215" text-anchor="middle">Stopcont.</text>
+    <text class="m" x="320" y="215" text-anchor="middle">Grote toest.</text>
+    <text class="m" x="410" y="215" text-anchor="middle">Koken</text>
+    <text class="m" x="500" y="215" text-anchor="middle">Onderverd.</text>
+    <text class="m" x="590" y="215" text-anchor="middle">Verdeelbord</text>
+  </svg>
+  <figcaption>Hoe meer koper, hoe meer stroom de kabel verdraagt. Het kaliber van de vermogensschakelaar komt nooit boven de waarde onder de doorsnede van de kabel die hij beschermt (maximum van het AREI voor een woning); de plaatsingswijze kan minder opleggen.</figcaption>
+</figure>
+
+<h2 id="minimum">De minima die u moet kennen</h2>
+<ul>
+  <li>In principe verbiedt het AREI geïsoleerde geleiders van minder dan <strong>2,5 mm²</strong> in een vaste installatie. Het laat <strong>1,5 mm²</strong> toe voor een stroombaan zonder enige contactdoos, zoals een stroombaan met alleen verlichting, en kleinere doorsneden in twee gevallen: <strong>0,75 mm²</strong> voor een stroombaan ingebouwd in een verdeelbord die één enkelvoudige wandcontactdoos voedt, met een aangepaste beveiliging, en <strong>0,5 mm²</strong> voor stuur-, controle-, signalisatie- en meetstroombanen (AREI, 5.2.1.2, tabel 5.1).</li>
+  <li>Buiten die twee gevallen en delen van de installatie van vóór 1981 (onder voorwaarden), is een stroombaan met een contactdoos minstens in <strong>2,5 mm²</strong> (AREI, 5.2.1.2), in 2,5 mm² beveiligd door ten hoogste 20 A (AREI, 4.4.1.4, tabel 4.11). In een woning telt hij <strong>ten hoogste 8 contactdozen</strong>, enkelvoudig of meervoudig: een dubbel stopcontact telt als één (AREI, 5.3.5.2 b). Een stroombaan die stopcontacten en verlichting combineert, volgt de regels van de contactdozen.</li>
+  <li>Sommige toestellen vereisen een <strong>aparte stroombaan</strong>: in een woning noemt het AREI de wasmachine, de vaatwasser, de droogkast, het fornuis, de kookplaat, de oven, de vaste elektrische verwarming, en elk vast toestel van 2 600 W of meer, wat vaak een boiler of een warmtepomp betreft (AREI, 5.2.1.2); een laadinrichting die sinds 1 november 2022 geplaatst of vervangen is, heeft dan weer een aparte stroombaan per aansluitpunt, ongeacht het vermogen (AREI, 7.22.3). De doorsnede hangt dan af van hun vermogen en hun handleiding.</li>
+</ul>
+
+<h2 id="exemple">Voorbeeld met cijfers</h2>
+<p>Een waterkoker van 2 000 W op 230 V trekt een stroom van ongeveer 2 000 ÷ 230 ≈ 8,7 A (zie <a href="puissance-energie.html">Vermogen en energie</a>). Een bijverwarming van 2 000 W op dezelfde lijn verdubbelt die stroom: ongeveer 17,4 A. Op een stroombaan met contactdozen in 2,5 mm² beveiligd met 20 A is dat nog aanvaardbaar. Voeg een strijkijzer van 2 000 W toe en het totaal komt boven 26 A: de vermogensschakelaar schakelt uit, des te sneller naarmate de overbelasting groter is (een lichte overbelasting kan meerdere minuten duren voor de uitschakeling, wat de kabel moet kunnen verdragen). Dat is precies wat men van hem vraagt.</p>
+<p>De goede reactie is nooit een vermogensschakelaar van 25 A op die kabel te zetten, maar de krachtige toestellen over andere stroombanen te verdelen.</p>
+
+<h2 id="longueur">Ook de lengte telt</h2>
+<p>Een lange kabel heeft meer weerstand: de beschikbare spanning aan het einde daalt. Dat is de <a href="chute-de-tension.html">spanningsval</a>. Op een zeer lange stroombaan (een garage achteraan in de tuin, een grote verdieping) moet u soms overstappen op de grotere doorsnede, ook als het kaliber dat niet vereist. Een grote lengte kan ook verhinderen dat de vermogensschakelaar snel genoeg uitschakelt bij een kortsluiting ver weg.</p>
+
+<h2 id="voltaplan">Wat Ampliplan controleert</h2>
+<p>In <a href="../app/">Ampliplan</a> heeft elke leiding haar doorsnede, en elke vermogensschakelaar zijn kaliber. De controle meldt:</p>
+<ul>
+  <li>een kabel beveiligd met een te hoog kaliber voor zijn doorsnede volgens tabel 4.11 (bijvoorbeeld 1,5 mm² onder 20 A, of onder een smeltzekering van 16 A);</li>
+  <li>een doorsnede kleiner dan 1,5 mm² op een verbruikersstroombaan;</li>
+  <li>een stroombaan met contactdozen onder 2,5 mm², of met meer dan 8 punten;</li>
+  <li>een toestel dat een eigen stroombaan zou moeten hebben maar de zijne deelt;</li>
+  <li>een waarschuwing voor een spanningsval boven de referentiewaarden, of voor een stroombaan die misschien te lang is om de vermogensschakelaar een kortsluiting snel te laten uitschakelen (te laten bevestigen), wanneer de lengte van de kabels gekend is of geschat volgens het plan.</li>
+</ul>
+<p>Deze controles helpen een fout op te sporen; ze vervangen niet de keuring van de installatie door een <a href="controle-organisme-agree.html">erkend organisme</a>. En voordat u een kabel of een vermogensschakelaar vervangt, schakelt u de stroom uit en gaat u de afwezigheid van spanning na.</p>

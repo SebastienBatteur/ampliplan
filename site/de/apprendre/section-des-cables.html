@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Kabelquerschnitt: 1,5 oder 2,5 mm², welcher LS-Schalter? — Ampliplan</title>
+<meta name="description" content="1,5 mm² für die Beleuchtung, 2,5 mm² für Steckdosen: wie man den Kabelquerschnitt mit dem Nennstrom des Leitungsschutzschalters wählt, mit Tabelle.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/section-des-cables.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/section-des-cables.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/section-des-cables.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/section-des-cables.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/section-des-cables.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/section-des-cables.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Der Querschnitt der Kabel","description":"1,5 mm² für die Beleuchtung, 2,5 mm² für Steckdosen: wie man den Kabelquerschnitt mit dem Nennstrom des Leitungsschutzschalters wählt, mit Tabelle.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/section-des-cables.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Der Querschnitt der Kabel","item":"https://ampliplan.org/de/apprendre/section-des-cables.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Kabelquerschnitt: 1,5 oder 2,5 mm², welcher LS-Schalter? — Ampliplan">
+<meta property="og:description" content="1,5 mm² für die Beleuchtung, 2,5 mm² für Steckdosen: wie man den Kabelquerschnitt mit dem Nennstrom des Leitungsschutzschalters wählt, mit Tabelle.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/section-des-cables.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/section-des-cables.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/section-des-cables.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/section-des-cables.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#cables">Kabel und Leiter</a></nav>
+  <article>
+  <h1>Der Querschnitt der Kabel</h1>
+  <p class="lead">Der <strong>Querschnitt</strong> eines Kabels ist die Kupferfläche jedes Leiters, angegeben in Quadratmillimetern (mm²). Er bestimmt den Strom, den das Kabel führen kann, ohne sich gefährlich zu erwärmen. Den Querschnitt wählen heißt also zuerst, den richtigen <a href="disjoncteur.html">Leitungsschutzschalter</a> zu seinem Schutz wählen.</p>
+
+<h2 id="pourquoi">Warum ein Kabel warm wird</h2>
+<p>Kupfer hat einen kleinen <a href="resistance-loi-ohm.html">Widerstand</a>. Wenn ein <a href="lexique.html#courant">Strom</a> hindurchfließt, wird ein Teil der Energie in Wärme umgewandelt. Je stärker der Strom und je dünner der Leiter, desto mehr erwärmt er sich. Oberhalb einer bestimmten Temperatur altert die Isolierung schnell, wird weich und kann schließlich einen Kurzschluss oder einen Brand verursachen.</p>
+<p>Ein dickerer Leiter bietet dem Strom mehr Kupfer: Er erwärmt sich beim gleichen Strom weniger. Deshalb hat ein Stromkreis, der ein Kochfeld versorgt, einen größeren Querschnitt als ein Beleuchtungsstromkreis.</p>
+
+<h2 id="calibre">Der Leitungsschutzschalter schützt das Kabel</h2>
+<p>Der Leitungsschutzschalter schützt nicht in erster Linie das angeschlossene Gerät: Er schützt <strong>das Kabel</strong>. Er muss abschalten, bevor sich das Kabel zu stark erwärmt. Sein <a href="lexique.html#calibre">Nennstrom</a> (16 A, 20 A …) darf also nie überschreiten, was der Querschnitt verträgt.</p>
+<p>Für Haushaltsanlagen legt die A.O.E.A. selbst den höchsten Nennstrom der Schutzeinrichtung je nach Querschnitt der Kupferleiter fest (A.O.E.A., 4.4.1.4, Tabelle 4.11). Hier die wichtigsten Zeilen:</p>
+<table>
+  <thead><tr><th>Querschnitt (mm²)</th><th>Höchster Nennstrom des Leitungsschutzschalters</th><th>Höchster Nennstrom der Sicherung</th><th>Typische Verwendung im Haushalt</th></tr></thead>
+  <tbody>
+    <tr><td>1,5</td><td>16 A</td><td>10 A</td><td>Beleuchtung, Steuerungen</td></tr>
+    <tr><td>2,5</td><td>20 A</td><td>16 A</td><td>Steckdosen, Waschmaschine, Geschirrspüler</td></tr>
+    <tr><td>4</td><td>25 A</td><td>20 A</td><td>Leistungsstarke Geräte, lange Stromkreise</td></tr>
+    <tr><td>6</td><td>40 A</td><td>32 A</td><td>Elektroherd, Kochfeld, je nach Leistung</td></tr>
+    <tr><td>10</td><td>63 A</td><td>50 A</td><td>Versorgung eines Unterverteilers</td></tr>
+    <tr><td>16</td><td>80 A</td><td>63 A</td><td>Versorgung eines Verteilers, Verbindung vom Zähler</td></tr>
+  </tbody>
+</table>
+<p>Diese Werte sind <strong>Höchstwerte</strong>, keine anzustrebenden Werte. Die A.O.E.A. verlangt auch, dass die Strombelastbarkeit des Kabels für den Stromkreis ausreicht, und diese Strombelastbarkeit hängt von der Isolierung, vom Aufbau des Kabels, von der Verlegeart und von der Umgebungstemperatur ab (A.O.E.A., 4.4.1.4). Ein Kabel, das in Wärmedämmung, gebündelt mit vielen anderen oder in einem warmen Raum verlegt ist, gibt seine Wärme schlechter ab: Es kann einen kleineren Nennstrom oder einen größeren Querschnitt erfordern. Dann sind die Tabellen der Strombelastbarkeit und die Anleitung des Herstellers maßgebend.</p>
+<p>Ampliplan wendet diese Höchstwerte der Tabelle 4.11 an, die Spalte der Leitungsschutzschalter oder die Spalte der Sicherungen, je nach eingezeichnetem Schutz. Über 35 mm² gibt die Tabelle keinen Wert mehr an: Man muss die Strombelastbarkeit des Kabels nach seiner Verlegeart prüfen.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 240" role="img" aria-label="Sechs Kupferquerschnitte, mit proportionaler Fläche gezeichnet: 1,5 mm² für 16 A, 2,5 mm² für 20 A, 4 mm² für 25 A, 6 mm² für 40 A, 10 mm² für 63 A und 16 mm² für 80 A (höchster Nennstrom des Leitungsschutzschalters nach der A.O.E.A., Haushaltsanlagen), mit ihrer typischen Verwendung.">
+    <text class="m" x="15" y="30">Kupferfläche eines Leiters (maßstabsgetreu)</text>
+    <circle class="f-warn" cx="140" cy="95" r="9.8"/>
+    <circle class="f-warn" cx="230" cy="95" r="12.6"/>
+    <circle class="f-warn" cx="320" cy="95" r="16"/>
+    <circle class="f-warn" cx="410" cy="95" r="19.6"/>
+    <circle class="f-warn" cx="500" cy="95" r="25.3"/>
+    <circle class="f-warn" cx="590" cy="95" r="32"/>
+    <text class="m" x="15" y="165">Querschnitt</text>
+    <text class="m" x="15" y="190">LS max.</text>
+    <text class="m" x="15" y="215">Verwendung</text>
+    <text class="b" x="140" y="165" text-anchor="middle">1,5 mm²</text>
+    <text class="b" x="230" y="165" text-anchor="middle">2,5 mm²</text>
+    <text class="b" x="320" y="165" text-anchor="middle">4 mm²</text>
+    <text class="b" x="410" y="165" text-anchor="middle">6 mm²</text>
+    <text class="b" x="500" y="165" text-anchor="middle">10 mm²</text>
+    <text class="b" x="590" y="165" text-anchor="middle">16 mm²</text>
+    <text class="b t-acc" x="140" y="190" text-anchor="middle">16 A</text>
+    <text class="b t-acc" x="230" y="190" text-anchor="middle">20 A</text>
+    <text class="b t-acc" x="320" y="190" text-anchor="middle">25 A</text>
+    <text class="b t-acc" x="410" y="190" text-anchor="middle">40 A</text>
+    <text class="b t-acc" x="500" y="190" text-anchor="middle">63 A</text>
+    <text class="b t-acc" x="590" y="190" text-anchor="middle">80 A</text>
+    <text class="m" x="140" y="215" text-anchor="middle">Beleuchtung</text>
+    <text class="m" x="230" y="215" text-anchor="middle">Steckdosen</text>
+    <text class="m" x="320" y="215" text-anchor="middle">Großgeräte</text>
+    <text class="m" x="410" y="215" text-anchor="middle">Kochen</text>
+    <text class="m" x="500" y="215" text-anchor="middle">Unterverteiler</text>
+    <text class="m" x="590" y="215" text-anchor="middle">Verteiler</text>
+  </svg>
+  <figcaption>Je mehr Kupfer, desto mehr Strom verträgt das Kabel. Der Nennstrom des Leitungsschutzschalters überschreitet nie den Wert unter dem Querschnitt des Kabels, das er schützt (Höchstwert der A.O.E.A. für eine Wohnung); die Verlegeart kann weniger vorschreiben.</figcaption>
+</figure>
+
+<h2 id="minimum">Die Mindestwerte, die man kennen sollte</h2>
+<ul>
+  <li>Grundsätzlich verbietet die A.O.E.A. isolierte Leiter unter <strong>2,5 mm²</strong> in einer festen Anlage. Sie lässt <strong>1,5 mm²</strong> für einen Stromkreis ohne jede Steckdose zu, wie einen reinen Beleuchtungsstromkreis, und kleinere Querschnitte in zwei Fällen: <strong>0,75 mm²</strong> für einen in einen Verteiler eingebauten Stromkreis, der eine einzige einfache Steckdose versorgt, mit passendem Schutz, und <strong>0,5 mm²</strong> für Steuer-, Überwachungs-, Melde- und Messkreise (A.O.E.A., 5.2.1.2, Tabelle 5.1).</li>
+  <li>Außer in diesen beiden Fällen und bei Anlagenteilen von vor 1981 (unter Bedingungen) wird ein Stromkreis mit einer Steckdose in mindestens <strong>2,5 mm²</strong> ausgeführt (A.O.E.A., 5.2.1.2), bei 2,5 mm² mit höchstens 20 A geschützt (A.O.E.A., 4.4.1.4, Tabelle 4.11). In einer Wohnung hat er <strong>höchstens 8 Steckdosen</strong>, einfache oder mehrfache: Eine Doppelsteckdose zählt als eine (A.O.E.A., 5.3.5.2 b). Ein Stromkreis, der Steckdosen und Beleuchtung mischt, folgt den Regeln für Steckdosen.</li>
+  <li>Manche Geräte verlangen einen <strong>eigenen Stromkreis</strong>: In einer Wohnung nennt die A.O.E.A. Waschmaschine, Geschirrspüler, Wäschetrockner, Elektroherd, Kochfeld, Backofen, ortsfeste Elektroheizung und jedes ortsfeste Gerät mit 2600 W oder mehr, was oft einen Warmwasserbereiter oder eine Wärmepumpe betrifft (A.O.E.A., 5.2.1.2); eine seit dem 1.11.2022 installierte oder ersetzte Ladestation hat ihrerseits einen eigenen Stromkreis je Anschlusspunkt, unabhängig von ihrer Leistung (A.O.E.A., 7.22.3). Der Querschnitt hängt dann von ihrer Leistung und ihrer Anleitung ab.</li>
+</ul>
+
+<h2 id="exemple">Ein Rechenbeispiel</h2>
+<p>Ein Wasserkocher von 2000 W an 230 V zieht einen Strom von etwa 2000 ÷ 230 ≈ 8,7 A (siehe <a href="puissance-energie.html">Leistung und Energie</a>). Ein Zusatzheizer von 2000 W an derselben Leitung verdoppelt diesen Strom: etwa 17,4 A. An einem Steckdosenstromkreis mit 2,5 mm², geschützt mit 20 A, ist das noch akzeptabel. Kommt ein Bügeleisen von 2000 W hinzu, übersteigt die Summe 26 A: Der Leitungsschutzschalter schaltet ab, umso schneller, je stärker die Überlast ist (eine leichte Überlast kann mehrere Minuten bis zur Auslösung dauern, was das Kabel aushalten soll). Genau das verlangt man von ihm.</p>
+<p>Die richtige Reaktion ist nie, einen Leitungsschutzschalter von 25 A an dieses Kabel zu setzen, sondern die leistungsstarken Geräte auf andere Stromkreise zu verteilen.</p>
+
+<h2 id="longueur">Auch die Länge zählt</h2>
+<p>Ein langes Kabel hat mehr Widerstand: Die am Ende verfügbare Spannung sinkt. Das ist der <a href="chute-de-tension.html">Spannungsfall</a>. Bei einem sehr langen Stromkreis (eine Garage am Ende des Gartens, eine große Etage) muss man manchmal zum nächstgrößeren Querschnitt übergehen, auch wenn der Nennstrom es nicht verlangt. Eine große Länge kann auch verhindern, dass der Leitungsschutzschalter bei einem entfernten Kurzschluss schnell genug auslöst.</p>
+
+<h2 id="voltaplan">Was Ampliplan prüft</h2>
+<p>In <a href="../../app/">Ampliplan</a> trägt jede Leitung ihren Querschnitt und jeder Leitungsschutzschalter seinen Nennstrom. Die Kontrolle meldet:</p>
+<ul>
+  <li>ein Kabel, das nach Tabelle 4.11 mit einem für seinen Querschnitt zu hohen Nennstrom geschützt ist (zum Beispiel 1,5 mm² an 20 A oder an einer Sicherung von 16 A);</li>
+  <li>einen Querschnitt unter 1,5 mm² in einem Verbraucherstromkreis;</li>
+  <li>einen Steckdosenstromkreis unter 2,5 mm² oder mit mehr als 8 Punkten;</li>
+  <li>ein Gerät, das einen eigenen Stromkreis haben sollte, seinen Stromkreis aber teilt;</li>
+  <li>eine Warnung bei einem Spannungsfall, der die Referenzwerte überschreitet, oder bei einem Stromkreis, der vielleicht zu lang ist, damit der Leitungsschutzschalter einen Kurzschluss schnell abschaltet (bestätigen lassen), wenn die Länge der Kabel bekannt oder nach dem Plan geschätzt ist.</li>
+</ul>
+<p>Diese Prüfungen helfen, einen Fehler zu finden; sie ersetzen nicht die Kontrolle der Anlage durch eine <a href="controle-organisme-agree.html">zugelassene Stelle</a>. Und bevor Sie ein Kabel oder einen Leitungsschutzschalter ersetzen, schalten Sie den Strom ab und stellen Sie die Spannungsfreiheit fest.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Der Querschnitt ist die Kupferfläche eines Leiters, in mm²: Je größer er ist, desto mehr Strom verträgt das Kabel.</li><li>Der <strong>Leitungsschutzschalter</strong> schützt das Kabel: Sein Nennstrom darf nie überschreiten, was der Querschnitt verträgt.</li><li>Höchstwerte der A.O.E.A. für einen Leitungsschutzschalter in einer Wohnung: 1,5 mm² → 16 A, 2,5 mm² → 20 A, 4 mm² → 25 A, 6 mm² → 40 A, 10 mm² → 63 A. Die Verlegeart kann weniger vorschreiben.</li><li>Stromkreise mit Steckdosen: mindestens 2,5 mm², von seltenen Ausnahmen abgesehen, höchstens 8 Steckdosen (einfache oder mehrfache) je Stromkreis.</li><li>Ein langer Stromkreis kann wegen des Spannungsfalls einen größeren Querschnitt erfordern.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Darf man einen Leitungsschutzschalter von 20 A an 1,5 mm² setzen?</summary><div>Nein. Das Kabel könnte sich über das hinaus erwärmen, was es verträgt, ohne dass der Leitungsschutzschalter auslöst. In einer Haushaltsanlage begrenzt die A.O.E.A. den Leitungsschutzschalter an 1,5 mm² auf 16 A (A.O.E.A., 4.4.1.4). Wenn der Leitungsschutzschalter zu oft auslöst, muss man die Geräte auf mehrere Stromkreise verteilen, nicht den Nennstrom erhöhen.</div></details>
+    <details><summary>Warum brauchen Steckdosen 2,5 mm²?</summary><div>Das ist eine Pflicht der A.O.E.A.: Ein isolierter Leiter unter 2,5 mm² ist nur in einem Stromkreis ohne Steckdose zulässig, von seltenen Ausnahmen abgesehen wie einer kleinen, in eine Leuchte eingebauten Steckdose von 2,5 A (A.O.E.A., 5.2.1.2, Tabelle 5.1). Der Grund ist praktisch: Man weiß nicht, was angeschlossen wird (Wasserkocher, Staubsauger, Zusatzheizer), und 2,5 mm² erlaubt einen Leitungsschutzschalter von 20 A. Ampliplan meldet einen Steckdosenstromkreis mit kleinerem Querschnitt.</div></details>
+    <details><summary>Ist ein größerer Querschnitt als nötig ein Problem?</summary><div>Für die Sicherheit nicht: Ein dickeres Kabel erwärmt sich weniger, und der Spannungsfall ist kleiner. Es kostet mehr und lässt sich schwerer in Rohre einziehen, und die Klemmen der Geräte müssen diesen Querschnitt aufnehmen können.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li><li>A.O.E.A., Buch 1: Unterabschnitt 4.4.1.4 und Tabelle 4.11 (höchster Nennstrom je nach Querschnitt, Haushaltsanlagen, S. 124); Unterabschnitt 5.2.1.2 und Tabelle 5.1 (Mindestquerschnitte und eigene Stromkreise, S. 138-139); Unterabschnitt 5.3.5.2 b (acht Steckdosen je Stromkreis, S. 177).</li><li>Ampliplan, Prüfregeln (Datei src/rules/be/rgie.ts des Quellcodes): Zuordnung Querschnitt ↔ höchster Nennstrom.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="types-de-cables.html">← Die Kabeltypen (XVB, VOB …)</a><a class="next" href="chute-de-tension.html">Der Spannungsfall →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="disjoncteur.html">Der Leitungsschutzschalter (und die Sicherung)</a><span>Wozu ein Leitungsschutzschalter dient, wie man Nennstrom und Ausschaltvermögen in kA liest und was ihn von den Sicherungen alter Anlagen unterscheidet.</span></li><li><a href="chute-de-tension.html">Der Spannungsfall</a><span>Warum die Spannung am Ende eines langen Kabels sinkt, die einfache Formel zur Berechnung mit Zahlenbeispiel und was Ampliplan für jeden Stromkreis prüft.</span></li><li><a href="types-de-cables.html">Die Kabeltypen (XVB, VOB …)</a><span>XVB, VOB, H07V-K, H05VV-F: was diese Kabelnamen bedeuten, wo man sie verwendet und wie man eine Bezeichnung wie 3G2,5 auf einem belgischen Schema liest.</span></li><li><a href="puissance-energie.html">Leistung und Energie (W, kWh)</a><span>Watt und Kilowattstunden ohne Verwechslung: P = U × I, Verbrauch eines Wasserkochers, einer LED-Lampe, eines Standby-Geräts, und den Zähler ablesen.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Kabel und Leiter</h2><ul class="learn-list"><li><a href="couleurs-des-fils.html">Die Farben der Adern</a><span>Braun, Blau, Grün-Gelb, Schwarz, Grau: wofür jede Aderfarbe in Belgien steht und warum man sich nie allein auf die Farbe verlassen darf.</span></li><li><a href="types-de-cables.html">Die Kabeltypen (XVB, VOB …)</a><span>XVB, VOB, H07V-K, H05VV-F: was diese Kabelnamen bedeuten, wo man sie verwendet und wie man eine Bezeichnung wie 3G2,5 auf einem belgischen Schema liest.</span></li><li><a href="chute-de-tension.html">Der Spannungsfall</a><span>Warum die Spannung am Ende eines langen Kabels sinkt, die einfache Formel zur Berechnung mit Zahlenbeispiel und was Ampliplan für jeden Stromkreis prüft.</span></li><li><a href="tubes-et-boites.html">Rohre, Leerrohre und Dosen</a><span>Flexibles oder starres Rohr, Unterputzdose, Abzweigdose: wozu jedes Element einer Unterputzinstallation dient und welche Regeln gelten.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

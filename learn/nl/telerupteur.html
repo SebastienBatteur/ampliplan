@@ -1,0 +1,150 @@
+<!--
+{
+  "title": "Drukknoppen en teleruptor",
+  "pageTitle": "Een teleruptor en zijn drukknoppen bekabelen — Ampliplan",
+  "description": "De teleruptor: spoel, contact, drukknoppen in parallel, stap voor stap bekabelen, en waarom hij vanaf drie punten de wisselschakeling vervangt.",
+  "rubrique": "cablages",
+  "order": 5,
+  "exercise": "telerupteur",
+  "related": ["va-et-vient-trois-points", "minuterie", "relais-connectes", "organiser-tableau"],
+  "retenir": [
+    "Een teleruptor is een <strong>relais met geheugen</strong>: elke impuls op zijn spoel laat zijn contact omschakelen, van aan naar uit of omgekeerd.",
+    "De drukknoppen worden <strong>parallel</strong> aangesloten: elke drukknop heeft maar twee geleiders nodig, de fase en de terugleiding naar de spoel.",
+    "Twee aparte kringen: de <strong>bediening</strong> (drukknoppen → spoel A1-A2) en het <strong>vermogen</strong> (contact → lamp).",
+    "Vanaf meer dan drie bedieningspunten is hij eenvoudiger en vaak goedkoper dan een wisselschakeling met kruisschakelaars.",
+    "De teleruptor onthoudt zijn toestand: de lamp blijft branden tot de volgende druk, in tegenstelling tot een minuterie."
+  ],
+  "faq": [
+    { "q": "Mijn teleruptor klikt maar de lamp gaat niet aan: wat moet ik nakijken?", "a": "Als de teleruptor klikt, werkt de bediening: de spoel krijgt wel degelijk de impulsen. Het probleem zit aan de kant van het contact of van de lamp: geen fase op de ingang van het contact, lampdraad losgekoppeld, lamp of driver defect. Schakel de stroombaan uit vóór elke controle." },
+    { "q": "Kan ik verlichte drukknoppen gebruiken met een teleruptor?", "a": "Ja, maar voorzichtig: het kleine stroompje door de verklikkers loopt door de spoel. Boven een bepaald aantal verklikkers, opgegeven door de fabrikant van de teleruptor, kan de spoel trillen of blijven kleven. De handleiding geeft dat maximale aantal." },
+    { "q": "De lamp gaat af en toe vanzelf aan of uit: waarom?", "a": "Een defecte of vochtige drukknop, of lange bedieningskabels die storingen opvangen, kunnen ongewenste impulsen veroorzaken. Koppel de drukknoppen een voor een los om de schuldige te vinden, met de stroom uitgeschakeld bij elke ingreep." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie (symbolen van het eendraadsschema)." },
+    { "label": "Documentatie van fabrikanten van teleruptoren (klemmen A1, A2, spoelspanningen, aantal verlichte drukknoppen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De <a href="lexique.html#telerupteur">teleruptor</a> bedient een lamp vanaf zoveel plaatsen als u wilt, met gewone <a href="lexique.html#bouton-poussoir">drukknoppen</a>. Eén druk zet aan, de volgende druk zet uit, welke drukknop het ook is. Het is de gebruikelijke oplossing voor gangen, inkomhallen en trappen vanaf drie of vier bedieningspunten.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een teleruptor is een bijzonder soort <a href="lexique.html#relais">relais</a>: hij heeft een <strong>mechanisch geheugen</strong>. Hij bestaat uit:</p>
+<ul>
+  <li>een <strong>spoel</strong> (klemmen A1 en A2): wanneer ze een stroomimpuls krijgt, trekt ze een mechanisme aan;</li>
+  <li>een <strong>contact</strong> (klemmen 1 en 2, of andere aanduidingen naargelang de fabrikant): bij elke impuls laat het mechanisme het omschakelen. Open, gaat het dicht; dicht, gaat het open. Daarna blijft het in die stand zonder stroom te verbruiken.</li>
+</ul>
+<p>De drukknoppen sluiten de kring enkel zolang u drukt: losgelaten gaan ze vanzelf open. Ze bedienen de lamp dus niet rechtstreeks, maar sturen een korte impuls naar de spoel.</p>
+
+<h2 id="deux-circuits">Twee kringen: bediening en vermogen</h2>
+<p>De schakeling is makkelijker te begrijpen in twee delen.</p>
+<ul>
+  <li><strong>De stuurkring</strong>: de <a href="lexique.html#phase">fase</a> gaat naar een klem van elke drukknop; de andere klem van elke drukknop is verbonden met A1; A2 is verbonden met de <a href="lexique.html#neutre">nulgeleider</a>. Een druk op eender welke drukknop voedt de spoel.</li>
+  <li><strong>De vermogenskring</strong>: de fase komt toe op de ingang van het contact; de uitgang van het contact vertrekt naar de lamp (dat is de lampdraad); nulgeleider en aarde gaan rechtstreeks naar de lamp.</li>
+</ul>
+<p>De drukknoppen staan <strong>parallel</strong>: elk verbindt de fase met de stuurdraad van de spoel. Er is geen wisseldraad, en er hoeft geen volgorde tussen hen gerespecteerd te worden.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 330" role="img" aria-label="Bekabelingsschema van een teleruptor. Stuurkring: de fase gaat naar klem 1 van elke drukknop; klem 2 van elke drukknop sluit aan op een gemeenschappelijke stuurdraad die verbonden is met klem A1 van de spoel; klem A2 is verbonden met de nulgeleider. Vermogenskring: de fase komt toe op klem 1 van het contact, klem 2 vertrekt via de lampdraad naar de lamp; nulgeleider en aarde gaan van het verdeelbord naar de lamp. De drukknoppen zijn losgelaten, het contact is gesloten gebleven en de lamp brandt.">
+    <rect class="box" x="15" y="30" width="100" height="285" rx="10"/>
+    <text class="b" x="65" y="56" text-anchor="middle">Verdeelbord</text>
+    <text x="100" y="95" text-anchor="end">L</text>
+    <text x="100" y="277" text-anchor="end">N</text>
+    <text x="100" y="307" text-anchor="end">PE</text>
+    <rect class="box" x="170" y="40" width="100" height="62" rx="10"/>
+    <text class="b" x="220" y="60" text-anchor="middle">Drukknop 1</text>
+    <path d="M212 72 H228 M220 72 V80 M198 80 H242"/>
+    <circle cx="188" cy="90" r="3"/>
+    <circle cx="252" cy="90" r="3"/>
+    <text class="s" x="180" y="94" text-anchor="end">1</text>
+    <text class="s" x="260" y="94">2</text>
+    <rect class="box" x="170" y="120" width="100" height="62" rx="10"/>
+    <text class="b" x="220" y="140" text-anchor="middle">Drukknop 2</text>
+    <path d="M212 152 H228 M220 152 V160 M198 160 H242"/>
+    <circle cx="188" cy="170" r="3"/>
+    <circle cx="252" cy="170" r="3"/>
+    <text class="s" x="180" y="174" text-anchor="end">1</text>
+    <text class="s" x="260" y="174">2</text>
+    <rect class="box" x="330" y="130" width="150" height="130" rx="10"/>
+    <text class="b" x="405" y="150" text-anchor="middle">Teleruptor</text>
+    <circle cx="352" cy="170" r="3"/>
+    <rect x="343" y="180" width="18" height="32"/>
+    <circle cx="352" cy="222" r="3"/>
+    <path d="M352 173 V180 M352 212 V219"/>
+    <text class="s" x="360" y="174">A1</text>
+    <text class="s" x="360" y="226">A2</text>
+    <circle cx="452" cy="170" r="3"/>
+    <circle cx="452" cy="222" r="3"/>
+    <line x1="452" y1="173" x2="452" y2="219"/>
+    <text class="s" x="444" y="174" text-anchor="end">1</text>
+    <text class="s" x="444" y="226" text-anchor="end">2</text>
+    <path class="thin dash" d="M361 196 H446"/>
+    <text class="s" x="352" y="246" text-anchor="middle">spoel</text>
+    <text class="s" x="452" y="246" text-anchor="middle">contact</text>
+    <rect class="box" x="530" y="150" width="90" height="110" rx="10"/>
+    <circle class="f-lit" cx="575" cy="200" r="22"/>
+    <path d="M558 183 L592 217 M558 217 L592 183"/>
+    <text class="b" x="575" y="252" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M115 90 H170"/>
+    <path class="ph" d="M452 130 V24 H150 V170 H170"/>
+    <path class="rt" d="M270 90 H290 V170"/>
+    <path class="rt" d="M270 170 H330"/>
+    <path class="rt" d="M480 222 H505 V138 H575 V150"/>
+    <path class="n" d="M115 272 H575 V260"/>
+    <path class="n" d="M352 272 V260"/>
+    <path class="pe" d="M115 302 H605 V260"/>
+    <path class="pe2" d="M115 302 H605 V260"/>
+    <circle class="f-ink" cx="150" cy="90" r="4"/>
+    <circle class="f-ink" cx="290" cy="170" r="4"/>
+    <circle class="f-ink" cx="352" cy="272" r="4"/>
+    <text class="m" x="300" y="44">fase (bruin)</text>
+    <text class="m" x="298" y="114">bediening</text>
+    <text class="m" x="505" y="130">lampdraad</text>
+    <text class="m" x="130" y="264">nulgeleider (blauw)</text>
+    <text class="m" x="130" y="294">aarde (groen-geel)</text>
+    <text class="t-acc" x="165" y="218">stuurkring</text>
+    <text class="t-acc" x="620" y="72" text-anchor="end">vermogenskring</text>
+  </svg>
+  <figcaption>Links de stuurkring: de drukknoppen, parallel geschakeld, sturen een impuls naar de spoel (A1, A2). Rechts de vermogenskring: het contact (1, 2) voedt de lamp. De drukknoppen zijn losgelaten, maar het contact blijft gesloten tot de volgende impuls.</figcaption>
+</figure>
+
+<h2 id="fils">De rol van elke draad</h2>
+<table>
+  <thead><tr><th>Draad</th><th>Van → naar</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>Verdeelbord → elke drukknop en ingang van het contact</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>Spoeldraad (bediening)</td><td>Elke drukknop → klem A1</td><td>Zwart of grijs</td></tr>
+    <tr><td>Nulgeleider</td><td>Verdeelbord → klem A2 en lamp</td><td>Blauw</td></tr>
+    <tr><td>Lampdraad</td><td>Uitgang van het contact → lamp</td><td>Zwart of grijs</td></tr>
+    <tr><td>Aarde</td><td>Verdeelbord → lichtpunt</td><td>Groen-geel, uitsluitend</td></tr>
+  </tbody>
+</table>
+
+<h2 id="etapes">Stap voor stap bekabelen</h2>
+<ol>
+  <li><strong>Schakel de stroombaan uit</strong> in het verdeelbord, verhinder dat iemand ze per vergissing weer inschakelt, en controleer dan met een geschikte tester de afwezigheid van spanning, zowel aan de drukknoppen als aan de lamp: in een bestaande installatie wordt de bediening soms door een andere stroombaan gevoed dan de lamp.</li>
+  <li>Verbind de nulgeleider met klem A2 van de spoel.</li>
+  <li>Breng de fase naar een klem van elke drukknop.</li>
+  <li>Verbind de andere klem van elke drukknop met klem A1 (stuurdraad gemeenschappelijk voor alle drukknoppen).</li>
+  <li>Breng de fase naar de ingang van het contact, en verbind de uitgang van het contact met de lamp.</li>
+  <li>Breng de nulgeleider en de aarde naar de lamp.</li>
+  <li>Schakel de stroom weer in en probeer elke drukknop: één druk zet aan, de volgende zet uit.</li>
+</ol>
+<p>In de oefening hieronder wordt de volgorde van de drukken gecontroleerd: drukknop 1 (aan), drukknop 2 (uit), drukknop 2 (aan), drukknop 1 (uit). Een drukknop die de lamp rechtstreeks zou voeden, slaagt niet: de lamp zou uitgaan zodra u hem loslaat.</p>
+
+<h2 id="pourquoi">Waarom hij de wisselschakeling vervangt</h2>
+<p>Bij een wisselschakeling vraagt elk extra bedieningspunt een <a href="lexique.html#inverseur">kruisschakelaar</a>, aangesloten met vier <a href="lexique.html#navette">wisseldraden</a> (twee die toekomen, twee die vertrekken). Voor vijf punten in een lange gang: twee wisselschakelaars, drie kruisschakelaars en wisseldraden over de hele lengte.</p>
+<p>Met een teleruptor zijn de vijf punten vijf identieke drukknoppen, elk met twee geleiders verbonden met hetzelfde paar draden (fase en bediening). Later een punt toevoegen komt neer op een extra drukknop aftakken op die twee draden, zonder iets aan de andere te veranderen. Daarom kiest men gewoonlijk voor de teleruptor vanaf drie of vier bedieningspunten. Zie ook <a href="va-et-vient-trois-points.html">Bedienen vanaf drie of meer plaatsen</a>.</p>
+
+<h2 id="ou-placer">Waar plaatst u de teleruptor?</h2>
+<p>Meestal is de teleruptor een modulair toestel dat op een rail van het <a href="organiser-tableau.html">verdeelbord</a> wordt bevestigd, naast de vermogensschakelaar van de stroombaan. Er bestaan ook modellen om in te bouwen in een doos, achter een drukknop of bij de lamp. In het verdeelbord is hij bereikbaar en makkelijk te vervangen; zijn klikje bij elke omschakeling stoort daar niemand.</p>
+<p>De spoel werkt meestal op 230 V, maar er bestaan teleruptoren met een spoel op zeer lage spanning (bijvoorbeeld 12 of 24 V), gevoed door een veiligheidstransformator (<a href="lexique.html#tbts">ZLVS</a>): de drukknoppen staan dan niet op 230 V. De ZLVS-stuurkring moet gescheiden blijven van de 230 V: geleiders op minstens 10 mm van elkaar, of voorzien van een bijkomende isolatie (mantel, buis), of geïsoleerd voor de hoogste spanning als ze een kabel of een buis delen (AREI, 4.2.5.3 c). Hij is niet verbonden met de aarde of met een andere stroombaan (AREI, 4.2.5.5 c). Volg de handleiding voor de spoelspanning. Het contact wordt op de fase van de lamp geplaatst, zoals een schakelaar. Veel modellen hebben ook een hendeltje op de voorkant om met de hand om te schakelen, handig om de vermogenskring te testen.</p>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Drukknoppen in serie</strong> in plaats van parallel: u zou op alle drukknoppen tegelijk moeten drukken.</li>
+  <li><strong>Lamp aangesloten op de stuurkring</strong>: ze brandt enkel zolang u drukt.</li>
+  <li><strong>A2 vergeten</strong>: de spoel wordt nooit gevoed, de teleruptor blijft stil.</li>
+  <li><strong>Drukknoppen aan de kant van de nulgeleider</strong> (permanente fase op A1, drukknoppen tussen A2 en de nulgeleider): de teleruptor werkt, maar de spoel en de drukknoppen blijven in rust onder spanning. Het AREI verbiedt een eenpolige bedieningsinrichting op de nulgeleider te plaatsen (AREI, 5.3.3.2 c).</li>
+  <li><strong>Te veel verlichte drukknoppen</strong>: hun kleine permanente stroom kan de spoel doen trillen of kleven; respecteer het aantal dat de fabrikant opgeeft.</li>
+</ul>
+<p>De teleruptor is ook de toegangspoort tot centrale bediening en <a href="relais-connectes.html">slimme relais</a>. Voor een lamp die na enkele minuten vanzelf uitgaat, zie <a href="minuterie.html">De trapminuterie</a>. Elke nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een <a href="controle-organisme-agree.html">erkend organisme</a>.</p>

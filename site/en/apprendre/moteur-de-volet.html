@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Roller shutter motor: wires, limit switches — Ampliplan</title>
+<meta name="description" content="The tubular motor of a roller shutter: its 4 wires (up, down, neutral, earth), the limit switches, and why both directions must never be supplied.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/moteur-de-volet.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The shutter motor and its limit switches","description":"The tubular motor of a roller shutter: its 4 wires (up, down, neutral, earth), the limit switches, and why both directions must never be supplied.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/moteur-de-volet.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"The shutter motor and its limit switches","item":"https://ampliplan.org/en/apprendre/moteur-de-volet.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Roller shutter motor: wires, limit switches — Ampliplan">
+<meta property="og:description" content="The tubular motor of a roller shutter: its 4 wires (up, down, neutral, earth), the limit switches, and why both directions must never be supplied.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/moteur-de-volet.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/moteur-de-volet.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/moteur-de-volet.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/moteur-de-volet.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#volets">Roller shutters and motorised openings</a></nav>
+  <article>
+  <h1>The shutter motor and its limit switches</h1>
+  <p class="lead">Inside the tube of an electric roller shutter hides a <strong>tubular motor</strong>. Seen from outside, it is a simple tube with a four-wire cable coming out of it. Understanding these four wires and the role of the <a href="lexique.html#fin-de-course">limit switches</a> lets you connect a shutter correctly, set it up, and understand why certain mistakes destroy it.</p>
+
+<h2 id="interieur">What is inside the tube</h2>
+<p>A conventional tubular shutter motor contains:</p>
+<ul>
+  <li>a single-phase <strong>electric motor</strong> with two windings, one per direction of rotation, with a common neutral;</li>
+  <li>a <strong>capacitor</strong> that helps the motor start and sets its direction of rotation;</li>
+  <li>a <strong>gearbox</strong> that slows the rotation and increases the force, to lift a curtain weighing several kilos;</li>
+  <li>a <strong>brake</strong> that holds the shutter in place when the motor is stopped;</li>
+  <li>the <strong>limit switches</strong>, which cut the motor in the top and bottom positions;</li>
+  <li>often a <strong>thermal protection</strong> that cuts the motor if it gets too hot, after a long series of operations.</li>
+</ul>
+<p>For a house shutter, the electrical power is in the order of 100 to 300 W depending on the force of the motor, that is a current of about 0.5 to 1.2 A at 230 V (order of magnitude taken from manufacturers’ data sheets; the exact value is on the motor’s label): far less than a 2,000 W kettle.</p>
+
+<h2 id="quatre-fils">The four wires</h2>
+<table>
+  <thead><tr><th>Wire</th><th>Role</th><th>Common colour on the motor cable</th></tr></thead>
+  <tbody>
+    <tr><td>Up phase</td><td>Receives the <a href="lexique.html#phase">phase</a> to turn the motor in one direction</td><td>Often brown or black</td></tr>
+    <tr><td>Down phase</td><td>Receives the phase for the other direction</td><td>Often black or brown (the other of the two)</td></tr>
+    <tr><td>Common neutral</td><td>Return path for the current, for both directions</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td><a href="lexique.html#conducteur-de-protection">Protective conductor</a>, connected to the body of the motor</td><td>Green-and-yellow</td></tr>
+  </tbody>
+</table>
+<p>These colours are the ones you <strong>often</strong> come across, not a rule: some manufacturers use other colours or number the wires. The motor’s instructions are what count. Blue is normally the neutral and green-and-yellow the earth, colours that the RGIE reserves for these conductors in the installation (RGIE, 5.1.6.2). But a colour never proves the function of a wire: if in doubt, identify the wires with the power off and check (see <a href="couleurs-des-fils.html">Wire colours</a>).</p>
+<p>The brown wire does not always make the shutter go up: it all depends on which side the motor is slid into the tube. Fitted on the left, it turns one way; fitted on the right, the same wire makes it turn the other way. That is why you test after connecting, and swap the two direction wires if necessary, always with the power off.</p>
+
+<h2 id="fins-de-course">The limit switches</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Roller shutter seen from the front: the tubular motor is in the tube, inside the headbox; the curtain is halfway down. The upper limit switch stops the upward travel when the curtain is fully rolled up; the lower limit switch stops the downward travel when it touches the sill.">
+    <rect class="box" x="100" y="30" width="260" height="60" rx="10"/>
+    <rect class="f-acc" x="120" y="45" width="220" height="30" rx="15"/>
+    <text class="s" x="230" y="64" text-anchor="middle">tubular motor</text>
+    <text class="m" x="92" y="64" text-anchor="end">headbox</text>
+    <rect class="thin" x="110" y="90" width="240" height="180"/>
+    <rect class="f-acc thin" x="110" y="90" width="240" height="100"/>
+    <path class="thin" d="M110 110 H350 M110 130 H350 M110 150 H350 M110 170 H350"/>
+    <line x1="110" y1="190" x2="350" y2="190"/>
+    <line x1="100" y1="270" x2="360" y2="270"/>
+    <path class="thin dash" d="M350 90 H400"/>
+    <path class="thin dash" d="M360 270 H400"/>
+    <text x="408" y="86">upper limit switch</text>
+    <text class="m" x="408" y="102">stops the upward travel</text>
+    <text x="408" y="266">lower limit switch</text>
+    <text class="m" x="408" y="282">stops the downward travel</text>
+    <path class="acc" d="M375 175 V125 M375 125 l-5 8 M375 125 l5 8"/>
+    <path class="acc" d="M375 195 V245 M375 245 l-5 -8 M375 245 l5 -8"/>
+    <text class="m" x="388" y="154">up</text>
+    <text class="m" x="388" y="224">down</text>
+  </svg>
+  <figcaption>The tubular motor turns inside the tube of the headbox. At the top, the limit switch cuts the up winding; at the bottom, the down winding. The opposite direction always remains possible.</figcaption>
+</figure>
+<p>A limit switch is a device that <strong>cuts the winding for one direction</strong> when the shutter reaches its end position. At the top, the up limit switch opens: the motor stops, even if the up button stays pressed. Going down, however, remains possible. At the bottom, it is the other way round.</p>
+<p>There are two families:</p>
+<ul>
+  <li><strong>Mechanical limit switches</strong>: two screws or knobs on the motor head, which you turn to move the stopping point forwards or back.</li>
+  <li><strong>Electronic limit switches</strong>: the motor counts the turns or detects a stop; setting is done by a sequence of presses, with a setting cable or a manufacturer’s tool.</li>
+</ul>
+<p>A badly set limit switch makes the motor strain against the lintel or crushes the curtain on the ground. It is set at commissioning, according to the instructions.</p>
+
+<h2 id="deux-sens">Why never both directions at the same time</h2>
+<p>If the phase arrives on both the up wire and the down wire, the two windings receive the voltage at the same time, and the capacitor, normally placed between them, is short-circuited. The motor does not know which way to turn: it hums, stays stuck or turns badly, and heats up. Depending on how long this lasts, the capacitor or the windings can be destroyed.</p>
+<p>That is why a shutter is operated with an <strong>interlocked shutter switch</strong>, never with an ordinary two-gang switch whose two rockers could both be pressed. Some instructions also ask for a short pause before changing direction. In the exercise in the article <a href="volet-roulant.html">Wiring a roller shutter</a>, the check reports this mistake if the motor receives both directions.</p>
+<p>The same phenomenon explains why two motors are not connected in parallel on a single control, unless the instructions explicitly allow it: through the capacitor of one, the other can receive the voltage on both its directions. See <a href="commande-groupee-volets.html">Controlling several shutters together</a>.</p>
+
+<h2 id="raccordement">Connection and safety</h2>
+<ul>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on and verify the absence of voltage with a suitable device before touching the motor cable.</li>
+  <li>Make the connection in a <a href="lexique.html#boite-de-derivation">junction box</a> that remains accessible: you will need to come back to it for an adjustment or a replacement.</li>
+  <li>Connect the <a href="lexique.html#terre">earth</a>: the body of the motor is metal, and the exposed conductive parts of a class I appliance must be connected to the protective conductor (RGIE, 4.2.4.3 a).</li>
+  <li>Do not extend or cut the motor cable just anywhere: some cables are pluggable, and the instructions explain how to replace them.</li>
+</ul>
+<p>Radio motors or motors with built-in control do not always have four wires: they often receive a permanent supply (phase, neutral, earth) and receive their commands by radio or over a bus. See <a href="volets-domotique.html">Shutters and home automation</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>A tubular motor has <strong>4 wires</strong>: up phase, down phase, common neutral and earth.</li><li>The colours of the motor wires are <strong>often</strong> brown and black for the directions, blue for the neutral, green-and-yellow for the earth: always check the instructions.</li><li>The <strong>limit switches</strong> stop the motor at the top and bottom; they are set during installation.</li><li>Supplying both directions at the same time can destroy the motor: the control must prevent it.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>How do I know which wire makes the shutter go up?</summary><div>It depends on which side the motor is fitted in the tube: the same wire makes the shutter go up on the left and down on the right. Connect, test, and if the direction is reversed, switch off the power and swap the two direction wires.</div></details>
+    <details><summary>My shutter stops too early or strains at the bottom: is it electrical?</summary><div>It is almost always a matter of setting the limit switches. The method depends on the motor (adjustment screws, sequence of presses, manufacturer’s tool): follow its instructions. A motor that strains against its stop wears out quickly and can damage the curtain.</div></details>
+    <details><summary>The motor won’t start again after going up and down several times: is it broken?</summary><div>Not necessarily. Many tubular motors have thermal protection that cuts them out after prolonged use. It is often enough to wait for it to cool down; if the problem comes back every time it is used, have the motor checked.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>Connection and setting instructions from tubular motor manufacturers; order of magnitude of power ratings: Somfy Oximo RTS brochure (50 mm motors, 90 to 270 W, 0.45 to 1.2 A at 230 V; radio version connected with 3 wires).</li><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy; 4.2.4.3 a (class I exposed conductive parts connected to the protective conductor), 5.1.6.2 (blue and green-and-yellow colours).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="volet-roulant.html">← Wiring a roller shutter</a><a class="next" href="commande-groupee-volets.html">Controlling several shutters together →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="volet-roulant.html">Wiring a roller shutter</a><span>Wiring a shutter switch and a tubular motor: up, down, neutral and earth, wire colours, mistakes to avoid, exercise and single-line diagram.</span></li><li><a href="commande-groupee-volets.html">Controlling several shutters together</a><span>Controlling several roller shutters in one go: why not to put two motors in parallel, central control relays and control modules.</span></li><li><a href="couleurs-des-fils.html">Wire colours</a><span>Brown, blue, green-and-yellow, black, grey: what each electrical wire colour is for in Belgium, and why you should never rely on colour alone.</span></li><li><a href="mise-a-la-terre.html">Earthing</a><span>What an installation’s earth is for, earth loop or earth rod, the role of the earth disconnector and of the earth bar, and earth resistance values to aim for.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Roller shutters and motorised openings</h2><ul class="learn-list"><li><a href="volet-roulant.html">Wiring a roller shutter</a><span>Wiring a shutter switch and a tubular motor: up, down, neutral and earth, wire colours, mistakes to avoid, exercise and single-line diagram.</span></li><li><a href="commande-groupee-volets.html">Controlling several shutters together</a><span>Controlling several roller shutters in one go: why not to put two motors in parallel, central control relays and control modules.</span></li><li><a href="fenetre-motorisee.html">Motorised windows, rooflights and openings</a><span>Wiring a dome rooflight, roof window or opening with a two-direction motor and an open / close control: same principle as a shutter, exercise and diagram.</span></li><li><a href="volets-domotique.html">Shutters and home automation</a><span>Making your roller shutters smart: modules behind the switch, scenes, wind and sun sensors, and wiring to plan (neutral and earth in the box).</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "The socket controlled by a switch",
+  "pageTitle": "Wiring a switched socket (diagram and exercise) — Ampliplan",
+  "description": "Switching on a floor lamp from the switch by the door: wiring a switched socket, choosing the cross-section and the switch, avoiding mistakes.",
+  "rubrique": "cablages",
+  "order": 10,
+  "exercise": "prise-commandee",
+  "related": ["prise-de-courant", "simple-allumage", "relais-connectes", "plan-de-position"],
+  "retenir": [
+    "A switched socket is wired like one-way switching: the switch cuts the <strong>phase</strong>, the neutral and the earth go directly to the socket.",
+    "It is still a socket: <strong>2.5 mm²</strong> along the whole route, including up to the switch, behind a circuit breaker of 20 A at most.",
+    "The switch must withstand the current of whatever will be plugged in: check its marking.",
+    "It counts as one socket point within the limit of 8 per circuit.",
+    "Mark it (cover, label, plan) so that nobody plugs a freezer into it."
+  ],
+  "faq": [
+    { "q": "Can a socket be controlled from the lighting circuit?", "a": "Not if that circuit is in 1.5 mm²: the RGIE reserves 1.5 mm² for circuits that have no sockets at all (RGIE, 5.2.1.2), even when protected at 16 A. A mixed socket and lighting circuit is allowed, but it then follows the socket rules in full: 2.5 mm² throughout, 20 A at most, 8 points at most (RGIE, 5.3.5.2 b). The simplest option is still to put the switched socket on a 2.5 mm² socket circuit, with a control wire also in 2.5 mm²." },
+    { "q": "Can a socket be controlled from two places?", "a": "Yes: replace the one-way switch with two two-way switches, or use an impulse relay controlled by push buttons. The principle stays the same: only the phase is switched." },
+    { "q": "Is there a solution without running a new cable?", "a": "Yes: a smart plug or a radio module controlled by a wireless switch. It is handy in rented homes or for light renovation, but it depends on a battery or an app. See the article on relays and smart modules." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low-voltage and extra-low-voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Switch manufacturers’ documentation (rated current of the contacts)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">In a living room or a bedroom, it is nice to switch on the floor lamp from the switch by the door. The classic solution is the <strong>switched socket</strong>: an ordinary socket whose supply goes through a switch. The setup combines two things already covered: <a href="simple-allumage.html">one-way switching</a> and the <a href="prise-de-courant.html">socket</a>.</p>
+
+<h2 id="principe">The principle</h2>
+<p>The <a href="lexique.html#interrupteur">switch</a> is placed on the <a href="lexique.html#phase">phase</a>, between the board and the socket. When it is open, the socket is no longer supplied and the lamp plugged into it goes out. When it is closed, the socket receives the phase and the lamp comes on, provided its own switch has been left in the “on” position.</p>
+<p>The <a href="lexique.html#neutre">neutral</a> (blue) and the protective conductor (green-and-yellow) do not go through the switch: they go directly to the socket. The neutral is never switched on its own: the RGIE forbids placing a single-pole control device on the neutral (RGIE, 5.3.3.2 c), because the “off” socket would remain connected to the phase.</p>
+<p>The room often also has <strong>permanent</strong> sockets, always live, on the same circuit. That is what the exercise shows: one switched socket and one permanent socket.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Wiring diagram: the brown phase goes from the board to the switch and, through a branch, directly to the permanent socket. The black or grey switched live goes from the switch to the switched socket. The blue neutral and the green-and-yellow earth go from the board to both sockets without passing through the switch.">
+    <rect class="box" x="20" y="60" width="110" height="210" rx="10"/>
+    <text class="b" x="75" y="85" text-anchor="middle">Board</text>
+    <text x="122" y="115" text-anchor="end">L</text>
+    <text x="122" y="215" text-anchor="end">N</text>
+    <text x="122" y="245" text-anchor="end">PE</text>
+    <rect class="box" x="240" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="295" y="42" text-anchor="middle">Switch</text>
+    <circle cx="272" cy="64" r="3"/>
+    <circle cx="318" cy="64" r="3"/>
+    <line x1="272" y1="64" x2="318" y2="64"/>
+    <rect class="box" x="170" y="150" width="100" height="120" rx="10"/>
+    <rect class="box" x="490" y="150" width="110" height="120" rx="10"/>
+    <path class="ph" d="M130 110 H272 V82"/>
+    <path class="ph" d="M220 110 V180"/>
+    <path class="rt" d="M318 82 V110 H545 V180"/>
+    <path class="n" d="M130 210 H545"/>
+    <path class="pe" d="M130 240 H545"/>
+    <path class="pe2" d="M130 240 H545"/>
+    <circle class="f-ink" cx="220" cy="110" r="4"/>
+    <circle class="f-ink" cx="220" cy="180" r="4"/>
+    <circle class="f-ink" cx="220" cy="210" r="4"/>
+    <circle class="f-ink" cx="220" cy="240" r="4"/>
+    <circle class="f-ink" cx="545" cy="180" r="4"/>
+    <circle class="f-ink" cx="545" cy="210" r="4"/>
+    <circle class="f-ink" cx="545" cy="240" r="4"/>
+    <text class="m" x="140" y="102">phase</text>
+    <text class="m" x="360" y="102">switched live (black or grey)</text>
+    <text class="m" x="300" y="202">neutral (blue)</text>
+    <text class="m" x="300" y="232">earth (green-and-yellow)</text>
+    <text class="b" x="220" y="290" text-anchor="middle">Permanent socket</text>
+    <text class="m" x="220" y="307" text-anchor="middle">always supplied</text>
+    <text class="b" x="545" y="290" text-anchor="middle">Switched socket</text>
+    <text class="m" x="545" y="307" text-anchor="middle">follows the switch</text>
+  </svg>
+  <figcaption>Only the phase of the switched socket goes through the switch; the permanent socket receives the phase directly. The neutral and the earth go to both sockets without being switched.</figcaption>
+</figure>
+
+<h2 id="fils">The role of each wire</h2>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → switch (terminal L), and to the permanent sockets</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Switched live (controlled wire)</td><td>Switch (terminal 1) → switched socket (terminal L)</td><td>Black or grey; never blue or green-and-yellow</td></tr>
+    <tr><td>Neutral</td><td>Board → each socket (terminal N)</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Board → each socket (earth terminal)</td><td>Green-and-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>The wire between the switch and the socket plays the same role as the <a href="lexique.html#retour-lampe">switched live</a> of a light.</p>
+
+<h2 id="section">A socket is still a socket</h2>
+<p>This is the point most often forgotten. Even if you think you will only plug in a 10 W lamp, someone may one day plug in a 2,000 W portable heater. The switched socket must therefore follow the rules of a socket circuit:</p>
+<ul>
+  <li><strong>2.5 mm² cross-section</strong> along the whole route, including the cable that goes up to the switch and back down to the socket;</li>
+  <li><strong>circuit breaker of 20 A at most</strong> (RGIE, 4.4.1.4, table 4.11), and 30 mA RCD in a new installation;</li>
+  <li><strong>earth</strong> connected and socket with shutters, like any 16 A socket;</li>
+  <li><strong>one more socket point</strong> within the circuit’s limit of 8 points.</li>
+</ul>
+<p>Connecting the switched socket to the lighting circuit, wired in 1.5 mm² and protected at 16 A, is a classic mistake, and it is forbidden: a circuit with a socket is at least 2.5 mm² (RGIE, 5.2.1.2). See <a href="section-des-cables.html">Cable cross-sections</a>.</p>
+
+<h2 id="interrupteur">Choosing the switch</h2>
+<p>The switch contact carries all the current of the appliance plugged in. The rated current is marked on the switch (often 10 A or 16 A; the instructions state the permitted loads, for example for LED lamps or motors). The RGIE requires switching devices to comply with their standard and to be designed for the use they are intended for (RGIE, 5.3.5.4 a). A socket can supply a 16 A appliance: a 16 A switch is therefore the safest choice. Choose a model suited to whatever may be plugged into the socket, not just to the planned lamp. If in doubt, the manufacturer’s instructions prevail.</p>
+<p>There are also <strong>sockets with a built-in switch</strong>: the switch is on the socket itself, and often cuts both poles. They are used more to switch off an appliance on the spot than to switch on a lamp from the door.</p>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on during the work, then check that no voltage is present on each wire with a suitable voltage detector.</li>
+  <li>Bring the <strong>phase</strong> (brown) to terminal L of the switch. If a permanent socket is supplied at the same place, the phase continues there too.</li>
+  <li>Connect terminal 1 of the switch to terminal L of the switched socket: this is the <strong>switched live</strong> (black or grey).</li>
+  <li>Bring the <strong>neutral</strong> (blue) and the <strong>earth</strong> (green-and-yellow) to each socket, by looping from socket to socket or from a <a href="lexique.html#boite-de-derivation">junction box</a>.</li>
+  <li>Switch the power back on and try the switch: the switched socket goes on and off, the permanent socket stays live.</li>
+</ol>
+
+<h2 id="reperer">Marking the switched socket</h2>
+<p>A switched socket looks like any other. If a freezer or a broadband router is plugged into it, they will switch off the first time someone walks through the room. A few habits avoid the surprise:</p>
+<ul>
+  <li>a socket of a different colour, a mark on the cover or a small label;</li>
+  <li>the switched socket shown on the <a href="plan-de-position.html">position plan</a> and in the installation file;</li>
+  <li>a logical position (near the place planned for the lamp, for example next to the sofa).</li>
+</ul>
+
+<h2 id="variantes">Variants</h2>
+<ul>
+  <li><strong>Control from two places</strong>: two <a href="va-et-vient.html">two-way</a> switches instead of the one-way switch.</li>
+  <li><strong>Several sockets switched together</strong>: they are connected in parallel on the same switched live, like several lamps on one-way switching.</li>
+  <li><strong>Wireless control</strong>: a radio module or a smart plug, without a new cable. See <a href="relais-connectes.html">Relays and smart modules</a>.</li>
+</ul>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Control wire in 1.5 mm²</strong>: forbidden on a socket circuit, whatever the rating of the circuit breaker.</li>
+  <li><strong>Switch on the neutral</strong>: the socket seems off but remains connected to the phase.</li>
+  <li><strong>Switch too weak</strong> for the appliance plugged in: it heats up.</li>
+  <li><strong>Blue wire used as a switched live</strong>: the next person will take it for a neutral.</li>
+</ul>

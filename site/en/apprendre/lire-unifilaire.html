@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Reading a Belgian single-line diagram (RGIE) — Ampliplan</title>
+<meta name="description" content="How to read the single-line diagram of a Belgian installation: reading direction, board, RCDs, circuits A, B, C, points A1, A2 and cable labels.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/lire-unifilaire.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/lire-unifilaire.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/lire-unifilaire.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/lire-unifilaire.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/lire-unifilaire.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/lire-unifilaire.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Reading a single-line diagram","description":"How to read the single-line diagram of a Belgian installation: reading direction, board, RCDs, circuits A, B, C, points A1, A2 and cable labels.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/lire-unifilaire.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Reading a single-line diagram","item":"https://ampliplan.org/en/apprendre/lire-unifilaire.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Reading a Belgian single-line diagram (RGIE) — Ampliplan">
+<meta property="og:description" content="How to read the single-line diagram of a Belgian installation: reading direction, board, RCDs, circuits A, B, C, points A1, A2 and cable labels.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/lire-unifilaire.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/lire-unifilaire.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/lire-unifilaire.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/lire-unifilaire.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#schemas">Board and diagrams</a></nav>
+  <article>
+  <h1>Reading a single-line diagram</h1>
+  <p class="lead">The <a href="lexique.html#schema-unifilaire">single-line diagram</a> is the electrical identity card of a house: it shows, from the meter, each protective device in the board, each circuit and each point it supplies. The approved body compares it with the installation during the inspection, and it is the most useful document for understanding an installation without opening the walls.</p>
+
+<h2 id="un-seul-trait">A single line per circuit</h2>
+<p>A real circuit contains three or more wires: phase, neutral, earth, sometimes switched lives. Drawing them all would make the diagram unreadable. The single-line diagram therefore shows each wiring run as <strong>a single line</strong>. A small mark on the line (a slanted stroke followed by a number, or three small slanted strokes for three conductors) indicates the total number of conductors.</p>
+<p>So this diagram does not show <em>how</em> to wire a switch, but <em>what</em> is connected to what: which protective device supplies which cable, and which points are on that cable. The detailed wiring of each arrangement is covered in the section devoted to wiring.</p>
+
+<h2 id="sens">Reading direction: from bottom to top</h2>
+<p>In Belgium, the single-line diagram is usually drawn <strong>from bottom to top</strong>, as in figure 3.1 of the RGIE, its official example of a single-line diagram. So you read it starting from the bottom:</p>
+<ol>
+  <li>the <strong>origin</strong> of the installation (the service box and the meter), with the voltage and the type of current, for example “2 x 230V ~ 50Hz”;</li>
+  <li>the connection to the <strong>board</strong>, then the main <a href="differentiel.html">RCD</a> (300 mA at most);</li>
+  <li>the 30 mA RCDs, and under each one the <a href="disjoncteur.html">circuit breakers</a> of the circuits it protects;</li>
+  <li>above each circuit breaker, the circuit’s <strong>cable</strong>, then the <strong>points</strong> it supplies, in the order in which they are reached.</li>
+</ol>
+<p>The <a href="lexique.html#terre">earth</a> is shown too: the earth electrode, the earth disconnector and the earth bar of the board.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 415" role="img" aria-label="Simplified single-line diagram, read from bottom to top: the meter, the 300 mA main RCD, a 30 mA RCD, then two circuit breakers. Above the C20 circuit breaker, an XVB 3G2,5 cable supplies five sockets with earth numbered C1 to C5. Above the 16 A circuit breaker, a 1.5 mm² cable supplies switch D1 then light point D1, a cross at the end of the line.">
+    <path class="acc" d="M48 395 V40 M48 40 l-6 10 M48 40 l6 10"/>
+    <text class="m t-acc" x="30" y="218" text-anchor="middle" transform="rotate(-90 30 218)">read from bottom to top</text>
+    <rect class="box" x="120" y="350" width="200" height="50" rx="10"/>
+    <text class="b" x="220" y="370" text-anchor="middle">Meter</text>
+    <text class="m" x="220" y="388" text-anchor="middle">2 x 230V ~ 50Hz</text>
+    <line x1="220" y1="350" x2="220" y2="320"/>
+    <rect class="box" x="140" y="290" width="160" height="30" rx="10"/>
+    <text x="220" y="310" text-anchor="middle">300 mA RCD</text>
+    <line x1="220" y1="290" x2="220" y2="260"/>
+    <rect class="box" x="140" y="230" width="160" height="30" rx="10"/>
+    <text x="220" y="250" text-anchor="middle">30 mA RCD</text>
+    <path d="M220 230 V215 M180 215 H420 M180 215 V205 M420 215 V205"/>
+    <rect class="box" x="145" y="175" width="70" height="30" rx="10"/>
+    <text class="b" x="180" y="195" text-anchor="middle">C20</text>
+    <rect class="box" x="385" y="175" width="70" height="30" rx="10"/>
+    <text class="b" x="420" y="195" text-anchor="middle">16 A</text>
+    <line x1="180" y1="175" x2="180" y2="55"/>
+    <text class="m" x="170" y="113" text-anchor="end">XVB 3G2,5</text>
+    <path class="acc" d="M180 155 H190 M190 149 V161 M196 149 A6 6 0 0 0 196 161"/>
+    <path class="acc" d="M180 130 H190 M190 124 V136 M196 124 A6 6 0 0 0 196 136"/>
+    <path class="acc" d="M180 105 H190 M190 99 V111 M196 99 A6 6 0 0 0 196 111"/>
+    <path class="acc" d="M180 80 H190 M190 74 V86 M196 74 A6 6 0 0 0 196 86"/>
+    <path class="acc" d="M180 55 H190 M190 49 V61 M196 49 A6 6 0 0 0 196 61"/>
+    <text class="b" x="208" y="159">C1</text>
+    <text class="b" x="208" y="134">C2</text>
+    <text class="b" x="208" y="109">C3</text>
+    <text class="b" x="208" y="84">C4</text>
+    <text class="b" x="208" y="59">C5</text>
+    <text class="m" x="180" y="32" text-anchor="middle">circuit C: sockets</text>
+    <path d="M420 175 V134 M420 126 V70"/>
+    <text class="m" x="410" y="160" text-anchor="end">1.5 mm²</text>
+    <circle cx="420" cy="130" r="4"/>
+    <path d="M422 126.5 L427 114 M427 114 H432"/>
+    <text class="b" x="440" y="134">D1</text>
+    <text class="m" x="462" y="134">switch</text>
+    <path d="M411 61 L429 79 M411 79 L429 61"/>
+    <text class="b" x="438" y="74">D1</text>
+    <text class="m" x="460" y="74">light point</text>
+    <text class="m" x="420" y="32" text-anchor="middle">circuit D: lighting</text>
+    <text class="b" x="480" y="196">Labels</text>
+    <text class="m" x="480" y="214">letter = circuit</text>
+    <text class="m" x="480" y="230">number = order from</text>
+    <text class="m" x="480" y="246">the protection</text>
+  </svg>
+  <figcaption>Start at the bottom: meter, main RCD, 30 mA RCD, circuit breakers, then each cable and its points in order. Each point bears the letter of its circuit and its number; the switch takes the number of the point it controls.</figcaption>
+</figure>
+
+<h2 id="numerotation">Letters and numbers: A1, A2…</h2>
+<p>The RGIE requires precise labelling (3.1.2.1). Each <strong>circuit</strong> is given a <strong>letter</strong>: A, B, C… Each light point, socket-outlet and control unit on that circuit is given a <strong>sequence number</strong>, starting from the protective device: A1, A2, A3…</p>
+<p>A <strong>switch</strong> does not get its own number: it bears the circuit letter and the <strong>number of the point it controls</strong>. The RGIE states this for the position plan, and its figure 3.1 applies the same rule to the single-line diagram. If the kitchen switch turns on light point B3, it is marked B3 as well. This labelling is carried over unchanged to the <a href="plan-de-position.html">position plan</a>: so each point seen on the single-line diagram can be found on the plan, and vice versa.</p>
+
+<h2 id="etiquettes">The labels</h2>
+<p>The RGIE sets the minimum content of the single-line diagram of a domestic installation (RGIE, 3.1.2.2 a): the wiring systems (type, cross-section, number of conductors) and their installation method, the type and characteristics of the RCDs and of the overcurrent protective devices, the switches, the connection and junction boxes, the socket-outlets, the light points, the fixed machines and appliances, and the sources (inverter, panels, battery…). Next to the symbols, labels give these characteristics:</p>
+<table>
+  <thead><tr><th>Element</th><th>Example label</th><th>What it says</th></tr></thead>
+  <tbody>
+    <tr><td>RCD</td><td>40 A · 2P / 300 mA type A</td><td>Rated current, number of poles, sensitivity, type</td></tr>
+    <tr><td>Circuit breaker</td><td>C20</td><td>Curve C (the type), rating 20 A</td></tr>
+    <tr><td>Wiring system</td><td>XVB 3G2,5</td><td>Cable type, 3 conductors including earth, 2.5 mm²</td></tr>
+    <tr><td>Installation method</td><td>Symbol on the line</td><td>Flush, surface-mounted, buried, in a conduit…</td></tr>
+  </tbody>
+</table>
+<p>The symbols themselves come from table 2.23 of the RGIE: see <a href="symboles-electriques.html">Electrical symbols</a>. A part of the installation dating from before 1<sup>st</sup> October 1981 is marked “old part”.</p>
+
+<h2 id="exemple">A reading example</h2>
+<p>Imagine, above a 30 mA RCD, a circuit breaker marked C20, topped by a line “XVB 3G2,5” carrying five socket symbols numbered C1 to C5. It reads: circuit C is a circuit of five sockets, in XVB cable with three 2.5 mm² conductors, protected by a 20 A curve C circuit breaker, itself placed behind a 30 mA RCD. On the plan, C1 to C5 are found in the rooms where the sockets are installed.</p>
+<p>Another circuit, D, has a 16 A circuit breaker, a 1.5 mm² cable, a light point D1 and a switch marked D1: this is <a href="simple-allumage.html">one-way switching</a>.</p>
+
+<h2 id="limites">What the single-line diagram does not show</h2>
+<p>The single-line diagram does not tell you where the elements are in the house: that is the role of the position plan. Nor does it show the route of the cables in the walls or how to connect each terminal. Finally, it guarantees nothing on its own: a diagram can be wrong or no longer match reality after work has been done. Before any work, switch off the circuit at the board, prevent it from being switched back on and check on site that no voltage is present, even if the diagram shows the point is on another circuit.</p>
+
+<h2 id="voltaplan">Drawing a single-line diagram with Ampliplan</h2>
+<p>In <a href="../../app/">Ampliplan</a>, you describe the installation as a tree (board, RCDs, circuit breakers, cables, points) and the single-line diagram is drawn automatically, from bottom to top by default, with the symbols of table 2.23. The numbering A, B, C and A1, A2… is calculated according to the rules above, and the labels show the properties entered. The check points out missing data (rating, cross-section, sensitivity) and inconsistencies, for example a 1.5 mm² cable behind a 20 A circuit breaker.</p>
+<p>This diagram is a document: it does not replace the inspection of the installation by an approved body, which checks on site that it matches reality.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>The single-line diagram shows each circuit as <strong>a single line</strong>, whatever the number of conductors.</li><li>In Belgium, it is usually read <strong>from bottom to top</strong>, like the example in figure 3.1 of the RGIE: the supply at the bottom, the points at the top.</li><li>Each circuit has a <strong>letter</strong> (A, B, C…) and each point a <strong>number</strong> in order from the protective device (A1, A2…).</li><li>A switch bears the number of the point it controls.</li><li>The labels give the type and cross-section of the cables, the rating of the circuit breakers and the sensitivity of the RCDs.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Must the diagram be drawn from bottom to top?</summary><div>The RGIE sets the content of the diagram and its symbols, not explicitly the direction of the drawing. But its official example (figure 3.1) is drawn from bottom to top, and this is common Belgian practice. Ampliplan draws it this way by default, with an option for the opposite direction.</div></details>
+    <details><summary>What does a small slanted stroke with a number on a circuit mean?</summary><div>It indicates the number of conductors in the wiring system. As the single-line diagram draws a single line per circuit, this mark tells you how many wires actually run in the cable.</div></details>
+    <details><summary>Where can I find the single-line diagram of my house?</summary><div>It is part of the installation file: signed by the installer and the approved body, it is given to the owner with the inspection report. The approved body keeps a copy for five years and can issue a duplicate (RGIE, 3.1.2.1). If it is lost or no longer matches reality, an electrician can redo it after surveying the installation.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy (subsection 3.1.2.1, figure 3.1, table 2.23).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><span></span><a class="next" href="plan-de-position.html">The position plan →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="plan-de-position.html">The position plan</a><span>The position plan shows where sockets, switches, light points and the board are in each room: content, A1, A2 references, tips for drawing it.</span></li><li><a href="symboles-electriques.html">Electrical symbols</a><span>Socket, switch, light point, circuit breaker, RCD: the electrical symbols used in Belgian diagrams, and when a legend is needed.</span></li><li><a href="dossier-installation.html">The installation file</a><span>Single-line diagram, position plans, legend, mandatory information: what the file of a Belgian electrical installation contains and how to prepare it.</span></li><li><a href="types-de-cables.html">Types of cable (XVB, VOB…)</a><span>XVB, VOB, H07V-K, H05VV-F: what these cable names mean, where to use them, and how to read a designation such as 3G2,5 on a Belgian diagram.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Board and diagrams</h2><ul class="learn-list"><li><a href="plan-de-position.html">The position plan</a><span>The position plan shows where sockets, switches, light points and the board are in each room: content, A1, A2 references, tips for drawing it.</span></li><li><a href="symboles-electriques.html">Electrical symbols</a><span>Socket, switch, light point, circuit breaker, RCD: the electrical symbols used in Belgian diagrams, and when a legend is needed.</span></li><li><a href="organiser-tableau.html">Organising the electrical board</a><span>Main RCD, 30 mA RCDs, circuit breakers, spare space and labels: how to organise a Belgian electrical board that is clear, safe and easy to troubleshoot.</span></li><li><a href="dossier-installation.html">The installation file</a><span>Single-line diagram, position plans, legend, mandatory information: what the file of a Belgian electrical installation contains and how to prepare it.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

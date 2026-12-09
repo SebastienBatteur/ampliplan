@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "Die Spannung (U, in Volt)",
+  "pageTitle": "Die elektrische Spannung (U, in Volt) erklärt — Ampliplan",
+  "description": "Die elektrische Spannung in Volt: was sie misst, warum man sie zwischen zwei Punkten misst, die wichtigen Werte (230 V, 400 V, SELV) und ihre Gefahren.",
+  "rubrique": "bases",
+  "order": 2,
+  "related": ["courant", "resistance-loi-ohm", "alternatif-mono-tri", "chute-de-tension"],
+  "retenir": [
+    "Die Spannung (U) ist der „Druck“, der den Strom fließen lässt; sie wird in <strong>Volt</strong> (V) gemessen.",
+    "Eine Spannung besteht immer <strong>zwischen zwei Punkten</strong>: Phase und Neutralleiter, Phase und Erde, zwei Phasen.",
+    "Im Haus: 230 V zwischen Phase und Neutralleiter; 400 V zwischen zwei Phasen eines Netzes 3N × 400 V.",
+    "Die 230 V sind ein Effektivwert: Die Spannung steigt in Wirklichkeit bei jeder Halbwelle bis auf etwa 325 V.",
+    "Die Spannung treibt den Strom durch den Körper: Einem Draht unter Spannung sieht man das nicht an."
+  ],
+  "faq": [
+    { "q": "Warum zeigt mein Multimeter 236 V und nicht 230 V an?", "a": "230 V ist der Nennwert des Netzes. Die tatsächliche Spannung schwankt um einige Prozent, je nach Uhrzeit, Belastung des Viertels und Entfernung zum Transformator. Ein kleiner Unterschied ist normal." },
+    { "q": "Welche Spannung ist gefährlich?", "a": "Die Gefahr hängt vom Strom ab, der durch den Körper fließt, also von der Spannung und vom Widerstand des Körpers (trockene oder nasse Haut). Die A.O.E.A. legt Grenzspannungen je nach Zustand der Haut fest: 50 V Wechselspannung bei trockener Haut, 25 V bei nasser Haut, 12 V bei einem eingetauchten Körper (A.O.E.A., 2.4.1). Die Sicherheitskleinspannung (SELV) bleibt unter diesen Grenzen. Die 230 V im Haus können tödlich sein." },
+    { "q": "Kann ein Draht, der nichts berührt, unter Spannung stehen?", "a": "Ja. Ein mit der Phase verbundener Draht steht unter Spannung, auch wenn kein Gerät läuft: Die Spannung ist da, es fehlt nur der geschlossene Stromkreis, damit Strom fließt. Schließt sich dieser Stromkreis über Ihren Körper, erleiden Sie eine Körperdurchströmung." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Grundlagenlehrbücher der Elektrotechnik (Spannung, Effektivwert, Scheitelwert)." },
+    { "label": "Elektrische Einheiten: sbg-energy.com", "url": "https://sbg-energy.com/unites-electriques" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Die <a href="lexique.html#tension">Spannung</a> ist die Größe, die man auf allen Typenschildern liest: 230 V auf einer Lampe, 12 V auf einem Netzteil, 400 V auf einem dreiphasigen Kochfeld. Sie „drückt“ den Strom durch die Drähte. Zu verstehen, was sie darstellt und zwischen welchen Punkten sie gemessen wird, ist der Schlüssel zum sicheren Arbeiten.</p>
+
+<h2 id="definition">Ein Unterschied zwischen zwei Punkten</h2>
+<p>Die Spannung, mit <strong>U</strong> bezeichnet, wird in <a href="lexique.html#volt">Volt</a> (V) gemessen. Man nennt sie auch „Potentialdifferenz“, und das wichtige Wort ist <em>Differenz</em>: Eine Spannung besteht immer <strong>zwischen zwei Punkten</strong>. Zu sagen „dieser Draht hat 230 V“ ist eine Abkürzung für „zwischen diesem Draht und dem Neutralleiter (oder der Erde) liegen 230 V“.</p>
+<p>Im Bild des Wassers entspricht die Spannung dem Druckunterschied zwischen zwei Stellen eines Rohrs. Gibt es keinen Unterschied, bewegt sich das Wasser nicht, selbst wenn der Druck überall hoch ist. Ebenso fließt durch einen Vogel, der auf einem einzigen Draht einer Leitung sitzt, kein Strom: Seine beiden Füße liegen auf demselben Potential.</p>
+<p>Eine Spannung kann ohne Strom bestehen. Eine Steckdose, an der nichts angeschlossen ist, hat 230 V zwischen ihren beiden Löchern, aber es fließt kein Strom, solange man kein Gerät einsteckt. Deshalb kann ein Draht „in Ruhe“ gefährlich sein.</p>
+
+<h2 id="valeurs">Die wichtigen Werte</h2>
+<table>
+  <thead><tr><th>Beispiel</th><th>Spannung</th></tr></thead>
+  <tbody>
+    <tr><td>Rundzelle AA</td><td>1,5 V</td></tr>
+    <tr><td>USB-Ladegerät</td><td>5 V (beim Schnellladen manchmal mehr)</td></tr>
+    <tr><td>Autobatterie, Netzteil für LED-Streifen</td><td>12 V oder 24 V</td></tr>
+    <tr><td>Steckdose, Beleuchtung im Haus</td><td>230 V</td></tr>
+    <tr><td>Zwischen zwei Phasen eines Netzes 3N × 400 V</td><td>400 V</td></tr>
+    <tr><td>Leitungen des Verteil- und Übertragungsnetzes</td><td>von einigen tausend bis zu mehreren hunderttausend Volt</td></tr>
+  </tbody>
+</table>
+<p>In Belgien trifft man auf zwei Netzarten: das Netz 3N × 400 V (drei Phasen und ein Neutralleiter, 230 V zwischen einer Phase und dem Neutralleiter) und das Netz 3 × 230 V, ohne Neutralleiter, bei dem die 230 V zwischen zwei Phasen liegen. Beide werden in <a href="alternatif-mono-tri.html">Wechselstrom, einphasig und dreiphasig</a> erklärt.</p>
+
+<h2 id="tbts">Die Sicherheitskleinspannung</h2>
+<p>Unterhalb einer bestimmten Schwelle kann die Spannung keinen gefährlichen Strom durch den Körper treiben. Diese Schwelle, vereinbarter Grenzwert der Berührungsspannung genannt, hängt vom Zustand der Haut ab: bei Wechselspannung 50 V für trockene oder schweißfeuchte Haut, 25 V für nasse Haut und 12 V für einen in Wasser eingetauchten Körper (A.O.E.A., 2.4.1, Tabelle 2.3). Die <a href="lexique.html#tbts">SELV</a>, die Sicherheitskleinspannung, überschreitet diese Grenze selbst im Fehlerfall nicht. Man verwendet sie für Klingeln, manche Beleuchtungen, Spielzeug oder Geräte in der Nähe von Wasser, wo die niedrigeren Werte gelten. Sie stammt aus einer Sicherheitsstromquelle, zum Beispiel einem Sicherheitstransformator oder einer Batterie, und ihre Stromkreise sind von den 230-V-Stromkreisen getrennt (A.O.E.A., 4.2.5.3).</p>
+
+<h2 id="efficace">230 V: ein „Effektivwert“</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Kurve der Netzspannung über zwei Perioden: Sie steigt bis auf etwa 325 Volt, geht wieder durch null, sinkt bis auf minus 325 Volt und steigt wieder. Eine gestrichelte Linie markiert den Effektivwert von 230 Volt, niedriger als der Scheitelwert.">
+    <path d="M80 25 V255 M80 140 H610"/>
+    <text class="m" x="72" y="144" text-anchor="end">0 V</text>
+    <text class="m" x="88" y="22">U</text>
+    <text class="m" x="610" y="158" text-anchor="end">Zeit</text>
+    <path class="thin dash" d="M80 40 H600"/>
+    <path class="acc dash" d="M80 69 H600"/>
+    <text class="m" x="600" y="34" text-anchor="end">Scheitelwert: 325 V</text>
+    <text class="t-acc b" x="600" y="63" text-anchor="end">Effektivwert: 230 V</text>
+    <polyline class="ph" points="80 140 88.1 120.5 96.3 101.7 104.4 84.4 112.5 69.3 120.6 56.9 128.8 47.6 136.9 41.9 145 40 153.1 41.9 161.3 47.6 169.4 56.9 177.5 69.3 185.6 84.4 193.8 101.7 201.9 120.5 210 140 218.1 159.5 226.3 178.3 234.4 195.6 242.5 210.7 250.6 223.1 258.8 232.4 266.9 238.1 275 240 283.1 238.1 291.3 232.4 299.4 223.1 307.5 210.7 315.6 195.6 323.8 178.3 331.9 159.5 340 140 348.1 120.5 356.3 101.7 364.4 84.4 372.5 69.3 380.6 56.9 388.8 47.6 396.9 41.9 405 40 413.1 41.9 421.3 47.6 429.4 56.9 437.5 69.3 445.6 84.4 453.8 101.7 461.9 120.5 470 140 478.1 159.5 486.3 178.3 494.4 195.6 502.5 210.7 510.6 223.1 518.8 232.4 526.9 238.1 535 240 543.1 238.1 551.3 232.4 559.4 223.1 567.5 210.7 575.6 195.6 583.8 178.3 591.9 159.5 600 140"/>
+    <path class="thin" d="M80 253 V263 M80 258 H340 M340 253 V263"/>
+    <text class="m" x="210" y="278" text-anchor="middle">eine Periode (davon 50 pro Sekunde)</text>
+  </svg>
+  <figcaption>Die Netzspannung schwingt ständig. Sie steigt bis auf etwa 325 V, aber ihr Effektivwert, den die Multimeter anzeigen und mit dem man rechnet, beträgt 230 V.</figcaption>
+</figure>
+<p>Die Netzspannung ist eine Wechselspannung: Sie schwingt 50-mal pro Sekunde zwischen einem positiven und einem negativen Wert. Die Zahl 230 V ist nicht ihr Höchstwert, sondern ihr <strong>Effektivwert</strong>: der Wert einer Gleichspannung, die einen Widerstand genau gleich stark erwärmen würde. In Wirklichkeit steigt die Spannung bei jeder Halbwelle bis auf etwa <strong>325 V</strong> (230 × 1,414) und geht dann wieder durch null.</p>
+<p>Den Effektivwert zeigen die Multimeter an, und mit ihm rechnet man in allen Berechnungen (P = U × I, U = R × I). Aber die Isolierungen der Kabel und Geräte müssen den Scheitelwert aushalten, und mehr. Siehe auch die Seite über die <a href="https://sbg-energy.com/frequence-50hz">Frequenz von 50 Hz</a>.</p>
+
+<h2 id="mesurer">Eine Spannung messen</h2>
+<p>Man misst eine Spannung mit einem Voltmeter (oder einem Multimeter in Stellung V~ für Wechselspannung), indem man die beiden Prüfspitzen an die beiden zu vergleichenden Punkte hält: <strong>parallel</strong> zu dem, was man misst, ohne etwas abzuklemmen. Am Netz ist das eine Messung unter Spannung: Sie erfordert ein für diesen Zweck vorgesehenes Gerät (auf dem Gerät angegebene Messkategorie, CAT III oder höher), Messleitungen in gutem Zustand und eine Ausbildung. Ohne das überlassen Sie sie einem Elektriker. Drei Messungen sind an einer Steckdose oder einem Stromkreis üblich:</p>
+<ul>
+  <li>Phase – Neutralleiter: etwa 230 V;</li>
+  <li>Phase – Erde: etwa 230 V in einem Netz 3N × 400 V (in einem Netz 3 × 230 V im Normalbetrieb etwa 133 V, aber dieser Wert kann schwanken);</li>
+  <li>Neutralleiter – Erde: nahe 0 V (in einem Netz 3N × 400 V).</li>
+</ul>
+<p>Um vor einem Eingriff die Spannungsfreiheit festzustellen, verwendet man einen geeigneten, für diesen Zweck konstruierten Spannungsprüfer, und man kontrolliert vor und nach der Messung, dass er funktioniert. Man prüft alle Leiter und verhindert während der Arbeit das Wiedereinschalten (Leitungsschutzschalter verriegelt oder gekennzeichnet). Ein einfacher Phasenprüfer-Schraubendreher genügt nicht, um zu garantieren, dass ein Stromkreis spannungsfrei ist.</p>
+
+<h2 id="chute">Die Spannung sinkt entlang der Kabel</h2>
+<p>Ein Kabel hat einen kleinen <a href="resistance-loi-ohm.html">Widerstand</a>. Fließt ein Strom hindurch, geht unterwegs ein Teil der Spannung „verloren“: Das ist der <a href="lexique.html#chute-de-tension">Spannungsfall</a>. Bei einem langen Kabel mit kleinem Querschnitt, das ein großes Gerät versorgt, kann er störend werden (Motor, der sich schwertut, Beleuchtung, die dunkler wird). Man begrenzt ihn durch die Wahl eines passenden Querschnitts: siehe <a href="chute-de-tension.html">Der Spannungsfall</a>.</p>
+
+<h2 id="danger">Spannung und Gefahr</h2>
+<p>Die Spannung treibt den Strom durch den menschlichen Körper, wenn dieser einen Stromkreis schließt, zum Beispiel zwischen einer Phase und dem Boden. Je höher die Spannung und je feuchter die Haut, desto stärker ist dieser Strom. <strong>Schalten Sie vor jedem Eingriff den Stromkreis im Verteiler ab, sichern Sie ihn gegen Wiedereinschalten und stellen Sie die Spannungsfreiheit fest</strong>, mit einem geeigneten Gerät: Das ist der einzige Weg, sicher zu sein, dass ein Draht nicht mehr gefährlich ist.</p>

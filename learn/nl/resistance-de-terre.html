@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "De spreidingsweerstand van de aarding",
+  "pageTitle": "Aardingsweerstand: wat betekenen 30 Ω en 100 Ω? — Ampliplan",
+  "description": "Spreidingsweerstand van de aardverbinding: wat ze meet, hoe men ze meet, en hoe Ampliplan de drempels van 30 Ω en 100 Ω leest.",
+  "rubrique": "controles",
+  "order": 4,
+  "related": ["mise-a-la-terre", "differentiel", "controle-organisme-agree", "liaisons-equipotentielles"],
+  "retenir": [
+    "De spreidingsweerstand geeft aan hoe makkelijk de foutstroom van de aardverbinding naar de bodem gaat.",
+    "Hoe <strong>kleiner</strong> ze is, hoe lager de spanning blijft die op een foutieve massa verschijnt.",
+    "Het AREI eist minder dan <strong>100 Ω</strong> in een huishoudelijke installatie; boven <strong>30 Ω</strong> zijn bijkomende differentiëlen vereist. Ampliplan past deze twee drempels toe.",
+    "De aardverbinding is een aardingslus op de bodem van de bouwput (verplicht in een nieuw gebouw met voldoende diepe funderingen) of aardingspennen; de waarde varieert met de vochtigheid van de bodem.",
+    "De meting gebeurt met een speciaal toestel, door de installateur of het erkend organisme."
+  ],
+  "faq": [
+    { "q": "Mijn aarding meet 45 Ω: is dat erg?", "a": "Een waarde tussen 30 en 100 Ω blijft door het AREI toegelaten op voorwaarde dat de bijkomende differentiëlen aanwezig zijn die voor dat geval voorzien zijn (AREI, 4.2.4.3 b); zonder die differentiëlen is de installatie niet conform. Ampliplan controleert deze differentiëlen op het schema en meldt wat ontbreekt. Ga de voorwaarden van het AREI na met uw installateur of het erkend organisme, en bekijk of de aardverbinding verbeterd kan worden." },
+    { "q": "Hoe verbeter ik een te hoge aarding?", "a": "Meestal door een of meer aardingspennen toe te voegen die onderling verbonden zijn, door de verbindingen van de aardgeleider na te kijken, of door een gecorrodeerde aardverbinding te herstellen. Het is werk voor een elektricien, gevolgd door een nieuwe meting." },
+    { "q": "Mag ik de aarding op een waterleiding aansluiten?", "a": "Nee, een leiding is geen aardverbinding: in een huishoudelijke installatie laat het AREI alleen de aardverbindingen toe die het beschrijft (aardingslus, horizontaal ingegraven geleider, staven, pennen of verticaal ingeslagen geleider) (AREI, 5.4.2.1). De metalen leidingen worden met de aardingsstrip verbonden via de equipotentiale verbindingen." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Ampliplan: regels over de aardingsweerstand (30 Ω en 100 Ω) en pagina “Metingen en testen” van het afgedrukte dossier." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De hele doeltreffendheid van de bescherming tegen fouten berust op een laatste schakel: de <strong>aardverbinding</strong>, ingegraven onder het huis. Haar <a href="lexique.html#resistance-de-terre">spreidingsweerstand</a> zegt hoe makkelijk de foutstroom in de bodem kan wegvloeien. Het is een van de metingen die het erkend organisme bij de keuring doet.</p>
+
+<h2 id="principe">Wat deze waarde voorstelt</h2>
+<p>Wanneer een toestel van <a href="lexique.html#classe-i">klasse I</a> een fout heeft (een fase die zijn metalen behuizing raakt), volgt de foutstroom de <a href="lexique.html#conducteur-de-protection">beschermingsgeleider</a> tot aan de aardingsstrip, dan de aardverbinding, dan de bodem. De bodem is geen perfecte geleider: hij biedt weerstand aan de doorgang van de stroom. Die weerstand, tussen de aardverbinding en de “verre aarde”, noemt men de spreidingsweerstand. Ze wordt uitgedrukt in <a href="lexique.html#ohm">ohm</a>.</p>
+<p>Tijdens de fout krijgt de behuizing van het toestel een spanning ten opzichte van de bodem. Volgens de <a href="resistance-loi-ohm.html">wet van Ohm</a> is die spanning ongeveer gelijk aan de aardingsweerstand vermenigvuldigd met de lekstroom. Een voorbeeld om het concreet te maken: een lek van 0,3 A (de drempel van een differentieel van 300 mA) geeft ongeveer 9 V op een aarding van 30 Ω, maar 30 V op een aarding van 100 Ω. Een lage aardingsweerstand houdt de foutspanningen dus laag, en het <a href="differentiel.html">differentieel</a> schakelt uit voordat de situatie gevaarlijk wordt.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Weg van de foutstroom: in een toestel van klasse I raakt de fase de behuizing. De stroom volgt de beschermingsgeleider tot aan de aardingsstrip, dan de aardgeleider tot aan de aardverbinding die in de bodem steekt, en verspreidt zich in de bodem. De spreidingsweerstand is de weerstand die de bodem aan deze stroom biedt; de spanning van de behuizing is ongeveer gelijk aan de aardingsweerstand vermenigvuldigd met de lekstroom.">
+    <rect class="box" x="20" y="40" width="150" height="90" rx="10"/>
+    <text class="b" x="95" y="68" text-anchor="middle">Toestel</text>
+    <text class="m" x="95" y="88" text-anchor="middle">klasse I</text>
+    <text class="s t-bad" x="95" y="112" text-anchor="middle">fase → behuizing</text>
+    <text class="m" x="235" y="58" text-anchor="middle">beschermings-</text>
+    <text class="m" x="235" y="74" text-anchor="middle">geleider</text>
+    <path class="pe" d="M170 85 H300"/>
+    <path class="pe2" d="M170 85 H300"/>
+    <path class="acc thin" d="M205 100 H265 M265 100 l -7 -4 M265 100 l -7 4"/>
+    <rect class="box" x="300" y="55" width="120" height="60" rx="10"/>
+    <text class="b" x="360" y="80" text-anchor="middle">Aardings-</text>
+    <text class="m" x="360" y="100" text-anchor="middle">strip</text>
+    <text class="m" x="535" y="70" text-anchor="middle">spanning van de behuizing</text>
+    <text class="m" x="535" y="88" text-anchor="middle">≈ R aarding × I lek</text>
+    <path class="pe" d="M360 115 V170"/>
+    <path class="pe2" d="M360 115 V170"/>
+    <path class="acc thin" d="M345 125 V160 M345 160 l -4 -7 M345 160 l 4 -7"/>
+    <text class="m" x="375" y="147">aardgeleider</text>
+    <path class="thin" d="M15 170 H625"/>
+    <text class="m" x="30" y="192">bodem</text>
+    <rect class="f-ink" x="355" y="170" width="10" height="70"/>
+    <text class="m" x="380" y="212">aardverbinding</text>
+    <path class="acc thin" d="M370 238 L440 262 M440 262 l -9.2 2.1 M440 262 l -5.9 -7.3"/>
+    <path class="acc thin" d="M350 238 L280 262 M280 262 l 9.2 2.1 M280 262 l 5.9 -7.3"/>
+    <path class="acc thin" d="M360 244 V272 M360 272 l -5 -8 M360 272 l 5 -8"/>
+    <text class="m" x="455" y="266">spreidingsweerstand</text>
+  </svg>
+  <figcaption>Bij een fout gaat de stroom via de beschermingsgeleider en de aardverbinding, en verspreidt hij zich dan in de bodem. Hoe kleiner de spreidingsweerstand, hoe lager de spanning op de behuizing blijft.</figcaption>
+</figure>
+<h2 id="seuils">Wat het AREI zegt, en hoe Ampliplan het toepast</h2>
+<p>Het AREI vraagt een spreidingsweerstand die “zo klein mogelijk” is en, voor een huishoudelijke installatie, <strong>kleiner dan 100 Ω</strong> (AREI, 4.2.3.2). Boven 30 Ω blijft de installatie toelaatbaar, maar met bijkomende differentiëlen (AREI, 4.2.4.3 b). Een gemeenschappelijke aardverbinding van een appartementsgebouw (verplicht voor gebouwen die vanaf 1 juni 2020 gebouwd zijn) moet zelf ten hoogste 30 Ω bedragen (AREI, 5.4.2.1 c).</p>
+<p>In het tabblad Project van Ampliplan voert u de “Spreidingsweerstand van de aardverbinding” in ohm in. De toepassing beoordeelt ze zo:</p>
+<table>
+  <thead><tr><th>Gemeten waarde</th><th>Wat Ampliplan toont</th></tr></thead>
+  <tbody>
+    <tr><td>30 Ω of minder</td><td>Conform, zonder aanvullende maatregel (de pagina “Metingen en testen” toont de eis “&lt; 100 Ω (boven 30 Ω: aanvullende maatregelen)”).</td></tr>
+    <tr><td>Meer dan 30 Ω, minder dan 100 Ω</td><td>Aanvullende maatregelen vereist; Ampliplan controleert de maatregelen die getekend zijn en meldt wat ontbreekt (non-conformiteit voor een installatie begonnen sinds 1 juni 2023, te controleren punt daarvoor). Minstens <strong>twee</strong> differentiëlen van 30 mA voor de stroombanen die er een moeten hebben, elk met <strong>ten hoogste 16 contactdozen</strong> (een vast toestel, of een groep vaste toestellen met eenzelfde bediening, telt als een contactdoos); en, voor de stroombanen die rechtstreeks achter het algemene differentieel aangesloten zijn (vaste toestellen…), een differentieel van <strong>ten hoogste 100 mA</strong> per stroombaan of groep stroombanen (AREI, 4.2.4.3 b).</td></tr>
+    <tr><td>100 Ω of meer</td><td>Non-conformiteit: voor een huishoudelijke installatie eist het AREI een spreidingsweerstand kleiner dan 100 Ω. De aardverbinding moet vóór de keuring verbeterd worden.</td></tr>
+  </tbody>
+</table>
+<figure class="illu">
+  <svg viewBox="0 0 640 170" role="img" aria-label="Schaal van de drempels van Ampliplan voor de spreidingsweerstand van de aarding: van 0 tot 30 ohm, conform (eis kleiner dan of gelijk aan 30 ohm); van meer dan 30 tot 100 ohm, waarschuwing, aanvullende maatregelen zijn vereist (differentiëlen van 30 mA); boven 100 ohm, niet conform, de aardverbinding moet verbeterd worden.">
+    <text class="m" x="320" y="36" text-anchor="middle">Spreidingsweerstand van de aarding: drempels van Ampliplan</text>
+    <rect class="f-good thin" x="40" y="50" width="180" height="36"/>
+    <rect class="f-warn thin" x="220" y="50" width="190" height="36"/>
+    <rect class="f-bad thin" x="410" y="50" width="190" height="36"/>
+    <text class="b t-good" x="130" y="73" text-anchor="middle">Conform</text>
+    <text class="b" x="315" y="73" text-anchor="middle">Waarschuwing</text>
+    <text class="b t-bad" x="505" y="73" text-anchor="middle">Niet conform</text>
+    <path class="thin" d="M40 86 V94 M220 86 V94 M410 86 V94"/>
+    <text class="m" x="40" y="110" text-anchor="middle">0 Ω</text>
+    <text class="m" x="220" y="110" text-anchor="middle">30 Ω</text>
+    <text class="m" x="410" y="110" text-anchor="middle">100 Ω</text>
+    <text class="m" x="130" y="134" text-anchor="middle">geen aanvullende maatregel</text>
+    <text class="m" x="315" y="134" text-anchor="middle">aanvullende maatregelen</text>
+    <text class="s" x="315" y="152" text-anchor="middle">(differentiëlen 30 mA)</text>
+    <text class="m" x="505" y="134" text-anchor="middle">aardverbinding verbeteren</text>
+  </svg>
+  <figcaption>De drie zones die Ampliplan toepast (schaal niet evenredig). Tussen 30 en 100 Ω beslist het erkend organisme volgens de voorwaarden van het AREI.</figcaption>
+</figure>
+<p>Deze drempels zijn die welke de toepassing hanteert om u te helpen de keuring voor te bereiden. Het tussengeval, tussen 30 en 100 Ω, hangt af van de werkelijk geïnstalleerde differentiëlen: het erkend organisme beslist, aangezien zijn verslag bevestigt dat de differentiëlen afgestemd zijn op de gemeten aardingsweerstand (AREI, 6.4.6.4).</p>
+
+<h2 id="prise-de-terre">De aardverbinding zelf</h2>
+<p>Twee uitvoeringen komen vaak voor in een huis:</p>
+<ul>
+  <li>de <a href="lexique.html#boucle-de-terre">aardingslus</a>: een naakte koperen geleider (minstens 35 mm²) op de bodem van de bouwput gelegd, loodrecht onder de buitenmuren, bij de bouw. Ze is <strong>verplicht</strong> voor elk nieuw gebouw waarvan de funderingen minstens 60 cm diep gaan (AREI, 5.4.2.1 b), en biedt een groot contact met de bodem;</li>
+  <li>de <a href="lexique.html#piquet-de-terre">aardingspen</a>: een metalen staaf die in de grond geslagen wordt (minstens 1,50 m). Het AREI maakt er een aanvullende aardverbinding van, gebruikt wanneer er geen lus gelegd kan worden, vaak in bestaande gebouwen, of wanneer de lus geen voldoende lage waarde geeft. Verschillende pennen die onderling verbonden zijn en voldoende ver uit elkaar staan, verlagen de weerstand.</li>
+</ul>
+<p>De aardverbinding is met de aardingsstrip van het verdeelbord verbonden via de aardgeleider, langs een aardingsonderbreker (een losneembare klem) waarmee ze van de installatie gescheiden kan worden om ze te meten. Zie <a href="mise-a-la-terre.html">De aarding</a>.</p>
+
+<h2 id="variations">Waarom de waarde varieert</h2>
+<ul>
+  <li><strong>De aard van de bodem</strong>: een vochtige kleibodem geleidt beter dan een zandige, rotsachtige of zeer droge bodem.</li>
+  <li><strong>Het seizoen</strong>: na een droge zomer is de weerstand vaak hoger dan in de winter. Een waarde net onder de drempel kan die enkele maanden later overschrijden.</li>
+  <li><strong>De veroudering</strong>: een gecorrodeerde verbinding tussen de aardgeleider en de pen, of een slecht aangedraaide aardingsonderbreker, verhogen de gemeten waarde.</li>
+  <li><strong>Werken</strong>: een terras, een betonnen oprit of een drainage wijzigen soms de vochtigheid rond een pen.</li>
+</ul>
+
+<h2 id="mesure">Hoe men ze meet</h2>
+<p>De meting gebeurt met een <strong>speciaal toestel</strong> (een aardingsmeter of een installatietester). Het AREI bepaalt dat ze bij elke gelijkvormigheidscontrole gemeten wordt, door het erkend organisme (AREI, 6.4.5.2); de installateur meet ze meestal ook. Er bestaan verschillende methoden: met hulpelektroden die op afstand van de aardverbinding in de grond gestoken worden, of met een meettang. Het principe blijft hetzelfde: een gekende stroom laten vloeien tussen de aardverbinding en de bodem, de spanning meten die daaruit volgt, en er de weerstand uit afleiden.</p>
+<p>Het is geen meting om zelf te doen: het openen van de aardingsonderbreker ontneemt de hele installatie haar bescherming tijdens de meting, en een slecht uitgevoerde meting geeft een misleidende waarde.</p>
+
+<h2 id="ameliorer">Als de aarding te hoog is</h2>
+<p>De elektricien kijkt eerst de verbindingen na (aardingsonderbreker, aansluiting op de pen), en voegt indien nodig bijkomende pennen toe die met de bestaande aardverbinding verbonden worden. Een nieuwe meting bevestigt het resultaat. De <a href="liaisons-equipotentielles.html">equipotentiale verbindingen</a> vervangen geen goede aardverbinding: ze verbinden de massa’s onderling, maar het wegvloeien naar de bodem blijft de taak van de aardverbinding.</p>
+<p>In <a href="../app/">Ampliplan</a> wordt een nieuwe installatie zonder getekende aardverbinding als niet conform gemeld; voor een bestaande installatie vraagt de toepassing om haar aanwezigheid ter plaatse vast te stellen en haar weerstand te meten. Zie ook <a href="controle-organisme-agree.html">De keuring door een erkend organisme</a>.</p>

@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "De aarding",
+  "pageTitle": "De aarding: aardingslus, aardingspen, aardingsonderbreker — Ampliplan",
+  "description": "Waartoe de aarding van een installatie dient, aardingslus of aardingspen, rol van de aardingsonderbreker en de strip, en na te streven aardingsweerstanden.",
+  "rubrique": "protections",
+  "order": 5,
+  "related": ["resistance-de-terre", "differentiel", "liaisons-equipotentielles", "couleurs-des-fils"],
+  "retenir": [
+    "De aarding biedt de foutstroom een veilige weg, zodat hij niet door een persoon loopt die een defect toestel aanraakt.",
+    "Ze werkt <strong>samen met het differentieel</strong>: de lekstroom vloeit weg via de aarde en het differentieel schakelt uit.",
+    "De aardverbinding is een <strong>aardingslus</strong> op de bodem van de funderingssleuf, verplicht voor een huishoudelijke installatie in een nieuw gebouw waarvan de funderingssleuf minstens 60 cm diep is, indien nodig aangevuld, of vervangen wanneer ze onmogelijk is, door <strong>aardingspennen</strong> of een ingegraven geleider.",
+    "Met de aardingsonderbreker kunt u de aardverbinding van de installatie scheiden om haar weerstand te meten.",
+    "In een woning eist het AREI een aardingsweerstand <strong>kleiner dan 100 Ω</strong>; boven 30 Ω eist het bovendien bijkomende differentiëlen (AREI, 4.2.4.3 b)."
+  ],
+  "faq": [
+    { "q": "Mijn oude woning heeft geen aarding: is dat gevaarlijk?", "a": "Zonder aarding kan een defect metalen omhulsel onder spanning blijven tot iemand het aanraakt; een differentieel van 30 mA verkleint dat risico sterk, maar vervangt de aarding niet. Een aardverbinding laten aanleggen door een elektricien is een belangrijke verbetering. De controle door een erkend organisme zal uitwijzen wat in uw geval vereist is." },
+    { "q": "Mag ik de aarding verbinden met een waterleiding?", "a": "Een waterleiding mag niet als aardverbinding dienen: ze kan over een deel van haar traject uit kunststof bestaan, of ooit vervangen worden. De metalen leidingen die het gebouw binnenkomen, worden daarentegen wel met de aarde verbonden via de equipotentiale verbindingen." },
+    { "q": "Waarom is de aarding altijd groen-geel?", "a": "Zodat niemand ze verwart met een andere geleider: in een conforme installatie is groen-geel voorbehouden voor de beschermingsgeleider, en de geïsoleerde beschermingsgeleider is groen-geel, op enkele uitzonderingen na die het AREI voorziet (sommige soepele of voorgemonteerde kabels). Een oude installatie kan ook een aarding in een andere kleur hebben, of zelfs een verkeerd gebruikte groen-gele draad. De kleur bewijst dus nooit de functie van een draad: enkel een controle met een geschikt toestel kan dat." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "AREI, Boek 1: 4.2.3.2 (spreidingsweerstand kleiner dan 100 Ω), 4.2.4.3 b (boven 30 Ω), 5.4.2.1 (aardingslus en bijkomende aardelektroden), 5.4.3 (beschermingsgeleiders, aardingsonderbreker)." },
+    { "label": "Ampliplan: regels R-EARTH-MISSING, R-EARTH-30 en R-EARTH-VALUE van de controlehulp (src/rules/be/rgie.ts)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De <strong>aarding</strong> verbindt de metalen delen van de installatie en van de toestellen met de grond, via een net van groen-gele geleiders. In het dagelijks leven merkt u er niets van, maar ze wordt essentieel op de dag dat een toestel een defect vertoont: ze voorkomt dat het omhulsel onder spanning blijft, en ze laat het <a href="differentiel.html">differentieel</a> uitschakelen.</p>
+
+<h2 id="pourquoi">Waarom een aarding?</h2>
+<p>Stel u een wasmachine met een metalen omhulsel voor waarvan een versleten interne draad de plaat raakt. Zonder aarding staat het omhulsel op 230 V ten opzichte van de grond. Er gebeurt niets… tot iemand het aanraakt met de voeten op een vochtige tegelvloer: de stroom loopt dan door zijn lichaam naar de grond. Dat is <a href="lexique.html#electrisation">elektrisering</a>, soms dodelijk.</p>
+<p>Met een aarding is het omhulsel met de grond verbonden via een geleider met een zeer kleine weerstand. Op het moment van het defect vloeit de stroom langs die weg weg: de spanning van het omhulsel blijft beperkt en het differentieel, dat ziet dat een deel van de stroom niet via de nulgeleider terugkeert, schakelt de stroombaan uit. Aarding en differentieel vormen dus een geheel: het ene opent de weg, het andere schakelt uit.</p>
+
+<h2 id="elements">De onderdelen van een aardingsinstallatie</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Woning in doorsnede. Op de bodem van de funderingssleuf, onder de buitenmuren, de aardingslus (de aardverbinding). De aardgeleider loopt omhoog tot de aardingsstrip van het verdeelbord, via de aardingsonderbreker. Vanaf de strip lopen de groen-gele beschermingsgeleiders naar het lichtpunt, naar de contactdoos, en via de contactdoos naar het omhulsel van de wasmachine.">
+    <rect class="f-warn" x="15" y="230" width="610" height="75"/>
+    <path class="thin" d="M60 230 V70 L320 20 L580 70 V230"/>
+    <path d="M15 230 H625"/>
+    <rect class="box" x="60" y="230" width="30" height="40"/>
+    <rect class="box" x="550" y="230" width="30" height="40"/>
+    <rect class="box" x="100" y="100" width="120" height="110" rx="10"/>
+    <path class="pe" d="M55 282 H585"/>
+    <path class="pe2" d="M55 282 H585"/>
+    <path class="pe" d="M130 190 V282"/>
+    <path class="pe2" d="M130 190 V282"/>
+    <path class="pe" d="M180 100 V80 H400 V88"/>
+    <path class="pe2" d="M180 100 V80 H400 V88"/>
+    <path class="pe" d="M205 185 H290 M330 185 H430"/>
+    <path class="pe2" d="M205 185 H290 M330 185 H430"/>
+    <text class="b" x="160" y="122" text-anchor="middle">Verdeelbord</text>
+    <text class="m" x="160" y="172" text-anchor="middle">aardingsstrip</text>
+    <rect class="f-ink" x="115" y="180" width="90" height="10"/>
+    <rect class="box" x="122" y="213" width="16" height="12" rx="2"/>
+    <text class="m" x="145" y="224">onderbreker</text>
+    <circle cx="400" cy="100" r="12"/>
+    <path d="M392 92 L408 108 M392 108 L408 92"/>
+    <text class="m" x="420" y="104">lichtpunt</text>
+    <text class="m" x="200" y="70">beschermingsgeleiders</text>
+    <rect class="box" x="290" y="165" width="40" height="40" rx="8"/>
+    <circle cx="303" cy="185" r="4"/>
+    <circle cx="317" cy="185" r="4"/>
+    <text class="m" x="310" y="222" text-anchor="middle">contactdoos</text>
+    <rect class="box" x="430" y="140" width="100" height="90" rx="10"/>
+    <text class="b" x="480" y="190" text-anchor="middle">Wasmachine</text>
+    <text class="m" x="140" y="262">aardgeleider</text>
+    <text class="m" x="320" y="302" text-anchor="middle">aardingslus (aardverbinding)</text>
+  </svg>
+  <figcaption>Het hele aardingsnet komt samen op de strip van het verdeelbord: aan de ene kant de aardingslus op de bodem van de funderingssleuf, via de aardingsonderbreker; aan de andere kant de groen-gele beschermingsgeleiders van elke stroombaan.</figcaption>
+</figure>
+<ul>
+  <li><strong>De aardverbinding</strong>: het ingegraven deel, in contact met de grond.</li>
+  <li><strong>De aardgeleider</strong>: hij verbindt de aardverbinding met het verdeelbord, via de aardingsonderbreker.</li>
+  <li><strong>De aardingsstrip</strong> (of hoofdaardingsklem): in het verdeelbord komen daar de aardgeleider, de <a href="lexique.html#conducteur-de-protection">beschermingsgeleiders</a> van de stroombanen en de <a href="liaisons-equipotentielles.html">equipotentiale verbindingen</a> samen.</li>
+  <li><strong>De beschermingsgeleiders</strong>: de groen-gele draad van elke kabel, die tot aan elke contactdoos, elk lichtpunt en elk toestel van <a href="lexique.html#classe-i">klasse I</a> loopt (toestel met een metalen omhulsel dat met de aarde verbonden is).</li>
+</ul>
+
+<h2 id="boucle-piquet">Aardingslus of aardingspen</h2>
+<p>De <a href="lexique.html#boucle-de-terre">aardingslus</a> is een geleider in blank koper (of verlood koper in corrosieve grond) van minstens 35 mm², op de bodem van de funderingssleuf aangebracht loodrecht onder de buitenmuren, die rond het gebouw loopt. Hij wordt bedekt met goede aarde, raakt noch het beton noch de wapening van de funderingen, en zijn uiteinden blijven toegankelijk. Voor een huishoudelijke installatie is hij in elk nieuw gebouw waarvan de bodem van de funderingssleuf van een gedeelte of de gehele fundering minstens 60 cm diep ligt <strong>verplicht</strong> (AREI, 5.4.2.1 b): hij wordt aan het begin van de werf geplaatst, vóór het storten van de funderingen, en hij biedt een groot contactoppervlak met de grond. De elektricien die op het einde van de werf komt, kan hem dus niet meer plaatsen: u moet er al bij de ruwbouw aan denken.</p>
+<p>De <a href="lexique.html#piquet-de-terre">aardingspen</a> is een metalen staaf die verticaal in de grond wordt gedreven, over minstens 1,50 m. Het AREI rekent hem tot de “bijkomende aardelektroden”, samen met de horizontaal ingegraven geleider: men gebruikt hem wanneer er geen lus kan worden aangelegd, bijvoorbeeld in een bestaand gebouw, of wanneer de lus geen voldoende lage waarde geeft. Als één pen niet volstaat, voegt men er andere toe, op afstand van elkaar en onderling verbonden.</p>
+<p>De kwaliteit van de aardverbinding hangt sterk af van de bodem: een vochtige kleibodem geleidt beter dan een droge, zanderige of rotsachtige bodem.</p>
+
+<h2 id="sectionneur">De aardingsonderbreker</h2>
+<p>De aardingsonderbreker is een losneembare inrichting op de aardgeleider, tussen de aardverbinding en de strip. Door hem te openen, wat enkel met gereedschap mogelijk is (AREI, 5.4.3.5), scheidt u de aardverbinding van de rest van de installatie: dat is onmisbaar om haar weerstand correct te meten. Hij moet bereikbaar blijven; zijn plaats is trouwens een van de gegevens van het project in Ampliplan. Bij normaal gebruik blijft hij uiteraard gesloten.</p>
+
+<h2 id="valeurs">Welke aardingsweerstand nastreven?</h2>
+<p>De <a href="lexique.html#resistance-de-terre">aardingsweerstand</a> (of spreidingsweerstand), in <a href="lexique.html#ohm">ohm</a>, geeft aan hoe makkelijk de stroom van de aardverbinding naar de grond overgaat. Het AREI vraagt dat ze “zo klein mogelijk” is en, in een huishoudelijke installatie, <strong>kleiner dan 100 Ω</strong> (AREI, 4.2.3.2). Dit houdt het volgende in:</p>
+<table>
+  <thead><tr><th>Gemeten weerstand</th><th>Wat het AREI vraagt (huishoudelijke installatie)</th></tr></thead>
+  <tbody>
+    <tr><td>30 Ω of minder</td><td>Geen bijkomende eis op dit punt.</td></tr>
+    <tr><td>Meer dan 30 Ω, maar minder dan 100 Ω</td><td>Minstens <strong>twee</strong> differentiëlen van 30 mA voor de stroombanen die er een moeten hebben, elk met <strong>ten hoogste 16 contactdozen</strong> (een vast toestel, of een groep vaste toestellen met eenzelfde bediening, telt als één contactdoos); en, voor de stroombanen die rechtstreeks achter het hoofddifferentieel zijn aangesloten (vaste toestellen…), een differentieel van <strong>ten hoogste 100 mA</strong> per stroombaan of groep stroombanen (AREI, 4.2.4.3 b). Een installatie die vóór 1 juni 2023 werd begonnen, mag één 30 mA voor de hele verlichting houden en één 30 mA voor elke andere stroombaan of groep stroombanen van ten hoogste 16 contactdozen (AREI, 6.5.8.1; voor oudere installaties, 8.2.1 en 8.2.2).</td></tr>
+    <tr><td>100 Ω of meer</td><td>Niet conform: voor een huishoudelijke installatie eist het AREI een spreidingsweerstand <strong>kleiner dan 100 Ω</strong> (AREI, 4.2.3.2). De aardverbinding moet vóór de controle verbeterd worden.</td></tr>
+  </tbody>
+</table>
+<p>Boven 30 Ω controleert Ampliplan of de bijkomende maatregelen getekend zijn en meldt het welke ontbreken; vanaf 100 Ω meldt het een niet-conformiteit. De meting gebeurt met een geschikt toestel, bij de controle door het <a href="lexique.html#organisme-agree">erkend organisme</a> of door de installateur. Zie <a href="resistance-de-terre.html">De aardingsweerstand meten</a>.</p>
+
+<h2 id="erreurs">Fouten die u moet vermijden</h2>
+<ul>
+  <li><strong>Groen-geel voor iets anders gebruiken</strong> dan de aarding, of een draad in een andere kleur voor de aarding. Zie <a href="couleurs-des-fils.html">De kleuren van de draden</a>.</li>
+  <li><strong>De aarding met de nulgeleider verbinden</strong> in een contactdoos of een toestel: dat is verboden stroomafwaarts van het differentieel (AREI, 5.3.5.3 g); het differentieel zou uitschakelen, of zijn rol niet meer kunnen spelen, en een onderbroken nulgeleider zou de omhulsels onder spanning kunnen zetten.</li>
+  <li><strong>De aarding vergeten</strong> op een lichtpunt “omdat de huidige lamp ze niet nodig heeft”: in een huishoudelijke installatie bevatten alle leidingen een beschermingsgeleider, behalve die naar de schakelaars, die op zeer lage veiligheidsspanning en die stroomopwaarts van het hoofddifferentieel (AREI, 5.4.3.6). Een toekomstig metalen verlichtingstoestel zal ze nodig hebben.</li>
+  <li><strong>De beschermingsgeleider onderbreken</strong> met een schakelaar of een smeltzekering: dat is verboden, met als enige uitzondering de aardingsonderbreker die voor de meting is voorzien (AREI, 5.4.3.5).</li>
+</ul>
+<p>Zoals altijd schakelt u de stroom uit en controleert u de afwezigheid van spanning vóór u aan een stroombaan werkt. Werken aan de aardverbinding en aan de strip gebeuren met de installatie spanningsloos.</p>

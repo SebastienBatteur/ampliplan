@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Rolluikmotor: draden, eindeloopschakelaars — Ampliplan</title>
+<meta name="description" content="De buismotor van een rolluik: zijn 4 draden (omhoog, omlaag, nulgeleider, aarding), de eindeloopschakelaars, en waarom u nooit beide richtingen voedt.">
+<link rel="canonical" href="https://ampliplan.org/nl/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/moteur-de-volet.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"De rolluikmotor en zijn eindeloopschakelaars","description":"De buismotor van een rolluik: zijn 4 draden (omhoog, omlaag, nulgeleider, aarding), de eindeloopschakelaars, en waarom u nooit beide richtingen voedt.","inLanguage":"nl","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/nl/apprendre/moteur-de-volet.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/nl/"},{"@type":"ListItem","position":2,"name":"Leren","item":"https://ampliplan.org/nl/apprendre/"},{"@type":"ListItem","position":3,"name":"De rolluikmotor en zijn eindeloopschakelaars","item":"https://ampliplan.org/nl/apprendre/moteur-de-volet.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Rolluikmotor: draden, eindeloopschakelaars — Ampliplan">
+<meta property="og:description" content="De buismotor van een rolluik: zijn 4 draden (omhoog, omlaag, nulgeleider, aarding), de eindeloopschakelaars, en waarom u nooit beide richtingen voedt.">
+<meta property="og:url" content="https://ampliplan.org/nl/apprendre/moteur-de-volet.html">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Handleiding</a>
+    <a href="./">Leren</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Broncode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan steunen via GitHub Sponsors (vrijblijvend)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Steunen</span></a>
+    <a class="btn primary" href="../../app/">Toepassing openen</a>
+    <details class="lang"><summary aria-label="Taal : Nederlands"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>NL</summary><div class="lang-menu"><a href="../../apprendre/moteur-de-volet.html" lang="fr" hreflang="fr">Français</a><a href="./" aria-current="true" lang="nl">Nederlands</a><a href="../../en/apprendre/moteur-de-volet.html" lang="en" hreflang="en">English</a><a href="../../de/apprendre/moteur-de-volet.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="../">Home</a> › <a href="./">Leren</a> › <a href="./#volets">Rolluiken en gemotoriseerde ramen</a></nav>
+  <article>
+  <h1>De rolluikmotor en zijn eindeloopschakelaars</h1>
+  <p class="lead">In de as van een elektrisch rolluik zit een <strong>buismotor</strong> verborgen. Van buiten gezien is het een eenvoudige buis waar een kabel met vier draden uitkomt. Wie die vier draden en de rol van de <a href="lexique.html#fin-de-course">eindeloopschakelaars</a> begrijpt, kan een rolluik correct aansluiten, het instellen, en begrijpen waarom sommige fouten het vernielen.</p>
+
+<h2 id="interieur">Wat er in de buis zit</h2>
+<p>Een klassieke buismotor voor een rolluik bevat:</p>
+<ul>
+  <li>een eenfasige <strong>elektrische motor</strong> met twee wikkelingen, één per draairichting, met een gemeenschappelijke nulgeleider;</li>
+  <li>een <strong>condensator</strong> die de motor helpt aanlopen en zijn draairichting bepaalt;</li>
+  <li>een <strong>reductor</strong> die de draaiing vertraagt en de kracht verhoogt, om een pantser van meerdere kilo’s op te tillen;</li>
+  <li>een <strong>rem</strong> die het rolluik op zijn plaats houdt wanneer de motor stilstaat;</li>
+  <li>de <strong>eindeloopschakelaars</strong>, die de motor uitschakelen in de hoogste en de laagste stand;</li>
+  <li>vaak een <strong>thermische beveiliging</strong> die de motor uitschakelt als hij te warm wordt, na een lange reeks bewegingen.</li>
+</ul>
+<p>Voor een rolluik van een woning ligt het elektrisch vermogen in de grootteorde van 100 tot 300 W naargelang de kracht van de motor, of een stroom van ongeveer 0,5 tot 1,2 A bij 230 V (grootteorde uit fiches van fabrikanten; de exacte waarde staat op het etiket van de motor): veel minder dan een waterkoker van 2 000 W.</p>
+
+<h2 id="quatre-fils">De vier draden</h2>
+<table>
+  <thead><tr><th>Draad</th><th>Rol</th><th>Vaak voorkomende kleur op de motorkabel</th></tr></thead>
+  <tbody>
+    <tr><td>Fase omhoog</td><td>Krijgt de <a href="lexique.html#phase">fase</a> om de motor in één richting te laten draaien</td><td>Vaak bruin of zwart</td></tr>
+    <tr><td>Fase omlaag</td><td>Krijgt de fase voor de andere richting</td><td>Vaak zwart of bruin (de andere van de twee)</td></tr>
+    <tr><td>Gemeenschappelijke nulgeleider</td><td>Terugweg van de stroom, voor beide richtingen</td><td>Blauw</td></tr>
+    <tr><td>Aarding</td><td><a href="lexique.html#conducteur-de-protection">Beschermingsgeleider</a>, verbonden met het lichaam van de motor</td><td>Groen-geel</td></tr>
+  </tbody>
+</table>
+<p>Dit zijn de kleuren die u <strong>vaak</strong> tegenkomt, geen regel: sommige fabrikanten gebruiken andere kleuren of nummeren de draden. De handleiding van de motor is doorslaggevend. Blauw is normaal de nulgeleider en groen-geel de aarding, kleuren die het AREI in de installatie aan die geleiders voorbehoudt (AREI, 5.1.6.2). Maar een kleur bewijst nooit de functie van een draad: merk bij twijfel de draden spanningsloos en controleer (zie <a href="couleurs-des-fils.html">De kleuren van de draden</a>).</p>
+<p>De bruine draad laat het rolluik niet altijd omhoog gaan: alles hangt af van de kant waar de motor in de as geschoven is. Links gemonteerd draait hij in de ene richting; rechts gemonteerd laat dezelfde draad hem in de andere richting draaien. Daarom probeert u uit na het aansluiten, en wisselt u zo nodig de twee richtingsdraden om, altijd spanningsloos.</p>
+
+<h2 id="fins-de-course">De eindeloopschakelaars</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Rolluik van voren gezien: de buismotor zit in de as, binnenin de rolluikkast; het pantser staat halfweg. De bovenste eindeloopschakelaar stopt de beweging omhoog wanneer het pantser volledig opgerold is; de onderste eindeloopschakelaar stopt de beweging omlaag wanneer het de onderdorpel raakt.">
+    <rect class="box" x="100" y="30" width="260" height="60" rx="10"/>
+    <rect class="f-acc" x="120" y="45" width="220" height="30" rx="15"/>
+    <text class="s" x="230" y="64" text-anchor="middle">buismotor</text>
+    <text class="m" x="92" y="64" text-anchor="end">kast</text>
+    <rect class="thin" x="110" y="90" width="240" height="180"/>
+    <rect class="f-acc thin" x="110" y="90" width="240" height="100"/>
+    <path class="thin" d="M110 110 H350 M110 130 H350 M110 150 H350 M110 170 H350"/>
+    <line x1="110" y1="190" x2="350" y2="190"/>
+    <line x1="100" y1="270" x2="360" y2="270"/>
+    <path class="thin dash" d="M350 90 H400"/>
+    <path class="thin dash" d="M360 270 H400"/>
+    <text x="408" y="86">eindeloop boven</text>
+    <text class="m" x="408" y="102">stopt de beweging omhoog</text>
+    <text x="408" y="266">eindeloop onder</text>
+    <text class="m" x="408" y="282">stopt de beweging omlaag</text>
+    <path class="acc" d="M375 175 V125 M375 125 l-5 8 M375 125 l5 8"/>
+    <path class="acc" d="M375 195 V245 M375 245 l-5 -8 M375 245 l5 -8"/>
+    <text class="m" x="388" y="154">omhoog</text>
+    <text class="m" x="388" y="224">omlaag</text>
+  </svg>
+  <figcaption>De buismotor draait in de as van de rolluikkast. Bovenaan onderbreekt de eindeloopschakelaar de wikkeling voor omhoog; onderaan die voor omlaag. De tegenovergestelde richting blijft altijd mogelijk.</figcaption>
+</figure>
+<p>Een eindeloopschakelaar is een inrichting die <strong>de wikkeling van één richting onderbreekt</strong> wanneer het rolluik zijn uiterste stand bereikt. Bovenaan gaat de eindeloopschakelaar voor omhoog open: de motor stopt, ook als de toets omhoog ingedrukt blijft. Omlaag blijft wel mogelijk. Onderaan is het omgekeerd.</p>
+<p>Er zijn twee families:</p>
+<ul>
+  <li><strong>Mechanische eindeloopschakelaars</strong>: twee schroeven of wieltjes op de kop van de motor, die u draait om het stoppunt te verschuiven.</li>
+  <li><strong>Elektronische eindeloopschakelaars</strong>: de motor telt de omwentelingen of detecteert een aanslag; het instellen gebeurt met een reeks drukken op de knoppen, met een instelkabel of met een werktuig van de fabrikant.</li>
+</ul>
+<p>Een slecht ingestelde eindeloopschakelaar laat de motor forceren tegen de latei of plet het pantser op de grond. Hij wordt bij de indienststelling ingesteld, volgens de handleiding.</p>
+
+<h2 id="deux-sens">Waarom nooit beide richtingen tegelijk</h2>
+<p>Als de fase tegelijk op de draad voor omhoog en op de draad voor omlaag komt, krijgen beide wikkelingen tegelijk spanning, en de condensator, die normaal tussen de twee geschakeld is, wordt kortgesloten. De motor weet niet in welke richting hij moet draaien: hij bromt, blijft geblokkeerd of draait slecht, en warmt op. Naargelang de duur kunnen de condensator of de wikkelingen vernield worden.</p>
+<p>Daarom bedient u een rolluik met een <strong>vergrendelde rolluikschakelaar</strong>, nooit met een gewone dubbele schakelaar waarvan men de twee toetsen zou kunnen indrukken. Sommige handleidingen vragen ook een korte pauze voordat u van richting verandert. In de oefening van het artikel <a href="volet-roulant.html">Een rolluik bedraden</a> meldt de controle die fout als de motor beide richtingen krijgt.</p>
+<p>Hetzelfde verschijnsel verklaart waarom u geen twee motoren parallel op één bediening aansluit, tenzij de handleiding dat uitdrukkelijk toestaat: via de condensator van de ene kan de andere spanning krijgen op zijn beide richtingen. Zie <a href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen</a>.</p>
+
+<h2 id="raccordement">Aansluiting en veiligheid</h2>
+<ul>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze weer onder spanning komt en de afwezigheid van spanning nagaan met een geschikt toestel voordat u de motorkabel aanraakt.</li>
+  <li>Aansluiten in een <a href="lexique.html#boite-de-derivation">aftakdoos</a> die toegankelijk blijft: u zult er moeten terugkomen voor een instelling of een vervanging.</li>
+  <li>De <a href="lexique.html#terre">aarding</a> aansluiten: het lichaam van de motor is van metaal, en de massa’s van een toestel van klasse I moeten met de beschermingsgeleider verbonden zijn (AREI, 4.2.4.3 a).</li>
+  <li>De motorkabel niet zomaar ergens verlengen of doorknippen: sommige kabels zijn afneembaar, en de handleiding legt uit hoe u ze vervangt.</li>
+</ul>
+<p>Motoren met radiobediening of ingebouwde bediening hebben niet altijd vier draden: ze krijgen vaak een permanente voeding (fase, nulgeleider, aarding) en ontvangen hun bevelen via radio of via een bus. Zie <a href="volets-domotique.html">Rolluiken en domotica</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Om te onthouden</h2><ul><li>Een buismotor heeft <strong>4 draden</strong>: fase omhoog, fase omlaag, gemeenschappelijke nulgeleider en aarding.</li><li>De kleuren van de motordraden zijn <strong>vaak</strong> bruin en zwart voor de richtingen, blauw voor de nulgeleider, groen-geel voor de aarding: raadpleeg altijd de handleiding.</li><li>De <strong>eindeloopschakelaars</strong> stoppen de motor boven en onder; ze worden bij de installatie ingesteld.</li><li>Beide richtingen tegelijk voeden kan de motor vernielen: de bediening moet dat verhinderen.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Veelgestelde vragen</h2>
+    <details><summary>Hoe weet ik welke draad het rolluik omhoog laat gaan?</summary><div>Dat hangt af van de kant waar de motor in de as gemonteerd is: dezelfde draad laat het rolluik links omhoog en rechts omlaag gaan. U sluit aan, probeert uit, en als de richting omgekeerd is, schakelt u de stroom uit en wisselt u de twee richtingsdraden om.</div></details>
+    <details><summary>Mijn rolluik stopt te vroeg of forceert onderaan: is dat elektrisch?</summary><div>Bijna altijd is het een instelling van de eindeloopschakelaars. De methode hangt af van de motor (stelschroef, procedure met drukken op de knoppen, werktuig van de fabrikant): volg de handleiding. Een motor die tegen de aanslag forceert, slijt snel en kan het pantser beschadigen.</div></details>
+    <details><summary>De motor start niet meer na meerdere keren op en neer: is hij defect?</summary><div>Niet noodzakelijk. Veel buismotoren hebben een thermische beveiliging die ze uitschakelt na langdurig gebruik. Vaak volstaat het te wachten tot hij afgekoeld is; als het probleem bij elk gebruik terugkomt, laat de motor dan nakijken.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Bronnen</h2><ul><li>Aansluit- en instelhandleidingen van fabrikanten van buismotoren; grootteorde van de vermogens: brochure Somfy Oximo RTS (motoren van 50 mm, 90 tot 270 W, 0,45 tot 1,2 A bij 230 V; radioversie aangesloten met 3 draden).</li><li>AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie; 4.2.4.3 a (massa’s van klasse I verbonden met de beschermingsgeleider), 5.1.6.2 (kleuren blauw en groen-geel).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In de rubriek"><a class="prev" href="volet-roulant.html">← Een rolluik bedraden</a><a class="next" href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen →</a></nav>
+  <section class="learn-more"><h2 id="complements">Aanvullende artikels</h2><ul class="learn-list"><li><a href="volet-roulant.html">Een rolluik bedraden</a><span>Een rolluikschakelaar en een buismotor bedraden: omhoog, omlaag, nulgeleider en aarde, kleuren van de draden, te vermijden fouten, oefening en eendraadsschema.</span></li><li><a href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen</a><span>Meerdere rolluiken met één handeling bedienen: waarom geen twee motoren parallel, centralisatierelais en bedieningsmodules.</span></li><li><a href="couleurs-des-fils.html">De kleuren van de draden</a><span>Bruin, blauw, groen-geel, zwart, grijs: waarvoor elke draadkleur dient in België, en waarom u nooit alleen op de kleur mag vertrouwen.</span></li><li><a href="mise-a-la-terre.html">De aarding</a><span>Waartoe de aarding van een installatie dient, aardingslus of aardingspen, rol van de aardingsonderbreker en de strip, en na te streven aardingsweerstanden.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In dezelfde rubriek: Rolluiken en gemotoriseerde ramen</h2><ul class="learn-list"><li><a href="volet-roulant.html">Een rolluik bedraden</a><span>Een rolluikschakelaar en een buismotor bedraden: omhoog, omlaag, nulgeleider en aarde, kleuren van de draden, te vermijden fouten, oefening en eendraadsschema.</span></li><li><a href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen</a><span>Meerdere rolluiken met één handeling bedienen: waarom geen twee motoren parallel, centralisatierelais en bedieningsmodules.</span></li><li><a href="fenetre-motorisee.html">Gemotoriseerde ramen, koepels en raamvleugels</a><span>Een koepel, dakraam of raam met tweerichtingsmotor bedraden met een bediening openen / sluiten: zelfde principe als het rolluik, oefening en eendraadsschema.</span></li><li><a href="volets-domotique.html">Rolluiken en domotica</a><span>Uw rolluiken slim maken: modules achter de bediening, scenario’s, wind- en zonnesensoren, en de bekabeling die u voorziet (nulgeleider en aarde in de doos).</span></li></ul></section>
+  <p class="note learn-note">Deze pagina’s leggen de principes uit. Ze vervangen noch de officiële tekst van het AREI noch een bekwame elektricien. Vóór elke ingreep: schakel de stroombaan uit aan het bord, verhinder dat iemand ze tijdens het werk weer inschakelt, en controleer de afwezigheid van spanning met een geschikt toestel. Een nieuwe installatie, en elke belangrijke wijziging of uitbreiding (bijvoorbeeld een toegevoegde stroombaan), wordt vóór de ingebruikname gecontroleerd door een erkend organisme.</p>
+</main>
+<footer>Ampliplan — gratis en open source — <a href="./">Leren</a> — <a href="lexique.html">Woordenlijst</a> — <a href="alertes.html">Meldingen van de controle</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Wat Ampliplan van het AREI controleert (Frans)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Gebruiksvoorwaarden</a> — licentie <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">broncode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "Das Tag/Nacht-Schütz des Warmwasserspeichers",
+  "pageTitle": "Tag/Nacht-Schütz des elektrischen Warmwasserspeichers — Ampliplan",
+  "description": "Wie ein elektrischer Warmwasserspeicher im Niedertarif heizt: Rolle des Schützes, Signal des Zählers, Stellungen Auto und Dauer-Ein, Vorsichtsmaßnahmen.",
+  "rubrique": "cablages",
+  "order": 12,
+  "related": ["puissance-energie", "telerupteur", "organiser-tableau", "disjoncteur"],
+  "retenir": [
+    "Das Schütz ist ein <strong>ferngesteuerter Schalter</strong>: Eine kleine Spule betätigt Kontakte, die ein großes Gerät schalten können.",
+    "Das Signal, das die Spule steuert, kommt vom <strong>Zähler</strong> (oder von einem separaten Empfänger), je nach Zähler und Tarif.",
+    "Der Warmwasserspeicher hat seinen <strong>eigenen Stromkreis</strong>, mit einem Leitungsschutzschalter und einem Querschnitt passend zu seiner Leistung; ab 2 600 W schreibt die A.O.E.A. den eigenen Stromkreis vor.",
+    "Viele Schütze haben eine Stellung <strong>Auto</strong>, eine Stellung <strong>Dauer-Ein</strong> und eine Stellung <strong>Aus</strong>.",
+    "Der Anschluss auf der Zählerseite hängt vom Verteilnetzbetreiber ab: Überlassen Sie ihn einer Fachkraft."
+  ],
+  "faq": [
+    { "q": "Mein Warmwasserspeicher heizt nachts nicht mehr: Was soll ich prüfen?", "a": "Prüfen Sie zuerst die Stellung des Wahlschalters am Schütz (Auto, Dauer-Ein, Aus) und den Leitungsschutzschalter des Stromkreises. Wenn das Wasser in Stellung Dauer-Ein warm wird, in Stellung Auto aber nicht, kommt das Steuersignal vielleicht nicht mehr an: Das kommt nach einem Zählerwechsel häufig vor. Lassen Sie den Anschluss von einem Elektriker oder vom Verteilnetzbetreiber prüfen." },
+    { "q": "Ändert der intelligente Zähler etwas?", "a": "Er kann die Art ändern, wie das Niedertarifsignal gegeben wird: Manche Zähler haben einen Kontakt oder ein Relais dafür, und der Anschluss des alten Empfängers muss beim Austausch manchmal angepasst werden. Erkundigen Sie sich bei Ihrem Verteilnetzbetreiber oder bei einem Elektriker." },
+    { "q": "Brauche ich ein Schütz, wenn ich nur einen Einfachtarif habe?", "a": "Nein, der Warmwasserspeicher kann dann dauerhaft versorgt und über seinen Thermostat geregelt werden. Das Schütz bleibt nützlich, um den Warmwasserspeicher mit einer Schaltuhr oder nach der Solarstromerzeugung zu steuern, aber das ist eine andere Einstellung." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Hersteller von Reiheneinbau-Schützen und elektrischen Warmwasserspeichern." },
+    { "label": "SBG Energy: der intelligente Zähler (allgemeine Erklärungen).", "url": "https://sbg-energy.com/compteur-communicant" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Ein elektrischer Warmwasserspeicher verbraucht viel, muss aber nicht genau dann heizen, wenn man duscht: Es reicht, dass das Wasser warm ist, wenn man es braucht. Mit einem Zweitarifzähler lässt man ihn deshalb in den Niedertarifzeiten heizen. Das ist die Aufgabe des <strong>Tag/Nacht-Schützes</strong> im Verteiler.</p>
+
+<h2 id="pourquoi">Warum ein Schütz?</h2>
+<p>Ein üblicher elektrischer Warmwasserspeicher hat eine <a href="lexique.html#puissance">Leistung</a> von etwa 2 000 bis 3 000 W. Bei 2 400 W nimmt er etwa 10 A auf (2 400 ÷ 230). Er heizt manchmal mehrere Stunden am Stück: Über ein Jahr ergibt das viele <a href="lexique.html#kilowattheure">Kilowattstunden</a>. Sie zum Niedertarif zu beziehen, senkt die Rechnung, ohne am Komfort etwas zu ändern.</p>
+<p>Man braucht also ein Gerät, das den Warmwasserspeicher nur versorgt, wenn der niedrige Tarif gilt. Ein Handschalter wäre ungeeignet: Niemand will aufstehen, um ihn einzuschalten. Das <a href="lexique.html#contacteur">Schütz</a> erledigt diese Arbeit automatisch, auf ein Signal hin.</p>
+
+<h2 id="principe">Das Prinzip des Schützes</h2>
+<p>Ein Schütz ähnelt einem großen <a href="lexique.html#relais">Relais</a>:</p>
+<ul>
+  <li>eine <strong>Spule</strong> (Klemmen oft mit A1 und A2 bezeichnet): Wenn sie versorgt wird, zieht sie die Kontakte an;</li>
+  <li><strong>Hauptkontakte</strong>, die den Stromkreis des Warmwasserspeichers schließen.</li>
+</ul>
+<p>Die Spule verbraucht sehr wenig; die Kontakte dagegen führen den gesamten Strom des Warmwasserspeichers. So steuert ein kleines Signal ein großes Gerät. Der Unterschied zum <a href="telerupteur.html">Stromstoßschalter</a>: Das Schütz hat kein Gedächtnis. Es bleibt geschlossen, solange die Spule versorgt wird, und öffnet, sobald das Signal wegfällt.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Schema des Tag/Nacht-Schützes. Oben der Steuerstromkreis: Das Niedertarifsignal kommt an der Spule des Schützes an. Das Schütz hat vorn einen Wahlschalter mit drei Stellungen: 0, Auto und I, hier auf Auto. Die Spule betätigt den Hauptkontakt. Unten der Laststromkreis: Die Phase kommt vom Leitungsschutzschalter, läuft über den geschlossenen Kontakt und versorgt den Heizwiderstand des Warmwasserspeichers; der Neutralleiter geht direkt zum Heizwiderstand, die grün-gelbe Erde zum Kessel.">
+    <text class="b t-acc" x="95" y="30" text-anchor="middle">Steuerstromkreis</text>
+    <rect class="box" x="20" y="40" width="150" height="60" rx="10"/>
+    <text class="b" x="95" y="65" text-anchor="middle">Signal</text>
+    <text class="m" x="95" y="85" text-anchor="middle">Niedertarif</text>
+    <path d="M170 70 H210 V132 H298 M298 132 l-8 -5 M298 132 l-8 5"/>
+    <rect class="box" x="240" y="40" width="160" height="190" rx="10"/>
+    <text class="b" x="320" y="62" text-anchor="middle">Schütz</text>
+    <rect class="f-acc thin" x="296" y="75" width="48" height="20" rx="5"/>
+    <text class="s" x="280" y="89" text-anchor="middle">0</text>
+    <text class="s b" x="320" y="89" text-anchor="middle">Auto</text>
+    <text class="s" x="360" y="89" text-anchor="middle">I</text>
+    <text class="s" x="320" y="110" text-anchor="middle">Wahlschalter</text>
+    <rect x="300" y="120" width="40" height="25"/>
+    <text class="s" x="348" y="137">Spule</text>
+    <path class="thin dash" d="M320 145 V196"/>
+    <circle cx="300" cy="205" r="3"/>
+    <circle cx="340" cy="205" r="3"/>
+    <line x1="300" y1="205" x2="340" y2="205"/>
+    <text class="s" x="320" y="224" text-anchor="middle">Kontakt</text>
+    <text class="b" x="95" y="150" text-anchor="middle">Laststromkreis</text>
+    <rect class="box" x="20" y="160" width="150" height="120" rx="10"/>
+    <text class="b" x="95" y="185" text-anchor="middle">LS-Schalter</text>
+    <text x="162" y="210" text-anchor="end">L</text>
+    <text x="162" y="250" text-anchor="end">N</text>
+    <text x="162" y="275" text-anchor="end">PE</text>
+    <rect class="box" x="500" y="120" width="120" height="160" rx="10"/>
+    <text class="b" x="560" y="145" text-anchor="middle">Boiler</text>
+    <rect x="548" y="180" width="24" height="50"/>
+    <path class="ph" d="M170 205 H300"/>
+    <path class="ph" d="M340 205 H460 V165 H560 V180"/>
+    <path class="n" d="M170 245 H560 V230"/>
+    <path class="pe" d="M170 270 H600 V230"/>
+    <path class="pe2" d="M170 270 H600 V230"/>
+    <circle class="f-ink" cx="600" cy="230" r="4"/>
+    <text class="s" x="606" y="220" text-anchor="middle">Kessel</text>
+    <text class="m" x="178" y="197">Phase</text>
+    <text class="m" x="178" y="237">Neutralleiter</text>
+    <text class="m" x="178" y="262">Erde</text>
+  </svg>
+  <figcaption>Das kleine Niedertarifsignal versorgt die Spule; die Spule schließt den Kontakt, der den gesamten Strom des Warmwasserspeichers durchlässt. Mit dem Wahlschalter vorn lässt sich der Betrieb erzwingen (I) oder abschalten (0).</figcaption>
+</figure>
+
+<h2 id="signal">Woher kommt das Signal?</h2>
+<p>Das Signal „Niedertarif“ gibt der Verteilnetzbetreiber. Je nach <a href="lexique.html#compteur">Zähler</a> und Alter der Anlage kommt es auf verschiedene Weise an: über einen separaten Empfänger neben dem Zähler, einen im Zähler eingebauten Kontakt oder ein Relais des intelligenten Zählers. In allen Fällen dient dieser Kontakt dazu, die Spule des Schützes zu versorgen (oder abzuschalten).</p>
+<p>Dieser Teil der Anlage hängt vom Zähler, vom gewählten Tarif und von den Regeln des Verteilnetzbetreibers ab. Er ändert sich manchmal, wenn ein alter Zähler durch einen intelligenten Zähler ersetzt wird. Ändern Sie ihn nicht selbst: Wenden Sie sich an einen Elektriker und im Zweifel an den Verteilnetzbetreiber. Um intelligente Zähler allgemein zu verstehen, können Sie <a href="https://sbg-energy.com/compteur-communicant">diese Erklärseite zum intelligenten Zähler</a> lesen.</p>
+
+<h2 id="selecteur">Auto, Dauer-Ein, Aus</h2>
+<p>Viele Reiheneinbau-Schütze für diesen Zweck haben vorn einen kleinen Wahlschalter:</p>
+<table>
+  <thead><tr><th>Stellung</th><th>Wirkung</th><th>Wann verwenden</th></tr></thead>
+  <tbody>
+    <tr><td>Auto</td><td>Der Warmwasserspeicher heizt nur, wenn das Signal anliegt</td><td>Im Normalfall</td></tr>
+    <tr><td>Dauer-Ein (I)</td><td>Der Warmwasserspeicher wird dauerhaft versorgt, unabhängig vom Tarif</td><td>Gelegentlich, wenn warmes Wasser fehlt (Gäste, Rückkehr aus dem Urlaub)</td></tr>
+    <tr><td>Aus (0)</td><td>Der Warmwasserspeicher wird nie versorgt</td><td>Längere Abwesenheit, Wartung</td></tr>
+  </tbody>
+</table>
+<p>Bei manchen Modellen kehrt Dauer-Ein von selbst in die Stellung Auto zurück; bei anderen muss man daran denken. Ein vergessenes Dauer-Ein lässt das Wasser zum vollen Tarif heizen. Die genauen Stellungen hängen vom Hersteller ab: Maßgeblich sind die Anleitung und die Beschriftung vorn am Gerät.</p>
+
+<h2 id="circuit">Der Stromkreis des Warmwasserspeichers</h2>
+<p>Der Warmwasserspeicher hat im Verteiler seinen <strong>eigenen Stromkreis</strong>, der über die Kontakte des Schützes läuft. In einer Hausinstallation schreibt die A.O.E.A. für jedes ortsfeste Gerät ab 2 600 W einen eigenen Stromkreis vor (A.O.E.A., 5.2.1.2); darunter ist es die übliche Praxis und ohnehin nötig, damit das Schütz nur den Warmwasserspeicher steuert:</p>
+<ul>
+  <li>ein <a href="disjoncteur.html">Leitungsschutzschalter</a>, dessen Nennstrom zum Querschnitt des Kabels und zur Leistung des Geräts passt: in einer Hausinstallation höchstens 20 A bei 2,5 mm², höchstens 16 A bei 1,5 mm² (A.O.E.A., 4.4.1.4, Tabelle 4.11), wobei je nach Verlegung und Anleitung ein kleinerer Nennstrom nötig sein kann;</li>
+  <li>eine vorgeschaltete Differenzstrom-Schutzeinrichtung: mindestens die Haupt-Differenzstrom-Schutzeinrichtung der Anlage (höchstens 300 mA). 30 mA sind für ein ortsfestes Gerät wie den Warmwasserspeicher nicht vorgeschrieben, außer wenn sein Stromkreis ein Badezimmer oder eine Dusche versorgt; und wenn der Erdungswiderstand 30 Ohm übersteigt, wird dieser Stromkreis zusätzlich durch eine Differenzstrom-Schutzeinrichtung von höchstens 100 mA geschützt (A.O.E.A., 4.2.4.3 b). Befolgen Sie auch die Anleitung;</li>
+  <li>ein grün-gelber Schutzleiter, der an den Kessel angeschlossen ist, denn dieser ist aus Metall;</li>
+  <li>das Schütz, mit einem für den Warmwasserspeicher ausreichenden Bemessungsstrom.</li>
+</ul>
+<p>Der Thermostat des Warmwasserspeichers erfüllt weiterhin seine Aufgabe: Wenn das Wasser die eingestellte Temperatur erreicht hat, schaltet er den Heizwiderstand ab, auch wenn das Schütz geschlossen ist. Das Schütz entscheidet, <em>wann</em> der Warmwasserspeicher heizen darf; der Thermostat entscheidet, <em>ob</em> er es braucht.</p>
+
+<h2 id="securite">Vorsichtsmaßnahmen</h2>
+<ul>
+  <li><strong>Den richtigen Stromkreis abschalten</strong>, gegen Wiedereinschalten sichern und vor jedem Eingriff am Warmwasserspeicher mit einem geeigneten Prüfgerät die Spannungsfreiheit feststellen: Die Spule des Schützes und der Warmwasserspeicher können über verschiedene Stromkreise versorgt werden.</li>
+  <li><strong>Ein Warmwasserspeicher, der nicht heizt, ist nicht unbedingt spannungsfrei</strong>: Das Schütz kann jederzeit schließen, wenn das Signal kommt.</li>
+  <li><strong>Das Schütz kennzeichnen</strong>, im Verteiler, mit einer deutlichen Beschriftung. Siehe <a href="organiser-tableau.html">Den Verteiler ordnen</a>.</li>
+</ul>
+<p>Wird der Warmwasserspeicher über einen separaten Zähler mit anderem Tarif versorgt (zum Beispiel „Exklusiv-Nacht“), verlangt die A.O.E.A., die Schutzeinrichtungen dieses Stromkreises auf einer getrennten Platte im Abstand von mindestens 10 cm zu den anderen oder in einem separaten Verteiler zu gruppieren, außer bei Genehmigung oder Sondervorschriften des Verteilnetzbetreibers (A.O.E.A., 5.3.5.1 c).</p>
+<p>Eine neue Anlage muss, wie jede wichtige Änderung oder Erweiterung, vor ihrer Inbetriebnahme von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert werden.</p>
+
+<h2 id="autres-usages">Andere Arten, den Warmwasserspeicher zu steuern</h2>
+<p>Dasselbe Schütz kann von etwas anderem als dem Zählersignal gesteuert werden: von einer Schaltuhr, einem Hausautomationsmodul oder einem Energiemanager, der das Wasser heizt, wenn Solarmodule mehr erzeugen, als das Haus verbraucht. Das elektrische Prinzip ändert sich nicht: Ein Kontakt steuert die Spule, die Spule schließt den Stromkreis des Warmwasserspeichers.</p>

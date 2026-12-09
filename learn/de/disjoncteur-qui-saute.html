@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "Der Leitungsschutzschalter löst aus: Was tun?",
+  "pageTitle": "Schutzschalter löst aus: Überlast oder Kurzschluss? — Ampliplan",
+  "description": "Ein auslösender Leitungsschutzschalter meldet Überlast oder Kurzschluss. Wie man sie unterscheidet, das schuldige Gerät findet, wann ein Elektriker nötig ist.",
+  "rubrique": "controles",
+  "order": 7,
+  "related": ["surcharge-court-circuit", "disjoncteur", "differentiel-qui-saute", "puissance-energie"],
+  "retenir": [
+    "Ein Leitungsschutzschalter löst aus zwei Gründen aus: <strong>Überlast</strong> (zu viele Geräte) oder <strong>Kurzschluss</strong>.",
+    "Überlast: Er löst nach einer Weile aus; Kurzschluss: Er löst sofort aus, oft wenn man etwas einschaltet oder einsteckt.",
+    "Stecken Sie die Geräte aus, schalten Sie wieder ein und stecken Sie sie dann einzeln wieder ein, um den Schuldigen zu finden.",
+    "Ersetzen Sie einen Leitungsschutzschalter nie eigenmächtig durch einen mit höherem Nennstrom: Er ist so gewählt, dass er den <strong>Kabelquerschnitt</strong> schützt.",
+    "Löst er aus, ohne dass irgendein Gerät angeschlossen ist, liegt der Fehler in der Anlage: Rufen Sie einen Elektriker."
+  ],
+  "faq": [
+    { "q": "Mein Leitungsschutzschalter löst aus, wenn ich Wasserkocher und Heizkörper gleichzeitig einschalte: Ist das normal?", "a": "Ja, wenn beide am selben Stromkreis hängen: Ihre Leistungen addieren sich und übersteigen, was der Stromkreis liefern kann. Schließen Sie sie an verschiedene Stromkreise an. Kommt das oft vor, kann ein Elektriker einen Stromkreis hinzufügen." },
+    { "q": "Kann ich einen Leitungsschutzschalter von 20 A anstelle des auslösenden 16-A-Schalters einbauen?", "a": "Nur wenn das Kabel des Stromkreises es zulässt, und das ist eine Entscheidung des Elektrikers. In einer Hausanlage begrenzt die A.O.E.A. ein Kabel mit 1,5 mm² auf einen Leitungsschutzschalter von 16 A und ein Kabel mit 2,5 mm² auf 20 A (A.O.E.A., 4.4.1.4, Tabelle 4.11). Ein zu hoher Nennstrom ließe das Kabel heiß werden, ohne abzuschalten: Das ist eine Brandgefahr." },
+    { "q": "Der Leitungsschutzschalter löst aus, wenn eine Glühbirne durchbrennt: Warum?", "a": "Bei manchen alten Glühbirnen kann das Reißen des Glühfadens einen kurzen Kurzschluss in der Birne verursachen. Ersetzen Sie die Birne und schalten Sie wieder ein. Wiederholt sich das mit neuen Birnen, lassen Sie die Leuchte prüfen." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Ampliplan: Zuordnung zwischen Kabelquerschnitt und maximalem Nennstrom der Schutzeinrichtungen." },
+    { "label": "Unterlagen der Hersteller von Leitungsschutzschaltern." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Ein Raum liegt im Dunkeln, eine Steckdose funktioniert nicht mehr, und im Verteiler steht ein Hebel unten. Ist es ein <a href="lexique.html#disjoncteur">Leitungsschutzschalter</a>, hat er in seinem Stromkreis einen zu hohen Strom erkannt. Bevor Sie ihn wieder einschalten, nehmen Sie sich eine Minute, um zu verstehen, warum: Die Ursache liegt oft bei den angeschlossenen Geräten.</p>
+
+<h2 id="identifier">Leitungsschutzschalter oder Differenzstrom-Schutzeinrichtung?</h2>
+<p>Stellen Sie zuerst fest, was ausgelöst hat:</p>
+<ul>
+  <li>Ein <strong>Leitungsschutzschalter</strong> schützt einen einzigen <a href="lexique.html#circuit">Stromkreis</a>; er trägt einen <a href="lexique.html#calibre">Nennstrom</a> in Ampere, zum Beispiel C16 oder C20;</li>
+  <li>eine <strong>Differenzstrom-Schutzeinrichtung</strong> schützt eine Gruppe von Stromkreisen; sie trägt eine Empfindlichkeit in mA und eine Prüftaste. Löst sie aus, ist die Ursache ein Fehlerstrom: Lesen Sie <a href="differentiel-qui-saute.html">Die Differenzstrom-Schutzeinrichtung löst aus: Was tun?</a></li>
+</ul>
+<p>Die beiden Ursachen sind verschieden, und das Vorgehen auch.</p>
+
+<h2 id="deux-causes">Zwei Ursachen: Überlast oder Kurzschluss</h2>
+<p>Ein Leitungsschutzschalter enthält zwei Schutzfunktionen:</p>
+<ul>
+  <li>gegen <a href="lexique.html#surcharge">Überlast</a>: Der Strom übersteigt den Nennstrom eine gewisse Zeit lang. Je stärker die Überschreitung, desto schneller schaltet der Leitungsschutzschalter ab: Eine leichte Überschreitung kann lange geduldet werden, eine starke Überlast lässt ihn in wenigen Minuten abschalten, damit das Kabel nicht heiß wird;</li>
+  <li>gegen <a href="lexique.html#court-circuit">Kurzschluss</a>: Die Phase berührt direkt den Neutralleiter (oder eine andere Phase), der Strom wird riesig, und der Leitungsschutzschalter schaltet sofort ab. Eine Berührung zwischen Phase und Erde lässt in der Regel eher die <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> reagieren als den Leitungsschutzschalter.</li>
+</ul>
+<p>Siehe <a href="surcharge-court-circuit.html">Überlast und Kurzschluss</a> für die Einzelheiten.</p>
+<table>
+  <thead><tr><th>Was Sie beobachten</th><th>Wahrscheinliche Ursache</th></tr></thead>
+  <tbody>
+    <tr><td>Löst nach einigen Minuten Betrieb aus, wenn mehrere große Geräte laufen</td><td>Überlast</td></tr>
+    <tr><td>Löst in dem Moment aus, in dem Sie ein bestimmtes Gerät einstecken oder einschalten</td><td>Kurzschluss im Gerät oder in seiner Anschlussleitung</td></tr>
+    <tr><td>Löst aus, sobald Sie ihn einschalten, ohne dass etwas eingesteckt ist</td><td>Kurzschluss in der festen Installation</td></tr>
+    <tr><td>Löst beim Anlaufen eines Motors aus (Pumpe, Kompressor, Werkzeug)</td><td>Hoher Anlaufstrom; siehe <a href="courbes-disjoncteur.html">Die Auslösecharakteristiken der Leitungsschutzschalter</a></td></tr>
+  </tbody>
+</table>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 415" role="img" aria-label="Fehlersuchbaum für einen auslösenden Leitungsschutzschalter. Erste Frage: Hat er nach einigen Minuten ausgelöst, während mehrere große Geräte liefen? Wenn ja, ist es eine Überlast: einen Teil der Geräte ausschalten, den Leitungsschutzschalter wieder einschalten und die großen Verbraucher auf andere Stromkreise verteilen. Wenn nicht, ist ein Kurzschluss wahrscheinlich: alle Geräte des Stromkreises ausstecken und den Leitungsschutzschalter wieder einschalten. Hält er: die Geräte einzeln wieder einstecken; dasjenige, das ihn auslöst, ist schuld und darf nicht mehr benutzt werden. Hält er nicht: Der Kurzschluss liegt in der Anlage, den Leitungsschutzschalter ausgeschaltet lassen und einen Elektriker rufen.">
+    <rect class="f-acc" x="140" y="15" width="360" height="55" rx="10"/>
+    <text x="320" y="38" text-anchor="middle">Ausgelöst nach einigen Minuten,</text>
+    <text x="320" y="56" text-anchor="middle">während mehrere große Geräte liefen?</text>
+    <path d="M240 70 V110 H160 V160 M160 160 l -5 -8 M160 160 l 5 -8"/>
+    <text class="s t-good" x="200" y="103" text-anchor="middle">ja</text>
+    <path d="M400 70 V110 H480 V160 M480 160 l -5 -8 M480 160 l 5 -8"/>
+    <text class="s t-bad" x="440" y="103" text-anchor="middle">nein</text>
+    <rect class="f-warn" x="20" y="160" width="280" height="65" rx="10"/>
+    <text x="160" y="180" text-anchor="middle">Überlast: einen Teil der Geräte</text>
+    <text x="160" y="197" text-anchor="middle">ausschalten, dann auf andere</text>
+    <text x="160" y="214" text-anchor="middle">Stromkreise verteilen.</text>
+    <rect class="box" x="340" y="160" width="280" height="65" rx="10"/>
+    <text x="480" y="180" text-anchor="middle">Kurzschluss wahrscheinlich:</text>
+    <text x="480" y="197" text-anchor="middle">alle Geräte ausstecken, dann</text>
+    <text x="480" y="214" text-anchor="middle">den Schalter wieder einschalten.</text>
+    <path d="M480 225 V250 M480 250 l -5 -8 M480 250 l 5 -8"/>
+    <rect class="f-acc" x="420" y="250" width="120" height="30" rx="10"/>
+    <text x="480" y="270" text-anchor="middle">Hält er?</text>
+    <path d="M420 265 H325 V325 M325 325 l -5 -8 M325 325 l 5 -8"/>
+    <text class="s t-good" x="372" y="258" text-anchor="middle">ja</text>
+    <path d="M540 265 H560 V325 M560 325 l -5 -8 M560 325 l 5 -8"/>
+    <text class="s t-bad" x="560" y="257" text-anchor="middle">nein</text>
+    <rect class="f-good" x="200" y="325" width="250" height="75" rx="10"/>
+    <text x="325" y="346" text-anchor="middle">Einzeln wieder einstecken:</text>
+    <text x="325" y="363" text-anchor="middle">das Gerät, das ihn auslöst,</text>
+    <text x="325" y="380" text-anchor="middle">ist schuld, nicht mehr nutzen.</text>
+    <rect class="f-bad" x="470" y="325" width="150" height="75" rx="10"/>
+    <text x="545" y="343" text-anchor="middle">Kurzschluss in</text>
+    <text x="545" y="359" text-anchor="middle">der Anlage:</text>
+    <text x="545" y="375" text-anchor="middle">aus lassen,</text>
+    <text x="545" y="391" text-anchor="middle">Elektriker</text>
+  </svg>
+  <figcaption>Überlast oder Kurzschluss: die Fragen, die man sich stellen sollte, bevor man den Leitungsschutzschalter wieder einschaltet. Löst der Leitungsschutzschalter ohne angeschlossenes Gerät aus, schaltet man ihn nicht immer wieder ein: Das ist Arbeit für einen Elektriker.</figcaption>
+</figure>
+<h2 id="surcharge">Bei Überlast</h2>
+<p>Ein Stromkreis, der mit einem Leitungsschutzschalter von 16 A bei 230 V geschützt ist, kann etwa 230 × 16 = 3 680 W liefern. Schließen Sie an diesen Stromkreis einen Wasserkocher mit 2 000 W, einen Zusatzheizkörper mit 2 000 W und ein Bügeleisen mit 1 500 W an: 5 500 W, also etwa 24 A, das Anderthalbfache des Nennstroms. Der Leitungsschutzschalter schaltet schließlich ab, und genau das erwartet man von ihm. Eine geringere Überschreitung (4 000 W, etwa 17 A) kann lange vor dem Abschalten geduldet werden, ist aber kein Grund, den Stromkreis zu überlasten. Siehe <a href="puissance-energie.html">Leistung und Energie</a>.</p>
+<ol>
+  <li>Schalten Sie einen Teil der Geräte des Stromkreises aus oder stecken Sie sie aus.</li>
+  <li>Schalten Sie den Leitungsschutzschalter wieder ein.</li>
+  <li>Verteilen Sie die großen Verbraucher auf verschiedene Stromkreise (ein anderer Raum, eine andere Steckdose des Verteilers).</li>
+</ol>
+<p>Wiederholt sich die Überlast, entspricht die Anlage nicht mehr Ihrer Nutzung. Die Lösung ist, einen Stromkreis hinzuzufügen, nicht den Leitungsschutzschalter zu „verstärken“.</p>
+
+<h2 id="court-circuit">Bei Kurzschluss</h2>
+<ol>
+  <li><strong>Stecken Sie alle Geräte aus</strong>, die am betroffenen Stromkreis hängen (Stecker ziehen).</li>
+  <li><strong>Schalten Sie den Leitungsschutzschalter wieder ein.</strong></li>
+  <li>Hält er, <strong>stecken Sie die Geräte einzeln wieder ein</strong>. Dasjenige, das ihn auslöst, ist schuld: Benutzen Sie es bis zur Reparatur nicht mehr.</li>
+  <li>Untersuchen Sie seine Anschlussleitung und seinen Stecker: Ein unter einem Möbel gequetschtes, in einer Tür eingeklemmtes oder von einem Tier beschädigtes Kabel ist eine häufige Ursache.</li>
+</ol>
+<p>Löst der Leitungsschutzschalter auch ohne angeschlossenes Gerät aus, liegt der Kurzschluss in der Anlage: eine beschädigte Steckdose oder ein beschädigter Schalter, ein gelöster Draht in einer Dose, ein beim Bohren angebohrtes Kabel, Wasser in einer Leuchte. Schalten Sie den Leitungsschutzschalter nicht immer wieder ein: Jeder Kurzschluss beschädigt die Leiter und die Kontakte ein wenig mehr. Lassen Sie ihn ausgeschaltet und rufen Sie einen Elektriker.</p>
+
+<h2 id="calibre">Nie den Nennstrom erhöhen</h2>
+<p>Der Leitungsschutzschalter schützt nicht in erster Linie die Geräte: Er schützt das <strong>Kabel</strong> vor Erwärmung. Sein Nennstrom wird daher nach dem <a href="lexique.html#section">Querschnitt</a> des Kabels gewählt. Für Hausanlagen legt die A.O.E.A. einen maximalen Nennstrom je Querschnitt fest, niedriger für eine Sicherung als für einen Leitungsschutzschalter (A.O.E.A., 4.4.1.4, Tabelle 4.11):</p>
+<table>
+  <thead><tr><th>Kabelquerschnitt</th><th>Leitungsschutzschalter: maximaler Nennstrom (A.O.E.A.)</th><th>Sicherung: maximaler Nennstrom (A.O.E.A.)</th></tr></thead>
+  <tbody>
+    <tr><td>1,5 mm²</td><td>16 A</td><td>10 A</td></tr>
+    <tr><td>2,5 mm²</td><td>20 A</td><td>16 A</td></tr>
+    <tr><td>4 mm²</td><td>25 A</td><td>20 A</td></tr>
+    <tr><td>6 mm²</td><td>40 A</td><td>32 A</td></tr>
+    <tr><td>10 mm²</td><td>63 A</td><td>50 A</td></tr>
+  </tbody>
+</table>
+<p>Diese Höchstwerte entbinden nicht davon, die Strombelastbarkeit des Kabels nach seiner Isolierung, seiner Verlegeart, seiner Umgebung und der Umgebungstemperatur zu prüfen (A.O.E.A., 4.4.1.4): Der Installateur muss daher unter Umständen einen kleineren Nennstrom wählen. Auch die Länge zählt, wegen des <a href="chute-de-tension.html">Spannungsfalls</a>. Ein alter Verteiler mit Sicherungen wird anhand der Spalte der Sicherungen beurteilt: Eine Sicherung von 16 A an einem Kabel mit 1,5 mm² ist zu groß.</p>
+<p>Einen auslösenden 16-A-Schalter an einem Kabel mit 1,5 mm² durch einen 25-A-Schalter zu ersetzen heißt, das Kabel in der Wand heiß werden zu lassen, ohne dass etwas abschaltet: eine Brandgefahr. Ebenso blockiert man nie den Hebel eines Leitungsschutzschalters und überbrückt ihn nicht. Siehe <a href="section-des-cables.html">Der Kabelquerschnitt</a>.</p>
+
+<h2 id="electricien">Wann ein Elektriker gerufen werden muss</h2>
+<ul>
+  <li>Der Leitungsschutzschalter löst aus, ohne dass irgendein Gerät angeschlossen ist.</li>
+  <li>Er lässt sich nicht wieder einschalten, oder er ist heiß, geschwärzt oder knistert.</li>
+  <li>Eine Steckdose, ein Schalter oder eine Dose zeigt Brandspuren oder einen Geruch.</li>
+  <li>Überlasten kommen häufig vor und ein neuer Stromkreis scheint nötig.</li>
+</ul>
+<p>Jeder Eingriff an der Anlage erfolgt erst, nachdem Sie <strong>den Strom abgeschaltet, gegen Wiedereinschalten gesichert (Freischalten und Sichern) und die Spannungsfreiheit festgestellt haben</strong>, an allen aktiven Leitern und mit einem geeigneten Gerät (A.O.E.A., 9.3.4.2 a). Das Öffnen des Verteilers, der Steckdosen oder der Dosen ist Arbeit für eine sachkundige Person. Und wird die Anlage wesentlich geändert (neuer Stromkreis, nicht gleichwertiger Austausch des Verteilers), muss der geänderte Teil vor seiner Inbetriebnahme von einer zugelassenen Stelle kontrolliert werden (A.O.E.A., 6.4.7.3): siehe <a href="controle-organisme-agree.html">Die Kontrolle durch eine zugelassene Stelle</a>.</p>

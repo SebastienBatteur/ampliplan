@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Motorisierte Fenster, Lichtkuppeln und Fensterflügel",
+  "pageTitle": "Motorisierte Lichtkuppel oder Fenster verdrahten — Ampliplan",
+  "description": "Eine Lichtkuppel, ein Dachfenster oder einen Flügel mit Motor für zwei Richtungen und Öffnen/Schließen verdrahten: wie ein Rollladen, mit Übung und Schema.",
+  "rubrique": "volets",
+  "order": 4,
+  "exercise": "fenetre-motorisee",
+  "related": ["volet-roulant", "moteur-de-volet", "commande-groupee-volets", "volets-domotique"],
+  "retenir": [
+    "Ein Fensterflügel mit 230-V-Motor für zwei Richtungen wird wie ein Rollladen verdrahtet: Phase zum Bedienelement, ein Ausgang „öffnen“, ein Ausgang „schließen“, Neutralleiter und Erde direkt.",
+    "Das Bedienelement muss <strong>verriegelt</strong> sein: nie gleichzeitig öffnen und schließen.",
+    "Viele Dachfenster und Fensterflügel arbeiten mit Kleinspannung, mit ihrem eigenen Steuergerät: Die Anleitung des Herstellers hat Vorrang.",
+    "Ein Fensterflügel, der von selbst schließt, kann einklemmen: Regensensor, Einklemmschutz und ein Bedienelement mit Sicht auf den Flügel sind vorzusehen."
+  ],
+  "faq": [
+    { "q": "Kann man eine Lichtkuppel mit einem gewöhnlichen Schalter bedienen?", "a": "Einen Motor für zwei Richtungen nicht: Man braucht ein Bedienelement mit zwei verriegelten Ausgängen (öffnen, schließen), wie bei einem Rollladen. Ein einfacher Schalter würde nur eine Richtung schalten, und ein Serienschalter würde erlauben, beide gleichzeitig zu versorgen." },
+    { "q": "Mein motorisiertes Dachfenster hat nur zwei Adern: Wie schließe ich es an?", "a": "Oft ist es ein Gleichstrommotor mit Kleinspannung, bei dem die Richtung von der Polarität abhängt. Er wird an das Netzteil oder das vom Hersteller vorgesehene Steuergerät angeschlossen, nie direkt an 230 V." },
+    { "q": "Kann sich die Lichtkuppel bei Regen von selbst schließen?", "a": "Ja, mit einem Regensensor, der an ein Steuergerät oder ein Hausautomationsmodul angeschlossen ist. Das ist nützlich für eine Lichtkuppel im Badezimmer oder im Treppenhaus, die man offen vergisst." }
+  ],
+  "sources": [
+    { "label": "Anleitungen der Hersteller von Lichtkuppeln, Dachfenstern und Fensterflügelmotoren." },
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft; 4.2.5.3 (Stromquellen für SELV), 5.2.1.3 (Stromkreise unterschiedlicher Spannung im selben Kabel oder Rohr), 5.3.3.2 e (selbsttätiger Wiederanlauf von Motoren), 5.5.7.3 (Motoren für Rauch- und Wärmeabzug)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Eine Lichtkuppel auf einem Flachdach, ein Dachfenster außer Reichweite, ein Fensterflügel oben in einem Wintergarten: Man motorisiert sie, um sie mit einem Handgriff zu öffnen und zu schließen. Wenn der Motor mit 230 V und zwei Richtungen arbeitet, ist die Verdrahtung <strong>dieselbe wie bei einem <a href="volet-roulant.html">Rollladen</a></strong>: Nur die Wörter ändern sich, „öffnen“ und „schließen“ statt „auf“ und „ab“.</p>
+
+<h2 id="types">Die Arten motorisierter Fensterflügel</h2>
+<ul>
+  <li><strong>Lichtkuppel</strong> (oder Dachoberlicht) auf dem Flachdach: Ein Antrieb mit Spindel oder Kette hebt die Kuppel an. Häufig im Badezimmer, im Treppenhaus oder im Flur. In einem Badezimmer muss der Platz von Motor und Bedienelement die von der A.O.E.A. festgelegten Bereiche einhalten (Kapitel 7.1).</li>
+  <li><strong>Dachfenster</strong>: Motor im Rahmen eingebaut, oft mit einem Steuergerät und einer Fernbedienung geliefert.</li>
+  <li><strong>Fassaden- oder Wintergartenflügel</strong>: Ketten- oder Armantrieb am Blendrahmen, zur Lüftung.</li>
+  <li><strong>Außen- oder Innenbeschattung</strong> an einem Fenster: Rohrmotor wie bei einem Rollladen.</li>
+</ul>
+<p>Es gibt zwei große Versorgungsarten. Manche Motoren arbeiten mit <strong>230 V</strong>, mit zwei Richtungsadern, einem Neutralleiter und einer Erde, wie ein Rollladenmotor. Andere arbeiten mit Kleinspannung (oft mit Gleichstrom): Die Richtung hängt dann von der Polarität der beiden Adern ab, und der Motor wird an das Netzteil oder das Steuergerät des Herstellers angeschlossen. Kleinspannung bedeutet nicht unbedingt <a href="lexique.html#tbts">SELV</a>: Das hängt von der Stromquelle ab, die sie erzeugt, und davon, wie der Stromkreis getrennt von den anderen Stromkreisen installiert ist (A.O.E.A., 4.2.5.3). Dieser Artikel und seine Übung behandeln den ersten Fall.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Schema eines motorisierten Dachfensters: Die Phase kommt am Bedienelement an, das sie entweder zum Eingang Öffnen oder zum Eingang Schließen des Motors schickt; Neutralleiter und Erde gehen direkt zum Motor. Der Motor treibt den Flügel an, der geschlossen in der Dachebene und gestrichelt geöffnet gezeichnet ist.">
+    <rect class="box" x="30" y="90" width="120" height="100" rx="10"/>
+    <text class="b" x="90" y="112" text-anchor="middle">Bedienelement</text>
+    <rect class="box" x="250" y="100" width="90" height="80" rx="10"/>
+    <text class="b" x="295" y="145" text-anchor="middle">Motor</text>
+    <path class="ph" d="M90 255 V190"/>
+    <path class="rt" d="M150 125 H250"/>
+    <path class="rt" d="M150 160 H250"/>
+    <path class="n" d="M280 255 V180"/>
+    <path class="pe" d="M310 255 V180"/>
+    <path class="pe2" d="M310 255 V180"/>
+    <text class="m" x="170" y="118">öffnen</text>
+    <text class="m" x="170" y="153">schließen</text>
+    <text x="90" y="272" text-anchor="middle">L</text>
+    <text class="m" x="185" y="272" text-anchor="middle">vom Verteiler</text>
+    <text x="280" y="272" text-anchor="middle">N</text>
+    <text x="310" y="272" text-anchor="middle">PE</text>
+    <line class="thin dash" x1="340" y1="140" x2="480" y2="191"/>
+    <line x1="380" y1="250" x2="620" y2="110"/>
+    <path class="f-acc" d="M440 215 L560 145 L554 134.6 L434 204.6 Z"/>
+    <path class="dash acc" d="M560 145 L421 157 L420 145 L559 133 Z"/>
+    <path class="acc" d="M432 198 Q418 182 420 162 M420 162 l-5 8 M420 162 l6 7"/>
+    <text class="m" x="412" y="140" text-anchor="end">offen</text>
+    <text class="m" x="530" y="200" text-anchor="middle">geschlossen</text>
+    <text class="b" x="545" y="250" text-anchor="middle">Dachfenster</text>
+  </svg>
+  <figcaption>Dieselbe Verdrahtung wie bei einem Rollladen: Das Bedienelement schickt die Phase zu „öffnen“ oder zu „schließen“, nie zu beiden. Neutralleiter und Erde gehen direkt zum Motor, der in offener oder geschlossener Stellung von selbst stoppt.</figcaption>
+</figure>
+<p>Der Motor hat zwei Eingänge: Der eine lässt ihn in Richtung „öffnen“ drehen, der andere in Richtung „schließen“. Er hat einen gemeinsamen <a href="lexique.html#neutre">Neutralleiter</a> und eine Erdungsader. Das Bedienelement erhält die <a href="lexique.html#phase">Phase</a> und schickt sie entweder zu „öffnen“, zu „schließen“ oder nirgendwohin (Halt). In der Endstellung bleibt der Motor von selbst stehen: In offener oder geschlossener Stellung angekommen, schaltet sein <a href="lexique.html#fin-de-course">Endschalter</a> die entsprechende Wicklung ab.</p>
+<p>In der Übung trägt der Motor die Klemmen „Auf“ und „Ab“ eines Rollladenmotors: „Auf“ entspricht hier „öffnen“, „Ab“ entspricht „schließen“. Bei einem echten Motor hängt die Kennzeichnung vom Hersteller ab: Prüfen Sie die Anleitung, und probieren Sie aus, bevor Sie die Endschalter einstellen.</p>
+
+<h2 id="boite">Über eine Abzweigdose gehen</h2>
+<p>Eine Lichtkuppel ist oft weit von ihrem Bedienelement entfernt: Das Bedienelement sitzt an der Wand, in Griffhöhe, und der Motor an der Decke. Man zieht also das Kabel vom Verteiler bis zu einer <a href="lexique.html#boite-de-derivation">Abzweigdose</a> an der Decke, von der ein Kabel zum Bedienelement und ein Kabel zum Motor abgehen. In der Dose:</p>
+<table>
+  <thead><tr><th>Verbindung</th><th>Verbindet</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Zuleitung vom Verteiler → Bedienelement (Klemme L)</td><td>Braun</td></tr>
+    <tr><td>Öffnen</td><td>Bedienelement (Ausgang öffnen) → Motor (Richtung öffnen)</td><td>Schwarz</td></tr>
+    <tr><td>Schließen</td><td>Bedienelement (Ausgang schließen) → Motor (Richtung schließen)</td><td>Grau</td></tr>
+    <tr><td>Neutralleiter</td><td>Zuleitung → Motor</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Zuleitung → Motor (und Bedienelement, wenn es eine Erdungsklemme hat)</td><td>Grün-gelb</td></tr>
+  </tbody>
+</table>
+<p>Jede Verbindung wird mit einer Verbindungsklemme in der Dose hergestellt. Neutralleiter und Erde laufen nicht über das Bedienelement; man kann sie trotzdem in die Dose des Bedienelements führen, um es später durch ein vernetztes Modul zu ersetzen.</p>
+
+<h2 id="etapes">Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Im Verteiler den Stromkreis abschalten</strong>, ein Wiedereinschalten verhindern und mit einem geeigneten Gerät die Spannungsfreiheit feststellen.</li>
+  <li>In der Dose die Phase der Zuleitung mit der Ader verbinden, die zur Klemme L des Bedienelements führt.</li>
+  <li>Die Ausgänge Öffnen und Schließen des Bedienelements mit den Richtungsadern des Motors verbinden, jeden über seine eigene Verbindung.</li>
+  <li>Den Neutralleiter der Zuleitung mit dem Neutralleiter des Motors verbinden und die Erde der Zuleitung mit der Erde des Motors.</li>
+  <li>Den Strom wieder einschalten, Öffnen und Schließen ausprobieren und die beiden Richtungsadern tauschen (im spannungsfreien Zustand), wenn der Motor falsch herum dreht.</li>
+  <li>Die Endschalter nach der Anleitung einstellen.</li>
+</ol>
+
+<h2 id="erreurs">Fehler, die man vermeiden sollte</h2>
+<ul>
+  <li><strong>Öffnen und Schließen gleichzeitig versorgt</strong>: mit einem Serienschalter oder indem man in der Dose versehentlich die beiden Richtungsadern verbindet. Der Motor drückt in beide Richtungen und erwärmt sich. In der Übung zeigt die Prüfung es an: „Motor der Lichtkuppel erhält gleichzeitig Auf und Ab: Der Motor kann beschädigt werden“.</li>
+  <li><strong>Ein Kleinspannungsmotor an 230 V angeschlossen</strong>: Er wird zerstört, und seine Isolierung ist für diese Spannung nicht ausgelegt.</li>
+  <li><strong>Kleinspannungsadern mit 230 V gemischt</strong> im selben Kabel oder im selben Rohr, obwohl sie nicht für 230 V isoliert sind: Das ist verboten (A.O.E.A., 5.2.1.3). Verlegen Sie sie getrennt, oder verwenden Sie Leiter, die für die höchste Spannung isoliert sind.</li>
+  <li><strong>Zwei Fensterflügel parallel</strong> am selben Bedienelement, ohne Zustimmung des Herstellers: siehe <a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a>.</li>
+  <li><strong>Vergessene Erde</strong> an einem Motor, der eine hat: Die Körper eines Geräts der Schutzklasse I müssen mit dem Schutzleiter verbunden sein (A.O.E.A., 4.2.4.3 a).</li>
+</ul>
+
+<h2 id="securite">Sicherheit im Gebrauch</h2>
+<p>Ein motorisierter Fensterflügel übt eine echte Kraft aus. Setzen Sie das Bedienelement an eine Stelle, von der aus man den Flügel sieht, um ihn nicht auf eine Hand oder einen Gegenstand zu schließen. Viele Motoren haben einen Einklemmschutz oder eine Abschaltung bei Kraftüberschreitung; deaktivieren Sie ihn nicht. Die A.O.E.A. verlangt auch, dass ein Motor, dessen Wiederanlauf eine Person gefährden kann, nach einem Stillstand nicht von selbst wieder anläuft, außer aus überwiegenden Sicherheitsgründen (A.O.E.A., 5.3.3.2 e): Denken Sie daran bei einem automatischen Schließen. Ein Regensensor, der an ein Steuergerät oder ein Hausautomationsmodul angeschlossen ist, schließt die Lichtkuppel bei einem Regenschauer automatisch (siehe <a href="volets-domotique.html">Rollläden und Hausautomation</a>).</p>
+<p>Rauch- und Wärmeabzugsanlagen (Entrauchung) gehören zu den Sicherheitsanlagen: Die A.O.E.A. widmet ihnen besondere Regeln (zum Beispiel A.O.E.A., 5.5.7.3), und weitere Vorschriften kommen hinzu. Sie gehen über den Rahmen dieses Artikels hinaus. Für eine neue Anlage, wie für eine wichtige Änderung oder Erweiterung, bleibt die Kontrolle durch eine zugelassene Stelle Pflicht.</p>

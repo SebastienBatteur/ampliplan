@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Wiring a motorised rooflight or window (exercise) — Ampliplan</title>
+<meta name="description" content="Wiring a dome rooflight, roof window or opening with a two-direction motor and an open / close control: same principle as a shutter, exercise and diagram.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/fenetre-motorisee.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/fenetre-motorisee.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/fenetre-motorisee.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/fenetre-motorisee.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/fenetre-motorisee.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/fenetre-motorisee.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Motorised windows, rooflights and openings","description":"Wiring a dome rooflight, roof window or opening with a two-direction motor and an open / close control: same principle as a shutter, exercise and diagram.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/fenetre-motorisee.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Motorised windows, rooflights and openings","item":"https://ampliplan.org/en/apprendre/fenetre-motorisee.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Wiring a motorised rooflight or window (exercise) — Ampliplan">
+<meta property="og:description" content="Wiring a dome rooflight, roof window or opening with a two-direction motor and an open / close control: same principle as a shutter, exercise and diagram.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/fenetre-motorisee.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/fenetre-motorisee.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/fenetre-motorisee.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/fenetre-motorisee.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#volets">Roller shutters and motorised openings</a></nav>
+  <article>
+  <h1>Motorised windows, rooflights and openings</h1>
+  <p class="lead">A dome rooflight on a flat roof, a roof window out of reach, an opening at the top of a conservatory: they are motorised so they can be opened and closed with one touch. When the motor runs on 230 V with two directions, the wiring is <strong>the same as for a <a href="volet-roulant.html">roller shutter</a></strong>: only the words change, “open” and “close” instead of “up” and “down”.</p>
+
+<h2 id="types">Types of motorised openings</h2>
+<ul>
+  <li><strong>Dome rooflight</strong> (or roof lantern) on a flat roof: a linear actuator or chain motor lifts the dome. Common in bathrooms, stairwells or corridors. In a bathroom, the position of the motor and the control must respect the zones defined by the RGIE (chapter 7.1).</li>
+  <li><strong>Roof window</strong>: motor built into the frame, often supplied with a control unit and a remote control.</li>
+  <li><strong>Façade or conservatory opening</strong>: chain or arm motor fixed to the outer frame, for ventilation.</li>
+  <li><strong>Outdoor or indoor blind</strong> on a window: tubular motor like that of a shutter.</li>
+</ul>
+<p>Two main families of supply exist side by side. Some motors run on <strong>230 V</strong>, with two direction wires, a neutral and an earth, like a shutter motor. Others run on extra-low voltage (often DC): the direction then depends on the polarity of the two wires, and the motor is connected to the manufacturer’s power supply or unit. Extra-low voltage does not necessarily mean <a href="lexique.html#tbts">SELV</a>: that depends on the source that produces it and on how the circuit is installed, separated from other circuits (RGIE, 4.2.5.3). This article and its exercise deal with the first case.</p>
+
+<h2 id="principe">The principle</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Diagram of a motorised roof window: the phase arrives at the control, which sends it either to the open input or to the close input of the motor; the neutral and the earth go straight to the motor. The motor drives the opening, drawn closed in the plane of the roof and open in dashed lines.">
+    <rect class="box" x="30" y="90" width="120" height="100" rx="10"/>
+    <text class="b" x="90" y="112" text-anchor="middle">Control</text>
+    <rect class="box" x="250" y="100" width="90" height="80" rx="10"/>
+    <text class="b" x="295" y="145" text-anchor="middle">Motor</text>
+    <path class="ph" d="M90 255 V190"/>
+    <path class="rt" d="M150 125 H250"/>
+    <path class="rt" d="M150 160 H250"/>
+    <path class="n" d="M280 255 V180"/>
+    <path class="pe" d="M310 255 V180"/>
+    <path class="pe2" d="M310 255 V180"/>
+    <text class="m" x="170" y="118">open</text>
+    <text class="m" x="170" y="153">close</text>
+    <text x="90" y="272" text-anchor="middle">L</text>
+    <text class="m" x="185" y="272" text-anchor="middle">from the board</text>
+    <text x="280" y="272" text-anchor="middle">N</text>
+    <text x="310" y="272" text-anchor="middle">PE</text>
+    <line class="thin dash" x1="340" y1="140" x2="480" y2="191"/>
+    <line x1="380" y1="250" x2="620" y2="110"/>
+    <path class="f-acc" d="M440 215 L560 145 L554 134.6 L434 204.6 Z"/>
+    <path class="dash acc" d="M560 145 L421 157 L420 145 L559 133 Z"/>
+    <path class="acc" d="M432 198 Q418 182 420 162 M420 162 l-5 8 M420 162 l6 7"/>
+    <text class="m" x="412" y="140" text-anchor="end">open</text>
+    <text class="m" x="530" y="200" text-anchor="middle">closed</text>
+    <text class="b" x="545" y="250" text-anchor="middle">Roof window</text>
+  </svg>
+  <figcaption>Same wiring as a shutter: the control sends the phase to “open” or to “close”, never to both. The neutral and the earth go straight to the motor, which stops by itself in the open or closed position.</figcaption>
+</figure>
+<p>The motor has two inputs: one turns it in the “open” direction, the other in the “close” direction. It has a common <a href="lexique.html#neutre">neutral</a> and an earth wire. The control receives the <a href="lexique.html#phase">phase</a> and sends it either to “open”, or to “close”, or nowhere (stop). At the end of travel, the motor stops by itself: once it reaches the open or closed position, its <a href="lexique.html#fin-de-course">limit switch</a> cuts the corresponding winding.</p>
+<p>In the exercise, the motor carries the “up” and “down” terminals of a shutter motor: here, up corresponds to “open” and down to “close”. On a real motor, the marking depends on the manufacturer: check the instructions, and test before setting the limit switches.</p>
+
+<h2 id="boite">Going through a junction box</h2>
+<p>A dome rooflight is often far from its control: the control is on the wall, within reach, and the motor in the ceiling. So the cable is run from the board to a <a href="lexique.html#boite-de-derivation">junction box</a> in the ceiling, from which one cable goes to the control and one cable to the motor. In the box:</p>
+<table>
+  <thead><tr><th>Connection</th><th>Links</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Supply from the board → control (terminal L)</td><td>Brown</td></tr>
+    <tr><td>Open</td><td>Control (open output) → motor (open direction)</td><td>Black</td></tr>
+    <tr><td>Close</td><td>Control (close output) → motor (close direction)</td><td>Grey</td></tr>
+    <tr><td>Neutral</td><td>Supply → motor</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Supply → motor (and control if it has an earth terminal)</td><td>Green-and-yellow</td></tr>
+  </tbody>
+</table>
+<p>Each connection is made with a connector in the box. The neutral and the earth do not pass through the control; they can nevertheless be brought into the control’s box so that it can later be replaced by a smart module.</p>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on and verify the absence of voltage with a suitable device.</li>
+  <li>In the box, connect the incoming phase to the wire going up to terminal L of the control.</li>
+  <li>Connect the open and close outputs of the control to the motor’s direction wires, each with its own connection.</li>
+  <li>Connect the incoming neutral to the motor’s neutral, and the incoming earth to the motor’s earth.</li>
+  <li>Switch the power back on, test open and close, and swap the two direction wires (with the power off) if the motor turns the wrong way.</li>
+  <li>Set the limit switches according to the instructions.</li>
+</ol>
+
+<h2 id="erreurs">Mistakes to avoid</h2>
+<ul>
+  <li><strong>Open and close supplied together</strong>: with a two-gang switch, or by mistakenly joining the two direction wires in the box. The motor strains in both directions and overheats. In the exercise, the check shows it: “Rooflight motor receives up and down at the same time: the motor may be damaged”.</li>
+  <li><strong>An extra-low voltage motor connected to 230 V</strong>: it is destroyed, and its insulation is not designed for that voltage.</li>
+  <li><strong>Extra-low voltage wires mixed with 230 V</strong> in the same cable or conduit, when they are not insulated for 230 V: this is prohibited (RGIE, 5.2.1.3). Run them separately, or use conductors insulated for the highest voltage.</li>
+  <li><strong>Two openings in parallel</strong> on the same control, without the manufacturer’s agreement: see <a href="commande-groupee-volets.html">Controlling several shutters together</a>.</li>
+  <li><strong>Earth forgotten</strong> on a motor that has one: the exposed conductive parts of a class I appliance must be connected to the protective conductor (RGIE, 4.2.4.3 a).</li>
+</ul>
+
+<h2 id="securite">Safe use</h2>
+<p>A motorised opening exerts real force. Place the control somewhere the opening can be seen from, so as not to close it on a hand or an object. Many motors have anti-trap protection or stop when they meet resistance; do not disable it. The RGIE also requires that, unless there is an overriding safety reason, a motor whose restarting could endanger a person does not start up again by itself after stopping (RGIE, 5.3.3.2 e): bear this in mind for automatic closing. A rain sensor, connected to a control unit or a home-automation module, closes the rooflight automatically when a shower comes (see <a href="volets-domotique.html">Shutters and home automation</a>).</p>
+<p>Smoke and heat exhaust vents (smoke control) are part of safety installations: the RGIE has specific rules for them (for example RGIE, 5.5.7.3), and other regulations also apply. They are beyond the scope of this article. For a new installation, as for a significant modification or extension, inspection by an approved body remains compulsory.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>A 230 V two-direction motorised opening is wired like a shutter: phase to the control, one “open” output, one “close” output, neutral and earth direct.</li><li>The control must be <strong>interlocked</strong>: never open and close at the same time.</li><li>Many roof windows and openings run on extra-low voltage, with their own control unit: the manufacturer’s instructions take precedence.</li><li>An opening that closes by itself can trap fingers: plan for a rain sensor, anti-trap protection and a control within sight.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Exercise: wire a motorised rooflight</h2>
+    <p>The rooflight motor has two directions: “open” (up terminal) and “close” (down terminal). Go through the junction box to connect the supply from the board, the control and the motor. Try the three positions of the control (stop, open, close), then click “Check”.</p>
+    <div class="exo"><script type="application/json">{"id":"fenetre-motorisee","title":"wire a motorised rooflight","task":"The rooflight motor has two directions: “open” (up terminal) and “close” (down terminal). Go through the junction box to connect the supply from the board, the control and the motor. Try the three positions of the control (stop, open, close), then click “Check”.","devices":[{"id":"src","type":"supply","label":"Supply (board)","x":10,"y":10},{"id":"box","type":"box","label":"Junction box","x":168,"y":10},{"id":"cmd","type":"shutterSwitch","label":"Open / close control","x":428,"y":10},{"id":"motor","type":"motor","label":"Rooflight motor","x":202,"y":250,"side":"top"}],"h":350,"cases":[{"set":{"cmd":"stop"},"expect":{"motor":{"up":false,"down":false}}},{"set":{"cmd":"up"},"expect":{"motor":{"up":true,"down":false}}},{"set":{"cmd":"down"},"expect":{"motor":{"up":false,"down":true}}}],"solution":[{"a":"src.L","b":"box.a","color":"brown"},{"a":"box.a","b":"cmd.L","color":"brown"},{"a":"cmd.up","b":"box.b","color":"black"},{"a":"box.b","b":"motor.up","color":"black"},{"a":"cmd.down","b":"box.c","color":"grey"},{"a":"box.c","b":"motor.down","color":"grey"},{"a":"src.N","b":"box.d","color":"blue"},{"a":"box.d","b":"motor.N","color":"blue"},{"a":"src.PE","b":"box.e","color":"gy"},{"a":"box.e","b":"motor.PE","color":"gy"}]}</script><p class="muted">The interactive exercise needs JavaScript. The solution is described in the article above.</p></div>
+    <h3 id="unifilaire">The same circuit in a single-line diagram</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 265.36 214" width="531" role="img" aria-label="The same diagram as for a shutter: 16 A circuit breaker, 3G1,5 mm² cable, two-direction control (two arrows), then a 4-conductor cable to the opening’s motor. The junction box is not drawn here, to keep the diagram readable."><g transform="translate(32,114)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="128" font-size="11" text-anchor="start" class="bold ">A · Rooflight</text><text x="50" y="140" font-size="10" text-anchor="start" class="muted">C16 A · 1P+N</text><text x="50" y="152" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,74)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="95" font-size="10" text-anchor="start" class="muted">XVB 3G1.5</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><g><circle cx="14" cy="0" r="4" class="bg"></circle><line x1="16" y1="-3.48" x2="21" y2="-16"></line><line x1="21" y1="-16" x2="26" y2="-16"></line><path d="M24 -2 l3 -4 l3 4 z M24 2 l3 4 l3 -4 z" class="nofill"></path></g></g></g><text x="64" y="23" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="80" y1="42" x2="92" y2="42" class="wire"></line><g transform="translate(92,42)" class="sym"><g><line x1="0" y1="0" x2="44" y2="0"></line><line x1="19" y1="4" x2="25" y2="-4"></line></g></g><text x="118.68" y="36" font-size="9" text-anchor="middle" class="muted">XVB 4G1.5</text><line x1="145.36" y1="42" x2="157.36" y2="42" class="wire"></line><g transform="translate(157.36,42)" class="sym"><g><line x1="0" y1="0" x2="6" y2="0"></line><circle cx="17" cy="0" r="10" class="bg"></circle><text x="17" y="4" font-size="11" text-anchor="middle" font-weight="bold">M</text></g></g><text x="171.36" y="27" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="32" y1="74" x2="32" y2="42" class="wire"></line><line x1="32" y1="114" x2="32" y2="108" class="wire"></line></svg><figcaption>The same diagram as for a shutter: 16 A circuit breaker, 3G1,5 mm² cable, two-direction control (two arrows), then a 4-conductor cable to the opening’s motor. The junction box is not drawn here, to keep the diagram readable.</figcaption></figure>
+    <p><a class="btn" href="../../app/">Draw this circuit in Ampliplan</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Can a dome rooflight be controlled with an ordinary switch?</summary><div>Not a two-direction motor: it needs a control with two interlocked outputs (open, close), as for a shutter. A simple switch would control only one direction, and a two-gang switch would allow both to be supplied at once.</div></details>
+    <details><summary>My motorised roof window has only two wires: how do I connect it?</summary><div>It is often an extra-low voltage DC motor, where the direction depends on the polarity. It is connected to the power supply or control unit provided by the manufacturer, never directly to 230 V.</div></details>
+    <details><summary>Can the rooflight close by itself when it rains?</summary><div>Yes, with a rain sensor connected to a control unit or a home-automation module. This is useful for a bathroom or stairwell rooflight that gets left open.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>Instructions from manufacturers of rooflights, roof windows and opening motors.</li><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy; 4.2.5.3 (SELV sources), 5.2.1.3 (circuits of different voltages in the same cable or conduit), 5.3.3.2 e (automatic restarting of motors), 5.5.7.3 (smoke and heat exhaust motors).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="commande-groupee-volets.html">← Controlling several shutters together</a><a class="next" href="volets-domotique.html">Shutters and home automation →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="volet-roulant.html">Wiring a roller shutter</a><span>Wiring a shutter switch and a tubular motor: up, down, neutral and earth, wire colours, mistakes to avoid, exercise and single-line diagram.</span></li><li><a href="moteur-de-volet.html">The shutter motor and its limit switches</a><span>The tubular motor of a roller shutter: its 4 wires (up, down, neutral, earth), the limit switches, and why both directions must never be supplied.</span></li><li><a href="commande-groupee-volets.html">Controlling several shutters together</a><span>Controlling several roller shutters in one go: why not to put two motors in parallel, central control relays and control modules.</span></li><li><a href="volets-domotique.html">Shutters and home automation</a><span>Making your roller shutters smart: modules behind the switch, scenes, wind and sun sensors, and wiring to plan (neutral and earth in the box).</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Roller shutters and motorised openings</h2><ul class="learn-list"><li><a href="volet-roulant.html">Wiring a roller shutter</a><span>Wiring a shutter switch and a tubular motor: up, down, neutral and earth, wire colours, mistakes to avoid, exercise and single-line diagram.</span></li><li><a href="moteur-de-volet.html">The shutter motor and its limit switches</a><span>The tubular motor of a roller shutter: its 4 wires (up, down, neutral, earth), the limit switches, and why both directions must never be supplied.</span></li><li><a href="commande-groupee-volets.html">Controlling several shutters together</a><span>Controlling several roller shutters in one go: why not to put two motors in parallel, central control relays and control modules.</span></li><li><a href="volets-domotique.html">Shutters and home automation</a><span>Making your roller shutters smart: modules behind the switch, scenes, wind and sun sensors, and wiring to plan (neutral and earth in the box).</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

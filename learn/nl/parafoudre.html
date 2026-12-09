@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "De overspanningsbeveiliging",
+  "pageTitle": "Overspanningsbeveiliging: principe, nut, plaatsing — Ampliplan",
+  "description": "Hoe een overspanningsbeveiliging uw toestellen beschermt tegen overspanningen door bliksem en het net, wanneer ze nuttig is en hoe ze in het verdeelbord komt.",
+  "rubrique": "protections",
+  "order": 7,
+  "related": ["mise-a-la-terre", "organiser-tableau", "disjoncteur", "domotique-introduction"],
+  "retenir": [
+    "De overspanningsbeveiliging beschermt de <strong>toestellen</strong> tegen korte en hevige overspanningen (bliksem, schakelingen op het net).",
+    "Ze leidt de overspanning af naar de <strong>aarde</strong>: zonder goede aarding verliest ze het grootste deel van haar doeltreffendheid.",
+    "Ze vervangt noch de vermogensschakelaar noch het differentieel, die tegen andere fouten beschermen.",
+    "Ze is vooral interessant in een blootgestelde zone, met een bovengrondse lijn, of wanneer het huis veel elektronica bevat (domotica, warmtepomp, zonnepanelen).",
+    "Ze slijt: een verklikker of een venstertje toont wanneer de cartouche vervangen moet worden."
+  ],
+  "faq": [
+    { "q": "Is de overspanningsbeveiliging verplicht in België?", "a": "Het AREI vraagt dat personen en goederen beschermd worden tegen overspanningen (atmosferische verschijnselen, schakelingen op het net) “volgens de regels van goed vakmanschap” (AREI, 4.5.1), zonder een lijst op te stellen van huizen waar een overspanningsbeveiliging verplicht zou zijn. Het voorziet alleen, in een IT-netsysteem, een overspanningsbegrenzer aan het begin van de installatie “indien nodig” (AREI, 4.5.3). De behoefte hangt dus af van de situatie en de blootstelling van de installatie. Vraag uw installateur of het erkend organisme wat bij u van toepassing is; in veel huizen is het vooral een keuze om het materieel te beschermen." },
+    { "q": "Volstaat een stekkerdoos “met overspanningsbeveiliging”?", "a": "Ze beschermt plaatselijk de toestellen die erop aangesloten zijn, als aanvulling. Ze beschermt de rest van de installatie niet en is weinig doeltreffend tegen een grote overspanning die via het net binnenkomt. Een overspanningsbeveiliging in het verdeelbord beschermt het geheel; beide kunnen elkaar aanvullen." },
+    { "q": "Beschermt de overspanningsbeveiliging tegen een rechtstreekse blikseminslag op het huis?", "a": "Nee, niet op zich. De bescherming tegen een rechtstreekse inslag is de taak van een bliksemafleider (uitwendige bliksembeveiligingsinstallatie). De overspanningsbeveiliging beperkt de overspanningen die via de kabels binnenkomen." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie (hoofdstuk 4.5, bescherming tegen overspanningen)." },
+    { "label": "Documentatie van fabrikanten van modulaire overspanningsbeveiligingen (types, aansluiting, signalisatie van het einde van de levensduur)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Er trekt een onweer voorbij, en de volgende dag werken de internetmodem, de televisie of de elektronische kaart van de verwarmingsketel niet meer. Die defecten zijn vaak het gevolg van een <strong>overspanning</strong>: een plotse en zeer korte stijging van de spanning op het net. De <strong>overspanningsbeveiliging</strong> is het toestel, in het verdeelbord geplaatst, dat die overspanningen beperkt voordat ze uw toestellen bereiken.</p>
+
+<h2 id="surtension">Waar komen overspanningen vandaan?</h2>
+<p>De <a href="lexique.html#tension">spanning</a> van het net is normaal 230 V tussen fase en nulgeleider. Een transiënte overspanning is een piek die enkele duizenden volt kan bereiken, gedurende enkele miljoenste van een seconde. De belangrijkste oorzaken:</p>
+<ul>
+  <li><strong>de bliksem</strong>, die inslaat op een bovengrondse lijn of vlak bij het gebouw: zelfs op afstand wekt hij een overspanning op in de kabels;</li>
+  <li><strong>de schakelingen op het net</strong>: inschakelen van grote belastingen, omschakelingen door de netbeheerder.</li>
+</ul>
+<p>Deze piek is te kort om een <a href="disjoncteur.html">vermogensschakelaar</a> of een <a href="differentiel.html">differentieel</a> te laten reageren, want die bewaken de stroom en niet de spanning. Toch volstaat hij om elektronische componenten te vernielen, die steeds talrijker zijn in een huis.</p>
+
+<h2 id="principe">Het principe van de overspanningsbeveiliging</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Principe van de overspanningsbeveiliging: een overspanning komt via het net binnen op de fase en de nulgeleider. De overspanningsbeveiliging, aangesloten tussen deze geleiders en de aarde, wordt geleidend en leidt de overspanning af naar de aarde. De toestellen krijgen nog maar een beperkte spanning.">
+    <path class="bad" d="M25 60 H60 L68 25 L76 60 H110"/>
+    <text class="m t-bad" x="120" y="45">overspanning</text>
+    <path class="bad" d="M140 68 H220 M220 68 l-7 -4 M220 68 l-7 4"/>
+    <path class="ph" d="M15 80 H520"/>
+    <path class="n" d="M15 120 H520"/>
+    <text class="m" x="20" y="98">fase</text>
+    <text class="m" x="20" y="138">nulgeleider</text>
+    <path class="ph" d="M275 80 V112 a8 8 0 0 1 0 16 V150"/>
+    <path class="n" d="M325 120 V150"/>
+    <circle class="f-ink" cx="275" cy="80" r="4"/>
+    <circle class="f-ink" cx="325" cy="120" r="4"/>
+    <rect class="box" x="250" y="150" width="100" height="50" rx="10"/>
+    <text class="b" x="300" y="180" text-anchor="middle">Beveiliging</text>
+    <path class="pe" d="M300 200 V232"/>
+    <path class="pe2" d="M300 200 V232"/>
+    <path d="M280 236 H320 M286 243 H314 M293 250 H307"/>
+    <text class="m" x="330" y="248">aarde</text>
+    <path class="bad" d="M235 135 V225 M235 225 l-4 -8 M235 225 l4 -8"/>
+    <text class="m t-bad" x="245" y="248" text-anchor="end">piek afgeleid naar de aarde</text>
+    <path class="good" d="M420 60 H455 L463 45 L471 60 H505"/>
+    <text class="m t-good" x="463" y="35" text-anchor="middle">beperkt</text>
+    <rect class="box" x="520" y="60" width="100" height="80" rx="10"/>
+    <text class="b" x="570" y="104" text-anchor="middle">Toestellen</text>
+  </svg>
+  <figcaption>Normaal laat de overspanningsbeveiliging niets door. Bij een overspanning wordt ze geleidend en leidt ze de piek af naar de aarde: de toestellen krijgen slechts een beperkte spanning.</figcaption>
+</figure>
+<p>De <a href="lexique.html#parafoudre">overspanningsbeveiliging</a> is aangesloten tussen de actieve geleiders (fasen en nulgeleider) en de <a href="lexique.html#terre">aarde</a>. Normaal gedraagt ze zich als een open stroombaan: ze laat geen stroom door en verbruikt niets. Zodra de spanning een bepaalde drempel overschrijdt, wordt ze in een fractie van een microseconde geleidend en leidt ze de overspanning af naar de aarde. De spanning die de toestellen bereikt, blijft zo beperkt tot een niveau dat ze verdragen. Zodra de piek voorbij is, wordt ze weer isolerend.</p>
+<p>Rechtstreeks gevolg: <strong>een overspanningsbeveiliging zonder goede aarding verliest het grootste deel van haar doeltreffendheid</strong>, aangezien ze de energie vooral via de aarding afvoert. Zie <a href="mise-a-la-terre.html">De aarding</a>.</p>
+
+<h2 id="types">De types overspanningsbeveiligingen</h2>
+<p>Men deelt overspanningsbeveiligingen gewoonlijk in drie types in, bepaald door hun fabricagenorm (en niet door het AREI), volgens de energie die ze kunnen afvoeren en de plaats waar men ze installeert:</p>
+<table>
+  <thead><tr><th>Type</th><th>Rol</th><th>Waar</th></tr></thead>
+  <tbody>
+    <tr><td>Type 1</td><td>Een zeer grote energie afvoeren, door een blikseminslag in de buurt</td><td>Begin van de installatie, met name voor een gebouw met een bliksemafleider</td></tr>
+    <tr><td>Type 2</td><td>Algemene bescherming tegen overspanningen die via het net binnenkomen</td><td>Hoofdverdeelbord (het meest voorkomende geval in een woning)</td></tr>
+    <tr><td>Type 3</td><td>Fijne bescherming, zo dicht mogelijk bij gevoelige toestellen</td><td>Onderverdeelbord, contactdoos of kastje dicht bij het toestel</td></tr>
+  </tbody>
+</table>
+<p>Er bestaan ook overspanningsbeveiligingen voor telefoon-, data- of antennelijnen: ook langs daar kan een overspanning binnenkomen.</p>
+
+<h2 id="quand">Wanneer is het nuttig?</h2>
+<p>Een overspanningsbeveiliging is vooral interessant:</p>
+<ul>
+  <li>in een streek of op een plaats die blootgesteld is aan onweer, hooggelegen of afgelegen;</li>
+  <li>wanneer het gebouw gevoed wordt door een <strong>bovengrondse lijn</strong>;</li>
+  <li>wanneer het gebouw een bliksemafleider heeft (een overspanningsbeveiliging van type 1 moet dan onderzocht worden);</li>
+  <li>wanneer het huis duur of onmisbaar materieel bevat: <a href="domotique-introduction.html">domotica</a>, warmtepomp, omvormer van zonnepanelen, alarm, medisch materieel, computers voor telewerk.</li>
+</ul>
+<p>In een huis met een ondergrondse aansluiting, in de stad, is het risico kleiner, maar niet nul: de keuze blijft een kwestie van de kostprijs van de overspanningsbeveiliging tegenover de waarde van het beschermde materieel. Het AREI vraagt een bescherming tegen overspanningen “volgens de regels van goed vakmanschap” (AREI, 4.5.1), zonder precieze gevallen vast te leggen waarin een overspanningsbeveiliging verplicht zou zijn; het vraagt ook dat deze inrichtingen zo geïnstalleerd worden dat hun werking geen enkel gevaar veroorzaakt. Voor een installatie in een IT-netsysteem, zoals vaak het geval is op een net van 3 × 230 V, voorziet het bovendien een overspanningsbegrenzer aan het begin van de installatie, tussen de aardverbinding en de nulgeleider of een fase, wanneer dat nodig is (AREI, 4.5.3); de installateur of het <a href="lexique.html#organisme-agree">erkend organisme</a> zal u zeggen wat op uw installatie van toepassing is.</p>
+
+<h2 id="installation">In het verdeelbord</h2>
+<p>De overspanningsbeveiliging van type 2 ziet eruit als een module voor het verdeelbord, geplaatst aan het begin van de installatie. Enkele gangbare punten bij de plaatsing:</p>
+<ul>
+  <li>er staat een <strong>beveiliging</strong> vóór (vermogensschakelaar of smeltzekering, volgens de aanwijzingen van de fabrikant), om ze af te schakelen als ze aan het einde van haar levensduur komt;</li>
+  <li>haar aansluitgeleiders, vooral die naar de aardingsstrip, zijn <strong>zo kort mogelijk</strong>: elke centimeter kabel vermindert haar doeltreffendheid;</li>
+  <li>ze heeft een <strong>indicator van het einde van de levensduur</strong>: na verschillende overspanningen afgevoerd te hebben, slijt haar cartouche en moet die vervangen worden.</li>
+</ul>
+<p>Op het <a href="lire-unifilaire.html">eendraadsschema</a> verschijnt de overspanningsbeveiliging als een toestel van het hoofdverdeelbord, verbonden met de aarding. Zie ook <a href="organiser-tableau.html">Het verdeelbord indelen</a>.</p>
+
+<h2 id="limites">Wat ze niet doet</h2>
+<ul>
+  <li>Ze beschermt niet tegen overbelasting of kortsluiting (dat doet de vermogensschakelaar).</li>
+  <li>Ze beschermt personen niet tegen elektrisering (dat doet het differentieel samen met de aarding).</li>
+  <li>Ze beschermt niet tegen een rechtstreekse blikseminslag op het gebouw (dat is de rol van een bliksemafleider).</li>
+  <li>Ze verhelpt geen langdurige overspanning, bijvoorbeeld door een onderbreking van de nulgeleider op het net.</li>
+</ul>
+<p>Het toevoegen van een overspanningsbeveiliging is een wijziging van het verdeelbord: laat ze uitvoeren door een elektricien, met de installatie spanningsloos en de afwezigheid van spanning nagegaan, en vraag hem daarna of de wijziging belangrijk is in de zin van het AREI: in dat geval wordt ze vóór de ingebruikname gekeurd door een erkend organisme.</p>

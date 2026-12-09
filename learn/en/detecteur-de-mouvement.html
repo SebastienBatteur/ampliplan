@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "The motion detector",
+  "pageTitle": "Wiring a motion detector (2 or 3 wires) — Ampliplan",
+  "description": "Motion detector: infrared principle, 3-wire (phase, neutral, output) or 2-wire connection, settings, LEDs and an interactive wiring exercise.",
+  "rubrique": "cablages",
+  "order": 7,
+  "exercise": "detecteur-de-mouvement",
+  "related": ["minuterie", "simple-allumage", "scenarios-home-assistant", "couleurs-des-fils"],
+  "retenir": [
+    "A motion detector replaces the switch: it turns the lamp on when it sees a heat source moving, then turns it off after an adjustable time.",
+    "The <strong>3-wire</strong> model receives the phase and the neutral, and sends the phase back to the lamp through its output: it needs a neutral where it is fitted.",
+    "The <strong>2-wire</strong> model is connected in place of a one-way switch, without a neutral, but it is trickier with small LED loads.",
+    "The usual settings: on time, light threshold, sensitivity or range."
+  ],
+  "faq": [
+    { "q": "My 2-wire detector makes the LEDs flicker or glow: why?", "a": "A 2-wire detector powers itself with a small current that flows through the lamp, even when it is off. With low-power LEDs, this current is enough to make them glow or flicker. Respect the minimum load stated by the manufacturer; some offer a compensation module to fit near the lamp. Otherwise, a 3-wire detector solves the problem, provided you have a neutral." },
+    { "q": "Can the lighting be forced on with a detector?", "a": "Yes. Many detectors have a forced-on setting or an input for a push button. You can also fit a switch in parallel with the detector output, between the phase and the switched live, to keep the light on permanently: follow the detector’s instructions." },
+    { "q": "What is the difference between a motion detector and a presence detector?", "a": "Both often use the same infrared principle. The presence detector is more sensitive: it picks up small movements, such as a person sitting at a desk. The motion detector suits places people pass through: a path, a garage, a corridor." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Detector manufacturers’ documentation (2-wire and 3-wire connection, minimum and maximum loads, settings)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The <a href="lexique.html#detecteur-de-mouvement">motion detector</a> switches the lighting on when someone passes and switches it off by itself when nobody is there any more. It is installed on a path, in front of an entrance door, in a garage, a cellar or a corridor. Electrically, it takes the place of the <a href="lexique.html#interrupteur">switch</a>.</p>
+
+<h2 id="principe">How it detects</h2>
+<p>Most household detectors are <strong>passive infrared</strong>: a sensor, behind a faceted lens, picks up the heat radiated by people and animals. It does not react to heat that stays still, but to a heat source that <strong>moves</strong> from one zone of its field to another. So it detects a person walking past it better than a person walking straight towards it.</p>
+<p>When it detects movement, the detector closes an internal contact that supplies the lamp. It keeps the lamp on for the set time, and restarts this time as long as it sees movement. At the end, it switches it off.</p>
+
+<h2 id="trois-fils">The 3-wire detector</h2>
+<p>This is the easiest model to understand, and the one in the exercise below. It has three terminals:</p>
+<table>
+  <thead><tr><th>Terminal</th><th>Role</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>L</td><td>Incoming phase, which supplies the detector and its contact</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>N</td><td>Neutral: supplies the detector’s electronics</td><td>Blue</td></tr>
+    <tr><td>Output (often marked with an arrow, L’ or R)</td><td>Switched phase to the lamp: this is the switched live</td><td>Black or grey</td></tr>
+  </tbody>
+</table>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Wiring diagram of a 3-wire motion detector: the phase goes from the board to the detector’s L terminal, the neutral to its N terminal and to the lamp; the detector output, marked with an arrow, goes to the lamp through the switched live; the earth goes from the board to the lamp. Movement is detected: the internal contact connects L to the output and the lamp is on.">
+    <rect class="box" x="20" y="40" width="130" height="230" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Board</text>
+    <text x="132" y="135" text-anchor="end">L</text>
+    <text x="132" y="180" text-anchor="end">N</text>
+    <text x="132" y="240" text-anchor="end">PE</text>
+    <rect class="box" x="250" y="20" width="170" height="90" rx="10"/>
+    <text class="b" x="335" y="42" text-anchor="middle">Detector</text>
+    <circle cx="275" cy="90" r="3"/>
+    <circle cx="335" cy="90" r="3"/>
+    <circle cx="400" cy="70" r="3"/>
+    <path d="M275 87 V70 H397"/>
+    <text class="s" x="263" y="94" text-anchor="end">L</text>
+    <text class="s" x="347" y="94">N</text>
+    <text class="s" x="400" y="58" text-anchor="middle">→</text>
+    <text class="s" x="335" y="62" text-anchor="middle">contact closed</text>
+    <rect class="box" x="480" y="150" width="140" height="110" rx="10"/>
+    <circle class="f-lit" cx="550" cy="205" r="22"/>
+    <path d="M533 188 L567 222 M533 222 L567 188"/>
+    <text class="b" x="550" y="250" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M150 130 H275 V110"/>
+    <path class="n" d="M150 175 H480"/>
+    <path class="n" d="M335 175 V110"/>
+    <circle class="f-ink" cx="335" cy="175" r="4"/>
+    <path class="rt" d="M420 70 H590 V150"/>
+    <path class="pe" d="M150 235 H480"/>
+    <path class="pe2" d="M150 235 H480"/>
+    <text class="m" x="165" y="122">phase (brown)</text>
+    <text class="m" x="165" y="167">neutral (blue)</text>
+    <text class="m" x="440" y="62">switched live</text>
+    <text class="m" x="165" y="227">earth (green-yellow)</text>
+  </svg>
+  <figcaption>The 3-wire detector receives the phase (L) and the neutral (N) to supply its electronics; when it sees movement, it connects L to its output, which supplies the lamp through the switched live.</figcaption>
+</figure>
+<p>The lamp receives the switched live from the detector output, the <a href="lexique.html#neutre">neutral</a> and the earth. The detector thus breaks the <a href="lexique.html#phase">phase</a>, like a switch. The key point is that a neutral is needed where the detector is fitted: plan it from the wiring stage, by bringing the phase, the neutral and the switched live to it. Also include the earth in the cable: it is essential if the detector is class I (with an earth terminal), and a cable that has one keeps all options open.</p>
+<p>Note: the detector only switches if it is powered. Without a neutral, it does nothing. The exercise simulates this: as long as L and N are not correctly connected, movement turns nothing on.</p>
+
+<h2 id="deux-fils">The 2-wire detector</h2>
+<p>The 2-wire detector is connected exactly in place of a one-way switch: the phase arrives on one terminal, the switched live leaves from the other. No neutral is needed, which makes it handy in renovation, when replacing an existing switch.</p>
+<p>To power its electronics, it lets a small permanent current flow through the lamp, even when it is off. With an incandescent lamp, this current could not be seen. With low-power LEDs, it can make them glow or flicker. Manufacturers therefore state a <strong>minimum load</strong>, for example a few watts, and sometimes offer a compensation module to fit in parallel with the lamp. Read the instructions before buying: this is the most common source of trouble.</p>
+<p>The consequence for safety: with a 2-wire detector, the lamp that is off remains connected to the phase through the detector’s electronics. Before touching the lamp or its lampholder, switch off the circuit at the board, as for any other arrangement.</p>
+<p>In short: if you have a neutral at the control point, prefer the 3-wire; otherwise, choose a 2-wire compatible with your LEDs.</p>
+
+<h2 id="reglages">The settings</h2>
+<ul>
+  <li><strong>Time</strong>: from a few seconds to several minutes depending on the model. For a path, one to two minutes is often enough.</li>
+  <li><strong>Light threshold</strong> (in lux): the detector only switches on below this threshold. This avoids switching on in broad daylight.</li>
+  <li><strong>Sensitivity or range</strong>: reduce it if the detector is triggered by a cat, branches in the wind or cars in the street.</li>
+</ul>
+<p>Set the range and the direction during the day, then the light threshold at nightfall.</p>
+
+<h2 id="installation">Where and how to install it</h2>
+<ul>
+  <li><strong>Height and direction</strong>: respect the height recommended by the manufacturer, and point it so that people pass <em>in front of</em> it rather than towards it.</li>
+  <li><strong>Outdoors</strong>: choose a model with a <a href="lexique.html#indice-de-protection">degree of protection</a> suited to rain, and a weatherproof connection box.</li>
+  <li><strong>Several detectors</strong> for the same lamp: depending on the model, their outputs are connected in parallel, or a master and slave system is used. The instructions say what is allowed.</li>
+  <li><strong>Maximum load</strong>: the permitted lamp power is given in the instructions, often lower for LEDs than for conventional lamps.</li>
+</ul>
+
+<h2 id="etapes">Wiring a 3-wire detector step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on by mistake, then verify the absence of voltage with a suitable tester.</li>
+  <li>Connect the phase (brown) to the detector’s L terminal and the neutral (blue) to its N terminal.</li>
+  <li>Connect the detector output to the lamp’s L terminal (black or grey switched live).</li>
+  <li>Bring the neutral and the earth (green-yellow) to the lamp.</li>
+  <li>Switch the power back on and walk past the detector.</li>
+</ol>
+<p>The detector combines well with the <a href="minuterie.html">staircase timer</a> and home automation, where it also serves as a presence sensor: see <a href="scenarios-home-assistant.html">Scenes, sensors and Home Assistant</a>. Every new installation, like every significant modification or extension, is inspected by an <a href="controle-organisme-agree.html">approved body</a>.</p>

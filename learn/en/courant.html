@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "Current (I, in amperes)",
+  "pageTitle": "Electric current (I, in amperes) explained — Ampliplan",
+  "description": "Current in amperes: what it measures, the current of an LED lamp or a kettle, why it heats cables and trips a circuit breaker.",
+  "rubrique": "bases",
+  "order": 3,
+  "related": ["tension", "puissance-energie", "section-des-cables", "differentiel"],
+  "retenir": [
+    "Current (I) is the amount of charge passing each second; it is measured in <strong>amperes</strong> (A).",
+    "It is the appliance that “draws” the current: I = P ÷ U, i.e. about 8.7 A for a 2,000 W kettle on 230 V.",
+    "Current heats cables: the <strong>cross-section</strong> and the <strong>circuit breaker rating</strong> are chosen together (maximum with a circuit breaker: 1.5 mm² → 16 A, 2.5 mm² → 20 A).",
+    "The same current goes out through the phase and comes back through the neutral: the RCD monitors this balance.",
+    "A few tens of milliamperes through the body can kill, hence 30 mA RCDs, which reduce this risk without eliminating it."
+  ],
+  "faq": [
+    { "q": "Do a 2,000 W appliance and a 20 W appliance on the same socket receive the same current?", "a": "No. They receive the same voltage (230 V), but each draws the current it needs: about 8.7 A for the 2,000 W appliance, less than 0.1 A for the 20 W one. The circuit carries the sum of the two." },
+    { "q": "Why does the circuit breaker trip when I switch on the portable heater and the kettle at the same time?", "a": "The currents add up on the circuit. A 2,000 W portable heater (about 8.7 A), a 2,000 W kettle (about 8.7 A) and a 900 W toaster (about 3.9 A) together make more than 21 A, more than the 20 A of a typical socket circuit: the circuit breaker trips to protect the cable. In a home, the oven must in any case have its own circuit (RGIE, 5.2.1.2)." },
+    { "q": "Can I fit a bigger circuit breaker so it stops tripping?", "a": "No. The circuit breaker rating depends on the cable cross-section: a circuit breaker that is too big would let the cable overheat without tripping. The appliances must be spread over several circuits, or a dedicated circuit run with the right cross-section." }
+  ],
+  "sources": [
+    { "label": "Basic electrical engineering textbooks (current, effects of current)." },
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version, table 4.11 (maximum rating according to cross-section): official text published by the FPS Economy." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">If voltage is the push, <a href="lexique.html#courant">current</a> is what actually flows through the wires. It is what heats cables, trips circuit breakers and is dangerous when it passes through the body. Being able to estimate it helps you choose the right cable and understand why a circuit trips.</p>
+
+<h2 id="definition">What the ampere measures</h2>
+<p>Current, or intensity, is written <strong>I</strong> and measured in <a href="lexique.html#ampere">amperes</a> (A). It indicates the amount of charge passing a point in the wire each second. One ampere corresponds to about six billion billion electrons per second: you can see why a unit is preferred!</p>
+<p>In the water analogy, current is the <strong>flow rate</strong>: litres per second in the pipe. For small currents, we speak of milliamperes (mA): 1 A = 1,000 mA.</p>
+
+<h2 id="qui-decide">It is the appliance that draws the current</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Two appliances on the same 230 volt supply: an 8 watt LED lamp draws about 0.035 ampere, shown by a thin arrow; a 2,000 watt kettle draws about 8.7 amperes, shown by a wide arrow.">
+    <rect class="box" x="20" y="40" width="120" height="170" rx="10"/>
+    <text class="b" x="80" y="120" text-anchor="middle">Socket</text>
+    <text x="80" y="140" text-anchor="middle">230 V</text>
+    <path d="M150 75 H438 M440 75 l-10 -6 M440 75 l-10 6"/>
+    <text class="b" x="295" y="62" text-anchor="middle">about 0.035 A</text>
+    <rect class="box" x="450" y="45" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="70" text-anchor="middle">LED lamp</text>
+    <text class="m" x="535" y="90" text-anchor="middle">8 W</text>
+    <path class="f-acc acc" d="M150 156 H410 V144 L440 170 L410 196 V184 H150 Z"/>
+    <text class="b" x="280" y="175" text-anchor="middle">about 8.7 A</text>
+    <rect class="box" x="450" y="140" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="165" text-anchor="middle">Kettle</text>
+    <text class="m" x="535" y="185" text-anchor="middle">2,000 W</text>
+    <text class="b" x="320" y="235" text-anchor="middle">I = P ÷ U</text>
+  </svg>
+  <figcaption>The voltage is the same for both appliances; it is their power that determines the current. The kettle draws far more current than the LED lamp.</figcaption>
+</figure>
+<p>The voltage in the house is fixed: 230 V. The current, on the other hand, depends on what is plugged in. A powerful appliance draws a lot of current, a small appliance little. It is calculated with the <a href="puissance-energie.html">power</a> formula: <strong>I = P ÷ U</strong>.</p>
+<table>
+  <thead><tr><th>Appliance (230 V)</th><th>Power</th><th>Current</th></tr></thead>
+  <tbody>
+    <tr><td>LED lamp</td><td>8 W</td><td>about 0.035 A (35 mA)</td></tr>
+    <tr><td>Television</td><td>100 W</td><td>about 0.43 A</td></tr>
+    <tr><td>Vacuum cleaner</td><td>800 W</td><td>about 3.5 A</td></tr>
+    <tr><td>Kettle</td><td>2,000 W</td><td>about 8.7 A</td></tr>
+    <tr><td>Oven</td><td>3,000 W</td><td>about 13 A</td></tr>
+  </tbody>
+</table>
+<p>These values are approximate: for appliances with a motor or electronics, the actual current may be a little higher (see the power factor in <a href="alternatif-mono-tri.html">Alternating current, single-phase and three-phase</a>).</p>
+<p>On a circuit, the currents of appliances connected in <a href="serie-et-parallele.html">parallel</a> add up. Four 8 W LED lamps only make 0.14 A; a kettle, a 2,000 W portable heater and a toaster on the same socket circuit make more than 21 A.</p>
+
+<h2 id="aller-retour">The same current out and back</h2>
+<p>In a circuit, current does not disappear along the way. What leaves through the <a href="lexique.html#phase">phase</a> comes back entirely through the <a href="lexique.html#neutre">neutral</a>. This is the principle the <a href="differentiel.html">RCD</a> uses: it constantly compares the outgoing and the return current. If a few tens of milliamperes are missing on the return, they are escaping elsewhere, through earth or through a person, and it trips.</p>
+
+<h2 id="chaleur">Current heats cables</h2>
+<p>Every conductor offers a small <a href="resistance-loi-ohm.html">resistance</a> to current, and this resistance turns part of the energy into heat. That is intended in a heater or a kettle, but not in a cable buried in a wall. The stronger the current and the thinner the cable, the more it heats up. An overloaded cable ages quickly, its insulation deteriorates, and it can start a fire.</p>
+<p>That is why each circuit is protected by a <a href="disjoncteur.html">circuit breaker</a> whose <a href="lexique.html#calibre">rating</a> suits the <a href="lexique.html#section">cross-section</a> of the cable. For domestic installations, the RGIE sets the maximum rating according to the cross-section (RGIE, 4.4.1.4, table 4.11):</p>
+<table>
+  <thead><tr><th>Cable cross-section</th><th>Circuit breaker: maximum rating</th><th>Fuse: maximum rating</th><th>Example of use</th></tr></thead>
+  <tbody>
+    <tr><td>1.5 mm²</td><td>16 A</td><td>10 A</td><td>Lighting</td></tr>
+    <tr><td>2.5 mm²</td><td>20 A</td><td>16 A</td><td>Sockets</td></tr>
+    <tr><td>4 mm²</td><td>25 A</td><td>20 A</td><td>Large appliances</td></tr>
+    <tr><td>6 mm²</td><td>40 A</td><td>32 A</td><td>Cooker</td></tr>
+    <tr><td>10 mm²</td><td>63 A</td><td>50 A</td><td>Sub-board supply</td></tr>
+  </tbody>
+</table>
+<p>These are maximums. The cable must also carry the current given how it is installed: embedded in thermal insulation, grouped with other cables or in a hot room, it gets rid of its heat less well and may need a lower rating.</p>
+<p>See <a href="section-des-cables.html">Cable cross-section</a> for details.</p>
+
+<h2 id="defauts">Overload and short circuit</h2>
+<p>The circuit breaker reacts to two different situations:</p>
+<ul>
+  <li><a href="lexique.html#surcharge">overload</a>: too many appliances on the circuit, the current exceeds the rating slightly for a long time. The circuit breaker trips after a few seconds, or only after an hour or more for a small excess, all the faster the greater the overload, before the cable overheats;</li>
+  <li><a href="lexique.html#court-circuit">short circuit</a>: the phase touches the neutral or another phase directly, with no appliance in between. The current becomes enormous, hundreds or even thousands of amperes, and the circuit breaker trips instantly.</li>
+</ul>
+<p>These two cases are covered in detail in <a href="surcharge-court-circuit.html">Overload and short circuit</a>.</p>
+
+<h2 id="mesurer">Measuring a current</h2>
+<p>A conventional ammeter is connected <strong>in series</strong>: the circuit must be opened so that the current passes through the measuring instrument. In practice, a <strong>clamp meter</strong> is used instead, which measures the current without contact by encircling a single conductor. Be careful: if you encircle the whole cable (phase and neutral together), the outgoing and return currents cancel out and the clamp shows almost zero.</p>
+
+<h2 id="corps">Current and the human body</h2>
+<p>What injures is the current passing through the body. A few milliamperes can already be felt; a few tens of milliamperes can lock the muscles, prevent you from letting go of the wire or disturb the heart. That is why, in domestic installations, the bathroom, the washing machine, the tumble dryer and the dishwasher are placed behind a 30 mA RCD, as are the sockets (except those reserved for a fixed appliance) and the lighting in installations started since 1<sup>st</sup> June 2023 (RGIE, 4.2.4.3 b). This RCD trips very quickly when current escapes to earth, which greatly reduces the risk, but it does not protect against contact between two conductors (phase and neutral, or two phases) and does not replace caution: <strong>switch off the circuit, prevent it from being switched back on and check that no voltage is present</strong> before any work.</p>

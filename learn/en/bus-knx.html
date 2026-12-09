@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Wired buses (KNX and others)",
+  "pageTitle": "The KNX bus explained: cable, power supply, programming — Ampliplan",
+  "description": "How a wired home-automation bus such as KNX works: dedicated bus cable, extra-low-voltage supply, addresses, programming and installation rules.",
+  "rubrique": "domotique",
+  "order": 3,
+  "related": ["domotique-introduction", "preparer-cablage-domotique", "organiser-tableau", "volets-domotique"],
+  "retenir": [
+    "A bus connects all the buttons, sensors and actuators with <strong>one shared cable</strong> for communication, separate from the 230 V wiring.",
+    "In KNX, the bus is supplied at extra-low voltage (about 30 V DC) by a dedicated power supply in the board.",
+    "The actuators (relays, dimmers, shutter controls) are in the board; each power circuit runs in a star to its point.",
+    "Nothing works without <strong>programming</strong>: keep the project and the addresses, which are part of the installation file.",
+    "The power circuits follow all the rules of the RGIE: circuit breaker suited to the cross-section, RCD, earth."
+  ],
+  "faq": [
+    { "q": "Can the bus cable run in the same conduit as the 230 V cables?", "a": "The bus is a safety extra-low voltage circuit: the RGIE requires it to be separated from the other circuits, either by a distance of at least 10 mm, or by additional insulation of its conductors (sheath, conduit), or by insulation rated for the highest voltage (RGIE, 4.2.5.3 c). Manufacturers state what their cable allows. In practice, keep separate conduits and do not mix the conductors in the boxes: it is safer, and simpler to inspect and repair." },
+    { "q": "What happens if the bus power supply fails?", "a": "The buttons and sensors stop communicating, and the actuators usually keep their last state or take the state set in their parameters. That is why the bus power supply is a quality device, placed in the board and protected by its own circuit breaker." },
+    { "q": "Do you need a professional to program a KNX installation?", "a": "Programming is done with dedicated software and requires training. Many home owners leave this step to an integrator. The key thing is to get the project file at the end of the work." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low-voltage and extra-low-voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Installation documentation from KNX device manufacturers (for example ABB and Siemens: bus cable, SELV supply, topology without loops); ETS software from the KNX Association." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">In a conventional installation, each switch is connected by 230 V wires to the lamp it controls. With a wired <a href="lexique.html#bus">bus</a>, all the buttons, sensors and modules are connected by a <strong>single communication cable</strong>, and messages travel along it. One of the most widespread open buses is <a href="lexique.html#knx">KNX</a>, a standardised system backed by many manufacturers.</p>
+
+<h2 id="principe">How a bus works</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="How a wired bus works: a button, a detector and a probe are connected to the same extra-low-voltage bus cable, which goes to the board, to the bus power supply and the actuators. The button sends the message switch on living room; the actuator switches the 230 V and each lamp has its own cable back to the board.">
+    <rect class="box" x="40" y="30" width="110" height="40" rx="10"/>
+    <text x="95" y="55" text-anchor="middle">Button</text>
+    <rect class="box" x="190" y="30" width="110" height="40" rx="10"/>
+    <text x="245" y="55" text-anchor="middle">Detector</text>
+    <rect class="box" x="340" y="30" width="110" height="40" rx="10"/>
+    <text x="395" y="55" text-anchor="middle">Probe</text>
+    <path class="acc" d="M40 110 H600 M95 70 V110 M245 70 V110 M395 70 V110 M125 110 V172 M415 110 V172"/>
+    <text class="s t-acc" x="105" y="95">“living room on”</text>
+    <text class="m" x="620" y="100" text-anchor="end">bus cable (extra-low voltage)</text>
+    <rect class="box" x="40" y="140" width="580" height="95" rx="10"/>
+    <text class="b" x="55" y="160">Board</text>
+    <rect class="box" x="60" y="172" width="130" height="50" rx="10"/>
+    <text class="b" x="125" y="193" text-anchor="middle">Bus power</text>
+    <text class="m" x="125" y="210" text-anchor="middle">supply</text>
+    <rect class="box" x="230" y="172" width="370" height="50" rx="10"/>
+    <text class="b" x="415" y="193" text-anchor="middle">Actuators (relays)</text>
+    <text class="m" x="415" y="210" text-anchor="middle">switch the 230 V</text>
+    <path class="ph" d="M330 222 V256 M415 222 V256 M500 222 V256"/>
+    <circle class="f-lit" cx="330" cy="270" r="14"/>
+    <path d="M320 260 L340 280 M320 280 L340 260"/>
+    <circle cx="415" cy="270" r="14"/>
+    <path d="M405 260 L425 280 M405 280 L425 260"/>
+    <circle cx="500" cy="270" r="14"/>
+    <path d="M490 260 L510 280 M490 280 L510 260"/>
+    <text class="m" x="308" y="274" text-anchor="end">Living</text>
+    <text class="m" x="60" y="274">230 V circuits in a star</text>
+  </svg>
+  <figcaption>The buttons and sensors only send messages on the bus cable. Only the actuators in the board switch the 230 V, and each light point has its own cable back to the board.</figcaption>
+</figure>
+<p>Picture a conversation on a party line. When you press a button, it sends a short message on the bus: “switch on the living room group”. Every device hears it, but only the actuator concerned, in the board, closes the relay of the living room circuit. The button never carries the lamp’s current.</p>
+<p>Two families of devices are connected to the bus:</p>
+<ul>
+  <li><strong>sensors</strong>: push buttons, presence detectors, temperature probes, weather stations, window contacts;</li>
+  <li><strong>actuators</strong>: relay modules, dimmers, <a href="volets-domotique.html">shutter</a> controls, heating valves. They are most often on DIN rail in the board.</li>
+</ul>
+<p>In KNX, the intelligence is distributed: each device has its own electronics and knows its role. No central controller is essential; a faulty device usually does not stop the others from working (a short circuit on the cable, however, puts the whole line out of service).</p>
+
+<h2 id="alimentation">The bus power supply</h2>
+<p>According to the manufacturers’ documentation, the KNX bus is supplied at <a href="lexique.html#tbts">safety extra-low voltage</a> (SELV), at around 30 V DC, by a <strong>dedicated power supply</strong> installed in the <a href="lexique.html#tableau-electrique">electrical board</a>. Like any SELV circuit, the bus is connected neither to earth nor to the other circuits (RGIE, 4.2.5.5 c). This voltage is used both to transmit the messages and to power the electronics of the buttons and sensors. The actuators, for their part, switch the 230 V of the power circuits.</p>
+<p>The power supply is itself a 230 V device: it is connected to a circuit protected by a <a href="disjoncteur.html">circuit breaker</a>, often together with any server or gateway. One power supply serves only a limited number of devices; a large installation is divided into several lines, each with its own power supply, linked by couplers.</p>
+
+<h2 id="cable">The bus cable</h2>
+<p>The bus uses a specific twisted-pair cable, often recognisable by its green sheath. It usually contains two pairs: one pair (red for plus, black for minus) is used for the bus, the other is kept in reserve. A few common installation rules:</p>
+<ul>
+  <li><strong>no loops</strong>: according to the manufacturers, the bus is wired as a line, a tree or a star, but the cable is never closed on itself;</li>
+  <li><strong>limited length</strong> per line and limited distance between the power supply and the devices, according to the manufacturer’s values;</li>
+  <li><strong>separation from the 230 V</strong>: the RGIE requires protective separation between a SELV circuit and the other circuits (at least 10 mm, additional insulation or insulation for the highest voltage: RGIE, 4.2.5.3 c); in practice, separate conduits and conductors not mixed in the boxes;</li>
+  <li><strong>identification</strong>: the bus cable must be distinguishable from telephone or computer network cables, so that someone working on it later does not connect something else to it.</li>
+</ul>
+
+<h2 id="puissance">The power circuits</h2>
+<p>With a bus, each control point is connected to the bus, and each light point, group of switched sockets or shutter is connected <strong>in a star</strong> to the board, by its own 230 V cable to the actuator output. These circuits remain ordinary circuits: the circuit breaker suits the cross-section (16 A at most for 1.5 mm², 20 A at most for 2.5 mm²), lighting and socket circuits are behind a 30 mA <a href="differentiel.html">RCD</a> in a new home (RGIE, 4.2.4.3 b), and the earth runs with every cable.</p>
+<p>Each actuator output has a maximum current: a 10 A relay module cannot control a 3,500 W oven. For heavy loads, the actuator drives a <a href="lexique.html#contacteur">contactor</a>. The <a href="lire-unifilaire.html">single-line diagram</a> shows the controlled circuits and their protections; showing the actuators and contactors on it (with a symbol defined in the legend) is essential to understand the installation; see also <a href="organiser-tableau.html">Organising the electrical board</a>, because a home-automation board needs a lot of space.</p>
+
+<h2 id="programmation">Programming</h2>
+<p>A new KNX installation does nothing until it is programmed. Specific software (ETS, published by the KNX Association) is used to:</p>
+<ol>
+  <li>give each device a <strong>physical address</strong>, which identifies it on the bus;</li>
+  <li>create <strong>group addresses</strong>, which link a function (“kitchen light”) to the buttons that control it and to the output that carries it out;</li>
+  <li>set the <strong>parameters</strong>: duration of a timer, behaviour when power returns, travel time of a shutter.</li>
+</ol>
+<p>The project file is precious: without it, changing the installation almost means reprogramming everything. Ask for it at the end of the work and keep it with the <a href="dossier-installation.html">installation file</a>, together with the list of addresses.</p>
+
+<h2 id="autres-systemes">Other wired systems</h2>
+<p>KNX is not the only bus. To name a few, without comparing them:</p>
+<ul>
+  <li><strong>DALI</strong>, a bus specialised in controlling and dimming lighting, common in offices;</li>
+  <li><strong>Modbus</strong>, widely used to read meters, inverters or heat pumps;</li>
+  <li><strong>manufacturer-specific systems</strong> (for example Niko Home Control or Loxone), with their own bus cable and their own configuration tool.</li>
+</ul>
+<p>The principle is the same: an extra-low-voltage communication cable, actuators in the board and power circuits in a star. What changes is openness: with an open system, devices from different brands work side by side and any trained integrator can take over the installation.</p>
+
+<h2 id="securite">Safety</h2>
+<p>The bus itself is at extra-low voltage, but the actuators and the power circuits are at 230 V. Switch off the circuits concerned at the board, prevent them from being switched back on during the work and check that no voltage is present before working on them. A new installation, like any significant modification or extension, is inspected by an <a href="lexique.html#organisme-agree">approved body</a>, on the basis of diagrams that must make it possible to follow each circuit.</p>

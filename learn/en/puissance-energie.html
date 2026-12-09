@@ -1,0 +1,94 @@
+<!--
+{
+  "title": "Power and energy (W, kWh)",
+  "pageTitle": "Power and energy: watts, kWh and consumption — Ampliplan",
+  "description": "Watts and kilowatt-hours without confusion: P = U × I, working out the consumption of a kettle, an LED lamp, standby, and reading the meter.",
+  "rubrique": "bases",
+  "order": 5,
+  "related": ["courant", "resistance-loi-ohm", "alternatif-mono-tri", "section-des-cables"],
+  "retenir": [
+    "<strong>Power</strong> (W) says how fast an appliance consumes; <strong>energy</strong> (kWh) says how much it has consumed in total.",
+    "P = U × I: a 2,000 W kettle at 230 V draws about 8.7 A.",
+    "Energy = power × time: 2,000 W for 3 minutes = 0.1 kWh.",
+    "An 8 W LED lamp on for 5 hours a day uses about 15 kWh a year, against 110 kWh for a 60 W bulb.",
+    "The meter counts kWh; the cable and the circuit breaker, on the other hand, are sized on the power (the current)."
+  ],
+  "faq": [
+    { "q": "What is the difference between kW and kWh?", "a": "The kW is a power, a rate of consumption at a given moment. The kWh is a quantity of energy: a 1 kW appliance running for one hour uses 1 kWh. You pay for the energy (the kWh); the cable and the circuit breaker must withstand the power (the kW, and therefore the current)." },
+    { "q": "Does a powerful appliance necessarily use a lot?", "a": "Not necessarily: it all depends on the time. A 2,000 W kettle used for 3 minutes uses 0.1 kWh, as much as an 8 W LED lamp on for more than 12 hours. Conversely, a small appliance on standby all year ends up counting." },
+    { "q": "How can I find out the real consumption of an appliance?", "a": "The power shown on the label is the rated power, often only reached at times. To find out the real consumption, you can plug the appliance into a plug-in power meter for a few days, or read the meter before and after using it." }
+  ],
+  "sources": [
+    { "label": "Basic electrical engineering textbooks (power, energy, Joule effect)." },
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Electrical units (W, kW, Wh, kWh, VA): sbg-energy.com", "url": "https://sbg-energy.com/unites-electriques" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Watt, kilowatt, kilowatt-hour: these units appear on every appliance and every bill, and they are often confused. <a href="lexique.html#puissance">Power</a> says how fast an appliance consumes; <a href="lexique.html#energie">energy</a> says how much it has consumed in the end. The first is used to size the installation, the second to understand the bill.</p>
+
+<h2 id="puissance">Power: P = U × I</h2>
+<p>Power, written <strong>P</strong>, is measured in <a href="lexique.html#watt">watts</a> (W); 1 kilowatt (kW) = 1,000 W. It indicates how much energy an appliance converts every second: into heat for a radiator, into light for a lamp, into movement for a motor.</p>
+<p>In electricity, it is simple to calculate:</p>
+<p><strong>P = U × I</strong> &nbsp; (watts = volts × amperes)</p>
+<p>In the water analogy, it is like a paddle wheel: it turns all the harder as the pressure (the voltage) and the flow (the current) are high. Strong pressure with no flow, or a large flow with no pressure, turns nothing.</p>
+<p>The formula can be turned round to find the current: <strong>I = P ÷ U</strong>. This is the most useful calculation in practice.</p>
+<table>
+  <thead><tr><th>Appliance (230 V)</th><th>Power</th><th>Current (I = P ÷ U)</th></tr></thead>
+  <tbody>
+    <tr><td>LED lamp</td><td>8 W</td><td>0.035 A</td></tr>
+    <tr><td>Kettle</td><td>2,000 W</td><td>8.7 A</td></tr>
+    <tr><td>Washing machine heating</td><td>2,200 W</td><td>9.6 A</td></tr>
+    <tr><td>Electric radiator</td><td>2,500 W</td><td>10.9 A</td></tr>
+  </tbody>
+</table>
+<p>With <a href="resistance-loi-ohm.html">Ohm’s law</a>, two other forms are obtained: P = R × I² and P = U² ÷ R. The first explains why a cable heats up more when the current increases.</p>
+
+<h2 id="circuit">Adding up the powers on a circuit</h2>
+<p>The appliances plugged into the same circuit add up. On a socket circuit protected at 20 A, the maximum power is 230 × 20 = <strong>4,600 W</strong>. A kettle (2,000 W), a toaster (900 W) and a microwave (1,200 W) make 4,100 W: that works. Add a 2,000 W heater and the circuit breaker will end up tripping. This is also why, in a dwelling, the RGIE requires a dedicated circuit for the washing machine, the tumble dryer, the dishwasher, the cooker, the hob, the oven and any stationary appliance of 2,600 W or more; fixed electric heating also has its own circuit or circuits (RGIE, 5.2.1.2).</p>
+
+<h2 id="energie">Energy: power × time</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Graph of power against time: a tall narrow rectangle, 1 kilowatt for 1 hour, and a low long rectangle, 100 watts for 10 hours. The two rectangles have the same area: each represents 1 kilowatt-hour.">
+    <rect class="f-acc acc" x="80" y="80" width="50" height="150"/>
+    <rect class="f-warn" x="80" y="215" width="500" height="15"/>
+    <path d="M80 30 V230 H610 M75 80 H80 M75 215 H80 M130 230 V236 M580 230 V236"/>
+    <text class="m" x="88" y="34">power</text>
+    <text class="m" x="70" y="84" text-anchor="end">1 kW</text>
+    <text class="m" x="70" y="219" text-anchor="end">100 W</text>
+    <text class="m" x="130" y="250" text-anchor="middle">1 h</text>
+    <text class="m" x="580" y="250" text-anchor="middle">10 h</text>
+    <text class="m" x="610" y="268" text-anchor="end">time</text>
+    <text class="b" x="145" y="130">1 kW × 1 h = 1 kWh</text>
+    <text class="b" x="330" y="205" text-anchor="middle">100 W × 10 h = 1 kWh</text>
+    <text class="t-acc" x="440" y="130" text-anchor="middle">same area = same energy</text>
+  </svg>
+  <figcaption>Energy is power multiplied by time: the area of the rectangle. A 1 kW appliance for 1 hour and a 100 W appliance for 10 hours each use 1 kWh.</figcaption>
+</figure>
+<p>The energy consumed depends on the power <strong>and</strong> the running time:</p>
+<p><strong>E = P × t</strong></p>
+<p>With the power in kilowatts and the time in hours, you get <a href="lexique.html#kilowattheure">kilowatt-hours</a> (kWh), the unit on the bill. A 1 kW appliance running for 1 hour uses 1 kWh; so does a 100 W appliance for 10 hours.</p>
+
+<h2 id="exemples">Practical calculations</h2>
+<p><strong>The kettle</strong></p>
+<p>A 2,000 W (2 kW) kettle heats a litre of water in about 3 minutes, or 0.05 hours:</p>
+<p>E = 2 kW × 0.05 h = <strong>0.1 kWh</strong> per use.</p>
+<p>At three uses a day, that makes 0.3 kWh a day, about 110 kWh a year.</p>
+<p><strong>The LED lamp</strong></p>
+<p>An 8 W LED lamp on for 5 hours a day:</p>
+<p>8 W × 5 h = 40 Wh a day, or 40 × 365 ≈ 14,600 Wh ≈ <strong>15 kWh a year</strong>.</p>
+<p>An old 60 W incandescent bulb, giving roughly as much light, would use 60 × 5 × 365 ≈ <strong>110 kWh a year</strong>: more than seven times as much.</p>
+<p><strong>Standby</strong></p>
+<p>A set-top box that uses 5 W on standby, day and night: 5 W × 24 h × 365 ≈ <strong>44 kWh a year</strong>. Unobtrusive, but much more than the LED lamp in the previous example.</p>
+<p><strong>The cost</strong></p>
+<p>To get the cost, multiply by the price per kWh shown on your bill. For example, with a hypothetical price of €0.30 per kWh, the LED lamp costs about €4.40 a year and the 60 W bulb about €33. The real price varies with the contract, the supplier and the period.</p>
+
+<h2 id="compteur">What the meter counts</h2>
+<p>The <a href="lexique.html#compteur">meter</a> adds up the energy consumed, in kWh. Depending on the contract, it may count peak and off-peak hours (day and night) separately, or the energy fed back by solar panels. To find out the consumption of an appliance, read the meter before and after using it, or use a plug-in power meter.</p>
+
+<h2 id="raccordement">Power of the connection</h2>
+<p>The house connection also has a maximum power, set by the rating of the main circuit breaker. For example, a 40 A single-phase connection at 230 V allows 230 × 40 = 9,200 VA, or 9.2 kVA. We speak in VA (volt-amperes) rather than watts for the reasons explained in <a href="alternatif-mono-tri.html">Alternating current, single-phase and three-phase</a>. The different connection options are detailed on the <a href="https://sbg-energy.com/raccordement-mono-tri">single or three-phase connection</a> page.</p>
+
+<h2 id="dimensionner">Power for sizing, energy for paying</h2>
+<p>Remember the distinction: the power (and therefore the current) determines the <a href="section-des-cables.html">cable cross-section</a> and the rating of the <a href="disjoncteur.html">circuit breakers</a>; the energy determines the bill. A 3,000 W appliance used for ten minutes a day costs little, but it requires a circuit able to carry 13 A.</p>

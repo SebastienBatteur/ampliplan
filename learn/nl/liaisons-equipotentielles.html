@@ -1,0 +1,104 @@
+<!--
+{
+  "title": "De equipotentiale verbindingen",
+  "pageTitle": "Hoofdequipotentiale verbinding en badkamer — Ampliplan",
+  "description": "De hoofdequipotentiale en bijkomende equipotentiale verbindingen: welke leidingen en metalen delen met de aarde verbinden, en waarom in de badkamer.",
+  "rubrique": "protections",
+  "order": 6,
+  "related": ["mise-a-la-terre", "differentiel", "continuite", "controle-organisme-agree"],
+  "retenir": [
+    "Een equipotentiale verbinding verbindt metalen delen met elkaar, zodat er geen gevaarlijke spanning tussen die delen kan ontstaan.",
+    "De <strong>hoofdequipotentiale</strong> verbinding, verplicht in elk gebouw, verbindt de metalen leidingen die het gebouw binnenkomen (water, gas), de stijgleidingen van de centrale verwarming en de klimaatregeling en de metalen structuren met de aardingsstrip.",
+    "De <strong>bijkomende</strong> verbinding verbindt in een ruimte met verhoogd risico zoals de badkamer de gelijktijdig bereikbare massa’s en metalen delen met elkaar, evenals met de beschermingsgeleiders.",
+    "De verbindingsgeleiders zijn groen-geel, met een minimale doorsnede vastgelegd door het AREI (minstens 6 mm² voor de hoofdverbinding, minstens 2,5 of 4 mm² voor de bijkomende), en hun continuïteit wordt bij de controle nagegaan."
+  ],
+  "faq": [
+    { "q": "Mijn bad is van acryl: is er toch een verbinding nodig?", "a": "Een bad van kunststof is geen geleidend deel dat verbonden moet worden. Maar de metalen leidingen, de metalen afvoer, een radiator die door metalen leidingen gevoed wordt of een metalen deurkozijn in de ruimte kunnen dat wel zijn. De installateur bepaalt wat er in uw badkamer verbonden moet worden." },
+    { "q": "Moeten meerlagenbuizen of PEX-buizen verbonden worden?", "a": "Een leiding van kunststof geleidt geen stroom en wordt niet verbonden; het AREI sluit ze trouwens uit van de bijkomende verbinding in de badkamer, net als een radiator die uitsluitend door zulke leidingen gevoed wordt (AREI, 7.1.4.4). Toegankelijke metalen koppelingen of stukken leiding moeten naargelang het geval soms wel verbonden worden. Vraag het bij twijfel aan de installateur." },
+    { "q": "Moet de gasmeter verbonden worden?", "a": "De hoofdverbinding betreft de metalen hoofdgasleiding bij haar ingang in het gebouw. De precieze plaats van de aansluiting (in de praktijk meestal aan de kant van de binneninstallatie, na de meter) hangt ook af van de regels van de distributienetbeheerder voor gas: laat het uitvoeren door een vakman." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "AREI, Boek 1: 4.2.3.2 en 4.2.3.4 a.4 (verplichte hoofdverbinding, te verbinden delen), 5.4.4 (doorsneden), 7.1.4.4 (badkamer), 8.2.1 (oude installaties)." },
+    { "label": "Ampliplan: regel R-BONDING van de controlehulp (equipotentiale verbindingen genoteerd in de metingen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De aarde beschermt de elektrische toestellen. Maar andere metalen delen van een woning, die geen deel uitmaken van de installatie, kunnen bij een fout ook onder spanning komen: water-, gas- en verwarmingsleidingen, metalen structuren. De <strong>equipotentiale verbindingen</strong> verbinden ze, zodat er bij een fout geen gevaarlijke spanning kan ontstaan tussen twee delen die men tegelijk aanraakt.</p>
+
+<h2 id="principe">Het principe: alles op dezelfde potentiaal</h2>
+<p>Een elektrisering ontstaat wanneer het lichaam zich tussen twee punten met verschillende spanningen bevindt: een hand op een kraan, de andere op een radiator, of de voeten op een vochtige vloer. Als die twee delen verbonden zijn door een geleider met een zeer lage weerstand, blijven ze praktisch op dezelfde elektrische <strong>potentiaal</strong>, zelfs bij een fout. De spanning tussen beide blijft te laag om een gevaarlijke stroom door het lichaam te laten lopen.</p>
+<p>Dat is de betekenis van het woord “equipotentiaal”: met gelijke potentiaal. De <a href="lexique.html#liaison-equipotentielle">equipotentiale verbinding</a> vervangt noch de <a href="mise-a-la-terre.html">aarding</a> noch het <a href="differentiel.html">differentieel</a>: ze vult ze aan.</p>
+
+<h2 id="principale">De hoofdequipotentiale verbinding</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Hoofdequipotentiale verbinding: bij de ingang van het gebouw zijn de metalen leidingen van water, gas en centrale verwarming elk met een beugel en een groen-gele geleider verbonden met de aardingsstrip, die zelf met de aardverbinding verbonden is.">
+    <path class="dash thin" d="M560 36 V240"/>
+    <text class="m" x="560" y="28" text-anchor="middle">buitenmuur</text>
+    <rect class="box" x="380" y="40" width="245" height="24" rx="8"/>
+    <rect class="box" x="380" y="120" width="245" height="24" rx="8"/>
+    <rect class="box" x="380" y="200" width="245" height="24" rx="8"/>
+    <text class="b" x="470" y="57" text-anchor="middle">Water</text>
+    <text class="b" x="470" y="137" text-anchor="middle">Gas</text>
+    <text class="b" x="470" y="217" text-anchor="middle">Centrale verwarming</text>
+    <path class="pe" d="M132 52 H376 M132 132 H376 M132 212 H376 M120 140 H40 V240"/>
+    <path class="pe2" d="M132 52 H376 M132 132 H376 M132 212 H376 M120 140 H40 V240"/>
+    <rect class="f-ink" x="376" y="36" width="10" height="32"/>
+    <rect class="f-ink" x="376" y="116" width="10" height="32"/>
+    <rect class="f-ink" x="376" y="196" width="10" height="32"/>
+    <text class="s" x="381" y="84" text-anchor="middle">beugel</text>
+    <rect class="f-ink" x="120" y="40" width="12" height="190"/>
+    <text class="m" x="150" y="124">verbindingen (groen-geel)</text>
+    <path d="M25 240 H55 M30 246 H50 M35 252 H45"/>
+    <text class="m" x="126" y="252" text-anchor="middle">aardingsstrip</text>
+    <text class="m" x="20" y="272">aardverbinding</text>
+  </svg>
+  <figcaption>Elke metalen leiding die het gebouw binnenkomt, is verbonden met de aardingsstrip: bij een fout blijven ze allemaal op dezelfde potentiaal als de aarde.</figcaption>
+</figure>
+<p>Het AREI legt ze op in elk gebouw, ook in woningen (AREI, 4.2.3.4 a.4). Ze komt uit op de <strong>hoofdaardingsklem</strong> (de aardingsstrip), hetzij via één enkele geleider die zonder onderbreking van het ene deel naar het andere loopt, hetzij via een geleider per deel. Men verbindt ermee, als ze van metaal zijn (AREI, 4.2.3.2):</p>
+<ul>
+  <li>de hoofdwaterleiding, bij haar ingang in het gebouw;</li>
+  <li>de hoofdgasleiding (aardgas of flessengas), bij haar ingang in het gebouw;</li>
+  <li>de hoofdstijgleidingen van de centrale verwarming en de klimaatregeling;</li>
+  <li>de vaste en bereikbare metalen delen van de structuur van het gebouw die een potentiaal kunnen overbrengen (balken, bijvoorbeeld);</li>
+  <li>de metalen hoofddelen van andere leidingen die een potentiaal kunnen overbrengen.</li>
+</ul>
+<p>Waarom die leidingen? Omdat ze van buiten komen en door de hele woning lopen. Een fout in een toestel dat op een ervan aangesloten is (een boiler, een verwarmingsketel) zou een kraan aan de andere kant van het gebouw onder spanning kunnen zetten. Verbonden met de aarde kunnen ze dat niet meer.</p>
+
+<h2 id="supplementaire">De bijkomende verbindingen: de badkamer</h2>
+<p>In een badkamer of een douche is het risico groter: natte huid, blote voeten, veelvuldig contact met water en metalen delen. De weerstand van het lichaam daalt en een kleinere stroom wordt gevaarlijk. Het AREI legt daar dus een <strong>bijkomende equipotentiale verbinding</strong> (of plaatselijke verbinding) op: alle massa’s van het elektrisch materieel en alle gelijktijdig bereikbare vreemde geleidende delen van de ruimte worden met elkaar en met de <a href="lexique.html#conducteur-de-protection">beschermingsgeleider</a> verbonden (AREI, 7.1.4.4). Daarvan uitgesloten zijn het materieel gevoed op zeer lage veiligheidsspanning, de leidingen van kunststof, de radiatoren die uitsluitend door zulke leidingen gevoed worden en de metalen omhulsels van materieel van klasse II.</p>
+<p>Typisch gaat het, als ze van metaal zijn, om:</p>
+<ul>
+  <li>het bad of de douchebak;</li>
+  <li>de bereikbare leidingen voor koud water, warm water en afvoer;</li>
+  <li>de radiator of de handdoekdroger, en zijn leidingen;</li>
+  <li>de metalen deurkozijnen en de andere vaste metalen delen van de ruimte, naargelang het geval;</li>
+  <li>de massa’s van het elektrisch materieel van klasse I (contactdozen, verlichtingstoestellen, toestellen), via hun beschermingsgeleider.</li>
+</ul>
+<p>De verbindingen worden gemaakt met een groen-gele geleider, die op elk deel vastgezet wordt met een beugel of een klem die daarvoor bedoeld is, op een duurzame manier en bereikbaar voor de controle. De stroombanen van de badkamer zijn bovendien beschermd door een differentieel van hoogstens 30 mA.</p>
+
+<h2 id="exemple">Een concreet voorbeeld</h2>
+<p>Neem een elektrische boiler waarvan het verwarmingselement doorboord is: de metalen kuip, en daarmee het water en de leidingen die eruit vertrekken, kunnen in contact komen met de fase. Als de boiler geaard is en de metalen leidingen dat via de hoofdverbinding ook zijn, vloeit de foutstroom weg via de aarde en schakelt het differentieel uit. Zonder verbinding zou de keukenkraan, aan het einde van een metalen leiding, gedurende de fout onder spanning kunnen blijven ten opzichte van de gootsteen of de vloer.</p>
+
+<h2 id="section">Doorsnede en uitvoering</h2>
+<p>De verbindingsgeleiders hebben een minimale doorsnede die door het AREI vastgelegd is (AREI, 5.4.4.1 en 5.4.4.2):</p>
+<ul>
+  <li><strong>hoofdverbinding</strong>: minstens de helft van de doorsnede van de grootste beschermingsgeleider van de installatie (de aardgeleider wordt niet meegeteld), met een minimum van 6 mm² koper; meer dan 25 mm² koper is niet nodig;</li>
+  <li><strong>bijkomende verbinding</strong>: volgens de betrokken beschermingsgeleiders, met minstens 2,5 mm² als de geleider mechanisch beschermd is (in een buis, bijvoorbeeld) en anders 4 mm².</li>
+</ul>
+<p>De installateur bepaalt de precieze doorsnede naargelang het geval. In de praktijk gelden enkele regels:</p>
+<ul>
+  <li>de geleider is groen-geel geïsoleerd (AREI, 5.4.4.1 b en 5.4.4.2 b);</li>
+  <li>de beugels worden op schoon metaal geplaatst, zonder verf of corrosie (goede praktijk);</li>
+  <li>elke verbinding blijft bereikbaar voor de controle (goede praktijk);</li>
+  <li>bij een renovatie van het sanitair (vervanging van een metalen stuk leiding door kunststof) gaat men na dat de verbinding niet onderbroken is.</li>
+</ul>
+
+<h2 id="controle">De controle</h2>
+<p>Bij de controle van de installatie gaat het <a href="lexique.html#organisme-agree">erkend organisme</a> de aanwezigheid en de <a href="lexique.html#continuite">continuïteit</a> van de equipotentiale verbindingen na: het meet of elk deel wel met een lage weerstand met de aarde verbonden is. Zie <a href="continuite.html">De continuïteit meten</a> en <a href="controle-organisme-agree.html">De controle door een erkend organisme</a>.</p>
+<p>In een oude huishoudelijke installatie (uitgevoerd vóór 1 oktober 1981) aanvaardt het AREI dat de hoofdverbinding ontbreekt, en dat de bijkomende verbinding van de badkamer ontbreekt op voorwaarde dat de afstand van volume 2 op 1 m gebracht wordt (AREI, 8.2.1, punten 13 en 15). Voor een badkamer waarvan de uitvoering vóór 1 maart 2025 begonnen is, mag ook een bestaande bijkomende verbinding die niet alle massa’s en alle geleidende delen verbindt in gebruik blijven, als de wijzigingen die sindsdien aangebracht zijn niet belangrijk zijn (AREI, 6.5.8.1, punt 3.4; 8.2.1, punt 15.1; 8.2.2, punt 11). Die afwijkingen gelden niet voor een nieuwe installatie of voor nieuwe delen.</p>
+<p>In Ampliplan worden de equipotentiale verbindingen in de metingen van het project genoteerd. Zolang er niets ingevuld is, herinnert de controlehulp eraan dat een controle ter plaatse nodig is; als ze als niet-conform genoteerd zijn, meldt ze dat de geleidende delen (water, gas, verwarming, structuur) met de aardingsstrip verbonden moeten worden.</p>
+
+<h2 id="securite">Veiligheid</h2>
+<p>Werken aan een equipotentiale verbinding is werken aan het beschermingssysteem van de hele woning: koppel nooit een bestaande verbinding los “om te kijken”, en laat de aansluitingen op gasleidingen uitvoeren door een vakman. Schakel vóór elke elektrische ingreep de stroom uit en ga na dat er geen spanning is.</p>

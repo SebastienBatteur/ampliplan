@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Überlast und Kurzschluss: Was ist der Unterschied? — Ampliplan</title>
+<meta name="description" content="Überlast oder Kurzschluss: Ursachen, Folgen, wie der Leitungsschutzschalter auf beide reagiert und wie man erkennt, was Ihren Stromkreis ausgelöst hat.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/surcharge-court-circuit.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/surcharge-court-circuit.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/surcharge-court-circuit.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/surcharge-court-circuit.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/surcharge-court-circuit.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/surcharge-court-circuit.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Überlast und Kurzschluss","description":"Überlast oder Kurzschluss: Ursachen, Folgen, wie der Leitungsschutzschalter auf beide reagiert und wie man erkennt, was Ihren Stromkreis ausgelöst hat.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/surcharge-court-circuit.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Überlast und Kurzschluss","item":"https://ampliplan.org/de/apprendre/surcharge-court-circuit.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Überlast und Kurzschluss: Was ist der Unterschied? — Ampliplan">
+<meta property="og:description" content="Überlast oder Kurzschluss: Ursachen, Folgen, wie der Leitungsschutzschalter auf beide reagiert und wie man erkennt, was Ihren Stromkreis ausgelöst hat.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/surcharge-court-circuit.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/surcharge-court-circuit.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/surcharge-court-circuit.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/surcharge-court-circuit.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#protections">Schutzeinrichtungen</a></nav>
+  <article>
+  <h1>Überlast und Kurzschluss</h1>
+  <p class="lead">Man sagt oft, ein Leitungsschutzschalter „fliegt raus“, ohne zu sagen, warum. Dabei reagiert er auf zwei ganz verschiedene Fehler: die <strong>Überlast</strong> und den <strong>Kurzschluss</strong>. Sie zu unterscheiden hilft zu verstehen, was in einem Stromkreis passiert, und richtig zu reagieren, wenn der Strom weg ist.</p>
+
+<h2 id="surcharge">Die Überlast: zu viele Geräte auf einmal</h2>
+<p>Eine <a href="lexique.html#surcharge">Überlast</a> entsteht, wenn man von einem Stromkreis mehr Strom verlangt, als er führen soll, ohne dass ein Fehler in der Verdrahtung vorliegt. Der Strom bleibt „vernünftig“ (etwas über dem Nennstrom, manchmal das Doppelte), aber er dauert an.</p>
+<p>Beispiel: Ein mit 20 A geschützter Steckdosenstromkreis versorgt einen Wasserkocher von 2000 W, eine Mikrowelle von 1200 W und einen Zusatzheizer von 2000 W. Die gesamte <a href="puissance-energie.html">Leistung</a> beträgt 5200 W, also etwa 23 A bei 230 V (Leistung geteilt durch Spannung). Das Kabel mit 2,5 mm² erwärmt sich stärker als vorgesehen.</p>
+<p>Die Gefahr ist nicht unmittelbar, aber real: Ein lange überlastetes Kabel altert, seine Isolierung verschlechtert sich, die Verbindungen erwärmen sich. Darum kümmert sich der <strong>thermische Auslöser</strong> des <a href="disjoncteur.html">Leitungsschutzschalters</a>. Er reagiert umso schneller, je größer die Überlast ist. Im Beispiel ist die Überschreitung gering (etwa 15 %): Der thermische Auslöser kann lange durchlassen, manchmal mehr als eine Stunde, bevor er abschaltet. Das ist gewollt: Die A.O.E.A. legt für jeden Leitungsschutzschalter einen Strom etwas über seinem Nennstrom fest, den er mindestens eine Stunde lang aushalten muss, ohne auszulösen (A.O.E.A., 2.6.4), und das Kabel wird so gewählt, dass es diese Überschreitungen aushält (A.O.E.A., 4.4.3.2). Das verhindert auch eine Abschaltung bei einer einfachen kurzen Spitze.</p>
+
+<h2 id="court-circuit">Der Kurzschluss: ein direkter Kontakt</h2>
+<p>Ein <a href="lexique.html#court-circuit">Kurzschluss</a> ist ein direkter Kontakt zwischen zwei Leitern mit unterschiedlicher Spannung, typischerweise <a href="lexique.html#phase">Phase</a> und <a href="lexique.html#neutre">Neutralleiter</a>, ohne Gerät dazwischen, das den Strom begrenzt. Nur der sehr kleine <a href="resistance-loi-ohm.html">Widerstand</a> der Kabel stellt sich ihm entgegen, und der Strom steigt in einem Augenblick auf Hunderte oder sogar Tausende Ampere.</p>
+<p>Typische Ursachen: ein Nagel oder eine Schraube, die in einer Wand ein Kabel durchbohrt, eine schlecht angezogene Ader, die in einer Dose eine andere Klemme berührt, ein beschädigtes Gerät, ein Verdrahtungsfehler (Phase und Neutralleiter direkt verbunden).</p>
+<p>Die Gefahr ist unmittelbar: Lichtbogen, Spritzer von geschmolzenem Metall, schlagartige Erwärmung. Der <strong>magnetische Auslöser</strong> schaltet in wenigen Millisekunden ab, sobald der Strom seine Schwelle überschreitet (siehe <a href="courbes-disjoncteur.html">Die Charakteristiken B, C und D</a>). Der Leitungsschutzschalter muss außerdem ein ausreichendes <a href="lexique.html#pouvoir-de-coupure">Ausschaltvermögen</a> haben, um diesen Strom zu unterbrechen, ohne zerstört zu werden.</p>
+
+<h2 id="comparaison">Die beiden Fehler nebeneinander</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Zwei Stromkreise nebeneinander. Links die Überlast: Ein Leitungsschutzschalter von 20 A versorgt drei Geräte mit 2000 W, 1200 W und 2000 W, also etwa 23 A, etwas über dem Nennstrom; der thermische Auslöser schaltet in Sekunden oder Minuten ab. Rechts der Kurzschluss: Die Phase berührt vor dem Gerät direkt den Neutralleiter, der Strom steigt auf Hunderte oder Tausende Ampere, und der magnetische Auslöser schaltet in wenigen Millisekunden ab.">
+    <rect class="box" x="15" y="15" width="295" height="255" rx="10"/>
+    <rect class="box" x="330" y="15" width="295" height="255" rx="10"/>
+    <text class="b" x="162" y="40" text-anchor="middle">Überlast</text>
+    <text class="b" x="477" y="40" text-anchor="middle">Kurzschluss</text>
+    <path class="ph" d="M90 90 H262"/>
+    <path class="n" d="M90 150 H262"/>
+    <path class="thin" d="M136 90 V105 M136 135 V150 M196 90 V105 M196 135 V150 M256 90 V105 M256 135 V150"/>
+    <rect class="f-warn" x="110" y="105" width="52" height="30" rx="6"/>
+    <rect class="f-warn" x="170" y="105" width="52" height="30" rx="6"/>
+    <rect class="f-warn" x="230" y="105" width="52" height="30" rx="6"/>
+    <text class="s" x="136" y="124" text-anchor="middle">2000 W</text>
+    <text class="s" x="196" y="124" text-anchor="middle">1200 W</text>
+    <text class="s" x="256" y="124" text-anchor="middle">2000 W</text>
+    <rect class="box" x="30" y="70" width="60" height="100" rx="8"/>
+    <text class="s" x="60" y="105" text-anchor="middle">LS</text>
+    <text class="b" x="60" y="130" text-anchor="middle">20 A</text>
+    <text class="b t-bad" x="190" y="62" text-anchor="middle">etwa 23 A</text>
+    <text class="m" x="162" y="195" text-anchor="middle">Strom etwas über dem Nennstrom</text>
+    <text x="162" y="220" text-anchor="middle">Abschaltung: thermischer Auslöser</text>
+    <text class="m" x="162" y="240" text-anchor="middle">in Sekunden oder Minuten</text>
+    <path class="ph" d="M405 90 H585 V105"/>
+    <path class="n" d="M585 135 V150 H405"/>
+    <rect class="f-warn" x="560" y="105" width="50" height="30" rx="6"/>
+    <text class="s" x="585" y="124" text-anchor="middle">Gerät</text>
+    <path class="bad" d="M470 90 V150 M480 114 l10 -6 l-4 10 l10 -6"/>
+    <path class="acc" d="M410 99 H461 V141 H410 M410 141 l8 -5 M410 141 l8 5"/>
+    <rect class="box" x="345" y="70" width="60" height="100" rx="8"/>
+    <text class="s" x="375" y="125" text-anchor="middle">LS</text>
+    <text class="b t-bad" x="477" y="62" text-anchor="middle">Hunderte bis Tausende A</text>
+    <text class="m" x="470" y="170" text-anchor="middle">direkter Kontakt</text>
+    <text class="m" x="477" y="195" text-anchor="middle">Riesiger Strom, in einem Augenblick</text>
+    <text x="477" y="220" text-anchor="middle">Abschaltung: magnetischer Auslöser</text>
+    <text class="m" x="477" y="240" text-anchor="middle">in wenigen Millisekunden</text>
+  </svg>
+  <figcaption>Überlast: ein etwas zu starker Strom, der andauert, ohne Eile vom thermischen Auslöser abgeschaltet. Kurzschluss: ein direkter Kontakt, der den Strom explodieren lässt, in wenigen Millisekunden vom magnetischen Auslöser abgeschaltet.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>Überlast</th><th>Kurzschluss</th></tr></thead>
+  <tbody>
+    <tr><td>Ursache</td><td>Zu viele Geräte, ein für den Stromkreis zu leistungsstarkes Gerät</td><td>Direkter Kontakt zwischen Leitern, Verdrahtungsfehler</td></tr>
+    <tr><td>Strom</td><td>Etwas über dem Nennstrom</td><td>Dutzende Male der Nennstrom oder mehr</td></tr>
+    <tr><td>Gefahr</td><td>Allmähliche Erwärmung des Kabels</td><td>Lichtbogen, schlagartige Erwärmung, Brand</td></tr>
+    <tr><td>Wer abschaltet</td><td>Thermischer Auslöser</td><td>Magnetischer Auslöser</td></tr>
+    <tr><td>Zeit</td><td>Sekunden bis Minuten, manchmal mehr als eine Stunde</td><td>Wenige Millisekunden</td></tr>
+  </tbody>
+</table>
+
+<h2 id="defaut-terre">Und der Erdschluss?</h2>
+<p>Es gibt einen dritten Fall: Die Phase berührt ein mit der <a href="lexique.html#terre">Erde</a> verbundenes Metallteil, zum Beispiel das Gehäuse einer Waschmaschine, in der eine innere Ader blank geworden ist. Der Fehlerstrom fließt dann über den Schutzleiter und den Erder ab. Je nach <a href="lexique.html#resistance-de-terre">Erdungswiderstand</a> kann dieser Strom zu schwach sein, um den Leitungsschutzschalter auszulösen, und trotzdem das Gehäuse beim Berühren gefährlich machen. Genau das erkennt die <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a>, die bemerkt, dass ein Teil des Stroms nicht über den Neutralleiter zurückkommt.</p>
+
+<h2 id="reconnaitre">Den Fehler erkennen, wenn der Leitungsschutzschalter ausgelöst hat</h2>
+<ul>
+  <li><strong>Er hat nach einer gewissen Zeit ausgelöst</strong>, während mehrere Geräte liefen: wahrscheinlich eine Überlast. Stecken Sie ein oder zwei Geräte aus und schalten Sie wieder ein.</li>
+  <li><strong>Er hat sofort ausgelöst</strong>, beim Einstecken oder Einschalten eines Geräts: wahrscheinlich ein Kurzschluss in diesem Gerät oder seiner Anschlussleitung. Benutzen Sie es vor einer Prüfung nicht mehr.</li>
+  <li><strong>Er löst aus, sobald man ihn wieder einschaltet</strong>, auch wenn nichts angeschlossen ist: Ein Kurzschluss in der Verdrahtung ist wahrscheinlich. Lassen Sie den Stromkreis abgeschaltet und rufen Sie einen Elektriker.</li>
+  <li><strong>Die Differenzstrom-Schutzeinrichtung hat ausgelöst</strong>, nicht der Leitungsschutzschalter: Es handelt sich eher um einen Fehlerstrom gegen Erde. Siehe <a href="differentiel-qui-saute.html">Die Differenzstrom-Schutzeinrichtung löst aus</a>.</li>
+</ul>
+<p>Für das vollständige Vorgehen siehe <a href="disjoncteur-qui-saute.html">Der Leitungsschutzschalter löst aus</a>.</p>
+
+<h2 id="prevenir">Vorbeugen statt erleiden</h2>
+<p>Eine gute Planung vermeidet die meisten Überlasten, und in einer Wohnung schreibt die A.O.E.A. mehrere Elemente davon vor: einen eigenen Stromkreis für Waschmaschine, Wäschetrockner, Geschirrspüler, Elektroherd, Kochfeld, Backofen und jedes ortsfeste Gerät mit 2600 W oder mehr (A.O.E.A., 5.2.1.2), höchstens acht Steckdosen (einfache oder mehrfache) je Stromkreis (A.O.E.A., 5.3.5.2 b) und einen zum Nennstrom passenden <a href="section-des-cables.html">Kabelquerschnitt</a>. Gegen Kurzschlüsse bleibt die Sorgfalt bei den Verbindungen und bei der Kennzeichnung der Unterputzkabel die beste Vorbeugung. Und vor jedem Eingriff: Schalten Sie den Stromkreis ab und stellen Sie die Spannungsfreiheit fest.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Eine <strong>Überlast</strong> ist ein etwas zu hoher Strom, der andauert: zu viele Geräte am selben Stromkreis.</li><li>Ein <strong>Kurzschluss</strong> ist ein direkter Kontakt zwischen zwei Leitern: Der Strom wird in einem Augenblick riesig.</li><li>Die Überlast wird vom thermischen Auslöser abgeschaltet (in Sekunden oder Minuten, bei einer geringen Überschreitung manchmal nach mehr als einer Stunde), der Kurzschluss vom magnetischen (in Millisekunden).</li><li>Ein Fehler zwischen Phase und Erde ist ein dritter Fall: Ihn erkennt die Differenzstrom-Schutzeinrichtung am besten.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Der Leitungsschutzschalter hat ausgelöst, nachdem Backofen und Geschirrspüler einige Minuten liefen: Was ist passiert?</summary><div>Das ist typisch für eine Überlast: Beide Geräte zusammen überschreiten den Nennstrom des Stromkreises, und der thermische Auslöser hat nach einer Weile abgeschaltet. Vermeiden Sie, sie an diesem Stromkreis gleichzeitig zu betreiben. In einer Anlage, die der aktuellen A.O.E.A. entspricht, haben Backofen und Geschirrspüler jeweils ihren eigenen Stromkreis: Lassen Sie diesen Punkt von einem Elektriker prüfen.</div></details>
+    <details><summary>Der Leitungsschutzschalter löst aus, sobald ich ihn wieder einschalte: Überlast oder Kurzschluss?</summary><div>Eine sofortige Auslösung, auch bei abgesteckten Geräten, deutet auf einen Kurzschluss oder einen Isolationsfehler in der Verdrahtung hin. Lassen Sie den Stromkreis abgeschaltet und rufen Sie einen Elektriker.</div></details>
+    <details><summary>Kann eine Mehrfachsteckdosenleiste eine Überlast verursachen?</summary><div>Ja, und sie kann sich erwärmen, bevor der Leitungsschutzschalter überhaupt reagiert, wenn ihr Querschnitt kleiner ist als der des Stromkreises. Halten Sie die auf der Steckdosenleiste angegebene Höchstleistung ein und schließen Sie nicht mehrere Heizgeräte daran an.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li><li>A.O.E.A., Buch 1: 2.6.4 (vereinbarter Nichtauslösestrom), 4.4.3.2 (Schutz bei Überlast), 5.2.1.2 (eigene Stromkreise), 5.3.5.2 b (acht Steckdosen je Stromkreis).</li><li>Unterlagen der Hersteller von Leitungsschutzschaltern für die Hutschiene.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="courbes-disjoncteur.html">← Die Charakteristiken B, C und D der Leitungsschutzschalter</a><a class="next" href="differentiel.html">Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA) →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="disjoncteur.html">Der Leitungsschutzschalter (und die Sicherung)</a><span>Wozu ein Leitungsschutzschalter dient, wie man Nennstrom und Ausschaltvermögen in kA liest und was ihn von den Sicherungen alter Anlagen unterscheidet.</span></li><li><a href="courbes-disjoncteur.html">Die Charakteristiken B, C und D der Leitungsschutzschalter</a><span>Was der Buchstabe B, C oder D auf einem Leitungsschutzschalter bedeutet, die magnetischen Auslöseschwellen und welche Charakteristik bei Ihnen passt.</span></li><li><a href="disjoncteur-qui-saute.html">Der Leitungsschutzschalter löst aus: Was tun?</a><span>Ein auslösender Leitungsschutzschalter meldet Überlast oder Kurzschluss. Wie man sie unterscheidet, das schuldige Gerät findet, wann ein Elektriker nötig ist.</span></li><li><a href="puissance-energie.html">Leistung und Energie (W, kWh)</a><span>Watt und Kilowattstunden ohne Verwechslung: P = U × I, Verbrauch eines Wasserkochers, einer LED-Lampe, eines Standby-Geräts, und den Zähler ablesen.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Schutzeinrichtungen</h2><ul class="learn-list"><li><a href="disjoncteur.html">Der Leitungsschutzschalter (und die Sicherung)</a><span>Wozu ein Leitungsschutzschalter dient, wie man Nennstrom und Ausschaltvermögen in kA liest und was ihn von den Sicherungen alter Anlagen unterscheidet.</span></li><li><a href="courbes-disjoncteur.html">Die Charakteristiken B, C und D der Leitungsschutzschalter</a><span>Was der Buchstabe B, C oder D auf einem Leitungsschutzschalter bedeutet, die magnetischen Auslöseschwellen und welche Charakteristik bei Ihnen passt.</span></li><li><a href="differentiel.html">Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA)</a><span>Wie eine Differenzstrom-Schutzeinrichtung arbeitet, warum in Belgien 300 mA am Anfang und 30 mA für manche Stromkreise, und die Typen AC, A, F und B.</span></li><li><a href="mise-a-la-terre.html">Die Erdung</a><span>Wozu die Erde einer Anlage dient, Ringerder oder Staberder, Rolle von Erdungsschalter und Erdungsschiene und anzustrebende Werte des Erdungswiderstands.</span></li><li><a href="liaisons-equipotentielles.html">Die Potentialausgleichsverbindungen</a><span>Haupt- und zusätzliche Potentialausgleichsverbindungen: welche Leitungen und Metallteile mit der Erde verbunden werden und warum im Badezimmer.</span></li><li><a href="parafoudre.html">Der Überspannungsschutz</a><span>Wie ein Überspannungsschutz Ihre Geräte vor Überspannungen durch Blitz und Netz schützt, wann er nützlich ist und wie er im Verteiler eingebaut wird.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "Circuit breaker curves B, C and D",
+  "pageTitle": "Circuit breaker curves B, C and D: which to choose? — Ampliplan",
+  "description": "What the letter B, C or D on a circuit breaker means, the magnetic tripping thresholds as multiples of the rating, and which curve to choose at home.",
+  "rubrique": "protections",
+  "order": 2,
+  "related": ["disjoncteur", "surcharge-court-circuit", "disjoncteur-qui-saute", "moteur-de-volet"],
+  "retenir": [
+    "The letter (B, C or D) indicates the current above which the <strong>magnetic trip</strong> cuts instantly.",
+    "Orders of magnitude: B between 3 and 5 times the rating, C between 5 and 10 times, D between 10 and 20 times.",
+    "The curve does not change the overload protection: a C16 and a B16 let the same current through permanently.",
+    "In homes, curve <strong>C</strong> is the most common; D is used mainly for appliances with a high starting current. The RGIE does not require a particular curve: it requires the short circuit to be cut quickly enough to protect the cable."
+  ],
+  "faq": [
+    { "q": "Is a C circuit breaker less safe than a B?", "a": "No. Both protect the cable in the same way against overloads. The B reacts earlier to short circuits, which can be useful on a very long line, but it also trips more easily when certain appliances are switched on. The installer chooses according to the circuit." },
+    { "q": "My circuit breaker trips when an appliance is switched on, then everything is fine: is it the curve?", "a": "It is possible if the appliance has a high inrush current at start-up (motor, large transformer, many LED drivers). But a fault in the appliance must be ruled out first. Changing the curve is the installer’s decision, who also checks the cable’s protection." },
+    { "q": "Where can I read a circuit breaker’s curve?", "a": "On its front: the letter comes before the rating, for example “C16” or “B20”. On the single-line diagram, the curve is listed among the protection’s characteristics." }
+  ],
+  "sources": [
+    { "label": "Documentation from manufacturers of modular circuit breakers for domestic use (tripping curves, established according to the circuit breaker product standard)." },
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy (in particular 4.4.2.1, short-circuit disconnection time)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">On the front of a circuit breaker, the rating is almost always preceded by a letter: “C16”, “B20”, “D32”. This letter refers to the <strong>tripping curve</strong>. It indicates when the circuit breaker reacts to a very high current, and it makes it possible to match the protection to the circuit.</p>
+
+<h2 id="rappel">Reminder: two ways of tripping</h2>
+<p>A <a href="disjoncteur.html">circuit breaker</a> contains a slow <strong>thermal</strong> trip, which reacts to <a href="lexique.html#surcharge">overloads</a>, and an instantaneous <strong>magnetic</strong> trip, which reacts to very high currents such as a <a href="lexique.html#court-circuit">short circuit</a>. The <a href="lexique.html#courbe-de-declenchement">tripping curve</a> describes, for each current level, the time the circuit breaker takes to cut. What the letter changes is mainly the <strong>threshold of the magnetic trip</strong>.</p>
+
+<h2 id="seuils">The thresholds, as multiples of the rating</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 305" role="img" aria-label="Simplified graph of disconnection time against current, as multiples of the rating In. A single thermal curve, common to all the curves, falls slowly from In to 3 In. Then come the instantaneous magnetic tripping zones: B between 3 and 5 In, C between 5 and 10 In, D between 10 and 20 In.">
+    <path d="M80 250 H610 M610 250 l-8 -4 M610 250 l-8 4"/>
+    <path d="M80 250 V30 M80 30 l-4 8 M80 30 l4 8"/>
+    <text x="45" y="145" text-anchor="middle" transform="rotate(-90 45 145)">disconnection time</text>
+    <rect class="f-good" x="286" y="150" width="82" height="96"/>
+    <rect class="f-acc" x="368" y="150" width="111" height="96"/>
+    <rect class="f-warn" x="479" y="150" width="111" height="96"/>
+    <path class="acc" d="M118 38 C150 110 210 140 286 150"/>
+    <text class="m" x="170" y="78">thermal (overload)</text>
+    <text class="m" x="438" y="138" text-anchor="middle">magnetic: instantaneous cut</text>
+    <text class="b" x="327" y="204" text-anchor="middle">B</text>
+    <text class="b" x="423" y="204" text-anchor="middle">C</text>
+    <text class="b" x="534" y="204" text-anchor="middle">D</text>
+    <path class="thin" d="M110 250 v6 M286 250 v6 M368 250 v6 M479 250 v6 M590 250 v6"/>
+    <text class="m" x="110" y="270" text-anchor="middle">In</text>
+    <text class="m" x="286" y="270" text-anchor="middle">3 In</text>
+    <text class="m" x="368" y="270" text-anchor="middle">5 In</text>
+    <text class="m" x="479" y="270" text-anchor="middle">10 In</text>
+    <text class="m" x="590" y="270" text-anchor="middle">20 In</text>
+    <text x="610" y="290" text-anchor="end">current (multiples of the rating In)</text>
+  </svg>
+  <figcaption>The thermal part is the same for B, C and D; only the zone where the magnetic trip cuts instantly moves. In each coloured zone, tripping may or may not occur; beyond its right-hand edge, it is certain.</figcaption>
+</figure>
+<p>The thresholds are expressed as multiples of the <a href="lexique.html#calibre">rating</a> In. Below the lower threshold, only the thermal trip can act; above the upper threshold, the magnetic trip is sure to cut, almost instantly. In between, magnetic tripping may or may not occur, depending on the device. These ranges are set by the circuit breaker manufacturing standard, not by the RGIE. The usual orders of magnitude for domestic circuit breakers are as follows:</p>
+<table>
+  <thead><tr><th>Curve</th><th>Magnetic threshold (order of magnitude)</th><th>For a 16 A rating</th></tr></thead>
+  <tbody>
+    <tr><td>B</td><td>3 to 5 × In</td><td>about 48 to 80 A</td></tr>
+    <tr><td>C</td><td>5 to 10 × In</td><td>about 80 to 160 A</td></tr>
+    <tr><td>D</td><td>10 to 20 × In</td><td>about 160 to 320 A</td></tr>
+  </tbody>
+</table>
+<p>These figures give the general idea. The exact curve of a model can be found in its manufacturer’s documentation.</p>
+
+<h2 id="meme-thermique">The thermal trip does not change</h2>
+<p>A B16, a C16 and a D16 all let 16 A through permanently and protect the cable in the same way against a prolonged overload. So the curve does not let you “draw more” from a circuit. If a socket circuit trips because too many appliances are plugged into it, changing the curve will not help: you need to spread the appliances out, or create an additional circuit.</p>
+
+<h2 id="pourquoi">Why several curves?</h2>
+<p>Some appliances draw, for a fraction of a second when they start, a current much higher than their normal current: this is the <strong>inrush current</strong>. A starting motor, a large transformer or a row of LED light fittings with their power supplies can briefly exceed their rated current several times over. This peak is not a fault, and the circuit breaker must not mistake it for a short circuit.</p>
+<ul>
+  <li><strong>Curve B</strong>: low threshold. It reacts early, which is useful when the short-circuit current is low, for example at the end of a very long line. On the other hand, it copes poorly with inrush currents.</li>
+  <li><strong>Curve C</strong>: intermediate threshold. It is the most widespread choice in homes: it tolerates the inrush currents of common household appliances while still cutting a short circuit decisively. It is also the default value offered in Ampliplan.</li>
+  <li><strong>Curve D</strong>: high threshold. It is reserved for appliances with a very high starting current (large motors, certain transformers, workshop machines). It is rarely found in a domestic board.</li>
+</ul>
+
+<h2 id="choisir">How to choose in practice?</h2>
+<p>The choice is up to the installer, who takes into account the type of appliances and the length of the circuit. They must make sure that, even at the end of the line, a short circuit will produce enough current to reach the magnetic threshold. The higher the threshold, the more demanding this condition. That is why you do not replace a C circuit breaker with a D one “so that it stops tripping” without checking: on a long line or one with a small cross-section, the short-circuit current might not be enough to make the magnetic trip react, and the fault would only be cut late by the thermal trip. Yet the RGIE requires a dead short circuit, wherever it occurs on the circuit, to be cut before the conductors reach their limit temperature (RGIE, 4.4.2.1).</p>
+<p>A few common guidelines in a house:</p>
+<ul>
+  <li>lighting and sockets: curve C, sometimes B;</li>
+  <li><a href="moteur-de-volet.html">shutter</a> motors, household appliances: curve C;</li>
+  <li>appliance with a high starting current (pump, workshop compressor): C, sometimes D according to the appliance manufacturer’s instructions.</li>
+</ul>
+
+<h2 id="lire">Reading the curve on the diagram</h2>
+<p>On the <a href="lire-unifilaire.html">single-line diagram</a>, each protection carries its characteristics: type of device, number of poles, rating, curve and <a href="lexique.html#pouvoir-de-coupure">breaking capacity</a>. When you survey an existing board, note the letter along with the rating: it is useful if a circuit breaker ever has to be replaced like for like.</p>
+<p>Before removing or replacing a circuit breaker, switch off the supply to the board and check that there is no voltage. Replacing a circuit breaker with an identical model is simple maintenance. A significant modification, for example adding a circuit or replacing a board with a non-identical one (two examples given by the RGIE), is inspected by an <a href="lexique.html#organisme-agree">approved body</a> before it is put into use; for a change of curve or rating, ask the installer whether it counts as a significant modification.</p>

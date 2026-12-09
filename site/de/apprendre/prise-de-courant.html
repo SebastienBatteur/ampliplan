@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Eine Steckdose verdrahten (Schema und Übung) — Ampliplan</title>
+<meta name="description" content="Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/prise-de-courant.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/prise-de-courant.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/prise-de-courant.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/prise-de-courant.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/prise-de-courant.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/prise-de-courant.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Die Steckdose","description":"Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/prise-de-courant.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Die Steckdose","item":"https://ampliplan.org/de/apprendre/prise-de-courant.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Eine Steckdose verdrahten (Schema und Übung) — Ampliplan">
+<meta property="og:description" content="Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/prise-de-courant.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/prise-de-courant.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/prise-de-courant.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/prise-de-courant.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#cablages">Beleuchtung und Steckdosen anschließen</a></nav>
+  <article>
+  <h1>Die Steckdose</h1>
+  <p class="lead">Die <a href="lexique.html#prise-de-courant">Steckdose</a> ist der meistgenutzte Punkt im Haus. Sie zu verdrahten ist nicht schwierig; Aufmerksamkeit verlangen die Regeln rundherum: die Erde, der Kabelquerschnitt, die Anzahl der Steckdosen je Stromkreis und der Schutz im Verteiler.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Eine Steckdose stellt die <a href="lexique.html#phase">Phase</a> und den <a href="lexique.html#neutre">Neutralleiter</a> bereit: Das angeschlossene Gerät liegt zwischen beiden und erhält 230 V. Die belgische Steckdose (Typ E) hat zusätzlich einen <strong>Erdungsstift</strong>, der in den Stecker des Geräts eingreift. Er verbindet das Metallgehäuse der Geräte (Waschmaschine, Toaster, Desktop-Computer …) mit dem <a href="lexique.html#conducteur-de-protection">Schutzleiter</a>.</p>
+<p>In einem 3 × 230 V-Netz ohne Neutralleiter, in Belgien noch verbreitet, erhält die Steckdose keinen Neutralleiter, sondern zwei Phasen, mit weiterhin 230 V zwischen ihnen: Beide Klemmen der Steckdose stehen dann gegenüber Erde unter Spannung.</p>
+<p>Löst sich in einem Gerät eine Ader und berührt sein Gehäuse, fließt der Fehlerstrom zur Erde ab, und die <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> schaltet den Stromkreis ab. Erde und Differenzstrom-Schutzeinrichtung verringern das Risiko stark, ohne es ganz zu beseitigen. Ohne Erde bliebe das Gehäuse unter Spannung, bis jemand es berührt. Deshalb hat in einer Haushaltsanlage jede neue Steckdose einen angeschlossenen Schutzkontakt; ein Erdungsstift, der mit nichts verbunden ist, ist verboten, denn er täuscht eine Sicherheit vor. Alte Anlagen (vor dem 1.10.1981) genießen unter Bedingungen Abweichungen: siehe die Frage unten auf der Seite.</p>
+
+<h2 id="fils">Die drei Adern</h2>
+<table>
+  <thead><tr><th>Ader</th><th>Klemme der Steckdose</th><th>Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>L (oder Kennzeichnung des Herstellers)</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>Neutralleiter</td><td>N</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Erdungsklemme (Symbol ⏚), mit dem Stift verbunden</td><td>Grün-gelb, ausschließlich</td></tr>
+  </tbody>
+</table>
+<p>Bei einer gewöhnlichen Steckdose verhindert die Reihenfolge Phase / Neutralleiter nicht, dass das Gerät funktioniert, aber halten Sie die Kennzeichnung des Herstellers ein und behalten Sie in der ganzen Anlage dieselbe Gewohnheit bei: Das ist klarer für die Person, die später eingreift. Die Farbe einer Ader zeigt ihre vorgesehene Funktion an, sie beweist sie nicht: Ein alter Fehler ist immer möglich, und nur eine Prüfung mit einem geeigneten Gerät gibt Auskunft über das Vorhandensein von Spannung. Siehe <a href="couleurs-des-fils.html">Die Farben der Adern</a>.</p>
+
+<h2 id="circuit">Der Steckdosenstromkreis: Querschnitt, Nennstrom, Anzahl der Punkte</h2>
+<ul>
+  <li><strong>Querschnitt</strong>: Ein Stromkreis mit Steckdosen wird mit einem <a href="lexique.html#section">Querschnitt</a> von mindestens 2,5 mm² verdrahtet (zum Beispiel einem Kabel XVB 3G2,5); 1,5 mm² ist Stromkreisen ohne Steckdose vorbehalten, außer in Sonderfällen wie einer im Verteiler eingebauten Steckdose oder einem Anlagenteil von vor 1981 (A.O.E.A., 5.2.1.2).</li>
+  <li><strong>Schutz</strong>: In einer Haushaltsanlage ein Leitungsschutzschalter von höchstens 20 A (oder eine Sicherung von höchstens 16 A) für 2,5 mm² (A.O.E.A., 4.4.1.4, Tabelle 4.11). Das ist ein Höchstwert: Je nachdem, wie das Kabel verlegt ist (Wärmedämmung, viele gebündelte Kabel), kann ein kleinerer Nennstrom nötig sein. Der Nennstrom schützt das Kabel: Ein zu dünnes Kabel hinter einem zu großen Leitungsschutzschalter könnte sich erwärmen, ohne dass etwas abschaltet. Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a>.</li>
+  <li><strong>Anzahl der Punkte</strong>: In einer Haushaltsanlage höchstens <strong>8 Steckdosenpunkte</strong> je Stromkreis (A.O.E.A., 5.3.5.2 b). Eine Zweifach- oder Dreifachsteckdose (eine Mehrfachsteckdose) zählt als <strong>ein</strong> Punkt. Eine Küche mit sechs Zweifach- und zwei Einfachsteckdosen erreicht also schon die Grenze.</li>
+</ul>
+<p>Derselbe Stromkreis kann gleichzeitig Steckdosen und Beleuchtungspunkte versorgen (gemischter Stromkreis). Der ganze Stromkreis folgt dann den Regeln für Steckdosen (2,5 mm², höchstens 20 A), und jedes ortsfeste Gerät oder jede Gruppe ortsfester Geräte, die von demselben Schalter geschaltet wird, zählt im Rahmen der Grenze von 8 als eine Steckdose (A.O.E.A., 5.3.5.2 b).</p>
+<p>Die Anzahl der Punkte sagt nichts über die Leistung. An 20 A kann man gleichzeitig etwa 4600 W entnehmen. Deshalb schreibt die A.O.E.A. in einer Haushaltsanlage einen <strong>eigenen Stromkreis</strong> (einen Stromkreis nur für das Gerät) für Waschmaschine, Wäschetrockner, Geschirrspüler, Elektroherd, Elektrokochfeld und Elektrobackofen vor, ebenso für jedes ortsfeste Gerät mit 2600 W oder mehr; die ortsfeste Elektroheizung hat ebenfalls einen oder mehrere eigene Stromkreise (A.O.E.A., 5.2.1.2).</p>
+
+<h2 id="protections">Differenzstrom-Schutzeinrichtung 30 mA und Shutter</h2>
+<p>In einer neuen Haushaltsanlage in Belgien liegen die Stromkreise für Steckdosen zur allgemeinen Verwendung (die nicht für ein ortsfestes Gerät bestimmt sind) seit dem 1.6.2023 hinter einer Differenzstrom-Schutzeinrichtung von 30 mA, mit höchstens 8 Stromkreisen je 30-mA-Differenzstrom-Schutzeinrichtung (A.O.E.A., 4.2.4.3 b). Waschmaschine, Wäschetrockner und Geschirrspüler liegen ebenfalls hinter einer 30-mA-Einrichtung.</p>
+<p>Steckdosen bis 16 A und 250 V müssen einen Schutz <strong>IPXX-D</strong> bieten: Shutter (die „Kindersicherung“) verschließen die Öffnungen, solange kein Stecker eingesteckt ist. Jede Steckdose hat mindestens IPXX-B, und Haushaltssteckdosen müssen der belgischen Norm NBN C 61-112-1 entsprechen (A.O.E.A., 5.3.5.2 a, in der seit dem 1.3.2025 geltenden Fassung). Es gibt Ausnahmen, zum Beispiel für eine Steckdose, die ausschließlich einem Gerät mit bestimmtem Verwendungszweck vorbehalten ist. Vor dem 1.3.2025 nach den damaligen Regeln gesetzte Steckdosen dürfen in Betrieb bleiben. In der Praxis haben die heute verkauften Steckdosen fast alle Shutter; prüfen Sie es, wenn Sie altes Material wiederverwenden. Siehe auch die <a href="lexique.html#indice-de-protection">Schutzart</a>.</p>
+
+<h2 id="cablage">Durchschleifen oder Abzweigdose</h2>
+<p>Die Steckdosen eines Stromkreises werden <a href="serie-et-parallele.html">parallel</a> angeschlossen: Jede erhält Phase, Neutralleiter und Erde. Zwei Möglichkeiten:</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 245" role="img" aria-label="Schema von drei durchgeschleiften Steckdosen: Die braune Phase, der blaue Neutralleiter und die grün-gelbe Erde gehen über ein erstes Kabel vom Verteiler zur Steckdose 1, dann über ein zweites Kabel von den Klemmen der Steckdose 1 zur Steckdose 2 und über ein drittes Kabel von der Steckdose 2 zur Steckdose 3. Jede Steckdose erhält die drei Adern.">
+    <rect class="box" x="20" y="25" width="110" height="170" rx="10"/>
+    <text class="b" x="75" y="50" text-anchor="middle">Verteiler</text>
+    <text x="122" y="90" text-anchor="end">L</text>
+    <text x="122" y="130" text-anchor="end">N</text>
+    <text x="122" y="170" text-anchor="end">PE</text>
+    <rect class="box" x="210" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="245" y="50" text-anchor="middle">Dose 1</text>
+    <rect class="box" x="365" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="400" y="50" text-anchor="middle">Dose 2</text>
+    <rect class="box" x="520" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="555" y="50" text-anchor="middle">Dose 3</text>
+    <path class="ph" d="M130 85 H555"/>
+    <path class="n" d="M130 125 H555"/>
+    <path class="pe" d="M130 165 H555"/>
+    <path class="pe2" d="M130 165 H555"/>
+    <circle class="f-ink" cx="245" cy="85" r="4"/>
+    <circle class="f-ink" cx="245" cy="125" r="4"/>
+    <circle class="f-ink" cx="245" cy="165" r="4"/>
+    <circle class="f-ink" cx="400" cy="85" r="4"/>
+    <circle class="f-ink" cx="400" cy="125" r="4"/>
+    <circle class="f-ink" cx="400" cy="165" r="4"/>
+    <circle class="f-ink" cx="555" cy="85" r="4"/>
+    <circle class="f-ink" cx="555" cy="125" r="4"/>
+    <circle class="f-ink" cx="555" cy="165" r="4"/>
+    <text class="m" x="170" y="70" text-anchor="middle">Kabel 1</text>
+    <text class="m" x="322" y="70" text-anchor="middle">Kabel 2</text>
+    <text class="m" x="477" y="70" text-anchor="middle">Kabel 3</text>
+    <path class="ph" d="M20 225 H50"/>
+    <text class="m" x="58" y="229">Phase (braun)</text>
+    <path class="n" d="M200 225 H230"/>
+    <text class="m" x="238" y="229">Neutralleiter (blau)</text>
+    <path class="pe" d="M380 225 H410"/>
+    <path class="pe2" d="M380 225 H410"/>
+    <text class="m" x="418" y="229">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Beim Durchschleifen geht jedes Kabel von den Klemmen der vorherigen Steckdose weiter: Alle Steckdosen liegen parallel, und die Klemmen der Steckdose 1 führen den Strom der Steckdosen 2 und 3.</figcaption>
+</figure>
+<ul>
+  <li><strong>Durchschleifen</strong>: Das Kabel kommt an der ersten Steckdose an, und ein zweites Kabel geht von ihren Klemmen zur nächsten Steckdose. Das ist einfach und spart Kabel. Man braucht Klemmen, die zwei Leiter aufnehmen, und ein sorgfältiges Anziehen, denn die Klemmen der ersten Steckdose führen den Strom aller folgenden.</li>
+  <li><strong>Von einer <a href="lexique.html#boite-de-derivation">Abzweigdose</a> aus</strong>: Das Kabel vom Verteiler kommt in einer Dose an, und zu jeder Steckdose geht ein Kabel ab. Die Verbindungen werden mit Verbindungsklemmen (Hebel- oder Steckklemmen) hergestellt. Eine Steckdose kann dann ersetzt werden, ohne die anderen anzufassen.</li>
+</ul>
+<p>Beide Methoden ergeben denselben Stromkreis; die Übung unten akzeptiert die eine wie die andere.</p>
+
+<h2 id="etapes">Eine Steckdose Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Im Verteiler den Stromkreis abschalten</strong>, ein Wiedereinschalten während der Arbeit verhindern (Schild, Vorhängeschloss für den Leitungsschutzschalter wenn möglich), dann an jeder Ader mit einem geeigneten Spannungsprüfer die Spannungsfreiheit feststellen (zweipolig, kein Phasenprüfer-Schraubendreher).</li>
+  <li>Die Leiter auf der vom Hersteller angegebenen Länge abisolieren (oft auf der Rückseite der Steckdose markiert).</li>
+  <li>Zuerst die <strong>Erde</strong> (grün-gelb) anschließen, dann den Neutralleiter (blau) und die Phase (braun).</li>
+  <li>Beim Durchschleifen den zweiten Leiter jeder Farbe in dieselbe Klemme oder in die dafür vorgesehene Doppelklemme stecken.</li>
+  <li>Leicht an jeder Ader ziehen, um zu prüfen, dass sie hält, die Adern ohne scharfes Knicken verstauen, die Steckdose befestigen.</li>
+  <li>Den Strom wieder einschalten und die Steckdose mit einem Steckdosenprüfer oder einem Gerät prüfen. Dieser Test zeigt, dass die Steckdose funktioniert; er beweist weder die Qualität der Erde noch die Konformität, die mit geeigneten Geräten gemessen werden.</li>
+</ol>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Erde nicht angeschlossen</strong>, oder grün-gelbe Ader als Phase verwendet: eine im Gebrauch unsichtbare Gefahr.</li>
+  <li><strong>Steckdosen an einem Beleuchtungsstromkreis mit 1,5 mm² hinzugefügt</strong>: verboten, auch wenn dieser Stromkreis mit 16 A geschützt ist; ein Stromkreis mit einer Steckdose hat mindestens 2,5 mm².</li>
+  <li><strong>Zu viele Punkte an einem Stromkreis</strong>: mehr als 8, wobei eine Zweifachsteckdose als eine zählt.</li>
+  <li><strong>Großgerät am Steckdosenstromkreis</strong>: Waschmaschine, Backofen oder Kochfeld müssen ihren eigenen Stromkreis haben.</li>
+  <li><strong>Schlecht angezogene Ader</strong> in einer Durchschleifklemme: Sie erwärmt sich und kann die Steckdose schmelzen lassen; alle folgenden Steckdosen fallen aus, wenn der Kontakt abreißt.</li>
+</ul>
+<p>Eine neue Anlage muss, ebenso wie jede wichtige Änderung oder Erweiterung, vor ihrer Inbetriebnahme von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert werden.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Jede Steckdose erhält die <strong>Phase</strong>, den <strong>Neutralleiter</strong> und die <strong>Erde</strong>; die Erde (grün-gelb) ist nie optional.</li><li>Ein Steckdosenstromkreis hat mindestens <strong>2,5 mm²</strong> und ist mit einem Leitungsschutzschalter von höchstens <strong>20 A</strong> (oder einer Sicherung von höchstens 16 A) geschützt.</li><li>Höchstens <strong>8 Steckdosenpunkte</strong> je Stromkreis; eine Zweifach- oder Dreifachsteckdose zählt als ein einziger Punkt.</li><li>In neuen Anlagen liegen die Steckdosenstromkreise hinter einer Differenzstrom-Schutzeinrichtung von <strong>30 mA</strong>, und Steckdosen bis 16 A haben Shutter (Schutz IPXX-D).</li><li>Steckdosen werden parallel angeschlossen: durch Durchschleifen von einer Steckdose zur nächsten oder von einer Abzweigdose aus.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Übung: zwei Steckdosen anschließen</h2>
+    <p>Versorgen Sie beide Steckdosen von der Zuleitung des Verteilers aus: Jede Steckdose muss Phase, Neutralleiter und Erde erhalten. Sie dürfen die zweite Steckdose von der ersten aus weiterverbinden. Wählen Sie die Farbe jedes Drahts und klicken Sie dann auf „Prüfen“.</p>
+    <div class="exo"><script type="application/json">{"id":"prise-de-courant","title":"zwei Steckdosen anschließen","task":"Versorgen Sie beide Steckdosen von der Zuleitung des Verteilers aus: Jede Steckdose muss Phase, Neutralleiter und Erde erhalten. Sie dürfen die zweite Steckdose von der ersten aus weiterverbinden. Wählen Sie die Farbe jedes Drahts und klicken Sie dann auf „Prüfen“.","devices":[{"id":"src","type":"supply","label":"Zuleitung (Verteiler)","x":10,"y":10},{"id":"p1","type":"socket","label":"Steckdose 1","x":168,"y":10},{"id":"p2","type":"socket","label":"Steckdose 2","x":326,"y":10}],"h":190,"cases":[{"set":{},"expect":{"p1":true,"p2":true}}],"solution":[{"a":"src.L","b":"p1.L","color":"brown"},{"a":"src.N","b":"p1.N","color":"blue"},{"a":"src.PE","b":"p1.PE","color":"gy"},{"a":"p1.L","b":"p2.L","color":"brown"},{"a":"p1.N","b":"p2.N","color":"blue"},{"a":"p1.PE","b":"p2.PE","color":"gy"}]}</script><p class="muted">Die interaktive Übung benötigt JavaScript. Die Lösung ist im Artikel oben beschrieben.</p></div>
+    <h3 id="unifilaire">Derselbe Stromkreis im Einstrich-Schema</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 216.24 268" width="432" role="img" aria-label="Leitungsschutzschalter 20 A, Kabel 3G2,5 mm² und zwei Steckdosenpunkte am selben Stromkreis. Eine Doppelsteckdose würde als ein einziger Punkt gezeichnet, mit der Zahl 2 neben dem Symbol."><g transform="translate(32,168)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="182" font-size="11" text-anchor="start" class="bold ">A · Steckdosen</text><text x="50" y="194" font-size="10" text-anchor="start" class="muted">C20 A · 1P+N</text><text x="50" y="206" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,128)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="149" font-size="10" text-anchor="start" class="muted">XVB 3G2,5</text><line x1="32" y1="96" x2="48" y2="96" class="wire"></line><g transform="translate(48,96)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><path d="M18 -8 A8 8 0 0 0 18 8" class="nofill"></path><path d="M18 -8 v-3 M18 8 v3" class="nofill"></path><line x1="10" y1="-10" x2="10" y2="10"></line></g></g><text x="60" y="79" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><path d="M18 -8 A8 8 0 0 0 18 8" class="nofill"></path><path d="M18 -8 v-3 M18 8 v3" class="nofill"></path><line x1="10" y1="-10" x2="10" y2="10"></line></g></g><text x="60" y="25" font-size="9" text-anchor="middle" class="bold ">A2</text><line x1="32" y1="128" x2="32" y2="42" class="wire"></line><line x1="32" y1="168" x2="32" y2="162" class="wire"></line></svg><figcaption>Leitungsschutzschalter 20 A, Kabel 3G2,5 mm² und zwei Steckdosenpunkte am selben Stromkreis. Eine Doppelsteckdose würde als ein einziger Punkt gezeichnet, mit der Zahl 2 neben dem Symbol.</figcaption></figure>
+    <p><a class="btn" href="../../app/">Diesen Stromkreis in Ampliplan zeichnen</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Zählt eine Zweifachsteckdose als ein oder zwei Punkte?</summary><div>Als ein einziger Punkt. In einer Haushaltsanlage begrenzt die A.O.E.A. die Anzahl der „Einzel- oder Mehrfachsteckdosen“ auf acht je Stromkreis (A.O.E.A., 5.3.5.2 b): Eine Zweifach- oder Dreifachsteckdose, die eine einzige Mehrfachsteckdose bildet, zählt also als ein Punkt.</div></details>
+    <details><summary>Darf man eine Steckdose von einer anderen Steckdose durchschleifen?</summary><div>Ja, das ist üblich: Die zweite Steckdose wird von den Klemmen der ersten versorgt. Die Klemmen müssen zwei Leiter aufnehmen können (viele Steckdosen haben dafür vorgesehene Doppelklemmen) und gut angezogen sein, denn sie führen den Strom aller folgenden Steckdosen.</div></details>
+    <details><summary>Darf man noch eine Steckdose ohne Erde installieren?</summary><div>Nein: In einer Haushaltsanlage hat jede neue Steckdose einen Schutzkontakt, der mit dem Schutzleiter verbunden ist (A.O.E.A., 5.3.5.2 b), außer Steckdosen mit Sicherheitskleinspannung und Steckdosen, die über einen eigenen Trenntransformator versorgt werden. In einer alten Anlage (vor dem 1.10.1981 ausgeführt) erlaubt die A.O.E.A., Steckdosen ohne Schutzkontakt in Betrieb zu lassen, wenn die Leitung keinen Schutzleiter hat, sofern sie durch eine hoch- oder sehr hochempfindliche Differenzstrom-Schutzeinrichtung (höchstens 30 mA) geschützt sind (A.O.E.A., 8.2.1). Diese Abweichungen erlauben, den Bestand zu behalten, nicht neue zu setzen. Eine Steckdose mit einem nicht geerdeten Erdungsstift ist dagegen immer verboten.</div></details>
+    <details><summary>Wie viele Geräte kann man an einen Steckdosenstromkreis anschließen?</summary><div>Es zählt die Gesamtleistung: Ein mit 20 A geschützter Stromkreis verträgt gleichzeitig höchstens etwa 4600 W (20 A × 230 V). Ein Wasserkocher von 2000 W und ein Zusatzheizer von 2000 W passen; kommt ein Staubsauger von 1000 W hinzu, löst der Leitungsschutzschalter irgendwann aus. Große Geräte wie Backofen oder Waschmaschine haben ohnehin ihren eigenen Stromkreis.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li><li>Ampliplan: Regeln zur Unterstützung der Kontrolle für Steckdosen (Erde, Querschnitt, Anzahl der Punkte, Shutter).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="variateur.html">← Der Dimmer</a><a class="next" href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose</a><span>Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.</span></li><li><a href="section-des-cables.html">Der Querschnitt der Kabel</a><span>1,5 mm² für die Beleuchtung, 2,5 mm² für Steckdosen: wie man den Kabelquerschnitt mit dem Nennstrom des Leitungsschutzschalters wählt, mit Tabelle.</span></li><li><a href="differentiel.html">Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA)</a><span>Wie eine Differenzstrom-Schutzeinrichtung arbeitet, warum in Belgien 300 mA am Anfang und 30 mA für manche Stromkreise, und die Typen AC, A, F und B.</span></li><li><a href="mise-a-la-terre.html">Die Erdung</a><span>Wozu die Erde einer Anlage dient, Ringerder oder Staberder, Rolle von Erdungsschalter und Erdungsschiene und anzustrebende Werte des Erdungswiderstands.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Beleuchtung und Steckdosen anschließen</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="double-allumage.html">Die Serienschaltung</a><span>Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><span>Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.</span></li><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="minuterie.html">Der Treppenlichtautomat</a><span>Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.</span></li><li><a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a><span>Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.</span></li><li><a href="variateur.html">Der Dimmer</a><span>Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.</span></li><li><a href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose</a><span>Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.</span></li><li><a href="sonnette.html">Die Klingel und ihr Transformator</a><span>Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.</span></li><li><a href="contacteur-jour-nuit.html">Das Tag/Nacht-Schütz des Warmwasserspeichers</a><span>Wie ein elektrischer Warmwasserspeicher im Niedertarif heizt: Rolle des Schützes, Signal des Zählers, Stellungen Auto und Dauer-Ein, Vorsichtsmaßnahmen.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Der Treppenlichtautomat: Prinzip und Anschluss — Ampliplan</title>
+<meta name="description" content="Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/minuterie.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/minuterie.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/minuterie.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/minuterie.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/minuterie.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/minuterie.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Der Treppenlichtautomat","description":"Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/minuterie.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Der Treppenlichtautomat","item":"https://ampliplan.org/de/apprendre/minuterie.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Der Treppenlichtautomat: Prinzip und Anschluss — Ampliplan">
+<meta property="og:description" content="Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/minuterie.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/minuterie.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/minuterie.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/minuterie.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#cablages">Beleuchtung und Steckdosen anschließen</a></nav>
+  <article>
+  <h1>Der Treppenlichtautomat</h1>
+  <p class="lead">In einem Treppenhaus, einem Keller oder einem Hausflur vergisst man leicht, das Licht auszuschalten. Der <a href="lexique.html#minuterie">Treppenlichtautomat</a> löst das Problem: Ein Druck auf einen Taster schaltet das Licht ein, und es geht nach einer im Voraus eingestellten Zeit, zum Beispiel zwei Minuten, von selbst aus.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Ein Treppenlichtautomat ist ein Gerät, meist ein Reiheneinbaugerät im Verteiler, das einen von einer Verzögerungszeit gesteuerten Kontakt enthält. Er wird über <a href="lexique.html#bouton-poussoir">Taster</a> bedient, wie ein <a href="telerupteur.html">Stromstoßschalter</a>:</p>
+<ol>
+  <li>Sie drücken einen Taster: Der Treppenlichtautomat erhält einen Impuls und schließt seinen Kontakt;</li>
+  <li>die Lampe leuchtet, und die Verzögerungszeit beginnt;</li>
+  <li>am Ende der eingestellten Dauer öffnet der Treppenlichtautomat seinen Kontakt, und die Lampe geht aus.</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 235" role="img" aria-label="Zeitablauf eines Treppenlichtautomaten: Oben wird der Taster kurz gedrückt; unten leuchtet die Lampe im Moment des Drückens auf, bleibt während der eingestellten Dauer an und geht am Ende dieser Dauer von selbst aus.">
+    <text class="b" x="110" y="70" text-anchor="end">Taster</text>
+    <text class="b" x="110" y="150" text-anchor="end">Lampe</text>
+    <path d="M125 80 H180 V50 H194 V80 H615"/>
+    <rect class="f-lit" x="180" y="120" width="340" height="50"/>
+    <path d="M125 170 H180 V120 H520 V170 H615"/>
+    <path class="thin dash" d="M180 50 V200 M520 112 V200"/>
+    <path class="acc" d="M186 195 H514 M186 195 l8 -5 M186 195 l8 5 M514 195 l-8 -5 M514 195 l-8 5"/>
+    <text class="t-acc" x="350" y="215" text-anchor="middle">eingestellte Dauer</text>
+    <text class="b" x="187" y="38" text-anchor="middle">1. Impuls</text>
+    <text class="on-lit" x="350" y="150" text-anchor="middle">2. an, die Zeit läuft</text>
+    <text class="b" x="520" y="105" text-anchor="middle">3. Ausschalten</text>
+    <text class="m" x="152" y="160" text-anchor="middle">aus</text>
+    <text class="m" x="567" y="160" text-anchor="middle">aus</text>
+  </svg>
+  <figcaption>Ein kurzer Druck genügt: Der Treppenlichtautomat schaltet die Lampe ein, zählt die eingestellte Dauer ab und schaltet sie dann von selbst aus, ohne weiteren Druck.</figcaption>
+</figure>
+<p>Bei den meisten Modellen startet ein erneuter Druck bei brennendem Licht die Verzögerungszeit von vorn: Man sagt, der Treppenlichtautomat ist nachschaltbar.</p>
+<p>Viele elektronische Treppenlichtautomaten zählen auch weiter, wenn ein Taster gedrückt bleibt, klemmt oder absichtlich blockiert wird: Das Licht geht trotzdem irgendwann aus. Das ist nützlich in den Gemeinschaftsbereichen eines Gebäudes, wo man nicht jeden Taster überwacht. Prüfen Sie diese Funktion im Datenblatt, wenn sie Ihnen wichtig ist.</p>
+
+<h2 id="difference">Stromstoßschalter oder Treppenlichtautomat: der Unterschied</h2>
+<table>
+  <thead><tr><th></th><th>Stromstoßschalter</th><th>Treppenlichtautomat</th></tr></thead>
+  <tbody>
+    <tr><td>Ein Druck</td><td>Wechselt den Zustand: schaltet ein, wenn aus, schaltet aus, wenn an</td><td>Schaltet ein (oder startet die Dauer neu)</td></tr>
+    <tr><td>Ausschalten</td><td>Durch einen erneuten Druck</td><td>Automatisch, am Ende der Dauer</td></tr>
+    <tr><td>Vergessenes Licht</td><td>Bleibt an</td><td>Geht von selbst aus</td></tr>
+    <tr><td>Typische Verwendung</td><td>Flur, Diele, Wohnzimmer mit mehreren Zugängen</td><td>Treppe, Keller, Gemeinschaftsbereiche</td></tr>
+  </tbody>
+</table>
+<p>Die beiden Geräte sehen sich im Verteiler ähnlich und werden auf die gleiche Weise bedient. Das Verhalten ist anders: Der Stromstoßschalter gehorcht, der Treppenlichtautomat entscheidet über das Ausschalten. In einer Wohnung eignet sich der Stromstoßschalter für Räume, in denen man sich aufhält; der Treppenlichtautomat für Durchgangsbereiche.</p>
+
+<h2 id="raccordement">Der Anschluss</h2>
+<p>Das Prinzip ist dasselbe wie beim Stromstoßschalter:</p>
+<ul>
+  <li><strong>Steuerung</strong>: Die <a href="lexique.html#phase">Phase</a> geht zu jedem Taster; die andere Klemme jedes Tasters führt zum Steuereingang des Treppenlichtautomaten. Die Taster sind parallel geschaltet, mit jeweils zwei Leitern;</li>
+  <li><strong>Versorgung</strong>: Der Treppenlichtautomat erhält die Phase und den <a href="lexique.html#neutre">Neutralleiter</a>, denn seine Elektronik oder sein Zeitwerkmotor muss ständig versorgt sein;</li>
+  <li><strong>Last</strong>: Der Ausgang des Treppenlichtautomaten führt zu den Lampen; Neutralleiter und Erde gehen direkt zu jedem Lichtpunkt.</li>
+</ul>
+<p>Viele Treppenlichtautomaten erlauben zwei Anschlussarten, „3-Leiter-Schaltung“ und „4-Leiter-Schaltung“ genannt, die sich darin unterscheiden, wie Taster und Lampen sich die Leiter teilen. Die Wahl hängt insbesondere von der bestehenden Anlage und den beleuchteten Tastern ab. Klemmen und Schemas sind von Hersteller zu Hersteller verschieden: Folgen Sie dem Schema der Anleitung, ohne zu improvisieren.</p>
+<p>Vor jedem Eingriff <strong>schalten Sie den Stromkreis im Verteiler ab, verhindern ein versehentliches Wiedereinschalten und stellen die Spannungsfreiheit fest</strong>, mit einem geeigneten Prüfgerät, auch an den Tastern: In einem Mehrfamilienhaus können sie von einem anderen Stromkreis als dem Ihrer Wohnung versorgt sein.</p>
+
+<h2 id="reglages">Die üblichen Einstellungen</h2>
+<ul>
+  <li><strong>Dauer</strong>: einstellbar über einen Knopf an der Vorderseite, je nach Modell typischerweise von einigen Dutzend Sekunden bis zu mehreren Minuten. Stellen Sie sie auf die tatsächliche Zeit eines Weges ein, ohne Übertreibung.</li>
+  <li><strong>Dauerlicht</strong>: Ein Wahlschalter erlaubt oft, das Licht dauerhaft einzuschalten, für einen Umzug oder Arbeiten.</li>
+  <li><strong>Ausschaltvorwarnung</strong>: Bei manchen Modellen wird das Licht vor dem Ausschalten kurz dunkler oder blinkt, damit man Zeit hat, erneut zu drücken.</li>
+  <li><strong>Beleuchtete Taster</strong>: Ihre Kontrolllampen helfen, den Taster im Dunkeln zu finden, aber der Treppenlichtautomat verträgt nur eine begrenzte Anzahl davon; sie steht in der Anleitung.</li>
+</ul>
+
+<h2 id="lampes">Treppenlichtautomat und LED-Lampen</h2>
+<p>LEDs vertragen häufiges Einschalten gut, was sie hinter einem Treppenlichtautomaten zu einer guten Wahl macht. Prüfen Sie dagegen die Leistung und die Art der Lampen, die der Treppenlichtautomat zulässt: LED-Treiber verursachen beim Einschalten einen hohen Einschaltstrom, und die Hersteller geben für LEDs oft eine geringere Höchstleistung an als für klassische Lampen. Für eine Treppe mit zehn Spots zu 6 W, also 60 W, eignen sich die meisten Treppenlichtautomaten für die Hutschiene, aber die Anleitung bleibt die Referenz.</p>
+
+<h2 id="schema">Im Einstrich-Schema</h2>
+<p>Unter ihren graphischen Symbolen sieht die A.O.E.A. ein eigenes Symbol für den Treppenlichtautomaten vor, verschieden von dem des Stromstoßschalters und dem des Tasters. In Ampliplan setzt man ihn als Relais vom Typ „Zeitschalter“, mit den Tastern davor und den Lichtpunkten dahinter, wie den Stromstoßschalter. Siehe <a href="lire-unifilaire.html">Ein Einstrich-Schema lesen</a>.</p>
+<p>Wenn Sie möchten, dass das Licht ohne Taster angeht, sobald jemand vorbeigeht, lesen Sie <a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a>. Jede neue Anlage wird, ebenso wie jede wichtige Änderung oder Erweiterung, von einer <a href="controle-organisme-agree.html">zugelassenen Stelle</a> kontrolliert.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Ein Treppenlichtautomat schaltet die Beleuchtung beim Drücken eines Tasters ein und <strong>schaltet sie von selbst aus</strong>, nach einer einstellbaren Dauer.</li><li>Wie beim Stromstoßschalter werden die Taster <strong>parallel</strong> angeschlossen und brauchen jeweils nur zwei Leiter.</li><li>Stromstoßschalter: ein Druck schaltet ein, ein weiterer aus. Treppenlichtautomat: ein Druck schaltet ein, die Zeit schaltet aus.</li><li>Der genaue Anschluss („3-Leiter-“ oder „4-Leiter-Schaltung“, beleuchtete Taster) hängt vom Modell ab: Die Anleitung ist maßgebend.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Kann man einen Stromstoßschalter durch einen Treppenlichtautomaten ersetzen?</summary><div>Oft ja, denn beide werden über parallele Taster bedient und sitzen im Verteiler. Prüfen Sie in der Anleitung des Treppenlichtautomaten das Anschlussschema und die zulässige Anzahl beleuchteter Taster, und lassen Sie die Änderung kontrollieren, wenn sie zu kontrollpflichtigen Arbeiten gehört.</div></details>
+    <details><summary>Das Licht geht aus, während ich noch auf der Treppe bin: Was tun?</summary><div>Verlängern Sie die Dauer am Einstellknopf des Treppenlichtautomaten, oder drücken Sie erneut einen Taster: Die meisten Treppenlichtautomaten starten dann die Verzögerungszeit neu. Manche Modelle haben auch eine Ausschaltvorwarnung, die das Licht vor dem Ausschalten dimmt oder blinken lässt.</div></details>
+    <details><summary>Treppenlichtautomat oder Bewegungsmelder?</summary><div>Der Treppenlichtautomat verlangt eine Handlung (drücken), der Bewegungsmelder schaltet ein, sobald er jemanden sieht. In einem gemeinsamen Treppenhaus kombiniert man manchmal beide Prinzipien; in einem Keller oder einer Garage, wo man die Hände voll hat, ist der Bewegungsmelder oft praktischer.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft (Schaltzeichen des Einstrich-Schemas).</li><li>Unterlagen der Hersteller von Treppenlichtautomaten für die Hutschiene (Anschluss, Einstellungen, beleuchtete Taster).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="telerupteur.html">← Taster und Stromstoßschalter</a><a class="next" href="detecteur-de-mouvement.html">Der Bewegungsmelder →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a><span>Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.</span></li><li><a href="organiser-tableau.html">Den Verteiler ordnen</a><span>Haupt-FI-Schalter, 30-mA-Einrichtungen, Leitungsschutzschalter, Reserve, Beschriftungen: einen belgischen Verteiler klar, sicher und wartungsfreundlich ordnen.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Beleuchtung und Steckdosen anschließen</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="double-allumage.html">Die Serienschaltung</a><span>Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><span>Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.</span></li><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a><span>Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.</span></li><li><a href="variateur.html">Der Dimmer</a><span>Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.</span></li><li><a href="prise-de-courant.html">Die Steckdose</a><span>Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.</span></li><li><a href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose</a><span>Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.</span></li><li><a href="sonnette.html">Die Klingel und ihr Transformator</a><span>Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.</span></li><li><a href="contacteur-jour-nuit.html">Das Tag/Nacht-Schütz des Warmwasserspeichers</a><span>Wie ein elektrischer Warmwasserspeicher im Niedertarif heizt: Rolle des Schützes, Signal des Zählers, Stellungen Auto und Dauer-Ein, Vorsichtsmaßnahmen.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

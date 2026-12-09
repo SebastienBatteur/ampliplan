@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "De deurbel en zijn transformator",
+  "pageTitle": "Een deurbel en zijn transformator bekabelen — Ampliplan",
+  "description": "Hoe een bedrade deurbel werkt: veiligheidstransformator, zeer lage spanning, drukknop en bel, bekabeling stap voor stap en vaak voorkomende storingen.",
+  "rubrique": "cablages",
+  "order": 11,
+  "related": ["telerupteur", "tension", "types-de-cables", "symboles-electriques"],
+  "retenir": [
+    "De klassieke deurbel werkt op <strong>zeer lage spanning</strong>: een transformator verlaagt de 230 V tot enkele volt.",
+    "De <strong>veiligheidstransformator</strong> scheidt de belstroombaan van het net: bij normale werking staat de drukknop buiten niet onder 230 V.",
+    "De drukknop staat in <strong>serie</strong> met de bel, op de secundaire kant van de transformator.",
+    "De 230 V-kant van de transformator is een stroombaan zoals een andere: beveiligd in het verdeelbord, bekabeld met de gebruikelijke kleuren. De beldraden blijven gescheiden van de draden op 230 V.",
+    "Kies de spanning van de transformator volgens de bel (aangegeven door de fabrikant)."
+  ],
+  "faq": [
+    { "q": "Welke spanning voor een deurbel?", "a": "Die welke op de bel of de gong staat. Beltransformatoren hebben vaak meerdere uitgangen van enkele volt (bijvoorbeeld 8 V en 12 V): men kiest de uitgang die bij de bel past. Een te lage spanning geeft een zwak geluid; een te hoge verslijt de bel." },
+    { "q": "Mijn deurbel rinkelt niet meer: waar beginnen?", "a": "Controleer eerst of de vermogensschakelaar van de stroombaan van de transformator ingeschakeld is. Kijk daarna naar de drukknop buiten, die aan de regen blootgesteld is: een geoxideerd contact is een vaak voorkomende storing. Tot slot kan de transformator zelf defect zijn; de controle aan de 230 V-kant gebeurt met uitgeschakelde stroombaan of door een gekwalificeerd persoon." },
+    { "q": "Kan men een bedrade deurbel vervangen door een draadloos model?", "a": "Ja. Een draadloze deurbel op batterijen vraagt geen enkele bekabeling. Wordt de transformator niet meer gebruikt, laat hem dan netjes verwijderen of loskoppelen, en noteer de wijziging in het dossier van de installatie." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van beltransformatoren en gongs." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De deurbel is vaak de eerste schakeling die men uit nieuwsgierigheid uit elkaar haalt. Het is ook een goed voorbeeld van <strong>zeer lage spanning</strong>: de drukknop aan de voordeur, blootgesteld aan de regen en door alle bezoekers aangeraakt, is nooit met de 230 V verbonden. Een kleine transformator zorgt daarvoor.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een bedrade deurbel bestaat uit drie onderdelen:</p>
+<ul>
+  <li>een <strong>beltransformator</strong>, vaak in het <a href="lexique.html#tableau-electrique">verdeelbord</a> geplaatst (een module op rail) of in een doos bij de bel;</li>
+  <li>een <a href="lexique.html#bouton-poussoir">drukknop</a>, naast de deur;</li>
+  <li>een <strong>bel</strong> of een gong, binnen.</li>
+</ul>
+<p>De transformator verlaagt de <a href="lexique.html#tension">spanning</a> van het net (230 V) tot enkele volt. De drukknop en de bel zijn <a href="serie-et-parallele.html">in serie</a> op deze lage spanning aangesloten: zolang niemand drukt, is de stroombaan open; een druk sluit de stroombaan en de bel gaat. Anders dan bij de <a href="telerupteur.html">teleruptor</a> blijft er niets in het geheugen: de bel werkt alleen zolang men drukt.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Schema van een deurbel. Links, aan de netzijde op 230 V: de fase en de nulgeleider vertrekken van het verdeelbord naar de primaire wikkeling van de transformator. De twee wikkelingen zijn gescheiden door een dubbele isolatiebarrière. Rechts, aan de belzijde op zeer lage spanning: de secundaire wikkeling, de drukknop en de bel vormen een lus in serie; de drukknop is open zolang niemand drukt.">
+    <text class="b" x="165" y="30" text-anchor="middle">Netzijde: 230 V</text>
+    <text class="b t-acc" x="475" y="30" text-anchor="middle">Belzijde: zeer lage spanning</text>
+    <line class="thin dash" x1="320" y1="40" x2="320" y2="70"/>
+    <line class="thin dash" x1="320" y1="210" x2="320" y2="260"/>
+    <rect class="box" x="20" y="70" width="100" height="140" rx="10"/>
+    <text class="b" x="70" y="95" text-anchor="middle">Bord</text>
+    <text x="112" y="115" text-anchor="end">L</text>
+    <text x="112" y="179" text-anchor="end">N</text>
+    <rect class="box" x="255" y="70" width="130" height="140" rx="10"/>
+    <text class="b" x="320" y="92" text-anchor="middle">Transformator</text>
+    <path d="M300 110 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16"/>
+    <path d="M340 110 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16"/>
+    <line x1="316" y1="105" x2="316" y2="185"/>
+    <line x1="324" y1="105" x2="324" y2="185"/>
+    <path class="ph" d="M120 110 H300"/>
+    <path class="n" d="M120 174 H300"/>
+    <text class="m" x="135" y="102">fase</text>
+    <text class="m" x="135" y="166">nul</text>
+    <path d="M340 110 H430"/>
+    <circle cx="430" cy="110" r="3"/>
+    <circle cx="480" cy="110" r="3"/>
+    <path d="M425 98 H485 M455 98 V84 M447 84 H463"/>
+    <text class="m" x="455" y="72" text-anchor="middle">Drukknop</text>
+    <path d="M480 110 H575 V130"/>
+    <rect class="box" x="530" y="130" width="90" height="70" rx="10"/>
+    <text class="b" x="575" y="170" text-anchor="middle">Bel</text>
+    <path d="M340 174 V230 H575 V200"/>
+    <text class="m" x="165" y="255" text-anchor="middle">stroombaan beveiligd in het bord</text>
+    <text class="m" x="480" y="255" text-anchor="middle">enkele volt, gescheiden van het net</text>
+  </svg>
+  <figcaption>De transformator scheidt twee werelden: de 230 V blijft links, in het verdeelbord; de drukknop aan de deur en de bel, in serie, krijgen maar enkele volt. De bel gaat alleen wanneer men op de knop drukt.</figcaption>
+</figure>
+
+<h2 id="tbts">De zeer lage veiligheidsspanning</h2>
+<p>Het AREI spreekt van zeer lage spanning tot 50 V wisselspanning. Een deurbel werkt ruim daaronder, met enkele volt. De spanning alleen volstaat echter niet: deze stroombaan mag ook niet per ongeluk de 230 V kunnen krijgen.</p>
+<p>Dat is de rol van de <strong>veiligheidstransformator</strong>. Zijn twee wikkelingen zijn gescheiden door een versterkte isolatie: zelfs bij een fout binnenin gaat de 230 V niet over naar de belzijde. De stroombaan die zo gevoed wordt, gescheiden van het net en van de aarde, heet <a href="lexique.html#tbts">ZLVS</a> (zeer lage veiligheidsspanning). De actieve delen ervan zijn verbonden met de aarde noch met een andere stroombaan. Met een spanning van enkele volt (hoogstens 25 V wisselspanning op droge huid, 12 V op natte huid) vraagt het AREI geen bijkomende bescherming tegen rechtstreekse aanraking (AREI, 4.2.2.2): daardoor kan men buiten een eenvoudige drukknop en dunne draad voor de deurbel gebruiken.</p>
+<p>Een veiligheidstransformator draagt een specifiek symbool op zijn behuizing. Gebruik in de plaats geen oude lader of een willekeurige voeding: niets garandeert dezelfde scheiding.</p>
+
+<h2 id="deux-cotes">De twee kanten van de transformator</h2>
+<table>
+  <thead><tr><th></th><th>Netzijde (primair)</th><th>Belzijde (secundair)</th></tr></thead>
+  <tbody>
+    <tr><td>Spanning</td><td>230 V</td><td>Enkele volt (volgens de gekozen uitgang)</td></tr>
+    <tr><td>Aangesloten op</td><td>Fase en nulgeleider van een stroombaan die in het verdeelbord beveiligd is</td><td>Drukknop en bel, in serie</td></tr>
+    <tr><td>Kabel</td><td>Gewone installatiekabel, genormaliseerde kleuren</td><td>Beldraad of dunne signaalkabel</td></tr>
+    <tr><td>Ingreep</td><td>Stroombaan uitgeschakeld in het verdeelbord, afwezigheid van spanning nagegaan</td><td>Zonder noemenswaardig elektrisch gevaar, maar schakel toch uit</td></tr>
+  </tbody>
+</table>
+<p>De primaire kant wordt gevoed door een stroombaan die beveiligd is door een vermogensschakelaar en een differentieel, zoals elk toestel. De beldraden moeten gescheiden blijven van de geleiders op 230 V. Het AREI aanvaardt drie manieren om dat te doen (AREI, 4.2.5.3 c): minstens 10 mm afstand tussen beide, een bijkomende isolatie rond de beldraden (mantel, aparte buis), of beldraden die geïsoleerd zijn voor de hoogste aanwezige spanning als ze een kabel of een buis delen met de 230 V. Een gewone beldraad is daar in het algemeen niet voor bedoeld: steek hem niet in een buis waarin 230 V loopt.</p>
+
+<h2 id="cablage">Een deurbel stap voor stap bekabelen</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> die de transformator zal voeden, het opnieuw inschakelen tijdens het werk verhinderen en met een geschikte detector nagaan dat er geen spanning is.</li>
+  <li>De <strong>primaire kant</strong> van de transformator aansluiten op de <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a> (klemmen gemarkeerd op de behuizing, vaak 230 V of L en N).</li>
+  <li>De <strong>uitgang van de secundaire kant</strong> kiezen die overeenkomt met de spanning van de bel (aangegeven op de bel of in de handleiding).</li>
+  <li>Een klem van de secundaire kant verbinden met een klem van de bel.</li>
+  <li>De andere klem van de secundaire kant verbinden met de drukknop, en daarna de drukknop met de tweede klem van de bel.</li>
+  <li>De stroom weer inschakelen en uitproberen.</li>
+</ol>
+<p>Om vanaf twee deuren te bellen, plaatst men twee drukknoppen in parallel: elk sluit dezelfde stroombaan. Sommige gongs hebben aparte ingangen om een ander geluid te geven naargelang de deur: volg dan de handleiding.</p>
+
+<h2 id="pannes">Vaak voorkomende storingen</h2>
+<ul>
+  <li><strong>Er belt niets</strong>: vermogensschakelaar uitgeschakeld, draad onderbroken, drukknop geoxideerd, of transformator defect.</li>
+  <li><strong>De bel zoemt zwak</strong>: spanning te laag (verkeerde uitgang van de transformator) of slecht contact.</li>
+  <li><strong>De bel blijft rinkelen</strong>: drukknop klemt of draden van de drukknop die elkaar raken, vaak door vocht.</li>
+</ul>
+
+<h2 id="modernes">Moderne deurbellen en videofoons</h2>
+<p>Videofoons en slimme deurbellen hebben vaak hun eigen voeding, en soms een specifieke kabel tussen de deur en het scherm binnen. Sommige modellen hergebruiken de transformator en de draden van een oude deurbel, andere niet: de handleiding van de fabrikant vermeldt de nodige spanning en het nodige vermogen. Een draadloze deurbel op batterijen, tot slot, vraagt geen enkele bekabeling.</p>
+
+<h2 id="schemas">In de schema’s</h2>
+<p>Op het <a href="lexique.html#schema-unifilaire">eendraadsschema</a> wordt de transformator getekend onder de stroombaan die hem voedt, gevolgd door de drukknop en de bel. Voeg in Ampliplan een transformator toe onder de kabel van de stroombaan, en daarna een drukknop en een bel; het symbool van de bel hoort bij de symbolen van het AREI. Zie <a href="symboles-electriques.html">De elektrische symbolen</a>.</p>

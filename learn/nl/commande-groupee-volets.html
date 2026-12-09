@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Meerdere rolluiken samen bedienen",
+  "pageTitle": "Groepsbediening van rolluiken — Ampliplan",
+  "description": "Meerdere rolluiken met één handeling bedienen: waarom geen twee motoren parallel, centralisatierelais en bedieningsmodules.",
+  "rubrique": "volets",
+  "order": 3,
+  "related": ["volet-roulant", "moteur-de-volet", "volets-domotique", "relais-connectes"],
+  "retenir": [
+    "Twee rolluikmotoren sluit u niet parallel aan op één gewone bediening, tenzij de fabrikant dat uitdrukkelijk toestaat.",
+    "Elke motor houdt <strong>zijn eigen bediening of zijn eigen relais</strong>; de centrale bediening stuurt die relais aan.",
+    "Met één <strong>centralisatierelais</strong> per motor hebt u een lokale en een centrale bediening, zonder conflict.",
+    "Motoren met radio- of bussturing worden gegroepeerd door ze te programmeren, zonder extra stuurdraden."
+  ],
+  "faq": [
+    { "q": "Ik heb twee rolluiken naast elkaar, mag ik ze op dezelfde schakelaar aansluiten?", "a": "Met klassieke bedrade motoren wordt dat afgeraden: via de condensatoren van de motoren kan de ene de andere in beide richtingen voeden, waardoor ze warm worden en beschadigd raken. Gebruik één centralisatierelais per motor, of een motor waarvan de handleiding de parallelle aansluiting uitdrukkelijk toestaat." },
+    { "q": "Kan ik de individuele bedieningen houden naast een centrale bediening?", "a": "Ja, dat is precies de rol van de centralisatierelais: elk rolluik wordt vanuit zijn eigen kamer bediend, en een centrale bediening (vaak bij de voordeur) laat ze allemaal op- of neergaan." },
+    { "q": "Is er voor meerdere rolluiken een dikkere kabeldoorsnede nodig?", "a": "Zelden: een rolluikmotor verbruikt zo’n 0,5 tot 1,2 A (zie zijn etiket). Tel de stromen op van de motoren die tegelijk kunnen draaien: een tiental motoren blijft meestal onder 16 A, het maximale kaliber van een stroombaan in 1,5 mm² in een woning (AREI, 4.4.1.4, tabel 4.11), op voorwaarde dat die stroombaan geen enkele contactdoos voedt (AREI, 5.2.1.2, tabel 5.1). Wat vooral telt, is dat u de doorgang voor de stuurdraden voorziet." }
+  ],
+  "sources": [
+    { "label": "Handleidingen van fabrikanten van buismotoren, centralisatierelais en bedieningsmodules voor rolluiken (de parallelle aansluiting is uitgesloten of toegestaan naargelang het model en zijn type eindeloopschakelaar)." },
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie; 5.3.3.2 d (eenzelfde inrichting mag meerdere gelijktijdig werkende toestellen bedienen), 5.2.1.2 en tabel 5.1, tabel 4.11." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">’s Avonds alle rolluiken van het gelijkvloers met één handeling sluiten is handig. Maar u kunt niet zomaar meerdere motoren op dezelfde <a href="volet-roulant.html">rolluikbediening</a> aansluiten: klassieke buismotoren zouden elkaar voeden. De oplossing is één <a href="lexique.html#relais">relais</a> per motor, of motoren die via radio of een bus worden aangestuurd.</p>
+
+<h2 id="besoin">Lokale en centrale bediening</h2>
+<p>Er zijn twee niveaus:</p>
+<ul>
+  <li>de <strong>lokale bediening</strong>: de rolluikbediening in elke kamer, die enkel het rolluik van die kamer bedient;</li>
+  <li>de <strong>centrale bediening</strong> (of gecentraliseerde bediening): een bediening, vaak bij de inkom of in de woonkamer, die alle rolluiken van een groep laat op- of neergaan.</li>
+</ul>
+<p>U kunt ook tussengroepen voorzien: alle rolluiken van een gevel, alle rolluiken van de verdieping. Het principe blijft hetzelfde: de centrale bediening stuurt een bevel, en elke motor wordt aangestuurd door zijn eigen bedieningsorgaan.</p>
+
+<h2 id="parallele">Waarom geen twee motoren parallel</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Vergelijking. Links, fout: één rolluikbediening waarvan de uitgangen op en neer parallel op de twee motoren zijn aangesloten; de ene motor kan de andere voeden via zijn condensator. Rechts, juist: een centrale bediening stuurt enkel bevelen naar twee relais, en elk relais voedt zijn eigen motor.">
+    <line class="thin dash" x1="320" y1="15" x2="320" y2="265"/>
+    <text class="b t-bad" x="162" y="28" text-anchor="middle">Fout: twee motoren parallel</text>
+    <rect class="box" x="112" y="70" width="100" height="44" rx="10"/>
+    <text x="162" y="97" text-anchor="middle">Bediening</text>
+    <path class="rt" d="M162 70 V50 M60 170 V50 H265 V170"/>
+    <path class="rt" d="M162 114 V135 M100 170 V135 H225 V170"/>
+    <circle class="f-ink" cx="162" cy="50" r="3"/>
+    <circle class="f-ink" cx="162" cy="135" r="3"/>
+    <text class="s" x="162" y="44" text-anchor="middle">op</text>
+    <text class="s" x="162" y="152" text-anchor="middle">neer</text>
+    <rect class="box bad" x="50" y="170" width="60" height="50" rx="10"/>
+    <text class="b" x="80" y="201" text-anchor="middle">M</text>
+    <rect class="box bad" x="215" y="170" width="60" height="50" rx="10"/>
+    <text class="b" x="245" y="201" text-anchor="middle">M</text>
+    <text class="t-bad" x="162" y="245" text-anchor="middle">De ene motor voedt de andere</text>
+    <text class="m" x="162" y="262" text-anchor="middle">via zijn condensator</text>
+    <text class="b t-good" x="477" y="28" text-anchor="middle">Juist: één relais per motor</text>
+    <rect class="box" x="402" y="45" width="150" height="40" rx="10"/>
+    <text x="477" y="70" text-anchor="middle">Centrale bediening</text>
+    <path class="thin" d="M477 85 V102 M400 120 V102 H555 V120"/>
+    <circle class="f-ink" cx="477" cy="102" r="3"/>
+    <text class="m" x="477" y="118" text-anchor="middle">bevelen</text>
+    <rect class="box good" x="350" y="120" width="100" height="40" rx="10"/>
+    <text x="400" y="145" text-anchor="middle">Relais</text>
+    <rect class="box good" x="505" y="120" width="100" height="40" rx="10"/>
+    <text x="555" y="145" text-anchor="middle">Relais</text>
+    <path class="rt" d="M390 160 V195 M410 160 V195"/>
+    <path class="rt" d="M545 160 V195 M565 160 V195"/>
+    <rect class="box" x="370" y="195" width="60" height="45" rx="10"/>
+    <text class="b" x="400" y="222" text-anchor="middle">M</text>
+    <rect class="box" x="525" y="195" width="60" height="45" rx="10"/>
+    <text class="b" x="555" y="222" text-anchor="middle">M</text>
+    <text class="t-good" x="477" y="262" text-anchor="middle">Elke motor blijft gescheiden</text>
+  </svg>
+  <figcaption>Twee motoren op dezelfde bediening storen elkaar via hun condensatoren. Met één relais per motor transporteert de centrale bediening enkel een bevel, en stopt elke motor op zijn eigen eindeloopschakelaars.</figcaption>
+</figure>
+<p>Het eenvoudigste idee zou zijn om de uitgang op van de bediening te verbinden met de opgaande draden van beide motoren, en de uitgang neer met hun neergaande draden. Bij de meeste bedrade motoren is dat een slecht idee, om een reden die met hun bouw te maken heeft (zie <a href="moteur-de-volet.html">De rolluikmotor en zijn eindeloopschakelaars</a>).</p>
+<p>Elke motor bevat een <strong>condensator die tussen zijn twee richtingsdraden is aangesloten</strong>. Stel dat beide rolluiken opgaan. Het eerste komt boven aan: zijn <a href="lexique.html#fin-de-course">eindeloopschakelaar</a> onderbreekt zijn wikkeling voor op. Maar de tweede motor draait nog, en via zijn condensator verschijnt er een spanning op zijn draad voor neer, dus ook op de draad voor neer van de eerste motor, die ermee verbonden is. De eerste motor krijgt dan spanning op zijn neerwaartse richting terwijl hij stil zou moeten staan: hij kan opnieuw vertrekken, trillen of warm worden, en de twee motoren storen elkaar.</p>
+<p>Het resultaat is hetzelfde als een bediening die <strong>beide richtingen tegelijk</strong> zou voeden: opwarming, slijtage, en op termijn een vernielde motor of condensator. Sommige elektronische motoren zijn ontworpen voor parallelle aansluiting; in dat geval vermeldt de handleiding dat uitdrukkelijk. Zonder die vermelding rekent u op <strong>één motor per bedieningscontact</strong>.</p>
+<p>Het is niet het AREI dat het verbiedt: het staat toe dat eenzelfde inrichting meerdere toestellen bedient die tegelijk werken (AREI, 5.3.3.2 d). De grens komt van de bouw van de motoren, en dus beslist de handleiding van de fabrikant.</p>
+<p>Er is een tweede, eenvoudigere reden: het contact van de rolluikbediening is gedimensioneerd voor één motor. Als u het er meerdere toevertrouwt, verslijt het sneller.</p>
+
+<h2 id="relais">De centralisatierelais</h2>
+<p>Een centralisatierelais (ook wel module of kastje voor groepsbediening genoemd) wordt bij elke motor geplaatst, in een <a href="lexique.html#boite-de-derivation">aftakdoos</a>, achter de lokale bediening of in de rolluikkast. Het krijgt:</p>
+<ul>
+  <li>de permanente voeding: <a href="lexique.html#phase">fase</a>, nulgeleider, aarde;</li>
+  <li>de bevelen van de lokale bediening van het rolluik;</li>
+  <li>de bevelen van de centrale bediening, via twee draden (op, neer) die van het ene relais naar het andere lopen.</li>
+</ul>
+<p>Het relais voedt als enige zijn motor, met een vergrendeling die gelijktijdig op en neer verhindert. Zo blijven de motoren <strong>elektrisch gescheiden</strong>: elke motor stopt op zijn eigen eindeloopschakelaars, zonder de andere te storen. De draden van de centrale bediening transporteren enkel een bevel, niet de stroom van de motoren.</p>
+<p>Naargelang het model kan de centrale bediening voorrang hebben (ze wint het van de lokale bedieningen) of niet. Het aansluitschema verschilt van fabrikant tot fabrikant: volg de handleiding van de module die u installeert.</p>
+
+<h2 id="alternatives">De andere oplossingen</h2>
+<ul>
+  <li><strong>Radiomotoren</strong>: elke motor krijgt een permanente voeding en gehoorzaamt aan afstandsbedieningen. Een “centrale” afstandsbediening wordt gewoon op alle motoren geprogrammeerd. Er moet geen enkele stuurdraad getrokken worden.</li>
+  <li><strong>Slimme modules</strong>: één module per rolluik, achter de lokale bediening, verbonden via wifi of <a href="lexique.html#zigbee">Zigbee</a>; de groepen maakt u aan in een app. Zie <a href="volets-domotique.html">Rolluiken en domotica</a> en <a href="relais-connectes.html">Slimme relais</a>.</li>
+  <li><strong>Bedrade bus</strong> (bijvoorbeeld <a href="lexique.html#knx">KNX</a>): rolluikactoren in het verdeelbord, een buskabel naar de drukknoppen; de groepen worden vastgelegd bij het programmeren.</li>
+</ul>
+
+<h2 id="cablage">De bekabeling voorzien</h2>
+<p>Over een centrale bediening beslist u bij voorkeur <strong>vóór de werken</strong>. Om alle opties open te houden, voorziet men gewoonlijk:</p>
+<ul>
+  <li>een kabel met 4 geleiders tussen de doos van het rolluik en zijn lokale bediening, en de nulgeleider en de aarde in de bedieningsdoos;</li>
+  <li>een vrije buis tussen de dozen van de rolluiken van eenzelfde groep, voor de draden van de centrale bediening of een buskabel;</li>
+  <li>een toegankelijke aftakdoos bij elke rolluikkast.</li>
+</ul>
+<p>Een stroombaan voorbehouden voor de rolluiken, in 1,5 mm² en in het verdeelbord beveiligd door een <a href="disjoncteur.html">vermogensschakelaar</a> van ten hoogste 16 A (zonder contactdoos op die stroombaan), vereenvoudigt ook het herstellen van storingen; het AREI legt dat niet op. Zoals bij elk elektrisch werk schakelt u de stroombaan uit, verhindert u dat ze opnieuw onder spanning komt en controleert u de afwezigheid van spanning vóór u begint; een nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een erkend organisme.</p>

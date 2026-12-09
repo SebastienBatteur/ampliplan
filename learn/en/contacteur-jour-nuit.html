@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "The water heater’s day/night contactor",
+  "pageTitle": "Day/night contactor for an electric water heater — Ampliplan",
+  "description": "How an electric water heater heats during off-peak hours: the contactor’s role, the meter signal, auto and forced-on positions, precautions.",
+  "rubrique": "cablages",
+  "order": 12,
+  "related": ["puissance-energie", "telerupteur", "organiser-tableau", "disjoncteur"],
+  "retenir": [
+    "The contactor is a <strong>controlled switch</strong>: a small coil operates contacts able to switch a large appliance.",
+    "The signal that drives the coil comes from the <strong>meter</strong> (or from a separate receiver), depending on the meter and the tariff.",
+    "The water heater is on its <strong>own circuit</strong>, with a circuit breaker and a cross-section suited to its power; from 2,600 W, the RGIE requires a dedicated circuit.",
+    "Many contactors have an <strong>auto</strong> position, a <strong>forced-on</strong> position and an <strong>off</strong> position.",
+    "The connection on the meter side depends on the grid operator: leave it to a professional."
+  ],
+  "faq": [
+    { "q": "My water heater no longer heats at night: what should I check?", "a": "First look at the position of the contactor’s selector (auto, forced on, off) and at the circuit breaker of the circuit. If forced on heats the water but the auto position does not, the control signal may no longer be arriving: this is common after a meter change. Have the connection checked by an electrician or the grid operator." },
+    { "q": "Does the smart meter change anything?", "a": "It can change the way the off-peak signal is given: some meters have a contact or a relay intended for this, and the connection of the old receiver sometimes has to be adapted when the meter is replaced. Ask your grid operator or an electrician." },
+    { "q": "Do I need a contactor if I only have a single tariff?", "a": "No, the water heater can then be supplied permanently and regulated by its thermostat. The contactor is still useful for controlling the water heater with a time switch or with solar production, but that is a different setting." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy." },
+    { "label": "Documentation from manufacturers of modular contactors and electric water heaters." },
+    { "label": "SBG Energy: the smart meter (general explanations).", "url": "https://sbg-energy.com/compteur-communicant" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">An electric water heater uses a lot of energy, but it does not need to heat at the moment you take a shower: the water just has to be hot when you need it. With a two-tariff meter, it is therefore made to heat during off-peak hours. That is the job of the <strong>day/night contactor</strong>, placed in the electrical board.</p>
+
+<h2 id="pourquoi">Why a contactor?</h2>
+<p>A typical electric water heater has a <a href="lexique.html#puissance">power</a> of around 2,000 to 3,000 W. At 2,400 W, it draws about 10 A (2,400 ÷ 230). It sometimes heats for several hours in a row: over a year, that adds up to a lot of <a href="lexique.html#kilowattheure">kilowatt-hours</a>. Moving them to the off-peak tariff lowers the bill, without changing anything in comfort.</p>
+<p>So you need a device that supplies the water heater only when the low tariff is active. A manual switch would not do: nobody wants to get up to switch it on. The <a href="lexique.html#contacteur">contactor</a> does this job automatically, from a signal.</p>
+
+<h2 id="principe">How a contactor works</h2>
+<p>A contactor looks like a large <a href="lexique.html#relais">relay</a>:</p>
+<ul>
+  <li>a <strong>coil</strong> (terminals often marked A1 and A2): when it is energised, it pulls in the contacts;</li>
+  <li><strong>power contacts</strong> that close the water heater’s circuit.</li>
+</ul>
+<p>The coil uses very little; the contacts, on the other hand, carry the full current of the water heater. A small signal thus controls a large appliance. The difference with the <a href="telerupteur.html">impulse relay</a>: the contactor has no memory. It stays closed as long as the coil is energised and opens as soon as the signal disappears.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Diagram of the day/night contactor. At the top, the control circuit: the off-peak signal arrives at the contactor’s coil. The contactor has a three-position selector on its front: 0, auto and I, here set to auto. The coil operates the power contact. At the bottom, the power circuit: the phase leaves the circuit breaker, passes through the closed contact and supplies the water heater’s element; the neutral goes directly to the element, the green-yellow earth to the tank.">
+    <text class="b t-acc" x="95" y="30" text-anchor="middle">Control circuit</text>
+    <rect class="box" x="20" y="40" width="150" height="60" rx="10"/>
+    <text class="b" x="95" y="65" text-anchor="middle">Signal</text>
+    <text class="m" x="95" y="85" text-anchor="middle">off-peak</text>
+    <path d="M170 70 H210 V132 H298 M298 132 l-8 -5 M298 132 l-8 5"/>
+    <rect class="box" x="240" y="40" width="160" height="190" rx="10"/>
+    <text class="b" x="320" y="62" text-anchor="middle">Contactor</text>
+    <rect class="f-acc thin" x="296" y="75" width="48" height="20" rx="5"/>
+    <text class="s" x="280" y="89" text-anchor="middle">0</text>
+    <text class="s b" x="320" y="89" text-anchor="middle">auto</text>
+    <text class="s" x="360" y="89" text-anchor="middle">I</text>
+    <text class="s" x="320" y="110" text-anchor="middle">selector</text>
+    <rect x="300" y="120" width="40" height="25"/>
+    <text class="s" x="348" y="137">coil</text>
+    <path class="thin dash" d="M320 145 V196"/>
+    <circle cx="300" cy="205" r="3"/>
+    <circle cx="340" cy="205" r="3"/>
+    <line x1="300" y1="205" x2="340" y2="205"/>
+    <text class="s" x="320" y="224" text-anchor="middle">contact</text>
+    <text class="b" x="95" y="150" text-anchor="middle">Power circuit</text>
+    <rect class="box" x="20" y="160" width="150" height="120" rx="10"/>
+    <text class="b" x="95" y="185" text-anchor="middle">Circuit breaker</text>
+    <text x="162" y="210" text-anchor="end">L</text>
+    <text x="162" y="250" text-anchor="end">N</text>
+    <text x="162" y="275" text-anchor="end">PE</text>
+    <rect class="box" x="500" y="120" width="120" height="160" rx="10"/>
+    <text class="b" x="560" y="145" text-anchor="middle">Water heater</text>
+    <rect x="548" y="180" width="24" height="50"/>
+    <path class="ph" d="M170 205 H300"/>
+    <path class="ph" d="M340 205 H460 V165 H560 V180"/>
+    <path class="n" d="M170 245 H560 V230"/>
+    <path class="pe" d="M170 270 H600 V230"/>
+    <path class="pe2" d="M170 270 H600 V230"/>
+    <circle class="f-ink" cx="600" cy="230" r="4"/>
+    <text class="s" x="606" y="220" text-anchor="middle">tank</text>
+    <text class="m" x="178" y="197">phase</text>
+    <text class="m" x="178" y="237">neutral</text>
+    <text class="m" x="178" y="262">earth</text>
+  </svg>
+  <figcaption>The small off-peak signal energises the coil; the coil closes the contact, which carries the full current of the water heater. The selector on the front lets you force it on (I) or off (0).</figcaption>
+</figure>
+
+<h2 id="signal">Where does the signal come from?</h2>
+<p>The “off-peak” signal is given by the grid operator. Depending on the <a href="lexique.html#compteur">meter</a> and when the installation was made, it arrives in different ways: a separate receiver next to the meter, a contact built into the meter, or a relay of the smart meter. In every case, this contact is used to supply (or cut) the contactor’s coil.</p>
+<p>This part of the installation depends on the meter, the tariff you have signed up for and the grid operator’s rules. It sometimes changes when an old meter is replaced by a smart meter. Do not modify it yourself: call an electrician, and if in doubt, the grid operator. To understand smart meters in general, you can read <a href="https://sbg-energy.com/compteur-communicant">this explanatory page on the smart meter</a>.</p>
+
+<h2 id="selecteur">Auto, forced on, off</h2>
+<p>Many modular contactors designed for this use have a small selector on the front:</p>
+<table>
+  <thead><tr><th>Position</th><th>Effect</th><th>When to use it</th></tr></thead>
+  <tbody>
+    <tr><td>Auto</td><td>The water heater heats only when the signal is present</td><td>Normally</td></tr>
+    <tr><td>Forced on (I)</td><td>The water heater is supplied permanently, whatever the tariff</td><td>Occasionally, when you run short of hot water (guests, back from holiday)</td></tr>
+    <tr><td>Off (0)</td><td>The water heater is never supplied</td><td>Long absence, maintenance</td></tr>
+  </tbody>
+</table>
+<p>On some models, forced on returns to the auto position by itself; on others, you have to remember to do it. A forgotten forced-on setting heats the water at the full tariff. The exact positions depend on the manufacturer: the instructions and the marking on the front are what count.</p>
+
+<h2 id="circuit">The water heater’s circuit</h2>
+<p>The water heater has its <strong>own circuit</strong> in the board, which passes through the contactor’s contacts. In a domestic installation, the RGIE requires a dedicated circuit for every fixed appliance of 2,600 W or more (RGIE, 5.2.1.2); below that, it is the usual practice, and in any case necessary so that the contactor controls only the water heater:</p>
+<ul>
+  <li>a <a href="disjoncteur.html">circuit breaker</a> whose rating matches the cable’s cross-section and the appliance’s power: in a domestic installation, 20 A at most for 2.5 mm², 16 A at most for 1.5 mm² (RGIE, 4.4.1.4, table 4.11), a lower rating possibly being needed depending on the installation method and the instructions;</li>
+  <li>an RCD upstream: at least the installation’s main RCD (300 mA at most). The 30 mA is not required for a fixed appliance such as the water heater, unless its circuit serves a bathroom or a shower; and if the earth electrode resistance exceeds 30 ohms, this circuit is also protected by an RCD of 100 mA at most (RGIE, 4.2.4.3 b). Follow the instructions too;</li>
+  <li>a green-yellow protective conductor connected to the tank, which is metal;</li>
+  <li>the contactor, with a rated current sufficient for the water heater.</li>
+</ul>
+<p>The water heater’s thermostat keeps doing its job: when the water has reached the set temperature, it cuts the element, even if the contactor is closed. The contactor decides <em>when</em> the water heater may heat; the thermostat decides <em>whether</em> it needs to.</p>
+
+<h2 id="securite">Precautions</h2>
+<ul>
+  <li><strong>Switch off the right circuit</strong>, prevent it from being switched back on and check that there is no voltage with a suitable tester before any work on the water heater: the contactor’s coil and the water heater may be supplied by different circuits.</li>
+  <li><strong>A water heater that is not heating is not necessarily de-energised</strong>: the contactor can close at any moment when the signal arrives.</li>
+  <li><strong>Mark the contactor</strong> in the board, with a clear label. See <a href="organiser-tableau.html">Organising the electrical board</a>.</li>
+</ul>
+<p>If the water heater is supplied by a separate meter with a different tariff (for example “exclusive night”), the RGIE requires the protections of this circuit to be grouped on a separate panel, at least 10 cm from the others, or in a separate board, unless the grid operator authorises otherwise or has its own requirements (RGIE, 5.3.5.1 c).</p>
+<p>A new installation, like any significant modification or extension, must be inspected by an <a href="lexique.html#organisme-agree">approved body</a> before it is put into service.</p>
+
+<h2 id="autres-usages">Other ways to control the water heater</h2>
+<p>The same contactor can be controlled by something other than the meter signal: a time switch, a home-automation module, or a manager that heats the water when solar panels produce more than the house consumes. The electrical principle does not change: a contact drives the coil, the coil closes the water heater’s circuit.</p>

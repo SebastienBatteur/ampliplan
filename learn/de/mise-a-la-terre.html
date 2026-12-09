@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Die Erdung",
+  "pageTitle": "Die Erdung: Ringerder, Staberder, Erdungsschalter — Ampliplan",
+  "description": "Wozu die Erde einer Anlage dient, Ringerder oder Staberder, Rolle von Erdungsschalter und Erdungsschiene und anzustrebende Werte des Erdungswiderstands.",
+  "rubrique": "protections",
+  "order": 5,
+  "related": ["resistance-de-terre", "differentiel", "liaisons-equipotentielles", "couleurs-des-fils"],
+  "retenir": [
+    "Die Erde bietet dem Fehlerstrom einen sicheren Weg, damit er nicht durch eine Person fließt, die ein fehlerhaftes Gerät berührt.",
+    "Sie wirkt <strong>zusammen mit der Differenzstrom-Schutzeinrichtung</strong>: Der Ableitstrom fließt über die Erde ab, und die Differenzstrom-Schutzeinrichtung schaltet ab.",
+    "Der Erder ist ein <strong>Ringerder</strong> auf der Grabensohle, Pflicht für eine Haushaltsanlage in einem neuen Gebäude, dessen Baugruben mindestens 60 cm tief reichen, bei Bedarf ergänzt oder, wenn er unmöglich ist, ersetzt durch <strong>Staberder</strong> oder einen vergrabenen Leiter.",
+    "Der Erdungsschalter ermöglicht es, den Erder von der Anlage zu trennen, um seinen Widerstand zu messen.",
+    "In Wohnungen verlangt die A.O.E.A. einen Erdungswiderstand <strong>unter 100 Ω</strong>; über 30 Ω verlangt sie zusätzlich weitere Differenzstrom-Schutzeinrichtungen (A.O.E.A., 4.2.4.3 b)."
+  ],
+  "faq": [
+    { "q": "Mein altes Haus hat keine Erde: Ist das gefährlich?", "a": "Ohne Erde kann ein fehlerhaftes Metallgehäuse unter Spannung bleiben, bis jemand es berührt; eine Differenzstrom-Schutzeinrichtung von 30 mA verringert dieses Risiko stark, ersetzt aber die Erde nicht. Einen Erder von einem Elektriker herstellen zu lassen, ist eine wichtige Verbesserung. Die Kontrolle durch eine zugelassene Stelle zeigt, was in Ihrem Fall verlangt wird." },
+    { "q": "Kann man die Erde mit einer Wasserleitung verbinden?", "a": "Eine Wasserleitung darf nicht als Erder dienen: Sie kann auf einem Teil ihres Verlaufs aus Kunststoff sein oder eines Tages ersetzt werden. Dagegen werden die metallenen Leitungen, die in das Gebäude eintreten, über die Potentialausgleichsverbindungen mit der Erde verbunden." },
+    { "q": "Warum ist die Erde immer grün-gelb?", "a": "Damit niemand sie mit einem anderen Leiter verwechselt: In einer konformen Anlage ist Grün-Gelb dem Schutzleiter vorbehalten, und der isolierte Schutzleiter ist grün-gelb, abgesehen von einigen in der A.O.E.A. vorgesehenen Ausnahmen (bestimmte flexible oder vorkonfektionierte Kabel). Eine alte Anlage kann auch eine Erde in einer anderen Farbe haben, oder sogar einen falsch verwendeten grün-gelben Draht. Die Farbe beweist also nie die Funktion eines Drahtes: Das kann nur eine Prüfung mit einem geeigneten Gerät." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "A.O.E.A., Buch 1: 4.2.3.2 (Erdungswiderstand unter 100 Ω), 4.2.4.3 b (über 30 Ω), 5.4.2.1 (Ringerder und zusätzliche Erder), 5.4.3 (Schutzleiter, Erdungsschalter)." },
+    { "label": "Ampliplan: Regeln R-EARTH-MISSING, R-EARTH-30 und R-EARTH-VALUE der Prüfhilfe (src/rules/be/rgie.ts)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Die <strong>Erdung</strong> verbindet die Metallteile der Anlage und der Geräte über ein Netz grün-gelber Leiter mit dem Erdreich. Im Alltag unsichtbar, wird sie an dem Tag entscheidend, an dem ein Gerät einen Fehler hat: Sie verhindert, dass sein Gehäuse unter Spannung bleibt, und ermöglicht der <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> das Abschalten.</p>
+
+<h2 id="pourquoi">Warum eine Erde?</h2>
+<p>Stellen Sie sich eine Waschmaschine mit Metallgehäuse vor, in der ein abgenutzter innerer Draht das Blech berührt. Ohne Erde liegt das Gehäuse gegenüber dem Erdreich auf 230 V. Nichts passiert … bis jemand es berührt und dabei mit den Füßen auf feuchten Fliesen steht: Der Strom fließt dann durch seinen Körper zum Erdreich. Das ist die <a href="lexique.html#electrisation">Körperdurchströmung</a>, manchmal tödlich.</p>
+<p>Mit einer Erde ist das Gehäuse über einen Leiter mit sehr geringem Widerstand mit dem Erdreich verbunden. Im Moment des Fehlers fließt der Strom über diesen Weg ab: Die Spannung des Gehäuses bleibt begrenzt, und die Differenzstrom-Schutzeinrichtung, die erkennt, dass ein Teil des Stroms nicht über den Neutralleiter zurückkommt, schaltet den Stromkreis ab. Erde und Differenzstrom-Schutzeinrichtung bilden also eine Einheit: Die eine öffnet den Weg, die andere schaltet ab.</p>
+
+<h2 id="elements">Die Bestandteile einer Erdungsanlage</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Haus im Schnitt. Auf der Grabensohle, unter den Außenmauern, der Ringerder (der Erder). Der Erdungsleiter führt über den Erdungsschalter hinauf zur Erdungsschiene des Verteilers. Von der Schiene führen die grün-gelben Schutzleiter zum Lichtpunkt, zur Steckdose und über die Steckdose zum Gehäuse der Waschmaschine.">
+    <rect class="f-warn" x="15" y="230" width="610" height="75"/>
+    <path class="thin" d="M60 230 V70 L320 20 L580 70 V230"/>
+    <path d="M15 230 H625"/>
+    <rect class="box" x="60" y="230" width="30" height="40"/>
+    <rect class="box" x="550" y="230" width="30" height="40"/>
+    <rect class="box" x="100" y="100" width="120" height="110" rx="10"/>
+    <path class="pe" d="M55 282 H585"/>
+    <path class="pe2" d="M55 282 H585"/>
+    <path class="pe" d="M130 190 V282"/>
+    <path class="pe2" d="M130 190 V282"/>
+    <path class="pe" d="M180 100 V80 H400 V88"/>
+    <path class="pe2" d="M180 100 V80 H400 V88"/>
+    <path class="pe" d="M205 185 H290 M330 185 H430"/>
+    <path class="pe2" d="M205 185 H290 M330 185 H430"/>
+    <text class="b" x="160" y="122" text-anchor="middle">Verteiler</text>
+    <text class="m" x="160" y="172" text-anchor="middle">Erdungsschiene</text>
+    <rect class="f-ink" x="115" y="180" width="90" height="10"/>
+    <rect class="box" x="122" y="213" width="16" height="12" rx="2"/>
+    <text class="m" x="145" y="224">Erdungsschalter</text>
+    <circle cx="400" cy="100" r="12"/>
+    <path d="M392 92 L408 108 M392 108 L408 92"/>
+    <text class="m" x="420" y="104">Lichtpunkt</text>
+    <text class="m" x="200" y="70">Schutzleiter</text>
+    <rect class="box" x="290" y="165" width="40" height="40" rx="8"/>
+    <circle cx="303" cy="185" r="4"/>
+    <circle cx="317" cy="185" r="4"/>
+    <text class="m" x="310" y="222" text-anchor="middle">Steckdose</text>
+    <rect class="box" x="430" y="140" width="100" height="90" rx="10"/>
+    <text class="b" x="480" y="190" text-anchor="middle">Waschmaschine</text>
+    <text class="m" x="140" y="262">Erdungsleiter</text>
+    <text class="m" x="320" y="302" text-anchor="middle">Ringerder (Erder)</text>
+  </svg>
+  <figcaption>Das ganze Erdungsnetz endet an der Erdungsschiene des Verteilers: auf der einen Seite der auf der Grabensohle verlegte Ringerder, über den Erdungsschalter; auf der anderen die grün-gelben Schutzleiter jedes Stromkreises.</figcaption>
+</figure>
+<ul>
+  <li><strong>Der Erder</strong>: der vergrabene Teil, der mit dem Erdreich in Kontakt steht.</li>
+  <li><strong>Der Erdungsleiter</strong>: Er verbindet den Erder über den Erdungsschalter mit dem Verteiler.</li>
+  <li><strong>Die Erdungsschiene</strong> (oder Haupterdungsanschlusspunkt): Im Verteiler treffen hier der Erdungsleiter, die <a href="lexique.html#conducteur-de-protection">Schutzleiter</a> der Stromkreise und die <a href="liaisons-equipotentielles.html">Potentialausgleichsverbindungen</a> zusammen.</li>
+  <li><strong>Die Schutzleiter</strong>: der grün-gelbe Draht jedes Kabels, der zu jeder Steckdose, jedem Lichtpunkt und jedem Gerät der <a href="lexique.html#classe-i">Schutzklasse I</a> führt (Gerät mit geerdetem Metallgehäuse).</li>
+</ul>
+
+<h2 id="boucle-piquet">Ringerder oder Staberder</h2>
+<p>Der <a href="lexique.html#boucle-de-terre">Ringerder</a> ist ein blanker (oder in korrosivem Boden verbleiter) Kupferleiter von mindestens 35 mm², auf der Grabensohle senkrecht unter den Außenmauern verlegt, der um das ganze Gebäude führt. Er ist mit guter Erde bedeckt, berührt weder den Beton noch die Bewehrung der Fundamente, und seine Enden bleiben zugänglich. Für eine Haushaltsanlage ist er in jedem neuen Gebäude, dessen Baugruben für die ganzen oder einen Teil der Fundamente mindestens 60 cm tief reichen, <strong>Pflicht</strong> (A.O.E.A., 5.4.2.1 b): Er wird zu Beginn der Baustelle verlegt, vor dem Gießen der Fundamente, und bietet eine große Kontaktfläche mit dem Erdreich. Der Elektriker, der am Ende der Baustelle kommt, kann ihn also nicht verlegen: Man muss schon beim Rohbau daran denken.</p>
+<p>Der <a href="lexique.html#piquet-de-terre">Staberder</a> ist ein Metallstab, der mindestens 1,50 m senkrecht in den Boden getrieben wird. Die A.O.E.A. zählt ihn zusammen mit dem waagerecht vergrabenen Leiter zu den „zusätzlichen Erdern“: Man greift darauf zurück, wenn kein Ringerder verlegt werden kann, zum Beispiel in einem bestehenden Gebäude, oder wenn der Ringerder keinen ausreichend niedrigen Wert ergibt. Genügt ein einzelner Staberder nicht, fügt man weitere hinzu, mit Abstand zueinander und miteinander verbunden.</p>
+<p>Die Qualität des Erders hängt stark vom Boden ab: Ein feuchter Lehmboden leitet besser als ein trockener, sandiger oder felsiger Boden.</p>
+
+<h2 id="sectionneur">Der Erdungsschalter</h2>
+<p>Der Erdungsschalter ist eine lösbare Vorrichtung im Erdungsleiter, zwischen dem Erder und der Erdungsschiene. Indem man ihn öffnet, was nur mit einem Werkzeug möglich ist (A.O.E.A., 5.4.3.5), trennt man den Erder vom Rest der Anlage: Das ist unerlässlich, um seinen Widerstand korrekt zu messen. Er muss zugänglich bleiben; sein Ort ist übrigens eine der Angaben des Projekts in Ampliplan. Im Normalbetrieb bleibt er selbstverständlich geschlossen.</p>
+
+<h2 id="valeurs">Welchen Erdungswiderstand anstreben?</h2>
+<p>Der <a href="lexique.html#resistance-de-terre">Erdungswiderstand</a> (oder Ausbreitungswiderstand) in <a href="lexique.html#ohm">Ohm</a> gibt an, wie leicht der Strom vom Erder ins Erdreich übergeht. Die A.O.E.A. verlangt, dass er „so gering wie möglich“ ist und in einer Haushaltsanlage <strong>unter 100 Ω</strong> liegt (A.O.E.A., 4.2.3.2). Das bedeutet:</p>
+<table>
+  <thead><tr><th>Gemessener Widerstand</th><th>Was die A.O.E.A. verlangt (Haushaltsanlage)</th></tr></thead>
+  <tbody>
+    <tr><td>30 Ω oder weniger</td><td>In diesem Punkt keine zusätzliche Anforderung.</td></tr>
+    <tr><td>Mehr als 30 Ω, aber weniger als 100 Ω</td><td>Mindestens <strong>zwei</strong> Differenzstrom-Schutzeinrichtungen von 30 mA für die Stromkreise, die eine haben müssen, jede mit <strong>höchstens 16 Steckdosen</strong> (ein ortsfestes Gerät oder eine Gruppe ortsfester Geräte unter derselben Bedienung zählt als eine Steckdose); und für die Stromkreise, die direkt hinter der Haupt-Differenzstrom-Schutzeinrichtung angeschlossen sind (ortsfeste Geräte …), eine Differenzstrom-Schutzeinrichtung von <strong>höchstens 100 mA</strong> pro Stromkreis oder Gruppe von Stromkreisen (A.O.E.A., 4.2.4.3 b). Eine vor dem 1.6.2023 begonnene Anlage darf eine 30-mA-Einrichtung für die gesamte Beleuchtung und eine 30-mA-Einrichtung für jeden anderen Stromkreis oder jede Gruppe von Stromkreisen mit höchstens 16 Steckdosen behalten (A.O.E.A., 6.5.8.1; für ältere Anlagen 8.2.1 und 8.2.2).</td></tr>
+    <tr><td>100 Ω oder mehr</td><td>Nicht konform: Für eine Haushaltsanlage verlangt die A.O.E.A. einen Erdungswiderstand <strong>unter 100 Ω</strong> (A.O.E.A., 4.2.3.2). Der Erder muss vor der Kontrolle verbessert werden.</td></tr>
+  </tbody>
+</table>
+<p>Über 30 Ω prüft Ampliplan, ob die ergänzenden Maßnahmen gezeichnet sind, und meldet die fehlenden; ab 100 Ω meldet es eine Nichtkonformität. Gemessen wird mit einem geeigneten Gerät, bei der Kontrolle durch die <a href="lexique.html#organisme-agree">zugelassene Stelle</a> oder durch den Installateur. Siehe <a href="resistance-de-terre.html">Den Erdungswiderstand messen</a>.</p>
+
+<h2 id="erreurs">Fehler, die man vermeiden sollte</h2>
+<ul>
+  <li><strong>Grün-Gelb für etwas anderes verwenden</strong> als die Erde, oder einen Draht in einer anderen Farbe für die Erde. Siehe <a href="couleurs-des-fils.html">Die Aderfarben</a>.</li>
+  <li><strong>Die Erde mit dem Neutralleiter verbinden</strong>, in einer Steckdose oder einem Gerät: Hinter der Differenzstrom-Schutzeinrichtung ist das verboten (A.O.E.A., 5.3.5.3 g); die Differenzstrom-Schutzeinrichtung würde auslösen oder ihre Aufgabe womöglich nicht mehr erfüllen, und ein unterbrochener Neutralleiter könnte die Gehäuse unter Spannung setzen.</li>
+  <li><strong>Die Erde vergessen</strong> an einem Lichtpunkt, „weil die jetzige Lampe sie nicht braucht“: In einer Haushaltsanlage haben alle Leitungen einen Schutzleiter, außer denen, die zu den Schaltern führen, denen mit Sicherheitskleinspannung und denen vor der Haupt-Differenzstrom-Schutzeinrichtung (A.O.E.A., 5.4.3.6). Eine künftige Metallleuchte wird ihn brauchen.</li>
+  <li><strong>Den Schutzleiter unterbrechen</strong> durch einen Schalter oder eine Sicherung: Das ist verboten; die einzige Ausnahme ist der für die Messung vorgesehene Erdungsschalter (A.O.E.A., 5.4.3.5).</li>
+</ul>
+<p>Wie immer gilt: Schalten Sie den Strom ab und stellen Sie die Spannungsfreiheit fest, bevor Sie an einem Stromkreis arbeiten. Arbeiten am Erder und an der Erdungsschiene erfolgen bei spannungsfreier Anlage.</p>

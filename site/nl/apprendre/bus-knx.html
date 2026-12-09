@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>De KNX-bus uitgelegd: kabel, voeding, programmering — Ampliplan</title>
+<meta name="description" content="Hoe een bedrade domoticabus zoals KNX werkt: aparte buskabel, voeding op zeer lage spanning, adressen, programmering en plaatsingsregels.">
+<link rel="canonical" href="https://ampliplan.org/nl/apprendre/bus-knx.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/bus-knx.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/bus-knx.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/bus-knx.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/bus-knx.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/bus-knx.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Bedrade bussen (KNX en andere)","description":"Hoe een bedrade domoticabus zoals KNX werkt: aparte buskabel, voeding op zeer lage spanning, adressen, programmering en plaatsingsregels.","inLanguage":"nl","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/nl/apprendre/bus-knx.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/nl/"},{"@type":"ListItem","position":2,"name":"Leren","item":"https://ampliplan.org/nl/apprendre/"},{"@type":"ListItem","position":3,"name":"Bedrade bussen (KNX en andere)","item":"https://ampliplan.org/nl/apprendre/bus-knx.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="De KNX-bus uitgelegd: kabel, voeding, programmering — Ampliplan">
+<meta property="og:description" content="Hoe een bedrade domoticabus zoals KNX werkt: aparte buskabel, voeding op zeer lage spanning, adressen, programmering en plaatsingsregels.">
+<meta property="og:url" content="https://ampliplan.org/nl/apprendre/bus-knx.html">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Handleiding</a>
+    <a href="./">Leren</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Broncode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan steunen via GitHub Sponsors (vrijblijvend)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Steunen</span></a>
+    <a class="btn primary" href="../../app/">Toepassing openen</a>
+    <details class="lang"><summary aria-label="Taal : Nederlands"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>NL</summary><div class="lang-menu"><a href="../../apprendre/bus-knx.html" lang="fr" hreflang="fr">Français</a><a href="./" aria-current="true" lang="nl">Nederlands</a><a href="../../en/apprendre/bus-knx.html" lang="en" hreflang="en">English</a><a href="../../de/apprendre/bus-knx.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="../">Home</a> › <a href="./">Leren</a> › <a href="./#domotique">Domotica</a></nav>
+  <article>
+  <h1>Bedrade bussen (KNX en andere)</h1>
+  <p class="lead">In een klassieke installatie is elke schakelaar met 230 V-draden verbonden met de lamp die hij bedient. Met een bedrade <a href="lexique.html#bus">bus</a> zijn alle drukknoppen, sensoren en modules verbonden via <strong>één enkele communicatiekabel</strong>, en wat er circuleert, zijn berichten. Een van de meest verspreide open bussen is <a href="lexique.html#knx">KNX</a>, een genormaliseerd systeem dat door veel fabrikanten wordt gevolgd.</p>
+
+<h2 id="principe">Het principe van de bus</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Principe van een bedrade bus: een drukknop, een melder en een sensor zijn verbonden met eenzelfde buskabel op zeer lage spanning, die naar het verdeelbord gaat, naar de busvoeding en de actoren. De drukknop stuurt het bericht licht woonkamer aan; de actor schakelt de 230 V en elke lamp heeft een eigen kabel tot aan het verdeelbord.">
+    <rect class="box" x="40" y="30" width="110" height="40" rx="10"/>
+    <text x="95" y="55" text-anchor="middle">Drukknop</text>
+    <rect class="box" x="190" y="30" width="110" height="40" rx="10"/>
+    <text x="245" y="55" text-anchor="middle">Melder</text>
+    <rect class="box" x="340" y="30" width="110" height="40" rx="10"/>
+    <text x="395" y="55" text-anchor="middle">Sensor</text>
+    <path class="acc" d="M40 110 H600 M95 70 V110 M245 70 V110 M395 70 V110 M125 110 V172 M415 110 V172"/>
+    <text class="s t-acc" x="105" y="95">“licht woonkamer aan”</text>
+    <text class="m" x="620" y="100" text-anchor="end">buskabel (zeer lage spanning)</text>
+    <rect class="box" x="40" y="140" width="580" height="95" rx="10"/>
+    <text class="b" x="55" y="160">Verdeelbord</text>
+    <rect class="box" x="60" y="172" width="130" height="50" rx="10"/>
+    <text class="b" x="125" y="193" text-anchor="middle">Voeding</text>
+    <text class="m" x="125" y="210" text-anchor="middle">van de bus</text>
+    <rect class="box" x="230" y="172" width="370" height="50" rx="10"/>
+    <text class="b" x="415" y="193" text-anchor="middle">Actoren (relais)</text>
+    <text class="m" x="415" y="210" text-anchor="middle">schakelen de 230 V</text>
+    <path class="ph" d="M330 222 V256 M415 222 V256 M500 222 V256"/>
+    <circle class="f-lit" cx="330" cy="270" r="14"/>
+    <path d="M320 260 L340 280 M320 280 L340 260"/>
+    <circle cx="415" cy="270" r="14"/>
+    <path d="M405 260 L425 280 M405 280 L425 260"/>
+    <circle cx="500" cy="270" r="14"/>
+    <path d="M490 260 L510 280 M490 280 L510 260"/>
+    <text class="m" x="308" y="274" text-anchor="end">Woonkamer</text>
+    <text class="m" x="60" y="274">230 V-stroombanen in ster</text>
+  </svg>
+  <figcaption>De drukknoppen en de sensoren sturen alleen berichten over de buskabel. Alleen de actoren in het verdeelbord schakelen de 230 V, en elk lichtpunt heeft een eigen kabel tot aan het verdeelbord.</figcaption>
+</figure>
+<p>Stel u een gesprek voor op een gedeelde lijn. Wanneer u op een drukknop duwt, stuurt die een kort bericht over de bus: “groep woonkamer aan”. Alle toestellen horen het, maar alleen de betrokken actor, in het verdeelbord, sluit het relais van de stroombaan van de woonkamer. De drukknop voert nooit de stroom van de lamp.</p>
+<p>Er zijn twee families toestellen met de bus verbonden:</p>
+<ul>
+  <li>de <strong>sensoren</strong>: drukknoppen, aanwezigheidsmelders, temperatuursensoren, weerstations, raamcontacten;</li>
+  <li>de <strong>actoren</strong>: relaismodules, dimmers, sturingen voor <a href="volets-domotique.html">rolluiken</a>, verwarmingskranen. Ze zitten meestal op een DIN-rail in het verdeelbord.</li>
+</ul>
+<p>Bij KNX is de intelligentie verdeeld: elk toestel heeft zijn eigen elektronica en kent zijn rol. Er is geen onmisbare centrale sturing; een defect toestel belet de andere meestal niet te werken (een kortsluiting op de kabel legt daarentegen de hele lijn stil).</p>
+
+<h2 id="alimentation">De voeding van de bus</h2>
+<p>Volgens de documentatie van de fabrikanten wordt de KNX-bus gevoed op <a href="lexique.html#tbts">zeer lage veiligheidsspanning</a> (ZLVS), rond 30 V gelijkspanning, door een <strong>aparte voeding</strong> die in het <a href="lexique.html#tableau-electrique">verdeelbord</a> is geplaatst. Zoals elke ZLVS-stroombaan is de bus niet verbonden met de aarde, noch met de andere stroombanen (AREI, 4.2.5.5 c). Die spanning dient zowel om de berichten over te brengen als om de elektronica van de drukknoppen en de sensoren te voeden. De actoren schakelen de 230 V van de vermogensstroombanen.</p>
+<p>De voeding is zelf een 230 V-toestel: ze is aangesloten op een stroombaan die beveiligd is door een <a href="disjoncteur.html">vermogensschakelaar</a>, vaak samen met een eventuele server of gateway. Eén voeding bedient slechts een beperkt aantal toestellen; een grote installatie wordt opgedeeld in meerdere lijnen, elk met een eigen voeding, die met koppelaars met elkaar verbonden zijn.</p>
+
+<h2 id="cable">De buskabel</h2>
+<p>De bus gebruikt een specifieke kabel met getwiste paren, vaak herkenbaar aan zijn groene mantel. Hij bevat gewoonlijk twee paren: één paar (rood voor de plus, zwart voor de min) dient voor de bus, het andere blijft in reserve. Enkele gangbare plaatsingsregels:</p>
+<ul>
+  <li><strong>geen lus</strong>: volgens de fabrikanten wordt de bus bekabeld in lijn, in boomstructuur of in ster, maar de kabel wordt nooit op zichzelf gesloten;</li>
+  <li><strong>beperkte lengte</strong> per lijn en beperkte afstand tussen de voeding en de toestellen, volgens de waarden van de fabrikant;</li>
+  <li><strong>scheiding van de 230 V</strong>: het AREI legt een beschermende scheiding op tussen een ZLVS-stroombaan en de andere stroombanen (minstens 10 mm, bijkomende isolatie of isolatie voor de hoogste spanning: AREI, 4.2.5.3 c); in de praktijk aparte buizen en geen gemengde geleiders in de dozen;</li>
+  <li><strong>herkenning</strong>: de buskabel moet te onderscheiden zijn van telefoon- of netwerkkabels, zodat een latere installateur er niet iets anders op aansluit.</li>
+</ul>
+
+<h2 id="puissance">De vermogensstroombanen</h2>
+<p>Met een bus is elk bedieningspunt met de bus verbonden, en elk lichtpunt, elke groep geschakelde contactdozen of elk rolluik is <strong>stervormig</strong> met het verdeelbord verbonden, via een eigen 230 V-kabel tot aan de uitgang van de actor. Die stroombanen blijven gewone stroombanen: de vermogensschakelaar is aangepast aan de doorsnede (hoogstens 16 A bij 1,5 mm², hoogstens 20 A bij 2,5 mm²), de verlichtings- en contactdozenstroombanen zitten achter een <a href="differentiel.html">differentieel</a> van 30 mA in een nieuwe woning (AREI, 4.2.4.3 b), en de aarding loopt met elke kabel mee.</p>
+<p>Elke uitgang van een actor heeft een maximale stroom: een relaismodule van 10 A bedient geen oven van 3 500 W. Voor grote belastingen stuurt de actor een <a href="lexique.html#contacteur">contactor</a> aan. Het <a href="lire-unifilaire.html">eendraadsschema</a> toont de bediende stroombanen en hun beveiligingen; de actoren en contactoren erop weergeven (met een symbool dat in de legende is gedefinieerd) is onmisbaar om de installatie te begrijpen; zie ook <a href="organiser-tableau.html">Het verdeelbord indelen</a>, want een domoticaverdeelbord vraagt veel plaats.</p>
+
+<h2 id="programmation">De programmering</h2>
+<p>Een nieuwe KNX-installatie doet niets zolang ze niet geprogrammeerd is. Men gebruikt specifieke software (ETS, uitgegeven door de KNX-vereniging) om:</p>
+<ol>
+  <li>elk toestel een <strong>fysiek adres</strong> te geven, dat het op de bus identificeert;</li>
+  <li><strong>groepsadressen</strong> aan te maken, die een functie (“licht keuken”) verbinden met de drukknoppen die ze bedienen en met de uitgang die ze uitvoert;</li>
+  <li>de <strong>parameters</strong> in te stellen: duur van een minuterie, gedrag bij terugkeer van de stroom, looptijd van een rolluik.</li>
+</ol>
+<p>Het projectbestand is kostbaar: zonder dat bestand komt het wijzigen van de installatie bijna neer op alles opnieuw programmeren. Vraag het op het einde van de werf en bewaar het bij het <a href="dossier-installation.html">dossier van de installatie</a>, samen met de lijst van de adressen.</p>
+
+<h2 id="autres-systemes">De andere bedrade systemen</h2>
+<p>KNX is niet de enige bus. We noemen er enkele, zonder ze te vergelijken:</p>
+<ul>
+  <li><strong>DALI</strong>, een bus gespecialiseerd in het bedienen en dimmen van verlichting, vaak gebruikt in kantoren;</li>
+  <li><strong>Modbus</strong>, veel gebruikt om meters, omvormers of warmtepompen uit te lezen;</li>
+  <li><strong>systemen eigen aan een fabrikant</strong> (bijvoorbeeld Niko Home Control of Loxone), met hun eigen buskabel en hun eigen configuratietool.</li>
+</ul>
+<p>Het principe is hetzelfde: een communicatiekabel op zeer lage spanning, actoren in het verdeelbord en vermogensstroombanen in ster. Wat verschilt, is de openheid: met een open systeem werken toestellen van verschillende merken samen en kan elke opgeleide integrator de installatie overnemen.</p>
+
+<h2 id="securite">Veiligheid</h2>
+<p>De bus zelf werkt op zeer lage spanning, maar de actoren en de vermogensstroombanen staan op 230 V. Schakel de betrokken stroombanen uit in het verdeelbord, verhinder dat ze tijdens het werk opnieuw worden ingeschakeld en ga na dat er geen spanning meer is voordat u eraan werkt. Een nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een <a href="lexique.html#organisme-agree">erkend organisme</a>, op basis van schema’s waarmee elke stroombaan te volgen is.</p>
+  <section class="retenir"><h2 id="a-retenir">Om te onthouden</h2><ul><li>Een bus verbindt alle drukknoppen, sensoren en actoren via <strong>eenzelfde</strong> communicatiekabel, gescheiden van de 230 V-bekabeling.</li><li>Bij KNX wordt de bus gevoed op zeer lage spanning (ongeveer 30 V gelijkspanning) door een aparte voeding in het verdeelbord.</li><li>De actoren (relais, dimmers, rolluiksturingen) zitten in het verdeelbord; elke vermogensstroombaan vertrekt stervormig naar zijn punt.</li><li>Zonder <strong>programmering</strong> werkt er niets: bewaar het project en de adressen, want die horen bij het dossier van de installatie.</li><li>De vermogensstroombanen volgen alle regels van het AREI: vermogensschakelaar aangepast aan de doorsnede, differentieel, aarding.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Veelgestelde vragen</h2>
+    <details><summary>Mag de buskabel in dezelfde buis als de 230 V-kabels?</summary><div>De bus is een stroombaan op zeer lage veiligheidsspanning: het AREI eist dat hij gescheiden is van de andere stroombanen, ofwel door een afstand van minstens 10 mm, ofwel door een bijkomende isolatie van zijn geleiders (mantel, buis), ofwel door een isolatie die voorzien is voor de hoogste spanning (AREI, 4.2.5.3 c). De fabrikanten vermelden wat hun kabel toelaat. In de praktijk houdt men de buizen gescheiden en mengt men de geleiders niet in de dozen: dat is veiliger, en eenvoudiger te controleren en te herstellen.</div></details>
+    <details><summary>Wat gebeurt er als de voeding van de bus uitvalt?</summary><div>De drukknoppen en de sensoren communiceren niet meer, en de actoren behouden meestal hun laatste toestand of nemen de toestand aan die in hun parameters is voorzien. Daarom is de busvoeding een kwaliteitstoestel, geplaatst in het verdeelbord en beveiligd door een eigen vermogensschakelaar.</div></details>
+    <details><summary>Is een vakman nodig om een KNX-installatie te programmeren?</summary><div>Het programmeren gebeurt met speciale software en vraagt een opleiding. Veel particulieren laten die stap over aan een integrator. Het belangrijkste is dat u op het einde van de werf het projectbestand krijgt.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Bronnen</h2><ul><li>AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie.</li><li>Installatiedocumentatie van fabrikanten van KNX-toestellen (bijvoorbeeld ABB en Siemens: buskabel, voeding op ZLVS, topologie zonder lus); ETS-software van de KNX-vereniging.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In de rubriek"><a class="prev" href="relais-connectes.html">← Slimme relais en modules</a><a class="next" href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, wifi: draadloos →</a></nav>
+  <section class="learn-more"><h2 id="complements">Aanvullende artikels</h2><ul class="learn-list"><li><a href="domotique-introduction.html">Domotica: de principes</a><span>Domotica begrijpen: van teleruptor tot slimme relais, bedrade en draadloze bussen, wat er verandert aan de bekabeling en wat het AREI altijd oplegt.</span></li><li><a href="preparer-cablage-domotique.html">De bekabeling voorbereiden op domotica</a><span>Bouwen of renoveren met domotica in gedachten: nulgeleider in elke doos, stervormige bekabeling, diepe dozen, reservebuizen, netwerk, groot verdeelbord.</span></li><li><a href="organiser-tableau.html">Het verdeelbord indelen</a><span>Hoofddifferentieel, differentiëlen van 30 mA, vermogensschakelaars, reserve, etiketten: een Belgisch verdeelbord duidelijk, veilig en handig indelen.</span></li><li><a href="volets-domotique.html">Rolluiken en domotica</a><span>Uw rolluiken slim maken: modules achter de bediening, scenario’s, wind- en zonnesensoren, en de bekabeling die u voorziet (nulgeleider en aarde in de doos).</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In dezelfde rubriek: Domotica</h2><ul class="learn-list"><li><a href="domotique-introduction.html">Domotica: de principes</a><span>Domotica begrijpen: van teleruptor tot slimme relais, bedrade en draadloze bussen, wat er verandert aan de bekabeling en wat het AREI altijd oplegt.</span></li><li><a href="relais-connectes.html">Slimme relais en modules</a><span>Een slim relais achter een schakelaar of een module op DIN-rail installeren: waarom de nulgeleider nodig is, bedrading, stroomgrenzen en fouten.</span></li><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, wifi: draadloos</a><span>Zigbee, Z-Wave, wifi, Thread en Matter uitgelegd: mesh, batterijen, bereik, sterke punten en grenzen van elk draadloos protocol voor domotica.</span></li><li><a href="preparer-cablage-domotique.html">De bekabeling voorbereiden op domotica</a><span>Bouwen of renoveren met domotica in gedachten: nulgeleider in elke doos, stervormige bekabeling, diepe dozen, reservebuizen, netwerk, groot verdeelbord.</span></li><li><a href="scenarios-home-assistant.html">Scenario’s, sensoren en Home Assistant</a><span>Domoticascenario’s maken met sensoren, kiezen tussen lokale sturing en cloud, uw privacy beschermen en de energie sturen met Home Assistant.</span></li></ul></section>
+  <p class="note learn-note">Deze pagina’s leggen de principes uit. Ze vervangen noch de officiële tekst van het AREI noch een bekwame elektricien. Vóór elke ingreep: schakel de stroombaan uit aan het bord, verhinder dat iemand ze tijdens het werk weer inschakelt, en controleer de afwezigheid van spanning met een geschikt toestel. Een nieuwe installatie, en elke belangrijke wijziging of uitbreiding (bijvoorbeeld een toegevoegde stroombaan), wordt vóór de ingebruikname gecontroleerd door een erkend organisme.</p>
+</main>
+<footer>Ampliplan — gratis en open source — <a href="./">Leren</a> — <a href="lexique.html">Woordenlijst</a> — <a href="alertes.html">Meldingen van de controle</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Wat Ampliplan van het AREI controleert (Frans)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Gebruiksvoorwaarden</a> — licentie <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">broncode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

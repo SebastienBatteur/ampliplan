@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "Home automation: the principles",
+  "pageTitle": "Home automation explained simply (principles, choices) — Ampliplan",
+  "description": "Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.",
+  "rubrique": "domotique",
+  "order": 1,
+  "related": ["telerupteur", "relais-connectes", "bus-knx", "preparer-cablage-domotique"],
+  "retenir": [
+    "Home automation separates the <strong>control</strong> (button, sensor, app) from the <strong>power device</strong> (relay) that supplies the lamp or motor.",
+    "There are three main families: smart relays near the appliance, DIN rail modules in the board, and a wired bus such as KNX.",
+    "The RGIE rules apply to home-automation circuits as to any others: circuit breaker suited to the cross-section, RCD, earth, up-to-date diagrams.",
+    "Good home automation keeps working with a simple button when the network, the app or the Internet is down."
+  ],
+  "faq": [
+    { "q": "Does home automation cost much more than a conventional installation?", "a": "It depends on the solution. A few smart relays behind existing switches cost little. A complete wired system in a new house means a much higher budget, in equipment and programming. Preparing the wiring during the works costs little and keeps all choices open." },
+    { "q": "Can home automation be installed in an existing house?", "a": "Yes. Wireless modules and relays that slip into a switch box are made for this. The main limit is often the lack of a neutral in the switch boxes of older installations." },
+    { "q": "Does a home-automation installation have to be inspected?", "a": "Yes, like any electrical installation: a new installation, like any significant modification or extension (an added circuit, for example), is inspected by an approved body. The controlled circuits, the boxes that contain modules and the home-automation control units (table 2.23 of the RGIE provides a symbol for them) must appear on the diagrams and plans presented at the inspection." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Documentation from home-automation equipment manufacturers (relays, DIN rail modules, KNX systems)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead"><a href="lexique.html#domotique">Home automation</a> means automating the home: switching on the lights from several places without extra wires, closing all the shutters in one go, switching off the heating when a window opens. Behind these functions there is always the same idea: separating <strong>what controls</strong> from <strong>what supplies</strong>.</p>
+
+<h2 id="du-simple-au-connecte">From the simplest to the most connected</h2>
+<p>You may already be using home automation without knowing it. An <a href="telerupteur.html">impulse relay</a> controls a lamp from several push buttons: the buttons send a simple pulse, and it is the impulse relay, in the board or in a box, that closes or opens the power contact. A <a href="lexique.html#minuterie">staircase timer</a> adds the notion of time: the light switches off by itself after two or three minutes. A <a href="detecteur-de-mouvement.html">motion detector</a> replaces the button with a sensor.</p>
+<p>Modern home automation takes this logic further. The power contact is driven by a small electronic module, which obeys buttons, sensors (temperature, light level, window opening), a schedule or an app. Information can then be combined: “if nobody is at home and it is dark, close the shutters”.</p>
+
+<h2 id="commande-et-puissance">Control and power</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Principle of home automation: a button, a sensor or a phone send a simple piece of information to a module or a controller, which controls a relay; only the relay, supplied at 230 V, lets the current through to the lamp or motor.">
+    <text class="b" x="90" y="24" text-anchor="middle">Control</text>
+    <text class="b" x="280" y="24" text-anchor="middle">Logic</text>
+    <text class="b" x="455" y="24" text-anchor="middle">Power</text>
+    <text class="b" x="585" y="24" text-anchor="middle">Appliance</text>
+    <rect class="box" x="20" y="50" width="140" height="40" rx="10"/>
+    <text x="90" y="75" text-anchor="middle">Button</text>
+    <rect class="box" x="20" y="110" width="140" height="40" rx="10"/>
+    <text x="90" y="135" text-anchor="middle">Sensor</text>
+    <rect class="box" x="20" y="170" width="140" height="40" rx="10"/>
+    <text x="90" y="195" text-anchor="middle">Phone</text>
+    <path class="dash acc" d="M160 70 H185 V190 H160 M160 130 H213"/>
+    <path class="acc" d="M213 130 l-8 -5 M213 130 l-8 5"/>
+    <rect class="box" x="215" y="90" width="130" height="80" rx="10"/>
+    <text class="b" x="280" y="125" text-anchor="middle">Module</text>
+    <text class="m" x="280" y="145" text-anchor="middle">or controller</text>
+    <path class="dash acc" d="M345 130 H398"/>
+    <path class="acc" d="M398 130 l-8 -5 M398 130 l-8 5"/>
+    <path class="ph" d="M455 38 V90"/>
+    <text class="m" x="463" y="62">230 V</text>
+    <rect class="box" x="400" y="90" width="110" height="80" rx="10"/>
+    <text class="b" x="455" y="125" text-anchor="middle">Relay</text>
+    <text class="m" x="455" y="145" text-anchor="middle">contact</text>
+    <path class="rt" d="M510 130 H563"/>
+    <circle class="f-lit" cx="585" cy="130" r="22"/>
+    <path d="M569 114 L601 146 M569 146 L601 114"/>
+    <text class="b" x="585" y="172" text-anchor="middle">Lamp</text>
+    <text class="m" x="585" y="188" text-anchor="middle">or motor</text>
+    <path class="dash acc" d="M20 228 H60"/>
+    <text class="m" x="70" y="232">information (wire, bus or radio)</text>
+    <path class="ph" d="M330 228 H370"/>
+    <text class="m" x="380" y="232">lamp current</text>
+  </svg>
+  <figcaption>The button, the sensor or the phone only send information. It is the relay, permanently supplied, that lets the lamp current through.</figcaption>
+</figure>
+<p>In <a href="simple-allumage.html">one-way switching</a>, the switch does everything: it is both the control device and the switching device, and the lamp current flows through it. In home automation, these two roles are separate:</p>
+<ul>
+  <li>the <strong>control device</strong>: push button, switch, sensor, time switch, phone. It only carries information;</li>
+  <li>the <strong>power device</strong>: a <a href="lexique.html#relais">relay</a>, an impulse relay, a dimmer or a <a href="lexique.html#contacteur">contactor</a>. It is the one that closes the circuit of the lamp, socket or motor;</li>
+  <li>between the two, some <strong>logic</strong>: a module, a server or a controller that decides when to act.</li>
+</ul>
+<p>This separation explains why the wiring changes: the wire leaving the button no longer necessarily carries the lamp current, and the relay needs a permanent supply, and therefore has to have the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a> available.</p>
+
+<h2 id="trois-familles">The three main families</h2>
+<table>
+  <thead><tr><th>Family</th><th>Where is the relay?</th><th>Typical use</th></tr></thead>
+  <tbody>
+    <tr><td>Smart relays</td><td>In the switch box or at the light point</td><td>Renovation, one-off addition</td></tr>
+    <tr><td>DIN rail modules</td><td>In the electrical board</td><td>New build or major renovation, star wiring</td></tr>
+    <tr><td>Wired bus (KNX and others)</td><td>In the board, driven by a bus cable</td><td>New build, large and long-lasting installations</td></tr>
+  </tbody>
+</table>
+<p><a href="relais-connectes.html">Smart relays</a> most often communicate wirelessly: see <a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, Wi-Fi: wireless</a>. <a href="bus-knx.html">Wired buses</a> use a dedicated extra-low voltage cable that links all the buttons and all the modules. Both approaches can coexist in the same house.</p>
+
+<h2 id="ce-qui-ne-change-pas">What does not change: the rules of electricity</h2>
+<p>A smart relay is still an appliance connected to 230 V. The circuit that supplies it obeys the same rules as any other circuit:</p>
+<ul>
+  <li>each circuit is protected by a <a href="disjoncteur.html">circuit breaker</a> suited to the <a href="section-des-cables.html">cable cross-section</a>: 16 A at most for 1.5 mm², 20 A at most for 2.5 mm²;</li>
+  <li>lighting and socket circuits are placed behind a 30 mA <a href="differentiel.html">RCD</a> in a new installation (RGIE, 4.2.4.3 b);</li>
+  <li>the switched current never exceeds the current the relay is rated for: a module rated 10 A must not supply a 3,000 W heater (about 13 A);</li>
+  <li>the earth, the conductor colours and the connection boxes follow the usual rules.</li>
+</ul>
+<p>The diagrams must keep up too: the <a href="lire-unifilaire.html">single-line diagram</a> shows the controlled circuits and their control units (table 2.23 of the RGIE has a “home automation” symbol for a wireless, programmed or detection-based control), and the <a href="plan-de-position.html">position plan</a> shows where the buttons, the sensors and the boxes that contain a module are. Also showing the relays and impulse relays, even hidden ones, is good practice: the next person to work on the installation will then understand why a lamp remains supplied. A new installation, like any significant modification or extension, is inspected by an <a href="lexique.html#organisme-agree">approved body</a>, which must be able to find its way around it.</p>
+
+<h2 id="bonnes-questions">The right questions before you start</h2>
+<ul>
+  <li><strong>What happens in the event of a failure?</strong> If the Wi-Fi, the server or the Internet goes down, you must be able to switch on the light with a button. Prefer solutions where the button acts directly on the relay, without going through an online service.</li>
+  <li><strong>New or existing?</strong> In a new build, the wiring is prepared so that everything is possible later (see <a href="preparer-cablage-domotique.html">Preparing the wiring for home automation</a>). In a light renovation, wireless avoids opening up the walls.</li>
+  <li><strong>Who will be able to maintain the installation?</strong> An installation based on an open, documented standard will be easier for another electrician to take over in fifteen years.</li>
+  <li><strong>Local or in the cloud?</strong> Some solutions only work through the manufacturer’s servers. Others, such as Home Assistant, run at your home. See <a href="scenarios-home-assistant.html">Scenes, sensors and Home Assistant</a>.</li>
+</ul>
+
+<h2 id="securite">Safety first</h2>
+<p>Installing a relay behind a switch means working on 230 V. Switch off the circuit at the board, prevent it from being switched back on during the work (label, padlock if the circuit breaker allows it) and check that there is no voltage with a suitable detector before opening a box. A switch box sometimes contains conductors from another circuit: check every wire, not just the one you think you have switched off.</p>

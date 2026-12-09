@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Zigbee, Z-Wave, Wi-Fi, Thread, Matter: wireless — Ampliplan</title>
+<meta name="description" content="Zigbee, Z-Wave, Wi-Fi, Thread and Matter explained: mesh, batteries, range, strengths and limits of each wireless protocol for home automation.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/sans-fil-zigbee-wifi.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Zigbee, Z-Wave, Wi-Fi: wireless","description":"Zigbee, Z-Wave, Wi-Fi, Thread and Matter explained: mesh, batteries, range, strengths and limits of each wireless protocol for home automation.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/sans-fil-zigbee-wifi.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Zigbee, Z-Wave, Wi-Fi: wireless","item":"https://ampliplan.org/en/apprendre/sans-fil-zigbee-wifi.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Zigbee, Z-Wave, Wi-Fi, Thread, Matter: wireless — Ampliplan">
+<meta property="og:description" content="Zigbee, Z-Wave, Wi-Fi, Thread and Matter explained: mesh, batteries, range, strengths and limits of each wireless protocol for home automation.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/sans-fil-zigbee-wifi.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/sans-fil-zigbee-wifi.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/sans-fil-zigbee-wifi.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/sans-fil-zigbee-wifi.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#domotique">Home automation</a></nav>
+  <article>
+  <h1>Zigbee, Z-Wave, Wi-Fi: wireless</h1>
+  <p class="lead">Wireless has made <a href="lexique.html#domotique">home automation</a> accessible to existing houses: no chasing, no bus cable, a module behind the switch and a sensor stuck to the wall. But “wireless” does not mean “without rules”: each protocol has its strengths and limits, and 230 V is still 230 V.</p>
+
+<h2 id="ce-qui-est-sans-fil">What is really wireless</h2>
+<p>Only the <strong>control</strong> goes by radio. A <a href="relais-connectes.html">smart relay</a> is still connected to the phase and the neutral, and it supplies the lamp through a wire. The circuit keeps its <a href="disjoncteur.html">circuit breaker</a> suited to the <a href="lexique.html#section">cross-section</a> and its <a href="differentiel.html">RCD</a>. The only completely wireless devices are those that run on batteries: buttons, detectors, temperature probes, window contacts.</p>
+
+<h2 id="maillage">The mesh network</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 315" role="img" aria-label="Comparison of two networks. On the left, Zigbee as a mesh network: the gateway, a relay, a plug and a mains bulb relay messages to one another; a battery sensor goes through the relay or the bulb, without relaying anything itself. On the right, Wi-Fi as a star: each device talks directly to the router.">
+    <text class="b" x="160" y="22" text-anchor="middle">Zigbee: mesh network</text>
+    <text class="b" x="480" y="22" text-anchor="middle">Wi-Fi: star network</text>
+    <path class="thin dash" d="M320 15 V280"/>
+    <path class="thin dash acc" d="M80 53 L90 150 M80 53 L230 100 M90 150 L230 100 M90 150 L220 195 M230 100 L220 195 M90 150 L150 245 M220 195 L150 245"/>
+    <path class="thin dash acc" d="M480 140 L380 65 M480 140 L580 65 M480 140 L380 215 M480 140 L580 215"/>
+    <rect class="box" x="25" y="35" width="110" height="36" rx="10"/>
+    <text x="80" y="58" text-anchor="middle">Gateway</text>
+    <circle class="box" cx="90" cy="150" r="16"/>
+    <circle class="f-acc acc" cx="90" cy="150" r="16"/>
+    <circle class="box" cx="230" cy="100" r="16"/>
+    <circle class="f-acc acc" cx="230" cy="100" r="16"/>
+    <circle class="box" cx="220" cy="195" r="16"/>
+    <circle class="f-acc acc" cx="220" cy="195" r="16"/>
+    <circle class="box" cx="150" cy="245" r="12"/>
+    <circle class="dash" cx="150" cy="245" r="12"/>
+    <text class="m" x="68" y="154" text-anchor="end">relay</text>
+    <text class="m" x="252" y="104">plug</text>
+    <text class="m" x="242" y="199">bulb</text>
+    <text class="m" x="150" y="276" text-anchor="middle">battery sensor</text>
+    <rect class="box" x="430" y="122" width="100" height="36" rx="10"/>
+    <text class="b" x="480" y="145" text-anchor="middle">Router</text>
+    <circle class="box" cx="380" cy="65" r="16"/>
+    <circle class="f-acc acc" cx="380" cy="65" r="16"/>
+    <circle class="box" cx="580" cy="65" r="16"/>
+    <circle class="f-acc acc" cx="580" cy="65" r="16"/>
+    <circle class="box" cx="380" cy="215" r="16"/>
+    <circle class="f-acc acc" cx="380" cy="215" r="16"/>
+    <circle class="box" cx="580" cy="215" r="16"/>
+    <circle class="f-acc acc" cx="580" cy="215" r="16"/>
+    <text class="m" x="380" y="97" text-anchor="middle">plug</text>
+    <text class="m" x="580" y="97" text-anchor="middle">relay</text>
+    <text class="m" x="380" y="247" text-anchor="middle">bulb</text>
+    <text class="m" x="580" y="247" text-anchor="middle">relay</text>
+    <text class="m" x="480" y="276" text-anchor="middle">everything goes through the router</text>
+    <circle class="box" cx="30" cy="298" r="7"/>
+    <circle class="f-acc acc" cx="30" cy="298" r="7"/>
+    <text class="m" x="44" y="302">mains device: relays</text>
+    <circle class="dash" cx="230" cy="298" r="7"/>
+    <text class="m" x="244" y="302">battery device: does not relay</text>
+  </svg>
+  <figcaption>In Zigbee, mains devices relay messages: the battery sensor has several paths to the gateway, but relays nothing itself. In Wi-Fi, each device must be within range of the router.</figcaption>
+</figure>
+<p>In a star network, each device talks directly to the gateway: if it is too far away, it is not heard. In a <strong>mesh network</strong>, mains-powered devices act as radio relays: the message from a sensor at the bottom of the garden goes through a module in the kitchen, then through a smart plug in the living room, before reaching the gateway. If one path disappears, the network finds another.</p>
+<p>In practice: <strong>battery-powered devices do not relay</strong>, to save their energy. A network made up only of battery sensors, far from the gateway, will be fragile. So mains devices (relays, plugs, smart bulbs) are spread around the house, especially between the gateway and the distant areas.</p>
+
+<h2 id="protocoles">The main protocols</h2>
+<table>
+  <thead><tr><th>Protocol</th><th>Frequency</th><th>Network</th><th>Strengths</th><th>Limits</th></tr></thead>
+  <tbody>
+    <tr><td>Zigbee</td><td>2.4 GHz</td><td>Mesh, with a coordinator</td><td>Very widespread, low power consumption, many battery sensors</td><td>Same band as Wi-Fi; compatibility between brands sometimes partial</td></tr>
+    <tr><td>Z-Wave</td><td>868 MHz band in Europe</td><td>Mesh, with a controller</td><td>Little radio competition, good range through walls, interoperability certification</td><td>Smaller choice of devices, prices often higher</td></tr>
+    <tr><td>Wi-Fi</td><td>2.4 GHz (sometimes 5 GHz)</td><td>Star around the router</td><td>No gateway to buy, immediate setup</td><td>High power consumption (few battery devices), loads the router, frequent dependence on an online service</td></tr>
+    <tr><td>Thread</td><td>2.4 GHz</td><td>Mesh, with a border router</td><td>Low power consumption, IP-based network, designed for Matter</td><td>More recent; needs a border router (often built into a smart speaker or an internet box)</td></tr>
+  </tbody>
+</table>
+<p><a href="lexique.html#zigbee">Zigbee</a> and Z-Wave each need a <strong>gateway</strong> (or a radio dongle plugged into a small computer) that translates their messages for your software or app. There are also Bluetooth devices, mainly for close-range uses.</p>
+
+<h2 id="matter">Matter: a common language</h2>
+<p>Matter is not a new radio: it is a <strong>common layer</strong> that runs on top of Wi-Fi, Thread or a network cable. A Matter device can be controlled by several ecosystems at once (for example a manufacturer’s app, a voice assistant and Home Assistant), and control is local, without necessarily going through the internet. The functions available depend on the device types provided for by the standard and on the version supported: check that the function you are interested in is actually covered.</p>
+
+<h2 id="piles">Batteries</h2>
+<p>Wireless sensors use button cells or standard batteries. How long they last depends on the device and how it is used: a door contact that sends one message a day lasts much longer than a detector that reports every movement. A few good practices:</p>
+<ul>
+  <li>monitor the battery level in the home-automation software and set up an alert;</li>
+  <li>keep a stock of the models used;</li>
+  <li>prefer a mains device for an important function (alarm, water leak detection) when possible;</li>
+  <li>take used batteries to a collection point.</li>
+</ul>
+
+<h2 id="fiabilite">Reliability and good practices</h2>
+<ul>
+  <li><strong>Keep local control</strong>: the switch connected to the relay must switch on the lamp even if the gateway or the network is down.</li>
+  <li><strong>Place the gateway in the centre</strong> of the house, away from the metal board and at a distance from the Wi-Fi router to limit interference on the 2.4 GHz band.</li>
+  <li><strong>Limit the number of ecosystems</strong>: three apps and three gateways make troubleshooting harder.</li>
+  <li><strong>Prefer local</strong>: a device that only works through a remote server may stop working if the service closes. See <a href="scenarios-home-assistant.html">Scenes, sensors and Home Assistant</a>.</li>
+  <li><strong>Secure the network</strong>: a strong Wi-Fi password, regular updates, and a separate network for connected devices if your router allows it.</li>
+</ul>
+
+<h2 id="installation">Installation and inspection</h2>
+<p>Fitting a wireless module behind a switch is still work on the 230 V: switch off the circuit at the board, prevent it from being switched back on during the work and check that no voltage is present. The controlled points appear on the <a href="lire-unifilaire.html">single-line diagram</a> with the wireless control unit symbol from table 2.23, the box that holds the module appears on the position plan, and a new installation, like any significant modification or extension, is inspected by an <a href="lexique.html#organisme-agree">approved body</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>Wireless devices communicate by radio, but the relays are still connected to the 230 V and follow the same rules as any circuit.</li><li>Zigbee, Z-Wave and Thread form a <strong>mesh network</strong>: mains-powered devices relay the messages of the others.</li><li>Wi-Fi is simple to set up, but uses more power and loads the router; many devices depend on an online service.</li><li>Matter is a common layer that runs on top of Wi-Fi and Thread, so that devices from different brands work together.</li><li>Battery-powered sensors do not relay: well-distributed mains devices are needed for a reliable network.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Which protocol should I choose for an existing house?</summary><div>There is no single answer. A mesh network (Zigbee, Z-Wave or Thread) suits many battery-powered sensors and relays spread around the house well. Wi-Fi suits a few isolated devices. The important thing is to choose a gateway or software that works locally and to stay consistent.</div></details>
+    <details><summary>How long do sensor batteries last?</summary><div>It varies a lot depending on the device, the protocol and how often messages are sent: from a few months to several years. Home-automation software can show the battery level and warn you before a sensor stops.</div></details>
+    <details><summary>Are the radio waves from home-automation devices dangerous?</summary><div>These devices transmit at low power and mostly briefly. They are subject to the same European rules as other radio equipment. If you prefer to limit radio waves, a wired solution remains possible for the main functions.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>Documentation from manufacturers and from the organisations that publish these protocols (Connectivity Standards Alliance for Zigbee and Matter, Z-Wave Alliance, Thread Group).</li><li>RGIE, Book 1 (low-voltage and extra-low-voltage installations), 2026 version: official text published by the FPS Economy.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="bus-knx.html">← Wired buses (KNX and others)</a><a class="next" href="preparer-cablage-domotique.html">Preparing the wiring for home automation →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="relais-connectes.html">Smart relays and modules</a><span>Fitting a smart relay behind a switch or a DIN rail module: why the neutral is needed, wiring, current limits and mistakes.</span></li><li><a href="scenarios-home-assistant.html">Scenes, sensors and Home Assistant</a><span>Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.</span></li><li><a href="domotique-introduction.html">Home automation: the principles</a><span>Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.</span></li><li><a href="volets-domotique.html">Shutters and home automation</a><span>Making your roller shutters smart: modules behind the switch, scenes, wind and sun sensors, and wiring to plan (neutral and earth in the box).</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Home automation</h2><ul class="learn-list"><li><a href="domotique-introduction.html">Home automation: the principles</a><span>Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.</span></li><li><a href="relais-connectes.html">Smart relays and modules</a><span>Fitting a smart relay behind a switch or a DIN rail module: why the neutral is needed, wiring, current limits and mistakes.</span></li><li><a href="bus-knx.html">Wired buses (KNX and others)</a><span>How a wired home-automation bus such as KNX works: dedicated bus cable, extra-low-voltage supply, addresses, programming and installation rules.</span></li><li><a href="preparer-cablage-domotique.html">Preparing the wiring for home automation</a><span>Building or renovating with home automation in mind: neutral in every box, star wiring, deep boxes, spare conduits, network, large board.</span></li><li><a href="scenarios-home-assistant.html">Scenes, sensors and Home Assistant</a><span>Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

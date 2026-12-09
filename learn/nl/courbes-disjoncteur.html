@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "De curves B, C en D van vermogensschakelaars",
+  "pageTitle": "Curves B, C en D van vermogensschakelaars: welke kiezen? — Ampliplan",
+  "description": "Wat de letter B, C of D op een vermogensschakelaar betekent, de magnetische drempels als veelvoud van het kaliber, en welke curve u kiest.",
+  "rubrique": "protections",
+  "order": 2,
+  "related": ["disjoncteur", "surcharge-court-circuit", "disjoncteur-qui-saute", "moteur-de-volet"],
+  "retenir": [
+    "De letter (B, C of D) geeft aan vanaf welke stroom de <strong>magnetische ontkoppelaar</strong> onmiddellijk uitschakelt.",
+    "Grootteordes: B tussen 3 en 5 keer het kaliber, C tussen 5 en 10 keer, D tussen 10 en 20 keer.",
+    "De curve verandert niets aan de beveiliging tegen overbelasting: een C16 en een B16 laten permanent dezelfde stroom door.",
+    "In woningen is curve <strong>C</strong> de meest gebruikelijke; D wordt vooral gebruikt voor toestellen met een hoge aanloopstroom. Het AREI legt geen curve op: het legt op dat de kortsluiting snel genoeg onderbroken wordt om de kabel te beschermen."
+  ],
+  "faq": [
+    { "q": "Is een C-vermogensschakelaar minder veilig dan een B?", "a": "Nee. Beide beschermen de kabel op dezelfde manier tegen overbelasting. De B reageert vroeger op kortsluitingen, wat nuttig kan zijn op een zeer lange leiding, maar hij schakelt ook gemakkelijker uit bij het aanzetten van sommige toestellen. De installateur kiest volgens de stroombaan." },
+    { "q": "Mijn vermogensschakelaar springt bij het aanzetten van een toestel en daarna is alles in orde: ligt het aan de curve?", "a": "Dat is mogelijk als het toestel bij het opstarten een hoge inschakelstroom trekt (motor, grote transformator, veel ledvoedingen). Maar eerst moet een defect van het toestel uitgesloten worden. Van curve veranderen is een beslissing van de installateur, die ook de bescherming van de kabel controleert." },
+    { "q": "Waar lees ik de curve van een vermogensschakelaar af?", "a": "Op de voorkant: de letter staat vóór het kaliber, bijvoorbeeld “C16” of “B20”. Op het eendraadsschema staat de curve bij de kenmerken van de beveiliging." }
+  ],
+  "sources": [
+    { "label": "Documentatie van fabrikanten van modulaire vermogensschakelaars voor huishoudelijk gebruik (uitschakelkarakteristieken, opgesteld volgens de productnorm van de vermogensschakelaars)." },
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie (met name 4.4.2.1, uitschakeltijd van een kortsluiting)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Op de voorkant van een vermogensschakelaar staat vóór het kaliber bijna altijd een letter: “C16”, “B20”, “D32”. Die letter duidt de <strong>uitschakelkarakteristiek</strong> of curve aan. Ze geeft aan wanneer de vermogensschakelaar reageert op een zeer hoge stroom, en ze maakt het mogelijk de beveiliging aan de stroombaan aan te passen.</p>
+
+<h2 id="rappel">Herhaling: twee manieren om uit te schakelen</h2>
+<p>Een <a href="disjoncteur.html">vermogensschakelaar</a> bevat een <strong>thermische</strong> ontkoppelaar, die traag is en op <a href="lexique.html#surcharge">overbelastingen</a> reageert, en een <strong>magnetische</strong> ontkoppelaar, die onmiddellijk reageert op zeer hoge stromen zoals een <a href="lexique.html#court-circuit">kortsluiting</a>. De <a href="lexique.html#courbe-de-declenchement">uitschakelkarakteristiek</a> beschrijft voor elk stroomniveau hoelang de vermogensschakelaar erover doet om uit te schakelen. Wat de letter vooral doet variëren, is de <strong>drempel van de magnetische ontkoppelaar</strong>.</p>
+
+<h2 id="seuils">De drempels, als veelvoud van het kaliber</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 305" role="img" aria-label="Vereenvoudigde grafiek van de uitschakeltijd in functie van de stroom, als veelvoud van het kaliber In. Eén enkele thermische curve, gemeenschappelijk voor alle curves, daalt langzaam van In tot 3 In. Daarna volgen de zones van onmiddellijke magnetische uitschakeling: B tussen 3 en 5 In, C tussen 5 en 10 In, D tussen 10 en 20 In.">
+    <path d="M80 250 H610 M610 250 l-8 -4 M610 250 l-8 4"/>
+    <path d="M80 250 V30 M80 30 l-4 8 M80 30 l4 8"/>
+    <text x="45" y="145" text-anchor="middle" transform="rotate(-90 45 145)">uitschakeltijd</text>
+    <rect class="f-good" x="286" y="150" width="82" height="96"/>
+    <rect class="f-acc" x="368" y="150" width="111" height="96"/>
+    <rect class="f-warn" x="479" y="150" width="111" height="96"/>
+    <path class="acc" d="M118 38 C150 110 210 140 286 150"/>
+    <text class="m" x="170" y="78">thermisch (overbelasting)</text>
+    <text class="m" x="438" y="138" text-anchor="middle">magnetisch: onmiddellijke uitschakeling</text>
+    <text class="b" x="327" y="204" text-anchor="middle">B</text>
+    <text class="b" x="423" y="204" text-anchor="middle">C</text>
+    <text class="b" x="534" y="204" text-anchor="middle">D</text>
+    <path class="thin" d="M110 250 v6 M286 250 v6 M368 250 v6 M479 250 v6 M590 250 v6"/>
+    <text class="m" x="110" y="270" text-anchor="middle">In</text>
+    <text class="m" x="286" y="270" text-anchor="middle">3 In</text>
+    <text class="m" x="368" y="270" text-anchor="middle">5 In</text>
+    <text class="m" x="479" y="270" text-anchor="middle">10 In</text>
+    <text class="m" x="590" y="270" text-anchor="middle">20 In</text>
+    <text x="610" y="290" text-anchor="end">stroom (veelvoud van het kaliber In)</text>
+  </svg>
+  <figcaption>Het thermische deel is hetzelfde voor B, C en D; alleen de zone waarin de magnetische ontkoppelaar onmiddellijk uitschakelt, verschuift. In elke gekleurde zone kan de uitschakeling al dan niet plaatsvinden; voorbij de rechterrand is ze zeker.</figcaption>
+</figure>
+<p>De drempels worden uitgedrukt als veelvoud van het <a href="lexique.html#calibre">kaliber</a> In. Onder de lage drempel kan alleen de thermische ontkoppelaar werken; boven de hoge drempel schakelt de magnetische ontkoppelaar zeker en vrijwel onmiddellijk uit. Daartussen kan de magnetische uitschakeling al dan niet plaatsvinden, afhankelijk van het toestel. Die bereiken zijn vastgelegd door de fabricagenorm van de vermogensschakelaars, niet door het AREI. De gebruikelijke grootteordes voor huishoudelijke vermogensschakelaars zijn de volgende:</p>
+<table>
+  <thead><tr><th>Curve</th><th>Magnetische drempel (grootteorde)</th><th>Voor een kaliber van 16 A</th></tr></thead>
+  <tbody>
+    <tr><td>B</td><td>3 tot 5 × In</td><td>ongeveer 48 tot 80 A</td></tr>
+    <tr><td>C</td><td>5 tot 10 × In</td><td>ongeveer 80 tot 160 A</td></tr>
+    <tr><td>D</td><td>10 tot 20 × In</td><td>ongeveer 160 tot 320 A</td></tr>
+  </tbody>
+</table>
+<p>Deze cijfers geven het algemene idee. De precieze curve van een model staat in de documentatie van de fabrikant.</p>
+
+<h2 id="meme-thermique">Het thermische deel verandert niet</h2>
+<p>Een B16, een C16 en een D16 laten allemaal permanent 16 A door en beschermen de kabel op dezelfde manier tegen een langdurige overbelasting. Met de curve kunt u dus niet “meer trekken” op een stroombaan. Als een stroombaan met contactdozen uitschakelt omdat er te veel toestellen op aangesloten zijn, verandert een andere curve daar niets aan: de toestellen moeten verdeeld worden, of er moet een extra stroombaan komen.</p>
+
+<h2 id="pourquoi">Waarom verschillende curves?</h2>
+<p>Sommige toestellen nemen bij het inschakelen gedurende een fractie van een seconde een veel hogere stroom op dan hun normale stroom: dat is de <strong>inschakelstroom</strong>. Een motor die aanloopt, een grote transformator of een rij ledarmaturen met hun voedingen kunnen kortstondig meerdere keren hun nominale stroom overschrijden. Die piek is geen fout, en de vermogensschakelaar mag hem niet verwarren met een kortsluiting.</p>
+<ul>
+  <li><strong>Curve B</strong>: lage drempel. Ze reageert vroeg, wat interessant is wanneer de kortsluitstroom klein is, bijvoorbeeld aan het einde van een zeer lange leiding. Daartegenover verdraagt ze inschakelstromen slecht.</li>
+  <li><strong>Curve C</strong>: middelste drempel. Dat is de meest verspreide keuze in woningen: ze verdraagt de inschakelstromen van gewone huishoudtoestellen en schakelt toch een kortsluiting duidelijk uit. Het is ook de standaardwaarde in Ampliplan.</li>
+  <li><strong>Curve D</strong>: hoge drempel. Ze is voorbehouden aan toestellen met een zeer hoge aanloopstroom (grote motoren, sommige transformatoren, werkplaatsmachines). Men komt ze zelden tegen in een huishoudelijk verdeelbord.</li>
+</ul>
+
+<h2 id="choisir">Hoe kiezen in de praktijk?</h2>
+<p>De keuze ligt bij de installateur, die rekening houdt met het soort toestellen en de lengte van de stroombaan. Hij moet zich ervan verzekeren dat een kortsluiting, zelfs aan het einde van de leiding, een stroom geeft die groot genoeg is om de magnetische drempel te bereiken. Hoe hoger de drempel, hoe strenger die voorwaarde. Daarom vervangt men een C-vermogensschakelaar niet zonder controle door een D “zodat hij niet meer springt”: op een lange leiding of een leiding met een kleine doorsnede zou de kortsluitstroom kunnen tekortschieten om de magnetische ontkoppelaar te laten reageren, en de fout zou pas laat door de thermische ontkoppelaar onderbroken worden. Het AREI eist echter dat een volle kortsluiting, waar ze ook optreedt op de stroombaan, onderbroken wordt voordat de geleiders hun grenstemperatuur bereiken (AREI, 4.4.2.1).</p>
+<p>Enkele gebruikelijke richtpunten in een woning:</p>
+<ul>
+  <li>verlichting en contactdozen: curve C, soms B;</li>
+  <li>motoren van <a href="moteur-de-volet.html">rolluiken</a>, huishoudtoestellen: curve C;</li>
+  <li>toestel met een hoge aanloopstroom (pomp, werkplaatscompressor): C, soms D volgens de aanwijzingen van de fabrikant van het toestel.</li>
+</ul>
+
+<h2 id="lire">De curve op het schema lezen</h2>
+<p>Op het <a href="lire-unifilaire.html">eendraadsschema</a> staan bij elke beveiliging haar kenmerken: soort toestel, aantal polen, kaliber, curve en <a href="lexique.html#pouvoir-de-coupure">onderbrekingsvermogen</a>. Wanneer u een bestaand verdeelbord opneemt, noteer dan de letter samen met het kaliber: dat is nuttig als een vermogensschakelaar ooit door een identiek exemplaar vervangen moet worden.</p>
+<p>Schakel vóór het demonteren of vervangen van een vermogensschakelaar de voeding van het verdeelbord uit en ga na dat er geen spanning is. Een vermogensschakelaar vervangen door een identiek model is gewoon onderhoud. Een belangrijke wijziging, bijvoorbeeld het toevoegen van een stroombaan of het niet-identiek vervangen van een verdeelbord (twee voorbeelden die het AREI noemt), wordt vóór de ingebruikname gecontroleerd door een <a href="lexique.html#organisme-agree">erkend organisme</a>; vraag de installateur bij een verandering van curve of kaliber of het om een belangrijke wijziging gaat.</p>

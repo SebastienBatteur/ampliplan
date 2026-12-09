@@ -5,7 +5,7 @@ import { build, buildLang } from './build';
 import { TRANSLATED, learnDir } from './i18n';
 
 const root = resolve(__dirname, '..', '..');
-const sets: [string, Map<string, string>][] = [[learnDir('fr'), await build(root)], ...TRANSLATED.map((l): [string, Map<string, string>] => [learnDir(l), buildLang(root, l)])];
+const sets: [string, Map<string, string>][] = [[learnDir('fr'), await build(root)], ...(await Promise.all(TRANSLATED.map(async (l): Promise<[string, Map<string, string>]> => [learnDir(l), await buildLang(root, l)])))];
 for (const [sub, pages] of sets) {
   const dir = join(root, 'site', sub);
   mkdirSync(dir, { recursive: true });

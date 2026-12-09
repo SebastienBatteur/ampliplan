@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Einen Stromstoßschalter mit Tastern verdrahten — Ampliplan</title>
+<meta name="description" content="Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/telerupteur.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/telerupteur.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/telerupteur.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/telerupteur.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/telerupteur.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/telerupteur.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Taster und Stromstoßschalter","description":"Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/telerupteur.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Taster und Stromstoßschalter","item":"https://ampliplan.org/de/apprendre/telerupteur.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Einen Stromstoßschalter mit Tastern verdrahten — Ampliplan">
+<meta property="og:description" content="Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/telerupteur.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/telerupteur.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/telerupteur.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/telerupteur.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#cablages">Beleuchtung und Steckdosen anschließen</a></nav>
+  <article>
+  <h1>Taster und Stromstoßschalter</h1>
+  <p class="lead">Der <a href="lexique.html#telerupteur">Stromstoßschalter</a> schaltet eine Lampe von beliebig vielen Stellen aus, mit einfachen <a href="lexique.html#bouton-poussoir">Tastern</a>. Ein Druck schaltet ein, der nächste aus, egal an welchem Taster. Das ist die übliche Lösung für Flure, Dielen und Treppen ab drei oder vier Bedienstellen.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Ein Stromstoßschalter ist ein <a href="lexique.html#relais">Relais</a> besonderer Art: Er hat ein <strong>mechanisches Gedächtnis</strong>. Er besteht aus:</p>
+<ul>
+  <li>einer <strong>Spule</strong> (Klemmen A1 und A2): Erhält sie einen Stromimpuls, zieht sie einen Mechanismus an;</li>
+  <li>einem <strong>Kontakt</strong> (Klemmen 1 und 2 oder je nach Hersteller andere Bezeichnungen): Bei jedem Impuls lässt ihn der Mechanismus umschalten. Ist er offen, schließt er sich; ist er geschlossen, öffnet er sich. Danach bleibt er in dieser Stellung, ohne Strom zu verbrauchen.</li>
+</ul>
+<p>Die Taster dagegen schließen den Stromkreis nur, solange man drückt: Losgelassen, öffnen sie sich von selbst. Sie schalten die Lampe also nicht direkt, sondern senden einen kurzen Impuls an die Spule.</p>
+
+<h2 id="deux-circuits">Zwei Stromkreise: Steuerung und Leistung</h2>
+<p>Die Schaltung versteht man besser in zwei Teilen.</p>
+<ul>
+  <li><strong>Der Steuerstromkreis</strong>: Die <a href="lexique.html#phase">Phase</a> geht an eine Klemme jedes Tasters; die andere Klemme jedes Tasters ist mit A1 verbunden; A2 ist mit dem <a href="lexique.html#neutre">Neutralleiter</a> verbunden. Ein Druck auf einen beliebigen Taster versorgt die Spule.</li>
+  <li><strong>Der Laststromkreis</strong>: Die Phase kommt am Eingang des Kontakts an; der Ausgang des Kontakts führt zur Lampe (das ist der Schaltdraht); Neutralleiter und Erde gehen direkt zur Lampe.</li>
+</ul>
+<p>Die Taster sind <strong>parallel</strong> geschaltet: Jeder verbindet die Phase mit dem Steuerdraht der Spule. Es gibt weder korrespondierende Leitungen noch eine Reihenfolge, die zwischen ihnen einzuhalten wäre.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 330" role="img" aria-label="Verdrahtungsschema eines Stromstoßschalters. Steuerstromkreis: Die Phase geht an Klemme 1 jedes Tasters; Klemme 2 jedes Tasters führt zu einem gemeinsamen Steuerdraht, der mit Klemme A1 der Spule verbunden ist; Klemme A2 ist mit dem Neutralleiter verbunden. Laststromkreis: Die Phase kommt an Klemme 1 des Kontakts an, Klemme 2 führt über den Schaltdraht zur Lampe; Neutralleiter und Erde gehen vom Verteiler zur Lampe. Die Taster sind losgelassen, der Kontakt ist geschlossen geblieben und die Lampe leuchtet.">
+    <rect class="box" x="15" y="30" width="100" height="285" rx="10"/>
+    <text class="b" x="65" y="56" text-anchor="middle">Verteiler</text>
+    <text x="100" y="95" text-anchor="end">L</text>
+    <text x="100" y="277" text-anchor="end">N</text>
+    <text x="100" y="307" text-anchor="end">PE</text>
+    <rect class="box" x="170" y="40" width="100" height="62" rx="10"/>
+    <text class="b" x="220" y="60" text-anchor="middle">Taster 1</text>
+    <path d="M212 72 H228 M220 72 V80 M198 80 H242"/>
+    <circle cx="188" cy="90" r="3"/>
+    <circle cx="252" cy="90" r="3"/>
+    <text class="s" x="180" y="94" text-anchor="end">1</text>
+    <text class="s" x="260" y="94">2</text>
+    <rect class="box" x="170" y="120" width="100" height="62" rx="10"/>
+    <text class="b" x="220" y="140" text-anchor="middle">Taster 2</text>
+    <path d="M212 152 H228 M220 152 V160 M198 160 H242"/>
+    <circle cx="188" cy="170" r="3"/>
+    <circle cx="252" cy="170" r="3"/>
+    <text class="s" x="180" y="174" text-anchor="end">1</text>
+    <text class="s" x="260" y="174">2</text>
+    <rect class="box" x="330" y="130" width="150" height="130" rx="10"/>
+    <text class="b" x="405" y="150" text-anchor="middle">Stromstoßschalter</text>
+    <circle cx="352" cy="170" r="3"/>
+    <rect x="343" y="180" width="18" height="32"/>
+    <circle cx="352" cy="222" r="3"/>
+    <path d="M352 173 V180 M352 212 V219"/>
+    <text class="s" x="360" y="174">A1</text>
+    <text class="s" x="360" y="226">A2</text>
+    <circle cx="452" cy="170" r="3"/>
+    <circle cx="452" cy="222" r="3"/>
+    <line x1="452" y1="173" x2="452" y2="219"/>
+    <text class="s" x="444" y="174" text-anchor="end">1</text>
+    <text class="s" x="444" y="226" text-anchor="end">2</text>
+    <path class="thin dash" d="M361 196 H446"/>
+    <text class="s" x="352" y="246" text-anchor="middle">Spule</text>
+    <text class="s" x="452" y="246" text-anchor="middle">Kontakt</text>
+    <rect class="box" x="530" y="150" width="90" height="110" rx="10"/>
+    <circle class="f-lit" cx="575" cy="200" r="22"/>
+    <path d="M558 183 L592 217 M558 217 L592 183"/>
+    <text class="b" x="575" y="252" text-anchor="middle">Lampe</text>
+    <path class="ph" d="M115 90 H170"/>
+    <path class="ph" d="M452 130 V24 H150 V170 H170"/>
+    <path class="rt" d="M270 90 H290 V170"/>
+    <path class="rt" d="M270 170 H330"/>
+    <path class="rt" d="M480 222 H505 V138 H575 V150"/>
+    <path class="n" d="M115 272 H575 V260"/>
+    <path class="n" d="M352 272 V260"/>
+    <path class="pe" d="M115 302 H605 V260"/>
+    <path class="pe2" d="M115 302 H605 V260"/>
+    <circle class="f-ink" cx="150" cy="90" r="4"/>
+    <circle class="f-ink" cx="290" cy="170" r="4"/>
+    <circle class="f-ink" cx="352" cy="272" r="4"/>
+    <text class="m" x="300" y="44">Phase (braun)</text>
+    <text class="m" x="298" y="114">Steuerung</text>
+    <text class="m" x="505" y="130">Schaltdraht</text>
+    <text class="m" x="130" y="264">Neutralleiter (blau)</text>
+    <text class="m" x="130" y="294">Erde (grün-gelb)</text>
+    <text class="t-acc" x="165" y="218">Steuerstromkreis</text>
+    <text class="t-acc" x="620" y="72" text-anchor="end">Laststromkreis</text>
+  </svg>
+  <figcaption>Links der Steuerstromkreis: Die parallel geschalteten Taster senden einen Impuls an die Spule (A1, A2). Rechts der Laststromkreis: Der Kontakt (1, 2) versorgt die Lampe. Die Taster sind losgelassen, aber der Kontakt bleibt bis zum nächsten Impuls geschlossen.</figcaption>
+</figure>
+
+<h2 id="fils">Die Rolle jedes Drahtes</h2>
+<table>
+  <thead><tr><th>Draht</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → jeder Taster und Eingang des Kontakts</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>Spulenrückleitung (Steuerung)</td><td>Jeder Taster → Klemme A1</td><td>Schwarz oder grau</td></tr>
+    <tr><td>Neutralleiter</td><td>Verteiler → Klemme A2 und Lampe</td><td>Blau</td></tr>
+    <tr><td>Schaltdraht</td><td>Ausgang des Kontakts → Lampe</td><td>Schwarz oder grau</td></tr>
+    <tr><td>Erde</td><td>Verteiler → Lichtpunkt</td><td>Nur grün-gelb</td></tr>
+  </tbody>
+</table>
+
+<h2 id="etapes">Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong> im Verteiler, verhindern, dass er versehentlich wieder eingeschaltet wird, und dann mit einem geeigneten Prüfgerät die Spannungsfreiheit feststellen, an den Tastern wie an der Lampe: In einer bestehenden Anlage wird die Steuerung manchmal von einem anderen Stromkreis versorgt als die Lampe.</li>
+  <li>Den Neutralleiter mit Klemme A2 der Spule verbinden.</li>
+  <li>Die Phase an eine Klemme jedes Tasters führen.</li>
+  <li>Die andere Klemme jedes Tasters mit Klemme A1 verbinden (gemeinsamer Steuerdraht für alle Taster).</li>
+  <li>Die Phase an den Eingang des Kontakts führen und den Ausgang des Kontakts mit der Lampe verbinden.</li>
+  <li>Neutralleiter und Erde zur Lampe führen.</li>
+  <li>Den Strom wieder einschalten und jeden Taster ausprobieren: Ein Druck schaltet ein, der nächste aus.</li>
+</ol>
+<p>In der Übung unten wird die Folge der Tastendrücke geprüft: Taster 1 (ein), Taster 2 (aus), Taster 2 (ein), Taster 1 (aus). Ein Taster, der die Lampe direkt versorgen würde, besteht nicht: Die Lampe würde ausgehen, sobald man ihn loslässt.</p>
+
+<h2 id="pourquoi">Warum er die Wechselschaltung ersetzt</h2>
+<p>Bei einer Wechselschaltung verlangt jede zusätzliche Bedienstelle einen <a href="lexique.html#inverseur">Kreuzschalter</a>, angeschlossen über vier <a href="lexique.html#navette">korrespondierende Leitungen</a> (zwei ankommende, zwei abgehende). Für fünf Stellen in einem langen Flur: zwei Wechselschalter, drei Kreuzschalter und korrespondierende Leitungen über die ganze Länge.</p>
+<p>Mit einem Stromstoßschalter sind die fünf Stellen fünf gleiche Taster, jeder über zwei Leiter an dasselbe Drahtpaar (Phase und Steuerung) angeschlossen. Eine Stelle später hinzuzufügen, heißt nur, einen weiteren Taster an diese zwei Drähte anzuklemmen, ohne an den anderen etwas zu ändern. Deshalb wählt man den Stromstoßschalter üblicherweise ab drei oder vier Bedienstellen. Siehe auch <a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen schalten</a>.</p>
+
+<h2 id="ou-placer">Wo den Stromstoßschalter anbringen?</h2>
+<p>Meist ist der Stromstoßschalter ein Reiheneinbaugerät auf einer Schiene des <a href="organiser-tableau.html">Verteilers</a>, neben dem Leitungsschutzschalter des Stromkreises. Es gibt auch Modelle für den Einbau in eine Dose, hinter einem Taster oder nahe der Lampe. Im Verteiler ist er zugänglich und leicht auszutauschen; sein leises Klacken bei jedem Umschalten stört dort niemanden.</p>
+<p>Die Spule arbeitet meist mit 230 V, aber es gibt Stromstoßschalter mit Kleinspannungsspule (zum Beispiel 12 oder 24 V), die über einen Sicherheitstransformator (<a href="lexique.html#tbts">SELV</a>) versorgt wird: Die Taster liegen dann nicht an 230 V. Der SELV-Steuerstromkreis muss vom 230-V-Netz getrennt bleiben: Leiter mit mindestens 10 mm Abstand, oder mit zusätzlicher Isolierung (Mantel, Rohr), oder für die höchste Spannung isoliert, wenn sie ein Kabel oder ein Rohr teilen (A.O.E.A., 4.2.5.3 c). Er ist weder mit der Erde noch mit einem anderen Stromkreis verbunden (A.O.E.A., 4.2.5.5 c). Folgen Sie für die Spulenspannung der Anleitung. Der Kontakt dagegen liegt wie ein Schalter in der Phase der Lampe. Viele Modelle haben auch einen Hebel an der Front zum Umschalten von Hand, nützlich zum Testen des Laststromkreises.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Taster in Reihe</strong> statt parallel: Man müsste alle Taster gleichzeitig drücken.</li>
+  <li><strong>Lampe am Steuerstromkreis angeschlossen</strong>: Sie leuchtet nur, solange man drückt.</li>
+  <li><strong>A2 vergessen</strong>: Die Spule wird nie versorgt, der Stromstoßschalter bleibt stumm.</li>
+  <li><strong>Taster auf der Neutralleiterseite</strong> (dauerhafte Phase an A1, Taster zwischen A2 und dem Neutralleiter): Der Stromstoßschalter funktioniert, aber Spule und Taster bleiben im Ruhezustand unter Spannung. Die A.O.E.A. verbietet, eine einpolige Steuervorrichtung in den Neutralleiter zu legen (A.O.E.A., 5.3.3.2 c).</li>
+  <li><strong>Zu viele beleuchtete Taster</strong>: Ihr kleiner Dauerstrom kann die Spule brummen oder angezogen bleiben lassen; halten Sie die vom Hersteller angegebene Anzahl ein.</li>
+</ul>
+<p>Der Stromstoßschalter ist auch der Einstieg in die Zentralsteuerung und in <a href="relais-connectes.html">vernetzte Relais</a>. Für eine Lampe, die nach einigen Minuten von selbst ausgeht, siehe <a href="minuterie.html">Der Treppenlichtautomat</a>. Jede neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="controle-organisme-agree.html">zugelassenen Stelle</a> kontrolliert.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Ein Stromstoßschalter ist ein <strong>Relais mit Gedächtnis</strong>: Jeder Impuls auf seine Spule lässt seinen Kontakt umschalten, von ein nach aus oder umgekehrt.</li><li>Die Taster werden <strong>parallel</strong> angeschlossen: Jeder braucht nur zwei Leiter, die Phase und die Rückleitung zur Spule.</li><li>Zwei getrennte Stromkreise: die <strong>Steuerung</strong> (Taster → Spule A1-A2) und die <strong>Leistung</strong> (Kontakt → Lampe).</li><li>Ab mehr als drei Bedienstellen ist er einfacher und oft günstiger als eine Wechselschaltung mit Kreuzschaltern.</li><li>Der Stromstoßschalter behält seinen Zustand: Die Lampe bleibt bis zum nächsten Tastendruck an, anders als bei einem Treppenlichtautomaten.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Übung: einen Stromstoßschalter und zwei Taster anschließen</h2>
+    <p>Verbinden Sie Zuleitung, die beiden Taster, den Stromstoßschalter und die Lampe: Jeder Druck auf den einen oder anderen Taster muss die Lampe einschalten, wenn sie aus ist, und ausschalten, wenn sie an ist. Die Taster versorgen die Spule (A1, A2); der Kontakt (1, 2) versorgt die Lampe. Drücken Sie die Taster zum Ausprobieren und klicken Sie dann auf „Prüfen“.</p>
+    <div class="exo"><script type="application/json">{"id":"telerupteur","title":"einen Stromstoßschalter und zwei Taster anschließen","task":"Verbinden Sie Zuleitung, die beiden Taster, den Stromstoßschalter und die Lampe: Jeder Druck auf den einen oder anderen Taster muss die Lampe einschalten, wenn sie aus ist, und ausschalten, wenn sie an ist. Die Taster versorgen die Spule (A1, A2); der Kontakt (1, 2) versorgt die Lampe. Drücken Sie die Taster zum Ausprobieren und klicken Sie dann auf „Prüfen“.","devices":[{"id":"src","type":"supply","label":"Zuleitung (Verteiler)","x":10,"y":10},{"id":"p1","type":"push","label":"Taster 1","x":170,"y":10},{"id":"p2","type":"push","label":"Taster 2","x":306,"y":10},{"id":"tl","type":"relay","label":"Stromstoßschalter","x":10,"y":250,"side":"top"},{"id":"lamp","type":"lamp","label":"Lampe","x":230,"y":250,"side":"top"}],"h":350,"sequence":[{"expect":{"lamp":false}},{"press":"p1","expect":{"lamp":true}},{"press":"p2","expect":{"lamp":false}},{"press":"p2","expect":{"lamp":true}},{"press":"p1","expect":{"lamp":false}}],"solution":[{"a":"src.L","b":"p1.1","color":"brown"},{"a":"p1.1","b":"p2.1","color":"brown"},{"a":"p1.2","b":"tl.A1","color":"black"},{"a":"p2.2","b":"p1.2","color":"black"},{"a":"src.N","b":"tl.A2","color":"blue"},{"a":"src.L","b":"tl.1","color":"brown"},{"a":"tl.2","b":"lamp.L","color":"grey"},{"a":"src.N","b":"lamp.N","color":"blue"},{"a":"src.PE","b":"lamp.PE","color":"gy"}]}</script><p class="muted">Die interaktive Übung benötigt JavaScript. Die Lösung ist im Artikel oben beschrieben.</p></div>
+    <h3 id="unifilaire">Derselbe Stromkreis im Einstrich-Schema</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 337.36 214" width="675" role="img" aria-label="Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², zwei Taster, der Stromstoßschalter (im Verteiler) und der Lichtpunkt. Für eine weitere Bedienstelle genügt es, einen Taster in die Kette einzufügen."><g transform="translate(32,114)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="128" font-size="11" text-anchor="start" class="bold ">A · Beleuchtung</text><text x="50" y="140" font-size="10" text-anchor="start" class="muted">C16 A · 1P+N</text><text x="50" y="152" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,74)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="95" font-size="10" text-anchor="start" class="muted">XVB 3G1,5</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="6" y2="0"></line><circle cx="13" cy="0" r="7" class="bg"></circle><circle cx="13" cy="0" r="3" class="nofill"></circle></g></g><text x="59" y="28" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="70" y1="42" x2="82" y2="42" class="wire"></line><g transform="translate(82,42)" class="sym"><g><line x1="0" y1="0" x2="44" y2="0"></line><line x1="19" y1="4" x2="25" y2="-4"></line></g></g><text x="108.68" y="36" font-size="9" text-anchor="middle" class="muted">XVB 3G1,5</text><line x1="135.36" y1="42" x2="147.36" y2="42" class="wire"></line><g transform="translate(147.36,42)" class="sym"><g><line x1="0" y1="0" x2="6" y2="0"></line><circle cx="13" cy="0" r="7" class="bg"></circle><circle cx="13" cy="0" r="3" class="nofill"></circle></g></g><text x="158.36" y="28" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="169.36" y1="42" x2="181.36" y2="42" class="wire"></line><g transform="translate(181.36,42)" class="sym"><g><line x1="0" y1="0" x2="4" y2="0"></line><rect x="4" y="-7" width="26" height="14" class="bg"></rect><path d="M9 3 h4 v-5 M25 3 h-4 v-5" class="nofill"></path></g></g><text x="197.36" y="27" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="213.36" y1="42" x2="225.36" y2="42" class="wire"></line><g transform="translate(225.36,42)" class="sym"><g><line x1="0" y1="0" x2="17" y2="0"></line><line x1="9" y1="-8" x2="25" y2="8"></line><line x1="25" y1="-8" x2="9" y2="8"></line></g></g><text x="241.36" y="27" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="32" y1="74" x2="32" y2="42" class="wire"></line><line x1="32" y1="114" x2="32" y2="108" class="wire"></line></svg><figcaption>Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², zwei Taster, der Stromstoßschalter (im Verteiler) und der Lichtpunkt. Für eine weitere Bedienstelle genügt es, einen Taster in die Kette einzufügen.</figcaption></figure>
+    <p><a class="btn" href="../../app/">Diesen Stromkreis in Ampliplan zeichnen</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Mein Stromstoßschalter klackt, aber die Lampe geht nicht an: Was prüfen?</summary><div>Wenn der Stromstoßschalter klackt, funktioniert die Steuerung: Die Spule erhält die Impulse. Das Problem liegt beim Kontakt oder bei der Lampe: keine Phase am Eingang des Kontakts, Schaltdraht abgeklemmt, Lampe oder Treiber defekt. Schalten Sie den Stromkreis vor jeder Prüfung ab.</div></details>
+    <details><summary>Kann man beleuchtete Taster mit einem Stromstoßschalter verwenden?</summary><div>Ja, aber mit Vorsicht: Der kleine Strom, der durch die Kontrolllampen fließt, geht durch die Spule. Ab einer bestimmten Anzahl Kontrolllampen, die der Hersteller des Stromstoßschalters angibt, kann die Spule brummen oder angezogen bleiben. Die Anleitung nennt diese Höchstzahl.</div></details>
+    <details><summary>Die Lampe geht ab und zu von selbst an oder aus: Warum?</summary><div>Ein defekter oder feuchter Taster oder lange Steuerleitungen, die Störungen auffangen, können ungewollte Impulse auslösen. Klemmen Sie die Taster einzeln ab, um den Schuldigen zu finden, bei jedem Eingriff mit abgeschaltetem Strom.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft (Symbole des Einstrich-Schemas).</li><li>Dokumentation der Hersteller von Stromstoßschaltern (Klemmen A1, A2, Spulenspannungen, Anzahl beleuchteter Taster).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="va-et-vient-trois-points.html">← Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><a class="next" href="minuterie.html">Der Treppenlichtautomat →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><span>Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.</span></li><li><a href="minuterie.html">Der Treppenlichtautomat</a><span>Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.</span></li><li><a href="relais-connectes.html">Vernetzte Relais und Module</a><span>Ein vernetztes Relais hinter einem Schalter oder ein Modul auf der Hutschiene einbauen: warum der Neutralleiter nötig ist, Verdrahtung, Stromgrenzen, Fehler.</span></li><li><a href="organiser-tableau.html">Den Verteiler ordnen</a><span>Haupt-FI-Schalter, 30-mA-Einrichtungen, Leitungsschutzschalter, Reserve, Beschriftungen: einen belgischen Verteiler klar, sicher und wartungsfreundlich ordnen.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Beleuchtung und Steckdosen anschließen</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="double-allumage.html">Die Serienschaltung</a><span>Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><span>Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.</span></li><li><a href="minuterie.html">Der Treppenlichtautomat</a><span>Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.</span></li><li><a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a><span>Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.</span></li><li><a href="variateur.html">Der Dimmer</a><span>Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.</span></li><li><a href="prise-de-courant.html">Die Steckdose</a><span>Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.</span></li><li><a href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose</a><span>Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.</span></li><li><a href="sonnette.html">Die Klingel und ihr Transformator</a><span>Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.</span></li><li><a href="contacteur-jour-nuit.html">Das Tag/Nacht-Schütz des Warmwasserspeichers</a><span>Wie ein elektrischer Warmwasserspeicher im Niedertarif heizt: Rolle des Schützes, Signal des Zählers, Stellungen Auto und Dauer-Ein, Vorsichtsmaßnahmen.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

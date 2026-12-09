@@ -65,6 +65,22 @@ export interface Strings {
     see: string;
     lexicon: string;
   };
+  art: {
+    retenir: string;
+    faq: string;
+    sources: string;
+    exercise: string;
+    needsJs: string;
+    unifilar: string;
+    draw: string;
+    pagerAria: string;
+    complements: string;
+    sameRub: string;
+    exoTag: string;
+    /** Marque d'un article pas encore traduit (lien vers la version française). */
+    frTag: string;
+  };
+  learnHub: { title: string; pageTitle: string; description: string; lead: string; tocAria: string; lexicon: (n: number) => string };
   index: { title: string; pageTitle: string; description: string; lead: string; alerts: string; alertsText: (n: number) => string; lexicon: string; lexiconText: (n: number) => string; articles: string; articlesText: string };
   disclaimer: string;
 }
@@ -154,6 +170,28 @@ const FR: Strings = {
     empty: 'Aucun mot trouvé.',
     see: 'Voir :',
     lexicon: 'Lexique',
+  },
+  art: {
+    retenir: 'À retenir',
+    faq: 'Questions fréquentes',
+    sources: 'Sources',
+    exercise: 'Exercice : ',
+    needsJs: 'L’exercice interactif demande JavaScript. La solution est décrite dans l’article ci-dessus.',
+    unifilar: 'Le même circuit dans un schéma unifilaire',
+    draw: 'Dessiner ce circuit dans Ampliplan',
+    pagerAria: 'Dans la rubrique',
+    complements: 'Articles complémentaires',
+    sameRub: 'Dans la même rubrique : ',
+    exoTag: 'Exercice de câblage',
+    frTag: '',
+  },
+  learnHub: {
+    title: 'Apprendre l’électricité de la maison',
+    pageTitle: 'Apprendre l’électricité de la maison — Ampliplan',
+    description: 'Cours gratuits sur l’électricité domestique en Belgique : bases, câbles, protections, contrôles, câblages avec exercices interactifs, volets et domotique.',
+    lead: 'De la tension et du courant jusqu’à la domotique : les notions de base, les câbles, les protections, les contrôles et les montages courants, expliqués simplement. Chaque montage a son exercice de câblage interactif et son schéma unifilaire.',
+    tocAria: 'Rubriques',
+    lexicon: (n) => `Lexique (${n} mots)`,
   },
   index: {
     title: 'Apprendre',
@@ -265,6 +303,28 @@ const NL: Strings = {
     see: 'Zie (Frans):',
     lexicon: 'Woordenlijst',
   },
+  art: {
+    retenir: 'Om te onthouden',
+    faq: 'Veelgestelde vragen',
+    sources: 'Bronnen',
+    exercise: 'Oefening: ',
+    needsJs: 'De interactieve oefening vraagt JavaScript. De oplossing staat in het artikel hierboven.',
+    unifilar: 'Dezelfde kring in een eendraadsschema',
+    draw: 'Deze kring tekenen in Ampliplan',
+    pagerAria: 'In de rubriek',
+    complements: 'Aanvullende artikels',
+    sameRub: 'In dezelfde rubriek: ',
+    exoTag: 'Bedradingsoefening',
+    frTag: ' (Frans)',
+  },
+  learnHub: {
+    title: 'De elektriciteit in huis leren kennen',
+    pageTitle: 'Elektriciteit in huis leren — Ampliplan',
+    description: 'Gratis lessen over huishoudelijke elektriciteit in België: basis, kabels, beveiligingen, keuringen, schakelingen met oefeningen, rolluiken en domotica.',
+    lead: 'Van spanning en stroom tot domotica: de basisbegrippen, de kabels, de beveiligingen, de keuringen en de gangbare schakelingen, eenvoudig uitgelegd. Elke schakeling heeft haar interactieve bedradingsoefening en haar eendraadsschema.',
+    tocAria: 'Rubrieken',
+    lexicon: (n) => `Woordenlijst (${n} woorden)`,
+  },
   index: {
     title: 'Leren',
     pageTitle: 'Leren: meldingen en woordenlijst — Ampliplan',
@@ -373,6 +433,28 @@ const EN: Strings = {
     empty: 'No word found.',
     see: 'See (French):',
     lexicon: 'Glossary',
+  },
+  art: {
+    retenir: 'Key points',
+    faq: 'Frequently asked questions',
+    sources: 'Sources',
+    exercise: 'Exercise: ',
+    needsJs: 'The interactive exercise needs JavaScript. The solution is described in the article above.',
+    unifilar: 'The same circuit in a single-line diagram',
+    draw: 'Draw this circuit in Ampliplan',
+    pagerAria: 'In this section',
+    complements: 'Related articles',
+    sameRub: 'In the same section: ',
+    exoTag: 'Wiring exercise',
+    frTag: ' (French)',
+  },
+  learnHub: {
+    title: 'Learn home electricity',
+    pageTitle: 'Learn home electricity — Ampliplan',
+    description: 'Free lessons on home electricity in Belgium: basics, cables, protection, inspections, wiring with interactive exercises, shutters and home automation.',
+    lead: 'From voltage and current to home automation: the basics, cables, protective devices, inspections and common wiring, explained simply. Each wiring layout has its interactive wiring exercise and its single-line diagram.',
+    tocAria: 'Sections',
+    lexicon: (n) => `Glossary (${n} words)`,
   },
   index: {
     title: 'Learn',
@@ -483,6 +565,28 @@ const DE: Strings = {
     empty: 'Kein Wort gefunden.',
     see: 'Siehe (Französisch):',
     lexicon: 'Glossar',
+  },
+  art: {
+    retenir: 'Das Wichtigste',
+    faq: 'Häufige Fragen',
+    sources: 'Quellen',
+    exercise: 'Übung: ',
+    needsJs: 'Die interaktive Übung benötigt JavaScript. Die Lösung ist im Artikel oben beschrieben.',
+    unifilar: 'Derselbe Stromkreis im Einstrich-Schema',
+    draw: 'Diesen Stromkreis in Ampliplan zeichnen',
+    pagerAria: 'In dieser Rubrik',
+    complements: 'Weiterführende Artikel',
+    sameRub: 'In derselben Rubrik: ',
+    exoTag: 'Verdrahtungsübung',
+    frTag: ' (Französisch)',
+  },
+  learnHub: {
+    title: 'Die Elektrik im Haus verstehen',
+    pageTitle: 'Die Elektrik im Haus verstehen — Ampliplan',
+    description: 'Kostenlose Lektionen zur Hauselektrik in Belgien: Grundlagen, Kabel, Schutz, Prüfungen, Schaltungen mit Übungen, Rollläden und Hausautomation.',
+    lead: 'Von Spannung und Strom bis zur Hausautomation: Grundbegriffe, Kabel, Schutzeinrichtungen, Prüfungen und gängige Schaltungen, einfach erklärt. Jede Schaltung hat ihre interaktive Verdrahtungsübung und ihr Einstrich-Schema.',
+    tocAria: 'Rubriken',
+    lexicon: (n) => `Glossar (${n} Wörter)`,
   },
   index: {
     title: 'Lernen',

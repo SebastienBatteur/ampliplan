@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "Een eendraadsschema lezen",
+  "pageTitle": "Een Belgisch eendraadsschema lezen (AREI) — Ampliplan",
+  "description": "Hoe u het eendraadsschema van een Belgische installatie leest: leesrichting, verdeelbord, differentiëlen, stroombanen A, B, C, punten A1, A2 en kabellabels.",
+  "rubrique": "schemas",
+  "order": 1,
+  "related": ["plan-de-position", "symboles-electriques", "dossier-installation", "types-de-cables"],
+  "retenir": [
+    "Het eendraadsschema stelt elke stroombaan voor met <strong>één enkele lijn</strong>, ongeacht het aantal geleiders.",
+    "In België leest men het gewoonlijk <strong>van onder naar boven</strong>, zoals het voorbeeld van figuur 3.1 van het AREI: de voeding onderaan, de punten bovenaan.",
+    "Elke stroombaan heeft een <strong>letter</strong> (A, B, C…) en elk punt een <strong>nummer</strong> in volgorde vanaf de beveiliging (A1, A2…).",
+    "Een schakelaar draagt het nummer van het punt dat hij bedient.",
+    "De labels geven het type en de doorsnede van de kabels, het kaliber van de vermogensschakelaars en de gevoeligheid van de differentiëlen."
+  ],
+  "faq": [
+    { "q": "Moet het schema verplicht van onder naar boven getekend worden?", "a": "Het AREI legt de inhoud van het schema en zijn symbolen op, niet uitdrukkelijk de tekenrichting. Maar zijn officiële voorbeeld (figuur 3.1) is van onder naar boven getekend, en dat is de gangbare Belgische praktijk. Ampliplan tekent het standaard zo, met een optie voor de omgekeerde richting." },
+    { "q": "Wat betekent een klein schuin streepje met een cijfer op een stroombaan?", "a": "Het geeft het aantal geleiders van de leiding aan. Omdat het eendraadsschema één enkele lijn per stroombaan tekent, zegt dit merkteken hoeveel draden er werkelijk in de kabel lopen." },
+    { "q": "Waar vind ik het eendraadsschema van mijn huis?", "a": "Het maakt deel uit van het dossier van de installatie: ondertekend door de installateur en het erkend organisme, wordt het samen met het controleverslag aan de eigenaar overhandigd. Het erkend organisme bewaart er vijf jaar een kopie van en kan er een duplicaat van afleveren (AREI, 3.1.2.1). Is het verloren of komt het niet meer met de werkelijkheid overeen, dan kan een elektricien het opnieuw maken na een opname van de installatie." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie (onderafdeling 3.1.2.1, figuur 3.1, tabel 2.23)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Het <a href="lexique.html#schema-unifilaire">eendraadsschema</a> is de elektrische identiteitskaart van een huis: het toont, vanaf de meter, elke beveiliging van het verdeelbord, elke stroombaan en elk punt dat ze voedt. Het erkend organisme vergelijkt het bij de keuring met de installatie, en het is het nuttigste document om een installatie te begrijpen zonder de muren open te maken.</p>
+
+<h2 id="un-seul-trait">Eén enkele lijn per stroombaan</h2>
+<p>Een echte stroombaan bevat drie draden of meer: fase, nulgeleider, aarding, soms schakeldraden. Ze allemaal tekenen zou het schema onleesbaar maken. Het eendraadsschema stelt elke leiding dus voor met <strong>één enkele lijn</strong>. Een klein merkteken op de lijn (een schuine streep gevolgd door een cijfer, of drie kleine schuine streepjes voor drie geleiders) geeft het totale aantal geleiders aan.</p>
+<p>Dit schema toont dus niet <em>hoe</em> men een schakelaar bedraadt, maar <em>wat</em> waarop aangesloten is: welke beveiliging welke kabel voedt, en welke punten op die kabel liggen. De gedetailleerde bedrading van elke schakeling komt aan bod in de rubriek over de bedradingen.</p>
+
+<h2 id="sens">De leesrichting: van onder naar boven</h2>
+<p>In België tekent men het eendraadsschema gewoonlijk <strong>van onder naar boven</strong>, zoals in figuur 3.1 van het AREI, zijn officiële voorbeeld van een eendraadsschema. Men leest het dus vanaf onderen:</p>
+<ol>
+  <li>de <strong>oorsprong</strong> van de installatie (de aansluitkast en de meter), met de spanning en de aard van de stroom, bijvoorbeeld “2 x 230V ~ 50Hz”;</li>
+  <li>de verbinding naar het <strong>verdeelbord</strong>, dan het algemene <a href="differentiel.html">differentieel</a> (ten hoogste 300 mA);</li>
+  <li>de differentiëlen van 30 mA, en onder elk ervan de <a href="disjoncteur.html">vermogensschakelaars</a> van de stroombanen die het beveiligt;</li>
+  <li>boven elke vermogensschakelaar de <strong>kabel</strong> van de stroombaan, dan de <strong>punten</strong> die hij voedt, in de volgorde waarin men ze tegenkomt.</li>
+</ol>
+<p>De <a href="lexique.html#terre">aarding</a> staat er ook op: de aardverbinding, de aardingsonderbreker en de aardingsstrip van het verdeelbord.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 415" role="img" aria-label="Vereenvoudigd eendraadsschema, van onder naar boven gelezen: de meter, het algemene differentieel van 300 mA, een differentieel van 30 mA, dan twee vermogensschakelaars. Boven de vermogensschakelaar C20 voedt een kabel XVB 3G2,5 vijf wandcontactdozen met aarding, genummerd C1 tot C5. Boven de vermogensschakelaar van 16 A voedt een kabel van 1,5 mm² de schakelaar D1 en dan het lichtpunt D1, een kruis aan het einde van de lijn.">
+    <path class="acc" d="M48 395 V40 M48 40 l-6 10 M48 40 l6 10"/>
+    <text class="m t-acc" x="30" y="218" text-anchor="middle" transform="rotate(-90 30 218)">lees van onder naar boven</text>
+    <rect class="box" x="120" y="350" width="200" height="50" rx="10"/>
+    <text class="b" x="220" y="370" text-anchor="middle">Meter</text>
+    <text class="m" x="220" y="388" text-anchor="middle">2 x 230V ~ 50Hz</text>
+    <line x1="220" y1="350" x2="220" y2="320"/>
+    <rect class="box" x="140" y="290" width="160" height="30" rx="10"/>
+    <text x="220" y="310" text-anchor="middle">Differentieel 300 mA</text>
+    <line x1="220" y1="290" x2="220" y2="260"/>
+    <rect class="box" x="140" y="230" width="160" height="30" rx="10"/>
+    <text x="220" y="250" text-anchor="middle">Differentieel 30 mA</text>
+    <path d="M220 230 V215 M180 215 H420 M180 215 V205 M420 215 V205"/>
+    <rect class="box" x="145" y="175" width="70" height="30" rx="10"/>
+    <text class="b" x="180" y="195" text-anchor="middle">C20</text>
+    <rect class="box" x="385" y="175" width="70" height="30" rx="10"/>
+    <text class="b" x="420" y="195" text-anchor="middle">16 A</text>
+    <line x1="180" y1="175" x2="180" y2="55"/>
+    <text class="m" x="170" y="113" text-anchor="end">XVB 3G2,5</text>
+    <path class="acc" d="M180 155 H190 M190 149 V161 M196 149 A6 6 0 0 0 196 161"/>
+    <path class="acc" d="M180 130 H190 M190 124 V136 M196 124 A6 6 0 0 0 196 136"/>
+    <path class="acc" d="M180 105 H190 M190 99 V111 M196 99 A6 6 0 0 0 196 111"/>
+    <path class="acc" d="M180 80 H190 M190 74 V86 M196 74 A6 6 0 0 0 196 86"/>
+    <path class="acc" d="M180 55 H190 M190 49 V61 M196 49 A6 6 0 0 0 196 61"/>
+    <text class="b" x="208" y="159">C1</text>
+    <text class="b" x="208" y="134">C2</text>
+    <text class="b" x="208" y="109">C3</text>
+    <text class="b" x="208" y="84">C4</text>
+    <text class="b" x="208" y="59">C5</text>
+    <text class="m" x="180" y="32" text-anchor="middle">stroombaan C: contactdozen</text>
+    <path d="M420 175 V134 M420 126 V70"/>
+    <text class="m" x="410" y="160" text-anchor="end">1,5 mm²</text>
+    <circle cx="420" cy="130" r="4"/>
+    <path d="M422 126.5 L427 114 M427 114 H432"/>
+    <text class="b" x="440" y="134">D1</text>
+    <text class="m" x="462" y="134">schakelaar</text>
+    <path d="M411 61 L429 79 M411 79 L429 61"/>
+    <text class="b" x="438" y="74">D1</text>
+    <text class="m" x="460" y="74">lichtpunt</text>
+    <text class="m" x="420" y="32" text-anchor="middle">stroombaan D: verlichting</text>
+    <text class="b" x="480" y="196">Merktekens</text>
+    <text class="m" x="480" y="214">letter = stroombaan</text>
+    <text class="m" x="480" y="230">cijfer = volgorde</text>
+    <text class="m" x="480" y="246">vanaf de beveiliging</text>
+  </svg>
+  <figcaption>Men begint onderaan: meter, algemeen differentieel, differentieel van 30 mA, vermogensschakelaars, dan elke kabel en zijn punten in volgorde. Elk punt draagt de letter van zijn stroombaan en zijn nummer; de schakelaar neemt het nummer over van het punt dat hij bedient.</figcaption>
+</figure>
+
+<h2 id="numerotation">Letters en nummers: A1, A2…</h2>
+<p>Het AREI vraagt een nauwkeurige identificatie (3.1.2.1). Elke <strong>stroombaan</strong> krijgt een <strong>letter</strong>: A, B, C… Elk lichtpunt, elke wandcontactdoos en elke sturingseenheid van die stroombaan krijgt een <strong>volgnummer</strong>, vanaf de beveiliging: A1, A2, A3…</p>
+<p>Een <strong>schakelaar</strong> krijgt geen eigen nummer: hij draagt de letter van de stroombaan en het <strong>nummer van het punt dat hij bedient</strong>. Het AREI schrijft dat voor het situatieplan, en zijn figuur 3.1 past dezelfde regel toe op het eendraadsschema. Als de schakelaar van de keuken het lichtpunt B3 aansteekt, dan is hij ook B3 gemerkt. Deze identificatie wordt ongewijzigd overgenomen op het <a href="plan-de-position.html">situatieplan</a>: zo vindt men op het plan elk punt terug dat op het eendraadsschema staat, en omgekeerd.</p>
+
+<h2 id="etiquettes">De labels</h2>
+<p>Het AREI legt de minimale inhoud vast van het eendraadsschema van een huishoudelijke installatie (AREI, 3.1.2.2 a): de leidingen (type, doorsnede, aantal geleiders) en hun plaatsingswijze, het type en de kenmerken van de differentiëlen en van de beveiligingen tegen overstroom, de schakelaars, de verbindings- en aftakdozen, de wandcontactdozen, de lichtpunten, de vaste machines en toestellen, en de bronnen (omvormer, panelen, batterij…). Naast de symbolen geven labels deze kenmerken:</p>
+<table>
+  <thead><tr><th>Element</th><th>Voorbeeld van label</th><th>Wat het zegt</th></tr></thead>
+  <tbody>
+    <tr><td>Differentieel</td><td>40 A · 2P / 300 mA type A</td><td>Nominale stroom, aantal polen, gevoeligheid, type</td></tr>
+    <tr><td>Vermogensschakelaar</td><td>C20</td><td>Karakteristiek C (het type), kaliber 20 A</td></tr>
+    <tr><td>Leiding</td><td>XVB 3G2,5</td><td>Kabeltype, 3 geleiders waarvan de aarding, 2,5 mm²</td></tr>
+    <tr><td>Plaatsingswijze</td><td>Symbool op de lijn</td><td>Ingebouwd, opbouw, ingegraven, in een buis…</td></tr>
+  </tbody>
+</table>
+<p>De symbolen zelf komen uit tabel 2.23 van het AREI: zie <a href="symboles-electriques.html">De elektrische symbolen</a>. Een deel van een installatie van vóór 1 oktober 1981 wordt gemerkt als “oud gedeelte”.</p>
+
+<h2 id="exemple">Voorbeeld van lezing</h2>
+<p>Stel u voor: boven een differentieel van 30 mA een vermogensschakelaar gemerkt C20, met daarboven een lijn “XVB 3G2,5” die vijf symbolen van contactdozen draagt, genummerd C1 tot C5. Men leest: stroombaan C is een stroombaan met vijf contactdozen, in een XVB-kabel met drie geleiders van 2,5 mm², beveiligd door een vermogensschakelaar van 20 A met karakteristiek C, die zelf achter een differentieel van 30 mA staat. Op het plan vindt men C1 tot C5 terug in de kamers waar de contactdozen geplaatst zijn.</p>
+<p>Een andere stroombaan, D, heeft een vermogensschakelaar van 16 A, een kabel van 1,5 mm², een lichtpunt D1 en een schakelaar gemerkt D1: het is een <a href="simple-allumage.html">enkelpolige schakeling</a>.</p>
+
+<h2 id="limites">Wat het eendraadsschema niet toont</h2>
+<p>Het eendraadsschema zegt niet waar de elementen zich in het huis bevinden: dat is de rol van het situatieplan. Het toont evenmin het traject van de kabels in de muren of de manier om elke klem aan te sluiten. Ten slotte garandeert het op zich niets: een schema kan fout zijn of na werken niet meer met de werkelijkheid overeenkomen. Schakel vóór elke ingreep de stroombaan uit in het verdeelbord, verhinder het opnieuw inschakelen en ga ter plaatse de afwezigheid van spanning na, ook als het schema aangeeft dat het punt op een andere stroombaan ligt.</p>
+
+<h2 id="voltaplan">Een eendraadsschema tekenen met Ampliplan</h2>
+<p>In <a href="../app/">Ampliplan</a> beschrijft u de installatie als een boom (verdeelbord, differentiëlen, vermogensschakelaars, kabels, punten) en het eendraadsschema tekent zichzelf automatisch, standaard van onder naar boven, met de symbolen van tabel 2.23. De nummering A, B, C en A1, A2… wordt berekend volgens de regels hierboven, en de labels nemen de ingevoerde eigenschappen over. De controle meldt ontbrekende gegevens (kaliber, doorsnede, gevoeligheid) en inconsistenties, bijvoorbeeld een kabel van 1,5 mm² achter een vermogensschakelaar van 20 A.</p>
+<p>Dit schema is een document: het vervangt de keuring van de installatie door een erkend organisme niet, die ter plaatse nagaat of het met de werkelijkheid overeenkomt.</p>

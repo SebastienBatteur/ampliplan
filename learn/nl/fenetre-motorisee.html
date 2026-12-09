@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Gemotoriseerde ramen, koepels en raamvleugels",
+  "pageTitle": "Een gemotoriseerde koepel of dakraam bedraden — Ampliplan",
+  "description": "Een koepel, dakraam of raam met tweerichtingsmotor bedraden met een bediening openen / sluiten: zelfde principe als het rolluik, oefening en eendraadsschema.",
+  "rubrique": "volets",
+  "order": 4,
+  "exercise": "fenetre-motorisee",
+  "related": ["volet-roulant", "moteur-de-volet", "commande-groupee-volets", "volets-domotique"],
+  "retenir": [
+    "Een raam met een 230 V-motor met twee draairichtingen bedraadt u zoals een rolluik: fase naar de bediening, een uitgang “openen”, een uitgang “sluiten”, nulgeleider en aarding rechtstreeks.",
+    "De bediening moet <strong>vergrendeld</strong> zijn: nooit tegelijk openen en sluiten.",
+    "Veel dakramen en raamvleugels werken op zeer lage spanning, met hun eigen bedieningskastje: de handleiding van de fabrikant heeft voorrang.",
+    "Een raam dat vanzelf sluit, kan knellen: een regensensor, een knelbeveiliging en een bediening met zicht op het raam zijn te voorzien."
+  ],
+  "faq": [
+    { "q": "Kan ik een koepel bedienen met een gewone schakelaar?", "a": "Niet een motor met twee draairichtingen: daarvoor is een bediening met twee vergrendelde uitgangen (openen, sluiten) nodig, zoals voor een rolluik. Een enkelpolige schakelaar zou maar één richting bedienen, en een dubbele schakelaar zou toelaten beide tegelijk te voeden." },
+    { "q": "Mijn gemotoriseerd dakraam heeft maar twee draden: hoe sluit ik het aan?", "a": "Vaak is het een motor op zeer lage gelijkspanning, waarbij de draairichting afhangt van de polariteit. Hij wordt aangesloten op de voeding of het bedieningskastje dat de fabrikant voorziet, nooit rechtstreeks op 230 V." },
+    { "q": "Kan de koepel vanzelf sluiten als het regent?", "a": "Ja, met een regensensor die aangesloten is op een bedieningskastje of op een domoticamodule. Dat is handig voor een koepel in een badkamer of een trappenhal die men open vergeet." }
+  ],
+  "sources": [
+    { "label": "Handleidingen van fabrikanten van koepels, dakramen en raammotoren." },
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie; 4.2.5.3 (bronnen van ZLVS), 5.2.1.3 (stroombanen met verschillende spanningen in eenzelfde kabel of buis), 5.3.3.2 e (automatisch herstarten van motoren), 5.5.7.3 (rook- en warmteafvoermotoren)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Een koepel op een plat dak, een dakraam buiten handbereik, een raamvleugel bovenaan een veranda: u motoriseert ze om ze met één handeling te openen en te sluiten. Wanneer de motor op 230 V werkt met twee draairichtingen, is de bedrading <strong>dezelfde als voor een <a href="volet-roulant.html">rolluik</a></strong>: alleen de woorden veranderen, “openen” en “sluiten” in plaats van “omhoog” en “omlaag”.</p>
+
+<h2 id="types">De soorten gemotoriseerde ramen</h2>
+<ul>
+  <li><strong>Koepel</strong> (of lichtkoepel) op een plat dak: een vijzel of een kettingmotor tilt de koepel op. Vaak in een badkamer, trappenhal of gang. In een badkamer moeten de plaats van de motor en van de bediening de volumes respecteren die het AREI bepaalt (hoofdstuk 7.1).</li>
+  <li><strong>Dakraam</strong>: motor ingebouwd in het raamkader, vaak geleverd met een bedieningskastje en een afstandsbediening.</li>
+  <li><strong>Raamvleugel in een gevel of veranda</strong>: ketting- of armmotor bevestigd op het vaste kader, voor de verluchting.</li>
+  <li><strong>Buiten- of binnenzonwering</strong> op een raam: buismotor zoals die van een rolluik.</li>
+</ul>
+<p>Er bestaan twee grote families van voeding. Sommige motoren werken op <strong>230 V</strong>, met twee draden voor de draairichting, een nulgeleider en een aarding, zoals een rolluikmotor. Andere werken op zeer lage spanning (vaak gelijkstroom): de draairichting hangt dan af van de polariteit van de twee draden, en de motor wordt aangesloten op de voeding of het kastje van de fabrikant. Zeer lage spanning betekent niet noodzakelijk <a href="lexique.html#tbts">ZLVS</a>: dat hangt af van de bron die ze opwekt en van de manier waarop de stroombaan geïnstalleerd is, gescheiden van de andere stroombanen (AREI, 4.2.5.3). Dit artikel en de oefening behandelen het eerste geval.</p>
+
+<h2 id="principe">Het principe</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Schema van een gemotoriseerd dakraam: de fase komt aan bij de bediening, die ze naar de ingang openen of naar de ingang sluiten van de motor stuurt; de nulgeleider en de aarding gaan rechtstreeks naar de motor. De motor beweegt het raam, getekend gesloten in het vlak van het dak en open in stippellijn.">
+    <rect class="box" x="30" y="90" width="120" height="100" rx="10"/>
+    <text class="b" x="90" y="112" text-anchor="middle">Bediening</text>
+    <rect class="box" x="250" y="100" width="90" height="80" rx="10"/>
+    <text class="b" x="295" y="145" text-anchor="middle">Motor</text>
+    <path class="ph" d="M90 255 V190"/>
+    <path class="rt" d="M150 125 H250"/>
+    <path class="rt" d="M150 160 H250"/>
+    <path class="n" d="M280 255 V180"/>
+    <path class="pe" d="M310 255 V180"/>
+    <path class="pe2" d="M310 255 V180"/>
+    <text class="m" x="170" y="118">openen</text>
+    <text class="m" x="170" y="153">sluiten</text>
+    <text x="90" y="272" text-anchor="middle">L</text>
+    <text class="m" x="185" y="272" text-anchor="middle">van het verdeelbord</text>
+    <text x="280" y="272" text-anchor="middle">N</text>
+    <text x="310" y="272" text-anchor="middle">PE</text>
+    <line class="thin dash" x1="340" y1="140" x2="480" y2="191"/>
+    <line x1="380" y1="250" x2="620" y2="110"/>
+    <path class="f-acc" d="M440 215 L560 145 L554 134.6 L434 204.6 Z"/>
+    <path class="dash acc" d="M560 145 L421 157 L420 145 L559 133 Z"/>
+    <path class="acc" d="M432 198 Q418 182 420 162 M420 162 l-5 8 M420 162 l6 7"/>
+    <text class="m" x="412" y="140" text-anchor="end">open</text>
+    <text class="m" x="530" y="200" text-anchor="middle">dicht</text>
+    <text class="b" x="545" y="250" text-anchor="middle">Dakraam</text>
+  </svg>
+  <figcaption>Zelfde bedrading als een rolluik: de bediening stuurt de fase naar “openen” of naar “sluiten”, nooit naar beide. De nulgeleider en de aarding gaan rechtstreeks naar de motor, die vanzelf stopt in open of gesloten stand.</figcaption>
+</figure>
+<p>De motor heeft twee ingangen: de ene laat hem in de richting “openen” draaien, de andere in de richting “sluiten”. Hij heeft een gemeenschappelijke <a href="lexique.html#neutre">nulgeleider</a> en een aardingsdraad. De bediening krijgt de <a href="lexique.html#phase">fase</a> en stuurt ze naar “openen”, naar “sluiten” of nergens heen (stilstand). Aan het einde van de beweging stopt de motor vanzelf: wanneer hij de open of gesloten stand bereikt, onderbreekt zijn <a href="lexique.html#fin-de-course">eindeloopschakelaar</a> de bijbehorende wikkeling.</p>
+<p>In de oefening heeft de motor de klemmen “omhoog” en “omlaag” van een rolluikmotor: omhoog komt hier overeen met “openen”, omlaag met “sluiten”. Op een echte motor hangt de markering af van de fabrikant: raadpleeg de handleiding, en probeer uit voordat u de eindeloopschakelaars instelt.</p>
+
+<h2 id="boite">Via een aftakdoos</h2>
+<p>Een koepel zit vaak ver van zijn bediening: de bediening zit aan de muur, op handhoogte, en de motor aan het plafond. U trekt dus de kabel van het verdeelbord tot een <a href="lexique.html#boite-de-derivation">aftakdoos</a> aan het plafond, van waaruit een kabel naar de bediening en een kabel naar de motor vertrekt. In de doos:</p>
+<table>
+  <thead><tr><th>Verbinding</th><th>Verbindt</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>Aanvoer van het verdeelbord → bediening (klem L)</td><td>Bruin</td></tr>
+    <tr><td>Openen</td><td>Bediening (uitgang openen) → motor (richting openen)</td><td>Zwart</td></tr>
+    <tr><td>Sluiten</td><td>Bediening (uitgang sluiten) → motor (richting sluiten)</td><td>Grijs</td></tr>
+    <tr><td>Nulgeleider</td><td>Aanvoer → motor</td><td>Blauw</td></tr>
+    <tr><td>Aarding</td><td>Aanvoer → motor (en bediening als die een aardingsklem heeft)</td><td>Groen-geel</td></tr>
+  </tbody>
+</table>
+<p>Elke verbinding wordt gemaakt met een verbindingsklem in de doos. De nulgeleider en de aarding lopen niet via de bediening; u kunt ze toch naar de doos van de bediening brengen om die later door een slimme module te vervangen.</p>
+
+<h2 id="etapes">Stap voor stap bedraden</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze weer onder spanning komt en de afwezigheid van spanning nagaan met een geschikt toestel.</li>
+  <li>In de doos de fase van de aanvoer verbinden met de draad die naar klem L van de bediening gaat.</li>
+  <li>De uitgangen openen en sluiten van de bediening verbinden met de richtingsdraden van de motor, elk met een eigen verbinding.</li>
+  <li>De nulgeleider van de aanvoer verbinden met de nulgeleider van de motor, en de aarding van de aanvoer met de aarding van de motor.</li>
+  <li>De stroom weer inschakelen, openen en sluiten proberen, en de twee richtingsdraden (spanningsloos) omwisselen als de motor in de verkeerde richting draait.</li>
+  <li>De eindeloopschakelaars instellen volgens de handleiding.</li>
+</ol>
+
+<h2 id="erreurs">Te vermijden fouten</h2>
+<ul>
+  <li><strong>Openen en sluiten samen gevoed</strong>: met een dubbele schakelaar, of door de twee richtingsdraden per vergissing in de doos met elkaar te verbinden. De motor forceert in beide richtingen en warmt op. In de oefening toont de controle het: “Motor van de koepel krijgt omhoog en omlaag tegelijk: de motor kan beschadigd raken”.</li>
+  <li><strong>Een motor op zeer lage spanning aangesloten op 230 V</strong>: hij wordt vernield, en zijn isolatie is niet voorzien voor die spanning.</li>
+  <li><strong>Draden op zeer lage spanning vermengd met 230 V</strong> in eenzelfde kabel of eenzelfde buis, terwijl ze niet voor 230 V geïsoleerd zijn: dat is verboden (AREI, 5.2.1.3). Trek ze apart, of gebruik geleiders die geïsoleerd zijn voor de hoogste spanning.</li>
+  <li><strong>Twee ramen parallel</strong> op dezelfde bediening, zonder akkoord van de fabrikant: zie <a href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen</a>.</li>
+  <li><strong>Vergeten aarding</strong> op een motor die er een heeft: de massa’s van een toestel van klasse I moeten met de beschermingsgeleider verbonden zijn (AREI, 4.2.4.3 a).</li>
+</ul>
+
+<h2 id="securite">Veilig gebruik</h2>
+<p>Een gemotoriseerd raam oefent een echte kracht uit. Plaats de bediening op een plek vanwaar u het raam ziet, om het niet op een hand of een voorwerp te sluiten. Veel motoren hebben een knelbeveiliging of een stop bij weerstand; schakel die niet uit. Het AREI vraagt ook dat, behalve om een doorslaggevende veiligheidsreden, een motor waarvan het herstarten een persoon in gevaar kan brengen, na een stilstand niet vanzelf opnieuw start (AREI, 5.3.3.2 e): denk eraan bij een automatische sluiting. Een regensensor, aangesloten op een bedieningskastje of een domoticamodule, sluit de koepel automatisch bij een regenbui (zie <a href="volets-domotique.html">Rolluiken en domotica</a>).</p>
+<p>Rook- en warmteafvoerinstallaties maken deel uit van de veiligheidsinstallaties: het AREI wijdt er bijzondere regels aan (bijvoorbeeld AREI, 5.5.7.3), en andere reglementeringen komen daarbij. Ze vallen buiten het bestek van dit artikel. Voor een nieuwe installatie, net als voor een belangrijke wijziging of uitbreiding, blijft de keuring door een erkend organisme verplicht.</p>

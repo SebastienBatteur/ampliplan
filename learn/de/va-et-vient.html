@@ -1,0 +1,140 @@
+<!--
+{
+  "title": "Die Wechselschaltung",
+  "pageTitle": "Eine Wechselschaltung anschließen (Schema, Übung) — Ampliplan",
+  "description": "Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.",
+  "rubrique": "cablages",
+  "order": 3,
+  "exercise": "va-et-vient",
+  "related": ["va-et-vient-trois-points", "telerupteur", "simple-allumage", "tubes-et-boites"],
+  "retenir": [
+    "Eine Wechselschaltung schaltet eine Lampe von <strong>zwei Stellen</strong> aus: Jeder Schalter kehrt den Zustand der Lampe um.",
+    "Jeder Schalter hat eine <strong>gemeinsame Klemme</strong> und zwei weitere Klemmen; die beiden Drähte, die diese Klemmen von einem Schalter zum anderen verbinden, sind die <strong>korrespondierenden Leitungen</strong>.",
+    "Die Phase kommt an der gemeinsamen Klemme des ersten Schalters an; der Schaltdraht geht von der gemeinsamen Klemme des zweiten ab.",
+    "Die beiden korrespondierenden Leitungen zu kreuzen ändert nichts: Die Schaltung funktioniert ebenfalls.",
+    "Bei mehr als zwei Bedienstellen fügt man einen Kreuzschalter hinzu oder wechselt zum Stromstoßschalter."
+  ],
+  "faq": [
+    { "q": "Kann man einen Wechselschalter als einfachen Schalter verwenden?", "a": "Ja. Nutzt man nur die gemeinsame Klemme und eine der beiden anderen Klemmen, funktioniert ein Wechselschalter wie ein einfacher Schalter. Das ist praktisch, wenn man eine spätere zweite Bedienstelle vorsehen will." },
+    { "q": "Die Lampe geht nur in bestimmten Schalterstellungen an: Warum?", "a": "Fast immer ist die gemeinsame Klemme falsch erkannt: Die Phase oder der Schaltdraht ist an einer Klemme der korrespondierenden Leitungen angeschlossen. Ermitteln Sie die gemeinsame Klemme an jedem Schalter (Anleitung, Kennzeichnung oder Messung mit dem Durchgangsprüfer bei abgeschaltetem Strom) und schließen Sie neu an." },
+    { "q": "Wie viele Drähte braucht es zwischen den beiden Schaltern?", "a": "Mindestens die zwei korrespondierenden Leitungen. Je nach Leitungsweg kommt die Phase oder der Schaltdraht hinzu, zum Beispiel wenn beide Schalter aus derselben Dose versorgt werden: Dann zieht man ein Kabel oder Drähte mit drei Leitern." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Hersteller von Installationsgeräten (Wechselschalter, Kennzeichnung der Klemmen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Die <a href="lexique.html#va-et-vient">Wechselschaltung</a> ermöglicht es, dieselbe Lampe von <strong>zwei Stellen</strong> aus ein- und auszuschalten: oben und unten an einer Treppe, an den beiden Türen eines Wohnzimmers, am Eingang eines Schlafzimmers und neben dem Bett. Jeder Schalter kehrt den Zustand der Lampe um, unabhängig von der Stellung des anderen.</p>
+
+<h2 id="vocabulaire">Die Begriffe: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht</h2>
+<p>Ein Wechselschalter ist kein Schalter, der „öffnet“ oder „schließt“: Er ist eine <strong>Weiche</strong>. Er hat drei Klemmen:</p>
+<ul>
+  <li>die <strong>gemeinsame Klemme</strong> (oft mit C, L oder einer besonderen Markierung gekennzeichnet): die Klemme, die immer mit einer der beiden anderen verbunden ist;</li>
+  <li>zwei Ausgangsklemmen (1 und 2 oder zwei Pfeile): Je nach Stellung der Wippe ist die gemeinsame Klemme mit Klemme 1 oder mit Klemme 2 verbunden.</li>
+</ul>
+<p>Die beiden Drähte, die die Klemmen 1 und 2 des ersten Schalters mit den Klemmen 1 und 2 des zweiten verbinden, heißen <a href="lexique.html#navette">korrespondierende Leitungen</a>. Der Draht, der von der gemeinsamen Klemme des zweiten Schalters zur Lampe geht, ist der <a href="lexique.html#retour-lampe">Schaltdraht</a>, wie bei einer <a href="simple-allumage.html">Ausschaltung</a>.</p>
+
+<h2 id="principe">Wie es funktioniert</h2>
+<p>Die <a href="lexique.html#phase">Phase</a> kommt an der gemeinsamen Klemme des ersten Schalters an. Je nach seiner Stellung geht sie auf die korrespondierende Leitung 1 oder 2. Am anderen Ende verbindet der zweite Schalter seine gemeinsame Klemme entweder mit Leitung 1 oder mit Leitung 2. Die Lampe leuchtet, wenn beide Schalter dieselbe Leitung „wählen“, und ist sonst aus.</p>
+<table>
+  <thead><tr><th>Schalter 1</th><th>Schalter 2</th><th>Lampe</th></tr></thead>
+  <tbody>
+    <tr><td>Stellung 1</td><td>Stellung 1</td><td>An</td></tr>
+    <tr><td>Stellung 1</td><td>Stellung 2</td><td>Aus</td></tr>
+    <tr><td>Stellung 2</td><td>Stellung 1</td><td>Aus</td></tr>
+    <tr><td>Stellung 2</td><td>Stellung 2</td><td>An</td></tr>
+  </tbody>
+</table>
+<p>Unabhängig vom Ausgangszustand ändert das Umlegen des einen oder des anderen Schalters den Zustand der Lampe. Kreuzt man die korrespondierenden Leitungen (Klemme 1 zu Klemme 2), ist die Tabelle einfach umgekehrt: Die Schaltung funktioniert genauso gut. Die Übung unten akzeptiert übrigens beides.</p>
+
+<h2 id="fils">Die Aufgabe jedes Drahts</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Verdrahtungsschema einer Wechselschaltung: Die Phase geht vom Verteiler zur gemeinsamen Klemme C von Wechselschalter 1; zwei korrespondierende Leitungen verbinden die Klemmen 1 und 2 von Wechselschalter 1 mit den Klemmen 1 und 2 von Wechselschalter 2; der Schaltdraht geht von der gemeinsamen Klemme C von Wechselschalter 2 zur Lampe; Neutralleiter und Erde gehen direkt vom Verteiler zur Lampe. Beide Schalter stehen auf Leitung 1, und die Lampe leuchtet.">
+    <rect class="box" x="15" y="40" width="110" height="230" rx="10"/>
+    <text class="b" x="70" y="66" text-anchor="middle">Verteiler</text>
+    <text x="110" y="87" text-anchor="end">L</text>
+    <text x="110" y="220" text-anchor="end">N</text>
+    <text x="110" y="257" text-anchor="end">PE</text>
+    <rect class="box" x="220" y="20" width="130" height="110" rx="10"/>
+    <text class="b" x="285" y="42" text-anchor="middle">Wechsler 1</text>
+    <circle cx="242" cy="82" r="3"/>
+    <circle cx="330" cy="66" r="3"/>
+    <circle cx="330" cy="98" r="3"/>
+    <line x1="242" y1="82" x2="327" y2="67"/>
+    <text class="s" x="242" y="104" text-anchor="middle">C</text>
+    <text class="s" x="330" y="57" text-anchor="middle">1</text>
+    <text class="s" x="330" y="117" text-anchor="middle">2</text>
+    <rect class="box" x="440" y="20" width="130" height="110" rx="10"/>
+    <text class="b" x="505" y="42" text-anchor="middle">Wechsler 2</text>
+    <circle cx="460" cy="66" r="3"/>
+    <circle cx="460" cy="98" r="3"/>
+    <circle cx="548" cy="82" r="3"/>
+    <line x1="548" y1="82" x2="463" y2="67"/>
+    <text class="s" x="460" y="57" text-anchor="middle">1</text>
+    <text class="s" x="460" y="117" text-anchor="middle">2</text>
+    <text class="s" x="548" y="104" text-anchor="middle">C</text>
+    <rect class="box" x="460" y="180" width="160" height="95" rx="10"/>
+    <circle class="f-lit" cx="540" cy="220" r="22"/>
+    <path d="M523 203 L557 237 M523 237 L557 203"/>
+    <text class="b" x="540" y="266" text-anchor="middle">Lampe</text>
+    <path class="ph" d="M125 82 H220"/>
+    <path class="rt" d="M350 66 H440"/>
+    <path class="rt" d="M350 98 H440"/>
+    <path class="rt" d="M570 82 H600 V180"/>
+    <path class="n" d="M125 215 H460"/>
+    <path class="pe" d="M125 252 H460"/>
+    <path class="pe2" d="M125 252 H460"/>
+    <text class="m" x="132" y="76">Phase (braun)</text>
+    <text class="m" x="395" y="60" text-anchor="middle">Korresp. 1</text>
+    <text class="m" x="395" y="114" text-anchor="middle">Korresp. 2</text>
+    <text class="m" x="592" y="158" text-anchor="end">Schaltdraht</text>
+    <text class="m" x="135" y="207">Neutralleiter (blau)</text>
+    <text class="m" x="135" y="244">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Beide Schalter „wählen“ die korrespondierende Leitung 1: Der Strom fließt und die Lampe leuchtet. Das Umlegen des einen oder des anderen schickt den Strom auf die andere Leitung, wo er nicht mehr erwartet wird: Die Lampe geht aus.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Draht</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → gemeinsame Klemme von Schalter 1</td><td>Braun (oder Schwarz, Grau)</td></tr>
+    <tr><td>Korrespondierende Leitungen (2)</td><td>Klemmen 1 und 2 von Schalter 1 → Klemmen 1 und 2 von Schalter 2</td><td>Schwarz und Grau, zum Beispiel</td></tr>
+    <tr><td>Schaltdraht</td><td>Gemeinsame Klemme von Schalter 2 → Lampe (Klemme L)</td><td>Schwarz, Grau oder Braun</td></tr>
+    <tr><td>Neutralleiter</td><td>Verteiler → Lampe</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Verteiler → Lichtpunkt</td><td>Nur Grün-Gelb</td></tr>
+  </tbody>
+</table>
+<p>Der <a href="lexique.html#neutre">Neutralleiter</a> läuft nie über die Schalter: Er geht direkt zur Lampe. Die Farben der korrespondierenden Leitungen und des Schaltdrahts sind nur Gewohnheit, bis auf zwei Regeln der A.O.E.A.: nie Grün-Gelb, und kein Blau in einem Stromkreis mit Neutralleiter (A.O.E.A., 5.1.6.2).</p>
+
+<h2 id="etapes">Schritt für Schritt anschließen</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong>, im Verteiler, verhindern, dass er versehentlich wieder eingeschaltet wird, dann mit einem geeigneten Prüfgerät die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>gemeinsame Klemme</strong> jedes Schalters ermitteln (Kennzeichnung oder Anleitung).</li>
+  <li>Die Phase zur gemeinsamen Klemme von Schalter 1 führen.</li>
+  <li>Die beiden korrespondierenden Leitungen zwischen den Klemmen 1 und 2 der beiden Schalter ziehen.</li>
+  <li>Die gemeinsame Klemme von Schalter 2 mit der Klemme L der Lampe verbinden.</li>
+  <li>Neutralleiter und Erde zur Lampe führen.</li>
+  <li>Den Strom wieder einschalten und die vier Kombinationen ausprobieren.</li>
+</ol>
+
+<h2 id="variantes">Die Verdrahtungsvarianten</h2>
+<p>Das elektrische Schema ist immer dasselbe, aber der Weg der Drähte hängt vom Ort der Dosen ab:</p>
+<ul>
+  <li><strong>In Kette</strong>: Die Phase geht vom Verteiler zu Schalter 1, die korrespondierenden Leitungen gehen zu Schalter 2, und der Schaltdraht geht von Schalter 2 zur Lampe. Das ist die Schaltung der Übung.</li>
+  <li><strong>Alles in der Deckendose</strong>: Phase, Neutralleiter und Erde kommen in einer <a href="lexique.html#boite-de-derivation">Abzweigdose</a> nahe der Lampe an. Von dieser Dose gehen zu jedem Schalter drei Leiter: zum ersten die Phase und die beiden korrespondierenden Leitungen; zum zweiten die beiden korrespondierenden Leitungen und der Schaltdraht. Die korrespondierenden Leitungen werden in der Dose miteinander verbunden.</li>
+  <li><strong>Lampe zwischen den beiden Schaltern</strong>: häufig in einem Flur. Die korrespondierenden Leitungen laufen dann durch die Dose der Lampe, wo sie einfach verlängert werden.</li>
+</ul>
+<p>Unabhängig von der Variante verbinden Sie die Drähte in zugänglichen Dosen, mit passenden Verbindungsklemmen: siehe <a href="tubes-et-boites.html">Rohre und Dosen</a>.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Gemeinsame Klemme falsch ermittelt</strong>: Die Phase oder der Schaltdraht kommt an einer Klemme der korrespondierenden Leitungen an. Die Lampe funktioniert dann nur in bestimmten Stellungen, oder nur ein Schalter bedient sie.</li>
+  <li><strong>Neutralleiter in die Schalter geführt</strong>: Die Schalter schalten dann den Neutralleiter statt der Phase, und die ausgeschaltete Lampe kann unter Spannung bleiben. Das ist verboten (A.O.E.A., 5.3.3.2 c): Der Neutralleiter geht direkt zur Lampe.</li>
+  <li><strong>Phase und Neutralleiter zusammengeführt</strong>, versehentlich in derselben Verbindungsklemme: Das ist ein <a href="lexique.html#court-circuit">Kurzschluss</a>, und der Leitungsschutzschalter löst beim Wiedereinschalten aus.</li>
+  <li><strong>Blaue korrespondierende Leitungen</strong>: Die Schaltung funktioniert, aber dieser spannungsführende Draht wird für einen Neutralleiter gehalten. In einem Stromkreis mit Neutralleiter behält die A.O.E.A. Blau dem Neutralleiter vor (A.O.E.A., 5.1.6.2).</li>
+</ul>
+
+<h2 id="plus-de-points">Und für drei oder mehr Stellen?</h2>
+<p>Für eine dritte Bedienstelle setzt man einen <a href="lexique.html#inverseur">Kreuzschalter</a> in die korrespondierenden Leitungen ein: siehe <a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten</a>. Darüber hinaus sind der <a href="telerupteur.html">Stromstoßschalter</a> und seine Taster einfacher zu verdrahten.</p>
+<p>In einem Einstrich-Schema wird die Wechselschaltung als zwei Schalter in Kette vor dem Lichtpunkt gezeichnet. Jede neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="controle-organisme-agree.html">zugelassenen Stelle</a> kontrolliert.</p>

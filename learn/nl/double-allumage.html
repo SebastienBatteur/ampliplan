@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "De serieschakeling",
+  "pageTitle": "Een serieschakeling bedraden (schema en oefening) — Ampliplan",
+  "description": "Een dubbele schakelaar om twee lampen afzonderlijk te bedienen: klemmen, lampdraden, kleuren, varianten en interactieve bedradingsoefening.",
+  "rubrique": "cablages",
+  "order": 2,
+  "exercise": "double-allumage",
+  "related": ["simple-allumage", "va-et-vient", "couleurs-des-fils", "serie-et-parallele"],
+  "retenir": [
+    "Een dubbele schakelaar (serieschakelaar), dat zijn twee enkelpolige schakelaars in één behuizing, met een <strong>gemeenschappelijke aanvoer van de fase</strong>.",
+    "Elke toets heeft zijn eigen <strong>lampdraad</strong>: er zijn dus drie geleiders nodig tussen de schakelaar en de lampen (fase, lampdraad 1, lampdraad 2), plus de nulgeleider en de aarding aan de kant van de lampen.",
+    "De nulgeleider en de aarding gaan rechtstreeks naar de lampen, zonder langs de schakelaar te passeren.",
+    "De lampdraden onderscheidt u door hun kleur (zwart, grijs) of door een merkteken: nooit in blauw of groen-geel."
+  ],
+  "faq": [
+    { "q": "Wat is het verschil tussen een dubbele schakelaar en een dubbele wisselschakelaar?", "a": "De dubbele schakelaar bedient twee stroombanen vanaf één plaats. De dubbele wisselschakelaar brengt twee wisselschakelaars samen in één behuizing: elke toets bedient zijn lamp vanaf twee plaatsen, met twee wisseldraden per toets." },
+    { "q": "Kan ik een lamp en een ventilator bedienen met een dubbele schakelaar?", "a": "Ja, dat is een gebruikelijke toepassing, bijvoorbeeld in een badkamer of een wc: één toets voor de verlichting, de andere voor de afzuigventilator. Het principe is hetzelfde, de ventilator neemt de plaats in van de tweede lamp; raadpleeg de handleiding ervan, sommige modellen vragen bovendien een permanente voeding." },
+    { "q": "Zijn er twee vermogensschakelaars nodig voor een serieschakeling?", "a": "Nee. De twee lampen hangen meestal aan dezelfde verlichtingsstroombaan, beveiligd door één vermogensschakelaar in het verdeelbord. De dubbele schakelaar scheidt alleen de bediening." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van schakelmateriaal (dubbele schakelaars, klemmen en markering)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Met de serieschakeling bedient u <strong>twee lampen, of twee groepen lampen, afzonderlijk</strong> vanaf dezelfde plaats, met één enkele behuizing: de dubbele schakelaar. U vindt ze overal waar twee verlichtingen dezelfde muur delen: plafondlamp en wandlampen in een woonkamer, algemene verlichting en spots in een keuken, lamp en ventilator in een badkamer.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een dubbele schakelaar, dat zijn twee enkelpolige <a href="lexique.html#interrupteur">schakelaars</a> onder één afdekplaat, met twee toetsen. Binnenin delen de twee schakelaars dezelfde aanvoer van de <a href="lexique.html#phase">fase</a>: u brengt dus maar één fasedraad aan. Elke toets heeft daarna zijn eigen uitgang, die naar “zijn” lamp vertrekt.</p>
+<p>De schakeling is niets anders dan twee <a href="simple-allumage.html">enkelpolige schakelingen</a> naast elkaar. Als u een enkelpolige schakeling kunt bedraden, kunt u ook een serieschakeling bedraden: u moet alleen de twee uitgangen niet door elkaar halen.</p>
+
+<h2 id="bornes">De klemmen van de dubbele schakelaar</h2>
+<p>Een dubbele schakelaar heeft meestal drie klemmen:</p>
+<ul>
+  <li><strong>L</strong> (of een klem gemarkeerd met een inkomende pijl): de aanvoer van de fase, gemeenschappelijk voor de twee toetsen. Op sommige modellen zijn er twee klemmen L die binnenin met elkaar verbonden zijn; u gebruikt er maar één, of de andere dient om door te lussen naar een ander toestel.</li>
+  <li><strong>1</strong>: de uitgang van toets 1, naar lamp 1.</li>
+  <li><strong>2</strong>: de uitgang van toets 2, naar lamp 2.</li>
+</ul>
+<p>De markering verschilt van fabrikant tot fabrikant (L, 1, 2 of pijlen, soms een klein schema op de achterkant van het toestel). Bij twijfel is de handleiding of het schema dat op het mechanisme gedrukt staat doorslaggevend.</p>
+
+<h2 id="fils">De rol van elke draad</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Bedradingsschema van een serieschakeling: de fase gaat van het verdeelbord naar klem L van de dubbele schakelaar; klem 1 vertrekt naar lamp 1 via lampdraad 1, klem 2 naar lamp 2 via lampdraad 2; de nulgeleider en de aarding gaan van het verdeelbord naar lamp 1 en dan naar lamp 2. Toets 1 is gesloten en lamp 1 brandt; toets 2 is open en lamp 2 is uit.">
+    <rect class="box" x="20" y="40" width="130" height="230" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Verdeelbord</text>
+    <text x="132" y="115" text-anchor="end">L</text>
+    <text x="132" y="205" text-anchor="end">N</text>
+    <text x="132" y="245" text-anchor="end">PE</text>
+    <rect class="box" x="240" y="20" width="170" height="78" rx="10"/>
+    <text class="b" x="325" y="40" text-anchor="middle">Dubbele schakelaar</text>
+    <path class="thin" d="M262 73 V60 H358"/>
+    <circle cx="262" cy="76" r="3"/>
+    <circle cx="322" cy="76" r="3"/>
+    <circle cx="380" cy="76" r="3"/>
+    <line x1="300" y1="60" x2="320" y2="73"/>
+    <line x1="358" y1="60" x2="384" y2="52"/>
+    <text class="s" x="254" y="80" text-anchor="end">L</text>
+    <text class="s" x="314" y="80" text-anchor="end">1</text>
+    <text class="s" x="372" y="80" text-anchor="end">2</text>
+    <rect class="box" x="300" y="170" width="130" height="100" rx="10"/>
+    <circle class="f-lit" cx="365" cy="210" r="22"/>
+    <path d="M348 193 L382 227 M348 227 L382 193"/>
+    <text class="b" x="365" y="262" text-anchor="middle">Lamp 1</text>
+    <rect class="box" x="480" y="170" width="130" height="100" rx="10"/>
+    <circle cx="545" cy="210" r="22"/>
+    <path d="M528 193 L562 227 M528 227 L562 193"/>
+    <text class="b" x="545" y="262" text-anchor="middle">Lamp 2</text>
+    <path class="ph" d="M150 110 H262 V98"/>
+    <path class="rt" d="M322 98 V170"/>
+    <path class="rt" d="M380 98 V120 H545 V170"/>
+    <path class="n" d="M150 200 H300"/>
+    <path class="n" d="M430 200 H480"/>
+    <path class="pe" d="M150 240 H300"/>
+    <path class="pe2" d="M150 240 H300"/>
+    <path class="pe" d="M430 240 H480"/>
+    <path class="pe2" d="M430 240 H480"/>
+    <text class="m" x="160" y="102">fase (bruin)</text>
+    <text class="m" x="330" y="150">lampdraad 1 (zwart)</text>
+    <text class="m" x="440" y="112">lampdraad 2 (grijs)</text>
+    <text class="m" x="160" y="192">nulgeleider (blauw)</text>
+    <text class="m" x="160" y="232">aarding (groen-geel)</text>
+  </svg>
+  <figcaption>Twee enkelpolige schakelingen die dezelfde fase delen: elke toets heeft zijn eigen lampdraad naar zijn lamp. Hier is toets 1 gesloten (lamp 1 brandt) en toets 2 open (lamp 2 is uit).</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Draad</th><th>Van → naar</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>Verdeelbord → schakelaar (klem L)</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>Lampdraad 1</td><td>Schakelaar (klem 1) → lamp 1 (klem L)</td><td>Zwart</td></tr>
+    <tr><td>Lampdraad 2</td><td>Schakelaar (klem 2) → lamp 2 (klem L)</td><td>Grijs (of gemarkeerd zwart)</td></tr>
+    <tr><td>Nulgeleider</td><td>Verdeelbord → lamp 1 → lamp 2</td><td>Blauw</td></tr>
+    <tr><td>Aarding</td><td>Verdeelbord → elk lichtpunt</td><td>Groen-geel, uitsluitend</td></tr>
+  </tbody>
+</table>
+<p>De twee draden die uit de schakelaar komen, zijn <a href="lexique.html#retour-lampe">lampdraden</a>. Twee verschillende kleuren gebruiken (zwart en grijs, bijvoorbeeld) voorkomt dat u ze verwart in de plafonddoos, en helpt wie er over tien jaar aan werkt. Blauw blijft voorbehouden aan de nulgeleider, aangezien de stroombaan er een heeft, en groen-geel aan de aarding (AREI, 5.1.6.2): zie <a href="couleurs-des-fils.html">De kleuren van de draden</a>.</p>
+
+<h2 id="etapes">Stap voor stap bedraden</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze per vergissing weer ingeschakeld wordt, en dan de afwezigheid van spanning nagaan met een geschikte tester.</li>
+  <li>De <strong>fase</strong> (bruin) naar klem L van de dubbele schakelaar brengen.</li>
+  <li>Klem 1 verbinden met klem L van lamp 1 (zwarte lampdraad).</li>
+  <li>Klem 2 verbinden met klem L van lamp 2 (grijze lampdraad).</li>
+  <li>De <strong>nulgeleider</strong> (blauw) naar lamp 1 brengen, en dan van lamp 1 naar lamp 2, of van de <a href="lexique.html#boite-de-derivation">aftakdoos</a> naar elke lamp.</li>
+  <li>De <strong>aarding</strong> (groen-geel) naar elk lichtpunt brengen.</li>
+  <li>De stroom weer inschakelen en elke toets afzonderlijk proberen, daarna de twee samen.</li>
+</ol>
+<p>In de oefening hieronder worden de vier combinaties nagegaan: alles uit, alleen toets 1, alleen toets 2, beide toetsen.</p>
+
+<h2 id="cables">Hoeveel geleiders tussen de schakelaar en de lampen?</h2>
+<p>Tussen de schakelaar en de plafonddoos zijn minstens <strong>drie geleiders</strong> nodig: de fase en de twee lampdraden. De nulgeleider heeft in de schakelaar niets te zoeken: hij gaat rechtstreeks naar de lampen. Aan de kant van de lampen krijgt elk lichtpunt zijn lampdraad, de nulgeleider en de aarding.</p>
+<p>Met draden in een buis kiest u de kleuren vrij: een bruine, een zwarte, een grijze. Met een kabel kiest u er een waarvan de kleuren toelaten blauw voor de nulgeleider en groen-geel voor de aarding te houden. Zie <a href="types-de-cables.html">De soorten kabels</a> en <a href="tubes-et-boites.html">Buizen en dozen</a>.</p>
+
+<h2 id="variantes">De varianten</h2>
+<ul>
+  <li><strong>Twee groepen lampen</strong>: elke toets kan meerdere lampen bedienen, <a href="serie-et-parallele.html">parallel</a> aangesloten op zijn lampdraad. Bijvoorbeeld toets 1 voor drie spots van 5 W boven het werkblad, toets 2 voor de plafondlamp.</li>
+  <li><strong>Lamp en ventilator</strong>: de tweede toets bedient de afzuigventilator van een badkamer. Sommige afzuigventilatoren met tijdvertraging vragen bovendien een permanente fase: volg de handleiding.</li>
+  <li><strong>Dubbele wisselschakeling</strong>: twee <a href="va-et-vient.html">wisselschakelaars</a> in één behuizing, om twee lampen vanaf twee plaatsen te bedienen. Elke toets heeft dan zijn gemeenschappelijke klem en zijn twee wisseldraden.</li>
+</ul>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Verwisselde lampdraden</strong>: de linkertoets zet de rechterlamp aan. Dat is niet gevaarlijk, maar wel verwarrend; merk de draden voordat u de dozen sluit.</li>
+  <li><strong>Nulgeleider via de schakelaar</strong>: een toets zou de nulgeleider onderbreken in plaats van de fase, en de gedoofde lamp zou onder spanning blijven. Het AREI verbiedt dat (AREI, 5.3.3.2 c).</li>
+  <li><strong>Fase op een uitgangsklem</strong> in plaats van op klem L: de lamp van die uitgang blijft permanent branden, en de andere lamp gaat alleen aan als de twee toetsen ingedrukt zijn.</li>
+  <li><strong>Vergeten aarding</strong> op een van de twee lichtpunten, vaak het tweede, dat achteraf toegevoegd werd.</li>
+</ul>
+<p>Zoals voor elke verlichtingsstroombaan wordt de keuring van een nieuwe installatie, net als die van een belangrijke wijziging of uitbreiding, uitgevoerd door een <a href="controle-organisme-agree.html">erkend organisme</a>.</p>

@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Der Bewegungsmelder",
+  "pageTitle": "Einen Bewegungsmelder anschließen (2 oder 3 Drähte) — Ampliplan",
+  "description": "Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.",
+  "rubrique": "cablages",
+  "order": 7,
+  "exercise": "detecteur-de-mouvement",
+  "related": ["minuterie", "simple-allumage", "scenarios-home-assistant", "couleurs-des-fils"],
+  "retenir": [
+    "Ein Bewegungsmelder ersetzt den Schalter: Er schaltet die Lampe ein, wenn er eine Wärmequelle sich bewegen sieht, und schaltet sie nach einer einstellbaren Zeit wieder aus.",
+    "Das Modell mit <strong>3 Drähten</strong> erhält die Phase und den Neutralleiter und schickt die Phase über seinen Ausgang zur Lampe: Er braucht an seinem Platz einen Neutralleiter.",
+    "Das Modell mit <strong>2 Drähten</strong> wird anstelle eines einfachen Schalters ohne Neutralleiter angeschlossen, ist aber bei kleinen LED-Lasten heikler.",
+    "Die üblichen Einstellungen: Einschaltdauer, Helligkeitsschwelle, Empfindlichkeit oder Reichweite."
+  ],
+  "faq": [
+    { "q": "Mein Melder mit 2 Drähten lässt die LED blinken oder glimmen: Warum?", "a": "Ein Melder mit 2 Drähten versorgt sich über einen kleinen Strom, der durch die Lampe fließt, auch wenn sie aus ist. Bei LED mit geringer Leistung reicht dieser Strom, um sie glimmen oder blinken zu lassen. Beachten Sie die vom Hersteller angegebene Mindestlast; manche bieten ein Kompensationsmodul an, das in der Nähe der Lampe angebracht wird. Andernfalls löst ein Melder mit 3 Drähten das Problem, sofern ein Neutralleiter vorhanden ist." },
+    { "q": "Kann man die Beleuchtung bei einem Melder dauerhaft einschalten?", "a": "Ja. Viele Melder haben eine Stellung für Dauerlicht oder einen Eingang für einen Taster. Man kann auch einen Schalter parallel zum Ausgang des Melders legen, zwischen Phase und Schaltdraht, um dauerhaft einzuschalten: Folgen Sie der Anleitung des Melders." },
+    { "q": "Was ist der Unterschied zwischen Bewegungsmelder und Präsenzmelder?", "a": "Beide nutzen oft dasselbe Infrarotprinzip. Der Präsenzmelder ist empfindlicher: Er nimmt kleine Bewegungen wahr, etwa die einer Person, die an einem Schreibtisch sitzt. Der Bewegungsmelder eignet sich für Durchgangsbereiche: Einfahrt, Garage, Flur." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Hersteller von Bewegungsmeldern (Anschluss mit 2 und 3 Drähten, Mindest- und Höchstlasten, Einstellungen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Der <a href="lexique.html#detecteur-de-mouvement">Bewegungsmelder</a> schaltet die Beleuchtung ein, wenn jemand vorbeigeht, und schaltet sie von selbst aus, wenn niemand mehr da ist. Man installiert ihn in einer Einfahrt, vor einer Haustür, in einer Garage, einem Keller oder einem Flur. Elektrisch nimmt er den Platz des <a href="lexique.html#interrupteur">Schalters</a> ein.</p>
+
+<h2 id="principe">Wie er erkennt</h2>
+<p>Die meisten Melder im Haushalt arbeiten mit <strong>passivem Infrarot</strong>: Ein Sensor hinter einer Facettenlinse nimmt die Wärmestrahlung von Menschen und Tieren wahr. Er reagiert nicht auf eine unbewegte Wärme, sondern auf eine Wärmequelle, die sich von einer Zone seines Erfassungsbereichs in eine andere <strong>bewegt</strong>. Er erkennt daher eine Person, die an ihm vorbeigeht, besser als eine Person, die direkt auf ihn zugeht.</p>
+<p>Wenn er eine Bewegung erkennt, schließt der Melder einen internen Kontakt, der die Lampe versorgt. Er lässt sie während der eingestellten Zeit eingeschaltet und startet diese Zeit neu, solange er Bewegung sieht. Am Ende schaltet er sie aus.</p>
+
+<h2 id="trois-fils">Der Melder mit 3 Drähten</h2>
+<p>Das ist das am einfachsten zu verstehende Modell, und das der Übung unten. Er hat drei Klemmen:</p>
+<table>
+  <thead><tr><th>Klemme</th><th>Aufgabe</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>L</td><td>Zuleitung der Phase, die den Melder und seinen Kontakt versorgt</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>N</td><td>Neutralleiter: versorgt die Elektronik des Melders</td><td>Blau</td></tr>
+    <tr><td>Ausgang (oft mit einem Pfeil, L’ oder R gekennzeichnet)</td><td>Geschaltete Phase zur Lampe: Das ist der Schaltdraht</td><td>Schwarz oder grau</td></tr>
+  </tbody>
+</table>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Anschlussschema eines Bewegungsmelders mit 3 Drähten: Die Phase geht vom Verteiler zur Klemme L des Melders, der Neutralleiter zu seiner Klemme N und zur Lampe; der mit einem Pfeil gekennzeichnete Ausgang des Melders geht über den Schaltdraht zur Lampe; die Erde geht vom Verteiler zur Lampe. Eine Bewegung wird erkannt: Der interne Kontakt verbindet L mit dem Ausgang und die Lampe leuchtet.">
+    <rect class="box" x="20" y="40" width="130" height="230" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Verteiler</text>
+    <text x="132" y="135" text-anchor="end">L</text>
+    <text x="132" y="180" text-anchor="end">N</text>
+    <text x="132" y="240" text-anchor="end">PE</text>
+    <rect class="box" x="250" y="20" width="170" height="90" rx="10"/>
+    <text class="b" x="335" y="42" text-anchor="middle">Melder</text>
+    <circle cx="275" cy="90" r="3"/>
+    <circle cx="335" cy="90" r="3"/>
+    <circle cx="400" cy="70" r="3"/>
+    <path d="M275 87 V70 H397"/>
+    <text class="s" x="263" y="94" text-anchor="end">L</text>
+    <text class="s" x="347" y="94">N</text>
+    <text class="s" x="400" y="58" text-anchor="middle">→</text>
+    <text class="s" x="335" y="62" text-anchor="middle">Kontakt zu</text>
+    <rect class="box" x="480" y="150" width="140" height="110" rx="10"/>
+    <circle class="f-lit" cx="550" cy="205" r="22"/>
+    <path d="M533 188 L567 222 M533 222 L567 188"/>
+    <text class="b" x="550" y="250" text-anchor="middle">Lampe</text>
+    <path class="ph" d="M150 130 H275 V110"/>
+    <path class="n" d="M150 175 H480"/>
+    <path class="n" d="M335 175 V110"/>
+    <circle class="f-ink" cx="335" cy="175" r="4"/>
+    <path class="rt" d="M420 70 H590 V150"/>
+    <path class="pe" d="M150 235 H480"/>
+    <path class="pe2" d="M150 235 H480"/>
+    <text class="m" x="165" y="122">Phase (braun)</text>
+    <text class="m" x="165" y="167">Neutralleiter (blau)</text>
+    <text class="m" x="440" y="62">Schaltdraht</text>
+    <text class="m" x="165" y="227">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Der Melder mit 3 Drähten erhält die Phase (L) und den Neutralleiter (N), um seine Elektronik zu versorgen; sieht er eine Bewegung, verbindet er L mit seinem Ausgang, der die Lampe über den Schaltdraht versorgt.</figcaption>
+</figure>
+<p>Die Lampe erhält den Schaltdraht vom Ausgang des Melders, den <a href="lexique.html#neutre">Neutralleiter</a> und die Erde. Der Melder schaltet so die <a href="lexique.html#phase">Phase</a>, wie ein Schalter. Entscheidend ist, dass am Platz des Melders ein Neutralleiter vorhanden sein muss: Das ist schon bei der Verkabelung vorzusehen, indem man Phase, Neutralleiter und Schaltdraht bis zu ihm führt. Sehen Sie auch die Erde im Kabel vor: Sie ist unverzichtbar, wenn der Melder der Schutzklasse I angehört (mit Erdungsklemme), und ein Kabel, das sie enthält, lässt alle Möglichkeiten offen.</p>
+<p>Achtung: Der Melder schaltet nur, wenn er versorgt ist. Ohne Neutralleiter bleibt er untätig. Die Übung simuliert das: Solange L und N nicht richtig angeschlossen sind, schaltet die Bewegung nichts ein.</p>
+
+<h2 id="deux-fils">Der Melder mit 2 Drähten</h2>
+<p>Der Melder mit 2 Drähten wird genau anstelle eines einfachen Schalters angeschlossen: Die Phase kommt an eine Klemme, der Schaltdraht geht von der anderen ab. Kein Neutralleiter nötig, was ihn bei einer Renovierung praktisch macht, wenn man einen vorhandenen Schalter ersetzt.</p>
+<p>Um seine Elektronik zu versorgen, lässt er einen kleinen Dauerstrom durch die Lampe fließen, auch wenn sie aus ist. Bei einer Glühlampe war dieser Strom nicht zu sehen. Bei LED mit geringer Leistung kann er sie glimmen oder blinken lassen. Die Hersteller geben daher eine <strong>Mindestlast</strong> an, zum Beispiel einige Watt, und bieten manchmal ein Kompensationsmodul an, das parallel zur Lampe angeschlossen wird. Lesen Sie die Anleitung vor dem Kauf: Das ist die häufigste Quelle von Ärger.</p>
+<p>Folge für die Sicherheit: Bei einem Melder mit 2 Drähten bleibt die ausgeschaltete Lampe über die Elektronik des Melders mit der Phase verbunden. Bevor Sie die Lampe oder ihre Fassung berühren, schalten Sie den Stromkreis im Verteiler ab, wie bei jeder anderen Schaltung.</p>
+<p>Kurz gesagt: Wenn Sie an der Bedienstelle einen Neutralleiter haben, bevorzugen Sie das Modell mit 3 Drähten; andernfalls wählen Sie ein Modell mit 2 Drähten, das zu Ihren LED passt.</p>
+
+<h2 id="reglages">Die Einstellungen</h2>
+<ul>
+  <li><strong>Dauer</strong>: je nach Modell von einigen Sekunden bis zu mehreren Minuten. Für eine Einfahrt reichen oft ein bis zwei Minuten.</li>
+  <li><strong>Helligkeitsschwelle</strong> (in Lux): Nur unterhalb dieser Schwelle schaltet der Melder ein. So vermeidet man, am helllichten Tag einzuschalten.</li>
+  <li><strong>Empfindlichkeit oder Reichweite</strong>: zu verringern, wenn der Melder wegen einer Katze, Ästen im Wind oder Autos auf der Straße auslöst.</li>
+</ul>
+<p>Stellen Sie Reichweite und Ausrichtung bei Tag ein, dann die Helligkeitsschwelle bei Einbruch der Dunkelheit.</p>
+
+<h2 id="installation">Wo und wie man ihn installiert</h2>
+<ul>
+  <li><strong>Höhe und Ausrichtung</strong>: Halten Sie die vom Hersteller empfohlene Höhe ein und richten Sie ihn so aus, dass man <em>an</em> ihm vorbeigeht und nicht auf ihn zu.</li>
+  <li><strong>Außenbereich</strong>: Wählen Sie ein Modell mit einer für Regen geeigneten <a href="lexique.html#indice-de-protection">Schutzart</a> und eine wasserdichte Anschlussdose.</li>
+  <li><strong>Mehrere Melder</strong> für dieselbe Lampe: Je nach Modell verbindet man ihre Ausgänge parallel oder verwendet ein Master-Slave-System. Die Anleitung gibt an, was erlaubt ist.</li>
+  <li><strong>Höchstlast</strong>: Die zulässige Lampenleistung steht in der Anleitung, oft niedriger für LED als für klassische Lampen.</li>
+</ul>
+
+<h2 id="etapes">Einen Melder mit 3 Drähten Schritt für Schritt anschließen</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong> im Verteiler, gegen versehentliches Wiedereinschalten sichern, dann die Spannungsfreiheit mit einem geeigneten Prüfgerät feststellen.</li>
+  <li>Die Phase (braun) an die Klemme L des Melders und den Neutralleiter (blau) an seine Klemme N anschließen.</li>
+  <li>Den Ausgang des Melders mit der Klemme L der Lampe verbinden (Schaltdraht schwarz oder grau).</li>
+  <li>Neutralleiter und Erde (grün-gelb) zur Lampe führen.</li>
+  <li>Den Strom wieder einschalten und am Melder vorbeigehen.</li>
+</ol>
+<p>Der Melder lässt sich gut mit dem <a href="minuterie.html">Treppenlichtautomaten</a> und der Hausautomation kombinieren, wo er auch als Präsenzsensor dient: siehe <a href="scenarios-home-assistant.html">Szenarien, Sensoren und Home Assistant</a>. Jede neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="controle-organisme-agree.html">zugelassenen Stelle</a> kontrolliert.</p>

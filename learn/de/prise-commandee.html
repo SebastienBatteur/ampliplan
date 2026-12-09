@@ -1,0 +1,130 @@
+<!--
+{
+  "title": "Die über einen Schalter geschaltete Steckdose",
+  "pageTitle": "Eine geschaltete Steckdose verdrahten (Schema und Übung) — Ampliplan",
+  "description": "Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.",
+  "rubrique": "cablages",
+  "order": 10,
+  "exercise": "prise-commandee",
+  "related": ["prise-de-courant", "simple-allumage", "relais-connectes", "plan-de-position"],
+  "retenir": [
+    "Eine geschaltete Steckdose wird wie eine Ausschaltung verdrahtet: Der Schalter unterbricht die <strong>Phase</strong>, Neutralleiter und Erde gehen direkt zur Steckdose.",
+    "Sie bleibt eine Steckdose: <strong>2,5 mm²</strong> auf dem ganzen Weg, auch bis zum Schalter, hinter einem Leitungsschutzschalter von höchstens 20 A.",
+    "Der Schalter muss den Strom dessen vertragen, was angeschlossen wird: Prüfen Sie seine Kennzeichnung.",
+    "Sie zählt als eine Steckdosenstelle innerhalb der Grenze von 8 pro Stromkreis.",
+    "Kennzeichnen Sie sie (Abdeckung, Etikett, Plan), damit niemand eine Gefriertruhe daran anschließt."
+  ],
+  "faq": [
+    { "q": "Darf man eine Steckdose vom Beleuchtungsstromkreis aus schalten?", "a": "Nicht, wenn dieser Stromkreis in 1,5 mm² ausgeführt ist: Die A.O.E.A. behält 1,5 mm² Stromkreisen ohne jede Steckdose vor (A.O.E.A., 5.2.1.2), selbst wenn sie mit 16 A abgesichert sind. Ein gemischter Stromkreis aus Steckdosen und Beleuchtung ist erlaubt, folgt dann aber vollständig den Regeln für Steckdosen: überall 2,5 mm², höchstens 20 A, höchstens 8 Stellen (A.O.E.A., 5.3.5.2 b). Am einfachsten ist es immer noch, die geschaltete Steckdose an einen Steckdosenstromkreis in 2,5 mm² zu legen, mit einem Schaltdraht ebenfalls in 2,5 mm²." },
+    { "q": "Kann man eine Steckdose von zwei Stellen aus schalten?", "a": "Ja: Man ersetzt den einfachen Schalter durch zwei Wechselschalter oder verwendet einen Stromstoßschalter, der von Tastern gesteuert wird. Das Prinzip bleibt dasselbe: Nur die Phase wird geschaltet." },
+    { "q": "Gibt es eine Lösung, ohne ein neues Kabel zu ziehen?", "a": "Ja: eine vernetzte Steckdose oder ein Funkmodul, das von einem kabellosen Schalter gesteuert wird. Das ist praktisch in einer Mietwohnung oder bei einer leichten Renovierung, hängt aber von einer Batterie oder einer App ab. Siehe den Artikel über Relais und vernetzte Module." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Unterlagen der Schalterhersteller (Nennstrom der Kontakte)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">In einem Wohnzimmer oder Schlafzimmer ist es angenehm, die Stehlampe vom Schalter an der Tür aus einzuschalten. Die klassische Lösung ist die <strong>geschaltete Steckdose</strong>: eine gewöhnliche Steckdose, deren Versorgung über einen Schalter läuft. Die Schaltung verbindet zwei bereits bekannte Dinge: die <a href="simple-allumage.html">Ausschaltung</a> und die <a href="prise-de-courant.html">Steckdose</a>.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Der <a href="lexique.html#interrupteur">Schalter</a> liegt in der <a href="lexique.html#phase">Phase</a>, zwischen dem Verteiler und der Steckdose. Ist er offen, wird die Steckdose nicht mehr versorgt, und die daran angeschlossene Lampe erlischt. Ist er geschlossen, erhält die Steckdose die Phase, und die Lampe leuchtet, sofern ihr eigener Schalter auf „Ein“ geblieben ist.</p>
+<p>Der <a href="lexique.html#neutre">Neutralleiter</a> (blau) und der Schutzleiter (grün-gelb) laufen nicht über den Schalter: Sie gehen direkt zur Steckdose. Man schaltet nie den Neutralleiter allein: Die A.O.E.A. verbietet, ein einpoliges Schaltgerät in den Neutralleiter zu setzen (A.O.E.A., 5.3.3.2 c), denn die „ausgeschaltete“ Steckdose bliebe mit der Phase verbunden.</p>
+<p>Oft hat der Raum am selben Stromkreis auch <strong>Dauersteckdosen</strong>, die immer unter Spannung stehen. Das stellt die Übung dar: eine geschaltete Steckdose und eine Dauersteckdose.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Verdrahtungsschema: Die braune Phase geht vom Verteiler zum Schalter und über eine Abzweigung direkt zur Dauersteckdose. Der schwarze oder graue Schaltdraht führt vom Schalter zur geschalteten Steckdose. Der blaue Neutralleiter und die grün-gelbe Erde gehen vom Verteiler zu beiden Steckdosen, ohne über den Schalter zu laufen.">
+    <rect class="box" x="20" y="60" width="110" height="210" rx="10"/>
+    <text class="b" x="75" y="85" text-anchor="middle">Verteiler</text>
+    <text x="122" y="115" text-anchor="end">L</text>
+    <text x="122" y="215" text-anchor="end">N</text>
+    <text x="122" y="245" text-anchor="end">PE</text>
+    <rect class="box" x="240" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="295" y="42" text-anchor="middle">Schalter</text>
+    <circle cx="272" cy="64" r="3"/>
+    <circle cx="318" cy="64" r="3"/>
+    <line x1="272" y1="64" x2="318" y2="64"/>
+    <rect class="box" x="170" y="150" width="100" height="120" rx="10"/>
+    <rect class="box" x="490" y="150" width="110" height="120" rx="10"/>
+    <path class="ph" d="M130 110 H272 V82"/>
+    <path class="ph" d="M220 110 V180"/>
+    <path class="rt" d="M318 82 V110 H545 V180"/>
+    <path class="n" d="M130 210 H545"/>
+    <path class="pe" d="M130 240 H545"/>
+    <path class="pe2" d="M130 240 H545"/>
+    <circle class="f-ink" cx="220" cy="110" r="4"/>
+    <circle class="f-ink" cx="220" cy="180" r="4"/>
+    <circle class="f-ink" cx="220" cy="210" r="4"/>
+    <circle class="f-ink" cx="220" cy="240" r="4"/>
+    <circle class="f-ink" cx="545" cy="180" r="4"/>
+    <circle class="f-ink" cx="545" cy="210" r="4"/>
+    <circle class="f-ink" cx="545" cy="240" r="4"/>
+    <text class="m" x="140" y="102">Phase</text>
+    <text class="m" x="360" y="102">Schaltdraht (schwarz/grau)</text>
+    <text class="m" x="300" y="202">Neutralleiter (blau)</text>
+    <text class="m" x="300" y="232">Erde (grün-gelb)</text>
+    <text class="b" x="220" y="290" text-anchor="middle">Dauersteckdose</text>
+    <text class="m" x="220" y="307" text-anchor="middle">immer versorgt</text>
+    <text class="b" x="545" y="290" text-anchor="middle">Geschaltete Steckdose</text>
+    <text class="m" x="545" y="307" text-anchor="middle">folgt dem Schalter</text>
+  </svg>
+  <figcaption>Nur die Phase der geschalteten Steckdose läuft über den Schalter; die Dauersteckdose erhält die Phase direkt. Neutralleiter und Erde gehen ununterbrochen zu beiden Steckdosen.</figcaption>
+</figure>
+
+<h2 id="fils">Die Aufgabe jeder Ader</h2>
+<table>
+  <thead><tr><th>Ader</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → Schalter (Klemme L) und zu den Dauersteckdosen</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>Schaltdraht (geschaltete Ader)</td><td>Schalter (Klemme 1) → geschaltete Steckdose (Klemme L)</td><td>Schwarz oder grau; nie blau oder grün-gelb</td></tr>
+    <tr><td>Neutralleiter</td><td>Verteiler → jede Steckdose (Klemme N)</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Verteiler → jede Steckdose (Erdungsklemme)</td><td>Grün-gelb, ausschließlich</td></tr>
+  </tbody>
+</table>
+<p>Die Ader zwischen dem Schalter und der Steckdose hat dieselbe Aufgabe wie der <a href="lexique.html#retour-lampe">Schaltdraht</a> einer Beleuchtung.</p>
+
+<h2 id="section">Eine Steckdose bleibt eine Steckdose</h2>
+<p>Das ist der Punkt, der am häufigsten vergessen wird. Auch wenn Sie dort nur eine Lampe mit 10 W anschließen wollen, kann eines Tages jemand einen Zusatzheizkörper mit 2 000 W einstecken. Die geschaltete Steckdose muss daher die Regeln eines Steckdosenstromkreises einhalten:</p>
+<ul>
+  <li><strong>Querschnitt 2,5 mm²</strong> auf dem ganzen Weg, auch das Kabel, das zum Schalter hinauf- und zur Steckdose wieder hinabführt;</li>
+  <li><strong>Leitungsschutzschalter von höchstens 20 A</strong> (A.O.E.A., 4.4.1.4, Tabelle 4.11) und in einer neuen Anlage eine Differenzstrom-Schutzeinrichtung von 30 mA;</li>
+  <li><strong>Erde</strong> angeschlossen und Steckdose mit Kindersicherung (Shutter), wie jede 16-A-Steckdose;</li>
+  <li><strong>eine Steckdosenstelle</strong> mehr innerhalb der Grenze von 8 Stellen des Stromkreises.</li>
+</ul>
+<p>Die geschaltete Steckdose an den Beleuchtungsstromkreis anzuschließen, der in 1,5 mm² verdrahtet und mit 16 A abgesichert ist, ist ein klassischer Fehler, und er ist verboten: Ein Stromkreis mit einer Steckdose ist mindestens in 2,5 mm² ausgeführt (A.O.E.A., 5.2.1.2). Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a>.</p>
+
+<h2 id="interrupteur">Den Schalter wählen</h2>
+<p>Der Kontakt des Schalters führt den ganzen Strom des angeschlossenen Geräts. Der Nennstrom ist auf dem Schalter angegeben (oft 10 A oder 16 A; die Anleitung nennt die zulässigen Lasten, zum Beispiel für LED-Lampen oder Motoren). Die A.O.E.A. verlangt, dass Schaltgeräte ihrer Norm entsprechen und für die vorgesehene Verwendung ausgelegt sind (A.O.E.A., 5.3.5.4 a). Eine Steckdose kann ein Gerät mit 16 A versorgen: Ein 16-A-Schalter ist daher die sicherste Wahl. Wählen Sie ein Modell, das zu dem passt, was an die Steckdose angeschlossen werden kann, und nicht nur zur vorgesehenen Lampe. Im Zweifel ist die Anleitung des Herstellers maßgebend.</p>
+<p>Es gibt auch <strong>Steckdosen mit eingebautem Schalter</strong>: Der Schalter sitzt an der Steckdose selbst und schaltet oft beide Pole ab. Sie dienen eher dazu, ein Gerät vor Ort abzuschalten, als eine Lampe von der Tür aus einzuschalten.</p>
+
+<h2 id="etapes">Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong> (im Verteiler), sein Wiedereinschalten während der Arbeit verhindern und dann an jeder Ader mit einem geeigneten Spannungsprüfer die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>Phase</strong> (braun) zur Klemme L des Schalters führen. Wenn an derselben Stelle eine Dauersteckdose versorgt wird, geht die Phase auch dorthin weiter.</li>
+  <li>Die Klemme 1 des Schalters mit der Klemme L der geschalteten Steckdose verbinden: Das ist der <strong>Schaltdraht</strong> (schwarz oder grau).</li>
+  <li>Den <strong>Neutralleiter</strong> (blau) und die <strong>Erde</strong> (grün-gelb) zu jeder Steckdose führen, durchgeschleift oder von einer <a href="lexique.html#boite-de-derivation">Abzweigdose</a> aus.</li>
+  <li>Den Strom wieder einschalten, den Schalter ausprobieren: Die geschaltete Steckdose schaltet ein und aus, die Dauersteckdose bleibt unter Spannung.</li>
+</ol>
+
+<h2 id="reperer">Die geschaltete Steckdose kennzeichnen</h2>
+<p>Eine geschaltete Steckdose sieht aus wie jede andere. Schließt man eine Gefriertruhe oder einen Internet-Router daran an, gehen sie aus, sobald das nächste Mal jemand durch den Raum kommt. Einige Gewohnheiten vermeiden die Überraschung:</p>
+<ul>
+  <li>eine Steckdose in einer anderen Farbe, eine Markierung auf der Abdeckung oder ein kleines Etikett;</li>
+  <li>die geschaltete Steckdose im <a href="plan-de-position.html">Lageplan</a> und im Dossier der Anlage angegeben;</li>
+  <li>eine logische Position (nahe der für die Lampe vorgesehenen Stelle, zum Beispiel neben dem Sofa).</li>
+</ul>
+
+<h2 id="variantes">Die Varianten</h2>
+<ul>
+  <li><strong>Schalten von zwei Stellen aus</strong>: zwei Schalter einer <a href="va-et-vient.html">Wechselschaltung</a> anstelle des einfachen Schalters.</li>
+  <li><strong>Mehrere gemeinsam geschaltete Steckdosen</strong>: Sie werden parallel an denselben Schaltdraht angeschlossen, wie mehrere Lampen an einer Ausschaltung.</li>
+  <li><strong>Kabellose Steuerung</strong>: ein Funkmodul oder eine vernetzte Steckdose, ohne neues Kabel. Siehe <a href="relais-connectes.html">Relais und vernetzte Module</a>.</li>
+</ul>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Schaltdraht in 1,5 mm²</strong>: in einem Steckdosenstromkreis verboten, unabhängig vom Nennstrom des Leitungsschutzschalters.</li>
+  <li><strong>Schalter im Neutralleiter</strong>: Die Steckdose scheint aus, bleibt aber mit der Phase verbunden.</li>
+  <li><strong>Zu schwacher Schalter</strong> für das angeschlossene Gerät: Er erwärmt sich.</li>
+  <li><strong>Blaue Ader als Schaltdraht verwendet</strong>: Die nächste Person wird sie für einen Neutralleiter halten.</li>
+</ul>

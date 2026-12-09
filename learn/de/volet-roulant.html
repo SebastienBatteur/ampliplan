@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "Einen Rollladen anschließen",
+  "pageTitle": "Einen Rollladen anschließen (Schema und Übung) — Ampliplan",
+  "description": "Rollladenschalter und Rohrmotor anschließen: Auf, Ab, Neutralleiter und Erde, Aderfarben, zu vermeidende Fehler, Übung und Einstrich-Schema.",
+  "rubrique": "volets",
+  "order": 1,
+  "exercise": "volet-roulant",
+  "related": ["moteur-de-volet", "commande-groupee-volets", "double-allumage", "symboles-electriques"],
+  "retenir": [
+    "Ein Rollladenmotor hat <strong>zwei Phaseneingänge</strong> (Auf und Ab), einen gemeinsamen Neutralleiter und eine Erde.",
+    "Der Rollladenschalter schickt die Phase <strong>entweder</strong> auf Auf <strong>oder</strong> auf Ab, nie auf beide.",
+    "Der Neutralleiter (blau) und die Erde (grün-gelb) gehen direkt zum Motor, ohne über den Schalter zu laufen.",
+    "Man verwendet keinen gewöhnlichen Serienschalter: Nichts würde verhindern, beide Richtungen gleichzeitig zu versorgen.",
+    "Nur ein Motor je Schalter, außer die Anleitung des Herstellers erlaubt den Parallelanschluss."
+  ],
+  "faq": [
+    { "q": "Kann man den Rollladenschalter durch einen Serienschalter ersetzen?", "a": "Nein. Bei einem Serienschalter kann man beide Wippen gleichzeitig drücken: Der Motor erhielte die Phase auf Auf und auf Ab, was ihn beschädigen kann. Ein Rollladenschalter ist mechanisch oder elektrisch verriegelt, damit immer nur eine Richtung versorgt wird." },
+    { "q": "Der Rollladen fährt herunter, wenn ich auf Auf drücke: Was tun?", "a": "Die beiden Richtungsdrähte des Motors sind einfach vertauscht. Schalten Sie den Stromkreis ab, stellen Sie die Spannungsfreiheit fest und tauschen Sie dann die Drähte an den Klemmen Auf und Ab des Schalters (oder in der Anschlussdose des Motors)." },
+    { "q": "Braucht es einen eigenen Stromkreis für die Rollläden?", "a": "Die A.O.E.A. schreibt es nicht vor: Rollläden gehören nicht zu den Geräten, die einen eigenen Stromkreis verlangen (A.O.E.A., 5.2.1.2). Man schließt sie oft an einen Beleuchtungsstromkreis oder an einen separaten Stromkreis an. Bei 1,5 mm² hat der Leitungsschutzschalter in einer Wohnung höchstens 16 A (A.O.E.A., 4.4.1.4, Tabelle 4.11), und der Stromkreis darf keine Steckdose versorgen (A.O.E.A., 5.2.1.2, Tabelle 5.1). An einem Stromkreis, der auch Steckdosen versorgt, braucht es 2,5 mm², und jeder Rollladen mit seinem Schalter zählt als eine Steckdose innerhalb der Grenze von acht (A.O.E.A., 5.3.5.2 b). Ein separater Stromkreis erleichtert die Zentralsteuerung und die Fehlersuche." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "A.O.E.A., Buch 1, Fassung 07: 4.2.4.3 a (Körper von Geräten der Schutzklasse I mit dem Schutzleiter verbunden), 5.2.1.2 und Tabelle 5.1 (Querschnitte), 4.4.1.4 und Tabelle 4.11 (maximaler Nennstrom je nach Querschnitt), 5.3.3.2 c (keine einpolige Bedienung im Neutralleiter), 5.3.5.2 b (Anzahl der Steckdosen je Stromkreis)." },
+    { "label": "Anschlussanleitungen der Hersteller von Rohrmotoren und Rollladenschaltern; Größenordnung der Leistungen: Broschüre Somfy Oximo RTS (Motoren mit 50 mm, 90 bis 270 W, 0,45 bis 1,2 A bei 230 V)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Ein elektrischer <a href="lexique.html#volet-roulant">Rollladen</a> wird mit <strong>einem Rollladenschalter</strong> mit zwei Tasten bedient: Die eine fährt den Panzer hoch, die andere herunter. Die Verdrahtung ähnelt einer <a href="double-allumage.html">Serienschaltung</a>, mit einem wesentlichen Unterschied: Die beiden Ausgänge dürfen <strong>nie</strong> gleichzeitig versorgt werden.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Der Motor eines Rollladens ist ein Rohrmotor, der in der Wickelwelle verborgen ist. Er hat zwei Wicklungen, eine je Drehrichtung, und einen gemeinsamen Neutralleiter. Um ihn zu drehen, schickt man die <a href="lexique.html#phase">Phase</a> auf den Eingang „Auf“ oder auf den Eingang „Ab“; der <a href="lexique.html#neutre">Neutralleiter</a> bleibt immer angeschlossen.</p>
+<p>Der Rollladenschalter spielt die Rolle einer Weiche: Er erhält die Phase an seiner Klemme L und leitet sie zu einem seiner beiden Ausgänge weiter. In Ruhe (Stellung Halt) wird kein Ausgang versorgt und der Motor dreht sich nicht. Oben oder unten angekommen, hält der Motor dank seiner <a href="lexique.html#fin-de-course">Endschalter</a> von selbst an, auch wenn Sie die Taste gedrückt halten. Siehe <a href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter</a>.</p>
+
+<h2 id="fils">Die Aufgabe jedes Drahts</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Verdrahtungsschema eines Rollladens: Die Phase geht vom Verteiler zur Klemme L des Rollladenschalters; der Schalter, hier in Stellung Auf, leitet die Phase entweder zum Ausgang Auf oder zum Ausgang Ab weiter, die jeweils mit ihrem Draht am Motor verbunden sind; Neutralleiter und Erde gehen direkt vom Verteiler zum Motor.">
+    <rect class="box" x="20" y="40" width="120" height="220" rx="10"/>
+    <text class="b" x="80" y="66" text-anchor="middle">Verteiler</text>
+    <text x="122" y="144" text-anchor="end">L</text>
+    <text x="122" y="204" text-anchor="end">N</text>
+    <text x="122" y="244" text-anchor="end">PE</text>
+    <rect class="box" x="250" y="20" width="150" height="90" rx="10"/>
+    <text class="b" x="325" y="42" text-anchor="middle">Rollladenschalter</text>
+    <text x="275" y="78" text-anchor="middle">L</text>
+    <text x="325" y="78" text-anchor="middle">▲</text>
+    <text x="375" y="78" text-anchor="middle">▼</text>
+    <circle cx="275" cy="92" r="3"/>
+    <circle cx="325" cy="92" r="3"/>
+    <circle cx="375" cy="92" r="3"/>
+    <line x1="275" y1="92" x2="325" y2="92"/>
+    <rect class="box" x="480" y="110" width="140" height="150" rx="10"/>
+    <text class="b" x="550" y="132" text-anchor="middle">Motor</text>
+    <text x="490" y="154">▼</text>
+    <text x="490" y="179">▲</text>
+    <text x="490" y="204">N</text>
+    <text x="490" y="244">PE</text>
+    <circle cx="560" cy="195" r="26"/>
+    <text class="b" x="560" y="200" text-anchor="middle">M</text>
+    <path class="acc" d="M605 190 V160 M605 160 l-5 8 M605 160 l5 8"/>
+    <path class="thin dash" d="M605 200 V230 M605 230 l-5 -8 M605 230 l5 -8"/>
+    <path class="ph" d="M140 140 H275 V110"/>
+    <path class="rt" d="M375 110 V150 H480"/>
+    <path class="rt" d="M325 110 V175 H480"/>
+    <path class="n" d="M140 200 H480"/>
+    <path class="pe" d="M140 240 H480"/>
+    <path class="pe2" d="M140 240 H480"/>
+    <text class="m" x="160" y="132">Phase (braun)</text>
+    <text class="m" x="390" y="142">Ab (▼)</text>
+    <text class="m" x="335" y="167">Auf (▲)</text>
+    <text class="m" x="160" y="192">Neutralleiter (blau)</text>
+    <text class="m" x="160" y="232">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Der Schalter leitet die Phase auf Auf oder auf Ab, nie auf beide (hier Stellung Auf). Neutralleiter und Erde gehen direkt zum Motor: vier Leiter zwischen Schalter und Motor.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Draht</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → Schalter (Klemme L)</td><td>Braun (oder Schwarz, Grau)</td></tr>
+    <tr><td>Auf</td><td>Schalter (Ausgang ▲) → Motor (Auf)</td><td>Schwarz, Grau oder Braun</td></tr>
+    <tr><td>Ab</td><td>Schalter (Ausgang ▼) → Motor (Ab)</td><td>Schwarz, Grau oder Braun, wenn möglich anders als Auf</td></tr>
+    <tr><td>Neutralleiter</td><td>Verteiler → Motor (N)</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Verteiler → Motor (Erde)</td><td>Nur Grün-Gelb</td></tr>
+  </tbody>
+</table>
+<p>Zwischen Schalter und Motor braucht es also <strong>vier Leiter</strong>: Auf, Ab, Neutralleiter und Erde. Der Motor wird mit einem eigenen Kabel geliefert, das man in einer Dose anschließt, oft nahe dem Rollladenkasten. Blau ist in einem Stromkreis mit Neutralleiter dem Neutralleiter vorbehalten, Grün-Gelb der Erde (A.O.E.A., 5.1.6.2); bei den Richtungsdrähten sind die Farben der Tabelle nur eine Gewohnheit. In einer bestehenden Anlage beweist eine Farbe nie die Funktion eines Drahts: Kennzeichnen Sie die Drähte im spannungsfreien Zustand und prüfen Sie nach. Siehe <a href="couleurs-des-fils.html">Die Farben der Adern</a>.</p>
+
+<h2 id="materiel">Das Material</h2>
+<ul>
+  <li>Ein <strong>Rollladenschalter</strong>: Schalter mit zwei verriegelten Tasten oder Wippe mit drei Stellungen (Auf, Halt, Ab). Seine Klemmen sind oft mit L, ▲ und ▼ oder mit L, 1 und 2 gekennzeichnet.</li>
+  <li>Ein <strong>Rohrmotor</strong>, passend zu Gewicht und Größe des Panzers. Bei einem Rollladen im Wohnhaus liegt die elektrische Leistung bei etwa 100 bis 300 W, also etwa 0,5 bis 1,2 A bei 230 V je nach Kraft des Motors (Größenordnung aus Herstellerdatenblättern); der genaue Wert steht auf dem Typenschild und in der Anleitung des Motors.</li>
+  <li><strong>Kabel</strong>: 3 Leiter (Phase, Neutralleiter, Erde) bis zum Schalter, wenn Neutralleiter und Erde dort durchlaufen, und 4 Leiter vom Schalter zum Motor. 1,5 mm² ist in einer Wohnung mit einem Leitungsschutzschalter von höchstens 16 A zulässig (A.O.E.A., 4.4.1.4, Tabelle 4.11), an einem Stromkreis ohne Steckdose (A.O.E.A., 5.2.1.2, Tabelle 5.1); versorgt der Stromkreis auch Steckdosen, braucht es 2,5 mm². Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a>.</li>
+  <li>Eine zugängliche <a href="lexique.html#boite-de-derivation">Abzweigdose</a> nahe dem Rollladen, um das Kabel des Motors anzuschließen.</li>
+</ul>
+
+<h2 id="etapes">Schritt für Schritt anschließen</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong>, im Verteiler, gegen Wiedereinschalten sichern (Leitungsschutzschalter gekennzeichnet oder verriegelt) und mit einem geeigneten Gerät die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>Phase</strong> (braun) vom Verteiler zur Klemme L des Schalters führen.</li>
+  <li>Den Ausgang Auf des Schalters mit dem Auf-Draht des Motors verbinden (zum Beispiel schwarz).</li>
+  <li>Den Ausgang Ab des Schalters mit dem Ab-Draht des Motors verbinden (zum Beispiel grau).</li>
+  <li>Den <strong>Neutralleiter</strong> (blau) direkt zum Neutralleiter des Motors führen.</li>
+  <li>Die <strong>Erde</strong> (grün-gelb) an den grün-gelben Draht des Motors anschließen.</li>
+  <li>Den Strom wieder einschalten und ausprobieren: Fährt der Rollladen herunter, wenn Sie auf Auf drücken, schalten Sie den Strom ab und tauschen Sie die beiden Richtungsdrähte.</li>
+</ol>
+<p>Die Endschalter werden danach nach der Anleitung des Motors eingestellt (Einstellschrauben oder Verfahren mit einem Einstellkabel oder -werkzeug). Lassen Sie den Motor nie gegen den Anschlag drücken.</p>
+
+<h2 id="deux-sens">Warum nie beide Richtungen gleichzeitig</h2>
+<p>Kommt die Phase gleichzeitig auf Auf und auf Ab an, arbeiten die beiden Wicklungen gegeneinander. Der Motor dreht sich nicht oder kaum, er erhitzt sich, und sein Kondensator oder seine Wicklungen können zerstört werden. Deshalb ist ein Rollladenschalter <strong>verriegelt</strong>: Das Drücken einer Taste gibt die andere frei, oder eine Wippe kann nur eine Stellung einnehmen.</p>
+<p>Versuchen Sie in der Übung unten zum Beispiel, die Phase direkt an beide Richtungsklemmen des Motors anzuschließen oder die beiden Ausgänge des Schalters zu überbrücken: Die Prüfung zeigt dann „Motor des Rollladens erhält gleichzeitig Auf und Ab: Der Motor kann beschädigt werden“ an. In einer echten Anlage würde Sie nichts warnen.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Gewöhnlicher Serienschalter</strong> statt eines Rollladenschalters: Beide Tasten können zusammen gedrückt werden, mit dem oben beschriebenen Risiko.</li>
+  <li><strong>Zwei Motoren parallel</strong> am selben Schalter: Außer bei ausdrücklicher Angabe des Herstellers wird davon abgeraten. Siehe <a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a>.</li>
+  <li><strong>Schalter im Neutralleiter</strong>: Der Motor bleibt auch im Stillstand unter Spannung. Das ist verboten: Eine einpolige Bedienung wird nicht in den Neutralleiter gesetzt (A.O.E.A., 5.3.3.2 c).</li>
+  <li><strong>Vergessene Erde</strong>: Hat das Kabel des Motors einen grün-gelben Draht (Motor der Schutzklasse I, der übliche Fall), muss er an den Schutzleiter des Stromkreises angeschlossen werden (A.O.E.A., 4.2.4.3 a).</li>
+  <li><strong>Ausgang des Schalters mit dem Neutralleiter verbunden</strong>, versehentlich: Sobald man diese Taste drückt, trifft die Phase direkt auf den Neutralleiter. Das ist ein <a href="lexique.html#court-circuit">Kurzschluss</a>, und der Leitungsschutzschalter löst aus.</li>
+</ul>
+
+<h2 id="tableau">Verteiler und Schema</h2>
+<p>Der Stromkreis ist im Verteiler durch einen zum Kabelquerschnitt passenden <a href="disjoncteur.html">Leitungsschutzschalter</a> geschützt und liegt hinter einer <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> (teilt er einen Beleuchtungs- oder Steckdosenstromkreis, hinter einer Differenzstrom-Schutzeinrichtung von höchstens 30 mA: A.O.E.A., 4.2.4.3 b). Im Einstrich-Schema wird der Rollladenschalter als Schalter mit zwei kleinen entgegengesetzten Pfeilen gezeichnet und der Motor als Kreis mit M. Siehe <a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a>. Eine neue Anlage muss, wie jede wichtige Änderung oder Erweiterung, von einer zugelassenen Stelle kontrolliert werden.</p>

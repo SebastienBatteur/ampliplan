@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "One-way switching",
+  "pageTitle": "Wiring one-way switching (diagram and exercise) — Ampliplan",
+  "description": "Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.",
+  "rubrique": "cablages",
+  "order": 1,
+  "exercise": "simple-allumage",
+  "related": ["double-allumage", "va-et-vient", "couleurs-des-fils"],
+  "retenir": [
+    "The switch goes on the <strong>phase</strong>, never on the neutral (RGIE, 5.3.3.2 c). It controls the lamp, but does not replace switching off at the board before working on it.",
+    "The neutral (blue) and the earth (green-and-yellow) go straight to the lamp, without passing through the switch; every light point gets the earth.",
+    "The wire between the switch and the lamp is called the <strong>switched live</strong>.",
+    "Several lamps controlled together are connected in parallel on the same switched live."
+  ],
+  "faq": [
+    { "q": "Can two lamps be connected to a single switch?", "a": "Yes. The lamps are connected in parallel: each one gets the switched live and the neutral, and each one is connected to the earth. The switch turns them on and off together." },
+    { "q": "Why does the lamp stay faintly lit when the switch is open?", "a": "This is common with some LED lamps: a small current flows through the capacitance of the cables, or through the indicator light of a switch. It is not in itself a sign of a fault, and a switch without an indicator or a compatible lamp often solves the problem. But this glow shows that the lamp is still connected to the mains: before touching it, switch the circuit off at the board." },
+    { "q": "Should the circuit breaker be switched off to change a bulb?", "a": "That is good practice. Even when the switch breaks the phase, a wiring mistake is always possible: switch the circuit off at the board before any work." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">One-way switching is the basic lighting arrangement: <strong>one switch</strong>, in a single place, turns <strong>one or more lamps</strong> on and off. It is the first circuit to learn to wire, and all the other arrangements (two-gang switching, two-way switching, impulse relay) build on its principle.</p>
+
+<h2 id="principe">The principle</h2>
+<p>A lamp lights up when it is connected to both the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a>: the current goes in through one and comes out through the other. The switch is placed <strong>on the phase</strong>, between the board and the lamp. Closed, it lets the current through; open, it interrupts it.</p>
+<p>The phase is broken rather than the neutral for safety reasons: if the switch broke the neutral, the lamp would stay connected to the phase when off. Touching the lamp holder while changing the bulb could then cause an electric shock. The RGIE puts it this way: a single-pole control device is not placed on the neutral conductor (RGIE, 5.3.3.2 c).</p>
+<p>On a <strong>3 × 230 V</strong> supply there is no neutral: the lamp is supplied between two phases, and a simple switch breaks only one of them. The lamp, when off, then stays connected to the other phase. See <a href="couleurs-des-fils.html#reseau-3x230">Watch out for the 3 × 230 V supply</a>. On every supply, the switch is there to control the lamp, not to make it dead for working on it: for that, you switch off at the board.</p>
+
+<h2 id="fils">The role of each wire</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Wiring diagram for one-way switching: the phase goes from the board to the switch, the switched live from the switch to the lamp, the neutral and the earth go straight from the board to the lamp.">
+    <rect class="box" x="20" y="40" width="130" height="210" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Board</text>
+    <text x="132" y="95" text-anchor="end">L</text>
+    <text x="132" y="155" text-anchor="end">N</text>
+    <text x="132" y="215" text-anchor="end">PE</text>
+    <rect class="box" x="290" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="345" y="42" text-anchor="middle">Switch</text>
+    <circle cx="322" cy="64" r="3"/>
+    <circle cx="368" cy="64" r="3"/>
+    <line x1="322" y1="64" x2="368" y2="64"/>
+    <rect class="box" x="500" y="130" width="120" height="120" rx="10"/>
+    <circle class="f-lit" cx="575" cy="190" r="24"/>
+    <path d="M558 173 L592 207 M558 207 L592 173"/>
+    <text class="b" x="575" y="242" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M150 90 H322 V82"/>
+    <path class="rt" d="M368 82 V112 H470 V160 H500"/>
+    <path class="n" d="M150 150 H450 V190 H500"/>
+    <path class="pe" d="M150 210 H430 V225 H500"/>
+    <path class="pe2" d="M150 210 H430 V225 H500"/>
+    <text class="m" x="200" y="82">phase (brown)</text>
+    <text class="m" x="378" y="128">switched live (black or grey)</text>
+    <text class="m" x="200" y="142">neutral (blue)</text>
+    <text class="m" x="200" y="202">earth (green-and-yellow)</text>
+  </svg>
+  <figcaption>One-way switching wire by wire: only the phase passes through the switch. The neutral and the earth go straight from the board to the lamp.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → switch (terminal L)</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Switched live</td><td>Switch (terminal 1) → lamp (terminal L)</td><td>Black, grey or brown; never green-and-yellow, nor blue in a circuit that has a neutral</td></tr>
+    <tr><td>Neutral</td><td>Board → lamp (terminal N)</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Board → lamp (earth terminal)</td><td>Green-and-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>Green-and-yellow is reserved for the <a href="lexique.html#conducteur-de-protection">protective conductor</a> (the earth): in a home, it is never used for anything else. Blue is reserved for the neutral in a circuit that includes a neutral (RGIE, 5.1.6.2). The other colours (brown, black, grey) are only custom: colour alone never proves the role of a wire. See <a href="couleurs-des-fils.html">Wire colours</a>.</p>
+
+<h2 id="materiel">The equipment</h2>
+<ul>
+  <li>A <strong>simple switch</strong> (known as single-pole): two terminals, often marked L (incoming phase) and 1 or an arrow (outgoing to the lamp).</li>
+  <li>A <strong>light point</strong>: a box in the ceiling or wall, with terminals for the lamp or light fitting.</li>
+  <li><strong>Cable</strong>: on a domestic lighting circuit, 1.5 mm² is commonly used. In a domestic installation, the RGIE limits its protection to a 16 A circuit breaker or a 10 A fuse (RGIE, 4.4.1.4, table 4.11). See <a href="section-des-cables.html">Cable cross-section</a>.</li>
+  <li><strong>Connectors</strong> (lever or push-in) in a junction box, when several wires need to be joined.</li>
+</ul>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on by mistake (label, padlock if the circuit breaker allows it), then verify the absence of voltage with a suitable tester.</li>
+  <li>Run the <strong>phase</strong> (brown) from the board to terminal L of the switch.</li>
+  <li>Connect terminal 1 of the switch to terminal L of the lamp: this is the <strong>switched live</strong> (black or grey).</li>
+  <li>Run the <strong>neutral</strong> (blue) from the board straight to terminal N of the lamp.</li>
+  <li>Run the <strong>earth</strong> (green-and-yellow) to the earth terminal of the light point, even if the current lamp does not need it. This is not optional: in a domestic installation, wiring systems include a protective conductor, except those that go only to a switch (RGIE, 5.4.3.6), and the casing of a class I light fitting is connected to it (RGIE, 4.2.4.3 a).</li>
+  <li>Switch the power back on and test.</li>
+</ol>
+
+<h2 id="plusieurs-lampes">Several lamps on the same switch</h2>
+<p>To light several lamps together (for example two wall lights), they are connected <a href="serie-et-parallele.html">in parallel</a>: the switched live goes to each lamp, so does the neutral, and every light point gets the earth. Each lamp thus receives the full mains voltage (230 V). In series, on the other hand, they would share the voltage and give little light, or none at all for many LED lamps.</p>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Switch on the neutral</strong>: the lamp turns on and off normally, but stays live once off. The mistake does not show in use, hence the value of checking for it; it is prohibited by the RGIE (5.3.3.2 c).</li>
+  <li><strong>Phase connected straight to the neutral</strong> (for example by connecting both incoming terminals to the switch): this is a <a href="lexique.html#court-circuit">short circuit</a> as soon as the switch closes, and the circuit breaker trips.</li>
+  <li><strong>Earth forgotten</strong> on a metal light fitting: in the event of a fault, the casing can become dangerous to touch.</li>
+  <li><strong>Colours misused</strong>: a blue wire used as a switched live misleads whoever works on it later, and the RGIE prohibits it in a circuit that includes a neutral (RGIE, 5.1.6.2).</li>
+</ul>
+
+<h2 id="tableau">At the board</h2>
+<p>The lighting circuit is protected at the board by a <a href="disjoncteur.html">circuit breaker</a> suited to the cable cross-section, and by an <a href="differentiel.html">RCD</a>. In a new domestic installation in Belgium, lighting is connected behind a high-sensitivity RCD (30 mA at most), placed downstream of the main RCD (RGIE, 4.2.4.3 b). This rule applies to installations whose execution began on or after 1<sup>st</sup> June 2023, and to any circuit added or significantly modified since then. Such an RCD protects at most eight final circuits.</p>
+<p>A dwelling with more than two rooms has at least two separate lighting circuits, so that a single trip does not plunge the whole dwelling into darkness. Lamps and sockets may share the same circuit: that circuit then follows the rules for socket circuits, and a lamp or group of lamps controlled by the same switch counts as one socket within the limit of eight per circuit (RGIE, 5.3.5.2 b). In an old installation (executed before 1<sup>st</sup> October 1981), a single existing lighting circuit may be left in service (RGIE, 8.2.1).</p>

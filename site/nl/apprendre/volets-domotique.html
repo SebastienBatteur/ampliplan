@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Slimme rolluiken: modules, scenario’s — Ampliplan</title>
+<meta name="description" content="Uw rolluiken slim maken: modules achter de bediening, scenario’s, wind- en zonnesensoren, en de bekabeling die u voorziet (nulgeleider en aarde in de doos).">
+<link rel="canonical" href="https://ampliplan.org/nl/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/volets-domotique.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rolluiken en domotica","description":"Uw rolluiken slim maken: modules achter de bediening, scenario’s, wind- en zonnesensoren, en de bekabeling die u voorziet (nulgeleider en aarde in de doos).","inLanguage":"nl","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/nl/apprendre/volets-domotique.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/nl/"},{"@type":"ListItem","position":2,"name":"Leren","item":"https://ampliplan.org/nl/apprendre/"},{"@type":"ListItem","position":3,"name":"Rolluiken en domotica","item":"https://ampliplan.org/nl/apprendre/volets-domotique.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Slimme rolluiken: modules, scenario’s — Ampliplan">
+<meta property="og:description" content="Uw rolluiken slim maken: modules achter de bediening, scenario’s, wind- en zonnesensoren, en de bekabeling die u voorziet (nulgeleider en aarde in de doos).">
+<meta property="og:url" content="https://ampliplan.org/nl/apprendre/volets-domotique.html">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Handleiding</a>
+    <a href="./">Leren</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Broncode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan steunen via GitHub Sponsors (vrijblijvend)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Steunen</span></a>
+    <a class="btn primary" href="../../app/">Toepassing openen</a>
+    <details class="lang"><summary aria-label="Taal : Nederlands"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>NL</summary><div class="lang-menu"><a href="../../apprendre/volets-domotique.html" lang="fr" hreflang="fr">Français</a><a href="./" aria-current="true" lang="nl">Nederlands</a><a href="../../en/apprendre/volets-domotique.html" lang="en" hreflang="en">English</a><a href="../../de/apprendre/volets-domotique.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="../">Home</a> › <a href="./">Leren</a> › <a href="./#volets">Rolluiken en gemotoriseerde ramen</a></nav>
+  <article>
+  <h1>Rolluiken en domotica</h1>
+  <p class="lead">Rolluiken zijn vaak het eerste wat men in een woning automatiseert: ze openen bij zonsopgang, ze sluiten bij het vallen van de avond, ze laten zakken wanneer de zon op een gevel brandt. <a href="lexique.html#domotique">Domotica</a> maakt dat mogelijk, op voorwaarde dat de bekabeling ervoor bedacht is. Dit artikel overloopt de oplossingen en wat u in de muren moet voorzien.</p>
+
+<h2 id="solutions">Drie manieren om een rolluik slim te maken</h2>
+<ul>
+  <li><strong>Een module achter de bediening</strong>: een klein kastje dat in de doos van de rolluikbediening past. De wandbediening wordt op de module aangesloten, die zelf de motor voedt. De module communiceert via wifi, <a href="lexique.html#zigbee">Zigbee</a> of een andere radioverbinding. Zie <a href="relais-connectes.html">Slimme relais</a>.</li>
+  <li><strong>Een radiomotor</strong>: de motor bevat zijn eigen ontvanger. Hij krijgt een permanente voeding (fase, nulgeleider, aarde) en gehoorzaamt aan afstandsbedieningen of aan een gateway.</li>
+  <li><strong>Een bedraad bussysteem</strong>: rolluikactoren in het verdeelbord, een <a href="lexique.html#bus">bus</a>kabel naar de drukknoppen, zoals bij <a href="bus-knx.html">KNX</a>. Elke motor krijgt een kabel met 4 geleiders vanaf het verdeelbord.</li>
+</ul>
+<p>In de drie gevallen verandert de motor zelf niet: hij heeft altijd twee richtingen, een nulgeleider en een aarde (zie <a href="moteur-de-volet.html">De rolluikmotor en zijn eindeloopschakelaars</a>), en hij mag nooit beide richtingen tegelijk krijgen. Modules die voor rolluiken bedoeld zijn, hebben die vergrendeling ingebouwd.</p>
+
+<h2 id="module">Hoe wordt een module aangesloten?</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 325" role="img" aria-label="Slimme module in de doos van de rolluikbediening: de wandbediening is verbonden met de twee ingangen van de module; de module krijgt de fase en de nulgeleider, die samen met de aarde in de doos aanwezig zijn, en voedt zelf de draden voor op en neer van de motor; de nulgeleider en de aarde lopen door tot de motor. De module communiceert via radio met een gateway of een app, die ook de wind- en zonnesensoren ontvangt.">
+    <rect class="box" x="150" y="20" width="160" height="40" rx="10"/>
+    <text x="230" y="45" text-anchor="middle">Gateway / app</text>
+    <rect class="box" x="400" y="20" width="80" height="40" rx="10"/>
+    <text x="440" y="45" text-anchor="middle">Wind</text>
+    <rect class="box" x="500" y="20" width="90" height="40" rx="10"/>
+    <text x="545" y="45" text-anchor="middle">Zon</text>
+    <path class="thin dash acc" d="M400 40 H310"/>
+    <path class="thin dash acc" d="M545 60 V80 H290 V60"/>
+    <path class="thin dash acc" d="M230 145 V60"/>
+    <text class="s t-acc" x="238" y="100">radio</text>
+    <rect class="thin dash" x="60" y="110" width="240" height="200" rx="10"/>
+    <text class="m" x="75" y="130">Doos van de bediening</text>
+    <rect class="box" x="75" y="145" width="80" height="45" rx="10"/>
+    <text class="s" x="115" y="172" text-anchor="middle">Bediening</text>
+    <rect class="box" x="180" y="145" width="100" height="95" rx="10"/>
+    <text class="b" x="230" y="168" text-anchor="middle">Module</text>
+    <path class="thin" d="M155 160 H180 M155 175 H180"/>
+    <path class="ph" d="M55 220 H180"/>
+    <path class="n" d="M55 255 H420 M230 255 V240"/>
+    <circle class="f-ink" cx="230" cy="255" r="3"/>
+    <path class="pe" d="M55 285 H420"/>
+    <path class="pe2" d="M55 285 H420"/>
+    <text x="50" y="224" text-anchor="end">L</text>
+    <text x="50" y="259" text-anchor="end">N</text>
+    <text x="50" y="289" text-anchor="end">PE</text>
+    <text class="m" x="65" y="214">fase</text>
+    <text class="m" x="65" y="249">nulgeleider</text>
+    <text class="m" x="65" y="279">aarde</text>
+    <path class="rt" d="M280 180 H420"/>
+    <path class="rt" d="M280 205 H420"/>
+    <text class="m" x="308" y="174">op</text>
+    <text class="m" x="308" y="199">neer</text>
+    <rect class="box" x="420" y="160" width="110" height="145" rx="10"/>
+    <text class="b" x="475" y="185" text-anchor="middle">Motor</text>
+    <path class="acc" d="M462 270 V225 M462 225 l-5 8 M462 225 l5 8"/>
+    <path class="acc" d="M488 225 V270 M488 270 l-5 -8 M488 270 l5 -8"/>
+  </svg>
+  <figcaption>De module zit achter de bediening: hij heeft de nulgeleider in de doos nodig om gevoed te worden, en hij stuurt als enige het op- en neergaan. De wind- en zonnesensoren lopen via de gateway, die de bevelen naar de module stuurt.</figcaption>
+</figure>
+<p>Een typische rolluikmodule heeft klemmen voor:</p>
+<ul>
+  <li>de voeding: <a href="lexique.html#phase">fase</a> (L) en <a href="lexique.html#neutre">nulgeleider</a> (N);</li>
+  <li>twee ingangen, verbonden met de uitgangen van de wandbediening (of met twee drukknoppen);</li>
+  <li>twee uitgangen, naar de draden voor op en neer van de motor.</li>
+</ul>
+<p>Het exacte schema hangt af van de fabrikant: sommige bedieningen werken met een schakelaar, andere met <a href="lexique.html#bouton-poussoir">drukknoppen</a>, en de module moet dienovereenkomstig ingesteld worden. Volg de handleiding, en schakel altijd de stroombaan uit, verhinder dat ze opnieuw onder spanning komt en controleer de afwezigheid van spanning vóór u de doos opent.</p>
+<p>Eenmaal aangesloten wordt de module <strong>gekalibreerd</strong>: hij laat het rolluik volledig op- en neergaan en meet de tijden. Daarna kan hij het rolluik halverwege of op 30 % opening zetten, door de motor op het juiste moment uit te schakelen. Als een eindeloopschakelaar later ontregeld raakt, moet u opnieuw kalibreren.</p>
+
+<h2 id="scenarios">De scenario’s</h2>
+<p>Een scenario is een regel: “als dit gebeurt, doe dan dat”. Voor rolluiken zijn de meest voorkomende:</p>
+<ul>
+  <li><strong>Tijdschema</strong>: openen om 7 uur op weekdagen, om 9 uur in het weekend.</li>
+  <li><strong>Zonsopgang en zonsondergang</strong>: het uur volgt automatisch de seizoenen.</li>
+  <li><strong>Aanwezigheidssimulatie</strong>: tijdens de vakantie openen en sluiten op licht wisselende uren.</li>
+  <li><strong>Alles sluiten</strong>: een knop “ik vertrek” sluit alle rolluiken, zoals een <a href="commande-groupee-volets.html">groepsbediening</a>, zonder extra draden.</li>
+  <li><strong>Zomercomfort</strong>: de rolluiken van een gevel laten zakken wanneer de zon erop brandt en de binnentemperatuur een drempel overschrijdt.</li>
+</ul>
+<p>Met software zoals Home Assistant kunt u die voorwaarden combineren. Zie het artikel over <a href="scenarios-home-assistant.html">scenario’s in Home Assistant</a>.</p>
+
+<h2 id="capteurs">De wind-, zon- en regensensoren</h2>
+<ul>
+  <li><strong>Zonnesensor</strong> (lichtsterkte): nuttig voor de rolluiken en zonneschermen van een blootgestelde gevel, om de warmte te beperken.</li>
+  <li><strong>Windsensor</strong> (anemometer): hij haalt de zonneschermen en de buitenjaloezieën automatisch op wanneer de wind aantrekt. Voor een rolluik is de wind meestal minder kritisch.</li>
+  <li><strong>Regensensor</strong>: hij sluit een lichtkoepel of een dakraam dat open is blijven staan (zie <a href="fenetre-motorisee.html">Ramen, lichtkoepels en gemotoriseerde openingen</a>).</li>
+</ul>
+<p>Let op voor vorst: een rolluik dat door ijs geblokkeerd is, mag niet geforceerd worden door een automatisch scenario. Veel motoren detecteren het obstakel en stoppen; ga na wat de uwe voorziet.</p>
+
+<h2 id="cablage">De bekabeling voorbereiden</h2>
+<p>Domotica bereidt u vooral voor op het moment dat de kabels getrokken worden. Voor elk rolluik voorziet men gewoonlijk:</p>
+<ul>
+  <li>in de <strong>bedieningsdoos</strong>: de fase, de <strong>nulgeleider</strong> en de <a href="lexique.html#terre">aarde</a>, ook al gebruikt de klassieke bediening ze niet. Zonder nulgeleider kunnen de meeste modules niet gevoed worden;</li>
+  <li>tussen de bediening en het rolluik: een kabel met 4 geleiders (op, neer, nulgeleider, aarde);</li>
+  <li>bij de rolluikkast: een toegankelijke <a href="lexique.html#boite-de-derivation">aftakdoos</a>, waar ook een module plaats kan vinden;</li>
+  <li>voldoende <strong>diepe</strong> dozen achter de bedieningen, want een module neemt plaats in achter het mechanisme;</li>
+  <li>als een centrale oplossing overwogen wordt, een kabel van elk rolluik tot het verdeelbord, of een vrije buis voor een buskabel. Een buskabel deelt enkel een kabel of een buis met geleiders op 230 V als zijn geleiders, afzonderlijk of door zijn mantel, geïsoleerd zijn voor de hoogste spanning (AREI, 5.2.1.3); voor een bus op zeer lage veiligheidsspanning, zie ook de scheidingsregels in <a href="bus-knx.html#cable">De bedrade bussen</a>. Een aparte buis vermijdt de vraag.</li>
+</ul>
+<p>Zie ook <a href="preparer-cablage-domotique.html">De bekabeling voorbereiden voor domotica</a>. De modules en de motoren blijven toestellen die op 230 V zijn aangesloten: ze moeten geschikt zijn voor het gebruik en in dozen geïnstalleerd worden, en de nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een erkend organisme.</p>
+  <section class="retenir"><h2 id="a-retenir">Om te onthouden</h2><ul><li>Een <strong>slimme rolluikmodule</strong> wordt achter de bediening of bij de motor geplaatst en vervangt het contact van de bediening.</li><li>De meeste modules hebben de <strong>nulgeleider</strong> nodig in de bedieningsdoos: voorzie nulgeleider en aarde in elke doos.</li><li>Een module wordt gekalibreerd: hij meet de tijd om op en neer te gaan om de stand van het rolluik te kennen.</li><li>Scenario’s (uur, zonsopgang, afwezigheid) en sensoren (zon, wind, regen) maken de rolluiken automatisch; het is verstandig een lokale bediening te houden die zonder de box en zonder het netwerk werkt.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Veelgestelde vragen</h2>
+    <details><summary>Kan ik mijn bestaande rolluiken slim maken zonder alles opnieuw te bekabelen?</summary><div>Vaak wel, als de doos van de rolluikbediening de nulgeleider bevat: een module past achter de bestaande bediening. Zonder nulgeleider moet u een draad trekken, een module kiezen die er zonder kan als die voor uw geval bestaat, of de module bij de motor plaatsen, waar de nulgeleider aanwezig is.</div></details>
+    <details><summary>Wat gebeurt er als de wifi of de domoticabox uitvalt?</summary><div>Met een goed geïnstalleerde module blijft de wandbediening werken: ze is aangesloten op de module, die de motor lokaal aanstuurt. Enkel de scenario’s en de bediening op afstand gaan verloren. Dat is een punt om na te gaan vóór u koopt.</div></details>
+    <details><summary>Is een windsensor nuttig voor rolluiken?</summary><div>Hij is vooral onmisbaar voor zonneschermen en buitenjaloezieën met kantelbare lamellen, die de wind kan wegrukken. Voor rolluiken is een zon- of temperatuursensor vaak nuttiger, om de warmte in de zomer te beperken.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Bronnen</h2><ul><li>Documentatie van fabrikanten van domoticamodules voor rolluiken en van radiomotoren.</li><li>AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie; 5.2.1.3 (stroombanen met verschillende spanningen in eenzelfde kabel of buis), 5.3.3.2 c (geen eenpolige bediening op de nulgeleider).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In de rubriek"><a class="prev" href="fenetre-motorisee.html">← Gemotoriseerde ramen, koepels en raamvleugels</a><span></span></nav>
+  <section class="learn-more"><h2 id="complements">Aanvullende artikels</h2><ul class="learn-list"><li><a href="preparer-cablage-domotique.html">De bekabeling voorbereiden op domotica</a><span>Bouwen of renoveren met domotica in gedachten: nulgeleider in elke doos, stervormige bekabeling, diepe dozen, reservebuizen, netwerk, groot verdeelbord.</span></li><li><a href="scenarios-home-assistant.html">Scenario’s, sensoren en Home Assistant</a><span>Domoticascenario’s maken met sensoren, kiezen tussen lokale sturing en cloud, uw privacy beschermen en de energie sturen met Home Assistant.</span></li><li><a href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen</a><span>Meerdere rolluiken met één handeling bedienen: waarom geen twee motoren parallel, centralisatierelais en bedieningsmodules.</span></li><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, wifi: draadloos</a><span>Zigbee, Z-Wave, wifi, Thread en Matter uitgelegd: mesh, batterijen, bereik, sterke punten en grenzen van elk draadloos protocol voor domotica.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In dezelfde rubriek: Rolluiken en gemotoriseerde ramen</h2><ul class="learn-list"><li><a href="volet-roulant.html">Een rolluik bedraden</a><span>Een rolluikschakelaar en een buismotor bedraden: omhoog, omlaag, nulgeleider en aarde, kleuren van de draden, te vermijden fouten, oefening en eendraadsschema.</span></li><li><a href="moteur-de-volet.html">De rolluikmotor en zijn eindeloopschakelaars</a><span>De buismotor van een rolluik: zijn 4 draden (omhoog, omlaag, nulgeleider, aarding), de eindeloopschakelaars, en waarom u nooit beide richtingen voedt.</span></li><li><a href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen</a><span>Meerdere rolluiken met één handeling bedienen: waarom geen twee motoren parallel, centralisatierelais en bedieningsmodules.</span></li><li><a href="fenetre-motorisee.html">Gemotoriseerde ramen, koepels en raamvleugels</a><span>Een koepel, dakraam of raam met tweerichtingsmotor bedraden met een bediening openen / sluiten: zelfde principe als het rolluik, oefening en eendraadsschema.</span></li></ul></section>
+  <p class="note learn-note">Deze pagina’s leggen de principes uit. Ze vervangen noch de officiële tekst van het AREI noch een bekwame elektricien. Vóór elke ingreep: schakel de stroombaan uit aan het bord, verhinder dat iemand ze tijdens het werk weer inschakelt, en controleer de afwezigheid van spanning met een geschikt toestel. Een nieuwe installatie, en elke belangrijke wijziging of uitbreiding (bijvoorbeeld een toegevoegde stroombaan), wordt vóór de ingebruikname gecontroleerd door een erkend organisme.</p>
+</main>
+<footer>Ampliplan — gratis en open source — <a href="./">Leren</a> — <a href="lexique.html">Woordenlijst</a> — <a href="alertes.html">Meldingen van de controle</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Wat Ampliplan van het AREI controleert (Frans)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Gebruiksvoorwaarden</a> — licentie <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">broncode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

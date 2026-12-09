@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "De enkelpolige schakeling",
+  "pageTitle": "Een enkelpolige schakeling bedraden (schema en oefening) — Ampliplan",
+  "description": "Een enkelpolige schakelaar bedraden die een lamp bedient: rol van elke draad, kleuren, te vermijden fouten, interactieve oefening en eendraadsschema.",
+  "rubrique": "cablages",
+  "order": 1,
+  "exercise": "simple-allumage",
+  "related": ["double-allumage", "va-et-vient", "couleurs-des-fils"],
+  "retenir": [
+    "De schakelaar komt op de <strong>fase</strong>, nooit op de nulgeleider (AREI, 5.3.3.2 c). Hij bedient de lamp, maar vervangt niet het uitschakelen in het verdeelbord vóór u eraan werkt.",
+    "De nulgeleider (blauw) en de aarding (groen-geel) gaan rechtstreeks naar de lamp, zonder langs de schakelaar te passeren; elk lichtpunt krijgt de aarding.",
+    "De draad tussen de schakelaar en de lamp heet de <strong>lampdraad</strong>.",
+    "Meerdere lampen die samen bediend worden, sluit u parallel aan op dezelfde lampdraad."
+  ],
+  "faq": [
+    { "q": "Kan ik twee lampen op één schakelaar aansluiten?", "a": "Ja. De lampen worden parallel aangesloten: elke lamp krijgt de lampdraad en de nulgeleider, en elke lamp is met de aarding verbonden. De schakelaar zet ze samen aan en uit." },
+    { "q": "Waarom blijft de lamp zwak branden als de schakelaar open is?", "a": "Dat gebeurt vaak met sommige ledlampen: een kleine stroom loopt via de capaciteit van de kabels, of via het verklikkerlampje van een schakelaar. Dat is op zich geen teken van een defect, en een schakelaar zonder verklikker of een compatibele lamp lost het probleem vaak op. Maar die gloed toont dat de lamp met het net verbonden blijft: schakel de stroombaan uit in het verdeelbord voordat u ze aanraakt." },
+    { "q": "Moet ik de vermogensschakelaar uitschakelen om een lamp te vervangen?", "a": "Dat is de goede werkwijze. Ook als de schakelaar de fase onderbreekt, is een bedradingsfout altijd mogelijk: schakel de stroombaan uit in het verdeelbord vóór elke ingreep." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De enkelpolige schakeling is de basisschakeling van de verlichting: <strong>één schakelaar</strong>, op één plaats, zet <strong>een of meer lampen</strong> aan en uit. Het is de eerste stroombaan die u moet kunnen bedraden, en alle andere schakelingen (serieschakeling, wisselschakeling, teleruptor) bouwen op hetzelfde principe voort.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een lamp brandt wanneer ze tegelijk met de <a href="lexique.html#phase">fase</a> en met de <a href="lexique.html#neutre">nulgeleider</a> verbonden is: de stroom komt langs de ene binnen en gaat langs de andere weer buiten. De schakelaar staat <strong>op de fase</strong>, tussen het verdeelbord en de lamp. Gesloten laat hij de stroom door; open onderbreekt hij hem.</p>
+<p>Men onderbreekt de fase en niet de nulgeleider om een veiligheidsreden: als de schakelaar de nulgeleider onderbrak, bleef de gedoofde lamp met de fase verbonden. Wie dan bij het vervangen van de lamp de fitting aanraakt, kan geëlektriseerd worden. Het AREI zegt het zo: een eenpolige bedieningsinrichting wordt niet op de nulgeleider geplaatst (AREI, 5.3.3.2 c).</p>
+<p>Op een <strong>3 × 230 V</strong>-net is er geen nulgeleider: de lamp wordt gevoed tussen twee fasen, en een enkelpolige schakelaar onderbreekt er maar één. De gedoofde lamp blijft dan met de andere fase verbonden. Zie <a href="couleurs-des-fils.html#reseau-3x230">Let op het 3 × 230 V-net</a>. Op alle netten dient de schakelaar om de lamp te bedienen, niet om ze spanningsloos te maken om eraan te werken: daarvoor schakelt u uit in het verdeelbord.</p>
+
+<h2 id="fils">De rol van elke draad</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Bedradingsschema van een enkelpolige schakeling: de fase gaat van het verdeelbord naar de schakelaar, de lampdraad van de schakelaar naar de lamp, de nulgeleider en de aarding gaan rechtstreeks van het verdeelbord naar de lamp.">
+    <rect class="box" x="20" y="40" width="130" height="210" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Verdeelbord</text>
+    <text x="132" y="95" text-anchor="end">L</text>
+    <text x="132" y="155" text-anchor="end">N</text>
+    <text x="132" y="215" text-anchor="end">PE</text>
+    <rect class="box" x="290" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="345" y="42" text-anchor="middle">Schakelaar</text>
+    <circle cx="322" cy="64" r="3"/>
+    <circle cx="368" cy="64" r="3"/>
+    <line x1="322" y1="64" x2="368" y2="64"/>
+    <rect class="box" x="500" y="130" width="120" height="120" rx="10"/>
+    <circle class="f-lit" cx="575" cy="190" r="24"/>
+    <path d="M558 173 L592 207 M558 207 L592 173"/>
+    <text class="b" x="575" y="242" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M150 90 H322 V82"/>
+    <path class="rt" d="M368 82 V112 H470 V160 H500"/>
+    <path class="n" d="M150 150 H450 V190 H500"/>
+    <path class="pe" d="M150 210 H430 V225 H500"/>
+    <path class="pe2" d="M150 210 H430 V225 H500"/>
+    <text class="m" x="200" y="82">fase (bruin)</text>
+    <text class="m" x="378" y="128">lampdraad (zwart of grijs)</text>
+    <text class="m" x="200" y="142">nulgeleider (blauw)</text>
+    <text class="m" x="200" y="202">aarding (groen-geel)</text>
+  </svg>
+  <figcaption>De enkelpolige schakeling draad per draad: alleen de fase loopt via de schakelaar. De nulgeleider en de aarding gaan rechtstreeks van het verdeelbord naar de lamp.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Draad</th><th>Van → naar</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>Verdeelbord → schakelaar (klem L)</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>Lampdraad</td><td>Schakelaar (klem 1) → lamp (klem L)</td><td>Zwart, grijs of bruin; nooit groen-geel, en ook geen blauw in een stroombaan met een nulgeleider</td></tr>
+    <tr><td>Nulgeleider</td><td>Verdeelbord → lamp (klem N)</td><td>Blauw</td></tr>
+    <tr><td>Aarding</td><td>Verdeelbord → lamp (aardingsklem)</td><td>Groen-geel, uitsluitend</td></tr>
+  </tbody>
+</table>
+<p>Groen-geel is voorbehouden aan de <a href="lexique.html#conducteur-de-protection">beschermingsgeleider</a> (de aarding): in een woning gebruikt u die kleur nooit voor iets anders. Blauw is voorbehouden aan de nulgeleider in een stroombaan met een nulgeleider (AREI, 5.1.6.2). De andere kleuren (bruin, zwart, grijs) zijn slechts een gewoonte: de kleur alleen bewijst nooit de rol van een draad. Zie <a href="couleurs-des-fils.html">De kleuren van de draden</a>.</p>
+
+<h2 id="materiel">Het materiaal</h2>
+<ul>
+  <li>Een <strong>enkelpolige schakelaar</strong> (ook eenpolig genoemd): twee klemmen, vaak gemarkeerd L (aankomst van de fase) en 1 of een pijl (vertrek naar de lamp).</li>
+  <li>Een <strong>lichtpunt</strong>: een doos in het plafond of de muur, met klemmen voor de lamp of het verlichtingstoestel.</li>
+  <li><strong>Kabel</strong>: op een huishoudelijke verlichtingsstroombaan gebruikt men doorgaans 1,5 mm². In een huishoudelijke installatie beperkt het AREI de beveiliging ervan tot een vermogensschakelaar van 16 A of een smeltzekering van 10 A (AREI, 4.4.1.4, tabel 4.11). Zie <a href="section-des-cables.html">De doorsnede van kabels</a>.</li>
+  <li><strong>Verbindingsklemmen</strong> (met hendel of insteek) in een aftakdoos, wanneer meerdere draden met elkaar verbonden moeten worden.</li>
+</ul>
+
+<h2 id="etapes">Stap voor stap bedraden</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze per vergissing weer ingeschakeld wordt (etiket, hangslot als de vermogensschakelaar dat toelaat), en dan de afwezigheid van spanning nagaan met een geschikte tester.</li>
+  <li>De <strong>fase</strong> (bruin) van het verdeelbord naar klem L van de schakelaar brengen.</li>
+  <li>Klem 1 van de schakelaar verbinden met klem L van de lamp: dat is de <strong>lampdraad</strong> (zwart of grijs).</li>
+  <li>De <strong>nulgeleider</strong> (blauw) van het verdeelbord rechtstreeks naar klem N van de lamp brengen.</li>
+  <li>De <strong>aarding</strong> (groen-geel) naar de aardingsklem van het lichtpunt brengen, ook als de huidige lamp ze niet nodig heeft. Dat is geen optie: in een huishoudelijke installatie bevatten de leidingen een beschermingsgeleider, behalve die welke alleen naar een schakelaar gaan (AREI, 5.4.3.6), en het omhulsel van een verlichtingstoestel van klasse I wordt ermee verbonden (AREI, 4.2.4.3 a).</li>
+  <li>De stroom weer inschakelen en proberen.</li>
+</ol>
+
+<h2 id="plusieurs-lampes">Meerdere lampen op dezelfde schakelaar</h2>
+<p>Om meerdere lampen samen te laten branden (bijvoorbeeld twee wandlampen), sluit u ze <a href="serie-et-parallele.html">parallel</a> aan: de lampdraad gaat naar elke lamp, de nulgeleider ook, en elk lichtpunt krijgt de aarding. Zo krijgt elke lamp de volledige netspanning (230 V). In serie zouden ze daarentegen de spanning onder elkaar verdelen en zwak branden, of helemaal niet bij veel ledlampen.</p>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Schakelaar op de nulgeleider</strong>: de lamp gaat normaal aan en uit, maar blijft onder spanning als ze uit is. De fout merkt u niet bij het gebruik, vandaar het belang om ze na te gaan; ze is verboden door het AREI (5.3.3.2 c).</li>
+  <li><strong>Fase rechtstreeks met de nulgeleider verbonden</strong> (bijvoorbeeld door de twee klemmen van de aanvoer op de schakelaar met elkaar te verbinden): dat is een <a href="lexique.html#court-circuit">kortsluiting</a> zodra de schakelaar sluit, en de vermogensschakelaar schakelt uit.</li>
+  <li><strong>Vergeten aarding</strong> op een metalen verlichtingstoestel: bij een fout kan het omhulsel gevaarlijk worden om aan te raken.</li>
+  <li><strong>Kleuren voor iets anders gebruikt</strong>: een blauwe draad als lampdraad misleidt wie later aan de installatie werkt, en het AREI verbiedt het in een stroombaan met een nulgeleider (AREI, 5.1.6.2).</li>
+</ul>
+
+<h2 id="tableau">In het verdeelbord</h2>
+<p>De verlichtingsstroombaan wordt in het verdeelbord beveiligd door een <a href="disjoncteur.html">vermogensschakelaar</a> die past bij de doorsnede van de kabel, en door een <a href="differentiel.html">differentieel</a>. In een nieuwe huishoudelijke installatie in België wordt de verlichting aangesloten achter een differentieel met hoge gevoeligheid (ten hoogste 30 mA), stroomafwaarts van het hoofddifferentieel (AREI, 4.2.4.3 b). Die regel geldt voor installaties waarvan de uitvoering begonnen is vanaf 1 juni 2023, en voor elke stroombaan die sindsdien toegevoegd of belangrijk gewijzigd is. Zo’n differentieel beveiligt ten hoogste acht eindstroombanen.</p>
+<p>Een woning met meer dan twee lokalen telt minstens twee afzonderlijke verlichtingsstroombanen, zodat één uitschakeling niet de hele woning in het donker zet. Lampen en contactdozen mogen een stroombaan delen: die stroombaan volgt dan de regels van de stroombanen met contactdozen, en een lamp of een groep lampen die door dezelfde schakelaar bediend wordt, telt als een contactdoos binnen de grens van acht per stroombaan (AREI, 5.3.5.2 b). In een oude installatie (uitgevoerd vóór 1 oktober 1981) mag één enkele bestaande verlichtingsstroombaan in dienst blijven (AREI, 8.2.1).</p>

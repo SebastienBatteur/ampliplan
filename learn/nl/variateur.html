@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "De lichtdimmer",
+  "pageTitle": "Lichtdimmer: bedrading en ledlampen — Ampliplan",
+  "description": "Een schakelaar door een dimmer vervangen: 2-draads- of 3-draadsdimmer, compatibiliteit met leds, minimale belasting, knipperen en te vermijden fouten.",
+  "rubrique": "cablages",
+  "order": 8,
+  "related": ["simple-allumage", "va-et-vient", "telerupteur", "relais-connectes"],
+  "retenir": [
+    "Een dimmer bedraadt u in plaats van de schakelaar, <strong>op de fase</strong>: klem voor de aanvoer en klem voor het vertrek naar de lamp.",
+    "De lampen moeten als <strong>dimbaar</strong> aangeduid zijn, en de dimmer moet een compatibel ledvermogen opgeven.",
+    "Veel dimmers hebben een <strong>minimale belasting</strong>: daaronder knippert het licht of gaat het niet helemaal uit.",
+    "Een 3-draadsdimmer (met nulgeleider) werkt met kleine ledbelastingen meestal beter dan een 2-draadsdimmer.",
+    "De documentatie van de fabrikant is doorslaggevend: vermogens, soorten lampen, montage in wisselschakeling."
+  ],
+  "faq": [
+    { "q": "Waarom knipperen mijn leds met mijn dimmer?", "a": "Meestal is het vermogen van de lampen lager dan de minimale belasting van de dimmer, of past het dimprincipe niet bij de lampen. Ga na of de lampen dimbaar zijn, voeg een lamp toe op de stroombaan, stel de ondergrens in als de dimmer dat toelaat, of kies een dimmer die voor leds bedoeld is (vaak met faseafsnijding, of met nulgeleider)." },
+    { "q": "Kan ik een dimmer op een wisselschakeling plaatsen?", "a": "Ja, met materiaal dat ervoor voorzien is: sommige dimmers vervangen een van de twee schakelaars van de wisselschakeling, andere aanvaarden drukknoppen of nevenposten. Het schema hangt af van het model: volg de handleiding van de fabrikant." },
+    { "q": "Mijn dimmer wordt warm, is dat normaal?", "a": "Een dimmer geeft wat warmte af, dat is normaal. Als hij heel warm wordt, is hij waarschijnlijk te zwaar belast of gemonteerd in een te krappe doos, naast andere dimmers. De handleiding vermeldt in die gevallen vaak een verminderd vermogen: respecteer het." }
+  ],
+  "sources": [
+    { "label": "Documentatie van fabrikanten van dimmers en ledlampen (vermogens, minimale belastingen, compatibiliteit)." },
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Een <a href="lexique.html#variateur">dimmer</a> vervangt een schakelaar en laat toe de lichtsterkte te regelen. De bedrading is bijna dezelfde als die van een <a href="simple-allumage.html">enkelpolige schakeling</a>; de echte moeilijkheid ligt elders: een dimmer kiezen die goed overweg kan met de ledlampen van vandaag.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Net als een <a href="lexique.html#interrupteur">schakelaar</a> staat de dimmer <strong>op de fase</strong>, tussen het verdeelbord en de lamp. In plaats van de stroombaan gewoon te openen of te sluiten, “versnijdt” hij de wisselspanning: bij elke halve periode laat hij maar een deel van de golf door. Hoe minder hij doorlaat, hoe zwakker het licht.</p>
+<p>Er zijn twee grote manieren om de golf te versnijden:</p>
+<ul>
+  <li><strong>faseaansnijding</strong> (de dimmer wacht voordat hij de stroom doorlaat): de historische techniek, bedoeld voor gloeilampen en sommige transformatoren;</li>
+  <li><strong>faseafsnijding</strong> (hij laat de stroom door en onderbreekt hem voor het einde van de halve periode): vaak beter geschikt voor ledlampen en elektronische voedingen.</li>
+</ul>
+<p>Veel recente dimmers heten <strong>universeel</strong>: ze kiezen de werkwijze automatisch of worden manueel ingesteld. De handleiding van de fabrikant vermeldt welke werkwijze bij welke lampen past.</p>
+
+<h2 id="deux-ou-trois-fils">2-draads- of 3-draadsdimmer</h2>
+<p>Dat is de belangrijkste praktische vraag bij de aankoop.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Twee schema’s naast elkaar. Links een 2-draadsdimmer: de fase komt de dimmer binnen, de lampdraad gaat eruit naar de lamp, de nulgeleider gaat rechtstreeks naar de lamp zonder langs de dimmer te passeren; zijn elektronica wordt via de lamp gevoed. Rechts een 3-draadsdimmer: dezelfde bedrading, met daarbij een nulgeleiderdraad die tot klem N van de dimmer loopt; zijn elektronica wordt gevoed tussen fase en nulgeleider.">
+    <text class="b" x="165" y="35" text-anchor="middle">2-draadsdimmer</text>
+    <text class="b" x="475" y="35" text-anchor="middle">3-draadsdimmer</text>
+    <line class="thin dash" x1="320" y1="20" x2="320" y2="305"/>
+    <rect class="box" x="90" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="140" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="98" y="112">L</text>
+    <rect class="box" x="215" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="257" cy="210" r="20"/>
+    <path d="M243 196 L271 224 M243 224 L271 196"/>
+    <text class="b" x="257" y="255" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M40 95 H90"/>
+    <path class="rt" d="M190 95 H245 V170"/>
+    <path class="n" d="M40 210 H215"/>
+    <text x="30" y="100" text-anchor="end">L</text>
+    <text x="30" y="215" text-anchor="end">N</text>
+    <text class="m" x="45" y="87">fase</text>
+    <text class="m" x="195" y="87">lampdraad</text>
+    <text class="m" x="45" y="202">nulgeleider</text>
+    <text class="m" x="165" y="288" text-anchor="middle">elektronica gevoed</text>
+    <text class="m" x="165" y="303" text-anchor="middle">via de lamp</text>
+    <rect class="box" x="400" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="450" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="408" y="112">L</text>
+    <text class="s" x="455" y="122" text-anchor="middle">N</text>
+    <rect class="box" x="525" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="567" cy="210" r="20"/>
+    <path d="M553 196 L581 224 M553 224 L581 196"/>
+    <text class="b" x="567" y="255" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M350 95 H400"/>
+    <path class="rt" d="M500 95 H555 V170"/>
+    <path class="n" d="M350 210 H525"/>
+    <path class="n" d="M455 210 V130"/>
+    <circle class="f-ink" cx="455" cy="210" r="4"/>
+    <text x="340" y="100" text-anchor="end">L</text>
+    <text x="340" y="215" text-anchor="end">N</text>
+    <text class="m" x="355" y="87">fase</text>
+    <text class="m" x="505" y="87">lampdraad</text>
+    <text class="m" x="355" y="202">nulgeleider</text>
+    <text class="m" x="475" y="288" text-anchor="middle">elektronica gevoed</text>
+    <text class="m" x="475" y="303" text-anchor="middle">tussen fase en nulgeleider</text>
+  </svg>
+  <figcaption>De 3-draadsdimmer krijgt daarnaast de nulgeleider: zijn elektronica hangt niet meer af van de lamp, wat hem stabieler maakt met kleine ledbelastingen. De aarding van de lamp, ongewijzigd, is niet getekend.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>2-draadsdimmer</th><th>3-draadsdimmer</th></tr></thead>
+  <tbody>
+    <tr><td>Klemmen</td><td>Aankomende fase, vertrek naar de lamp</td><td>Aankomende fase, vertrek naar de lamp, <strong>nulgeleider</strong></td></tr>
+    <tr><td>Waar plaatsen</td><td>Rechtstreeks in plaats van een bestaande schakelaar</td><td>Alleen als de nulgeleider in de doos aanwezig is</td></tr>
+    <tr><td>Voeding van zijn elektronica</td><td>Via de lamp, ook als die uit is</td><td>Tussen fase en nulgeleider, zonder via de lamp te gaan</td></tr>
+    <tr><td>Kleine ledbelastingen</td><td>Kans op knipperen of een restgloed</td><td>Meestal stabieler</td></tr>
+  </tbody>
+</table>
+<p>In een klassieke schakelaardoos vindt u vaak alleen de fase en de <a href="lexique.html#retour-lampe">lampdraad</a>: de <a href="lexique.html#neutre">nulgeleider</a> gaat rechtstreeks van de aftakdoos naar de lamp. Een 3-draadsdimmer vraagt dan om de nulgeleider <strong>van dezelfde stroombaan</strong> tot aan de schakelaar te brengen (een blauwe draad extra in de buis, of een nieuwe kabel), nooit die van een andere stroombaan: hij zou onder spanning blijven als men deze stroombaan uitschakelt, en het differentieel zou zonder zichtbare reden kunnen uitschakelen. Als u een renovatie voorbereidt, maakt het aanbrengen van de nulgeleider in elke bedieningsdoos de keuze later gemakkelijker (dimmer, slimme module, melder). Zie <a href="preparer-cablage-domotique.html">De bekabeling voorbereiden voor domotica</a>.</p>
+
+<h2 id="led">De compatibiliteit met leds</h2>
+<p>Een gloeilamp van 60 W gedroeg zich als een eenvoudige weerstand: om het even welke dimmer kon ze dimmen. Een ledlamp van 6 W bevat een kleine elektronische voeding die het niet noodzakelijk graag heeft dat haar spanning versneden wordt. Drie controles voorkomen de meeste problemen:</p>
+<ol>
+  <li><strong>De lamp is aangeduid als “dimbaar”</strong> (een pictogram op de verpakking). Een niet-dimbare lamp op een dimmer kan knipperen, brommen of snel beschadigd raken.</li>
+  <li><strong>De dimmer geeft een ledvermogen op</strong>, en niet alleen een vermogen voor gloeilampen. Het toegelaten ledvermogen is vaak veel lager dan het “klassieke” vermogen dat in grote letters staat: lees de tabel in de handleiding.</li>
+  <li><strong>De minimale belasting wordt bereikt.</strong> Veel dimmers hebben een minimaal vermogen nodig om correct te werken. Met twee ledspots van enkele watt kunt u eronder zitten: het licht knippert, gaat niet laag genoeg, of blijft licht branden wanneer het “uit” staat.</li>
+</ol>
+<p>Sommige dimmers hebben een instelling voor de ondergrens (een kleine potentiometer of een menu): ze voorkomt dat de lamp uitgaat of flikkert onderaan het regelbereik. Fabrikanten van lampen publiceren soms lijsten van geteste dimmers: dat is de betrouwbaarste informatie.</p>
+
+<h2 id="cablage">Een dimmer stap voor stap bedraden</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze tijdens het werk weer ingeschakeld wordt en op elke draad de afwezigheid van spanning nagaan met een geschikte spanningstester.</li>
+  <li>De draden van de oude schakelaar herkennen: de aanvoer van de <a href="lexique.html#phase">fase</a> en het vertrek naar de lamp. Noteer ze voordat u ze losmaakt.</li>
+  <li>De fase aansluiten op de aanvoerklem van de dimmer (vaak gemarkeerd L) en de lampdraad op de vertrekklem (vaak gemarkeerd met een pijl of een lampsymbool).</li>
+  <li>Bij een 3-draadsmodel de nulgeleider (blauw) op klem N aansluiten.</li>
+  <li>De dimmer bevestigen zonder de draden te pletten, de stroom weer inschakelen, en dan het volledige regelbereik uitproberen.</li>
+</ol>
+<p>De nulgeleider en de aarding van de lamp veranderen niet: ze blijven aangesloten zoals bij een enkelpolige schakeling.</p>
+
+<h2 id="plusieurs-points">Dimmen vanaf meerdere plaatsen</h2>
+<p>Een dimmer alleen vervangt niet zonder meer een schakelaar van een <a href="va-et-vient.html">wisselschakeling</a>. Naargelang het model kunt u:</p>
+<ul>
+  <li>op de ene plaats een dimmer plaatsen die voor wisselschakeling voorzien is en op de andere een wisselschakelaar;</li>
+  <li>een dimmer met <strong>nevenposten</strong> gebruiken (extra bedieningen die met de hoofddimmer verbonden zijn);</li>
+  <li>een modulaire dimmer in het verdeelbord plaatsen, bediend met <a href="lexique.html#bouton-poussoir">drukknoppen</a>, volgens hetzelfde principe als een <a href="telerupteur.html">teleruptor</a>.</li>
+</ul>
+<p>Elke fabrikant heeft zijn schema: volg de handleiding, en combineer geen merken die niet voorzien zijn om samen te werken. Zoals elk bedieningstoestel moet de dimmer voldoen aan de norm die erop van toepassing is (AREI, 5.3.5.4 a): kies bij voorkeur een model van een erkend merk, verkocht met een volledige handleiding.</p>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Niet-dimbare lampen</strong>: ze knipperen of verouderen slecht, zelfs met een goede dimmer.</li>
+  <li><strong>Te zwaar belaste dimmer</strong>: hij warmt op en raakt beschadigd. Tel het vermogen van alle lampen op en vergelijk met het ledvermogen in de handleiding, rekening houdend met de verminderingen die opgegeven worden wanneer meerdere dimmers naast elkaar gemonteerd zijn.</li>
+  <li><strong>Dimmer op een stopcontact</strong>: een lichtdimmer is niet gemaakt om een stopcontact te bedienen, waarop men een stofzuiger of een radiator zou kunnen aansluiten.</li>
+  <li><strong>Nulgeleider verwisseld met de fase</strong> op een 3-draadsmodel: de dimmer werkt niet of raakt beschadigd.</li>
+</ul>
+
+<h2 id="unifilaire">In het eendraadsschema</h2>
+<p>Op het <a href="lexique.html#schema-unifilaire">eendraadsschema</a> is de dimmer een schakelaar met een bijzonder symbool. Kies in Ampliplan het type “Dimmer” bij de schakelaar: de stroombaan blijft een verlichtingsstroombaan, in het verdeelbord beveiligd door een vermogensschakelaar die past bij de doorsnede van de kabel en door een differentieel van 30 mA in een nieuwe huishoudelijke installatie.</p>

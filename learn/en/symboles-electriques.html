@@ -1,0 +1,114 @@
+<!--
+{
+  "title": "Electrical symbols",
+  "pageTitle": "Belgian electrical symbols: RGIE table 2.23 — Ampliplan",
+  "description": "Socket, switch, light point, circuit breaker, RCD: the electrical symbols used in Belgian diagrams, and when a legend is needed.",
+  "rubrique": "schemas",
+  "order": 3,
+  "related": ["lire-unifilaire", "plan-de-position", "dossier-installation", "differentiel"],
+  "retenir": [
+    "Belgian diagrams use the graphic symbols of <strong>table 2.23</strong> of the RGIE.",
+    "A symbol missing from the table is allowed if it is clearly identifiable and <strong>defined in the legend</strong> of the diagrams.",
+    "The characteristics are written next to the symbol: rating, poles, sensitivity and type of the RCD, cross-section of the cable.",
+    "The same symbol can be rotated according to the direction of the drawing or the wall where the item is fitted.",
+    "Small additions (strokes, letters, dots) change the meaning of a symbol: read them carefully."
+  ],
+  "faq": [
+    { "q": "Are Belgian symbols the same as in France?", "a": "Many are similar, and also resemble those of the international standard IEC 60617. But in Belgium, the reference is table 2.23 of the RGIE: some drawings and practices differ, and a diagram intended for a Belgian inspection must follow this table." },
+    { "q": "How do you show an appliance that does not exist in the table, such as a heat pump?", "a": "With a clear symbol, defined in the legend of the diagrams. For these cases Ampliplan uses a frame with a short abbreviation (for example PAC) and automatically adds its definition to the printed legend." },
+    { "q": "Why does the same symbol appear rotated in different directions?", "a": "The orientation follows the drawing: on the single-line diagram, the direction of the circuit; on the plan, the wall where the item is fitted. Figures 3.1 and 3.2 of the RGIE, its official examples, also rotate the symbols as needed." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy (table 2.23 “Graphic symbols”, subsection 3.1.2.1)." },
+    { "label": "IEC 60617: graphic symbols for diagrams (international standard, cited for comparison; the RGIE does not refer to it for table 2.23)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">An electrical diagram is written in a language of drawings: a crossed circle, an arc, a small black square. So that everyone reads the same thing, Belgian diagrams use the <strong>graphic symbols of table 2.23 of the RGIE</strong>. This article presents the families of symbols and the rules that go with them.</p>
+
+<h2 id="pourquoi">Why an official table?</h2>
+<p>The <a href="lire-unifilaire.html">single-line diagram</a> and the <a href="plan-de-position.html">position plan</a> are read by different people: the installer, the approved body, the owner, an electrician years later. A common symbol avoids misunderstandings. The RGIE therefore designates the symbols to be used for the single-line diagram and the position plan of a domestic installation: those of table 2.23 of Book 1, a “non-exhaustive” list (chapter 2.13). Many resemble those of the international standard IEC 60617.</p>
+<p>The rule provides useful flexibility (3.1.2.1): a symbol that is not in the table is allowed if it is clearly identifiable and defined in the legend of the single-line diagrams and position plans.</p>
+
+<h2 id="familles">The main families of table 2.23</h2>
+<table>
+  <thead><tr><th>Family</th><th>Examples</th></tr></thead>
+  <tbody>
+    <tr><td>Switchgear</td><td>Distribution board, junction box, service box, earth disconnector</td></tr>
+    <tr><td>Wiring systems</td><td>Line with the number of conductors; flush, surface, underground, overhead, in a conduit</td></tr>
+    <tr><td>Protections</td><td>Circuit breaker, fuse, RCD, earth electrode</td></tr>
+    <tr><td>Switches</td><td>General symbol, two-pole, two-gang, two-way, intermediate, dimmer, pull-cord, push button, impulse relay, staircase timer, motion detector</td></tr>
+    <tr><td>Socket-outlets</td><td>Single socket, multiple, splash-proof, with earth contact, with child protection, with switch, data socket</td></tr>
+    <tr><td>Appliances</td><td>Light point, wall light, fluorescent tube, floodlight, emergency lighting, bell, oven, washing machine, water heater, motor, charging station, meter</td></tr>
+    <tr><td>Sources</td><td>Transformer, solar panel, inverter, rectifier, chopper</td></tr>
+    <tr><td>Home automation</td><td>Control unit with its type of control (local push button, wireless, programmed, by detection, push-button extension)</td></tr>
+  </tbody>
+</table>
+
+<h2 id="quelques-symboles">A few symbols to recognise</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Eight common symbols: light point, a cross at the end of the line; single-pole switch, a circle and a lever with one stroke; socket-outlet with earth, an arc and a bar; junction box, a circle with a dot; circuit breaker, a lever carrying a black square; fuse, a rectangle on the wire; motor, a circle with the letter M; earth electrode, increasingly short bars.">
+    <line x1="50" y1="75" x2="90" y2="75"/>
+    <path d="M77 62 L103 88 M77 88 L103 62"/>
+    <text class="b" x="90" y="130" text-anchor="middle">Light point</text>
+    <text class="m" x="90" y="146" text-anchor="middle">cross at line end</text>
+    <line x1="210" y1="85" x2="235" y2="85"/>
+    <circle cx="245" cy="85" r="10"/>
+    <path d="M250 76.3 L262.5 45 M262.5 45 H275"/>
+    <text class="b" x="240" y="130" text-anchor="middle">Switch</text>
+    <text class="m" x="240" y="146" text-anchor="middle">one stroke: single-pole</text>
+    <path d="M368 75 H393 M393 50 V100 M413 55 A20 20 0 0 0 413 95"/>
+    <text class="b" x="390" y="130" text-anchor="middle">Socket-outlet</text>
+    <text class="m" x="390" y="146" text-anchor="middle">arc, earth bar</text>
+    <line x1="508" y1="75" x2="523" y2="75"/>
+    <circle cx="545" cy="75" r="22"/>
+    <circle class="f-ink" cx="545" cy="75" r="5"/>
+    <text class="b" x="540" y="130" text-anchor="middle">Junction box</text>
+    <text class="m" x="540" y="146" text-anchor="middle">circle with dot</text>
+    <path d="M95 170 V195.6 M95 234 L79 200.4 M95 234 V245"/>
+    <polygon class="f-ink" points="84.7,202.9 79.9,192.5 73.3,195.5 78.1,205.9"/>
+    <text class="b" x="90" y="265" text-anchor="middle">Circuit breaker</text>
+    <text class="m" x="90" y="281" text-anchor="middle">lever, black square</text>
+    <line x1="240" y1="170" x2="240" y2="245"/>
+    <rect class="box" x="230" y="187" width="20" height="40"/>
+    <line x1="240" y1="187" x2="240" y2="227"/>
+    <text class="b" x="240" y="265" text-anchor="middle">Fuse</text>
+    <text class="m" x="240" y="281" text-anchor="middle">rectangle on the wire</text>
+    <line x1="390" y1="170" x2="390" y2="186"/>
+    <circle cx="390" cy="208" r="22"/>
+    <text class="b" x="390" y="213" text-anchor="middle">M</text>
+    <text class="b" x="390" y="265" text-anchor="middle">Motor</text>
+    <text class="m" x="390" y="281" text-anchor="middle">circle and letter M</text>
+    <path d="M540 170 V215 M520 215 H560 M527.5 225 H552.5 M535 235 H545"/>
+    <text class="b" x="540" y="265" text-anchor="middle">Earth electrode</text>
+    <text class="m" x="540" y="281" text-anchor="middle">shrinking bars</text>
+  </svg>
+  <figcaption>Eight symbols from table 2.23, drawn simply. On a real diagram, a letter or a detail changes the meaning: read each symbol all the way through.</figcaption>
+</figure>
+<ul>
+  <li><strong>Light point</strong>: a cross at the end of the wiring line; a wall light adds a stroke next to the cross. A circle crossed by a cross, on the other hand, denotes an indicator light or a floodlight.</li>
+  <li><strong>Switch</strong>: a small circle with a slanting lever; the general symbol in the table has no stroke at the end of the lever. The small strokes indicate the number of poles switched: one for a single-pole switch (as on the time-delay switch in the table), two for a two-pole, three for a three-pole. A two-way switch can be recognised by its lever extending on both sides.</li>
+  <li><strong>Socket-outlet</strong>: an arc of a circle connected to a line. Several stacked arcs denote a multiple socket; an extra stroke indicates the earth contact; a letter “h” indicates a splash-proof socket.</li>
+  <li><strong>Junction box</strong>: a circle with a dot in the centre.</li>
+  <li><a href="lexique.html#disjoncteur">Circuit breaker</a>: a contact whose lever carries a small black square; a <strong>fuse</strong> is a rectangle placed on the wire.</li>
+  <li><a href="lexique.html#differentiel">RCD</a>: a toroid (a ring around the circuit) linked to the contact by dotted lines; in the table’s example, it is also drawn as a circuit breaker accompanied by “40/0.3A type A”.</li>
+  <li><strong>Motor</strong>: a circle with the letter M; <strong>earth electrode</strong>: a vertical line ending in increasingly short horizontal bars.</li>
+</ul>
+<p>On a diagram, a letter or a detail changes the meaning: “t” for a staircase timer, two square brackets for an impulse relay, three dots for a hob. Read each symbol all the way through.</p>
+
+<h2 id="caracteristiques">The characteristics next to the symbol</h2>
+<p>The symbol says <em>what</em> it is; the text next to it says <em>how</em> it is sized. Table 2.23, for example, writes the number of poles and the type of RCD as text. On a single-line diagram, you therefore read:</p>
+<ul>
+  <li>“C20” next to a circuit breaker: curve C, 20 A;</li>
+  <li>“40 A · 2P / 300 mA type A” next to an RCD;</li>
+  <li>“XVB 3G2,5” along a wiring line;</li>
+  <li>for a source, its characteristics (inverter power, transformer voltages).</li>
+</ul>
+
+<h2 id="hors-tableau">Symbols outside the table and the legend</h2>
+<p>Some modern equipment has no symbol in table 2.23: heat pump, boiler, air conditioning, relay, contactor, shutter control, smoke detector, low-current devices… They can be drawn, provided they are <strong>defined in the legend</strong> attached to the diagrams. A good legend lists all the symbols used in the file, those from the table as well as the others, with a short explanation.</p>
+
+<h2 id="voltaplan">Symbols in Ampliplan</h2>
+<p>The symbols of <a href="../app/">Ampliplan</a> have been compared with table 2.23 and with figures 3.1 and 3.2 of the RGIE; the whole table is available, in single-line form and in plan form. They are drawn the same way on screen and in print, on all devices. For equipment missing from the table, Ampliplan uses a frame with a short abbreviation (PAC for a heat pump, R for a relay, K for a contactor…), and the printed file contains a “Symbol legend” page listing those of the project, with a section for the symbols outside the table.</p>
+<p>A correct diagram does not guarantee a correct installation: it is the <a href="controle-organisme-agree.html">approved body</a> that checks the installation itself.</p>

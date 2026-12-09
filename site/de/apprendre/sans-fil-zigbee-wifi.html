@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Zigbee, Z-Wave, WLAN, Thread, Matter: die Funktechnik — Ampliplan</title>
+<meta name="description" content="Zigbee, Z-Wave, WLAN, Thread und Matter erklärt: Vermaschung, Batterien, Reichweite, Stärken und Grenzen jedes Funkprotokolls für die Hausautomation.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/sans-fil-zigbee-wifi.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/sans-fil-zigbee-wifi.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Zigbee, Z-Wave, WLAN: die Funktechnik","description":"Zigbee, Z-Wave, WLAN, Thread und Matter erklärt: Vermaschung, Batterien, Reichweite, Stärken und Grenzen jedes Funkprotokolls für die Hausautomation.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/sans-fil-zigbee-wifi.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Zigbee, Z-Wave, WLAN: die Funktechnik","item":"https://ampliplan.org/de/apprendre/sans-fil-zigbee-wifi.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Zigbee, Z-Wave, WLAN, Thread, Matter: die Funktechnik — Ampliplan">
+<meta property="og:description" content="Zigbee, Z-Wave, WLAN, Thread und Matter erklärt: Vermaschung, Batterien, Reichweite, Stärken und Grenzen jedes Funkprotokolls für die Hausautomation.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/sans-fil-zigbee-wifi.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/sans-fil-zigbee-wifi.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/sans-fil-zigbee-wifi.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/sans-fil-zigbee-wifi.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#domotique">Hausautomation</a></nav>
+  <article>
+  <h1>Zigbee, Z-Wave, WLAN: die Funktechnik</h1>
+  <p class="lead">Die Funktechnik hat die <a href="lexique.html#domotique">Hausautomation</a> für bestehende Häuser zugänglich gemacht: kein Schlitz in der Wand, kein Buskabel, ein Modul hinter dem Schalter und ein an die Wand geklebter Sensor. Aber „kabellos“ heißt nicht „regellos“: Jedes Protokoll hat seine Stärken und Grenzen, und 230 V bleiben 230 V.</p>
+
+<h2 id="ce-qui-est-sans-fil">Was wirklich kabellos ist</h2>
+<p>Nur die <strong>Steuerung</strong> läuft über Funk. Ein <a href="relais-connectes.html">vernetztes Relais</a> bleibt an Phase und Neutralleiter angeschlossen und versorgt die Lampe über einen Draht. Der Stromkreis behält seinen <a href="disjoncteur.html">Leitungsschutzschalter</a>, der zum <a href="lexique.html#section">Querschnitt</a> passt, und seine <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a>. Die einzigen vollständig kabellosen Geräte sind die batteriebetriebenen: Taster, Melder, Temperaturfühler, Fensterkontakte.</p>
+
+<h2 id="maillage">Das vermaschte Netz</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 315" role="img" aria-label="Vergleich zweier Netze. Links Zigbee als vermaschtes Netz: Das Gateway, ein Relais, eine Steckdose und eine netzbetriebene Lampe leiten einander die Nachrichten weiter; ein Batteriesensor sendet über das Relais oder die Lampe, ohne selbst etwas weiterzuleiten. Rechts WLAN als Sternnetz: Jedes Gerät spricht direkt mit dem Router.">
+    <text class="b" x="160" y="22" text-anchor="middle">Zigbee: vermaschtes Netz</text>
+    <text class="b" x="480" y="22" text-anchor="middle">WLAN: Sternnetz</text>
+    <path class="thin dash" d="M320 15 V280"/>
+    <path class="thin dash acc" d="M80 53 L90 150 M80 53 L230 100 M90 150 L230 100 M90 150 L220 195 M230 100 L220 195 M90 150 L150 245 M220 195 L150 245"/>
+    <path class="thin dash acc" d="M480 140 L380 65 M480 140 L580 65 M480 140 L380 215 M480 140 L580 215"/>
+    <rect class="box" x="25" y="35" width="110" height="36" rx="10"/>
+    <text x="80" y="58" text-anchor="middle">Gateway</text>
+    <circle class="box" cx="90" cy="150" r="16"/>
+    <circle class="f-acc acc" cx="90" cy="150" r="16"/>
+    <circle class="box" cx="230" cy="100" r="16"/>
+    <circle class="f-acc acc" cx="230" cy="100" r="16"/>
+    <circle class="box" cx="220" cy="195" r="16"/>
+    <circle class="f-acc acc" cx="220" cy="195" r="16"/>
+    <circle class="box" cx="150" cy="245" r="12"/>
+    <circle class="dash" cx="150" cy="245" r="12"/>
+    <text class="m" x="68" y="154" text-anchor="end">Relais</text>
+    <text class="m" x="252" y="104">Steckdose</text>
+    <text class="m" x="242" y="199">Lampe</text>
+    <text class="m" x="150" y="276" text-anchor="middle">Batteriesensor</text>
+    <rect class="box" x="430" y="122" width="100" height="36" rx="10"/>
+    <text class="b" x="480" y="145" text-anchor="middle">Router</text>
+    <circle class="box" cx="380" cy="65" r="16"/>
+    <circle class="f-acc acc" cx="380" cy="65" r="16"/>
+    <circle class="box" cx="580" cy="65" r="16"/>
+    <circle class="f-acc acc" cx="580" cy="65" r="16"/>
+    <circle class="box" cx="380" cy="215" r="16"/>
+    <circle class="f-acc acc" cx="380" cy="215" r="16"/>
+    <circle class="box" cx="580" cy="215" r="16"/>
+    <circle class="f-acc acc" cx="580" cy="215" r="16"/>
+    <text class="m" x="380" y="97" text-anchor="middle">Steckdose</text>
+    <text class="m" x="580" y="97" text-anchor="middle">Relais</text>
+    <text class="m" x="380" y="247" text-anchor="middle">Lampe</text>
+    <text class="m" x="580" y="247" text-anchor="middle">Relais</text>
+    <text class="m" x="480" y="276" text-anchor="middle">alles läuft über den Router</text>
+    <circle class="box" cx="30" cy="298" r="7"/>
+    <circle class="f-acc acc" cx="30" cy="298" r="7"/>
+    <text class="m" x="44" y="302">am Netz: leitet weiter</text>
+    <circle class="dash" cx="230" cy="298" r="7"/>
+    <text class="m" x="244" y="302">mit Batterie: leitet nicht weiter</text>
+  </svg>
+  <figcaption>Bei Zigbee leiten die netzbetriebenen Geräte die Nachrichten weiter: Der Batteriesensor hat mehrere Wege zum Gateway, leitet aber selbst nichts weiter. Bei WLAN muss jedes Gerät in Reichweite des Routers sein.</figcaption>
+</figure>
+<p>In einem Sternnetz spricht jedes Gerät direkt mit dem Gateway: Ist es zu weit entfernt, wird es nicht gehört. In einem <strong>vermaschten Netz</strong> dienen die netzbetriebenen Geräte als Funkrelais: Die Nachricht eines Sensors am Ende des Gartens läuft über ein Modul in der Küche, dann über eine vernetzte Steckdose im Wohnzimmer, bevor sie das Gateway erreicht. Fällt ein Weg weg, findet das Netz einen anderen.</p>
+<p>Praktische Folge: <strong>Batteriegeräte leiten nichts weiter</strong>, um Energie zu sparen. Ein Netz, das nur aus Batteriesensoren weit vom Gateway besteht, ist anfällig. Man verteilt daher netzbetriebene Geräte (Relais, Steckdosen, vernetzte Lampen) im Haus, insbesondere zwischen dem Gateway und den entfernten Bereichen.</p>
+
+<h2 id="protocoles">Die wichtigsten Protokolle</h2>
+<table>
+  <thead><tr><th>Protokoll</th><th>Frequenz</th><th>Netz</th><th>Stärken</th><th>Grenzen</th></tr></thead>
+  <tbody>
+    <tr><td>Zigbee</td><td>2,4 GHz</td><td>Vermascht, mit einem Koordinator</td><td>Sehr verbreitet, geringer Verbrauch, zahlreiche Batteriesensoren</td><td>Dasselbe Band wie WLAN; Kompatibilität zwischen Marken manchmal nur teilweise</td></tr>
+    <tr><td>Z-Wave</td><td>868-MHz-Band in Europa</td><td>Vermascht, mit einem Controller</td><td>Wenig Funkkonkurrenz, gute Reichweite durch Wände, Interoperabilitätszertifizierung</td><td>Kleinere Geräteauswahl, oft höhere Preise</td></tr>
+    <tr><td>WLAN</td><td>2,4 GHz (manchmal 5 GHz)</td><td>Stern um den Router</td><td>Kein Gateway zu kaufen, sofortige Einrichtung</td><td>Hoher Verbrauch (wenige Batteriegeräte), belastet den Router, häufige Abhängigkeit von einem Online-Dienst</td></tr>
+    <tr><td>Thread</td><td>2,4 GHz</td><td>Vermascht, mit einem Border-Router</td><td>Geringer Verbrauch, IP-basiertes Netz, für Matter konzipiert</td><td>Neuer; erfordert einen Border-Router (oft in einen Lautsprecher oder eine Internet-Box eingebaut)</td></tr>
+  </tbody>
+</table>
+<p><a href="lexique.html#zigbee">Zigbee</a> und Z-Wave brauchen jeweils ein <strong>Gateway</strong> (oder einen Funkstick an einem kleinen Computer), das ihre Nachrichten für Ihre Software oder Ihre App übersetzt. Es gibt auch Bluetooth-Geräte, vor allem für Anwendungen im Nahbereich.</p>
+
+<h2 id="matter">Matter: eine gemeinsame Sprache</h2>
+<p>Matter ist keine neue Funktechnik: Es ist eine <strong>gemeinsame Schicht</strong>, die über WLAN, Thread oder ein Netzwerkkabel läuft. Ein Matter-Gerät kann von mehreren Ökosystemen gleichzeitig gesteuert werden (zum Beispiel der App eines Herstellers, einem Sprachassistenten und Home Assistant), und die Steuerung erfolgt lokal, ohne zwingend über das Internet zu laufen. Die verfügbaren Funktionen hängen von den in der Norm vorgesehenen Gerätetypen und von der unterstützten Version ab: Prüfen Sie, ob die Funktion, die Sie interessiert, tatsächlich abgedeckt ist.</p>
+
+<h2 id="piles">Die Batterien</h2>
+<p>Die Funksensoren verwenden Knopfzellen oder Rundzellen. Ihre Lebensdauer hängt vom Gerät und seiner Nutzung ab: Ein Türkontakt, der eine Nachricht pro Tag sendet, hält viel länger als ein Melder, der jede Bewegung meldet. Einige bewährte Vorgehensweisen:</p>
+<ul>
+  <li>den Ladestand der Batterien in der Hausautomationssoftware überwachen und eine Warnung programmieren;</li>
+  <li>einen Vorrat der verwendeten Modelle bereithalten;</li>
+  <li>für eine wichtige Funktion (Alarm, Wasserleckerkennung) nach Möglichkeit ein netzbetriebenes Gerät bevorzugen;</li>
+  <li>verbrauchte Batterien an einer Sammelstelle abgeben.</li>
+</ul>
+
+<h2 id="fiabilite">Zuverlässigkeit und bewährte Vorgehensweisen</h2>
+<ul>
+  <li><strong>Behalten Sie eine lokale Bedienung</strong>: Der mit dem Relais verbundene Schalter muss die Lampe auch dann einschalten, wenn das Gateway oder das Netz ausgefallen ist.</li>
+  <li><strong>Stellen Sie das Gateway in die Mitte</strong> des Hauses, fern vom metallenen Verteiler und mit Abstand zum WLAN-Router, um Störungen im 2,4-GHz-Band zu begrenzen.</li>
+  <li><strong>Begrenzen Sie die Zahl der Ökosysteme</strong>: Drei Apps und drei Gateways erschweren die Fehlersuche.</li>
+  <li><strong>Bevorzugen Sie lokale Lösungen</strong>: Ein Gerät, das nur über einen entfernten Server funktioniert, kann ausfallen, wenn der Dienst eingestellt wird. Siehe <a href="scenarios-home-assistant.html">Szenen, Sensoren und Home Assistant</a>.</li>
+  <li><strong>Sichern Sie das Netz ab</strong>: starkes WLAN-Passwort, regelmäßige Updates und ein separates Netz für vernetzte Geräte, wenn Ihr Router das erlaubt.</li>
+</ul>
+
+<h2 id="installation">Installation und Kontrolle</h2>
+<p>Ein Funkmodul hinter einem Schalter einzubauen bleibt ein Eingriff an 230 V: Schalten Sie den Stromkreis im Verteiler ab, verhindern Sie sein Wiedereinschalten während der Arbeit und stellen Sie die Spannungsfreiheit fest. Die gesteuerten Punkte erscheinen im <a href="lire-unifilaire.html">Einstrich-Schema</a> mit dem Schaltzeichen der kabellosen Steuereinheit aus Tabelle 2.23, die Dose mit dem Modul erscheint im Lageplan, und eine neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Funkgeräte kommunizieren per Funk, aber die Relais bleiben an 230 V angeschlossen und unterliegen denselben Regeln wie jeder Stromkreis.</li><li>Zigbee, Z-Wave und Thread bilden ein <strong>vermaschtes Netz</strong>: Die netzbetriebenen Geräte leiten die Nachrichten der anderen weiter.</li><li>WLAN ist einfach einzurichten, verbraucht aber mehr und belastet den Router; viele Geräte hängen von einem Online-Dienst ab.</li><li>Matter ist eine gemeinsame Schicht, die über WLAN und Thread läuft, damit Geräte verschiedener Marken zusammenarbeiten.</li><li>Batteriesensoren leiten nichts weiter: Für ein zuverlässiges Netz braucht es gut verteilte netzbetriebene Geräte.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Welches Protokoll wählen für ein bestehendes Haus?</summary><div>Es gibt keine allgemeingültige Antwort. Ein vermaschtes Netz (Zigbee, Z-Wave oder Thread) eignet sich gut für viele Batteriesensoren und im Haus verteilte Relais. WLAN eignet sich für einige einzelne Geräte. Wichtig ist, ein Gateway oder eine Software zu wählen, die lokal funktioniert, und einheitlich zu bleiben.</div></details>
+    <details><summary>Wie lange halten die Batterien der Sensoren?</summary><div>Das ist je nach Gerät, Protokoll und Häufigkeit der Nachrichten sehr unterschiedlich: von einigen Monaten bis zu mehreren Jahren. Eine Hausautomationssoftware kann den Ladestand der Batterien anzeigen und warnen, bevor ein Sensor ausfällt.</div></details>
+    <details><summary>Sind die Funkwellen der Hausautomationsgeräte gefährlich?</summary><div>Diese Geräte senden mit geringer Leistung und meist nur kurz. Sie unterliegen denselben europäischen Regeln wie andere Funkgeräte. Wenn Sie Funkwellen lieber begrenzen möchten, bleibt für die Hauptfunktionen eine drahtgebundene Lösung möglich.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>Unterlagen der Hersteller und der Organisationen, die diese Protokolle veröffentlichen (Connectivity Standards Alliance für Zigbee und Matter, Z-Wave Alliance, Thread Group).</li><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="bus-knx.html">← Drahtgebundene Bussysteme (KNX und andere)</a><a class="next" href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="relais-connectes.html">Vernetzte Relais und Module</a><span>Ein vernetztes Relais hinter einem Schalter oder ein Modul auf der Hutschiene einbauen: warum der Neutralleiter nötig ist, Verdrahtung, Stromgrenzen, Fehler.</span></li><li><a href="scenarios-home-assistant.html">Szenarien, Sensoren und Home Assistant</a><span>Szenarien mit Sensoren erstellen, zwischen lokaler Steuerung und Cloud wählen, die Privatsphäre schützen und die Energie mit Home Assistant steuern.</span></li><li><a href="domotique-introduction.html">Hausautomation: die Grundlagen</a><span>Hausautomation verstehen: vom Stromstoßschalter zu vernetzten Relais, Draht- und Funkbus, was sich an der Verkabelung ändert, was die A.O.E.A. weiter verlangt.</span></li><li><a href="volets-domotique.html">Rollläden und Hausautomation</a><span>Rollläden vernetzen: Module hinter der Bedienung, Szenen, Wind- und Sonnensensoren und die nötige Verkabelung (Neutralleiter und Erde in der Dose).</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Hausautomation</h2><ul class="learn-list"><li><a href="domotique-introduction.html">Hausautomation: die Grundlagen</a><span>Hausautomation verstehen: vom Stromstoßschalter zu vernetzten Relais, Draht- und Funkbus, was sich an der Verkabelung ändert, was die A.O.E.A. weiter verlangt.</span></li><li><a href="relais-connectes.html">Vernetzte Relais und Module</a><span>Ein vernetztes Relais hinter einem Schalter oder ein Modul auf der Hutschiene einbauen: warum der Neutralleiter nötig ist, Verdrahtung, Stromgrenzen, Fehler.</span></li><li><a href="bus-knx.html">Drahtgebundene Bussysteme (KNX und andere)</a><span>Wie ein drahtgebundener Hausautomationsbus wie KNX funktioniert: eigenes Buskabel, Versorgung mit Kleinspannung, Adressen, Programmierung und Verlegeregeln.</span></li><li><a href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten</a><span>Bauen oder renovieren mit Blick auf Hausautomation: Neutralleiter in jeder Dose, Sternverkabelung, tiefe Dosen, Leerrohre, Netzwerk, großer Verteiler.</span></li><li><a href="scenarios-home-assistant.html">Szenarien, Sensoren und Home Assistant</a><span>Szenarien mit Sensoren erstellen, zwischen lokaler Steuerung und Cloud wählen, die Privatsphäre schützen und die Energie mit Home Assistant steuern.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

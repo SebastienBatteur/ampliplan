@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Series and parallel circuits",
+  "pageTitle": "Series and parallel circuits: lamps and sockets — Ampliplan",
+  "description": "Series or parallel: what changes for voltage and current, why the lamps and sockets of a house are in parallel, and where series is found.",
+  "rubrique": "bases",
+  "order": 7,
+  "related": ["resistance-loi-ohm", "simple-allumage", "prise-de-courant", "lire-unifilaire"],
+  "retenir": [
+    "In <strong>series</strong>, a single path: the same current flows through everything, the voltages are shared, and if one element opens, everything stops.",
+    "In <strong>parallel</strong>, several paths: each branch gets the full voltage, and the currents add up.",
+    "The lamps and sockets of a house are in parallel: each one gets 230 V and works independently.",
+    "The switch, the circuit breaker and the RCD are in series with what they control or protect.",
+    "The more appliances you add in parallel, the higher the total current of the circuit: that is what the circuit breaker watches."
+  ],
+  "faq": [
+    { "q": "Why does the whole string of lights go out when one bulb blows?", "a": "Because the bulbs of some light strings are connected in series: the current flows through each one in turn. A blown bulb opens the circuit and no current flows any more. In a house, the lamps are in parallel, so a blown lamp does not switch off the others." },
+    { "q": "Is plugging in a multi-socket adaptor putting appliances in series?", "a": "No, a multi-socket adaptor puts the appliances in parallel: each one gets 230 V. But their currents add up in the lead and in the wall socket. A multi-socket adaptor supplying a heater and a kettle can therefore exceed what it can withstand and heat up." },
+    { "q": "Can two 115 V lamps be connected in series on 230 V?", "a": "It is a bad idea. The voltage is only shared equally if the two lamps are identical, and if one blows, the other goes out too. Always use appliances designed for the mains voltage." }
+  ],
+  "sources": [
+    { "label": "Basic electrical engineering textbooks (combinations of resistances, circuit laws)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">As soon as a circuit has more than one element, you need to know how they are connected to each other: <strong>in series</strong>, one after the other, or <strong>in parallel</strong>, side by side. This choice changes everything: the voltage each appliance gets, the current in the cables, and what happens when an element fails. A household installation uses both, each in its place.</p>
+
+<h2 id="serie">Series connection</h2>
+<p>In series, the elements are connected end to end, on <strong>a single path</strong>. The current that leaves the first enters the second, and so on. Three consequences:</p>
+<ul>
+  <li>the <strong>same current</strong> flows through all the elements;</li>
+  <li>the <strong>voltage is shared</strong> between them: the sum of their voltages equals the supply voltage;</li>
+  <li>if one element opens (blown bulb, cut wire), <strong>everything stops</strong>.</li>
+</ul>
+<p>In the water picture, it is a single pipe that passes through several taps in a row: closing just one is enough to stop the water flowing anywhere.</p>
+<p><a href="lexique.html#resistance">Resistances</a> in series add up: <strong>R = R1 + R2 + …</strong> The more you add, the lower the current.</p>
+
+<h2 id="exemple-serie">Example: two lamps in series</h2>
+<p>Take two identical 60 W incandescent bulbs, designed for 230 V. Each has a resistance of about 880 Ω when hot (R = U² ÷ P = 230 × 230 ÷ 60). In series on 230 V:</p>
+<ul>
+  <li>each bulb gets only half the voltage, 115 V;</li>
+  <li>the current is halved, about 0.13 A instead of 0.26 A;</li>
+  <li>each one now dissipates only about a quarter of its power: they give off a weak light.</li>
+</ul>
+<p>This calculation is approximate (the resistance of a filament changes with its temperature), but the conclusion is clear: lamps in series do not work normally on the mains. With LED lamps, the result is even less predictable, because their electronics do not behave like a simple resistance.</p>
+
+<h2 id="parallele">Parallel connection</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Side-by-side comparison. In series: two lamps on a single path, each gets only 115 volts, the current is about 0.13 ampere and they give a weak light. In parallel: each lamp is connected to both conductors, gets 230 volts and lights normally.">
+    <rect class="box" x="20" y="15" width="285" height="270" rx="10"/>
+    <rect class="box" x="335" y="15" width="285" height="270" rx="10"/>
+    <text class="b" x="162" y="42" text-anchor="middle">In series</text>
+    <text class="b" x="477" y="42" text-anchor="middle">In parallel</text>
+    <rect class="box" x="122" y="220" width="80" height="36" rx="8"/>
+    <text x="162" y="243" text-anchor="middle">230 V</text>
+    <path d="M122 238 H50 V100 H95 M135 100 H190 M230 100 H275 V238 H202"/>
+    <circle class="f-warn" cx="115" cy="100" r="20"/>
+    <path d="M101 86 L129 114 M101 114 L129 86"/>
+    <circle class="f-warn" cx="210" cy="100" r="20"/>
+    <path d="M196 86 L224 114 M196 114 L224 86"/>
+    <text class="m" x="115" y="140" text-anchor="middle">115 V</text>
+    <text class="m" x="210" y="140" text-anchor="middle">115 V</text>
+    <path class="acc" d="M50 165 l-6 10 M50 165 l6 10"/>
+    <text class="m" x="60" y="175">0.13 A</text>
+    <text class="m" x="162" y="192" text-anchor="middle">weak light</text>
+    <rect class="box" x="437" y="220" width="80" height="36" rx="8"/>
+    <text x="477" y="243" text-anchor="middle">230 V</text>
+    <path d="M437 238 H375 V75 H540 M440 75 V110 M440 150 V185 M540 75 V110 M540 150 V185 M440 185 H600 V238 H517"/>
+    <circle class="f-lit" cx="440" cy="130" r="20"/>
+    <path d="M426 116 L454 144 M426 144 L454 116"/>
+    <circle class="f-lit" cx="540" cy="130" r="20"/>
+    <path d="M526 116 L554 144 M526 144 L554 116"/>
+    <text class="m" x="468" y="135">230 V</text>
+    <text class="m" x="568" y="135">230 V</text>
+    <text class="m" x="477" y="208" text-anchor="middle">normal light</text>
+  </svg>
+  <figcaption>In series, the two lamps share the 230 V and give a weak light. In parallel, each one gets the full voltage and works normally: that is how the house is wired.</figcaption>
+</figure>
+<p>In parallel, each element is connected directly to the two supply conductors. There are <strong>several paths</strong>:</p>
+<ul>
+  <li>each branch gets <strong>the full voltage</strong> (230 V);</li>
+  <li>each appliance draws its own current, and the <strong>currents add up</strong> in the shared conductors;</li>
+  <li>if one branch opens, <strong>the others keep</strong> working.</li>
+</ul>
+<p>With water, it is a main pipe to which several taps are connected: each gets the full pressure and opens or closes independently, but the main pipe carries the total flow.</p>
+<p>In parallel, the total resistance decreases as branches are added: <strong>1/R = 1/R1 + 1/R2 + …</strong> Two identical resistances in parallel give half as much. For example, two 26 Ω kettles connected together are equivalent to 13 Ω: the circuit then carries 230 ÷ 13 ≈ 17.7 A.</p>
+
+<h2 id="maison">Why the house is wired in parallel</h2>
+<p>All the lamps and all the <a href="lexique.html#prise-de-courant">sockets</a> of a house are connected in parallel between the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a> (between two phases on a 3 × 230 V network). It is the only sensible solution:</p>
+<ul>
+  <li>each appliance gets the 230 V it is designed for, however many appliances are plugged in;</li>
+  <li>you can switch on the kitchen without switching on the living room, plug in a vacuum cleaner without switching off the fridge;</li>
+  <li>a blown lamp or an unplugged appliance does not cut off the rest of the circuit.</li>
+</ul>
+<p>On a socket circuit, the sockets are therefore connected to one another (each conductor to the conductor with the same function: phase to phase, neutral to neutral, earth to earth) and each one gets 230 V. See <a href="prise-de-courant.html">The socket</a>. Likewise, when a switch controls several lamps, they are in parallel on the same <a href="lexique.html#retour-lampe">switched live</a>: see <a href="simple-allumage.html">One-way switching</a>.</p>
+<p>The downside: the currents add up. A socket circuit supplying a kettle (8.7 A), a toaster (3.9 A) and a microwave (5.2 A) carries nearly 18 A. It is this total current that the <a href="disjoncteur.html">circuit breaker</a> watches.</p>
+
+<h2 id="serie-maison">Where is series found in the house?</h2>
+<p>Series has not disappeared: it is used whenever an element must <strong>control or protect</strong> everything after it.</p>
+<ul>
+  <li>The <a href="lexique.html#interrupteur">switch</a> is in series with the lamp: when open, it breaks the only path of the current.</li>
+  <li>The <a href="lexique.html#disjoncteur">circuit breaker</a> and the fuse are in series with the circuit they protect: when they open, the whole circuit is cut off.</li>
+  <li>The <a href="lexique.html#differentiel">RCD</a> is in series with the circuits placed behind it.</li>
+  <li>The cables themselves are in series with the appliances: their resistance takes a small share of the voltage, that is the voltage drop.</li>
+</ul>
+
+<h2 id="mesures">Series, parallel and measurements</h2>
+<p>Measuring instruments follow the same logic: the voltmeter is connected <strong>in parallel</strong> across what is being measured (see <a href="tension.html">Voltage</a>), the conventional ammeter <strong>in series</strong> (see <a href="courant.html">Current</a>). Finally, a <a href="lexique.html#court-circuit">short circuit</a> is nothing more than a parallel path with almost zero resistance: almost all the current rushes into it, and the circuit breaker must cut off.</p>
+
+<h2 id="schema">On a diagram</h2>
+<p>On a <a href="lire-unifilaire.html">single-line diagram</a>, the points of the same circuit (sockets, light points) are drawn one after the other along the cable. This drawing does not mean they are in series: electrically, they are all in parallel. And as always, before changing a circuit, <strong>switch off the power and check that no voltage is present</strong>.</p>

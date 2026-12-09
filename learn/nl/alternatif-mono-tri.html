@@ -1,0 +1,132 @@
+<!--
+{
+  "title": "Wisselstroom, eenfasig en driefasig",
+  "pageTitle": "Wisselstroom, eenfasig en driefasig in België — Ampliplan",
+  "description": "Wisselstroom op 50 Hz, eenfasig 230 V, Belgische netten 3 × 230 V zonder nulgeleider en 3N × 400 V, driefasig vermogen, cos φ en voltampère uitgelegd.",
+  "rubrique": "bases",
+  "order": 6,
+  "related": ["tension", "puissance-energie", "couleurs-des-fils", "organiser-tableau"],
+  "retenir": [
+    "De stroom van het net is <strong>wisselstroom</strong>: hij verandert 100 keer per seconde van richting (50 Hz).",
+    "<strong>Eenfasig</strong> gebruikt twee actieve geleiders (fase en nulgeleider, of twee fasen) waartussen 230 V staat.",
+    "In België bestaan twee netten naast elkaar: <strong>3N × 400 V</strong> (drie fasen en een nulgeleider) en <strong>3 × 230 V</strong> (drie fasen, zonder nulgeleider).",
+    "Driefasig geldt P = √3 × U × I × cos φ: met cos φ = 1 geeft 16 A per fase ongeveer 11 kW in 3N × 400 V, maar slechts 6,4 kW in 3 × 230 V.",
+    "De cos φ verbindt het werkelijke vermogen (W) met het schijnbaar vermogen (VA) dat de kabels belast."
+  ],
+  "faq": [
+    { "q": "Hoe weet ik of mijn net 3 × 230 V of 3N × 400 V is?", "a": "De vermelding staat vaak op de meter of op de aansluitingsschakelaar, en uw distributienetbeheerder kan ze u geven. Een elektricien kan ook meten: in 3N × 400 V meet men 230 V tussen een fase en de nulgeleider en 400 V tussen twee fasen; in 3 × 230 V 230 V tussen twee fasen en, in normale omstandigheden, ongeveer 133 V tussen een fase en de aarde (die waarde ligt niet vast: ze kan oplopen tot 230 V bij een fout op het net)." },
+    { "q": "Heb ik thuis driefasig nodig?", "a": "Niet altijd. Driefasig wordt nuttig voor grote vermogens: snellaadpaal, grote warmtepomp, grote werkplaats. Voor een gewone woning volstaat een eenfasige aansluiting vaak. De keuze hangt af van het totale vermogen en van de geplande toestellen." },
+    { "q": "Waarom is de spanning wisselspanning en geen gelijkspanning?", "a": "Omdat wisselstroom zich heel gemakkelijk laat transformeren: transformatoren verhogen de spanning voor het transport over lange afstanden, met weinig verlies, en verlagen ze dan tot 230 V dicht bij de woningen. De alternatoren van de centrales wekken trouwens van nature wisselstroom op." }
+  ],
+  "sources": [
+    { "label": "Handboeken elektrotechniek (wisselstroom, driefasige systemen, arbeidsfactor)." },
+    { "label": "Eenfasige of driefasige aansluiting: sbg-energy.com", "url": "https://sbg-energy.com/raccordement-mono-tri" },
+    { "label": "Het net 3 × 230 V zonder nulgeleider: sbg-energy.com", "url": "https://sbg-energy.com/3x230-sans-neutre" },
+    { "label": "De frequentie van 50 Hz: sbg-energy.com", "url": "https://sbg-energy.com/frequence-50hz" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Een batterij levert een stroom die altijd in dezelfde richting loopt. Het elektriciteitsnet levert daarentegen <a href="lexique.html#alternatif">wisselstroom</a>, verdeeld als <a href="lexique.html#monophase">eenfasig</a> of <a href="lexique.html#triphase">driefasig</a>. In België bestaan twee soorten netten naast elkaar, en het verschil telt bij de keuze van een toestel, een laadpaal of een beveiliging.</p>
+
+<h2 id="alternatif">Gelijkstroom en wisselstroom</h2>
+<p>Bij <strong>gelijkstroom</strong> (batterijen, accu’s, zonnepanelen vóór de omvormer) houdt de spanning altijd hetzelfde teken en loopt de stroom in één richting. Bij <strong>wisselstroom</strong> schommelt de spanning regelmatig tussen een positieve en een negatieve waarde, met een doorgang door nul: de stroom verandert bij elke halve periode van richting.</p>
+<p>Het Europese net werkt met een <a href="lexique.html#frequence">frequentie</a> van <strong>50 Hz</strong>: de spanning doorloopt 50 volledige cycli per seconde en verandert dus 100 keer per seconde van richting. Eén cyclus duurt 20 milliseconden. De pagina <a href="https://sbg-energy.com/frequence-50hz">frequentie van 50 Hz</a> legt uit hoe die waarde op het hele net behouden blijft.</p>
+<p>Waarom wisselstroom? Omdat hij zich gemakkelijk laat transformeren: een transformator verhoogt de spanning om de energie met weinig verlies over lange afstanden te vervoeren, en verlaagt ze dan weer dicht bij de woningen. De 230 V is een effectieve waarde; in werkelijkheid loopt de spanning bij elke halve periode op tot ongeveer 325 V (zie <a href="tension.html">De spanning</a>).</p>
+
+<h2 id="monophase">Eenfasig</h2>
+<p>Een eenfasige stroombaan gebruikt twee actieve geleiders waartussen 230 V beschikbaar is. Dat geldt voor alle contactdozen en de verlichting van een huis. Afhankelijk van het net zijn die twee geleiders:</p>
+<ul>
+  <li>een <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a> (net 3N × 400 V);</li>
+  <li>twee fasen (net 3 × 230 V, zonder nulgeleider).</li>
+</ul>
+<p>Voor het aangesloten toestel verandert dat niets: het krijgt 230 V. Voor de installatie wel: met twee fasen staan beide geleiders onder spanning ten opzichte van de aarde.</p>
+
+<h2 id="triphase">Driefasig</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 265" role="img" aria-label="De spanningen van de drie fasen L1, L2 en L3 over een cyclus van 20 milliseconden: drie krommen van dezelfde hoogte, elk een derde cyclus verschoven, zodat ze nooit tegelijk hun maximum bereiken.">
+    <path d="M90 40 V220 M90 130 H610"/>
+    <text class="m" x="82" y="134" text-anchor="end">0</text>
+    <text class="m" x="610" y="150" text-anchor="end">tijd</text>
+    <polyline class="ph" points="90 130 100 119.6 110 109.3 120 99.4 130 90 140 81.3 150 73.4 160 66.5 170 60.7 180 56.1 190 52.7 200 50.7 210 50 220 50.7 230 52.7 240 56.1 250 60.7 260 66.5 270 73.4 280 81.3 290 90 300 99.4 310 109.3 320 119.6 330 130 340 140.4 350 150.7 360 160.6 370 170 380 178.7 390 186.6 400 193.5 410 199.3 420 203.9 430 207.3 440 209.3 450 210 460 209.3 470 207.3 480 203.9 490 199.3 500 193.5 510 186.6 520 178.7 530 170 540 160.6 550 150.7 560 140.4 570 130"/>
+    <polyline points="90 199.3 100 203.9 110 207.3 120 209.3 130 210 140 209.3 150 207.3 160 203.9 170 199.3 180 193.5 190 186.6 200 178.7 210 170 220 160.6 230 150.7 240 140.4 250 130 260 119.6 270 109.3 280 99.4 290 90 300 81.3 310 73.4 320 66.5 330 60.7 340 56.1 350 52.7 360 50.7 370 50 380 50.7 390 52.7 400 56.1 410 60.7 420 66.5 430 73.4 440 81.3 450 90 460 99.4 470 109.3 480 119.6 490 130 500 140.4 510 150.7 520 160.6 530 170 540 178.7 550 186.6 560 193.5 570 199.3"/>
+    <polyline class="rt" points="90 60.7 100 66.5 110 73.4 120 81.3 130 90 140 99.4 150 109.3 160 119.6 170 130 180 140.4 190 150.7 200 160.6 210 170 220 178.7 230 186.6 240 193.5 250 199.3 260 203.9 270 207.3 280 209.3 290 210 300 209.3 310 207.3 320 203.9 330 199.3 340 193.5 350 186.6 360 178.7 370 170 380 160.6 390 150.7 400 140.4 410 130 420 119.6 430 109.3 440 99.4 450 90 460 81.3 470 73.4 480 66.5 490 60.7 500 56.1 510 52.7 520 50.7 530 50 540 50.7 550 52.7 560 56.1 570 60.7"/>
+    <text class="b" x="210" y="38" text-anchor="middle">L1</text>
+    <text class="b" x="370" y="38" text-anchor="middle">L2</text>
+    <text class="b" x="530" y="38" text-anchor="middle">L3</text>
+    <path class="thin" d="M90 225 V235 M90 230 H570 M570 225 V235"/>
+    <text class="m" x="330" y="252" text-anchor="middle">één cyclus: 20 ms</text>
+  </svg>
+  <figcaption>De drie fasen hebben dezelfde spanning, maar een derde cyclus verschoven: wanneer de ene op haar maximum is, stijgen of dalen de twee andere.</figcaption>
+</figure>
+<p>Driefasig gebruikt drie fasen, genoteerd L1, L2 en L3. Hun spanningen hebben dezelfde waarde, maar zijn een derde cyclus verschoven: wanneer de ene op haar maximum is, zijn de twee andere aan het dalen of aan het stijgen. De spanning <strong>tussen twee fasen</strong> is groter dan die tussen een fase en het sterpunt, met een factor √3 (ongeveer 1,73).</p>
+<p>Die verschuiving heeft twee grote voordelen: men vervoert meer vermogen met weinig extra geleiders, en men maakt gemakkelijk een draaiveld dat driefasige motoren zonder hulpmiddel laat starten.</p>
+
+<h2 id="reseaux-belges">De twee Belgische netten</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 265" role="img" aria-label="Vergelijking van de twee Belgische netten. Links het 3N × 400 V: drie fasen en een nulgeleider, 400 volt tussen twee fasen en 230 volt tussen een fase en de nulgeleider; een contactdoos gebruikt een fase en de nulgeleider. Rechts het 3 × 230 V: drie fasen zonder nulgeleider, 230 volt tussen twee fasen; een contactdoos gebruikt twee fasen.">
+    <rect class="box" x="20" y="15" width="285" height="235" rx="10"/>
+    <rect class="box" x="335" y="15" width="285" height="235" rx="10"/>
+    <text class="b" x="162" y="45" text-anchor="middle">3N × 400 V</text>
+    <text class="b" x="477" y="45" text-anchor="middle">3 × 230 V</text>
+    <path class="ph" d="M60 80 H285"/>
+    <path d="M60 116 H285"/>
+    <path class="rt" d="M60 152 H285"/>
+    <path class="n" d="M60 188 H285"/>
+    <text x="50" y="85" text-anchor="end">L1</text>
+    <text x="50" y="121" text-anchor="end">L2</text>
+    <text x="50" y="157" text-anchor="end">L3</text>
+    <text x="50" y="193" text-anchor="end">N</text>
+    <path class="acc" d="M120 84 V112 M120 84 l-4 7 M120 84 l4 7 M120 112 l-4 -7 M120 112 l4 -7"/>
+    <text class="t-acc b" x="130" y="103">400 V</text>
+    <path class="acc" d="M210 156 V184 M210 156 l-4 7 M210 156 l4 7 M210 184 l-4 -7 M210 184 l4 -7"/>
+    <text class="t-acc b" x="220" y="175">230 V</text>
+    <text class="m" x="162" y="230" text-anchor="middle">contactdoos: fase + nulgeleider</text>
+    <path class="ph" d="M375 80 H600"/>
+    <path d="M375 116 H600"/>
+    <path class="rt" d="M375 152 H600"/>
+    <text x="365" y="85" text-anchor="end">L1</text>
+    <text x="365" y="121" text-anchor="end">L2</text>
+    <text x="365" y="157" text-anchor="end">L3</text>
+    <path class="acc" d="M450 84 V112 M450 84 l-4 7 M450 84 l4 7 M450 112 l-4 -7 M450 112 l4 -7"/>
+    <text class="t-acc b" x="460" y="103">230 V</text>
+    <text class="m" x="477" y="193" text-anchor="middle">geen nulgeleider</text>
+    <text class="m" x="477" y="230" text-anchor="middle">contactdoos: twee fasen</text>
+  </svg>
+  <figcaption>Een contactdoos krijgt in beide netten 230 V, maar niet op dezelfde manier: in 3 × 230 V zijn haar twee geleiders fasen, allebei onder spanning ten opzichte van de aarde.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>3N × 400 V</th><th>3 × 230 V</th></tr></thead>
+  <tbody>
+    <tr><td>Geleiders</td><td>3 fasen + nulgeleider</td><td>3 fasen, zonder nulgeleider</td></tr>
+    <tr><td>Tussen twee fasen</td><td>400 V</td><td>230 V</td></tr>
+    <tr><td>Tussen een fase en de nulgeleider</td><td>230 V</td><td>geen nulgeleider</td></tr>
+    <tr><td>Tussen een fase en de aarde</td><td>ongeveer 230 V</td><td>ongeveer 133 V in normale omstandigheden, tot 230 V bij een fout</td></tr>
+    <tr><td>Eenfasig 230 V verkregen met</td><td>een fase + de nulgeleider</td><td>twee fasen</td></tr>
+  </tbody>
+</table>
+<p>Het 3N × 400 V is de meest verspreide standaard in Europa. Het 3 × 230 V, zonder nulgeleider, komt nog veel voor in tal van Belgische gemeenten. De bijzonderheden ervan staan op de pagina <a href="https://sbg-energy.com/3x230-sans-neutre">3 × 230 V zonder nulgeleider</a>.</p>
+<p>Praktisch gevolg in 3 × 230 V: er is geen nulgeleider op aardpotentiaal, de twee geleiders van een eenfasige stroombaan zijn fasen. Dit net wordt meestal uitgebaat als IT-net: geen enkel punt is rechtstreeks met de aarde verbonden, en de spanning tussen een fase en de aarde ligt niet vast (ongeveer 133 V in normale omstandigheden, tot 230 V als een andere fase ergens op het net een aardfout heeft). Men gebruikt dus beveiligingen die beide geleiders onderbreken, en een driefasig toestel ontworpen voor 400 V tussen fasen kan er niet zomaar op aangesloten worden. Controleer altijd de compatibiliteit die de fabrikant opgeeft.</p>
+
+<h2 id="puissance-tri">Driefasig vermogen</h2>
+<p>Eenfasig geldt P = U × I × cos φ (de cos φ wordt verderop uitgelegd; hij is 1 voor een verwarmingstoestel). Bij evenwichtig driefasig gebruikt men de spanning tussen fasen:</p>
+<p><strong>P = √3 × U × I × cos φ</strong> &nbsp; (√3 ≈ 1,73)</p>
+<p>Vergelijken we twee driefasige aansluitingen van 16 A per fase, met cos φ = 1:</p>
+<ul>
+  <li>in 3N × 400 V: 1,73 × 400 × 16 ≈ <strong>11 000 W</strong> (11 kW);</li>
+  <li>in 3 × 230 V: 1,73 × 230 × 16 ≈ <strong>6 400 W</strong> (6,4 kW).</li>
+</ul>
+<p>Daarom levert een laadpaal van 11 kW, gangbaar in 3N × 400 V, niet hetzelfde vermogen op een net 3 × 230 V. De keuzes bij de aansluiting worden uitgelegd op de pagina <a href="https://sbg-energy.com/raccordement-mono-tri">eenfasige of driefasige aansluiting</a>.</p>
+<p>In een driefasige installatie verdeelt men de eenfasige stroombanen over de drie fasen, zodat ze evenwichtig belast worden. Zie <a href="organiser-tableau.html">Het verdeelbord indelen</a>.</p>
+
+<h2 id="cos-phi">De cos φ en de voltampères</h2>
+<p>Bij een radiator of een waterkoker volgt de stroom precies de spanning: P = U × I. Bij een motor, een transformator of sommige elektronische toestellen is de stroom verschoven ten opzichte van de spanning. Een deel van de stroom gaat heen en weer zonder nuttige arbeid te leveren. Bij elektronica is de stroom bovendien vervormd: men spreekt dan eerder van <em>arbeidsfactor</em>, die met beide effecten rekening houdt.</p>
+<p>Men onderscheidt dan:</p>
+<ul>
+  <li>het <strong>schijnbaar vermogen</strong> S = U × I, in voltampère (VA): dat moeten de kabels en de beveiligingen dragen;</li>
+  <li>het <strong>actief vermogen</strong> P = U × I × cos φ, in watt (W): het vermogen dat verwarmt, verlicht of doet draaien.</li>
+</ul>
+<p>De <strong>cos φ</strong> (arbeidsfactor) ligt tussen 0 en 1. Voorbeeld: een motor die 5 A trekt onder 230 V vertegenwoordigt 230 × 5 = 1 150 VA. Met een cos φ van 0,8 neemt hij slechts 1 150 × 0,8 = 920 W actief vermogen op (zijn mechanisch vermogen is nog iets lager, door zijn rendement). De kabel voert wel degelijk 5 A. Daarom wordt het vermogen van een aansluiting of een transformator uitgedrukt in VA of kVA: 9,2 kVA voor een eenfasige aansluiting van 40 A op 230 V.</p>
+
+<h2 id="securite">En de veiligheid?</h2>
+<p>Welk net het ook is, elke actieve geleider kan gevaarlijk zijn. Denk in 3 × 230 V niet dat een van de twee draden van een eenfasige stroombaan “onschuldig” is: het zijn twee fasen. Vóór elke ingreep: <strong>schakel de stroombaan uit aan het verdeelbord, verhinder dat ze opnieuw onder spanning komt en ga na dat er geen spanning meer is</strong> op alle geleiders, met een geschikt toestel.</p>

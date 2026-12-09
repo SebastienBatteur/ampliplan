@@ -1,0 +1,126 @@
+<!--
+{
+  "title": "Het stopcontact",
+  "pageTitle": "Een stopcontact bedraden (schema en oefening) — Ampliplan",
+  "description": "Stopcontacten bedraden in België: aarding verplicht, 2,5 mm² en 20 A, 8 punten per stroombaan, 30 mA, afsluitklepjes, doorlussen of aftakdoos.",
+  "rubrique": "cablages",
+  "order": 9,
+  "exercise": "prise-de-courant",
+  "related": ["prise-commandee", "section-des-cables", "differentiel", "mise-a-la-terre"],
+  "retenir": [
+    "Elk stopcontact krijgt de <strong>fase</strong>, de <strong>nulgeleider</strong> en de <strong>aarding</strong>; de aarding (groen-geel) is nooit facultatief.",
+    "Een stroombaan met contactdozen is minstens in <strong>2,5 mm²</strong>, beveiligd door een vermogensschakelaar van ten hoogste <strong>20 A</strong> (of een smeltzekering van ten hoogste 16 A).",
+    "Ten hoogste <strong>8 contactpunten</strong> per stroombaan; een dubbel of driedubbel stopcontact telt als één punt.",
+    "In nieuwbouw zitten de stroombanen met contactdozen achter een differentieel van <strong>30 mA</strong>, en stopcontacten van ten hoogste 16 A hebben afsluitklepjes (bescherming IPXX-D).",
+    "Stopcontacten worden parallel aangesloten: door door te lussen van het ene stopcontact naar het andere, of vanuit een aftakdoos."
+  ],
+  "faq": [
+    { "q": "Telt een dubbel stopcontact als één of twee punten?", "a": "Als één punt. In een huishoudelijke installatie beperkt het AREI het aantal “enkelvoudige of meervoudige contactdozen” tot acht per stroombaan (AREI, 5.3.5.2 b): een dubbel of driedubbel stopcontact, dat één meervoudige contactdoos vormt, telt dus als één punt." },
+    { "q": "Mag ik een stopcontact doorlussen vanaf een ander stopcontact?", "a": "Ja, dat is gebruikelijk: het tweede stopcontact wordt gevoed vanaf de klemmen van het eerste. De klemmen moeten twee geleiders aanvaarden (veel stopcontacten hebben daarvoor dubbele klemmen) en goed vastgezet zijn, want ze voeren de stroom van alle volgende stopcontacten." },
+    { "q": "Mag ik nog een stopcontact zonder aarding plaatsen?", "a": "Nee: in een huishoudelijke installatie heeft elk nieuw stopcontact een aardingscontact dat met de beschermingsgeleider verbonden is (AREI, 5.3.5.2 b), behalve stopcontacten op zeer lage veiligheidsspanning en stopcontacten gevoed door een individuele scheidingstransformator. In een oude installatie (uitgevoerd vóór 1 oktober 1981) laat het AREI toe stopcontacten zonder aardingscontact in dienst te laten wanneer de leiding geen beschermingsgeleider heeft, op voorwaarde dat ze beveiligd zijn door een differentieel met hoge of zeer hoge gevoeligheid (ten hoogste 30 mA) (AREI, 8.2.1). Die afwijkingen laten toe het bestaande te behouden, niet om nieuwe te plaatsen. Een stopcontact met een aardingspen die niet met de aarde verbonden is, is wel altijd verboden." },
+    { "q": "Hoeveel toestellen mag ik op een stroombaan met contactdozen aansluiten?", "a": "Het totale vermogen telt: een stroombaan beveiligd met 20 A verdraagt tegelijk ten hoogste ongeveer 4 600 W (20 A × 230 V). Een waterkoker van 2 000 W en een bijverwarming van 2 000 W gaan nog; voeg er een stofzuiger van 1 000 W aan toe en de vermogensschakelaar zal uiteindelijk uitschakelen. Grote toestellen zoals de oven of de wasmachine hebben hoe dan ook hun eigen stroombaan." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Ampliplan: regels voor de hulp bij de controle van stopcontacten (aarding, doorsnede, aantal punten, afsluitklepjes)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Het <a href="lexique.html#prise-de-courant">stopcontact</a> is het meest gebruikte punt van het huis. Het bedraden is niet moeilijk; wat aandacht vraagt, zijn de regels eromheen: de aarding, de doorsnede van de kabel, het aantal stopcontacten per stroombaan en de beveiliging in het verdeelbord.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een stopcontact stelt de <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a> ter beschikking: het aangesloten toestel staat tussen de twee en krijgt 230 V. Het Belgische stopcontact (type E) heeft daarnaast een <strong>aardingspen</strong> die in de stekker van het toestel steekt. Ze verbindt het metalen omhulsel van de toestellen (wasmachine, broodrooster, vaste computer…) met de <a href="lexique.html#conducteur-de-protection">beschermingsgeleider</a>.</p>
+<p>Op een 3 × 230 V-net zonder nulgeleider, in België nog vaak voorkomend, krijgt het stopcontact geen nulgeleider maar twee fasen, met nog altijd 230 V ertussen: de twee klemmen van het stopcontact staan dan onder spanning ten opzichte van de aarde.</p>
+<p>Als binnenin een toestel een draad losraakt en het omhulsel raakt, vloeit de foutstroom naar de aarde en schakelt het <a href="differentiel.html">differentieel</a> de stroombaan uit. Aarding en differentieel verkleinen het risico sterk, zonder het volledig weg te nemen. Zonder aarding zou het omhulsel onder spanning blijven, tot iemand het aanraakt. Daarom heeft in een huishoudelijke installatie elk nieuw stopcontact een aangesloten aardingscontact; een aardingspen die nergens mee verbonden is, is verboden, want ze geeft een vals gevoel van veiligheid. Oude installaties (vóór 1 oktober 1981) genieten afwijkingen, onder voorwaarden: zie de vraag onderaan de pagina.</p>
+
+<h2 id="fils">De drie draden</h2>
+<table>
+  <thead><tr><th>Draad</th><th>Klem van het stopcontact</th><th>Kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>L (of merkteken van de fabrikant)</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>Nulgeleider</td><td>N</td><td>Blauw</td></tr>
+    <tr><td>Aarding</td><td>Aardingsklem (symbool ⏚), verbonden met de pen</td><td>Groen-geel, uitsluitend</td></tr>
+  </tbody>
+</table>
+<p>Voor een gewoon stopcontact belet de volgorde fase / nulgeleider het toestel niet om te werken, maar respecteer de markering van de fabrikant en houd dezelfde gewoonte aan in de hele installatie: dat is duidelijker voor wie er later aan werkt. De kleur van een draad geeft zijn voorziene functie aan, maar bewijst ze niet: een oude fout is altijd mogelijk, en alleen een controle met een geschikt toestel zegt of er spanning staat. Zie <a href="couleurs-des-fils.html">De kleuren van de draden</a>.</p>
+
+<h2 id="circuit">De stroombaan met contactdozen: doorsnede, kaliber, aantal punten</h2>
+<ul>
+  <li><strong>Doorsnede</strong>: een stroombaan met contactdozen wordt bedraad met een <a href="lexique.html#section">doorsnede</a> van minstens 2,5 mm² (bijvoorbeeld een kabel XVB 3G2,5); 1,5 mm² is voorbehouden aan stroombanen zonder contactdoos, behalve bijzondere gevallen zoals een stopcontact ingebouwd in het verdeelbord of een deel van de installatie van vóór 1981 (AREI, 5.2.1.2).</li>
+  <li><strong>Beveiliging</strong>: in een huishoudelijke installatie een vermogensschakelaar van ten hoogste 20 A (of een smeltzekering van ten hoogste 16 A) voor 2,5 mm² (AREI, 4.4.1.4, tabel 4.11). Dat is een maximum: naargelang de manier waarop de kabel geplaatst is (thermische isolatie, veel gegroepeerde kabels), kan een kleiner kaliber nodig zijn. Het kaliber beschermt de kabel: een te dunne kabel achter een te grote vermogensschakelaar zou kunnen opwarmen zonder dat er iets uitschakelt. Zie <a href="section-des-cables.html">De doorsnede van kabels</a>.</li>
+  <li><strong>Aantal punten</strong>: in een huishoudelijke installatie ten hoogste <strong>8 contactpunten</strong> per stroombaan (AREI, 5.3.5.2 b). Een dubbel of driedubbel stopcontact (een meervoudige contactdoos) telt als <strong>één</strong> punt. Een keuken met zes dubbele en twee enkele stopcontacten bereikt dus al de grens.</li>
+</ul>
+<p>Eenzelfde stroombaan kan tegelijk stopcontacten en verlichtingspunten voeden (gemengde stroombaan). De hele stroombaan volgt dan de regels van de contactdozen (2,5 mm², ten hoogste 20 A), en elk vast toestel, of elke groep vaste toestellen die door dezelfde schakelaar bediend wordt, telt als een contactdoos binnen de grens van 8 (AREI, 5.3.5.2 b).</p>
+<p>Het aantal punten zegt niets over het vermogen. Op 20 A kunt u tegelijk ongeveer 4 600 W afnemen. Daarom legt het AREI in een huishoudelijke installatie een <strong>aparte stroombaan</strong> (een stroombaan voor dat toestel alleen) op voor de wasmachine, de droogkast, de vaatwasser, het fornuis, de kookplaat en de elektrische oven, en voor elk vast toestel van 2 600 W of meer; de vaste elektrische verwarming heeft ook een of meer aparte stroombanen (AREI, 5.2.1.2).</p>
+
+<h2 id="protections">Differentieel 30 mA en afsluitklepjes</h2>
+<p>In een nieuwe huishoudelijke installatie in België zitten de stroombanen met contactdozen voor algemeen gebruik (die niet bestemd zijn voor een vast toestel) sinds 1 juni 2023 achter een differentieel van 30 mA, met ten hoogste 8 stroombanen per differentieel van 30 mA (AREI, 4.2.4.3 b). De wasmachine, de droogkast en de vaatwasser zitten ook achter een 30 mA.</p>
+<p>Stopcontacten van ten hoogste 16 A en 250 V moeten een bescherming <strong>IPXX-D</strong> bieden: afsluitklepjes (de “kinderbeveiliging”) sluiten de openingen af zolang er geen stekker in steekt. Elk stopcontact is minstens IPXX-B, en huishoudelijke stopcontacten moeten voldoen aan de Belgische norm NBN C 61-112-1 (AREI, 5.3.5.2 a, in de versie die van toepassing is sinds 1 maart 2025). Er bestaan uitzonderingen, bijvoorbeeld voor een stopcontact dat uitsluitend voorbehouden is aan een toestel voor specifiek gebruik. Stopcontacten die vóór 1 maart 2025 volgens de toenmalige regels geplaatst zijn, mogen in dienst blijven. In de praktijk hebben de stopcontacten die vandaag verkocht worden bijna allemaal afsluitklepjes; controleer het als u oud materiaal hergebruikt. Zie ook de <a href="lexique.html#indice-de-protection">beschermingsgraad</a>.</p>
+
+<h2 id="cablage">Doorlussen of aftakdoos</h2>
+<p>De stopcontacten van eenzelfde stroombaan worden <a href="serie-et-parallele.html">parallel</a> aangesloten: elk krijgt de fase, de nulgeleider en de aarding. Er zijn twee manieren:</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 245" role="img" aria-label="Schema van drie doorgeluste stopcontacten: de bruine fase, de blauwe nulgeleider en de groen-gele aarding vertrekken van het verdeelbord naar stopcontact 1 via een eerste kabel, vertrekken dan opnieuw van de klemmen van stopcontact 1 naar stopcontact 2 via een tweede kabel, en van stopcontact 2 naar stopcontact 3 via een derde kabel. Elk stopcontact krijgt de drie draden.">
+    <rect class="box" x="20" y="25" width="110" height="170" rx="10"/>
+    <text class="b" x="75" y="50" text-anchor="middle">Verdeelbord</text>
+    <text x="122" y="90" text-anchor="end">L</text>
+    <text x="122" y="130" text-anchor="end">N</text>
+    <text x="122" y="170" text-anchor="end">PE</text>
+    <rect class="box" x="210" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="245" y="50" text-anchor="middle">Stopc. 1</text>
+    <rect class="box" x="365" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="400" y="50" text-anchor="middle">Stopc. 2</text>
+    <rect class="box" x="520" y="25" width="70" height="170" rx="10"/>
+    <text class="b" x="555" y="50" text-anchor="middle">Stopc. 3</text>
+    <path class="ph" d="M130 85 H555"/>
+    <path class="n" d="M130 125 H555"/>
+    <path class="pe" d="M130 165 H555"/>
+    <path class="pe2" d="M130 165 H555"/>
+    <circle class="f-ink" cx="245" cy="85" r="4"/>
+    <circle class="f-ink" cx="245" cy="125" r="4"/>
+    <circle class="f-ink" cx="245" cy="165" r="4"/>
+    <circle class="f-ink" cx="400" cy="85" r="4"/>
+    <circle class="f-ink" cx="400" cy="125" r="4"/>
+    <circle class="f-ink" cx="400" cy="165" r="4"/>
+    <circle class="f-ink" cx="555" cy="85" r="4"/>
+    <circle class="f-ink" cx="555" cy="125" r="4"/>
+    <circle class="f-ink" cx="555" cy="165" r="4"/>
+    <text class="m" x="170" y="70" text-anchor="middle">kabel 1</text>
+    <text class="m" x="322" y="70" text-anchor="middle">kabel 2</text>
+    <text class="m" x="477" y="70" text-anchor="middle">kabel 3</text>
+    <path class="ph" d="M20 225 H50"/>
+    <text class="m" x="58" y="229">fase (bruin)</text>
+    <path class="n" d="M200 225 H230"/>
+    <text class="m" x="238" y="229">nulgeleider (blauw)</text>
+    <path class="pe" d="M380 225 H410"/>
+    <path class="pe2" d="M380 225 H410"/>
+    <text class="m" x="418" y="229">aarding (groen-geel)</text>
+  </svg>
+  <figcaption>Bij doorlussen vertrekt elke kabel opnieuw van de klemmen van het vorige stopcontact: alle stopcontacten staan parallel, en de klemmen van stopcontact 1 voeren de stroom van stopcontacten 2 en 3.</figcaption>
+</figure>
+<ul>
+  <li><strong>Doorlussen</strong>: de kabel komt aan bij het eerste stopcontact, en een tweede kabel vertrekt van de klemmen ervan naar het volgende stopcontact. Dat is eenvoudig en zuinig met kabel. Het vraagt klemmen die twee geleiders aanvaarden en zorgvuldig aanspannen, want de klemmen van het eerste stopcontact voeren de stroom van alle volgende.</li>
+  <li><strong>Vanuit een <a href="lexique.html#boite-de-derivation">aftakdoos</a></strong>: de kabel van het verdeelbord komt aan in een doos, en van daar vertrekt een kabel naar elk stopcontact. De verbindingen gebeuren met verbindingsklemmen (met hendel of insteek). Een stopcontact kan dan vervangen worden zonder aan de andere te komen.</li>
+</ul>
+<p>Beide methoden geven dezelfde elektrische stroombaan; de oefening hieronder aanvaardt de ene zowel als de andere.</p>
+
+<h2 id="etapes">Een stopcontact stap voor stap bedraden</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze tijdens het werk weer ingeschakeld wordt (etiket, hangslot op de vermogensschakelaar indien mogelijk), en dan op elke draad de afwezigheid van spanning nagaan met een geschikte spanningstester (tweepolig, geen testschroevendraaier).</li>
+  <li>De geleiders afstrippen over de lengte die de fabrikant opgeeft (vaak aangeduid op de achterkant van het stopcontact).</li>
+  <li>Eerst de <strong>aarding</strong> (groen-geel) aansluiten, dan de nulgeleider (blauw) en de fase (bruin).</li>
+  <li>Bij doorlussen de tweede geleider van elke kleur in dezelfde klem of in de daarvoor voorziene dubbele klem steken.</li>
+  <li>Licht aan elke draad trekken om na te gaan of hij vastzit, de draden opbergen zonder ze bruusk te plooien, het stopcontact bevestigen.</li>
+  <li>De stroom weer inschakelen en het stopcontact controleren met een stopcontacttester of een toestel. Die test toont dat het stopcontact werkt; hij bewijst noch de kwaliteit van de aarding noch de conformiteit, die met geschikte toestellen gemeten worden.</li>
+</ol>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Aarding niet aangesloten</strong>, of groen-gele draad gebruikt als fase: een gevaar dat u bij het gebruik niet ziet.</li>
+  <li><strong>Stopcontacten toegevoegd op een verlichtingsstroombaan in 1,5 mm²</strong>: verboden, ook als die stroombaan met 16 A beveiligd is; een stroombaan met een contactdoos is minstens in 2,5 mm².</li>
+  <li><strong>Te veel punten op een stroombaan</strong>: meer dan 8, waarbij een dubbel stopcontact als één telt.</li>
+  <li><strong>Groot toestel op de stroombaan met contactdozen</strong>: de wasmachine, de oven of de kookplaat moeten hun aparte stroombaan hebben.</li>
+  <li><strong>Slecht vastgezette draad</strong> in een doorlusklem: hij warmt op en kan het stopcontact doen smelten; alle volgende stopcontacten vallen uit als het contact verbroken wordt.</li>
+</ul>
+<p>Een nieuwe installatie, net als elke belangrijke wijziging of uitbreiding, moet vóór de indienststelling gekeurd worden door een <a href="lexique.html#organisme-agree">erkend organisme</a>.</p>

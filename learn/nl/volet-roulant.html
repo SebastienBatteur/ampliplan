@@ -1,0 +1,123 @@
+<!--
+{
+  "title": "Een rolluik bedraden",
+  "pageTitle": "Een rolluik bedraden (schema en oefening) — Ampliplan",
+  "description": "Een rolluikschakelaar en een buismotor bedraden: omhoog, omlaag, nulgeleider en aarde, kleuren van de draden, te vermijden fouten, oefening en eendraadsschema.",
+  "rubrique": "volets",
+  "order": 1,
+  "exercise": "volet-roulant",
+  "related": ["moteur-de-volet", "commande-groupee-volets", "double-allumage", "symboles-electriques"],
+  "retenir": [
+    "Een rolluikmotor heeft <strong>twee fase-ingangen</strong> (omhoog en omlaag), een gemeenschappelijke nulgeleider en een aarde.",
+    "De rolluikschakelaar stuurt de fase <strong>ofwel</strong> naar omhoog, <strong>ofwel</strong> naar omlaag, nooit naar beide.",
+    "De nulgeleider (blauw) en de aarde (groen-geel) gaan rechtstreeks naar de motor, zonder via de schakelaar te lopen.",
+    "Men gebruikt geen gewone dubbele schakelaar: niets zou verhinderen dat beide richtingen tegelijk gevoed worden.",
+    "Eén motor per schakelaar, tenzij de handleiding van de fabrikant de parallelle aansluiting toelaat."
+  ],
+  "faq": [
+    { "q": "Kan men de rolluikschakelaar vervangen door een dubbele schakelaar?", "a": "Nee. Bij een dubbele schakelaar kan men beide toetsen tegelijk indrukken: de motor zou de fase krijgen op omhoog en op omlaag, wat hem kan beschadigen. Een rolluikschakelaar is vergrendeld, mechanisch of elektrisch, zodat maar één richting tegelijk gevoed wordt." },
+    { "q": "Het rolluik gaat omlaag wanneer ik op omhoog druk: wat doen?", "a": "De twee richtingsdraden van de motor zijn gewoon omgewisseld. Schakel de stroombaan uit, ga na dat er geen spanning is, en wissel dan de draden om die aangesloten zijn op de klemmen omhoog en omlaag van de schakelaar (of in de aansluitdoos van de motor)." },
+    { "q": "Is er een aparte stroombaan nodig voor de rolluiken?", "a": "Het AREI legt dat niet op: rolluiken horen niet bij de toestellen die een aparte stroombaan vereisen (AREI, 5.2.1.2). Men sluit ze vaak aan op een verlichtingsstroombaan of op een aparte stroombaan. In 1,5 mm² is de vermogensschakelaar in een woning hoogstens 16 A (AREI, 4.4.1.4, tabel 4.11), en de stroombaan mag geen enkele contactdoos voeden (AREI, 5.2.1.2, tabel 5.1). Op een stroombaan die ook contactdozen voedt, is 2,5 mm² nodig, en elk rolluik met zijn schakelaar telt als een contactdoos binnen de grens van acht (AREI, 5.3.5.2 b). Een aparte stroombaan vergemakkelijkt de centrale bediening en het herstellen van storingen." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "AREI, Boek 1, versie 07: 4.2.4.3 a (massa’s van toestellen van klasse I verbonden met de beschermingsgeleider), 5.2.1.2 en tabel 5.1 (doorsneden), 4.4.1.4 en tabel 4.11 (maximaal kaliber volgens de doorsnede), 5.3.3.2 c (geen eenpolige bediening op de nulgeleider), 5.3.5.2 b (aantal contactdozen per stroombaan)." },
+    { "label": "Aansluitingshandleidingen van fabrikanten van buismotoren en rolluikschakelaars; grootteorde van de vermogens: brochure Somfy Oximo RTS (motoren van 50 mm, 90 tot 270 W, 0,45 tot 1,2 A bij 230 V)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Een elektrisch <a href="lexique.html#volet-roulant">rolluik</a> bedient men met <strong>een rolluikschakelaar</strong> met twee toetsen: de ene laat het pantser omhoog gaan, de andere laat het zakken. De bedrading lijkt op een <a href="double-allumage.html">serieschakeling</a>, met één essentieel verschil: de twee uitgangen mogen <strong>nooit</strong> tegelijk gevoed worden.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>De motor van een rolluik is een buismotor die verborgen zit in de oprolas. Hij heeft twee wikkelingen, een per draairichting, en een gemeenschappelijke nulgeleider. Om hem te laten draaien, stuurt men de <a href="lexique.html#phase">fase</a> naar de ingang “omhoog” of naar de ingang “omlaag”; de <a href="lexique.html#neutre">nulgeleider</a> blijft altijd aangesloten.</p>
+<p>De rolluikschakelaar speelt de rol van wissel: hij krijgt de fase op zijn klem L en stuurt ze door naar een van zijn twee uitgangen. In rust (stand stop) wordt geen enkele uitgang gevoed en draait de motor niet. Boven of onder aangekomen stopt de motor vanzelf dankzij zijn <a href="lexique.html#fin-de-course">eindeloopschakelaars</a>, ook als u de toets ingedrukt houdt. Zie <a href="moteur-de-volet.html">De rolluikmotor en zijn eindeloopschakelaars</a>.</p>
+
+<h2 id="fils">De rol van elke draad</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Bedradingsschema van een rolluik: de fase gaat van het verdeelbord naar klem L van de rolluikschakelaar; de schakelaar, hier in de stand omhoog, stuurt de fase ofwel naar de uitgang omhoog, ofwel naar de uitgang omlaag, die elk met hun draad op de motor verbonden zijn; de nulgeleider en de aarde gaan rechtstreeks van het verdeelbord naar de motor.">
+    <rect class="box" x="20" y="40" width="120" height="220" rx="10"/>
+    <text class="b" x="80" y="66" text-anchor="middle">Verdeelbord</text>
+    <text x="122" y="144" text-anchor="end">L</text>
+    <text x="122" y="204" text-anchor="end">N</text>
+    <text x="122" y="244" text-anchor="end">PE</text>
+    <rect class="box" x="250" y="20" width="150" height="90" rx="10"/>
+    <text class="b" x="325" y="42" text-anchor="middle">Rolluikschakelaar</text>
+    <text x="275" y="78" text-anchor="middle">L</text>
+    <text x="325" y="78" text-anchor="middle">▲</text>
+    <text x="375" y="78" text-anchor="middle">▼</text>
+    <circle cx="275" cy="92" r="3"/>
+    <circle cx="325" cy="92" r="3"/>
+    <circle cx="375" cy="92" r="3"/>
+    <line x1="275" y1="92" x2="325" y2="92"/>
+    <rect class="box" x="480" y="110" width="140" height="150" rx="10"/>
+    <text class="b" x="550" y="132" text-anchor="middle">Motor</text>
+    <text x="490" y="154">▼</text>
+    <text x="490" y="179">▲</text>
+    <text x="490" y="204">N</text>
+    <text x="490" y="244">PE</text>
+    <circle cx="560" cy="195" r="26"/>
+    <text class="b" x="560" y="200" text-anchor="middle">M</text>
+    <path class="acc" d="M605 190 V160 M605 160 l-5 8 M605 160 l5 8"/>
+    <path class="thin dash" d="M605 200 V230 M605 230 l-5 -8 M605 230 l5 -8"/>
+    <path class="ph" d="M140 140 H275 V110"/>
+    <path class="rt" d="M375 110 V150 H480"/>
+    <path class="rt" d="M325 110 V175 H480"/>
+    <path class="n" d="M140 200 H480"/>
+    <path class="pe" d="M140 240 H480"/>
+    <path class="pe2" d="M140 240 H480"/>
+    <text class="m" x="160" y="132">fase (bruin)</text>
+    <text class="m" x="390" y="142">omlaag (▼)</text>
+    <text class="m" x="335" y="167">omhoog (▲)</text>
+    <text class="m" x="160" y="192">nul (blauw)</text>
+    <text class="m" x="160" y="232">aarde (groen-geel)</text>
+  </svg>
+  <figcaption>De schakelaar stuurt de fase naar omhoog of naar omlaag, nooit naar beide (hier stand omhoog). De nulgeleider en de aarde gaan rechtstreeks naar de motor: vier geleiders tussen de schakelaar en de motor.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Draad</th><th>Van → naar</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>Verdeelbord → schakelaar (klem L)</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>Omhoog</td><td>Schakelaar (uitgang ▲) → motor (omhoog)</td><td>Zwart, grijs of bruin</td></tr>
+    <tr><td>Omlaag</td><td>Schakelaar (uitgang ▼) → motor (omlaag)</td><td>Zwart, grijs of bruin, indien mogelijk anders dan omhoog</td></tr>
+    <tr><td>Nulgeleider</td><td>Verdeelbord → motor (N)</td><td>Blauw</td></tr>
+    <tr><td>Aarde</td><td>Verdeelbord → motor (aarde)</td><td>Uitsluitend groen-geel</td></tr>
+  </tbody>
+</table>
+<p>Tussen de schakelaar en de motor zijn dus <strong>vier geleiders</strong> nodig: omhoog, omlaag, nulgeleider en aarde. De motor wordt geleverd met zijn eigen kabel, die men in een doos aansluit, vaak bij de rolluikkast. Blauw is voorbehouden aan de nulgeleider in een stroombaan die er een heeft, en groen-geel aan de aarde (AREI, 5.1.6.2); voor de richtingsdraden zijn de kleuren in de tabel alleen een gewoonte. In een bestaande installatie bewijst een kleur nooit de functie van een draad: identificeer de draden spanningsloos en controleer. Zie <a href="couleurs-des-fils.html">De kleuren van de draden</a>.</p>
+
+<h2 id="materiel">Het materiaal</h2>
+<ul>
+  <li>Een <strong>rolluikschakelaar</strong>: schakelaar met twee vergrendelde toetsen of met een tuimelaar met drie standen (omhoog, stop, omlaag). Zijn klemmen zijn vaak gemarkeerd met L, ▲ en ▼, of L, 1 en 2.</li>
+  <li>Een <strong>buismotor</strong> die past bij het gewicht en de grootte van het pantser. Voor een rolluik van een woning ligt het elektrisch vermogen in de orde van 100 tot 300 W, ofwel ongeveer 0,5 tot 1,2 A bij 230 V volgens de kracht van de motor (grootteorde uit technische fiches van fabrikanten); de precieze waarde staat op het etiket en in de handleiding van de motor.</li>
+  <li><strong>Kabel</strong>: 3 geleiders (fase, nulgeleider, aarde) tot aan de schakelaar als de nulgeleider en de aarde erlangs lopen, en 4 geleiders van de schakelaar naar de motor. 1,5 mm² is toegelaten met een vermogensschakelaar van hoogstens 16 A in een woning (AREI, 4.4.1.4, tabel 4.11), op een stroombaan zonder contactdoos (AREI, 5.2.1.2, tabel 5.1); voedt de stroombaan ook contactdozen, dan is 2,5 mm² nodig. Zie <a href="section-des-cables.html">De doorsnede van de kabels</a>.</li>
+  <li>Een bereikbare <a href="lexique.html#boite-de-derivation">aftakdoos</a> bij het rolluik, om de kabel van de motor aan te sluiten.</li>
+</ul>
+
+<h2 id="etapes">Stap voor stap bedraden</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, het opnieuw onder spanning zetten verhinderen (vermogensschakelaar gesignaleerd of vergrendeld) en met een geschikt toestel nagaan dat er geen spanning is.</li>
+  <li>De <strong>fase</strong> (bruin) van het verdeelbord naar klem L van de schakelaar brengen.</li>
+  <li>De uitgang omhoog van de schakelaar verbinden met de draad omhoog van de motor (bijvoorbeeld in zwart).</li>
+  <li>De uitgang omlaag van de schakelaar verbinden met de draad omlaag van de motor (bijvoorbeeld in grijs).</li>
+  <li>De <strong>nulgeleider</strong> (blauw) rechtstreeks naar de nulgeleider van de motor brengen.</li>
+  <li>De <strong>aarde</strong> (groen-geel) aansluiten op de groen-gele draad van de motor.</li>
+  <li>De stroom weer inschakelen en uitproberen: gaat het rolluik omlaag wanneer u op omhoog drukt, schakel dan de stroom uit en wissel de twee richtingsdraden om.</li>
+</ol>
+<p>De eindeloopschakelaars worden daarna ingesteld volgens de handleiding van de motor (stelschroeven of een procedure met een kabel of een insteltool). Laat de motor nooit forceren tegen de aanslag.</p>
+
+<h2 id="deux-sens">Waarom nooit beide richtingen tegelijk</h2>
+<p>Komt de fase tegelijk op omhoog en op omlaag toe, dan werken de twee wikkelingen tegen elkaar in. De motor draait niet of nauwelijks, hij wordt warm, en zijn condensator of zijn wikkelingen kunnen vernield worden. Daarom is een rolluikschakelaar <strong>vergrendeld</strong>: een druk op een toets laat de andere los, of een tuimelaar kan maar één stand innemen.</p>
+<p>Probeer in de oefening hieronder bijvoorbeeld de fase rechtstreeks met de twee richtingsklemmen van de motor te verbinden, of de twee uitgangen van de schakelaar te overbruggen: de controle toont dan “Motor van het rolluik krijgt omhoog en omlaag tegelijk: de motor kan beschadigd raken”. In een echte installatie zou niets u waarschuwen.</p>
+
+<h2 id="erreurs">Vaak voorkomende fouten</h2>
+<ul>
+  <li><strong>Gewone dubbele schakelaar</strong> in plaats van een rolluikschakelaar: de twee toetsen kunnen samen ingedrukt worden, met het hierboven beschreven risico.</li>
+  <li><strong>Twee motoren in parallel</strong> op dezelfde schakelaar: tenzij de fabrikant het vermeldt, is dat af te raden. Zie <a href="commande-groupee-volets.html">Meerdere rolluiken samen bedienen</a>.</li>
+  <li><strong>Schakelaar op de nulgeleider geplaatst</strong>: de motor blijft onder spanning, zelfs in stilstand. Dat is verboden: een eenpolige bediening wordt niet op de nulgeleider geplaatst (AREI, 5.3.3.2 c).</li>
+  <li><strong>Aarde vergeten</strong>: wanneer de kabel van de motor een groen-gele draad heeft (motor van klasse I, het gebruikelijke geval), moet die aangesloten worden op de beschermingsgeleider van de stroombaan (AREI, 4.2.4.3 a).</li>
+  <li><strong>Uitgang van de schakelaar per vergissing met de nulgeleider verbonden</strong>: zodra men op die toets drukt, komt de fase rechtstreeks op de nulgeleider. Dat is een <a href="lexique.html#court-circuit">kortsluiting</a>, en de vermogensschakelaar schakelt uit.</li>
+</ul>
+
+<h2 id="tableau">Aan de kant van het verdeelbord en het schema</h2>
+<p>De stroombaan is in het verdeelbord beveiligd door een <a href="disjoncteur.html">vermogensschakelaar</a> die bij de doorsnede van de kabel past, en staat achter een <a href="differentiel.html">differentieel</a> (deelt ze een verlichtingsstroombaan of een stroombaan met contactdozen, dan achter een differentieel van hoogstens 30 mA: AREI, 4.2.4.3 b). Op het eendraadsschema wordt de rolluikschakelaar getekend als een schakelaar met twee kleine tegengestelde pijlen, en de motor als een cirkel met de letter M. Zie <a href="symboles-electriques.html">De elektrische symbolen</a>. Een nieuwe installatie moet, net als elke belangrijke wijziging of uitbreiding, gecontroleerd worden door een erkend organisme.</p>

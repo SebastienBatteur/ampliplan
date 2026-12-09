@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>The 30 mA and 300 mA RCD: principle and rules — Ampliplan</title>
+<meta name="description" content="How an RCD works, why 300 mA at the origin and 30 mA for some circuits in Belgium, and what types AC, A, F and B mean.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/differentiel.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/differentiel.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/differentiel.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/differentiel.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/differentiel.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/differentiel.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The RCD (30 mA, 300 mA)","description":"How an RCD works, why 300 mA at the origin and 30 mA for some circuits in Belgium, and what types AC, A, F and B mean.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/differentiel.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"The RCD (30 mA, 300 mA)","item":"https://ampliplan.org/en/apprendre/differentiel.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="The 30 mA and 300 mA RCD: principle and rules — Ampliplan">
+<meta property="og:description" content="How an RCD works, why 300 mA at the origin and 30 mA for some circuits in Belgium, and what types AC, A, F and B mean.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/differentiel.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/differentiel.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/differentiel.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/differentiel.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#protections">Protective devices</a></nav>
+  <article>
+  <h1>The RCD (30 mA, 300 mA)</h1>
+  <p class="lead">The <strong>RCD</strong> is the protection that saves lives. Where the circuit breaker monitors the amount of current to protect the cables, the RCD looks for current <strong>escaping</strong> from the circuit, for example through a person’s body. In Belgium, it is compulsory in every domestic installation.</p>
+
+<h2 id="principe">The principle: comparing what goes out and what comes back</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Principle of the RCD: the phase and the neutral pass through the same toroid. The outgoing current flows through the phase to an appliance whose casing is faulty. A person touches the casing: part of the current flows through their body and leaks to earth, without passing back through the RCD. The return current through the neutral is therefore lower than the outgoing current, and the toroid detects this difference.">
+    <rect class="box" x="20" y="40" width="150" height="180" rx="10"/>
+    <text class="b" x="95" y="62" text-anchor="middle">RCD</text>
+    <text class="s" x="95" y="85" text-anchor="middle">toroid</text>
+    <path class="ph" d="M20 115 H430 V125"/>
+    <path class="n" d="M430 155 V165 H20"/>
+    <ellipse class="acc" cx="95" cy="140" rx="35" ry="45"/>
+    <text class="m" x="95" y="207" text-anchor="middle">compares</text>
+    <text class="m" x="190" y="100">outgoing current</text>
+    <path class="acc" d="M290 96 H330 M330 96 l-7 -4 M330 96 l-7 4"/>
+    <text class="m" x="190" y="184">lower return</text>
+    <path class="acc" d="M360 180 H320 M320 180 l7 -4 M320 180 l7 4"/>
+    <rect class="box" x="400" y="70" width="130" height="130" rx="10"/>
+    <text class="b" x="465" y="92" text-anchor="middle">Appliance</text>
+    <rect class="box" x="420" y="125" width="20" height="30" rx="3"/>
+    <path class="bad" d="M430 115 H490 l6 6 l-10 6 l10 6 l-6 6 V150 H530"/>
+    <text class="s t-bad" x="485" y="190" text-anchor="middle">fault</text>
+    <text class="m" x="575" y="100" text-anchor="middle">person</text>
+    <circle cx="575" cy="120" r="10"/>
+    <path d="M575 130 V180 M575 145 L532 150 M575 180 L560 232 M575 180 L590 232"/>
+    <path d="M380 232 H625"/>
+    <path class="bad" d="M598 135 V195 M598 195 l-4 -8 M598 195 l4 -8"/>
+    <path class="bad" d="M600 248 H360 M360 248 l8 -4 M360 248 l8 4"/>
+    <text class="t-bad" x="480" y="268" text-anchor="middle">leak to earth</text>
+  </svg>
+  <figcaption>The current leaking through the person does not come back through the neutral: outgoing and return are no longer equal, the toroid detects it and the RCD trips.</figcaption>
+</figure>
+<p>In a healthy circuit, all the current that goes out through the <a href="lexique.html#phase">phase</a> comes back through the <a href="lexique.html#neutre">neutral</a>. The RCD passes these two conductors through the same magnetic toroid: as long as the two currents are equal, their effects cancel out. If part of the current escapes to <a href="lexique.html#terre">earth</a>, through a faulty metal casing or through a person, the return current is lower than the outgoing current. The toroid detects this difference and makes the contact open.</p>
+<p>The <strong>sensitivity</strong>, written IΔn, is the leakage current from which it must trip: 30 mA, 300 mA… It has nothing to do with its rating in amperes (40 A, 63 A), which indicates the current it can let through in normal service.</p>
+<p>The RCD reacts to a leak, not to an overload or a <a href="lexique.html#court-circuit">short circuit</a> between phase and neutral: in both these cases, all the current that goes out comes back. Hence the complementarity with the <a href="disjoncteur.html">circuit breaker</a>.</p>
+<p><strong>It is not an absolute guarantee.</strong> A person who touches both the phase and the neutral, without contact with earth, has a current flowing through them that all comes back through the neutral: the RCD sees nothing. Even when it trips, the current flows through the body for the time it takes to break. The RCD complements earthing, insulation and safe practices; it does not replace them. Never work live relying on it.</p>
+
+<h2 id="sensibilites">300 mA and 30 mA: two roles</h2>
+<ul>
+  <li><strong>300 mA at most, at the origin of the installation</strong>: this main RCD covers all the circuits. It protects against leaks that could cause overheating or a fire, and contributes to protecting people together with <a href="mise-a-la-terre.html">earthing</a>. Its rating is at least 40 A (RGIE, 5.3.5.3 a).</li>
+  <li><strong>30 mA</strong>: a high sensitivity, for places and uses where the risk of electric shock is greater. A current of a few tens of milliamperes through the body can be dangerous; the 30 mA breaks very quickly as soon as the leak reaches this level, which greatly reduces the risk without eliminating it.</li>
+</ul>
+<p>The RGIE speaks of <strong>high sensitivity</strong> for an RCD of more than 10 mA and 30 mA at most, and of <strong>very high sensitivity</strong> for 10 mA at most (RGIE, 2.6.4); its rules call for “high or very high sensitivity”, that is, 30 mA at most. A 300 mA is, in its vocabulary, of medium sensitivity.</p>
+<p>In a typical board, the 300 mA main RCD supplies several 30 mA RCDs, which in turn supply the circuit breakers of the circuits concerned. See <a href="organiser-tableau.html">Organising a board</a>.</p>
+
+<h2 id="regles-belges">Which circuits behind a 30 mA?</h2>
+<p>The rules Ampliplan checks are the following:</p>
+<ul>
+  <li>all circuits are behind an RCD of <strong>300 mA at most</strong>;</li>
+  <li>behind a <strong>30 mA</strong>: the circuits of a room with a bath or shower, and those supplying the washing machine, the tumble dryer and the dishwasher. This RCD is placed immediately downstream of the main RCD, and the one for the bathroom is installed outside the room (RGIE, 4.2.4.3 b and 7.1.4.3);</li>
+  <li>on the other hand, these may stay directly behind an RCD placed at the origin of the installation (300 mA at most): <strong>fixed appliances</strong> or stationary appliances such as refrigeration appliances, the cooker or electric heating, sockets supplied by an individual isolating transformer, and the other circuits not mentioned here. Heating by resistors embedded in a wall, supplied at more than 25 V AC, has its own RCD of <strong>100 mA at most</strong>. Exception: a charging station whose installation or replacement began on or after 1<sup>st</sup> November 2022 generally has, for each dedicated circuit, its own RCD of <strong>30 mA at most</strong>, which remains effective in the presence of a DC component (or combined with a DC detection device, in the board or in the station); other measures, such as an isolating transformer, are allowed (RGIE, 7.22.4.1);</li>
+  <li>in an installation (or part of an installation) whose execution began on or after 1<sup>st</sup> June 2023, the <strong>socket</strong> circuits (except those intended for a fixed or stationary appliance) and <strong>lighting</strong> circuits are also behind a 30 mA;</li>
+  <li>since the same date, the 30 mA RCD protecting sockets, lighting, the bathroom, the washing machine, the tumble dryer or the dishwasher protects <strong>8 final circuits at most</strong> (RGIE, 4.2.4.3 b); a 30 mA added only for fixed appliances is not limited. Beyond that, a second 30 mA is added and the circuits are shared out. An installation started before 1<sup>st</sup> June 2023 may keep its socket and lighting circuits outside a 30 mA and more than 8 circuits per 30 mA (RGIE, 6.5.8.1; for older installations, RGIE, 8.2.1 and 8.2.2);</li>
+  <li>if the earth resistance exceeds <strong>30 Ω</strong>, stricter rules apply: see <a href="mise-a-la-terre.html">Earthing</a>.</li>
+</ul>
+<p>Spreading the circuits over several 30 mA RCDs has a practical advantage: when one trips, it does not plunge the whole house into darkness.</p>
+
+<h2 id="selectivite">Discrimination</h2>
+<p>When a 300 mA RCD supplies a 30 mA, a small leak on a downstream circuit only trips the 30 mA. But the difference in sensitivity <strong>does not guarantee</strong> full discrimination: a solid leak, of several hundred milliamperes, can trip both at the same time, because neither waits for the other. Two RCDs of the same sensitivity one behind the other do not discriminate at all, and Ampliplan flags it. To guarantee that only the downstream device trips, a <strong>selective</strong> RCD (marked “S”), slightly time-delayed, can also be used upstream.</p>
+
+<h2 id="types">Types AC, A, F and B</h2>
+<p>The type of an RCD indicates the <strong>forms of leakage current</strong> it can detect. Modern electronic appliances can produce leaks that are not purely sinusoidal, and that an RCD that is too basic might not see properly.</p>
+<table>
+  <thead><tr><th>Type</th><th>In short</th></tr></thead>
+  <tbody>
+    <tr><td>AC</td><td>Sinusoidal alternating leakage currents. The most basic.</td></tr>
+    <tr><td>A</td><td>Like AC, plus leakage currents with a pulsating DC component (appliances with electronics).</td></tr>
+    <tr><td>F</td><td>Like A, with better behaviour with mixed-frequency leaks (for example variable-speed appliances).</td></tr>
+    <tr><td>B</td><td>Also detects smooth DC leaks; used for some specific equipment, as instructed by its manufacturer.</td></tr>
+  </tbody>
+</table>
+<p>In a domestic installation, the RGIE requires all RCDs to be <strong>at least type A</strong>, the main one as well as the 30 mA ones (RGIE, 5.3.5.3 a): type AC is therefore not suitable in a new installation. For an existing installation that has some, ask the installer or the approved body what applies. When an appliance can produce a DC leak (some charging stations, heat pumps, inverters), the RGIE calls for precautions so that the RCD remains effective (RGIE, 5.3.5.3 f), for example a type B RCD or a detection device provided by the manufacturer: follow the appliance’s instructions and the installer’s advice. Ampliplan flags any type AC RCD, the main one as well as the 30 mA ones (non-compliance in a new part, point to check in an existing part), and a type not filled in; also check the type of the other RCDs, including the main one.</p>
+
+<h2 id="essai">Checking that it works</h2>
+<p>The “T” button simulates a leak: the RCD must trip immediately. During the inspection, the <a href="lexique.html#organisme-agree">approved body</a> checks that the RCDs work with their test button and by creating a fault current with a measuring instrument. When the tripping time at the rated residual current is measured, Ampliplan issues a warning for a time above 300 ms (500 ms for a selective RCD): these limits come from the RCD product standards, not from the text of the RGIE. See <a href="test-differentiel.html">Testing an RCD</a> and, if it trips for no apparent reason, <a href="differentiel-qui-saute.html">An RCD that keeps tripping</a>.</p>
+<p>As for any work in the board: switch off the supply and verify the absence of voltage before touching the connections.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>The RCD compares the current going out through the phase with the current coming back through the neutral: if some current is missing, it trips.</li><li>It protects <strong>people</strong> (electric shock) and limits the risk of fire due to leakage currents, without being an absolute guarantee: it does not see contact between the phase and the neutral.</li><li>In Belgium: a main RCD of <strong>300 mA at most</strong> at the origin of the installation, and RCDs of <strong>30 mA at most</strong> for the bathroom, the washing machine, the tumble dryer, the dishwasher and, since 1/6/2023 in new installations, sockets and lighting.</li><li>At most 8 final circuits behind the 30 mA RCD that protects sockets, lighting or wet rooms (RGIE, 4.2.4.3 b), in installations started on or after 1/6/2023.</li><li>The type indicates which forms of leakage current are detected; in a domestic installation, the RGIE requires RCDs of <strong>at least type A</strong> (RGIE, 5.3.5.3 a).</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>What is the difference between an RCD and an RCBO?</summary><div>The RCD only detects leakage currents: it does not protect against overloads and short circuits, and the circuits it supplies each have their own circuit breaker. The RCBO combines both functions for a single circuit.</div></details>
+    <details><summary>Is the 30 mA enough, without a 300 mA RCD?</summary><div>The main RCD of 300 mA at most protects the whole installation, including the circuits that are not behind a 30 mA. In the most common layout, the 30 mA RCDs are placed downstream of the main one. The exact arrangement depends on the board: it is up to the installer to decide it.</div></details>
+    <details><summary>What is the “T” button for?</summary><div>It simulates a leak to check that the mechanism works. Manufacturers advise pressing it regularly. This test does not replace the tests carried out with a measuring instrument by the installer or during the inspection.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy (in particular 2.6.4 for sensitivities, 4.2.4.3 b, 5.3.5.3 for selection and type, 6.5.8.1, 8.2.1 and 8.2.2 for existing installations, 7.1.4.3 for the bathroom).</li><li>Ampliplan: rules R-RCD-MAIN, R-RCD30, R-RCD30-MAX, R-RCD-TYPE-A and R-RCD-TRIP of the inspection aid (src/rules/be/rgie.ts).</li><li>RCD manufacturers’ documentation (types AC, A, F, B).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="surcharge-court-circuit.html">← Overload and short circuit</a><a class="next" href="mise-a-la-terre.html">Earthing →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="test-differentiel.html">Testing an RCD</a><span>An RCD’s test button, the test with a tester and the tripping time: what each test checks and what Ampliplan expects.</span></li><li><a href="differentiel-qui-saute.html">The RCD keeps tripping: what to do?</a><span>Your RCD trips and will not stay on? A simple, careful method to find the appliance or circuit at fault, and when to call an electrician.</span></li><li><a href="mise-a-la-terre.html">Earthing</a><span>What an installation’s earth is for, earth loop or earth rod, the role of the earth disconnector and of the earth bar, and earth resistance values to aim for.</span></li><li><a href="organiser-tableau.html">Organising the electrical board</a><span>Main RCD, 30 mA RCDs, circuit breakers, spare space and labels: how to organise a Belgian electrical board that is clear, safe and easy to troubleshoot.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Protective devices</h2><ul class="learn-list"><li><a href="disjoncteur.html">The circuit breaker (and the fuse)</a><span>What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.</span></li><li><a href="courbes-disjoncteur.html">Circuit breaker curves B, C and D</a><span>What the letter B, C or D on a circuit breaker means, the magnetic tripping thresholds as multiples of the rating, and which curve to choose at home.</span></li><li><a href="surcharge-court-circuit.html">Overload and short circuit</a><span>Overload or short circuit: causes, consequences, how the circuit breaker reacts to each one and how to tell which one tripped your circuit.</span></li><li><a href="mise-a-la-terre.html">Earthing</a><span>What an installation’s earth is for, earth loop or earth rod, the role of the earth disconnector and of the earth bar, and earth resistance values to aim for.</span></li><li><a href="liaisons-equipotentielles.html">Equipotential bonding</a><span>Main and supplementary equipotential bonding: which metal pipes and parts to connect to earth, and why it matters in the bathroom.</span></li><li><a href="parafoudre.html">The surge protective device</a><span>How a surge protective device protects your appliances against overvoltages from lightning and the network, when it is useful, and where it goes in the board.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

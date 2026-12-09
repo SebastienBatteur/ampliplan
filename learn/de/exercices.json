@@ -1,0 +1,140 @@
+{
+  "detecteur-de-mouvement": {
+    "title": "einen Bewegungsmelder anschließen",
+    "task": "Dieser Melder wird mit drei Drähten angeschlossen: Phase (L), Neutralleiter (N) und Ausgang zur Lampe. Verbinden Sie Zuleitung, Melder und Lampe so, dass die Lampe leuchtet, wenn eine Bewegung erkannt wird, und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², Bewegungsmelder und Lichtpunkt. Der Melder nimmt in der Kette den Platz des Schalters ein: Er steuert die Lampe.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "det": "Melder",
+      "lamp": "Lampe"
+    },
+    "circuitNames": {
+      "Éclairage extérieur": "Außenbeleuchtung"
+    }
+  },
+  "double-allumage": {
+    "title": "eine Serienschaltung anschließen",
+    "task": "Verbinden Sie Zuleitung, Serienschalter und die beiden Lampen so, dass Taste 1 die Lampe 1 und Taste 2 die Lampe 2 schaltet. Wählen Sie die Farbe jedes Drahts, probieren Sie beide Tasten aus und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², Serienschalter und zwei Lichtpunkte. Beide Lampen sind hinter demselben Symbol des Serienschalters gezeichnet: Jede hängt von ihrer Taste ab.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "d1": "Serienschalter",
+      "lamp1": "Lampe 1",
+      "lamp2": "Lampe 2"
+    },
+    "circuitNames": {
+      "Éclairage": "Beleuchtung"
+    }
+  },
+  "fenetre-motorisee": {
+    "title": "eine motorisierte Lichtkuppel anschließen",
+    "task": "Der Motor der Lichtkuppel hat zwei Richtungen: „öffnen“ (Klemme Auf) und „schließen“ (Klemme Ab). Gehen Sie über die Abzweigdose, um die Zuleitung vom Verteiler, die Bedienung und den Motor zu verbinden. Probieren Sie die drei Stellungen der Bedienung aus (Halt, öffnen, schließen) und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Dasselbe Schema wie für einen Rollladen: Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², Bedienung mit zwei Richtungen (zwei Pfeile), dann Kabel mit 4 Leitern zum Motor des Fensterflügels. Die Abzweigdose ist hier nicht gezeichnet, damit das Schema lesbar bleibt.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "box": "Abzweigdose",
+      "cmd": "Bedienung öffnen / schließen",
+      "motor": "Motor der Lichtkuppel"
+    },
+    "circuitNames": {
+      "Coupole": "Lichtkuppel"
+    }
+  },
+  "prise-commandee": {
+    "title": "eine geschaltete Steckdose anschließen",
+    "task": "Der Schalter soll die Steckdose 1 ein- und ausschalten (dort ist eine Stehlampe eingesteckt); die Steckdose 2 bleibt immer unter Spannung. Beide Steckdosen erhalten Neutralleiter und Erde. Wählen Sie die Farbe jedes Drahts, probieren Sie den Schalter aus und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Steckdosenstromkreis (Leitungsschutzschalter 20 A, 2,5 mm²): eine ständig versorgte Steckdose und, hinter dem Ausschalter, eine geschaltete Steckdose. Der ganze Stromkreis, auch der Draht, der über den Schalter geht, hat 2,5 mm².",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "s1": "Schalter",
+      "p1": "Steckdose 1 (geschaltet)",
+      "p2": "Steckdose 2 (ständig)"
+    },
+    "circuitNames": {
+      "Prises salon": "Steckdosen Wohnzimmer"
+    }
+  },
+  "prise-de-courant": {
+    "title": "zwei Steckdosen anschließen",
+    "task": "Versorgen Sie beide Steckdosen von der Zuleitung des Verteilers aus: Jede Steckdose muss Phase, Neutralleiter und Erde erhalten. Sie dürfen die zweite Steckdose von der ersten aus weiterverbinden. Wählen Sie die Farbe jedes Drahts und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 20 A, Kabel 3G2,5 mm² und zwei Steckdosenpunkte am selben Stromkreis. Eine Doppelsteckdose würde als ein einziger Punkt gezeichnet, mit der Zahl 2 neben dem Symbol.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "p1": "Steckdose 1",
+      "p2": "Steckdose 2"
+    },
+    "circuitNames": {
+      "Prises": "Steckdosen"
+    }
+  },
+  "simple-allumage": {
+    "title": "eine Ausschaltung anschließen",
+    "task": "Verbinden Sie die Zuleitung vom Verteiler, den Schalter und die Lampe so, dass der Schalter die Lampe ein- und ausschaltet. Wählen Sie die Farbe jedes Drahts, probieren Sie den Schalter aus und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², Ausschalter und Lichtpunkt. Das Einstrich-Schema zeigt den Stromkreis mit einem einzigen Strich: Die Anzahl der Leiter wird beim Kabel angegeben, nicht Draht für Draht gezeichnet.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "s1": "Schalter",
+      "lamp": "Lampe"
+    },
+    "circuitNames": {
+      "Éclairage": "Beleuchtung"
+    }
+  },
+  "telerupteur": {
+    "title": "einen Stromstoßschalter und zwei Taster anschließen",
+    "task": "Verbinden Sie Zuleitung, die beiden Taster, den Stromstoßschalter und die Lampe: Jeder Druck auf den einen oder anderen Taster muss die Lampe einschalten, wenn sie aus ist, und ausschalten, wenn sie an ist. Die Taster versorgen die Spule (A1, A2); der Kontakt (1, 2) versorgt die Lampe. Drücken Sie die Taster zum Ausprobieren und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², zwei Taster, der Stromstoßschalter (im Verteiler) und der Lichtpunkt. Für eine weitere Bedienstelle genügt es, einen Taster in die Kette einzufügen.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "p1": "Taster 1",
+      "p2": "Taster 2",
+      "tl": "Stromstoßschalter",
+      "lamp": "Lampe"
+    },
+    "circuitNames": {
+      "Éclairage": "Beleuchtung"
+    }
+  },
+  "va-et-vient-trois-points": {
+    "title": "eine Lampe von drei Stellen aus schalten",
+    "task": "Verbinden Sie Zuleitung, die beiden Wechselschalter, den dazwischen liegenden Kreuzschalter und die Lampe so, dass <strong>jede</strong> der drei Bedienstellen den Zustand der Lampe ändert, unabhängig von der Stellung der beiden anderen. Die korrespondierenden Leitungen gehen über den Kreuzschalter. Probieren Sie alle Stellungen aus und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², dann die Kette Wechselschalter, Kreuzschalter, Wechselschalter und der Lichtpunkt. Für eine vierte Bedienstelle würde man einen zweiten Kreuzschalter in die Kette einfügen.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "s1": "Wechselschalter 1",
+      "inv": "Kreuzschalter",
+      "lamp": "Lampe",
+      "s2": "Wechselschalter 2"
+    },
+    "circuitNames": {
+      "Éclairage": "Beleuchtung"
+    }
+  },
+  "va-et-vient": {
+    "title": "eine Wechselschaltung anschließen",
+    "task": "Verbinden Sie Zuleitung, die beiden Wechselschalter und die Lampe so, dass <strong>jeder</strong> Schalter die Lampe ein- oder ausschaltet, unabhängig von der Stellung des anderen. Denken Sie an die beiden korrespondierenden Leitungen zwischen den Schaltern, probieren Sie alle Stellungen aus und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 16 A, Kabel 3G1,5 mm², zwei Wechselschalter in Kette, dann der Lichtpunkt. Die korrespondierenden Leitungen werden nicht einzeln gezeichnet: Das Einstrich-Schema zeigt nur, dass beide Schalter dieselbe Lampe schalten.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "s1": "Wechselschalter 1",
+      "lamp": "Lampe",
+      "s2": "Wechselschalter 2"
+    },
+    "circuitNames": {
+      "Éclairage": "Beleuchtung"
+    }
+  },
+  "volet-roulant": {
+    "title": "einen Rollladen anschließen",
+    "task": "Verbinden Sie die Zuleitung vom Verteiler, den Rollladenschalter und den Motor so, dass die Taste „Auf“ den Rollladen hochfahren und die Taste „Ab“ ihn herunterfahren lässt. Wählen Sie die Farbe jedes Drahts, probieren Sie die drei Stellungen aus (Halt, Auf, Ab) und klicken Sie dann auf „Prüfen“.",
+    "unifilarCaption": "Leitungsschutzschalter 16 A, Kabel 3G1,5 mm² bis zum Rollladenschalter (Schaltersymbol mit zwei Pfeilen), dann Kabel mit 4 Leitern (Auf, Ab, Neutralleiter, Erde) bis zum Motor, dargestellt durch ein M in einem Kreis.",
+    "labels": {
+      "src": "Zuleitung (Verteiler)",
+      "cmd": "Rollladenschalter",
+      "motor": "Motor des Rollladens"
+    },
+    "circuitNames": {
+      "Volets": "Rollläden"
+    }
+  }
+}

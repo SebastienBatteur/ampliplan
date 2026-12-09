@@ -1,0 +1,99 @@
+<!--
+{
+  "title": "Der Strom (I, in Ampere)",
+  "pageTitle": "Der elektrische Strom (I, in Ampere) erklärt — Ampliplan",
+  "description": "Der Strom in Ampere: was er misst, der Strom einer LED-Lampe oder eines Wasserkochers, warum er Kabel erwärmt und einen Leitungsschutzschalter auslöst.",
+  "rubrique": "bases",
+  "order": 3,
+  "related": ["tension", "puissance-energie", "section-des-cables", "differentiel"],
+  "retenir": [
+    "Der Strom (I) ist die Menge an Ladungen, die pro Sekunde fließt; er wird in <strong>Ampere</strong> (A) gemessen.",
+    "Das Gerät „zieht“ den Strom: I = P ÷ U, also etwa 8,7 A für einen Wasserkocher von 2 000 W an 230 V.",
+    "Der Strom erwärmt die Kabel: Der <strong>Querschnitt</strong> und der <strong>Nennstrom des Leitungsschutzschalters</strong> werden gemeinsam gewählt (Höchstwert beim Leitungsschutzschalter: 1,5 mm² → 16 A, 2,5 mm² → 20 A).",
+    "Derselbe Strom fließt über die Phase hin und über den Neutralleiter zurück: Die Differenzstrom-Schutzeinrichtung überwacht diese Gleichheit.",
+    "Einige zehn Milliampere durch den Körper können tödlich sein, daher die Differenzstrom-Schutzeinrichtungen von 30 mA, die dieses Risiko verringern, ohne es zu beseitigen."
+  ],
+  "faq": [
+    { "q": "Erhalten ein Gerät von 2 000 W und eines von 20 W an derselben Steckdose denselben Strom?", "a": "Nein. Sie erhalten dieselbe Spannung (230 V), aber jedes zieht den Strom, den es braucht: etwa 8,7 A für das Gerät von 2 000 W, weniger als 0,1 A für das von 20 W. Der Stromkreis führt die Summe von beiden." },
+    { "q": "Warum löst der Leitungsschutzschalter aus, wenn ich den Zusatzheizkörper und den Wasserkocher gleichzeitig einschalte?", "a": "Die Ströme addieren sich im Stromkreis. Ein Zusatzheizkörper von 2 000 W (etwa 8,7 A), ein Wasserkocher von 2 000 W (etwa 8,7 A) und ein Toaster von 900 W (etwa 3,9 A) ergeben zusammen mehr als 21 A, mehr als die 20 A eines üblichen Steckdosenstromkreises: Der Leitungsschutzschalter schaltet ab, um das Kabel zu schützen. In einer Wohnung muss der Backofen ohnehin einen eigenen Stromkreis haben (A.O.E.A., 5.2.1.2)." },
+    { "q": "Kann man einen größeren Leitungsschutzschalter einbauen, damit er nicht mehr auslöst?", "a": "Nein. Der Nennstrom des Leitungsschutzschalters hängt vom Querschnitt des Kabels ab: Ein zu großer Leitungsschutzschalter würde das Kabel überhitzen lassen, ohne abzuschalten. Man muss die Geräte auf mehrere Stromkreise verteilen oder einen eigenen Stromkreis mit dem richtigen Querschnitt verlegen." }
+  ],
+  "sources": [
+    { "label": "Grundlagenlehrbücher der Elektrotechnik (Stromstärke, Wirkungen des Stroms)." },
+    { "label": "A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026, Tabelle 4.11 (höchster Nennstrom je nach Querschnitt): offizieller Text, veröffentlicht vom FÖD Wirtschaft." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Wenn die Spannung der Druck ist, ist der <a href="lexique.html#courant">Strom</a> das, was tatsächlich in den Drähten fließt. Er erwärmt die Kabel, lässt die Leitungsschutzschalter auslösen und ist gefährlich, wenn er durch den Körper fließt. Wer ihn abschätzen kann, wählt das richtige Kabel und versteht, warum ein Stromkreis auslöst.</p>
+
+<h2 id="definition">Was das Ampere misst</h2>
+<p>Der Strom, oder die Stromstärke, wird mit <strong>I</strong> bezeichnet und in <a href="lexique.html#ampere">Ampere</a> (A) gemessen. Er gibt an, welche Menge an Ladungen pro Sekunde an einem Punkt des Drahtes vorbeifließt. Ein Ampere entspricht etwa sechs Trillionen Elektronen pro Sekunde: Man versteht, warum man lieber eine Einheit verwendet!</p>
+<p>Im Bild des Wassers ist der Strom die <strong>Durchflussmenge</strong>: Liter pro Sekunde im Rohr. Für kleine Ströme spricht man von Milliampere (mA): 1 A = 1 000 mA.</p>
+
+<h2 id="qui-decide">Das Gerät zieht den Strom</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Zwei Geräte an derselben Spannung von 230 Volt: Eine LED-Lampe von 8 Watt zieht etwa 0,035 Ampere, dargestellt durch einen dünnen Pfeil; ein Wasserkocher von 2 000 Watt zieht etwa 8,7 Ampere, dargestellt durch einen breiten Pfeil.">
+    <rect class="box" x="20" y="40" width="120" height="170" rx="10"/>
+    <text class="b" x="80" y="120" text-anchor="middle">Steckdose</text>
+    <text x="80" y="140" text-anchor="middle">230 V</text>
+    <path d="M150 75 H438 M440 75 l-10 -6 M440 75 l-10 6"/>
+    <text class="b" x="295" y="62" text-anchor="middle">etwa 0,035 A</text>
+    <rect class="box" x="450" y="45" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="70" text-anchor="middle">LED-Lampe</text>
+    <text class="m" x="535" y="90" text-anchor="middle">8 W</text>
+    <path class="f-acc acc" d="M150 156 H410 V144 L440 170 L410 196 V184 H150 Z"/>
+    <text class="b" x="280" y="175" text-anchor="middle">etwa 8,7 A</text>
+    <rect class="box" x="450" y="140" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="165" text-anchor="middle">Wasserkocher</text>
+    <text class="m" x="535" y="185" text-anchor="middle">2 000 W</text>
+    <text class="b" x="320" y="235" text-anchor="middle">I = P ÷ U</text>
+  </svg>
+  <figcaption>Die Spannung ist für beide Geräte dieselbe; ihre Leistung bestimmt den Strom. Der Wasserkocher zieht viel mehr Strom als die LED-Lampe.</figcaption>
+</figure>
+<p>Die Spannung im Haus ist fest: 230 V. Der Strom dagegen hängt davon ab, was man anschließt. Ein leistungsstarkes Gerät zieht viel Strom, ein kleines Gerät wenig. Man berechnet ihn mit der Formel der <a href="puissance-energie.html">Leistung</a>: <strong>I = P ÷ U</strong>.</p>
+<table>
+  <thead><tr><th>Gerät (230 V)</th><th>Leistung</th><th>Strom</th></tr></thead>
+  <tbody>
+    <tr><td>LED-Lampe</td><td>8 W</td><td>etwa 0,035 A (35 mA)</td></tr>
+    <tr><td>Fernseher</td><td>100 W</td><td>etwa 0,43 A</td></tr>
+    <tr><td>Staubsauger</td><td>800 W</td><td>etwa 3,5 A</td></tr>
+    <tr><td>Wasserkocher</td><td>2 000 W</td><td>etwa 8,7 A</td></tr>
+    <tr><td>Backofen</td><td>3 000 W</td><td>etwa 13 A</td></tr>
+  </tbody>
+</table>
+<p>Diese Werte sind Näherungen: Bei Geräten mit Motor oder Elektronik kann der tatsächliche Strom etwas höher sein (siehe den Leistungsfaktor in <a href="alternatif-mono-tri.html">Wechselstrom, einphasig und dreiphasig</a>).</p>
+<p>In einem Stromkreis addieren sich die Ströme der <a href="serie-et-parallele.html">parallel</a> angeschlossenen Geräte. Vier LED-Lampen von 8 W ergeben nur 0,14 A; ein Wasserkocher, ein Zusatzheizkörper von 2 000 W und ein Toaster am selben Steckdosenstromkreis ergeben mehr als 21 A.</p>
+
+<h2 id="aller-retour">Derselbe Strom auf dem Hin- und Rückweg</h2>
+<p>In einem Stromkreis verschwindet der Strom unterwegs nicht. Der Strom, der über die <a href="lexique.html#phase">Phase</a> hinfließt, kommt vollständig über den <a href="lexique.html#neutre">Neutralleiter</a> zurück. Dieses Prinzip nutzt die <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a>: Sie vergleicht ständig den hinfließenden und den zurückfließenden Strom. Fehlen auf dem Rückweg einige zehn Milliampere, dann entweichen sie anderswo, über die Erde oder durch eine Person, und sie schaltet ab.</p>
+
+<h2 id="chaleur">Der Strom erwärmt die Kabel</h2>
+<p>Jeder Leiter setzt dem Strom einen kleinen <a href="resistance-loi-ohm.html">Widerstand</a> entgegen, und dieser Widerstand wandelt einen Teil der Energie in Wärme um. Das ist in einem Heizkörper oder einem Wasserkocher gewollt, aber nicht in einem in der Wand verlegten Kabel. Je stärker der Strom und je dünner das Kabel, desto mehr erwärmt es sich. Ein zu stark belastetes Kabel altert schnell, seine Isolierung verschlechtert sich, und es kann einen Brand verursachen.</p>
+<p>Deshalb ist jeder Stromkreis durch einen <a href="disjoncteur.html">Leitungsschutzschalter</a> geschützt, dessen <a href="lexique.html#calibre">Nennstrom</a> zum <a href="lexique.html#section">Querschnitt</a> des Kabels passt. Für Haushaltsanlagen legt die A.O.E.A. den höchsten Nennstrom je nach Querschnitt fest (A.O.E.A., 4.4.1.4, Tabelle 4.11):</p>
+<table>
+  <thead><tr><th>Querschnitt des Kabels</th><th>Leitungsschutzschalter: höchster Nennstrom</th><th>Sicherung: höchster Nennstrom</th><th>Anwendungsbeispiel</th></tr></thead>
+  <tbody>
+    <tr><td>1,5 mm²</td><td>16 A</td><td>10 A</td><td>Beleuchtung</td></tr>
+    <tr><td>2,5 mm²</td><td>20 A</td><td>16 A</td><td>Steckdosen</td></tr>
+    <tr><td>4 mm²</td><td>25 A</td><td>20 A</td><td>Große Geräte</td></tr>
+    <tr><td>6 mm²</td><td>40 A</td><td>32 A</td><td>Herd</td></tr>
+    <tr><td>10 mm²</td><td>63 A</td><td>50 A</td><td>Versorgung eines Unterverteilers</td></tr>
+  </tbody>
+</table>
+<p>Das sind Höchstwerte. Das Kabel muss den Strom auch entsprechend seiner Verlegung aushalten: In eine Wärmedämmung eingebettet, mit anderen Kabeln gebündelt oder in einem warmen Raum gibt es seine Wärme schlechter ab und kann einen kleineren Nennstrom erfordern.</p>
+<p>Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a> für die Einzelheiten.</p>
+
+<h2 id="defauts">Überlast und Kurzschluss</h2>
+<p>Der Leitungsschutzschalter reagiert auf zwei verschiedene Situationen:</p>
+<ul>
+  <li>die <a href="lexique.html#surcharge">Überlast</a>: zu viele Geräte am Stromkreis, der Strom überschreitet den Nennstrom lange Zeit ein wenig. Der Leitungsschutzschalter schaltet nach einigen Sekunden ab, bei einer geringen Überschreitung erst nach einer Stunde oder mehr, umso schneller, je stärker die Überlast ist, bevor das Kabel überhitzt;</li>
+  <li>der <a href="lexique.html#court-circuit">Kurzschluss</a>: Die Phase berührt direkt den Neutralleiter oder eine andere Phase, ohne Gerät dazwischen. Der Strom wird enorm, Hunderte oder sogar Tausende Ampere, und der Leitungsschutzschalter schaltet sofort ab.</li>
+</ul>
+<p>Diese beiden Fälle werden in <a href="surcharge-court-circuit.html">Überlast und Kurzschluss</a> ausführlich behandelt.</p>
+
+<h2 id="mesurer">Einen Strom messen</h2>
+<p>Ein klassisches Amperemeter wird <strong>in Reihe</strong> geschaltet: Man muss den Stromkreis öffnen, um den Strom durch das Messgerät fließen zu lassen. In der Praxis verwendet man eher eine <strong>Stromzange</strong>, die den Strom berührungslos misst, indem sie einen einzelnen Leiter umschließt. Achtung: Umschließt man das ganze Kabel (Phase und Neutralleiter zusammen), heben sich der hin- und der zurückfließende Strom auf, und die Zange zeigt fast null an.</p>
+
+<h2 id="corps">Der Strom und der menschliche Körper</h2>
+<p>Was verletzt, ist der Strom, der durch den Körper fließt. Einige Milliampere spürt man bereits; einige zehn Milliampere können die Muskeln verkrampfen, das Loslassen des Drahtes verhindern oder das Herz stören. Aus diesem Grund sind in Haushaltsanlagen das Badezimmer, die Waschmaschine, der Wäschetrockner und die Spülmaschine hinter einer Differenzstrom-Schutzeinrichtung von 30 mA angeschlossen, ebenso die Steckdosen (außer denen, die einem ortsfesten Gerät vorbehalten sind) und die Beleuchtung in Anlagen, die ab dem 1. Juni 2023 begonnen wurden (A.O.E.A., 4.2.4.3 b). Diese Differenzstrom-Schutzeinrichtung schaltet sehr schnell ab, wenn Strom zur Erde entweicht, was das Risiko stark verringert, aber sie schützt nicht vor einer Berührung zweier Leiter (Phase und Neutralleiter oder zwei Phasen) und ersetzt nicht die Vorsicht: <strong>Schalten Sie den Stromkreis ab, sichern Sie ihn gegen Wiedereinschalten und stellen Sie die Spannungsfreiheit fest</strong>, bevor Sie eingreifen.</p>

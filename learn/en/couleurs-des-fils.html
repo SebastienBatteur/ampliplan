@@ -1,0 +1,107 @@
+<!--
+{
+  "title": "Wire colours",
+  "pageTitle": "Electrical wire colours in Belgium — Ampliplan",
+  "description": "Brown, blue, green-and-yellow, black, grey: what each electrical wire colour is for in Belgium, and why you should never rely on colour alone.",
+  "rubrique": "cables",
+  "order": 1,
+  "related": ["types-de-cables", "simple-allumage", "mise-a-la-terre", "alternatif-mono-tri"],
+  "retenir": [
+    "<strong>Green-and-yellow</strong> is reserved for earth (protective conductor) and equipotential bonding: never a phase, a neutral or a switched live.",
+    "<strong>Blue</strong> is reserved for the neutral in a circuit that has one; the phase is most often <strong>brown</strong>, black or grey.",
+    "Switched lives and strappers: preferably black or grey; never green-and-yellow, and never blue in a circuit that has a neutral.",
+    "On a 3 × 230 V network, the circuit has no neutral: the blue wire of a cable may be connected to a phase, and it is then live.",
+    "Colour is a convention, not a guarantee: switch off the power and check that no voltage is present before touching."
+  ],
+  "faq": [
+    { "q": "Can a blue wire be used as a phase?", "a": "Not in a circuit that has a neutral: there the RGIE reserves blue for the neutral, and coloured tape changes nothing. In a circuit without a neutral, for example on a 3 × 230 V network, the blue wire of a multi-core cable may be used for something else, but never as earth (RGIE, 5.1.6.2). The simplest option is still to choose a cable with enough conductors." },
+    { "q": "What colour is the earth wire?", "a": "Green-and-yellow (two colours, in stripes). The RGIE requires this colour for the insulation of the protective conductor (RGIE, 5.4.3.3) and reserves it for earth and equipotential bonding (RGIE, 5.1.6.2). It allows a few exceptions for special cables (flat cords without sheath, cables that cannot be coloured), which are not found in the ordinary wiring of a house." },
+    { "q": "I found red or white wires in an old house: what are they?", "a": "Old installations sometimes follow other colour habits. There is no way to tell by eye what each wire is: switch off the power, check that no voltage is present, and have the conductors identified by measurement, ideally by an electrician." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low-voltage and extra-low-voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "RGIE, Book 1: subsection 5.1.6.2 (colour code of insulated conductors, p. 128-129) and subsection 5.4.3.3 (identification of the protective conductor, p. 180)." },
+    { "label": "Cable manufacturers’ documentation (colour codes of harmonised cables)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">In an electrical cable, each wire has a colour that announces its role: <strong>phase</strong>, <strong>neutral</strong> or <strong>earth</strong>. This code lets the installer, and then anyone who works on it years later, understand the wiring without measuring everything. It still has to be followed, and you need to know that it never replaces a check.</p>
+
+<h2 id="trois-roles">Three roles, three families of colours</h2>
+<p>A 230 V household circuit uses three conductors:</p>
+<ul>
+  <li>the <a href="lexique.html#phase">phase</a>, which brings the voltage from the board;</li>
+  <li>the <a href="lexique.html#neutre">neutral</a>, through which the current returns;</li>
+  <li>the <a href="lexique.html#conducteur-de-protection">protective conductor</a>, the earth, which normally carries no current but carries a fault away to the <a href="mise-a-la-terre.html">earth electrode</a>.</li>
+</ul>
+<p>The phase and the neutral supply the appliance; the earth protects people. Mixing them up can therefore be dangerous, even if the appliance seems to work normally.</p>
+
+<h2 id="tableau-couleurs">The colour code in Belgium</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Wire colour chart: green-and-yellow for earth and equipotential bonding, exclusively; blue for the neutral; brown for the phase; grey or black for a phase, a switched live or a strapper.">
+    <text class="m" x="30" y="32">Wire colour</text>
+    <text class="m" x="300" y="32">Role</text>
+    <line class="pe" x1="30" y1="68" x2="150" y2="68"/>
+    <line class="pe2" x1="30" y1="68" x2="150" y2="68"/>
+    <line class="pe" x1="30" y1="72" x2="150" y2="72"/>
+    <line class="pe2" x1="30" y1="72" x2="150" y2="72"/>
+    <text class="b" x="170" y="75">Green-yellow</text>
+    <text class="b" x="300" y="70">Earth (protection)</text>
+    <text class="m" x="300" y="86">and equipotential bonding, nothing else</text>
+    <line class="n" x1="30" y1="123" x2="150" y2="123"/>
+    <line class="n" x1="30" y1="127" x2="150" y2="127"/>
+    <text class="b" x="170" y="130">Blue</text>
+    <text class="b" x="300" y="125">Neutral</text>
+    <text class="m" x="300" y="141">live on a 3 × 230 V network</text>
+    <line class="ph" x1="30" y1="178" x2="150" y2="178"/>
+    <line class="ph" x1="30" y1="182" x2="150" y2="182"/>
+    <text class="b" x="170" y="185">Brown</text>
+    <text class="b" x="300" y="180">Phase</text>
+    <text class="m" x="300" y="196">the most common in 3-core cables</text>
+    <line class="rt" x1="30" y1="233" x2="150" y2="233"/>
+    <line class="rt" x1="30" y1="237" x2="150" y2="237"/>
+    <text class="b" x="170" y="240">Grey or black</text>
+    <text class="b" x="300" y="235">Phase, switched live, strapper</text>
+    <text class="m" x="300" y="251">to tell several live wires apart</text>
+  </svg>
+  <figcaption>Each colour announces a role: green-and-yellow is reserved for earth, blue for the neutral when the circuit has one, and the phase is most often brown, black or grey. Colour informs but proves nothing: always check that no voltage is present.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Colour</th><th>Role</th><th>Remark</th></tr></thead>
+  <tbody>
+    <tr><td>Green-and-yellow</td><td>Earth (protective conductor), equipotential bonding</td><td>Exclusively. Forbidden for a phase, a neutral or a switched live, even if marked (RGIE, 5.1.6.2).</td></tr>
+    <tr><td>Blue</td><td>Neutral</td><td>Reserved for the neutral when the circuit has one (RGIE, 5.1.6.2).</td></tr>
+    <tr><td>Brown</td><td>Phase</td><td>The most common phase colour in three-core cables.</td></tr>
+    <tr><td>Black, grey</td><td>Phase, switched live, strapper</td><td>Useful to tell several live conductors apart.</td></tr>
+  </tbody>
+</table>
+<p>The RGIE sets two colour rules: green-and-yellow for earth and nothing else (the RGIE also allows it for a PEN conductor, which combines neutral and earth and is hardly ever found in a house), blue for the neutral and nothing else in a circuit that has a neutral. It sets no colour for the phases: brown, black and grey are the convention of harmonised cables, which manufacturers apply. Green alone or yellow alone are also forbidden for a live conductor, except for small control and signalling wires of less than 1.5 mm².</p>
+<p>An ordinary three-core cable, such as a 3G2,5, therefore contains a brown, a blue and a green-and-yellow. A five-core cable (5G) adds a black and a grey: handy for a <a href="alternatif-mono-tri.html">three-phase</a> circuit, or for bringing several switched lives to the same point. In three-phase, brown, black and grey are commonly used for the three phases, in that order.</p>
+
+<h2 id="retours-navettes">Switched lives and strappers</h2>
+<p>Between a switch and a lamp, the wire that goes back to the lamp is called the <a href="lexique.html#retour-lampe">switched live</a>. It carries the phase when the switch is closed. Between two <a href="va-et-vient.html">two-way</a> switches, the two wires that link the switches are called strappers.</p>
+<p>For these wires, <strong>black</strong> or <strong>grey</strong> is preferred. Brown is possible, but keeping it for the permanent phase makes the wiring easier to read: you know at once which wire is always live. Green-and-yellow is forbidden, and so is blue as soon as the lighting circuit has a neutral, which is the case on a 230 V network with neutral: blue is reserved for the neutral there (RGIE, 5.1.6.2). The 3 × 230 V network, without neutral, is covered below.</p>
+<p>Example for <a href="simple-allumage.html">one-way switching</a>: brown from the board to the switch, black from the switch to the lamp, blue and green-and-yellow directly from the board to the lamp.</p>
+
+<h2 id="reseau-3x230">Watch out for the 3 × 230 V network</h2>
+<p>Some Belgian homes, notably in Brussels and on older networks, are connected to <strong>3 × 230 V</strong> without a distributed neutral. Each single-phase circuit is supplied there between <strong>two phases</strong>. The blue wire of a 3G2,5 cable is then connected to a second phase: it is live with respect to earth, like the brown one. The RGIE allows this: when the circuit has no neutral, the blue wire of a multi-core cable may be used for something else, except as earth (RGIE, 5.1.6.2). You just need to know it, and never assume a blue wire is dead.</p>
+<p>This is also why, on this type of network, each of the two conductors must be protected against overcurrent (RGIE, 4.4.4.1): two-pole circuit breakers with both poles protected are used. Ampliplan checks this when the project supply is set to 3 × 230 V.</p>
+
+<h2 id="anciennes-installations">Old installations</h2>
+<p>Old installations may follow other habits: wires of unexpected colours, no earth, neutral and phase swapped at a socket, a blue wire used as a switched live. A wire of a “normal” colour may also have been wrongly connected by a DIYer.</p>
+<p>The rule is therefore simple: <strong>colour informs, it proves nothing</strong>. Before any work, switch off the circuit at the board and check that no voltage is present with a suitable tester, on each conductor. A screwdriver tester is not enough to guarantee that no voltage is present.</p>
+
+<h2 id="reperer">Marking a wire when the colour is not right</h2>
+<p>Sometimes a wire does not have the ideal colour: a brown used as a switched live, for example. It can then be marked at both ends with a coloured sleeve or tape. This marking is done for brown, black and grey wires, but it does not allow a reserved colour to be diverted: <strong>never green-and-yellow</strong>, which remains the earth whatever happens, and <strong>never blue</strong> in a circuit that has a neutral.</p>
+<p>A 3G1,5 cable between two two-way switches, where two strappers are needed, is therefore not suitable: it would force you to use the blue as a strapper.</p>
+<p>The simplest option is still to choose from the start a cable with enough conductors: a 4G or a 5G avoids a lot of makeshift fixes. See <a href="types-de-cables.html">Cable types</a>.</p>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Green-and-yellow used as a phase or a switched live</strong>: this is the most serious mistake, because the next person will take it for the earth.</li>
+  <li><strong>Phase and neutral swapped</strong> at a socket or a light fitting: the appliance works, but a switch may then cut the neutral instead of the phase.</li>
+  <li><strong>Earth not connected</strong> because “the bulb doesn’t need it”: a future metal light fitting will.</li>
+  <li><strong>Blue diverted</strong> as a phase, switched live or strapper in a circuit that has a neutral: this is forbidden, even if marked, and the electrician who works on it later will think it is safe.</li>
+</ul>
+<p>The wiring exercises in this section apply this code: the simulator reports as an error an earth that is not green-and-yellow, or a green-and-yellow or blue used for something else, and as poor practice a neutral that is not blue (the RGIE reserves blue for the neutral, but does not require the neutral to be blue). A new installation, like any significant modification or extension, is then inspected by an <a href="controle-organisme-agree.html">approved body</a>.</p>

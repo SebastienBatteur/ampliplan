@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Hausautomation einfach erklärt (Grundlagen, Wahl) — Ampliplan</title>
+<meta name="description" content="Hausautomation verstehen: vom Stromstoßschalter zu vernetzten Relais, Draht- und Funkbus, was sich an der Verkabelung ändert, was die A.O.E.A. weiter verlangt.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/domotique-introduction.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/domotique-introduction.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/domotique-introduction.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/domotique-introduction.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/domotique-introduction.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/domotique-introduction.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Hausautomation: die Grundlagen","description":"Hausautomation verstehen: vom Stromstoßschalter zu vernetzten Relais, Draht- und Funkbus, was sich an der Verkabelung ändert, was die A.O.E.A. weiter verlangt.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/domotique-introduction.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Hausautomation: die Grundlagen","item":"https://ampliplan.org/de/apprendre/domotique-introduction.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Hausautomation einfach erklärt (Grundlagen, Wahl) — Ampliplan">
+<meta property="og:description" content="Hausautomation verstehen: vom Stromstoßschalter zu vernetzten Relais, Draht- und Funkbus, was sich an der Verkabelung ändert, was die A.O.E.A. weiter verlangt.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/domotique-introduction.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/domotique-introduction.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/domotique-introduction.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/domotique-introduction.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#domotique">Hausautomation</a></nav>
+  <article>
+  <h1>Hausautomation: die Grundlagen</h1>
+  <p class="lead"><a href="lexique.html#domotique">Hausautomation</a> ist die Automatisierung des Hauses: das Licht von mehreren Stellen aus ohne zusätzlichen Draht einschalten, alle Rollläden mit einem Handgriff schließen, die Heizung abschalten, wenn ein Fenster geöffnet wird. Hinter diesen Funktionen steht immer dieselbe Idee: trennen, <strong>was bedient</strong>, von dem, <strong>was versorgt</strong>.</p>
+
+<h2 id="du-simple-au-connecte">Vom Einfachsten zum Vernetzten</h2>
+<p>Vielleicht nutzen Sie schon Hausautomation, ohne es zu wissen. Ein <a href="telerupteur.html">Stromstoßschalter</a> schaltet eine Lampe von mehreren Tastern aus: Die Taster senden nur einen Impuls, und der Stromstoßschalter im Verteiler oder in einer Dose schließt oder öffnet den Leistungskontakt. Ein <a href="lexique.html#minuterie">Treppenlichtautomat</a> fügt die Zeit hinzu: Das Licht geht nach zwei oder drei Minuten von selbst aus. Ein <a href="detecteur-de-mouvement.html">Bewegungsmelder</a> ersetzt den Taster durch einen Sensor.</p>
+<p>Die moderne Hausautomation führt diese Logik weiter. Der Leistungskontakt wird von einem kleinen elektronischen Modul gesteuert, das Tastern, Sensoren (Temperatur, Helligkeit, Fensteröffnung), einem Zeitplan oder einer App gehorcht. Man kann dann Informationen verknüpfen: „Wenn niemand zu Hause ist und es dunkel ist, die Rollläden schließen“.</p>
+
+<h2 id="commande-et-puissance">Bedienung und Leistung</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Prinzip der Hausautomation: Ein Taster, ein Sensor oder ein Telefon senden nur eine Information an ein Modul oder eine Zentrale, die ein Relais steuert; nur das mit 230 V versorgte Relais lässt den Strom zur Lampe oder zum Motor fließen.">
+    <text class="b" x="90" y="24" text-anchor="middle">Bedienung</text>
+    <text class="b" x="280" y="24" text-anchor="middle">Logik</text>
+    <text class="b" x="455" y="24" text-anchor="middle">Leistung</text>
+    <text class="b" x="585" y="24" text-anchor="middle">Gerät</text>
+    <rect class="box" x="20" y="50" width="140" height="40" rx="10"/>
+    <text x="90" y="75" text-anchor="middle">Taster</text>
+    <rect class="box" x="20" y="110" width="140" height="40" rx="10"/>
+    <text x="90" y="135" text-anchor="middle">Sensor</text>
+    <rect class="box" x="20" y="170" width="140" height="40" rx="10"/>
+    <text x="90" y="195" text-anchor="middle">Telefon</text>
+    <path class="dash acc" d="M160 70 H185 V190 H160 M160 130 H213"/>
+    <path class="acc" d="M213 130 l-8 -5 M213 130 l-8 5"/>
+    <rect class="box" x="215" y="90" width="130" height="80" rx="10"/>
+    <text class="b" x="280" y="125" text-anchor="middle">Modul</text>
+    <text class="m" x="280" y="145" text-anchor="middle">oder Zentrale</text>
+    <path class="dash acc" d="M345 130 H398"/>
+    <path class="acc" d="M398 130 l-8 -5 M398 130 l-8 5"/>
+    <path class="ph" d="M455 38 V90"/>
+    <text class="m" x="463" y="62">230 V</text>
+    <rect class="box" x="400" y="90" width="110" height="80" rx="10"/>
+    <text class="b" x="455" y="125" text-anchor="middle">Relais</text>
+    <text class="m" x="455" y="145" text-anchor="middle">Kontakt</text>
+    <path class="rt" d="M510 130 H563"/>
+    <circle class="f-lit" cx="585" cy="130" r="22"/>
+    <path d="M569 114 L601 146 M569 146 L601 114"/>
+    <text class="b" x="585" y="172" text-anchor="middle">Lampe</text>
+    <text class="m" x="585" y="188" text-anchor="middle">oder Motor</text>
+    <path class="dash acc" d="M20 228 H60"/>
+    <text class="m" x="70" y="232">Information (Draht, Bus oder Funk)</text>
+    <path class="ph" d="M330 228 H370"/>
+    <text class="m" x="380" y="232">Strom der Lampe</text>
+  </svg>
+  <figcaption>Taster, Sensor oder Telefon senden nur eine Information. Das dauerhaft versorgte Relais lässt den Strom der Lampe fließen.</figcaption>
+</figure>
+<p>Bei einer <a href="simple-allumage.html">Ausschaltung</a> erledigt der Schalter alles: Er ist zugleich Bedien- und Schaltorgan, und der Strom der Lampe fließt durch ihn. In der Hausautomation sind diese beiden Rollen getrennt:</p>
+<ul>
+  <li>das <strong>Bedienorgan</strong>: Taster, Schalter, Sensor, Schaltuhr, Telefon. Es überträgt nur eine Information;</li>
+  <li>das <strong>Leistungsorgan</strong>: ein <a href="lexique.html#relais">Relais</a>, ein Stromstoßschalter, ein Dimmer oder ein <a href="lexique.html#contacteur">Schütz</a>. Es schließt den Stromkreis der Lampe, der Steckdose oder des Motors;</li>
+  <li>dazwischen eine <strong>Logik</strong>: ein Modul, ein Server oder eine Zentrale, die entscheidet, wann gehandelt wird.</li>
+</ul>
+<p>Diese Trennung erklärt, warum sich die Verkabelung ändert: Der Draht vom Taster überträgt nicht unbedingt mehr den Strom der Lampe, und das Relais muss dauerhaft versorgt werden, braucht also <a href="lexique.html#phase">Phase</a> und <a href="lexique.html#neutre">Neutralleiter</a>.</p>
+
+<h2 id="trois-familles">Die drei großen Familien</h2>
+<table>
+  <thead><tr><th>Familie</th><th>Wo ist das Relais?</th><th>Typischer Einsatz</th></tr></thead>
+  <tbody>
+    <tr><td>Vernetzte Relais</td><td>In der Schalterdose oder am Lichtpunkt</td><td>Renovierung, punktuelle Ergänzung</td></tr>
+    <tr><td>Module auf der Hutschiene</td><td>Im Verteiler</td><td>Neubau oder große Renovierung, sternförmige Verkabelung</td></tr>
+    <tr><td>Drahtbus (KNX und andere)</td><td>Im Verteiler, über ein Buskabel gesteuert</td><td>Neubau, große und langlebige Anlagen</td></tr>
+  </tbody>
+</table>
+<p><a href="relais-connectes.html">Vernetzte Relais</a> kommunizieren meist per Funk: siehe <a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, WLAN: die Funktechnik</a>. <a href="bus-knx.html">Drahtbusse</a> nutzen ein eigenes Kabel mit Kleinspannung, das alle Taster und Module verbindet. Beide Ansätze können im selben Haus nebeneinander bestehen.</p>
+
+<h2 id="ce-qui-ne-change-pas">Was sich nicht ändert: die Regeln der Elektrotechnik</h2>
+<p>Ein vernetztes Relais bleibt ein an 230 V angeschlossenes Gerät. Der Stromkreis, der es versorgt, folgt denselben Regeln wie jeder andere Stromkreis:</p>
+<ul>
+  <li>jeder Stromkreis ist durch einen <a href="disjoncteur.html">Leitungsschutzschalter</a> geschützt, der zum <a href="section-des-cables.html">Querschnitt der Kabel</a> passt: höchstens 16 A bei 1,5 mm², höchstens 20 A bei 2,5 mm²;</li>
+  <li>Beleuchtungs- und Steckdosenstromkreise liegen in einer neuen Anlage hinter einer <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> von 30 mA (A.O.E.A., 4.2.4.3 b);</li>
+  <li>der geschaltete Strom überschreitet nie den zulässigen Strom des Relais: Ein für 10 A angegebenes Modul darf keinen Heizkörper von 3 000 W (etwa 13 A) versorgen;</li>
+  <li>Erde, Aderfarben und Verbindungsdosen folgen den üblichen Regeln.</li>
+</ul>
+<p>Auch die Pläne müssen mitziehen: Das <a href="lire-unifilaire.html">Einstrich-Schema</a> zeigt die gesteuerten Stromkreise und ihre Steuereinheiten (Tabelle 2.23 der A.O.E.A. hat ein Symbol „Domotik“ für eine drahtlose, programmierte oder sensorgesteuerte Bedienung), und der <a href="plan-de-position.html">Lageplan</a> zeigt, wo sich Taster, Sensoren und Dosen mit einem Modul befinden. Auch die Relais und Stromstoßschalter einzutragen, selbst wenn sie verborgen sind, ist gute Praxis: So versteht der nächste Fachmann, warum eine Lampe versorgt bleibt. Eine neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert, die sich darin zurechtfinden muss.</p>
+
+<h2 id="bonnes-questions">Die richtigen Fragen vor dem Start</h2>
+<ul>
+  <li><strong>Was passiert bei einem Ausfall?</strong> Fallen WLAN, Server oder Internet aus, muss man das Licht mit einem Taster einschalten können. Bevorzugen Sie Lösungen, bei denen der Taster direkt auf das Relais wirkt, ohne Umweg über einen Onlinedienst.</li>
+  <li><strong>Neubau oder Bestand?</strong> Beim Bau bereitet man die Verkabelung so vor, dass später alles möglich ist (siehe <a href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten</a>). Bei einer leichten Renovierung erspart Funk das Öffnen der Wände.</li>
+  <li><strong>Wer kann die Anlage warten?</strong> Eine Anlage, die auf einem offenen und dokumentierten Standard beruht, lässt sich in fünfzehn Jahren leichter von einem anderen Elektriker übernehmen.</li>
+  <li><strong>Lokal oder in der Cloud?</strong> Manche Lösungen funktionieren nur über die Server des Herstellers. Andere, wie Home Assistant, laufen bei Ihnen zu Hause. Siehe <a href="scenarios-home-assistant.html">Szenen, Sensoren und Home Assistant</a>.</li>
+</ul>
+
+<h2 id="securite">Sicherheit geht vor</h2>
+<p>Ein Relais hinter einem Schalter einzubauen, bedeutet, an 230 V zu arbeiten. Schalten Sie den Stromkreis im Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird (Schild, Vorhängeschloss, wenn der Leitungsschutzschalter es erlaubt), und stellen Sie die Spannungsfreiheit mit einem geeigneten Prüfgerät fest, bevor Sie eine Dose öffnen. Eine Schalterdose enthält manchmal Leiter eines anderen Stromkreises: Prüfen Sie jeden Draht, nicht nur den, den Sie abgeschaltet zu haben glauben.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Die Hausautomation trennt die <strong>Bedienung</strong> (Taster, Sensor, App) vom <strong>Leistungsteil</strong> (Relais), das die Lampe oder den Motor versorgt.</li><li>Es gibt drei große Familien: vernetzte Relais nahe am Gerät, Module auf der Hutschiene im Verteiler und Drahtbusse wie KNX.</li><li>Die Regeln der A.O.E.A. gelten für Hausautomationsstromkreise wie für alle anderen: dem Querschnitt angepasster Leitungsschutzschalter, Differenzstrom-Schutzeinrichtung, Erde, aktuelle Pläne.</li><li>Eine gute Hausautomation funktioniert mit einem einfachen Taster weiter, wenn Netzwerk, App oder Internet ausfallen.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Ist Hausautomation viel teurer als eine klassische Anlage?</summary><div>Das hängt von der Lösung ab. Einige vernetzte Relais hinter vorhandenen Schaltern kosten wenig. Ein vollständiges Drahtsystem in einem Neubau bedeutet ein deutlich höheres Budget, für Material und Programmierung. Die Verkabelung während der Arbeiten vorzubereiten, kostet wenig und lässt alle Möglichkeiten offen.</div></details>
+    <details><summary>Kann man Hausautomation in einem bestehenden Haus einbauen?</summary><div>Ja. Funkmodule und Relais, die in eine Schalterdose passen, sind genau dafür gemacht. Die wichtigste Grenze ist oft der fehlende Neutralleiter in den Schalterdosen älterer Anlagen.</div></details>
+    <details><summary>Muss eine Hausautomationsanlage kontrolliert werden?</summary><div>Ja, wie jede elektrische Anlage: Eine neue Anlage wird, wie jede wichtige Änderung oder Erweiterung (zum Beispiel ein zusätzlicher Stromkreis), von einer zugelassenen Stelle kontrolliert. Die gesteuerten Stromkreise, die Dosen mit Modulen und die Steuereinheiten der Hausautomation (Tabelle 2.23 der A.O.E.A. sieht dafür ein Symbol vor) müssen in den bei der Kontrolle vorgelegten Schemas und Plänen erscheinen.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft.</li><li>Dokumentation der Hersteller von Hausautomationsmaterial (Relais, Hutschienenmodule, KNX-Systeme).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><span></span><a class="next" href="relais-connectes.html">Vernetzte Relais und Module →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="relais-connectes.html">Vernetzte Relais und Module</a><span>Ein vernetztes Relais hinter einem Schalter oder ein Modul auf der Hutschiene einbauen: warum der Neutralleiter nötig ist, Verdrahtung, Stromgrenzen, Fehler.</span></li><li><a href="bus-knx.html">Drahtgebundene Bussysteme (KNX und andere)</a><span>Wie ein drahtgebundener Hausautomationsbus wie KNX funktioniert: eigenes Buskabel, Versorgung mit Kleinspannung, Adressen, Programmierung und Verlegeregeln.</span></li><li><a href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten</a><span>Bauen oder renovieren mit Blick auf Hausautomation: Neutralleiter in jeder Dose, Sternverkabelung, tiefe Dosen, Leerrohre, Netzwerk, großer Verteiler.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Hausautomation</h2><ul class="learn-list"><li><a href="relais-connectes.html">Vernetzte Relais und Module</a><span>Ein vernetztes Relais hinter einem Schalter oder ein Modul auf der Hutschiene einbauen: warum der Neutralleiter nötig ist, Verdrahtung, Stromgrenzen, Fehler.</span></li><li><a href="bus-knx.html">Drahtgebundene Bussysteme (KNX und andere)</a><span>Wie ein drahtgebundener Hausautomationsbus wie KNX funktioniert: eigenes Buskabel, Versorgung mit Kleinspannung, Adressen, Programmierung und Verlegeregeln.</span></li><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, WLAN: die Funktechnik</a><span>Zigbee, Z-Wave, WLAN, Thread und Matter erklärt: Vermaschung, Batterien, Reichweite, Stärken und Grenzen jedes Funkprotokolls für die Hausautomation.</span></li><li><a href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten</a><span>Bauen oder renovieren mit Blick auf Hausautomation: Neutralleiter in jeder Dose, Sternverkabelung, tiefe Dosen, Leerrohre, Netzwerk, großer Verteiler.</span></li><li><a href="scenarios-home-assistant.html">Szenarien, Sensoren und Home Assistant</a><span>Szenarien mit Sensoren erstellen, zwischen lokaler Steuerung und Cloud wählen, die Privatsphäre schützen und die Energie mit Home Assistant steuern.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

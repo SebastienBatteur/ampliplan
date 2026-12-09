@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA)",
+  "pageTitle": "Differenzstrom-Schutzeinrichtung 30 und 300 mA — Ampliplan",
+  "description": "Wie eine Differenzstrom-Schutzeinrichtung arbeitet, warum in Belgien 300 mA am Anfang und 30 mA für manche Stromkreise, und die Typen AC, A, F und B.",
+  "rubrique": "protections",
+  "order": 4,
+  "related": ["test-differentiel", "differentiel-qui-saute", "mise-a-la-terre", "organiser-tableau"],
+  "retenir": [
+    "Die Differenzstrom-Schutzeinrichtung vergleicht den Strom, der über die Phase hinfließt, mit dem, der über den Neutralleiter zurückkommt: Fehlt Strom, schaltet sie ab.",
+    "Sie schützt <strong>Personen</strong> (Körperdurchströmung) und begrenzt die Brandgefahr durch Fehlerströme, ohne absolute Garantie zu sein: Eine Berührung zwischen Phase und Neutralleiter erkennt sie nicht.",
+    "In Belgien: eine Haupt-Differenzstrom-Schutzeinrichtung von <strong>höchstens 300 mA</strong> am Anfang der Anlage, und Differenzstrom-Schutzeinrichtungen von <strong>höchstens 30 mA</strong> für das Badezimmer, die Waschmaschine, den Wäschetrockner, die Spülmaschine und, seit dem 1.6.2023 bei Neuanlagen, die Steckdosen und die Beleuchtung.",
+    "Höchstens 8 Endstromkreise hinter der 30-mA-Differenzstrom-Schutzeinrichtung, die die Steckdosen, die Beleuchtung oder die Feuchträume schützt (A.O.E.A., 4.2.4.3 b), in Anlagen, die seit dem 1.6.2023 begonnen wurden.",
+    "Der Typ gibt an, welche Formen von Fehlerstrom erkannt werden; in einer Hausanlage schreibt die A.O.E.A. Differenzstrom-Schutzeinrichtungen <strong>mindestens vom Typ A</strong> vor (A.O.E.A., 5.3.5.3 a)."
+  ],
+  "faq": [
+    { "q": "Was ist der Unterschied zwischen einem FI-Schalter und einem FI/LS-Schalter?", "a": "Der FI-Schalter (Differenzstrom-Schutzeinrichtung) erkennt nur Fehlerströme: Er schützt nicht gegen Überlast und Kurzschluss, und die Stromkreise, die er versorgt, haben jeder ihren eigenen Leitungsschutzschalter. Der FI/LS-Schalter (Differenzstrom-Schutzeinrichtung mit Überstromschutz) vereint beide Funktionen für einen einzigen Stromkreis." },
+    { "q": "Reicht die 30-mA-Einrichtung ohne 300-mA-Differenzstrom-Schutzeinrichtung?", "a": "Die Haupt-Differenzstrom-Schutzeinrichtung von höchstens 300 mA schützt die ganze Anlage, auch die Stromkreise, die nicht hinter einer 30-mA-Einrichtung liegen. In der häufigsten Anordnung liegen die 30-mA-Einrichtungen hinter der Haupteinrichtung. Die genaue Einteilung hängt vom Verteiler ab: Sie festzulegen ist Sache des Installateurs." },
+    { "q": "Wozu dient die Taste „T“?", "a": "Sie simuliert einen Fehlerstrom, um zu prüfen, ob der Mechanismus funktioniert. Die Hersteller empfehlen, sie regelmäßig zu betätigen. Dieser Test ersetzt nicht die Prüfungen, die der Installateur oder die Kontrolle mit einem Messgerät durchführt." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft (insbesondere 2.6.4 für die Empfindlichkeiten, 4.2.4.3 b, 5.3.5.3 für Auswahl und Typ, 6.5.8.1, 8.2.1 und 8.2.2 für bestehende Anlagen, 7.1.4.3 für das Badezimmer)." },
+    { "label": "Ampliplan: Regeln R-RCD-MAIN, R-RCD30, R-RCD30-MAX, R-RCD-TYPE-A und R-RCD-TRIP der Kontrollhilfe (src/rules/be/rgie.ts)." },
+    { "label": "Unterlagen der Hersteller von Differenzstrom-Schutzeinrichtungen (Typen AC, A, F, B)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Die <strong>Differenzstrom-Schutzeinrichtung</strong> ist der Schutz, der Leben rettet. Während der Leitungsschutzschalter die Strommenge überwacht, um die Kabel zu schützen, sucht die Differenzstrom-Schutzeinrichtung den Strom, <strong>der aus dem Stromkreis entweicht</strong>, zum Beispiel durch den Körper einer Person. In Belgien ist sie in jeder Hausanlage vorgeschrieben.</p>
+
+<h2 id="principe">Das Prinzip: vergleichen, was hinfließt und was zurückkommt</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Prinzip der Differenzstrom-Schutzeinrichtung: Phase und Neutralleiter laufen durch denselben Ringkern. Der Hinstrom fließt über die Phase zu einem Gerät, dessen Gehäuse einen Fehler hat. Eine Person berührt das Gehäuse: Ein Teil des Stroms fließt durch ihren Körper zur Erde ab, ohne wieder durch die Differenzstrom-Schutzeinrichtung zu gehen. Der Rückstrom über den Neutralleiter ist daher kleiner als der Hinstrom, und der Ringkern erkennt diesen Unterschied.">
+    <rect class="box" x="20" y="40" width="150" height="180" rx="10"/>
+    <text class="b" x="95" y="62" text-anchor="middle">FI-Schalter</text>
+    <text class="s" x="95" y="85" text-anchor="middle">Ringkern</text>
+    <path class="ph" d="M20 115 H430 V125"/>
+    <path class="n" d="M430 155 V165 H20"/>
+    <ellipse class="acc" cx="95" cy="140" rx="35" ry="45"/>
+    <text class="m" x="95" y="207" text-anchor="middle">vergleicht</text>
+    <text class="m" x="190" y="100">Hinstrom</text>
+    <path class="acc" d="M290 96 H330 M330 96 l-7 -4 M330 96 l-7 4"/>
+    <text class="m" x="190" y="184">Rückstrom kleiner</text>
+    <path class="acc" d="M360 180 H320 M320 180 l7 -4 M320 180 l7 4"/>
+    <rect class="box" x="400" y="70" width="130" height="130" rx="10"/>
+    <text class="b" x="465" y="92" text-anchor="middle">Gerät</text>
+    <rect class="box" x="420" y="125" width="20" height="30" rx="3"/>
+    <path class="bad" d="M430 115 H490 l6 6 l-10 6 l10 6 l-6 6 V150 H530"/>
+    <text class="s t-bad" x="485" y="190" text-anchor="middle">Fehler</text>
+    <text class="m" x="575" y="100" text-anchor="middle">Person</text>
+    <circle cx="575" cy="120" r="10"/>
+    <path d="M575 130 V180 M575 145 L532 150 M575 180 L560 232 M575 180 L590 232"/>
+    <path d="M380 232 H625"/>
+    <path class="bad" d="M598 135 V195 M598 195 l-4 -8 M598 195 l4 -8"/>
+    <path class="bad" d="M600 248 H360 M360 248 l8 -4 M360 248 l8 4"/>
+    <text class="t-bad" x="480" y="268" text-anchor="middle">Fehlerstrom zur Erde</text>
+  </svg>
+  <figcaption>Der Strom, der durch die Person abfließt, kommt nicht über den Neutralleiter zurück: Hin- und Rückstrom sind nicht mehr gleich, der Ringkern erkennt das und die Differenzstrom-Schutzeinrichtung schaltet ab.</figcaption>
+</figure>
+<p>In einem fehlerfreien Stromkreis kommt der gesamte Strom, der über die <a href="lexique.html#phase">Phase</a> hinfließt, über den <a href="lexique.html#neutre">Neutralleiter</a> zurück. Die Differenzstrom-Schutzeinrichtung führt diese beiden Leiter durch denselben magnetischen Ringkern: Solange beide Ströme gleich sind, heben sich ihre Wirkungen auf. Entweicht ein Teil des Stroms zur <a href="lexique.html#terre">Erde</a>, über ein fehlerhaftes Metallgehäuse oder über eine Person, ist der Rückstrom kleiner als der Hinstrom. Der Ringkern erkennt diesen Unterschied und lässt den Kontakt öffnen.</p>
+<p>Die <strong>Empfindlichkeit</strong>, bezeichnet mit IΔn, ist der Fehlerstrom, ab dem sie auslösen muss: 30 mA, 300 mA … Sie hat nichts mit ihrem Nennstrom in Ampere (40 A, 63 A) zu tun, der angibt, welchen Strom sie im Normalbetrieb durchlassen kann.</p>
+<p>Die Differenzstrom-Schutzeinrichtung reagiert auf einen Fehlerstrom, nicht auf eine Überlast und nicht auf einen <a href="lexique.html#court-circuit">Kurzschluss</a> zwischen Phase und Neutralleiter: In diesen beiden Fällen kommt der hinfließende Strom vollständig zurück. Daher die Ergänzung durch den <a href="disjoncteur.html">Leitungsschutzschalter</a>.</p>
+<p><strong>Sie ist keine absolute Garantie.</strong> Eine Person, die gleichzeitig Phase und Neutralleiter berührt, ohne Kontakt zur Erde, wird von einem Strom durchflossen, der vollständig über den Neutralleiter zurückkommt: Die Differenzstrom-Schutzeinrichtung sieht nichts. Selbst wenn sie auslöst, fließt der Strom während der Abschaltzeit durch den Körper. Die Differenzstrom-Schutzeinrichtung ergänzt die Erdung, die Isolierung und die Sicherheitsregeln; sie ersetzt sie nicht. Man arbeitet nie unter Spannung im Vertrauen auf sie.</p>
+
+<h2 id="sensibilites">300 mA und 30 mA: zwei Aufgaben</h2>
+<ul>
+  <li><strong>Höchstens 300 mA, am Anfang der Anlage</strong>: Diese Haupt-Differenzstrom-Schutzeinrichtung deckt alle Stromkreise ab. Sie schützt vor Fehlerströmen, die eine Erwärmung oder einen Brand verursachen könnten, und trägt zusammen mit der <a href="mise-a-la-terre.html">Erdung</a> zum Personenschutz bei. Ihr Nennstrom beträgt mindestens 40 A (A.O.E.A., 5.3.5.3 a).</li>
+  <li><strong>30 mA</strong>: eine hohe Empfindlichkeit, für Orte und Nutzungen, bei denen die Gefahr einer Körperdurchströmung größer ist. Ein Strom von einigen zehn Milliampere durch den Körper kann gefährlich sein; die 30-mA-Einrichtung schaltet sehr schnell ab, sobald der Fehlerstrom diesen Wert erreicht, was die Gefahr stark verringert, ohne sie aufzuheben.</li>
+</ul>
+<p>Die A.O.E.A. spricht von <strong>hoher Empfindlichkeit</strong> bei einer Differenzstrom-Schutzeinrichtung von mehr als 10 mA und höchstens 30 mA, und von <strong>sehr hoher Empfindlichkeit</strong> bei höchstens 10 mA (A.O.E.A., 2.6.4); ihre Regeln verlangen „hohe oder sehr hohe Empfindlichkeit“, also höchstens 30 mA. Eine 300-mA-Einrichtung hat in ihrem Sprachgebrauch eine mittlere Empfindlichkeit.</p>
+<p>In einem üblichen Verteiler versorgt die Haupt-Differenzstrom-Schutzeinrichtung von 300 mA mehrere 30-mA-Differenzstrom-Schutzeinrichtungen, die ihrerseits die Leitungsschutzschalter der betroffenen Stromkreise versorgen. Siehe <a href="organiser-tableau.html">Einen Verteiler einteilen</a>.</p>
+
+<h2 id="regles-belges">Welche Stromkreise hinter eine 30-mA-Einrichtung?</h2>
+<p>Ampliplan prüft folgende Regeln:</p>
+<ul>
+  <li>Alle Stromkreise liegen hinter einer Differenzstrom-Schutzeinrichtung von <strong>höchstens 300 mA</strong>;</li>
+  <li>hinter einer <strong>30-mA-Einrichtung</strong> liegen: die Stromkreise eines Raums mit Badewanne oder Dusche und diejenigen, die die Waschmaschine, den Wäschetrockner und die Spülmaschine versorgen. Diese Differenzstrom-Schutzeinrichtung sitzt unmittelbar hinter der Haupteinrichtung, und die des Badezimmers ist außerhalb des Raums installiert (A.O.E.A., 4.2.4.3 b und 7.1.4.3);</li>
+  <li>direkt hinter einer am Anfang der Anlage angeordneten Differenzstrom-Schutzeinrichtung (höchstens 300 mA) dürfen dagegen bleiben: <strong>ortsfeste Geräte</strong> wie Kühlgeräte, der Herd oder die Elektroheizung, die über einen eigenen Trenntransformator versorgten Steckdosen und die anderen hier nicht genannten Stromkreise. Die Heizung mit in eine Wand eingebetteten Heizwiderständen, versorgt mit mehr als 25 V Wechselspannung, hat ihre eigene Differenzstrom-Schutzeinrichtung von <strong>höchstens 100 mA</strong>. Ausnahme: Eine Ladestation, deren Installation oder Austausch ab dem 1. November 2022 begonnen wurde, hat in der Regel für jeden eigenen Stromkreis ihre eigene Differenzstrom-Schutzeinrichtung von <strong>höchstens 30 mA</strong>, die auch bei einem Gleichstromanteil wirksam bleibt (oder mit einer Einrichtung zur Erkennung von Gleichstrom kombiniert ist, im Verteiler oder in der Ladestation); andere Maßnahmen, etwa ein Trenntransformator, sind zulässig (A.O.E.A., 7.22.4.1);</li>
+  <li>in einer Anlage (oder einem Teil einer Anlage), deren Ausführung am 1. Juni 2023 oder später begonnen hat, liegen auch die Stromkreise der <strong>Steckdosen</strong> (außer denen für ein ortsfestes Gerät) und der <strong>Beleuchtung</strong> hinter einer 30-mA-Einrichtung;</li>
+  <li>seit demselben Datum schützt die 30-mA-Einrichtung, die Steckdosen, Beleuchtung, Badezimmer, Waschmaschine, Wäschetrockner oder Spülmaschine schützt, <strong>höchstens 8 Endstromkreise</strong> (A.O.E.A., 4.2.4.3 b); eine nur für ortsfeste Geräte hinzugefügte 30-mA-Einrichtung ist nicht begrenzt. Darüber hinaus fügt man eine zweite 30-mA-Einrichtung hinzu und verteilt die Stromkreise. Eine vor dem 1. Juni 2023 begonnene Anlage darf ihre Steckdosen- und Beleuchtungsstromkreise außerhalb einer 30-mA-Einrichtung und mehr als 8 Stromkreise je 30-mA-Einrichtung behalten (A.O.E.A., 6.5.8.1; für ältere Anlagen A.O.E.A., 8.2.1 und 8.2.2);</li>
+  <li>übersteigt der Erdungswiderstand <strong>30 Ω</strong>, gelten strengere Regeln: siehe <a href="mise-a-la-terre.html">Die Erdung</a>.</li>
+</ul>
+<p>Die Stromkreise auf mehrere 30-mA-Einrichtungen zu verteilen hat einen praktischen Vorteil: Wenn eine auslöst, liegt nicht das ganze Haus im Dunkeln.</p>
+
+<h2 id="selectivite">Selektivität</h2>
+<p>Wenn eine Differenzstrom-Schutzeinrichtung von 300 mA eine 30-mA-Einrichtung versorgt, löst ein kleiner Fehlerstrom in einem nachgeschalteten Stromkreis nur die 30-mA-Einrichtung aus. Der Unterschied in der Empfindlichkeit <strong>garantiert aber keine</strong> vollständige Selektivität: Ein satter Fehlerstrom von mehreren hundert Milliampere kann beide gleichzeitig auslösen, denn keine wartet auf die andere. Zwei Differenzstrom-Schutzeinrichtungen gleicher Empfindlichkeit hintereinander sind überhaupt nicht selektiv, und Ampliplan meldet das. Um zu garantieren, dass nur das nachgeschaltete Gerät abschaltet, kann man vorgeschaltet auch eine <strong>selektive</strong> Differenzstrom-Schutzeinrichtung (gekennzeichnet mit „S“) verwenden, die leicht verzögert ist.</p>
+
+<h2 id="types">Die Typen AC, A, F und B</h2>
+<p>Der Typ einer Differenzstrom-Schutzeinrichtung gibt an, welche <strong>Formen von Fehlerstrom</strong> sie erkennen kann. Moderne elektronische Geräte können Fehlerströme erzeugen, die nicht rein sinusförmig sind und die eine zu einfache Differenzstrom-Schutzeinrichtung schlecht erkennen könnte.</p>
+<table>
+  <thead><tr><th>Typ</th><th>Kurz gesagt</th></tr></thead>
+  <tbody>
+    <tr><td>AC</td><td>Sinusförmige Wechsel-Fehlerströme. Der einfachste.</td></tr>
+    <tr><td>A</td><td>Wie AC, zusätzlich Fehlerströme mit pulsierendem Gleichstromanteil (Geräte mit Elektronik).</td></tr>
+    <tr><td>F</td><td>Wie A, mit besserer Festigkeit gegen Fehlerströme gemischter Frequenzen (zum Beispiel drehzahlgeregelte Geräte).</td></tr>
+    <tr><td>B</td><td>Erkennt auch Fehlerströme aus glattem Gleichstrom; verwendet für bestimmte besondere Geräte, nach den Angaben ihres Herstellers.</td></tr>
+  </tbody>
+</table>
+<p>In einer Hausanlage schreibt die A.O.E.A. vor, dass alle Differenzstrom-Schutzeinrichtungen <strong>mindestens vom Typ A</strong> sind, die Haupteinrichtung ebenso wie die 30-mA-Einrichtungen (A.O.E.A., 5.3.5.3 a): Der Typ AC eignet sich daher nicht für eine neue Anlage. Bei einer bestehenden Anlage, die solche enthält, fragen Sie den Installateur oder die zugelassene Stelle, was gilt. Wenn ein Gerät einen Gleichfehlerstrom erzeugen kann (manche Ladestationen, Wärmepumpen, Wechselrichter), verlangt die A.O.E.A. Vorkehrungen, damit die Differenzstrom-Schutzeinrichtung wirksam bleibt (A.O.E.A., 5.3.5.3 f), zum Beispiel eine Differenzstrom-Schutzeinrichtung vom Typ B oder eine vom Hersteller vorgesehene Erkennungseinrichtung: Folgen Sie der Anleitung des Geräts und dem Rat des Installateurs. Ampliplan meldet jede Differenzstrom-Schutzeinrichtung vom Typ AC, die Haupteinrichtung ebenso wie die 30-mA-Einrichtungen (Nichtkonformität in einem neuen Teil, zu prüfender Punkt in einem bestehenden Teil), und einen nicht angegebenen Typ; prüfen Sie auch den Typ der anderen Differenzstrom-Schutzeinrichtungen, einschließlich der Haupteinrichtung.</p>
+
+<h2 id="essai">Prüfen, ob sie funktioniert</h2>
+<p>Die Taste „T“ simuliert einen Fehlerstrom: Die Differenzstrom-Schutzeinrichtung muss sofort auslösen. Bei der Kontrolle prüft die <a href="lexique.html#organisme-agree">zugelassene Stelle</a> die Funktion der Differenzstrom-Schutzeinrichtungen mit ihrer Prüftaste und indem sie mit einem Messgerät einen Fehlerstrom erzeugt. Wenn die Auslösezeit beim Bemessungsdifferenzstrom gemessen wird, meldet Ampliplan mit einer Warnung eine Zeit über 300 ms (500 ms bei einer selektiven Differenzstrom-Schutzeinrichtung): Diese Grenzwerte stammen aus den Herstellungsnormen der Differenzstrom-Schutzeinrichtungen, nicht aus dem Text der A.O.E.A. Siehe <a href="test-differentiel.html">Eine Differenzstrom-Schutzeinrichtung prüfen</a> und, wenn sie ohne erkennbaren Grund auslöst, <a href="differentiel-qui-saute.html">Eine Differenzstrom-Schutzeinrichtung, die auslöst</a>.</p>
+<p>Wie bei jedem Eingriff im Verteiler: Schalten Sie die Versorgung ab und stellen Sie die Spannungsfreiheit fest, bevor Sie die Anschlüsse berühren.</p>

@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Der elektrische Strom (I, in Ampere) erklärt — Ampliplan</title>
+<meta name="description" content="Der Strom in Ampere: was er misst, der Strom einer LED-Lampe oder eines Wasserkochers, warum er Kabel erwärmt und einen Leitungsschutzschalter auslöst.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/courant.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/courant.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/courant.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/courant.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/courant.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/courant.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Der Strom (I, in Ampere)","description":"Der Strom in Ampere: was er misst, der Strom einer LED-Lampe oder eines Wasserkochers, warum er Kabel erwärmt und einen Leitungsschutzschalter auslöst.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/courant.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Der Strom (I, in Ampere)","item":"https://ampliplan.org/de/apprendre/courant.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Der elektrische Strom (I, in Ampere) erklärt — Ampliplan">
+<meta property="og:description" content="Der Strom in Ampere: was er misst, der Strom einer LED-Lampe oder eines Wasserkochers, warum er Kabel erwärmt und einen Leitungsschutzschalter auslöst.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/courant.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/courant.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/courant.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/courant.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#bases">Die Grundlagen der Elektrizität</a></nav>
+  <article>
+  <h1>Der Strom (I, in Ampere)</h1>
+  <p class="lead">Wenn die Spannung der Druck ist, ist der <a href="lexique.html#courant">Strom</a> das, was tatsächlich in den Drähten fließt. Er erwärmt die Kabel, lässt die Leitungsschutzschalter auslösen und ist gefährlich, wenn er durch den Körper fließt. Wer ihn abschätzen kann, wählt das richtige Kabel und versteht, warum ein Stromkreis auslöst.</p>
+
+<h2 id="definition">Was das Ampere misst</h2>
+<p>Der Strom, oder die Stromstärke, wird mit <strong>I</strong> bezeichnet und in <a href="lexique.html#ampere">Ampere</a> (A) gemessen. Er gibt an, welche Menge an Ladungen pro Sekunde an einem Punkt des Drahtes vorbeifließt. Ein Ampere entspricht etwa sechs Trillionen Elektronen pro Sekunde: Man versteht, warum man lieber eine Einheit verwendet!</p>
+<p>Im Bild des Wassers ist der Strom die <strong>Durchflussmenge</strong>: Liter pro Sekunde im Rohr. Für kleine Ströme spricht man von Milliampere (mA): 1 A = 1 000 mA.</p>
+
+<h2 id="qui-decide">Das Gerät zieht den Strom</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="Zwei Geräte an derselben Spannung von 230 Volt: Eine LED-Lampe von 8 Watt zieht etwa 0,035 Ampere, dargestellt durch einen dünnen Pfeil; ein Wasserkocher von 2 000 Watt zieht etwa 8,7 Ampere, dargestellt durch einen breiten Pfeil.">
+    <rect class="box" x="20" y="40" width="120" height="170" rx="10"/>
+    <text class="b" x="80" y="120" text-anchor="middle">Steckdose</text>
+    <text x="80" y="140" text-anchor="middle">230 V</text>
+    <path d="M150 75 H438 M440 75 l-10 -6 M440 75 l-10 6"/>
+    <text class="b" x="295" y="62" text-anchor="middle">etwa 0,035 A</text>
+    <rect class="box" x="450" y="45" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="70" text-anchor="middle">LED-Lampe</text>
+    <text class="m" x="535" y="90" text-anchor="middle">8 W</text>
+    <path class="f-acc acc" d="M150 156 H410 V144 L440 170 L410 196 V184 H150 Z"/>
+    <text class="b" x="280" y="175" text-anchor="middle">etwa 8,7 A</text>
+    <rect class="box" x="450" y="140" width="170" height="60" rx="10"/>
+    <text class="b" x="535" y="165" text-anchor="middle">Wasserkocher</text>
+    <text class="m" x="535" y="185" text-anchor="middle">2 000 W</text>
+    <text class="b" x="320" y="235" text-anchor="middle">I = P ÷ U</text>
+  </svg>
+  <figcaption>Die Spannung ist für beide Geräte dieselbe; ihre Leistung bestimmt den Strom. Der Wasserkocher zieht viel mehr Strom als die LED-Lampe.</figcaption>
+</figure>
+<p>Die Spannung im Haus ist fest: 230 V. Der Strom dagegen hängt davon ab, was man anschließt. Ein leistungsstarkes Gerät zieht viel Strom, ein kleines Gerät wenig. Man berechnet ihn mit der Formel der <a href="puissance-energie.html">Leistung</a>: <strong>I = P ÷ U</strong>.</p>
+<table>
+  <thead><tr><th>Gerät (230 V)</th><th>Leistung</th><th>Strom</th></tr></thead>
+  <tbody>
+    <tr><td>LED-Lampe</td><td>8 W</td><td>etwa 0,035 A (35 mA)</td></tr>
+    <tr><td>Fernseher</td><td>100 W</td><td>etwa 0,43 A</td></tr>
+    <tr><td>Staubsauger</td><td>800 W</td><td>etwa 3,5 A</td></tr>
+    <tr><td>Wasserkocher</td><td>2 000 W</td><td>etwa 8,7 A</td></tr>
+    <tr><td>Backofen</td><td>3 000 W</td><td>etwa 13 A</td></tr>
+  </tbody>
+</table>
+<p>Diese Werte sind Näherungen: Bei Geräten mit Motor oder Elektronik kann der tatsächliche Strom etwas höher sein (siehe den Leistungsfaktor in <a href="alternatif-mono-tri.html">Wechselstrom, einphasig und dreiphasig</a>).</p>
+<p>In einem Stromkreis addieren sich die Ströme der <a href="serie-et-parallele.html">parallel</a> angeschlossenen Geräte. Vier LED-Lampen von 8 W ergeben nur 0,14 A; ein Wasserkocher, ein Zusatzheizkörper von 2 000 W und ein Toaster am selben Steckdosenstromkreis ergeben mehr als 21 A.</p>
+
+<h2 id="aller-retour">Derselbe Strom auf dem Hin- und Rückweg</h2>
+<p>In einem Stromkreis verschwindet der Strom unterwegs nicht. Der Strom, der über die <a href="lexique.html#phase">Phase</a> hinfließt, kommt vollständig über den <a href="lexique.html#neutre">Neutralleiter</a> zurück. Dieses Prinzip nutzt die <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a>: Sie vergleicht ständig den hinfließenden und den zurückfließenden Strom. Fehlen auf dem Rückweg einige zehn Milliampere, dann entweichen sie anderswo, über die Erde oder durch eine Person, und sie schaltet ab.</p>
+
+<h2 id="chaleur">Der Strom erwärmt die Kabel</h2>
+<p>Jeder Leiter setzt dem Strom einen kleinen <a href="resistance-loi-ohm.html">Widerstand</a> entgegen, und dieser Widerstand wandelt einen Teil der Energie in Wärme um. Das ist in einem Heizkörper oder einem Wasserkocher gewollt, aber nicht in einem in der Wand verlegten Kabel. Je stärker der Strom und je dünner das Kabel, desto mehr erwärmt es sich. Ein zu stark belastetes Kabel altert schnell, seine Isolierung verschlechtert sich, und es kann einen Brand verursachen.</p>
+<p>Deshalb ist jeder Stromkreis durch einen <a href="disjoncteur.html">Leitungsschutzschalter</a> geschützt, dessen <a href="lexique.html#calibre">Nennstrom</a> zum <a href="lexique.html#section">Querschnitt</a> des Kabels passt. Für Haushaltsanlagen legt die A.O.E.A. den höchsten Nennstrom je nach Querschnitt fest (A.O.E.A., 4.4.1.4, Tabelle 4.11):</p>
+<table>
+  <thead><tr><th>Querschnitt des Kabels</th><th>Leitungsschutzschalter: höchster Nennstrom</th><th>Sicherung: höchster Nennstrom</th><th>Anwendungsbeispiel</th></tr></thead>
+  <tbody>
+    <tr><td>1,5 mm²</td><td>16 A</td><td>10 A</td><td>Beleuchtung</td></tr>
+    <tr><td>2,5 mm²</td><td>20 A</td><td>16 A</td><td>Steckdosen</td></tr>
+    <tr><td>4 mm²</td><td>25 A</td><td>20 A</td><td>Große Geräte</td></tr>
+    <tr><td>6 mm²</td><td>40 A</td><td>32 A</td><td>Herd</td></tr>
+    <tr><td>10 mm²</td><td>63 A</td><td>50 A</td><td>Versorgung eines Unterverteilers</td></tr>
+  </tbody>
+</table>
+<p>Das sind Höchstwerte. Das Kabel muss den Strom auch entsprechend seiner Verlegung aushalten: In eine Wärmedämmung eingebettet, mit anderen Kabeln gebündelt oder in einem warmen Raum gibt es seine Wärme schlechter ab und kann einen kleineren Nennstrom erfordern.</p>
+<p>Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a> für die Einzelheiten.</p>
+
+<h2 id="defauts">Überlast und Kurzschluss</h2>
+<p>Der Leitungsschutzschalter reagiert auf zwei verschiedene Situationen:</p>
+<ul>
+  <li>die <a href="lexique.html#surcharge">Überlast</a>: zu viele Geräte am Stromkreis, der Strom überschreitet den Nennstrom lange Zeit ein wenig. Der Leitungsschutzschalter schaltet nach einigen Sekunden ab, bei einer geringen Überschreitung erst nach einer Stunde oder mehr, umso schneller, je stärker die Überlast ist, bevor das Kabel überhitzt;</li>
+  <li>der <a href="lexique.html#court-circuit">Kurzschluss</a>: Die Phase berührt direkt den Neutralleiter oder eine andere Phase, ohne Gerät dazwischen. Der Strom wird enorm, Hunderte oder sogar Tausende Ampere, und der Leitungsschutzschalter schaltet sofort ab.</li>
+</ul>
+<p>Diese beiden Fälle werden in <a href="surcharge-court-circuit.html">Überlast und Kurzschluss</a> ausführlich behandelt.</p>
+
+<h2 id="mesurer">Einen Strom messen</h2>
+<p>Ein klassisches Amperemeter wird <strong>in Reihe</strong> geschaltet: Man muss den Stromkreis öffnen, um den Strom durch das Messgerät fließen zu lassen. In der Praxis verwendet man eher eine <strong>Stromzange</strong>, die den Strom berührungslos misst, indem sie einen einzelnen Leiter umschließt. Achtung: Umschließt man das ganze Kabel (Phase und Neutralleiter zusammen), heben sich der hin- und der zurückfließende Strom auf, und die Zange zeigt fast null an.</p>
+
+<h2 id="corps">Der Strom und der menschliche Körper</h2>
+<p>Was verletzt, ist der Strom, der durch den Körper fließt. Einige Milliampere spürt man bereits; einige zehn Milliampere können die Muskeln verkrampfen, das Loslassen des Drahtes verhindern oder das Herz stören. Aus diesem Grund sind in Haushaltsanlagen das Badezimmer, die Waschmaschine, der Wäschetrockner und die Spülmaschine hinter einer Differenzstrom-Schutzeinrichtung von 30 mA angeschlossen, ebenso die Steckdosen (außer denen, die einem ortsfesten Gerät vorbehalten sind) und die Beleuchtung in Anlagen, die ab dem 1. Juni 2023 begonnen wurden (A.O.E.A., 4.2.4.3 b). Diese Differenzstrom-Schutzeinrichtung schaltet sehr schnell ab, wenn Strom zur Erde entweicht, was das Risiko stark verringert, aber sie schützt nicht vor einer Berührung zweier Leiter (Phase und Neutralleiter oder zwei Phasen) und ersetzt nicht die Vorsicht: <strong>Schalten Sie den Stromkreis ab, sichern Sie ihn gegen Wiedereinschalten und stellen Sie die Spannungsfreiheit fest</strong>, bevor Sie eingreifen.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Der Strom (I) ist die Menge an Ladungen, die pro Sekunde fließt; er wird in <strong>Ampere</strong> (A) gemessen.</li><li>Das Gerät „zieht“ den Strom: I = P ÷ U, also etwa 8,7 A für einen Wasserkocher von 2 000 W an 230 V.</li><li>Der Strom erwärmt die Kabel: Der <strong>Querschnitt</strong> und der <strong>Nennstrom des Leitungsschutzschalters</strong> werden gemeinsam gewählt (Höchstwert beim Leitungsschutzschalter: 1,5 mm² → 16 A, 2,5 mm² → 20 A).</li><li>Derselbe Strom fließt über die Phase hin und über den Neutralleiter zurück: Die Differenzstrom-Schutzeinrichtung überwacht diese Gleichheit.</li><li>Einige zehn Milliampere durch den Körper können tödlich sein, daher die Differenzstrom-Schutzeinrichtungen von 30 mA, die dieses Risiko verringern, ohne es zu beseitigen.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Erhalten ein Gerät von 2 000 W und eines von 20 W an derselben Steckdose denselben Strom?</summary><div>Nein. Sie erhalten dieselbe Spannung (230 V), aber jedes zieht den Strom, den es braucht: etwa 8,7 A für das Gerät von 2 000 W, weniger als 0,1 A für das von 20 W. Der Stromkreis führt die Summe von beiden.</div></details>
+    <details><summary>Warum löst der Leitungsschutzschalter aus, wenn ich den Zusatzheizkörper und den Wasserkocher gleichzeitig einschalte?</summary><div>Die Ströme addieren sich im Stromkreis. Ein Zusatzheizkörper von 2 000 W (etwa 8,7 A), ein Wasserkocher von 2 000 W (etwa 8,7 A) und ein Toaster von 900 W (etwa 3,9 A) ergeben zusammen mehr als 21 A, mehr als die 20 A eines üblichen Steckdosenstromkreises: Der Leitungsschutzschalter schaltet ab, um das Kabel zu schützen. In einer Wohnung muss der Backofen ohnehin einen eigenen Stromkreis haben (A.O.E.A., 5.2.1.2).</div></details>
+    <details><summary>Kann man einen größeren Leitungsschutzschalter einbauen, damit er nicht mehr auslöst?</summary><div>Nein. Der Nennstrom des Leitungsschutzschalters hängt vom Querschnitt des Kabels ab: Ein zu großer Leitungsschutzschalter würde das Kabel überhitzen lassen, ohne abzuschalten. Man muss die Geräte auf mehrere Stromkreise verteilen oder einen eigenen Stromkreis mit dem richtigen Querschnitt verlegen.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>Grundlagenlehrbücher der Elektrotechnik (Stromstärke, Wirkungen des Stroms).</li><li>A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026, Tabelle 4.11 (höchster Nennstrom je nach Querschnitt): offizieller Text, veröffentlicht vom FÖD Wirtschaft.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="tension.html">← Die Spannung (U, in Volt)</a><a class="next" href="resistance-loi-ohm.html">Der Widerstand und das Ohmsche Gesetz →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="tension.html">Die Spannung (U, in Volt)</a><span>Die elektrische Spannung in Volt: was sie misst, warum man sie zwischen zwei Punkten misst, die wichtigen Werte (230 V, 400 V, SELV) und ihre Gefahren.</span></li><li><a href="puissance-energie.html">Leistung und Energie (W, kWh)</a><span>Watt und Kilowattstunden ohne Verwechslung: P = U × I, Verbrauch eines Wasserkochers, einer LED-Lampe, eines Standby-Geräts, und den Zähler ablesen.</span></li><li><a href="section-des-cables.html">Der Querschnitt der Kabel</a><span>1,5 mm² für die Beleuchtung, 2,5 mm² für Steckdosen: wie man den Kabelquerschnitt mit dem Nennstrom des Leitungsschutzschalters wählt, mit Tabelle.</span></li><li><a href="differentiel.html">Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA)</a><span>Wie eine Differenzstrom-Schutzeinrichtung arbeitet, warum in Belgien 300 mA am Anfang und 30 mA für manche Stromkreise, und die Typen AC, A, F und B.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Die Grundlagen der Elektrizität</h2><ul class="learn-list"><li><a href="electricite-c-est-quoi.html">Was ist Elektrizität?</a><span>Elektrizität einfach erklärt: Elektronen, geschlossener Stromkreis, Spannung, Strom und Leistung, mit dem Wasservergleich und seinen Grenzen. Der Ausgangspunkt.</span></li><li><a href="tension.html">Die Spannung (U, in Volt)</a><span>Die elektrische Spannung in Volt: was sie misst, warum man sie zwischen zwei Punkten misst, die wichtigen Werte (230 V, 400 V, SELV) und ihre Gefahren.</span></li><li><a href="resistance-loi-ohm.html">Der Widerstand und das Ohmsche Gesetz</a><span>Der elektrische Widerstand in Ohm und das Ohmsche Gesetz U = R × I, mit konkreten Rechnungen: Wasserkocher, Kabel 1,5 mm², Kurzschluss und Körper.</span></li><li><a href="puissance-energie.html">Leistung und Energie (W, kWh)</a><span>Watt und Kilowattstunden ohne Verwechslung: P = U × I, Verbrauch eines Wasserkochers, einer LED-Lampe, eines Standby-Geräts, und den Zähler ablesen.</span></li><li><a href="alternatif-mono-tri.html">Wechselstrom, einphasig und dreiphasig</a><span>Wechselstrom mit 50 Hz, einphasig 230 V, belgische Netze 3 × 230 V ohne Neutralleiter und 3N × 400 V, Drehstromleistung, cos φ und Voltampere erklärt.</span></li><li><a href="serie-et-parallele.html">Reihen- und Parallelschaltung</a><span>Reihe oder parallel: was sich für Spannung und Strom ändert, warum Lampen und Steckdosen im Haus parallel geschaltet sind und wo man die Reihenschaltung findet.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

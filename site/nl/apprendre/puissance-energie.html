@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Vermogen en energie: watt, kWh en verbruik — Ampliplan</title>
+<meta name="description" content="Watt en kilowattuur zonder verwarring: P = U × I, berekening van het verbruik van een waterkoker, een ledlamp, een stand-by, en het aflezen van de meter.">
+<link rel="canonical" href="https://ampliplan.org/nl/apprendre/puissance-energie.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/puissance-energie.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/puissance-energie.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/puissance-energie.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/puissance-energie.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/puissance-energie.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Vermogen en energie (W, kWh)","description":"Watt en kilowattuur zonder verwarring: P = U × I, berekening van het verbruik van een waterkoker, een ledlamp, een stand-by, en het aflezen van de meter.","inLanguage":"nl","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/nl/apprendre/puissance-energie.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/nl/"},{"@type":"ListItem","position":2,"name":"Leren","item":"https://ampliplan.org/nl/apprendre/"},{"@type":"ListItem","position":3,"name":"Vermogen en energie (W, kWh)","item":"https://ampliplan.org/nl/apprendre/puissance-energie.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Vermogen en energie: watt, kWh en verbruik — Ampliplan">
+<meta property="og:description" content="Watt en kilowattuur zonder verwarring: P = U × I, berekening van het verbruik van een waterkoker, een ledlamp, een stand-by, en het aflezen van de meter.">
+<meta property="og:url" content="https://ampliplan.org/nl/apprendre/puissance-energie.html">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Handleiding</a>
+    <a href="./">Leren</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Broncode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan steunen via GitHub Sponsors (vrijblijvend)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Steunen</span></a>
+    <a class="btn primary" href="../../app/">Toepassing openen</a>
+    <details class="lang"><summary aria-label="Taal : Nederlands"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>NL</summary><div class="lang-menu"><a href="../../apprendre/puissance-energie.html" lang="fr" hreflang="fr">Français</a><a href="./" aria-current="true" lang="nl">Nederlands</a><a href="../../en/apprendre/puissance-energie.html" lang="en" hreflang="en">English</a><a href="../../de/apprendre/puissance-energie.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="../">Home</a> › <a href="./">Leren</a> › <a href="./#bases">De basis van elektriciteit</a></nav>
+  <article>
+  <h1>Vermogen en energie (W, kWh)</h1>
+  <p class="lead">Watt, kilowatt, kilowattuur: die eenheden staan op elk toestel en op elke factuur, en men haalt ze vaak door elkaar. Het <a href="lexique.html#puissance">vermogen</a> zegt hoe snel een toestel verbruikt; de <a href="lexique.html#energie">energie</a> zegt hoeveel het uiteindelijk verbruikt heeft. Het eerste dient om de installatie te dimensioneren, het tweede om de factuur te begrijpen.</p>
+
+<h2 id="puissance">Het vermogen: P = U × I</h2>
+<p>Het vermogen, genoteerd <strong>P</strong>, wordt gemeten in <a href="lexique.html#watt">watt</a> (W); 1 kilowatt (kW) = 1 000 W. Het geeft aan hoeveel energie een toestel elke seconde omzet: in warmte voor een radiator, in licht voor een lamp, in beweging voor een motor.</p>
+<p>In de elektriciteit berekent men het eenvoudig:</p>
+<p><strong>P = U × I</strong> &nbsp; (watt = volt × ampère)</p>
+<p>In het beeld van het water is het zoals een waterrad: het draait des te harder naarmate de druk (de spanning) en het debiet (de stroom) hoger zijn. Een grote druk zonder debiet, of een groot debiet zonder druk, doet niets draaien.</p>
+<p>De formule laat zich omkeren om de stroom te vinden: <strong>I = P ÷ U</strong>. Dat is in de praktijk de nuttigste berekening.</p>
+<table>
+  <thead><tr><th>Toestel (230 V)</th><th>Vermogen</th><th>Stroom (I = P ÷ U)</th></tr></thead>
+  <tbody>
+    <tr><td>Ledlamp</td><td>8 W</td><td>0,035 A</td></tr>
+    <tr><td>Waterkoker</td><td>2 000 W</td><td>8,7 A</td></tr>
+    <tr><td>Wasmachine tijdens het opwarmen</td><td>2 200 W</td><td>9,6 A</td></tr>
+    <tr><td>Elektrische radiator</td><td>2 500 W</td><td>10,9 A</td></tr>
+  </tbody>
+</table>
+<p>Met de <a href="resistance-loi-ohm.html">wet van Ohm</a> krijgt men twee andere vormen: P = R × I² en P = U² ÷ R. De eerste verklaart waarom een kabel meer opwarmt wanneer de stroom toeneemt.</p>
+
+<h2 id="circuit">De vermogens van een stroombaan optellen</h2>
+<p>De toestellen die op eenzelfde stroombaan aangesloten zijn, tellen op. Op een stroombaan van contactdozen beveiligd op 20 A is het maximale vermogen 230 × 20 = <strong>4 600 W</strong>. Een waterkoker (2 000 W), een broodrooster (900 W) en een microgolfoven (1 200 W) maken samen 4 100 W: dat gaat. Voeg een radiator van 2 000 W toe en de vermogensschakelaar zal uiteindelijk uitschakelen. Ook daarom legt het AREI in een woning een aparte stroombaan op voor de wasmachine, de droogkast, de vaatwasmachine, het kookfornuis, de kookplaat, de oven en elk vast opgesteld toestel van 2 600 W of meer; de vaste elektrische verwarming heeft ook haar eigen stroombaan of stroombanen (AREI, 5.2.1.2).</p>
+
+<h2 id="energie">De energie: vermogen × tijd</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Grafiek van het vermogen in functie van de tijd: een hoge, smalle rechthoek, 1 kilowatt gedurende 1 uur, en een lage, lange rechthoek, 100 watt gedurende 10 uur. Beide rechthoeken hebben dezelfde oppervlakte: elk stelt 1 kilowattuur voor.">
+    <rect class="f-acc acc" x="80" y="80" width="50" height="150"/>
+    <rect class="f-warn" x="80" y="215" width="500" height="15"/>
+    <path d="M80 30 V230 H610 M75 80 H80 M75 215 H80 M130 230 V236 M580 230 V236"/>
+    <text class="m" x="88" y="34">vermogen</text>
+    <text class="m" x="70" y="84" text-anchor="end">1 kW</text>
+    <text class="m" x="70" y="219" text-anchor="end">100 W</text>
+    <text class="m" x="130" y="250" text-anchor="middle">1 h</text>
+    <text class="m" x="580" y="250" text-anchor="middle">10 h</text>
+    <text class="m" x="610" y="268" text-anchor="end">tijd</text>
+    <text class="b" x="145" y="130">1 kW × 1 h = 1 kWh</text>
+    <text class="b" x="330" y="205" text-anchor="middle">100 W × 10 h = 1 kWh</text>
+    <text class="t-acc" x="440" y="130" text-anchor="middle">zelfde oppervlakte = zelfde energie</text>
+  </svg>
+  <figcaption>Energie is het vermogen vermenigvuldigd met de tijd: de oppervlakte van de rechthoek. Een toestel van 1 kW gedurende 1 uur en een toestel van 100 W gedurende 10 uur verbruiken elk 1 kWh.</figcaption>
+</figure>
+<p>De verbruikte energie hangt af van het vermogen <strong>en</strong> van de werkingstijd:</p>
+<p><strong>E = P × t</strong></p>
+<p>Met het vermogen in kilowatt en de tijd in uren krijgt men <a href="lexique.html#kilowattheure">kilowattuur</a> (kWh), de eenheid van de factuur. Een toestel van 1 kW dat 1 uur werkt, verbruikt 1 kWh; een toestel van 100 W gedurende 10 uur ook.</p>
+
+<h2 id="exemples">Concrete berekeningen</h2>
+<p><strong>De waterkoker</strong></p>
+<p>Een waterkoker van 2 000 W (2 kW) verwarmt een liter water in ongeveer 3 minuten, of 0,05 uur:</p>
+<p>E = 2 kW × 0,05 h = <strong>0,1 kWh</strong> per gebruik.</p>
+<p>Bij drie keer gebruik per dag is dat 0,3 kWh per dag, ongeveer 110 kWh per jaar.</p>
+<p><strong>De ledlamp</strong></p>
+<p>Een ledlamp van 8 W die 5 uur per dag brandt:</p>
+<p>8 W × 5 h = 40 Wh per dag, of 40 × 365 ≈ 14 600 Wh ≈ <strong>15 kWh per jaar</strong>.</p>
+<p>Een oude gloeilamp van 60 W, die ongeveer evenveel licht geeft, zou 60 × 5 × 365 ≈ <strong>110 kWh per jaar</strong> verbruiken: meer dan zeven keer zoveel.</p>
+<p><strong>Stand-by</strong></p>
+<p>Een decoder die dag en nacht 5 W verbruikt op stand-by: 5 W × 24 h × 365 ≈ <strong>44 kWh per jaar</strong>. Onopvallend, maar veel meer dan de ledlamp uit het vorige voorbeeld.</p>
+<p><strong>De kostprijs</strong></p>
+<p>Om naar de kostprijs te gaan, vermenigvuldigt men met de prijs per kWh die op uw factuur staat. Bijvoorbeeld, met een hypothetische prijs van 0,30 € per kWh kost de ledlamp ongeveer 4,40 € per jaar en de gloeilamp van 60 W ongeveer 33 €. De werkelijke prijs varieert volgens het contract, de leverancier en de periode.</p>
+
+<h2 id="compteur">Wat de meter telt</h2>
+<p>De <a href="lexique.html#compteur">meter</a> telt de verbruikte energie op, in kWh. Afhankelijk van het contract kan hij de piekuren en de daluren (dag en nacht) afzonderlijk tellen, of de energie die door zonnepanelen geïnjecteerd wordt. Om het verbruik van een toestel te kennen, leest u de meter af vóór en na het gebruik, of gebruikt u een energiemeterstekker.</p>
+
+<h2 id="raccordement">Vermogen van de aansluiting</h2>
+<p>Ook de aansluiting van het huis heeft een maximaal vermogen, bepaald door het kaliber van de aansluitingsschakelaar. Een eenfasige aansluiting van 40 A op 230 V laat bijvoorbeeld 230 × 40 = 9 200 VA toe, of 9,2 kVA. Men spreekt in VA (voltampère) eerder dan in watt om de redenen die uitgelegd worden in <a href="alternatif-mono-tri.html">Wisselstroom, eenfasig en driefasig</a>. De verschillende aansluitingsformules worden toegelicht op de pagina <a href="https://sbg-energy.com/raccordement-mono-tri">eenfasige of driefasige aansluiting</a>.</p>
+
+<h2 id="dimensionner">Vermogen om te dimensioneren, energie om te betalen</h2>
+<p>Onthoud het onderscheid: het vermogen (dus de stroom) bepaalt de <a href="section-des-cables.html">doorsnede van de kabels</a> en het kaliber van de <a href="disjoncteur.html">vermogensschakelaars</a>; de energie bepaalt de factuur. Een toestel van 3 000 W dat tien minuten per dag gebruikt wordt, kost weinig, maar het vereist een stroombaan die 13 A kan voeren.</p>
+  <section class="retenir"><h2 id="a-retenir">Om te onthouden</h2><ul><li>Het <strong>vermogen</strong> (W) zegt hoe snel een toestel verbruikt; de <strong>energie</strong> (kWh) zegt hoeveel het in totaal verbruikt heeft.</li><li>P = U × I: een waterkoker van 2 000 W op 230 V trekt ongeveer 8,7 A.</li><li>Energie = vermogen × tijd: 2 000 W gedurende 3 minuten = 0,1 kWh.</li><li>Een ledlamp van 8 W die 5 uur per dag brandt, verbruikt ongeveer 15 kWh per jaar, tegenover 110 kWh voor een gloeilamp van 60 W.</li><li>De meter telt kWh; de kabel en de vermogensschakelaar worden daarentegen gedimensioneerd op het vermogen (de stroom).</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Veelgestelde vragen</h2>
+    <details><summary>Wat is het verschil tussen kW en kWh?</summary><div>De kW is een vermogen, een verbruikssnelheid op een bepaald ogenblik. De kWh is een hoeveelheid energie: een toestel van 1 kW dat een uur werkt, verbruikt 1 kWh. Men betaalt de energie (de kWh); de kabel en de vermogensschakelaar moeten het vermogen verdragen (de kW, dus de stroom).</div></details>
+    <details><summary>Verbruikt een krachtig toestel noodzakelijk veel?</summary><div>Niet noodzakelijk: alles hangt af van de tijd. Een waterkoker van 2 000 W die 3 minuten gebruikt wordt, verbruikt 0,1 kWh, evenveel als een ledlamp van 8 W die meer dan 12 uur brandt. Omgekeerd gaat een klein toestel dat het hele jaar op stand-by staat, uiteindelijk meetellen.</div></details>
+    <details><summary>Hoe ken ik het werkelijke verbruik van een toestel?</summary><div>Het vermogen op het etiket is het nominaal vermogen, dat vaak maar af en toe bereikt wordt. Om het werkelijke verbruik te kennen, kan men het toestel enkele dagen op een energiemeterstekker aansluiten, of de meter aflezen vóór en na het gebruik.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Bronnen</h2><ul><li>Basishandboeken elektrotechniek (vermogen, energie, joule-effect).</li><li>AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie.</li><li><a href="https://sbg-energy.com/unites-electriques">Elektrische eenheden (W, kW, Wh, kWh, VA): sbg-energy.com</a></li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In de rubriek"><a class="prev" href="resistance-loi-ohm.html">← De weerstand en de wet van Ohm</a><a class="next" href="alternatif-mono-tri.html">Wisselstroom, eenfasig en driefasig →</a></nav>
+  <section class="learn-more"><h2 id="complements">Aanvullende artikels</h2><ul class="learn-list"><li><a href="courant.html">De stroom (I, in ampère)</a><span>De stroom in ampère: wat hij meet, de stroom van een ledlamp of een waterkoker, waarom hij kabels opwarmt en een vermogensschakelaar doet uitschakelen.</span></li><li><a href="resistance-loi-ohm.html">De weerstand en de wet van Ohm</a><span>De elektrische weerstand in ohm en de wet van Ohm U = R × I, met concrete berekeningen: waterkoker, kabel van 1,5 mm², kortsluiting en menselijk lichaam.</span></li><li><a href="alternatif-mono-tri.html">Wisselstroom, eenfasig en driefasig</a><span>Wisselstroom op 50 Hz, eenfasig 230 V, Belgische netten 3 × 230 V zonder nulgeleider en 3N × 400 V, driefasig vermogen, cos φ en voltampère uitgelegd.</span></li><li><a href="section-des-cables.html">De doorsnede van kabels</a><span>1,5 mm² voor verlichting, 2,5 mm² voor stopcontacten: hoe de doorsnede van een kabel samen met het kaliber van de vermogensschakelaar gekozen wordt, met tabel.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In dezelfde rubriek: De basis van elektriciteit</h2><ul class="learn-list"><li><a href="electricite-c-est-quoi.html">Wat is elektriciteit?</a><span>Elektriciteit eenvoudig uitgelegd: elektronen, gesloten kring, spanning, stroom en vermogen, met de vergelijking met water en haar grenzen. Het vertrekpunt.</span></li><li><a href="tension.html">De spanning (U, in volt)</a><span>De elektrische spanning, in volt: wat ze meet, waarom ze tussen twee punten gemeten wordt, de waarden om te kennen (230 V, 400 V, ZLVS) en haar gevaren.</span></li><li><a href="courant.html">De stroom (I, in ampère)</a><span>De stroom in ampère: wat hij meet, de stroom van een ledlamp of een waterkoker, waarom hij kabels opwarmt en een vermogensschakelaar doet uitschakelen.</span></li><li><a href="resistance-loi-ohm.html">De weerstand en de wet van Ohm</a><span>De elektrische weerstand in ohm en de wet van Ohm U = R × I, met concrete berekeningen: waterkoker, kabel van 1,5 mm², kortsluiting en menselijk lichaam.</span></li><li><a href="alternatif-mono-tri.html">Wisselstroom, eenfasig en driefasig</a><span>Wisselstroom op 50 Hz, eenfasig 230 V, Belgische netten 3 × 230 V zonder nulgeleider en 3N × 400 V, driefasig vermogen, cos φ en voltampère uitgelegd.</span></li><li><a href="serie-et-parallele.html">Kringen in serie en parallel</a><span>Serie of parallel: wat verandert er voor spanning en stroom, waarom lampen en contactdozen in een woning parallel staan, en waar u serie tegenkomt.</span></li></ul></section>
+  <p class="note learn-note">Deze pagina’s leggen de principes uit. Ze vervangen noch de officiële tekst van het AREI noch een bekwame elektricien. Vóór elke ingreep: schakel de stroombaan uit aan het bord, verhinder dat iemand ze tijdens het werk weer inschakelt, en controleer de afwezigheid van spanning met een geschikt toestel. Een nieuwe installatie, en elke belangrijke wijziging of uitbreiding (bijvoorbeeld een toegevoegde stroombaan), wordt vóór de ingebruikname gecontroleerd door een erkend organisme.</p>
+</main>
+<footer>Ampliplan — gratis en open source — <a href="./">Leren</a> — <a href="lexique.html">Woordenlijst</a> — <a href="alertes.html">Meldingen van de controle</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Wat Ampliplan van het AREI controleert (Frans)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Gebruiksvoorwaarden</a> — licentie <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">broncode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

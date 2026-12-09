@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "Resistance and Ohm’s law",
+  "pageTitle": "Resistance and Ohm’s law (U = R × I) — Ampliplan",
+  "description": "Electrical resistance in ohms and Ohm’s law U = R × I, with practical calculations: kettle, 1.5 mm² cable, short circuit and human body.",
+  "rubrique": "bases",
+  "order": 4,
+  "related": ["courant", "puissance-energie", "chute-de-tension", "resistance-isolement"],
+  "retenir": [
+    "Resistance (R) measures how hard it is for current to pass; it is expressed in <strong>ohms</strong> (Ω).",
+    "Ohm’s law: <strong>U = R × I</strong>, so I = U ÷ R and R = U ÷ I.",
+    "The <strong>longer</strong> and <strong>thinner</strong> a cable, the greater its resistance: this is the cause of voltage drop.",
+    "An almost zero resistance between phase and neutral is a short circuit: the current becomes enormous.",
+    "A resistance is only ever measured on a <strong>de-energised</strong> circuit."
+  ],
+  "faq": [
+    { "q": "Why does a cable that is too thin heat up?", "a": "Because its resistance is higher. The heat produced in a conductor is R × I²: for the same current, a cable with twice the resistance heats up twice as much. That is why the cross-section is chosen according to the circuit’s current." },
+    { "q": "Does Ohm’s law work for an LED lamp or a charger?", "a": "Not directly. It describes resistors, cables and heating appliances well. An LED, a charger or a motor behave in a more complex way: their current does not simply follow the voltage. For them, it is better to reason with the power shown on the label." },
+    { "q": "What does an ohmmeter measure on an installation?", "a": "The continuity of the conductors (a very low resistance, for example that of the earth wire) and, with a special instrument, the insulation resistance between conductors, which on the contrary must be very high. These measurements are always made with the circuit switched off." }
+  ],
+  "sources": [
+    { "label": "Basic electrical engineering textbooks (Ohm’s law, resistivity of copper, Joule effect)." },
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Why does a kettle heat up, why does a long cable make the voltage drop, why does a short circuit trip the circuit breaker in a flash? It is all explained by <a href="lexique.html#resistance">resistance</a> and by a very simple formula, Ohm’s law, which links voltage, current and resistance.</p>
+
+<h2 id="resistance">What is resistance?</h2>
+<p>Resistance, written <strong>R</strong>, measures how hard it is for current to pass through a material. It is expressed in <a href="lexique.html#ohm">ohms</a> (symbol Ω, the Greek letter omega). In the water analogy, it is the narrowness of the pipe: a thin, long pipe holds back the flow more than a wide, short one.</p>
+<p>Orders of magnitude:</p>
+<ul>
+  <li>a few hundredths to a few tenths of an ohm for a copper wire in the house;</li>
+  <li>a few tens of ohms for the heating element of a kettle or a heater;</li>
+  <li>millions of ohms (megohms, MΩ) for good insulation between two conductors.</li>
+</ul>
+
+<h2 id="loi-ohm">Ohm’s law: U = R × I</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 240" role="img" aria-label="Ohm’s law triangle: U at the top, R and I side by side at the bottom. By hiding the quantity you are looking for, you read the formula: U equals R times I, I equals U divided by R, R equals U divided by I. Kettle example: 230 divided by 8.7 gives about 26 ohms.">
+    <path class="f-acc acc" d="M160 40 L260 210 H60 Z"/>
+    <path class="acc" d="M107 130 H213 M160 130 V210"/>
+    <text class="b" x="160" y="100" text-anchor="middle">U</text>
+    <text class="m" x="160" y="118" text-anchor="middle">volts</text>
+    <text class="b" x="124" y="170" text-anchor="middle">R</text>
+    <text class="m" x="124" y="188" text-anchor="middle">ohms</text>
+    <text class="b" x="196" y="170" text-anchor="middle">I</text>
+    <text class="m" x="196" y="188" text-anchor="middle">amperes</text>
+    <text class="m" x="320" y="40">Hide the quantity you are looking for:</text>
+    <text class="b" x="320" y="85">U = R × I</text>
+    <text class="m" x="420" y="85">R next to I: multiply</text>
+    <text class="b" x="320" y="130">I = U ÷ R</text>
+    <text class="m" x="420" y="130">U above R: divide</text>
+    <text class="b" x="320" y="175">R = U ÷ I</text>
+    <text class="m" x="420" y="175">kettle: 230 ÷ 8.7 ≈ 26 Ω</text>
+  </svg>
+  <figcaption>The Ohm’s law triangle: hide the quantity you are looking for, and the formula remains. Side by side, multiply; one above the other, divide.</figcaption>
+</figure>
+<p>For a conductor or a resistor, voltage, current and resistance are linked by:</p>
+<p><strong>U = R × I</strong> &nbsp; (volts = ohms × amperes)</p>
+<p>It is used in all three directions:</p>
+<ul>
+  <li><strong>I = U ÷ R</strong>: for the same voltage, the lower the resistance, the higher the current;</li>
+  <li><strong>R = U ÷ I</strong>: the resistance is deduced from a measurement of voltage and current;</li>
+  <li><strong>U = R × I</strong>: the voltage “used up” by a resistance carrying a current.</li>
+</ul>
+<p>With water: at the same pressure, a narrow pipe lets less flow through. But the analogy has a limit here too: in an electric wire, resistance turns energy into <strong>heat</strong>, which a pipe does not do to any noticeable extent.</p>
+
+<h2 id="bouilloire">Example 1: the kettle</h2>
+<p>A 2,000 W kettle on 230 V draws about 8.7 A (see <a href="courant.html">Current</a>). Its heating element therefore has a resistance of:</p>
+<p>R = U ÷ I = 230 ÷ 8.7 ≈ <strong>26 Ω</strong></p>
+<p>If this same resistance were connected to 115 V, the current would be halved (4.35 A), and the power divided by four: the water would take about four times as long to heat. That is why an appliance must be used at its rated voltage.</p>
+
+<h2 id="cable">Example 2: the resistance of a cable</h2>
+<p>The resistance of a wire depends on three things: the material, the length and the <a href="lexique.html#section">cross-section</a>. For copper, a resistivity of about 0.0175 Ω is used for a wire 1 m long with a cross-section of 1 mm², at 20 °C. Hence the formula:</p>
+<p>R ≈ 0.0175 × length (m) ÷ cross-section (mm²)</p>
+<p>Take a 1.5 mm² circuit 20 m long. The current goes out through the phase and comes back through the neutral, i.e. 40 m of wire:</p>
+<p>R ≈ 0.0175 × 40 ÷ 1.5 ≈ <strong>0.47 Ω</strong></p>
+<p>If this circuit carries 10 A, the voltage lost in the cable is U = R × I = 0.47 × 10 ≈ <strong>4.7 V</strong>. The appliance at the end only receives about 225 V. This is the <a href="lexique.html#chute-de-tension">voltage drop</a>; it is reduced with a thicker or shorter cable. See <a href="chute-de-tension.html">Voltage drop</a>.</p>
+<p>Resistance also increases with temperature: a hot cable conducts slightly less well. For a cable in service, 0.0225 is used instead: this is the value Ampliplan uses to calculate voltage drop.</p>
+
+<h2 id="court-circuit">Example 3: the short circuit</h2>
+<p>In a <a href="lexique.html#court-circuit">short circuit</a>, the phase touches the neutral with no appliance in between. All that remains is the resistance of the cables and the network, a few tenths of an ohm. With 0.5 Ω in total:</p>
+<p>I = U ÷ R = 230 ÷ 0.5 = <strong>460 A</strong></p>
+<p>That is dozens of times the normal current of a circuit. The <a href="disjoncteur.html">circuit breaker</a> must trip in a fraction of a second, before the cables are damaged. The lower the loop resistance, the higher this current.</p>
+
+<h2 id="corps">Example 4: the human body</h2>
+<p>The human body conducts current, with a resistance that varies a great deal: higher with dry skin, much lower with wet skin or a large contact area. This is only an order of magnitude, not a safe value: let us take 1,000 Ω. At 230 V:</p>
+<p>I = 230 ÷ 1,000 = <strong>0.23 A</strong>, i.e. 230 mA</p>
+<p>That is well above the few tens of milliamperes that can be fatal. This is the reason for 30 mA <a href="differentiel.html">RCDs</a> and for <a href="lexique.html#terre">earth</a>, and the reason why work is always done with the installation de-energised.</p>
+
+<h2 id="chaleur">Resistance and heat</h2>
+<p>Any resistance carrying a current heats up. The power turned into heat is <strong>P = R × I²</strong> (Joule effect). The square matters: doubling the current multiplies the heat by four. In the cable of example 2, at 10 A: 0.47 × 10 × 10 ≈ 47 W lost as heat along the walls. At 20 A, it would be nearly 190 W. It is to limit this heating that, in a home, the rating is capped according to the cross-section: 16 A at most for a circuit breaker on a 1.5 mm² circuit (RGIE, 4.4.1.4).</p>
+
+<h2 id="mesurer">Measuring a resistance</h2>
+<p>A resistance is measured with an ohmmeter (or a multimeter on the Ω setting), which sends a small current itself. The measurement is therefore <strong>always made on a circuit that is switched off and checked to be de-energised</strong>, otherwise the instrument may be destroyed and the measurement is wrong. On an installation, this is how the <a href="continuite.html">continuity</a> of the protective conductors is checked and, with a special instrument, the <a href="resistance-isolement.html">insulation resistance</a>.</p>

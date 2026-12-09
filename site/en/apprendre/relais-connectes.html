@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Smart relay behind the switch: neutral, wiring — Ampliplan</title>
+<meta name="description" content="Fitting a smart relay behind a switch or a DIN rail module: why the neutral is needed, wiring, current limits and mistakes.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/relais-connectes.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/relais-connectes.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/relais-connectes.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/relais-connectes.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/relais-connectes.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/relais-connectes.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Smart relays and modules","description":"Fitting a smart relay behind a switch or a DIN rail module: why the neutral is needed, wiring, current limits and mistakes.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/relais-connectes.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Smart relays and modules","item":"https://ampliplan.org/en/apprendre/relais-connectes.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Smart relay behind the switch: neutral, wiring — Ampliplan">
+<meta property="og:description" content="Fitting a smart relay behind a switch or a DIN rail module: why the neutral is needed, wiring, current limits and mistakes.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/relais-connectes.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/relais-connectes.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/relais-connectes.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/relais-connectes.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#domotique">Home automation</a></nav>
+  <article>
+  <h1>Smart relays and modules</h1>
+  <p class="lead">The smart relay is the simplest way into <a href="lexique.html#domotique">home automation</a>: a small module slipped behind a switch or at the light point, which lets you control the lamp with the usual switch, with an app and with scenes. Fitting it, however, requires a good understanding of what happens in the box.</p>
+
+<h2 id="principe">How it works</h2>
+<p>A smart relay contains three elements: an electronic power supply, a communication circuit (radio or wired) and a <a href="lexique.html#relais">relay</a>, that is, an electrically controlled contact. The switch no longer cuts the lamp directly: it is connected to an <strong>input</strong> of the module, which detects its change of position and closes or opens the contact.</p>
+<p>As the electronics must listen to the network and the switch at all times, the module is <strong>powered continuously</strong>, even with the lamp off. This is the big difference from <a href="simple-allumage.html">one-way switching</a>, where the switch only needs the phase.</p>
+
+<h2 id="neutre">Why the neutral is needed</h2>
+<p>To be powered, the module must be connected between the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a>, like any appliance. Yet in many installations the switch box only contains two wires: the incoming phase and the outgoing <a href="lexique.html#retour-lampe">switched live</a>. The neutral goes directly from the board or the junction box to the light fitting.</p>
+<p>There are three solutions:</p>
+<ul>
+  <li><strong>bring a neutral</strong> into the switch box, if a conduit allows an extra blue conductor to be pulled through;</li>
+  <li><strong>place the module at the light point</strong> or in the <a href="lexique.html#boite-de-derivation">junction box</a>, where phase and neutral are present; the switch then controls the module remotely through the existing switched live;</li>
+  <li><strong>use a no-neutral module</strong>, which powers itself through a small current flowing through the lamp. It often requires a minimum load and can cause slight LED flicker; the manufacturer sometimes supplies an accessory (called a “bypass”) to fix this.</li>
+</ul>
+
+<h2 id="raccordement">Typical wiring</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Wiring of a smart relay in the switch box: the phase arrives at the switch and at terminal L of the module, the neutral at terminal N; the switch sends the phase back to input S; output O supplies the lamp. The neutral and the earth also go directly to the lamp.">
+    <text class="m" x="312" y="22" text-anchor="middle">switch box</text>
+    <rect class="thin dash" x="200" y="32" width="225" height="190" rx="10"/>
+    <rect class="box" x="20" y="60" width="110" height="210" rx="10"/>
+    <text class="b" x="75" y="86" text-anchor="middle">Board</text>
+    <text x="118" y="139" text-anchor="end">L</text>
+    <text x="118" y="194" text-anchor="end">N</text>
+    <text x="118" y="259" text-anchor="end">PE</text>
+    <rect class="box" x="215" y="44" width="130" height="48" rx="10"/>
+    <text class="b" x="280" y="62" text-anchor="middle">Switch</text>
+    <circle cx="250" cy="78" r="3"/>
+    <circle cx="320" cy="78" r="3"/>
+    <line x1="250" y1="78" x2="320" y2="78"/>
+    <rect class="box" x="290" y="110" width="120" height="100" rx="10"/>
+    <text class="s" x="298" y="139">L</text>
+    <text class="s" x="298" y="194">N</text>
+    <text class="s" x="320" y="126" text-anchor="middle">S</text>
+    <text class="s" x="402" y="164" text-anchor="end">O</text>
+    <text class="b" x="350" y="160" text-anchor="middle">Smart</text>
+    <text class="m" x="350" y="178" text-anchor="middle">module</text>
+    <path class="ph" d="M130 135 H290 M250 135 V92"/>
+    <circle class="f-ink" cx="250" cy="135" r="4"/>
+    <path class="rt" d="M320 92 V110"/>
+    <path class="rt" d="M410 160 H500"/>
+    <path class="n" d="M130 190 H290 M170 190 V240 H470 V200 H500"/>
+    <circle class="f-ink" cx="170" cy="190" r="4"/>
+    <path class="pe" d="M130 255 H485 V230 H500"/>
+    <path class="pe2" d="M130 255 H485 V230 H500"/>
+    <rect class="box" x="500" y="130" width="120" height="120" rx="10"/>
+    <circle class="f-lit" cx="565" cy="180" r="22"/>
+    <path d="M549 164 L581 196 M549 196 L581 164"/>
+    <text class="b" x="565" y="240" text-anchor="middle">Lamp</text>
+    <text class="m" x="140" y="127">phase</text>
+    <text class="m" x="182" y="182">neutral</text>
+    <text class="m" x="430" y="152">output</text>
+    <text class="m" x="200" y="271">earth</text>
+  </svg>
+  <figcaption>The module is permanently powered by the phase and the neutral. The switch now only sends the phase to input S; it is the module’s output O that supplies the lamp.</figcaption>
+</figure>
+<p>The terminals vary between manufacturers, but the same logic is almost always found:</p>
+<table>
+  <thead><tr><th>Module terminal</th><th>Connected to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>L (supply)</td><td>Circuit phase</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>N</td><td>Circuit neutral</td><td>Blue</td></tr>
+    <tr><td>Input (S, SW…)</td><td>Output terminal of the switch; the other terminal of the switch receives the phase</td><td>Black or grey</td></tr>
+    <tr><td>Output (O, Q…)</td><td>Terminal L of the lamp</td><td>Black or grey</td></tr>
+  </tbody>
+</table>
+<p>The earth (green-yellow) does not go through the module: it goes directly to the light fitting. On some models, the input must receive a phase; on others, it accepts a volt-free contact or an extra-low voltage. Always read the instructions: a wrong input can destroy the module.</p>
+<p>Before any work, switch off the circuit at the board, prevent it from being switched back on during the work (label, padlock if possible) and check that no voltage is present on all the wires in the box with a suitable detector.</p>
+
+<h2 id="limites">Respecting the module’s limits</h2>
+<ul>
+  <li><strong>Rated current</strong>: each module states a maximum current, often different depending on the type of load. LEDs and electronic transformers cause a high current spike at switch-on; so do motors. Keep a margin.</li>
+  <li><strong>Circuit protection</strong>: the module does not replace the <a href="disjoncteur.html">circuit breaker</a>. The circuit remains protected according to its cross-section: 16 A at most for 1.5 mm². A 10 A module on a 20 A socket circuit therefore cannot control the full load the circuit allows.</li>
+  <li><strong>Heat</strong>: a module enclosed in a box with several connectors heats up, and its rated current often drops as the ambient temperature rises. Follow the mounting conditions in the instructions (type of box, temperature, load); a deep box leaves room and makes it easier to tidy the wires (see <a href="tubes-et-boites.html">Conduits, sheaths and boxes</a>). Connections must remain accessible (RGIE, 5.1.5.1): a module is never buried in plaster.</li>
+  <li><strong>Compliant equipment</strong>: the RGIE presumes that equipment complying with the Belgian rules for placing on the market is safe (RGIE, 5.1.3.1). Choose a module sold in the European Union with its CE marking, its instructions and its full specifications; be wary of modules with no brand or documentation.</li>
+  <li><strong>Heavy loads</strong>: for a water heater or electric heating, the module rather drives the coil of a <a href="lexique.html#contacteur">contactor</a> in the board, sized for the actual current.</li>
+</ul>
+
+<h2 id="rail-din">DIN rail modules</h2>
+<p>The same electronics exist in modular format, to be fixed on the rail of the <a href="lexique.html#tableau-electrique">electrical board</a>. The relays are then grouped in the board, next to the <a href="telerupteur.html">impulse relays</a> they replace or complement. This approach requires <strong>star</strong> wiring: each light point and each group of sockets has its own cable to the board, and the push buttons have their own control conductors.</p>
+<p>Advantages: no heat or clutter in the wall boxes, easy access for troubleshooting, and a clear diagram. Drawback: this wiring has to be planned during the works, which is rarely possible in a light renovation.</p>
+
+<h2 id="schemas">On the diagrams</h2>
+<p>An added relay changes the way the circuit works. The RGIE requires connection boxes to appear on the single-line diagram and on the <a href="plan-de-position.html">position plan</a>, and table 2.23 provides a home-automation “control unit” symbol (the switch symbol, topped by the type of control: wireless, programmed, by detection). On the <a href="lire-unifilaire.html">single-line diagram</a>, the controlled point is therefore shown with this symbol and, as good practice, the module itself; on the plan, the box that contains it. The next person to work on it will then know why a lamp remains powered while the switch is open. And as always, a new installation, like any significant modification or extension, is inspected by an approved body.</p>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Mistaking the switched live for a neutral</strong>: the module seems not to work, or the lamp stays dimly lit. Identify each wire before connecting.</li>
+  <li><strong>Mixing two circuits</strong>: taking the phase from one circuit and the neutral from another can trip an RCD, and makes switching off a circuit incomplete.</li>
+  <li><strong>Removing the switch</strong>: without local control, a wireless network failure leaves the room in the dark.</li>
+  <li><strong>Using a blue wire for control</strong>: in a circuit that includes a neutral, blue is reserved for it (RGIE, 5.1.6.2), even for a few centimetres. And the colour of a wire never proves its function: measure before connecting.</li>
+</ul>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>A smart relay needs to be powered permanently: it needs the <strong>phase</strong> and, almost always, the <strong>neutral</strong> in the box.</li><li>The existing switch becomes a mere control input; it is the relay that supplies the lamp.</li><li>The switched current must never exceed the one stated by the module’s manufacturer, and the circuit keeps its circuit breaker suited to the cross-section.</li><li>In the board, DIN rail modules replace or complement impulse relays when the circuits are wired in a star.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>There is no neutral in my switch box. What can I do?</summary><div>There are “no-neutral” modules, which draw a small current through the lamp. They often require a minimum load and can make some LEDs flicker. The alternative is to place the module at the light point, where the neutral is present, or to run a neutral to the box.</div></details>
+    <details><summary>Should I keep the existing switch?</summary><div>It is advisable. Connected to the module’s input, it still turns the lamp on and off even without a network. A push button also works, provided the module is set up accordingly.</div></details>
+    <details><summary>Can a smart relay control a water heater or a heater?</summary><div>Only if its rated current allows it, with a margin. For heavy loads, the module is rather used to drive the coil of a contactor in the board, which can carry the current.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy.</li><li>Documentation from manufacturers of smart relays and DIN rail modules (wiring diagrams, rated currents).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="domotique-introduction.html">← Home automation: the principles</a><a class="next" href="bus-knx.html">Wired buses (KNX and others) →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="domotique-introduction.html">Home automation: the principles</a><span>Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.</span></li><li><a href="simple-allumage.html">One-way switching</a><span>Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.</span></li><li><a href="telerupteur.html">Push buttons and impulse relay</a><span>The impulse relay: coil, contact, push buttons in parallel, step-by-step wiring, and why it replaces two-way switching beyond three points.</span></li><li><a href="tubes-et-boites.html">Tubes, conduits and boxes</a><span>Flexible or rigid conduit, flush box, junction box: what each part of a concealed installation is for and the rules to follow.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Home automation</h2><ul class="learn-list"><li><a href="domotique-introduction.html">Home automation: the principles</a><span>Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.</span></li><li><a href="bus-knx.html">Wired buses (KNX and others)</a><span>How a wired home-automation bus such as KNX works: dedicated bus cable, extra-low-voltage supply, addresses, programming and installation rules.</span></li><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, Wi-Fi: wireless</a><span>Zigbee, Z-Wave, Wi-Fi, Thread and Matter explained: mesh, batteries, range, strengths and limits of each wireless protocol for home automation.</span></li><li><a href="preparer-cablage-domotique.html">Preparing the wiring for home automation</a><span>Building or renovating with home automation in mind: neutral in every box, star wiring, deep boxes, spare conduits, network, large board.</span></li><li><a href="scenarios-home-assistant.html">Scenes, sensors and Home Assistant</a><span>Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

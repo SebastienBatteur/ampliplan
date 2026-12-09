@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Rollladenmotor: Adern und Endschalter — Ampliplan</title>
+<meta name="description" content="Der Rohrmotor eines Rollladens: seine 4 Adern (Auf, Ab, Neutralleiter, Erde), die Endschalter und warum man nie beide Richtungen versorgen darf.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/moteur-de-volet.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/moteur-de-volet.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Der Rollladenmotor und seine Endschalter","description":"Der Rohrmotor eines Rollladens: seine 4 Adern (Auf, Ab, Neutralleiter, Erde), die Endschalter und warum man nie beide Richtungen versorgen darf.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/moteur-de-volet.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Der Rollladenmotor und seine Endschalter","item":"https://ampliplan.org/de/apprendre/moteur-de-volet.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Rollladenmotor: Adern und Endschalter — Ampliplan">
+<meta property="og:description" content="Der Rohrmotor eines Rollladens: seine 4 Adern (Auf, Ab, Neutralleiter, Erde), die Endschalter und warum man nie beide Richtungen versorgen darf.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/moteur-de-volet.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/moteur-de-volet.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/moteur-de-volet.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/moteur-de-volet.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#volets">Rollläden und motorisierte Fensterflügel</a></nav>
+  <article>
+  <h1>Der Rollladenmotor und seine Endschalter</h1>
+  <p class="lead">In der Welle eines elektrischen Rollladens verbirgt sich ein <strong>Rohrmotor</strong>. Von außen ist es ein einfaches Rohr, aus dem ein Kabel mit vier Adern kommt. Wer diese vier Adern und die Aufgabe der <a href="lexique.html#fin-de-course">Endschalter</a> versteht, kann einen Rollladen richtig anschließen, ihn einstellen und verstehen, warum ihn manche Fehler zerstören.</p>
+
+<h2 id="interieur">Was im Rohr steckt</h2>
+<p>Ein klassischer Rollladen-Rohrmotor enthält:</p>
+<ul>
+  <li>einen einphasigen <strong>Elektromotor</strong> mit zwei Wicklungen, eine pro Drehrichtung, mit einem gemeinsamen Neutralleiter;</li>
+  <li>einen <strong>Kondensator</strong>, der dem Motor beim Anlaufen hilft und seine Drehrichtung festlegt;</li>
+  <li>ein <strong>Getriebe</strong>, das die Drehung verlangsamt und die Kraft erhöht, um einen Panzer von mehreren Kilo anzuheben;</li>
+  <li>eine <strong>Bremse</strong>, die den Rollladen festhält, wenn der Motor steht;</li>
+  <li>die <strong>Endschalter</strong>, die den Motor in der oberen und unteren Stellung abschalten;</li>
+  <li>oft einen <strong>Thermoschutz</strong>, der den Motor abschaltet, wenn er nach einer langen Reihe von Fahrten zu heiß wird.</li>
+</ul>
+<p>Für einen Rollladen im Haus liegt die elektrische Leistung je nach Kraft des Motors in der Größenordnung von 100 bis 300 W, also ein Strom von etwa 0,5 bis 1,2 A bei 230 V (Größenordnung aus Datenblättern der Hersteller; der genaue Wert steht auf dem Typenschild des Motors): viel weniger als ein Wasserkocher von 2000 W.</p>
+
+<h2 id="quatre-fils">Die vier Adern</h2>
+<table>
+  <thead><tr><th>Ader</th><th>Aufgabe</th><th>Häufige Farbe am Motorkabel</th></tr></thead>
+  <tbody>
+    <tr><td>Phase Auf</td><td>Erhält die <a href="lexique.html#phase">Phase</a>, damit der Motor in eine Richtung dreht</td><td>Oft braun oder schwarz</td></tr>
+    <tr><td>Phase Ab</td><td>Erhält die Phase für die andere Richtung</td><td>Oft schwarz oder braun (die jeweils andere)</td></tr>
+    <tr><td>Gemeinsamer Neutralleiter</td><td>Rückleitung des Stroms, für beide Richtungen</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td><a href="lexique.html#conducteur-de-protection">Schutzleiter</a>, mit dem Motorgehäuse verbunden</td><td>Grün-gelb</td></tr>
+  </tbody>
+</table>
+<p>Diese Farben findet man <strong>oft</strong>, sie sind aber keine Regel: Manche Hersteller verwenden andere Farben oder nummerieren die Adern. Die Anleitung des Motors ist maßgebend. Blau ist normalerweise der Neutralleiter und Grün-gelb die Erde, Farben, die die A.O.E.A. in der Anlage diesen Leitern vorbehält (A.O.E.A., 5.1.6.2). Eine Farbe beweist aber nie die Funktion einer Ader: Im Zweifel kennzeichnen Sie die Adern im spannungsfreien Zustand und prüfen (siehe <a href="couleurs-des-fils.html">Die Farben der Adern</a>).</p>
+<p>Die braune Ader lässt den Rollladen nicht immer hochfahren: Alles hängt davon ab, auf welcher Seite der Motor in die Welle geschoben ist. Links montiert dreht er in eine Richtung; rechts montiert lässt ihn dieselbe Ader in die andere drehen. Deshalb probiert man nach dem Anschließen aus und tauscht bei Bedarf die beiden Richtungsadern, immer im spannungsfreien Zustand.</p>
+
+<h2 id="fins-de-course">Die Endschalter</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Rollladen von vorn gesehen: Der Rohrmotor sitzt in der Welle, im Inneren des Kastens; der Panzer ist auf halber Höhe. Der obere Endschalter stoppt das Hochfahren, wenn der Panzer ganz aufgewickelt ist; der untere Endschalter stoppt das Herunterfahren, wenn er die Fensterbank berührt.">
+    <rect class="box" x="100" y="30" width="260" height="60" rx="10"/>
+    <rect class="f-acc" x="120" y="45" width="220" height="30" rx="15"/>
+    <text class="s" x="230" y="64" text-anchor="middle">Rohrmotor</text>
+    <text class="m" x="92" y="64" text-anchor="end">Kasten</text>
+    <rect class="thin" x="110" y="90" width="240" height="180"/>
+    <rect class="f-acc thin" x="110" y="90" width="240" height="100"/>
+    <path class="thin" d="M110 110 H350 M110 130 H350 M110 150 H350 M110 170 H350"/>
+    <line x1="110" y1="190" x2="350" y2="190"/>
+    <line x1="100" y1="270" x2="360" y2="270"/>
+    <path class="thin dash" d="M350 90 H400"/>
+    <path class="thin dash" d="M360 270 H400"/>
+    <text x="408" y="86">oberer Endschalter</text>
+    <text class="m" x="408" y="102">stoppt die Auffahrt</text>
+    <text x="408" y="266">unterer Endschalter</text>
+    <text class="m" x="408" y="282">stoppt die Abfahrt</text>
+    <path class="acc" d="M375 175 V125 M375 125 l-5 8 M375 125 l5 8"/>
+    <path class="acc" d="M375 195 V245 M375 245 l-5 -8 M375 245 l5 -8"/>
+    <text class="m" x="388" y="154">Auf</text>
+    <text class="m" x="388" y="224">Ab</text>
+  </svg>
+  <figcaption>Der Rohrmotor dreht in der Welle des Kastens. Oben schaltet der Endschalter die Auf-Wicklung ab, unten die Ab-Wicklung. Die Gegenrichtung bleibt immer möglich.</figcaption>
+</figure>
+<p>Ein Endschalter ist eine Vorrichtung, die <strong>die Wicklung einer Richtung abschaltet</strong>, wenn der Rollladen seine Endstellung erreicht. Oben öffnet sich der Endschalter für Auf: Der Motor bleibt stehen, auch wenn die Auf-Taste gedrückt bleibt. Ab bleibt dagegen möglich. Unten ist es umgekehrt.</p>
+<p>Man trifft zwei Arten an:</p>
+<ul>
+  <li><strong>Mechanische Endschalter</strong>: zwei Schrauben oder Rädchen am Motorkopf, die man dreht, um den Haltepunkt vor- oder zurückzuverlegen.</li>
+  <li><strong>Elektronische Endschalter</strong>: Der Motor zählt die Umdrehungen oder erkennt einen Anschlag; die Einstellung erfolgt durch eine Folge von Tastendrücken, mit einem Einstellkabel oder einem Werkzeug des Herstellers.</li>
+</ul>
+<p>Ein schlecht eingestellter Endschalter lässt den Motor gegen den Sturz drücken oder quetscht den Panzer am Boden. Er wird bei der Inbetriebnahme nach der Anleitung eingestellt.</p>
+
+<h2 id="deux-sens">Warum nie beide Richtungen gleichzeitig</h2>
+<p>Kommt die Phase gleichzeitig an der Auf-Ader und an der Ab-Ader an, erhalten beide Wicklungen gleichzeitig Spannung, und der Kondensator, der normalerweise zwischen ihnen liegt, wird kurzgeschlossen. Der Motor weiß nicht, in welche Richtung er drehen soll: Er brummt, bleibt blockiert oder dreht schlecht und erwärmt sich. Je nach Dauer können der Kondensator oder die Wicklungen zerstört werden.</p>
+<p>Deshalb bedient man einen Rollladen mit einem <strong>verriegelten Rollladenschalter</strong>, nie mit einem gewöhnlichen Serienschalter, bei dem man beide Tasten drücken könnte. Manche Anleitungen verlangen auch eine kurze Pause vor dem Richtungswechsel. In der Übung des Artikels <a href="volet-roulant.html">Einen Rollladen anschließen</a> meldet die Prüfung diesen Fehler, wenn der Motor beide Richtungen erhält.</p>
+<p>Dasselbe Phänomen erklärt, warum man nicht zwei Motoren parallel an einen einzigen Schalter anschließt, außer wenn die Anleitung es ausdrücklich erlaubt: Über den Kondensator des einen kann der andere Spannung auf beiden Richtungen erhalten. Siehe <a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a>.</p>
+
+<h2 id="raccordement">Anschluss und Sicherheit</h2>
+<ul>
+  <li><strong>Im Verteiler den Stromkreis abschalten</strong>, ein Wiedereinschalten verhindern und mit einem geeigneten Gerät die Spannungsfreiheit feststellen, bevor Sie das Motorkabel berühren.</li>
+  <li>In einer <a href="lexique.html#boite-de-derivation">Abzweigdose</a> anschließen, die zugänglich bleibt: Man wird für eine Einstellung oder einen Austausch wieder daran müssen.</li>
+  <li>Die <a href="lexique.html#terre">Erde</a> anschließen: Das Motorgehäuse ist aus Metall, und die Körper eines Geräts der Schutzklasse I müssen mit dem Schutzleiter verbunden sein (A.O.E.A., 4.2.4.3 a).</li>
+  <li>Das Motorkabel nicht irgendwo verlängern oder abschneiden: Manche Kabel sind steckbar, und die Anleitung gibt an, wie man sie austauscht.</li>
+</ul>
+<p>Funkmotoren oder Motoren mit eingebauter Steuerung haben nicht immer vier Adern: Sie erhalten oft eine Dauerversorgung (Phase, Neutralleiter, Erde) und empfangen die Befehle per Funk oder über einen Bus. Siehe <a href="volets-domotique.html">Rollläden und Hausautomation</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Ein Rohrmotor hat <strong>4 Adern</strong>: Phase Auf, Phase Ab, gemeinsamer Neutralleiter und Erde.</li><li>Die Aderfarben des Motors sind <strong>oft</strong> braun und schwarz für die Richtungen, blau für den Neutralleiter, grün-gelb für die Erde: Prüfen Sie immer die Anleitung.</li><li>Die <strong>Endschalter</strong> stoppen den Motor oben und unten; sie werden bei der Installation eingestellt.</li><li>Beide Richtungen gleichzeitig zu versorgen, kann den Motor zerstören: Die Bedienung muss das verhindern.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Woran erkennt man, welche Ader den Rollladen hochfahren lässt?</summary><div>Das hängt davon ab, auf welcher Seite der Motor in der Welle sitzt: Dieselbe Ader lässt den Rollladen links montiert hochfahren und rechts montiert herunterfahren. Man schließt an, probiert aus, und wenn die Richtung vertauscht ist, schaltet man den Strom ab und tauscht die beiden Richtungsadern.</div></details>
+    <details><summary>Mein Rollladen hält zu früh an oder drückt unten: Liegt das an der Elektrik?</summary><div>Fast immer ist es eine Einstellung der Endschalter. Die Methode hängt vom Motor ab (Einstellschraube, Ablauf mit Tastendrücken, Werkzeug des Herstellers): Folgen Sie seiner Anleitung. Ein Motor, der gegen den Anschlag drückt, verschleißt schnell und kann den Panzer beschädigen.</div></details>
+    <details><summary>Der Motor läuft nach mehrmaligem Auf und Ab nicht mehr an: Ist er defekt?</summary><div>Nicht unbedingt. Viele Rohrmotoren haben einen Thermoschutz, der sie nach längerem Gebrauch abschaltet. Oft genügt es zu warten, bis er abgekühlt ist; wenn das Problem bei jedem Gebrauch wiederkehrt, lassen Sie den Motor prüfen.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>Anschluss- und Einstellanleitungen der Hersteller von Rohrmotoren; Größenordnung der Leistungen: Broschüre Somfy Oximo RTS (Motoren mit 50 mm, 90 bis 270 W, 0,45 bis 1,2 A bei 230 V; Funkversion mit 3 Adern angeschlossen).</li><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft; 4.2.4.3 a (Körper der Schutzklasse I mit dem Schutzleiter verbunden), 5.1.6.2 (Farben Blau und Grün-gelb).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="volet-roulant.html">← Einen Rollladen anschließen</a><a class="next" href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="volet-roulant.html">Einen Rollladen anschließen</a><span>Rollladenschalter und Rohrmotor anschließen: Auf, Ab, Neutralleiter und Erde, Aderfarben, zu vermeidende Fehler, Übung und Einstrich-Schema.</span></li><li><a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a><span>Mehrere Rollläden mit einem Handgriff bedienen: warum man zwei Motoren nicht parallel schaltet, Zentralsteuerrelais und Steuermodule.</span></li><li><a href="couleurs-des-fils.html">Die Farben der Adern</a><span>Braun, Blau, Grün-Gelb, Schwarz, Grau: wofür jede Aderfarbe in Belgien steht und warum man sich nie allein auf die Farbe verlassen darf.</span></li><li><a href="mise-a-la-terre.html">Die Erdung</a><span>Wozu die Erde einer Anlage dient, Ringerder oder Staberder, Rolle von Erdungsschalter und Erdungsschiene und anzustrebende Werte des Erdungswiderstands.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Rollläden und motorisierte Fensterflügel</h2><ul class="learn-list"><li><a href="volet-roulant.html">Einen Rollladen anschließen</a><span>Rollladenschalter und Rohrmotor anschließen: Auf, Ab, Neutralleiter und Erde, Aderfarben, zu vermeidende Fehler, Übung und Einstrich-Schema.</span></li><li><a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a><span>Mehrere Rollläden mit einem Handgriff bedienen: warum man zwei Motoren nicht parallel schaltet, Zentralsteuerrelais und Steuermodule.</span></li><li><a href="fenetre-motorisee.html">Motorisierte Fenster, Lichtkuppeln und Fensterflügel</a><span>Eine Lichtkuppel, ein Dachfenster oder einen Flügel mit Motor für zwei Richtungen und Öffnen/Schließen verdrahten: wie ein Rollladen, mit Übung und Schema.</span></li><li><a href="volets-domotique.html">Rollläden und Hausautomation</a><span>Rollläden vernetzen: Module hinter der Bedienung, Szenen, Wind- und Sonnensensoren und die nötige Verkabelung (Neutralleiter und Erde in der Dose).</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

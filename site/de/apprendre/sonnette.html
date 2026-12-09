@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Eine Klingel und ihren Transformator anschließen — Ampliplan</title>
+<meta name="description" content="Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/sonnette.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/sonnette.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/sonnette.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/sonnette.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/sonnette.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/sonnette.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Die Klingel und ihr Transformator","description":"Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/sonnette.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Die Klingel und ihr Transformator","item":"https://ampliplan.org/de/apprendre/sonnette.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Eine Klingel und ihren Transformator anschließen — Ampliplan">
+<meta property="og:description" content="Wie eine verdrahtete Klingel funktioniert: Sicherheitstransformator, Kleinspannung, Taster und Klingel, Verdrahtung Schritt für Schritt, häufige Störungen.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/sonnette.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/sonnette.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/sonnette.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/sonnette.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#cablages">Beleuchtung und Steckdosen anschließen</a></nav>
+  <article>
+  <h1>Die Klingel und ihr Transformator</h1>
+  <p class="lead">Die Klingel ist oft die erste Schaltung, die man aus Neugier zerlegt. Sie ist auch ein gutes Beispiel für <strong>Kleinspannung</strong>: Der Taster an der Haustür, dem Regen ausgesetzt und von allen Besuchern berührt, ist nie mit den 230 V verbunden. Darum kümmert sich ein kleiner Transformator.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Eine verdrahtete Klingel besteht aus drei Teilen:</p>
+<ul>
+  <li>einem <strong>Klingeltransformator</strong>, oft im <a href="lexique.html#tableau-electrique">Verteiler</a> (ein Reiheneinbaugerät auf der Schiene) oder in einer Dose nahe der Klingel;</li>
+  <li>einem <a href="lexique.html#bouton-poussoir">Taster</a> neben der Tür;</li>
+  <li>einer <strong>Klingel</strong> oder einem Gong im Inneren.</li>
+</ul>
+<p>Der Transformator senkt die <a href="lexique.html#tension">Spannung</a> des Netzes (230 V) auf einige Volt. Taster und Klingel sind <a href="serie-et-parallele.html">in Reihe</a> an diese niedrige Spannung angeschlossen: Solange niemand drückt, ist der Stromkreis offen; ein Druck schließt den Stromkreis und die Klingel ertönt. Anders als beim <a href="telerupteur.html">Stromstoßschalter</a> bleibt nichts gespeichert: Die Klingel funktioniert nur, solange gedrückt wird.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Schema einer Klingel. Links die Netzseite mit 230 V: Phase und Neutralleiter gehen vom Verteiler zur Primärwicklung des Transformators. Die beiden Wicklungen sind durch eine doppelte Isolationsbarriere getrennt. Rechts die Klingelseite mit Kleinspannung: Sekundärwicklung, Taster und Klingel bilden eine Schleife in Reihe; der Taster ist offen, solange niemand drückt.">
+    <text class="b" x="165" y="30" text-anchor="middle">Netzseite: 230 V</text>
+    <text class="b t-acc" x="475" y="30" text-anchor="middle">Klingelseite: Kleinspannung</text>
+    <line class="thin dash" x1="320" y1="40" x2="320" y2="70"/>
+    <line class="thin dash" x1="320" y1="210" x2="320" y2="260"/>
+    <rect class="box" x="20" y="70" width="100" height="140" rx="10"/>
+    <text class="b" x="70" y="95" text-anchor="middle">Verteiler</text>
+    <text x="112" y="115" text-anchor="end">L</text>
+    <text x="112" y="179" text-anchor="end">N</text>
+    <rect class="box" x="255" y="70" width="130" height="140" rx="10"/>
+    <text class="b" x="320" y="92" text-anchor="middle">Transformator</text>
+    <path d="M300 110 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16"/>
+    <path d="M340 110 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16"/>
+    <line x1="316" y1="105" x2="316" y2="185"/>
+    <line x1="324" y1="105" x2="324" y2="185"/>
+    <path class="ph" d="M120 110 H300"/>
+    <path class="n" d="M120 174 H300"/>
+    <text class="m" x="135" y="102">Phase</text>
+    <text class="m" x="135" y="166">Neutralleiter</text>
+    <path d="M340 110 H430"/>
+    <circle cx="430" cy="110" r="3"/>
+    <circle cx="480" cy="110" r="3"/>
+    <path d="M425 98 H485 M455 98 V84 M447 84 H463"/>
+    <text class="m" x="455" y="72" text-anchor="middle">Taster</text>
+    <path d="M480 110 H575 V130"/>
+    <rect class="box" x="530" y="130" width="90" height="70" rx="10"/>
+    <text class="b" x="575" y="170" text-anchor="middle">Klingel</text>
+    <path d="M340 174 V230 H575 V200"/>
+    <text class="m" x="165" y="255" text-anchor="middle">im Verteiler geschützter Kreis</text>
+    <text class="m" x="480" y="255" text-anchor="middle">einige Volt, vom Netz getrennt</text>
+  </svg>
+  <figcaption>Der Transformator trennt zwei Welten: Die 230 V bleiben links, im Verteiler; der Taster an der Tür und die Klingel, in Reihe, sehen nur einige Volt. Die Klingel ertönt nur, wenn man auf den Taster drückt.</figcaption>
+</figure>
+
+<h2 id="tbts">Die Sicherheitskleinspannung</h2>
+<p>Die A.O.E.A. spricht bei Wechselstrom bis 50 V von Kleinspannung. Eine Klingel arbeitet weit darunter, mit einigen Volt. Die Spannung allein reicht aber nicht: Dieser Stromkreis darf auch nicht versehentlich die 230 V erhalten können.</p>
+<p>Das ist die Aufgabe des <strong>Sicherheitstransformators</strong>. Seine beiden Wicklungen sind durch eine verstärkte Isolierung getrennt: Selbst bei einem Fehler im Inneren gelangen die 230 V nicht auf die Klingelseite. Der so versorgte Stromkreis, vom Netz und von der Erde getrennt, heißt <a href="lexique.html#tbts">SELV</a> (Sicherheitskleinspannung). Seine aktiven Teile sind weder mit der Erde noch mit einem anderen Stromkreis verbunden. Bei einer Spannung von einigen Volt (höchstens 25 V Wechselspannung bei trockener Haut, 12 V bei nasser Haut) verlangt die A.O.E.A. keinen zusätzlichen Schutz gegen direktes Berühren (A.O.E.A., 4.2.2.2): Deshalb kann man draußen einen einfachen Taster und für die Klingel dünnen Draht verwenden.</p>
+<p>Ein Sicherheitstransformator trägt ein eigenes Symbol auf seinem Gehäuse. Verwenden Sie stattdessen kein altes Ladegerät und kein beliebiges Netzteil: Nichts garantiert dieselbe Trennung.</p>
+
+<h2 id="deux-cotes">Die beiden Seiten des Transformators</h2>
+<table>
+  <thead><tr><th></th><th>Netzseite (primär)</th><th>Klingelseite (sekundär)</th></tr></thead>
+  <tbody>
+    <tr><td>Spannung</td><td>230 V</td><td>Einige Volt (je nach gewähltem Ausgang)</td></tr>
+    <tr><td>Angeschlossen an</td><td>Phase und Neutralleiter eines im Verteiler geschützten Stromkreises</td><td>Taster und Klingel, in Reihe</td></tr>
+    <tr><td>Kabel</td><td>Übliches Installationskabel, genormte Farben</td><td>Klingeldraht oder kleines Signalkabel</td></tr>
+    <tr><td>Eingriff</td><td>Stromkreis im Verteiler abgeschaltet, Spannungsfreiheit festgestellt</td><td>Ohne nennenswerte elektrische Gefahr, aber trotzdem abschalten</td></tr>
+  </tbody>
+</table>
+<p>Die Primärseite wird über einen Stromkreis versorgt, der durch einen Leitungsschutzschalter und eine Differenzstrom-Schutzeinrichtung geschützt ist, wie jedes andere Gerät. Die Klingeldrähte müssen von den 230-V-Leitern getrennt bleiben. Die A.O.E.A. lässt dafür drei Wege zu (A.O.E.A., 4.2.5.3 c): mindestens 10 mm Abstand zwischen beiden, eine zusätzliche Isolierung um die Klingeldrähte (Mantel, separates Rohr) oder Klingeldrähte, die für die höchste vorhandene Spannung isoliert sind, wenn sie ein Kabel oder ein Rohr mit den 230 V teilen. Ein gewöhnlicher Klingeldraht ist dafür in der Regel nicht vorgesehen: Schieben Sie ihn nicht in ein Rohr, das 230 V führt.</p>
+
+<h2 id="cablage">Eine Klingel Schritt für Schritt anschließen</h2>
+<ol>
+  <li><strong>Den Stromkreis abschalten</strong>, der den Transformator versorgen wird, ihn während der Arbeit gegen Wiedereinschalten sichern und mit einem geeigneten Prüfgerät die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>Primärseite</strong> des Transformators an die <a href="lexique.html#phase">Phase</a> und den <a href="lexique.html#neutre">Neutralleiter</a> anschließen (Klemmen auf dem Gehäuse gekennzeichnet, oft 230 V oder L und N).</li>
+  <li>Den <strong>Sekundärausgang</strong> wählen, der zur Spannung der Klingel passt (auf der Klingel oder in ihrer Anleitung angegeben).</li>
+  <li>Eine Klemme der Sekundärseite mit einer Klemme der Klingel verbinden.</li>
+  <li>Die andere Klemme der Sekundärseite mit dem Taster verbinden, dann den Taster mit der zweiten Klemme der Klingel.</li>
+  <li>Den Strom wieder einschalten und ausprobieren.</li>
+</ol>
+<p>Um von zwei Türen aus zu klingeln, setzt man zwei Taster parallel: Jeder schließt denselben Stromkreis. Manche Gongs haben getrennte Eingänge, um je nach Tür einen anderen Ton zu geben: Folgen Sie dann der Anleitung.</p>
+
+<h2 id="pannes">Häufige Störungen</h2>
+<ul>
+  <li><strong>Nichts klingelt</strong>: Leitungsschutzschalter ausgelöst, Draht unterbrochen, Taster oxidiert oder Transformator defekt.</li>
+  <li><strong>Die Klingel schnarrt schwach</strong>: Spannung zu niedrig (falscher Ausgang des Transformators) oder schlechter Kontakt.</li>
+  <li><strong>Die Klingel klingelt ununterbrochen</strong>: Taster klemmt oder Drähte des Tasters berühren sich, oft wegen Feuchtigkeit.</li>
+</ul>
+
+<h2 id="modernes">Moderne Klingeln und Videosprechanlagen</h2>
+<p>Videosprechanlagen und vernetzte Klingeln haben oft eine eigene Versorgung und manchmal ein spezielles Kabel zwischen der Tür und dem Bildschirm im Inneren. Manche Modelle verwenden den Transformator und die Drähte einer alten Klingel weiter, andere nicht: Die Anleitung des Herstellers gibt die nötige Spannung und Leistung an. Eine batteriebetriebene Funkklingel schließlich braucht keine Verdrahtung.</p>
+
+<h2 id="schemas">In den Schemata</h2>
+<p>Im <a href="lexique.html#schema-unifilaire">Einstrich-Schema</a> wird der Transformator unter dem Stromkreis gezeichnet, der ihn versorgt, gefolgt vom Taster und von der Klingel. Fügen Sie in Ampliplan einen Transformator unter dem Kabel des Stromkreises hinzu, dann einen Taster und eine Klingel; das Symbol der Klingel gehört zu den Symbolen der A.O.E.A. Siehe <a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Die klassische Klingel arbeitet mit <strong>Kleinspannung</strong>: Ein Transformator senkt die 230 V auf einige Volt.</li><li>Der <strong>Sicherheitstransformator</strong> trennt den Klingelstromkreis vom Netz: Im Normalbetrieb führt der Taster draußen keine 230 V.</li><li>Der Taster liegt in <strong>Reihe</strong> mit der Klingel, an der Sekundärseite des Transformators.</li><li>Die 230-V-Seite des Transformators ist ein Stromkreis wie jeder andere: im Verteiler geschützt, mit den üblichen Farben verdrahtet. Die Klingeldrähte bleiben von den 230-V-Drähten getrennt.</li><li>Wählen Sie die Spannung des Transformators passend zur Klingel (vom Hersteller angegeben).</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Welche Spannung für eine Klingel?</summary><div>Die auf der Klingel oder dem Gong angegebene. Klingeltransformatoren haben oft mehrere Ausgänge mit einigen Volt (zum Beispiel 8 V und 12 V): Man wählt den Ausgang, der zur Klingel passt. Eine zu niedrige Spannung ergibt einen schwachen Ton; eine zu hohe verschleißt die Klingel.</div></details>
+    <details><summary>Meine Klingel klingelt nicht mehr: Wo fange ich an?</summary><div>Prüfen Sie zuerst, ob der Leitungsschutzschalter des Transformatorstromkreises eingeschaltet ist. Sehen Sie sich danach den Taster draußen an, der dem Regen ausgesetzt ist: Ein oxidierter Kontakt ist eine häufige Störung. Schließlich kann der Transformator selbst defekt sein; seine Prüfung auf der 230-V-Seite erfolgt bei abgeschaltetem Stromkreis oder durch eine Fachkraft.</div></details>
+    <details><summary>Kann man eine verdrahtete Klingel durch ein Funkmodell ersetzen?</summary><div>Ja. Eine batteriebetriebene Funkklingel braucht keine Verdrahtung. Wird der Transformator nicht mehr verwendet, lassen Sie ihn sauber entfernen oder abklemmen und vermerken Sie die Änderung im Dossier der Anlage.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft.</li><li>Unterlagen der Hersteller von Klingeltransformatoren und Gongs.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="prise-commandee.html">← Die über einen Schalter geschaltete Steckdose</a><a class="next" href="contacteur-jour-nuit.html">Das Tag/Nacht-Schütz des Warmwasserspeichers →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="tension.html">Die Spannung (U, in Volt)</a><span>Die elektrische Spannung in Volt: was sie misst, warum man sie zwischen zwei Punkten misst, die wichtigen Werte (230 V, 400 V, SELV) und ihre Gefahren.</span></li><li><a href="types-de-cables.html">Die Kabeltypen (XVB, VOB …)</a><span>XVB, VOB, H07V-K, H05VV-F: was diese Kabelnamen bedeuten, wo man sie verwendet und wie man eine Bezeichnung wie 3G2,5 auf einem belgischen Schema liest.</span></li><li><a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a><span>Steckdose, Schalter, Lichtpunkt, LS-Schalter, Differenzstrom-Schutzeinrichtung: belgische Schaltzeichen und wann eine Legende nötig ist.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Beleuchtung und Steckdosen anschließen</h2><ul class="learn-list"><li><a href="simple-allumage.html">Die Ausschaltung</a><span>Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.</span></li><li><a href="double-allumage.html">Die Serienschaltung</a><span>Ein Serienschalter, um zwei Lampen getrennt zu schalten: Klemmen, Schaltdrähte, Farben, Varianten und interaktive Verdrahtungsübung.</span></li><li><a href="va-et-vient.html">Die Wechselschaltung</a><span>Eine Lampe von zwei Stellen aus schalten: gemeinsame Klemme, korrespondierende Leitungen, Schaltdraht, Varianten, häufige Fehler und interaktive Übung.</span></li><li><a href="va-et-vient-trois-points.html">Von drei oder mehr Stellen aus schalten (Kreuzschalter)</a><span>Eine Lampe von drei oder mehr Stellen aus schalten: Aufgabe des Kreuzschalters, Verdrahtung, Fehler und wann ein Stromstoßschalter besser ist.</span></li><li><a href="telerupteur.html">Taster und Stromstoßschalter</a><span>Der Stromstoßschalter: Spule, Kontakt, parallele Taster, Verdrahtung Schritt für Schritt und warum er ab drei Bedienstellen die Wechselschaltung ersetzt.</span></li><li><a href="minuterie.html">Der Treppenlichtautomat</a><span>Der Treppenlichtautomat schaltet für eine einstellbare Dauer ein, dann von selbst aus: Prinzip, Taster, Einstellungen, Unterschied zum Stromstoßschalter.</span></li><li><a href="detecteur-de-mouvement.html">Der Bewegungsmelder</a><span>Bewegungsmelder: Infrarotprinzip, Anschluss mit 3 Drähten (Phase, Neutralleiter, Ausgang) oder 2 Drähten, Einstellungen, LED und interaktive Übung.</span></li><li><a href="variateur.html">Der Dimmer</a><span>Einen Schalter durch einen Dimmer ersetzen: 2-Draht- oder 3-Draht-Dimmer, Eignung für LED, Mindestlast, Flackern und Fehler, die man vermeiden sollte.</span></li><li><a href="prise-de-courant.html">Die Steckdose</a><span>Steckdosen in Belgien verdrahten: Erde Pflicht, 2,5 mm² und 20 A, 8 Punkte je Stromkreis, 30 mA, Shutter, Durchschleifen oder Abzweigdose.</span></li><li><a href="prise-commandee.html">Die über einen Schalter geschaltete Steckdose</a><span>Eine Stehlampe vom Schalter an der Tür aus einschalten: eine geschaltete Steckdose verdrahten, Querschnitt und Schalter wählen, Fehler vermeiden.</span></li><li><a href="contacteur-jour-nuit.html">Das Tag/Nacht-Schütz des Warmwasserspeichers</a><span>Wie ein elektrischer Warmwasserspeicher im Niedertarif heizt: Rolle des Schützes, Signal des Zählers, Stellungen Auto und Dauer-Ein, Vorsichtsmaßnahmen.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

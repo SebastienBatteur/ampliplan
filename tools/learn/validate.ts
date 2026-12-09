@@ -8,10 +8,10 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { stripTags, type Alert, type Article } from './build';
+import { stripTags, type Alert, type Article, type ExerciseText } from './build';
 import { ALERT_PAGES } from '../../src/rules/alertPages';
 import { requirementOfRule } from '../../src/regulations';
-import type { Exercise, ExerciseModule, LexEntry } from './types';
+import type { Exercise, ExerciseModule, LexEntry, Rubrique } from './types';
 import { STR, type Lang } from './i18n';
 
 interface Plan {
@@ -197,4 +197,81 @@ export function checkLexiqueTranslation(fr: LexEntry[], tr: LexEntry[], lang: La
     }
   });
   return e.map((x) => `lexique ${lang} : ${x}`);
+}
+
+/** Balises d'un texte d'article, sans la valeur des attributs traduits (aria-label, alt, title)
+ *  ni les exposants, que les dates (« 1<sup>er</sup> juin ») n'ont pas dans toutes les langues. */
+const articleTags = (s: string) =>
+  tagsOf(s)
+    .filter((x) => !/^<\/?sup>$/.test(x))
+    .map((x) => x.replace(/\s(aria-label|alt|title)="[^"]*"/g, ' $1'));
+/** Numéros d'articles du règlement cités (« RGIE, 4.2.4.3 b », « AREI 5.1.6.2 », « article 5.3.5.2 a »…). */
+const regNumbers = (s: string) =>
+  [...s.matchAll(/(?:RGIE|AREI|A\.O\.E\.A\.|[Aa]rti[ck]e?l(?:e|s|en)?|Art\.),?\s+(?:art(?:icle)?\.?\s*)?(\d+(?:\.\d+)+)/g)].map((m) => m[1]).sort();
+
+/**
+ * Article traduit (learn/<langue>/<slug>.html) comparé à l'article français : mêmes rubrique, ordre, exercice et
+ * articles liés, même nombre de points à retenir, de questions et de sources, mêmes balises (attributs traduits
+ * exceptés), mêmes numéros du règlement, nom du règlement de la langue, longueurs du titre d'onglet et de la
+ * description. Un article français modifié après la traduction est signalé.
+ */
+export function checkArticleTranslation(fr: Article, tr: Article, lang: Lang): string[] {
+  const e: string[] = [];
+  for (const k of ['rubrique', 'order', 'exercise'] as const) if (tr[k] !== fr[k]) e.push(`« ${k} » différent du français`);
+  if (JSON.stringify(tr.related ?? []) !== JSON.stringify(fr.related ?? [])) e.push('« related » différent du français');
+  if (tr.updated < fr.updated) e.push(`article français modifié le ${fr.updated}, après la traduction (${tr.updated}) : à mettre à jour`);
+  const tab = tr.pageTitle ?? `${stripTags(tr.title)} — Ampliplan`;
+  if (tab.length > 70 || tab.length < 10) e.push(`titre d’onglet de ${tab.length} caractères (10 à 70) : ${tab}`);
+  if (tr.description.length < 70 || tr.description.length > 160) e.push(`description de ${tr.description.length} caractères (70 à 160)`);
+  if (tr.retenir?.length !== fr.retenir.length) e.push('« retenir » : nombre de points différent');
+  if ((tr.faq ?? []).length !== (fr.faq ?? []).length) e.push('« faq » : nombre de questions différent');
+  if ((tr.sources ?? []).length !== (fr.sources ?? []).length) e.push('« sources » : nombre différent');
+  const parts = (a: Article) => [a.title, a.body, ...(a.retenir ?? []), ...(a.faq ?? []).flatMap((f) => [f.q, f.a])];
+  const fP = parts(fr);
+  const tP = parts(tr);
+  if (fP.length === tP.length)
+    fP.forEach((f, i) => {
+      const a = articleTags(f);
+      const b = articleTags(tP[i] ?? '');
+      if (a.join('') !== b.join('')) {
+        const d = a.findIndex((x, j) => x !== b[j]);
+        const k = d < 0 ? a.length : d;
+        e.push(`balises différentes du français (partie ${i + 1}, balise ${k + 1} : ${b[k] ?? 'absente'} au lieu de ${a[k] ?? 'aucune'})`);
+      }
+    });
+  const all = tP.join('\n');
+  const want = regNumbers(fP.join('\n'));
+  const got = regNumbers(all);
+  if (JSON.stringify(got) !== JSON.stringify(want)) e.push(`numéros du règlement différents du français : ${got.join(', ')} au lieu de ${want.join(', ')}`);
+  const reg = STR[lang].reg;
+  for (const other of ['RGIE', 'AREI', 'A.O.E.A.'].filter((r) => r !== reg)) if (new RegExp(`\\b${other.replace(/\./g, '\\.')}[ ,]`).test(stripTags(all))) e.push(`règlement nommé « ${other} » au lieu de « ${reg} »`);
+  return e.map((x) => `article ${lang}/${tr.slug} : ${x}`);
+}
+
+/** Rubriques et textes d'exercices traduits : mêmes identifiants, tous les libellés et noms de circuits. */
+export function checkLearnExtras(frRubs: Rubrique[], trRubs: Rubrique[] | undefined, mods: Map<string, ExerciseModule>, texts: Record<string, ExerciseText> | undefined, lang: Lang): string[] {
+  const e: string[] = [];
+  if (trRubs) {
+    if (JSON.stringify(trRubs.map((r) => r.id)) !== JSON.stringify(frRubs.map((r) => r.id))) e.push('rubriques : identifiants ou ordre différents du français');
+    for (const r of trRubs) if (!r.title || !r.intro) e.push(`rubrique ${r.id} : titre ou introduction vide`);
+  }
+  if (texts) {
+    for (const [id, mod] of mods) {
+      const t = texts[id];
+      if (!t) {
+        e.push(`exercice ${id} : textes absents`);
+        continue;
+      }
+      if (!t.title || !t.task || !t.unifilarCaption) e.push(`exercice ${id} : titre, consigne ou légende vide`);
+      if (tagsOf(t.task).join('') !== tagsOf(mod.exercise.task).join('')) e.push(`exercice ${id} : balises de la consigne différentes du français`);
+      for (const d of mod.exercise.devices) if (!t.labels?.[d.id]) e.push(`exercice ${id} : nom de l’appareil « ${d.id} » absent`);
+      const names: string[] = [];
+      mod.unifilar((_k, props) => {
+        if (typeof props?.circuitName === 'string') names.push(props.circuitName);
+        return { kind: 'board', id: '', props: {}, children: [] } as never;
+      });
+      for (const n of names) if (!t.circuitNames?.[n]) e.push(`exercice ${id} : nom de circuit « ${n} » non traduit`);
+    }
+  }
+  return e.map((x) => `${lang} : ${x}`);
 }

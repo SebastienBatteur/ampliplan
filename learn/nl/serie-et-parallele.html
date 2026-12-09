@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "Kringen in serie en parallel",
+  "pageTitle": "Kringen in serie en parallel: lampen en contactdozen — Ampliplan",
+  "description": "Serie of parallel: wat verandert er voor spanning en stroom, waarom lampen en contactdozen in een woning parallel staan, en waar u serie tegenkomt.",
+  "rubrique": "bases",
+  "order": 7,
+  "related": ["resistance-loi-ohm", "simple-allumage", "prise-de-courant", "lire-unifilaire"],
+  "retenir": [
+    "In <strong>serie</strong> is er één weg: dezelfde stroom gaat door alles, de spanningen worden verdeeld, en als één element opengaat, stopt alles.",
+    "In <strong>parallel</strong> zijn er meerdere wegen: elke tak krijgt de volle spanning, en de stromen tellen op.",
+    "De lampen en de contactdozen van een woning staan parallel: elk krijgt 230 V en werkt onafhankelijk.",
+    "De schakelaar, de vermogensschakelaar en het differentieel staan in serie met wat ze bedienen of beveiligen.",
+    "Hoe meer toestellen men parallel toevoegt, hoe groter de totale stroom van de stroombaan: dat bewaakt de vermogensschakelaar."
+  ],
+  "faq": [
+    { "q": "Waarom gaat de hele lichtslinger uit als één lampje doorbrandt?", "a": "Omdat de lampjes van sommige lichtslingers in serie geschakeld zijn: de stroom gaat na elkaar door elk lampje. Een doorgebrand lampje opent de kring en er gaat geen stroom meer door. In een woning staan de lampen parallel, dus een doorgebrande lamp doet de andere niet uitgaan." },
+    { "q": "Een stekkerdoos gebruiken, is dat toestellen in serie schakelen?", "a": "Nee, een stekkerdoos zet de toestellen parallel: elk krijgt 230 V. Maar hun stromen tellen op in het snoer en in de wandcontactdoos. Een stekkerdoos die een radiator en een waterkoker voedt, kan zo meer te verwerken krijgen dan ze verdraagt en opwarmen." },
+    { "q": "Mag men twee lampen van 115 V in serie op 230 V aansluiten?", "a": "Dat is een slecht idee. De spanning wordt alleen gelijk verdeeld als de twee lampen identiek zijn, en als de ene doorbrandt, gaat de andere ook uit. Gebruik altijd toestellen die voorzien zijn voor de spanning van het net." }
+  ],
+  "sources": [
+    { "label": "Basishandboeken elektrotechniek (schakelingen van weerstanden, wetten van de kringen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Zodra een kring meer dan één element bevat, moet men weten hoe ze met elkaar verbonden zijn: <strong>in serie</strong>, na elkaar, of <strong>parallel</strong>, naast elkaar. Die keuze verandert alles: de spanning die elk toestel krijgt, de stroom in de kabels, en wat er gebeurt als een element defect raakt. Een huishoudelijke installatie gebruikt beide, elk op zijn plaats.</p>
+
+<h2 id="serie">De serieschakeling</h2>
+<p>In serie zijn de elementen achter elkaar verbonden, op <strong>één enkele weg</strong>. De stroom die uit het eerste komt, gaat het tweede binnen, enzovoort. Drie gevolgen:</p>
+<ul>
+  <li><strong>dezelfde stroom</strong> gaat door alle elementen;</li>
+  <li>de <strong>spanning wordt verdeeld</strong> over de elementen: de som van hun spanningen is gelijk aan de voedingsspanning;</li>
+  <li>als een element opengaat (doorgebrande lamp, doorgeknipte draad), <strong>stopt alles</strong>.</li>
+</ul>
+<p>In het beeld van het water is het één buis die na elkaar door meerdere kranen gaat: het volstaat er één dicht te draaien opdat het water nergens meer stroomt.</p>
+<p><a href="lexique.html#resistance">Weerstanden</a> in serie tellen op: <strong>R = R1 + R2 + …</strong> Hoe meer men er toevoegt, hoe kleiner de stroom.</p>
+
+<h2 id="exemple-serie">Voorbeeld: twee lampen in serie</h2>
+<p>Neem twee identieke gloeilampen van 60 W, voorzien voor 230 V. Elk heeft warm een weerstand van ongeveer 880 Ω (R = U² ÷ P = 230 × 230 ÷ 60). In serie op 230 V:</p>
+<ul>
+  <li>krijgt elke lamp maar de helft van de spanning, 115 V;</li>
+  <li>wordt de stroom gehalveerd, ongeveer 0,13 A in plaats van 0,26 A;</li>
+  <li>zet elke lamp nog maar ongeveer een vierde van haar vermogen om: ze geven weinig licht.</li>
+</ul>
+<p>Deze berekening is bij benadering (de weerstand van een gloeidraad verandert met zijn temperatuur), maar de conclusie is duidelijk: lampen in serie werken niet normaal op het net. Met ledlampen is het resultaat nog minder voorspelbaar, want hun elektronica gedraagt zich niet als een eenvoudige weerstand.</p>
+
+<h2 id="parallele">De parallelschakeling</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Vergelijking naast elkaar. In serie: twee lampen op één enkele weg, elk krijgt maar 115 volt, de stroom bedraagt ongeveer 0,13 ampère en ze geven weinig licht. Parallel: elke lamp is met beide geleiders verbonden, krijgt 230 volt en geeft normaal licht.">
+    <rect class="box" x="20" y="15" width="285" height="270" rx="10"/>
+    <rect class="box" x="335" y="15" width="285" height="270" rx="10"/>
+    <text class="b" x="162" y="42" text-anchor="middle">In serie</text>
+    <text class="b" x="477" y="42" text-anchor="middle">Parallel</text>
+    <rect class="box" x="122" y="220" width="80" height="36" rx="8"/>
+    <text x="162" y="243" text-anchor="middle">230 V</text>
+    <path d="M122 238 H50 V100 H95 M135 100 H190 M230 100 H275 V238 H202"/>
+    <circle class="f-warn" cx="115" cy="100" r="20"/>
+    <path d="M101 86 L129 114 M101 114 L129 86"/>
+    <circle class="f-warn" cx="210" cy="100" r="20"/>
+    <path d="M196 86 L224 114 M196 114 L224 86"/>
+    <text class="m" x="115" y="140" text-anchor="middle">115 V</text>
+    <text class="m" x="210" y="140" text-anchor="middle">115 V</text>
+    <path class="acc" d="M50 165 l-6 10 M50 165 l6 10"/>
+    <text class="m" x="60" y="175">0,13 A</text>
+    <text class="m" x="162" y="192" text-anchor="middle">geven weinig licht</text>
+    <rect class="box" x="437" y="220" width="80" height="36" rx="8"/>
+    <text x="477" y="243" text-anchor="middle">230 V</text>
+    <path d="M437 238 H375 V75 H540 M440 75 V110 M440 150 V185 M540 75 V110 M540 150 V185 M440 185 H600 V238 H517"/>
+    <circle class="f-lit" cx="440" cy="130" r="20"/>
+    <path d="M426 116 L454 144 M426 144 L454 116"/>
+    <circle class="f-lit" cx="540" cy="130" r="20"/>
+    <path d="M526 116 L554 144 M526 144 L554 116"/>
+    <text class="m" x="468" y="135">230 V</text>
+    <text class="m" x="568" y="135">230 V</text>
+    <text class="m" x="477" y="208" text-anchor="middle">geven normaal licht</text>
+  </svg>
+  <figcaption>In serie verdelen de twee lampen de 230 V en geven ze weinig licht. Parallel krijgt elke lamp de volle spanning en werkt ze normaal: zo is de woning bekabeld.</figcaption>
+</figure>
+<p>Parallel is elk element rechtstreeks verbonden met beide voedingsgeleiders. Er zijn <strong>meerdere wegen</strong>:</p>
+<ul>
+  <li>elke tak krijgt <strong>de volle spanning</strong> (230 V);</li>
+  <li>elk toestel trekt zijn eigen stroom, en de <strong>stromen tellen op</strong> in de gemeenschappelijke geleiders;</li>
+  <li>als een tak opengaat, <strong>blijven de andere</strong> werken.</li>
+</ul>
+<p>Met water is het een hoofdleiding waarop men meerdere kranen aansluit: elke kraan krijgt de volle druk en gaat onafhankelijk open of dicht, maar de hoofdleiding voert het totale debiet.</p>
+<p>Parallel daalt de totale weerstand wanneer men takken toevoegt: <strong>1/R = 1/R1 + 1/R2 + …</strong> Twee identieke weerstanden parallel geven de helft. Bijvoorbeeld: twee waterkokers van 26 Ω die samen aangesloten zijn, komen overeen met 13 Ω: de stroombaan voert dan 230 ÷ 13 ≈ 17,7 A.</p>
+
+<h2 id="maison">Waarom de woning parallel bekabeld is</h2>
+<p>Alle lampen en alle <a href="lexique.html#prise-de-courant">contactdozen</a> van een woning zijn parallel aangesloten tussen de <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a> (tussen twee fasen op een 3 × 230 V-net). Dat is de enige redelijke oplossing:</p>
+<ul>
+  <li>elk toestel krijgt de 230 V waarvoor het ontworpen is, ongeacht het aantal aangesloten toestellen;</li>
+  <li>men kan het licht in de keuken aansteken zonder dat in de woonkamer, een stofzuiger aansluiten zonder de koelkast uit te schakelen;</li>
+  <li>een doorgebrande lamp of een losgekoppeld toestel onderbreekt de rest van de stroombaan niet.</li>
+</ul>
+<p>Op een contactdozenstroombaan zijn de contactdozen dus met elkaar verbonden (elke geleider met de geleider met dezelfde functie: fase met fase, nulgeleider met nulgeleider, aarding met aarding) en krijgt elke contactdoos 230 V. Zie <a href="prise-de-courant.html">De contactdoos</a>. Op dezelfde manier staan de lampen parallel op dezelfde <a href="lexique.html#retour-lampe">lampdraad</a> wanneer een schakelaar meerdere lampen bedient: zie <a href="simple-allumage.html">De enkelpolige schakeling</a>.</p>
+<p>Keerzijde van de medaille: de stromen tellen op. Een contactdozenstroombaan die een waterkoker (8,7 A), een broodrooster (3,9 A) en een microgolfoven (5,2 A) voedt, voert bijna 18 A. Die totale stroom bewaakt de <a href="disjoncteur.html">vermogensschakelaar</a>.</p>
+
+<h2 id="serie-maison">Waar vindt men serie in huis?</h2>
+<p>Serie is niet verdwenen: ze dient telkens een element alles wat erna komt moet <strong>bedienen of beveiligen</strong>.</p>
+<ul>
+  <li>De <a href="lexique.html#interrupteur">schakelaar</a> staat in serie met de lamp: open onderbreekt hij de enige weg van de stroom.</li>
+  <li>De <a href="lexique.html#disjoncteur">vermogensschakelaar</a> en de smeltzekering staan in serie met de stroombaan die ze beveiligen: als ze opengaan, wordt de hele stroombaan onderbroken.</li>
+  <li>Het <a href="lexique.html#differentiel">differentieel</a> staat in serie met de stroombanen erachter.</li>
+  <li>De kabels zelf staan in serie met de toestellen: hun weerstand neemt een klein deel van de spanning, dat is de spanningsval.</li>
+</ul>
+
+<h2 id="mesures">Serie, parallel en metingen</h2>
+<p>Meettoestellen volgen dezelfde logica: de voltmeter wordt <strong>parallel</strong> aangesloten op wat men meet (zie <a href="tension.html">De spanning</a>), de klassieke ampèremeter <strong>in serie</strong> (zie <a href="courant.html">De stroom</a>). Een <a href="lexique.html#court-circuit">kortsluiting</a>, ten slotte, is niets anders dan een parallelle weg met een bijna verwaarloosbare weerstand: bijna alle stroom stort zich erin, en de vermogensschakelaar moet onderbreken.</p>
+
+<h2 id="schema">Op een schema</h2>
+<p>Op een <a href="lire-unifilaire.html">eendraadsschema</a> worden de punten van eenzelfde stroombaan (contactdozen, lichtpunten) na elkaar langs de kabel getekend. Die tekening betekent niet dat ze in serie staan: elektrisch staan ze allemaal parallel. En zoals altijd: voordat u een stroombaan wijzigt, <strong>schakelt u de stroom uit en gaat u na dat er geen spanning is</strong>.</p>

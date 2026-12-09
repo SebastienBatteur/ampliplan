@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Szenarien, Sensoren und Home Assistant",
+  "pageTitle": "Hausautomation mit Home Assistant: lokal, Energie — Ampliplan",
+  "description": "Szenarien mit Sensoren erstellen, zwischen lokaler Steuerung und Cloud wählen, die Privatsphäre schützen und die Energie mit Home Assistant steuern.",
+  "rubrique": "domotique",
+  "order": 6,
+  "related": ["sans-fil-zigbee-wifi", "domotique-introduction", "puissance-energie", "contacteur-jour-nuit"],
+  "retenir": [
+    "Ein Szenario folgt immer derselben Logik: ein <strong>Auslöser</strong>, <strong>Bedingungen</strong>, <strong>Aktionen</strong>.",
+    "Eine <strong>lokale</strong> Steuerung funktioniert auch ohne Internet weiter und behält Ihre Daten bei Ihnen; die Cloud hängt von einem externen Dienst ab.",
+    "Home Assistant ist eine freie Software, die Geräte vieler Marken und Protokolle auf einem kleinen Computer zu Hause vereint.",
+    "Die Energiesteuerung (Zähler, Photovoltaik, Warmwasserspeicher) schaltet große Lasten: Schütze und Schutzeinrichtungen müssen entsprechend bemessen sein.",
+    "Sicherheitsfunktionen und die Grundbeleuchtung dürfen nie allein von einer Software abhängen."
+  ],
+  "faq": [
+    { "q": "Muss man Informatiker sein, um Home Assistant zu nutzen?", "a": "Für den üblichen Gebrauch nicht: Die Installation auf einem eigenen Gerät ist geführt, und die Szenarien werden in einer grafischen Oberfläche erstellt. Die fortgeschrittenen Funktionen erfordern etwas Übung, und die Community veröffentlicht viele Beispiele." },
+    { "q": "Was passiert, wenn der Hausautomationsserver ausfällt?", "a": "Die Szenarien halten an, aber eine gut geplante Anlage funktioniert manuell weiter: Die Schalter wirken direkt auf die Relais, und die wesentlichen Funktionen hängen nicht vom Server ab. Erstellen Sie regelmäßig Sicherungen der Konfiguration." },
+    { "q": "Kann man den Verbrauch des belgischen digitalen Zählers auslesen?", "a": "Ja, über den P1-Port des digitalen Zählers, nach Aktivierung beim Verteilnetzbetreiber. Ein kleines Modul an diesem Port überträgt die Daten an Home Assistant oder an eine andere Software." }
+  ],
+  "sources": [
+    { "label": "Offizielle Dokumentation von Home Assistant (freie Hausautomationssoftware)." },
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Sind Relais und Sensoren erst einmal eingebaut, entfaltet die <a href="lexique.html#domotique">Hausautomation</a> ihren vollen Nutzen mit den <strong>Szenarien</strong>: Regeln, die automatisch Aktionen aneinanderreihen. Um sie zu erstellen, nutzt man die App des Herstellers oder eine Software, die alle Geräte vereint, wie Home Assistant. Die Wahl zwischen lokaler Steuerung und Cloud ist ebenso wichtig wie die Wahl der Geräte.</p>
+
+<h2 id="scenario">Aufbau eines Szenarios</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 145" role="img" aria-label="Ein Szenario in drei Kästen: Wenn im Flur eine Bewegung erkannt wird (Auslöser), und nur wenn es Nacht ist (optionale Bedingung), dann die Beleuchtung für zwei Minuten auf 20 % einschalten (Aktion).">
+    <text class="b t-acc" x="110" y="22" text-anchor="middle">WENN</text>
+    <text class="b t-acc" x="325" y="22" text-anchor="middle">UND WENN</text>
+    <text class="b t-acc" x="535" y="22" text-anchor="middle">DANN</text>
+    <rect class="box" x="20" y="34" width="180" height="96" rx="10"/>
+    <text class="b" x="110" y="58" text-anchor="middle">Auslöser</text>
+    <text x="110" y="88" text-anchor="middle">Bewegung</text>
+    <text x="110" y="106" text-anchor="middle">im Flur</text>
+    <path d="M200 82 H236 M236 82 l-8 -5 M236 82 l-8 5"/>
+    <rect class="box dash" x="240" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="325" y="58" text-anchor="middle">Bedingung</text>
+    <text x="325" y="88" text-anchor="middle">nur</text>
+    <text x="325" y="106" text-anchor="middle">wenn es Nacht ist</text>
+    <text class="m" x="325" y="122" text-anchor="middle">optional</text>
+    <path d="M410 82 H446 M446 82 l-8 -5 M446 82 l-8 5"/>
+    <rect class="box" x="450" y="34" width="170" height="96" rx="10"/>
+    <rect class="f-acc" x="450" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="535" y="58" text-anchor="middle">Aktion</text>
+    <text x="535" y="88" text-anchor="middle">Licht auf 20 %</text>
+    <text x="535" y="106" text-anchor="middle">für zwei Minuten</text>
+  </svg>
+  <figcaption>Ein Szenario liest sich wie ein Satz: ein Auslöser, optionale Bedingungen, dann Aktionen. Hier schaltet nachts eine Bewegung im Flur die Beleuchtung für zwei Minuten auf 20 % ein.</figcaption>
+</figure>
+<p>Jedes Szenario besteht aus drei Teilen:</p>
+<ul>
+  <li>einem <strong>Auslöser</strong>: ein gedrückter Taster, eine Uhrzeit, der Sonnenuntergang, eine erkannte Bewegung, ein geöffnetes Fenster, eine gemessene Leistung;</li>
+  <li>optionalen <strong>Bedingungen</strong>: „nur wenn es Nacht ist“, „nur wenn niemand zu Hause ist“;</li>
+  <li><strong>Aktionen</strong>: einschalten, ausschalten, schließen, eine Benachrichtigung senden.</li>
+</ul>
+<p>Konkrete Beispiele:</p>
+<ul>
+  <li>„Bei Sonnenuntergang die Rollläden im Erdgeschoss schließen“ (siehe <a href="volets-domotique.html">Rollläden und Hausautomation</a>);</li>
+  <li>„Bleibt ein Fenster länger als zehn Minuten offen, den Thermostat des Raums abschalten“;</li>
+  <li>„Ein langer Druck auf den Taster im Eingang schaltet das ganze Haus aus“;</li>
+  <li>„Nachts schaltet eine Bewegung im Flur die Beleuchtung für zwei Minuten auf 20 % ein“.</li>
+</ul>
+
+<h2 id="capteurs">Die Sensoren</h2>
+<p>Szenarien sind nur so gut wie die verfügbaren Informationen. Übliche Sensoren sind <a href="detecteur-de-mouvement.html">Bewegungs-</a> und Präsenzmelder, Temperatur- und Feuchtefühler, Tür- und Fensterkontakte, Helligkeitssensoren, Wassermelder und die in manche Relais oder Steckdosen eingebauten Messungen der <a href="lexique.html#puissance">Leistung</a>. Viele arbeiten mit Batterie und kommunizieren per Funk: siehe <a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, WLAN: Funk</a>.</p>
+
+<h2 id="local-cloud">Lokal oder Cloud?</h2>
+<table>
+  <thead><tr><th></th><th>Lokale Steuerung</th><th>Steuerung über die Cloud</th></tr></thead>
+  <tbody>
+    <tr><td>Ohne Internet</td><td>Funktioniert weiter</td><td>Eingeschränkte oder ausgefallene Funktionen</td></tr>
+    <tr><td>Reaktionszeit</td><td>Sofort</td><td>Hängt von der Verbindung und vom Server ab</td></tr>
+    <tr><td>Daten</td><td>Bleiben bei Ihnen</td><td>Laufen über die Server des Herstellers</td></tr>
+    <tr><td>Lebensdauer</td><td>Unabhängig vom Hersteller</td><td>An das Fortbestehen des Dienstes gebunden</td></tr>
+    <tr><td>Inbetriebnahme</td><td>Erfordert einen Server zu Hause</td><td>Eine App genügt</td></tr>
+  </tbody>
+</table>
+<p>Ein Online-Dienst kann seine Bedingungen ändern, kostenpflichtig werden oder schließen: Einwandfrei funktionierende Geräte werden dann unbrauchbar. Bei Geräten, die für fünfzehn Jahre in die Wände eingebaut werden, ist die lokale Steuerung eine Absicherung.</p>
+
+<h2 id="vie-privee">Privatsphäre und IT-Sicherheit</h2>
+<p>Ein Präsenzmelder verrät, wann Sie zu Hause sind; eine Verbrauchskurve verrät Ihre Tagesabläufe. Diese Daten verdienen Schutz:</p>
+<ul>
+  <li>bevorzugen Sie Geräte und Software, die lokal arbeiten, und lesen Sie, was der Hersteller mit den Daten macht;</li>
+  <li>nutzen Sie für den Fernzugriff eine verschlüsselte Lösung, statt einen Port Ihres Routers zu öffnen;</li>
+  <li>spielen Sie Updates ein, verwenden Sie starke Passwörter und, wenn möglich, ein separates Netz für die vernetzten Geräte;</li>
+  <li>vermeiden Sie vernetzte Kameras und Mikrofone in den Wohnräumen, wenn Ihnen ihre Funktionsweise undurchsichtig erscheint.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant</h2>
+<p>Home Assistant ist eine freie und kostenlose Software, die auf einem kleinen Computer zu Hause läuft (eigenes Gerät, Mini-PC, Platine wie ein Raspberry Pi). Sie vereint Geräte vieler Marken und Protokolle: WLAN-Relais, Zigbee- oder Z-Wave-Netz über einen Funkstick, Matter-Geräte, KNX-Schnittstelle, Wechselrichter, Ladestation. Damit lassen sich Dashboards, Szenarien (dort Automatisierungen genannt) und eine Energieüberwachung erstellen. Sie funktioniert ohne Internet; ein Fernzugriff ist optional möglich.</p>
+<p>Es gibt weitere Software (zum Beispiel Jeedom, openHAB oder Domoticz) mit derselben Philosophie der lokalen Steuerung.</p>
+
+<h2 id="energie">Die Energie steuern</h2>
+<p>Die Hausautomation wird mit einem digitalen Zähler und Photovoltaikmodulen sehr nützlich: Man kann den Verbrauch in Echtzeit verfolgen und große Verbraucher in die Stunden der Solarproduktion oder in die Niedertarifzeiten verlagern. Beispiele: den Warmwasserspeicher starten, wenn die Module einen Überschuss erzeugen, das Auto je nach Sonne laden, Leistungsspitzen begrenzen.</p>
+<p>Wer weitergehen will, findet in diesen Seiten desselben Autors Einzelheiten zum Energieteil:</p>
+<ul>
+  <li>den digitalen Zähler über seinen P1-Port auslesen: <a href="https://sbg-energy.com/port-p1-compteur">der P1-Port des Zählers</a>;</li>
+  <li>die Zählerdaten in Home Assistant übernehmen: <a href="https://sbg-energy.com/donnees-compteur/#home-assistant">Zählerdaten und Home Assistant</a>;</li>
+  <li>die Energie einer Photovoltaikanlage verwalten: <a href="https://sbg-energy.com/ems-photovoltaique">EMS und Photovoltaik</a>;</li>
+  <li>den Solarüberschuss zum Warmwasserspeicher leiten: <a href="https://sbg-energy.com/routeur-solaire">der Solarrouter</a>.</li>
+</ul>
+<p>Auf der elektrischen Seite ist auf die Leistungen zu achten: Ein Warmwasserspeicher mit 2 400 W nimmt etwa 10 A auf, eine Ladestation deutlich mehr. Solche Lasten schaltet man nicht mit einer kleinen vernetzten Steckdose. Für einen Warmwasserspeicher verwendet man ein <a href="lexique.html#contacteur">Schütz</a> im Verteiler, das vom Hausautomationsmodul gesteuert wird, wie beim <a href="contacteur-jour-nuit.html">Tag/Nacht-Schütz des Warmwasserspeichers</a>. Eine Ladestation dagegen steuert man über ihre eigene Schnittstelle (vom Hersteller vorgesehene Einstellung des Ladestroms), statt ihre Versorgung abzuschalten. Der Stromkreis behält seinen zum Querschnitt passenden Leitungsschutzschalter, und das Schütz erscheint im <a href="lire-unifilaire.html">Einstrich-Schema</a>.</p>
+
+<h2 id="garde-fous">Die Sicherheitsregeln</h2>
+<ul>
+  <li>Die Beleuchtung muss sich immer mit einem Taster einschalten lassen, ohne den Server.</li>
+  <li>Die elektrischen Schutzeinrichtungen (Leitungsschutzschalter, <a href="differentiel.html">Differenzstrom-Schutzeinrichtungen</a>) werden nie durch eine Software ersetzt.</li>
+  <li>Ein Szenario, das einen Motor oder eine Heizung steuert, muss bei einem Ausfall einen sicheren Halt vorsehen.</li>
+  <li>Jede Änderung der Verdrahtung, um Relais oder Schütze hinzuzufügen, erfolgt bei abgeschaltetem Strom, gesichert gegen Wiedereinschalten und nach Feststellen der Spannungsfreiheit; eine neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert.</li>
+</ul>

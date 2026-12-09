@@ -1,0 +1,118 @@
+<!--
+{
+  "title": "Slimme relais en modules",
+  "pageTitle": "Slim relais achter de schakelaar: nulgeleider, bedrading — Ampliplan",
+  "description": "Een slim relais achter een schakelaar of een module op DIN-rail installeren: waarom de nulgeleider nodig is, bedrading, stroomgrenzen en fouten.",
+  "rubrique": "domotique",
+  "order": 2,
+  "related": ["domotique-introduction", "simple-allumage", "telerupteur", "tubes-et-boites"],
+  "retenir": [
+    "Een slim relais moet permanent gevoed worden: het heeft de <strong>fase</strong> en, bijna altijd, de <strong>nulgeleider</strong> in de doos nodig.",
+    "De bestaande schakelaar wordt een gewone stuuringang; het relais voedt de lamp.",
+    "De geschakelde stroom mag nooit hoger zijn dan wat de fabrikant van de module aangeeft, en de stroombaan behoudt haar vermogensschakelaar aangepast aan de doorsnede.",
+    "In het verdeelbord vervangen of vullen de modules op DIN-rail de teleruptors aan wanneer de stroombanen in ster bedraad zijn."
+  ],
+  "faq": [
+    { "q": "Er is geen nulgeleider in mijn schakelaardoos. Wat nu?", "a": "Er bestaan modules “zonder nulgeleider”, die een kleine stroom door de lamp afnemen. Ze vereisen vaak een minimaal vermogen en kunnen sommige ledlampen doen flikkeren. Het alternatief is de module bij het lichtpunt te plaatsen, waar de nulgeleider aanwezig is, of een nulgeleider tot in de doos te trekken." },
+    { "q": "Moet ik de bestaande schakelaar behouden?", "a": "Dat is aan te raden. Verbonden met de ingang van de module blijft hij de lamp aan- en uitschakelen, zelfs zonder netwerk. Een drukknop kan ook, op voorwaarde dat de module daarop ingesteld wordt." },
+    { "q": "Kan een slim relais een boiler of een radiator bedienen?", "a": "Alleen als zijn toelaatbare stroom dat toelaat, met een marge. Voor zware belastingen gebruikt men de module eerder om de spoel van een contactor in het verdeelbord aan te sturen, die de stroom verdraagt." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van slimme relais en modules op DIN-rail (aansluitschema’s, toelaatbare stromen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Het slimme relais is de eenvoudigste instap in de <a href="lexique.html#domotique">domotica</a>: een kleine module achter een schakelaar of bij het lichtpunt, waarmee u de lamp tegelijk met de gewone schakelaar, met een app en met scènes kunt bedienen. Het plaatsen ervan vraagt echter dat u goed begrijpt wat er in de doos gebeurt.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een slim relais bevat drie elementen: een elektronische voeding, een communicatieschakeling (draadloos of bedraad) en een <a href="lexique.html#relais">relais</a>, dat wil zeggen een elektrisch bediend contact. De schakelaar onderbreekt de lamp niet meer rechtstreeks: hij is verbonden met een <strong>ingang</strong> van de module, die zijn standwijziging detecteert en het contact sluit of opent.</p>
+<p>Omdat de elektronica voortdurend naar het netwerk en de schakelaar moet luisteren, wordt de module <strong>continu gevoed</strong>, ook als de lamp uit is. Dat is het grote verschil met een <a href="simple-allumage.html">enkelpolige schakeling</a>, waarbij de schakelaar alleen de fase nodig heeft.</p>
+
+<h2 id="neutre">Waarom de nulgeleider nodig is</h2>
+<p>Om gevoed te worden, moet de module aangesloten zijn tussen de <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a>, zoals elk toestel. In veel installaties bevat de schakelaardoos echter maar twee draden: de fase die aankomt en de <a href="lexique.html#retour-lampe">lampdraad</a> die vertrekt. De nulgeleider gaat rechtstreeks van het verdeelbord of de aftakdoos naar het verlichtingstoestel.</p>
+<p>Er bestaan drie oplossingen:</p>
+<ul>
+  <li><strong>een nulgeleider aanvoeren</strong> in de schakelaardoos, als er een buis is waardoor een extra blauwe geleider getrokken kan worden;</li>
+  <li><strong>de module bij het lichtpunt plaatsen</strong> of in de <a href="lexique.html#boite-de-derivation">aftakdoos</a>, waar fase en nulgeleider aanwezig zijn; de schakelaar bedient de module dan op afstand via de bestaande lampdraad;</li>
+  <li><strong>een module zonder nulgeleider gebruiken</strong>, die zich voedt met een kleine stroom die door de lamp gaat. Hij vereist vaak een minimaal belastingsvermogen en kan ledlampen licht doen flikkeren; de fabrikant levert soms een accessoire (een “bypass”) om dat te verhelpen.</li>
+</ul>
+
+<h2 id="raccordement">De typische aansluiting</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Aansluiting van een slim relais in de schakelaardoos: de fase komt aan bij de schakelaar en bij de klem L van de module, de nulgeleider bij de klem N; de schakelaar stuurt de fase terug naar de ingang S; de uitgang O voedt de lamp. De nulgeleider en de aarding gaan ook rechtstreeks naar de lamp.">
+    <text class="m" x="312" y="22" text-anchor="middle">schakelaardoos</text>
+    <rect class="thin dash" x="200" y="32" width="225" height="190" rx="10"/>
+    <rect class="box" x="20" y="60" width="110" height="210" rx="10"/>
+    <text class="b" x="75" y="86" text-anchor="middle">Verdeelbord</text>
+    <text x="118" y="139" text-anchor="end">L</text>
+    <text x="118" y="194" text-anchor="end">N</text>
+    <text x="118" y="259" text-anchor="end">PE</text>
+    <rect class="box" x="215" y="44" width="130" height="48" rx="10"/>
+    <text class="b" x="280" y="62" text-anchor="middle">Schakelaar</text>
+    <circle cx="250" cy="78" r="3"/>
+    <circle cx="320" cy="78" r="3"/>
+    <line x1="250" y1="78" x2="320" y2="78"/>
+    <rect class="box" x="290" y="110" width="120" height="100" rx="10"/>
+    <text class="s" x="298" y="139">L</text>
+    <text class="s" x="298" y="194">N</text>
+    <text class="s" x="320" y="126" text-anchor="middle">S</text>
+    <text class="s" x="402" y="164" text-anchor="end">O</text>
+    <text class="b" x="350" y="160" text-anchor="middle">Slimme</text>
+    <text class="m" x="350" y="178" text-anchor="middle">module</text>
+    <path class="ph" d="M130 135 H290 M250 135 V92"/>
+    <circle class="f-ink" cx="250" cy="135" r="4"/>
+    <path class="rt" d="M320 92 V110"/>
+    <path class="rt" d="M410 160 H500"/>
+    <path class="n" d="M130 190 H290 M170 190 V240 H470 V200 H500"/>
+    <circle class="f-ink" cx="170" cy="190" r="4"/>
+    <path class="pe" d="M130 255 H485 V230 H500"/>
+    <path class="pe2" d="M130 255 H485 V230 H500"/>
+    <rect class="box" x="500" y="130" width="120" height="120" rx="10"/>
+    <circle class="f-lit" cx="565" cy="180" r="22"/>
+    <path d="M549 164 L581 196 M549 196 L581 164"/>
+    <text class="b" x="565" y="240" text-anchor="middle">Lamp</text>
+    <text class="m" x="140" y="127">fase</text>
+    <text class="m" x="182" y="182">nulgeleider</text>
+    <text class="m" x="430" y="152">uitgang</text>
+    <text class="m" x="200" y="271">aarde</text>
+  </svg>
+  <figcaption>De module wordt permanent gevoed door de fase en de nulgeleider. De schakelaar stuurt alleen nog de fase naar de ingang S; de uitgang O van de module voedt de lamp.</figcaption>
+</figure>
+<p>De klemmen verschillen volgens de fabrikant, maar bijna altijd vindt men dezelfde logica terug:</p>
+<table>
+  <thead><tr><th>Klem van de module</th><th>Aangesloten op</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>L (voeding)</td><td>Fase van de stroombaan</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>N</td><td>Nulgeleider van de stroombaan</td><td>Blauw</td></tr>
+    <tr><td>Ingang (S, SW…)</td><td>Uitgangsklem van de schakelaar; de andere klem van de schakelaar krijgt de fase</td><td>Zwart of grijs</td></tr>
+    <tr><td>Uitgang (O, Q…)</td><td>Klem L van de lamp</td><td>Zwart of grijs</td></tr>
+  </tbody>
+</table>
+<p>De aarding (groen-geel) gaat niet via de module: ze gaat rechtstreeks naar het verlichtingstoestel. Bij sommige modellen moet de ingang een fase krijgen; bij andere aanvaardt hij een potentiaalvrij contact of een zeer lage spanning. Lees altijd de handleiding: een fout op de ingang kan de module vernielen.</p>
+<p>Schakel vóór elke ingreep de stroombaan uit in het verdeelbord, verhinder het opnieuw inschakelen tijdens het werk (etiket, hangslot indien mogelijk) en ga met een geschikte detector op alle draden van de doos na of er geen spanning meer is.</p>
+
+<h2 id="limites">De grenzen van de module respecteren</h2>
+<ul>
+  <li><strong>Toelaatbare stroom</strong>: elke module vermeldt een maximale stroom, vaak verschillend volgens het type belasting. Ledlampen en elektronische transformatoren veroorzaken bij het inschakelen een sterke stroompiek; motoren ook. Houd een marge.</li>
+  <li><strong>Beveiliging van de stroombaan</strong>: de module vervangt de <a href="disjoncteur.html">vermogensschakelaar</a> niet. De stroombaan blijft beveiligd volgens de doorsnede: ten hoogste 16 A bij 1,5 mm². Een module van 10 A op een stroombaan voor contactdozen van 20 A kan dus niet de volledige belasting bedienen die de stroombaan toelaat.</li>
+  <li><strong>Warmte</strong>: een module die in een doos met verschillende verbindingsklemmen opgesloten zit, warmt op, en zijn toelaatbare stroom daalt vaak als de omgevingstemperatuur stijgt. Volg de montagevoorwaarden van de handleiding (type doos, temperatuur, belasting); een diepe doos laat plaats en maakt het opbergen van de draden makkelijker (zie <a href="tubes-et-boites.html">Buizen, mantelbuizen en dozen</a>). De verbindingen moeten bereikbaar blijven (AREI, 5.1.5.1): men werkt een module niet in de pleister weg.</li>
+  <li><strong>Conform materieel</strong>: het AREI beschouwt materieel dat voldoet aan de Belgische regels voor het in de handel brengen als veilig (AREI, 5.1.3.1). Kies een module die in de Europese Unie verkocht wordt met zijn CE-markering, zijn handleiding en zijn volledige kenmerken; wees op uw hoede voor modules zonder merk of documentatie.</li>
+  <li><strong>Zware belastingen</strong>: voor een boiler of een elektrische verwarming stuurt de module eerder de spoel aan van een <a href="lexique.html#contacteur">contactor</a> in het verdeelbord, gedimensioneerd voor de werkelijke stroom.</li>
+</ul>
+
+<h2 id="rail-din">De modules op DIN-rail</h2>
+<p>Dezelfde elektronica bestaat in modulair formaat, om op de rail van het <a href="lexique.html#tableau-electrique">verdeelbord</a> te bevestigen. De relais zijn dan in het verdeelbord gegroepeerd, naast de <a href="telerupteur.html">teleruptors</a> die ze vervangen of aanvullen. Deze aanpak veronderstelt een bedrading <strong>in ster</strong>: elk lichtpunt en elke groep contactdozen heeft een eigen kabel naar het verdeelbord, en de drukknoppen hebben hun eigen stuurgeleiders.</p>
+<p>Voordelen: geen warmte of plaatsgebrek in de muurdozen, een makkelijke toegang bij het herstellen, en een duidelijk schema. Nadeel: deze bedrading moet vanaf de werken voorzien worden, wat bij een lichte renovatie zelden mogelijk is.</p>
+
+<h2 id="schemas">Op de schema’s</h2>
+<p>Een toegevoegd relais wijzigt de werking van de stroombaan. Het AREI vraagt dat de verbindingsdozen op het eendraadsschema en op het <a href="plan-de-position.html">situatieplan</a> staan, en tabel 2.23 voorziet een symbool van “sturingseenheid” voor domotica (het symbool van de schakelaar, met daarboven het type bediening: draadloos, geprogrammeerd, door detectie). Op het <a href="lire-unifilaire.html">eendraadsschema</a> stelt men dus het bediende punt voor met dit symbool en, als goede praktijk, de module zelf; op het plan, de doos die hem bevat. Zo weet wie na u komt waarom een lamp gevoed blijft terwijl de schakelaar open staat. En zoals altijd wordt een nieuwe installatie, net als elke belangrijke wijziging of uitbreiding, gekeurd door een erkend organisme.</p>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>De lampdraad voor een nulgeleider aanzien</strong>: de module lijkt niet te werken, of de lamp blijft zwak branden. Identificeer elke draad vóór het aansluiten.</li>
+  <li><strong>Twee stroombanen door elkaar halen</strong>: de fase van de ene stroombaan en de nulgeleider van een andere nemen kan een differentieel doen uitschakelen, en maakt het uitschakelen van een stroombaan onvolledig.</li>
+  <li><strong>De schakelaar weglaten</strong>: zonder plaatselijke bediening laat een storing van het draadloze netwerk de kamer in het donker.</li>
+  <li><strong>Een blauwe draad als stuurdraad gebruiken</strong>: in een stroombaan met een nulgeleider is blauw daarvoor voorbehouden (AREI, 5.1.6.2), zelfs voor enkele centimeters. En de kleur van een draad bewijst nooit zijn functie: meet vóór het aansluiten.</li>
+</ul>

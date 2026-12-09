@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Erdungswiderstand: Was bedeuten 30 Ω und 100 Ω? — Ampliplan</title>
+<meta name="description" content="Erdungswiderstand des Erders: was er misst, wie man ihn misst und wie Ampliplan die Schwellen von 30 Ω und 100 Ω auslegt.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/resistance-de-terre.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/resistance-de-terre.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/resistance-de-terre.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/resistance-de-terre.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/resistance-de-terre.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/resistance-de-terre.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Der Erdungswiderstand","description":"Erdungswiderstand des Erders: was er misst, wie man ihn misst und wie Ampliplan die Schwellen von 30 Ω und 100 Ω auslegt.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/resistance-de-terre.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Der Erdungswiderstand","item":"https://ampliplan.org/de/apprendre/resistance-de-terre.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Erdungswiderstand: Was bedeuten 30 Ω und 100 Ω? — Ampliplan">
+<meta property="og:description" content="Erdungswiderstand des Erders: was er misst, wie man ihn misst und wie Ampliplan die Schwellen von 30 Ω und 100 Ω auslegt.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/resistance-de-terre.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/resistance-de-terre.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/resistance-de-terre.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/resistance-de-terre.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#controles">Kontrollen, Messungen und Störungen</a></nav>
+  <article>
+  <h1>Der Erdungswiderstand</h1>
+  <p class="lead">Die gesamte Wirksamkeit des Schutzes gegen Fehler beruht auf einem letzten Glied: dem <strong>Erder</strong>, der unter dem Haus vergraben ist. Sein <a href="lexique.html#resistance-de-terre">Erdungswiderstand</a> sagt, wie leicht der Fehlerstrom in den Boden abfließen kann. Er ist eine der Messungen, die die zugelassene Stelle bei der Prüfung durchführt.</p>
+
+<h2 id="principe">Was dieser Wert darstellt</h2>
+<p>Hat ein Gerät der <a href="lexique.html#classe-i">Schutzklasse I</a> einen Fehler (eine Phase, die sein Metallgehäuse berührt), nimmt der Fehlerstrom den Weg über den <a href="lexique.html#conducteur-de-protection">Schutzleiter</a> bis zur Erdungsschiene, dann über den Erder, dann in den Boden. Der Boden ist kein perfekter Leiter: Er setzt dem Stromfluss einen Widerstand entgegen. Diesen Widerstand zwischen dem Erder und der „fernen Erde“ nennt man Erdungswiderstand. Er wird in <a href="lexique.html#ohm">Ohm</a> ausgedrückt.</p>
+<p>Während des Fehlers nimmt das Gehäuse des Geräts eine Spannung gegenüber dem Boden an. Nach dem <a href="resistance-loi-ohm.html">Ohmschen Gesetz</a> entspricht diese Spannung ungefähr dem Erdungswiderstand multipliziert mit dem Ableitstrom. Ein Beispiel zur Veranschaulichung: Ein Ableitstrom von 0,3 A (die Schwelle einer Differenzstrom-Schutzeinrichtung von 300 mA) ergibt etwa 9 V bei einer Erde von 30 Ω, aber 30 V bei einer Erde von 100 Ω. Eine niedrige Erde hält die Fehlerspannungen also niedrig, und die <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> schaltet ab, bevor die Lage gefährlich wird.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Weg des Fehlerstroms: In einem Gerät der Schutzklasse I berührt die Phase das Gehäuse. Der Strom folgt dem Schutzleiter bis zur Erdungsschiene, dann dem Erdungsleiter bis zum in den Boden getriebenen Erder, und verteilt sich im Boden. Der Erdungswiderstand ist der Widerstand, den der Boden diesem Strom entgegensetzt; die Spannung am Gehäuse entspricht ungefähr dem Erdungswiderstand multipliziert mit dem Ableitstrom.">
+    <rect class="box" x="20" y="40" width="150" height="90" rx="10"/>
+    <text class="b" x="95" y="68" text-anchor="middle">Gerät</text>
+    <text class="m" x="95" y="88" text-anchor="middle">Schutzklasse I</text>
+    <text class="s t-bad" x="95" y="112" text-anchor="middle">Phase → Gehäuse</text>
+    <text class="m" x="235" y="58" text-anchor="middle">Schutz-</text>
+    <text class="m" x="235" y="74" text-anchor="middle">leiter</text>
+    <path class="pe" d="M170 85 H300"/>
+    <path class="pe2" d="M170 85 H300"/>
+    <path class="acc thin" d="M205 100 H265 M265 100 l -7 -4 M265 100 l -7 4"/>
+    <rect class="box" x="300" y="55" width="120" height="60" rx="10"/>
+    <text class="b" x="360" y="80" text-anchor="middle">Erdungs-</text>
+    <text class="m" x="360" y="100" text-anchor="middle">schiene</text>
+    <text class="m" x="535" y="70" text-anchor="middle">Spannung am Gehäuse</text>
+    <text class="m" x="535" y="88" text-anchor="middle">≈ R Erde × I Ableitstrom</text>
+    <path class="pe" d="M360 115 V170"/>
+    <path class="pe2" d="M360 115 V170"/>
+    <path class="acc thin" d="M345 125 V160 M345 160 l -4 -7 M345 160 l 4 -7"/>
+    <text class="m" x="375" y="147">Erdungsleiter</text>
+    <path class="thin" d="M15 170 H625"/>
+    <text class="m" x="30" y="192">Boden</text>
+    <rect class="f-ink" x="355" y="170" width="10" height="70"/>
+    <text class="m" x="380" y="212">Erder</text>
+    <path class="acc thin" d="M370 238 L440 262 M440 262 l -9.2 2.1 M440 262 l -5.9 -7.3"/>
+    <path class="acc thin" d="M350 238 L280 262 M280 262 l 9.2 2.1 M280 262 l 5.9 -7.3"/>
+    <path class="acc thin" d="M360 244 V272 M360 272 l -5 -8 M360 272 l 5 -8"/>
+    <text class="m" x="455" y="266">Erdungswiderstand</text>
+  </svg>
+  <figcaption>Bei einem Fehler fließt der Strom über den Schutzleiter und den Erder und verteilt sich dann im Boden. Je kleiner der Erdungswiderstand ist, desto niedriger bleibt die Spannung, die das Gehäuse annimmt.</figcaption>
+</figure>
+<h2 id="seuils">Was die A.O.E.A. sagt und wie Ampliplan sie anwendet</h2>
+<p>Die A.O.E.A. verlangt einen Erdungswiderstand, der „so gering wie möglich“ ist, und für eine Haushaltsanlage <strong>unter 100 Ω</strong> (A.O.E.A., 4.2.3.2). Über 30 Ω bleibt die Anlage zulässig, aber mit zusätzlichen Differenzstrom-Schutzeinrichtungen (A.O.E.A., 4.2.4.3 b). Ein gemeinsamer Erder eines Mehrfamilienhauses (Pflicht für die ab dem 1. Juni 2020 gebauten) muss dagegen bei höchstens 30 Ω bleiben (A.O.E.A., 5.4.2.1 c).</p>
+<p>In der Registerkarte Projekt von Ampliplan geben Sie den „Erdungswiderstand“ in Ohm ein. Die Anwendung bewertet ihn so:</p>
+<table>
+  <thead><tr><th>Gemessener Wert</th><th>Was Ampliplan anzeigt</th></tr></thead>
+  <tbody>
+    <tr><td>30 Ω oder weniger</td><td>Konform, ohne zusätzliche Maßnahme (die Seite „Messungen und Prüfungen“ zeigt die Anforderung „&lt; 100 Ω, über 30 Ω: zusätzliche Maßnahmen“).</td></tr>
+    <tr><td>Mehr als 30 Ω, weniger als 100 Ω</td><td>Zusätzliche Maßnahmen verlangt; Ampliplan prüft die gezeichneten und meldet, was fehlt (Nichtkonformität bei einer ab dem 1. Juni 2023 begonnenen Anlage, davor ein zu prüfender Punkt). Mindestens <strong>zwei</strong> Differenzstrom-Schutzeinrichtungen 30 mA für die Stromkreise, die eine haben müssen, jede mit <strong>höchstens 16 Steckdosen</strong> (ein ortsfestes Gerät oder eine Gruppe ortsfester Geräte mit derselben Steuerung zählt als eine Steckdose); und für die direkt hinter der Haupt-Differenzstrom-Schutzeinrichtung angeschlossenen Stromkreise (ortsfeste Geräte…) eine Differenzstrom-Schutzeinrichtung von <strong>höchstens 100 mA</strong> je Stromkreis oder Gruppe von Stromkreisen (A.O.E.A., 4.2.4.3 b).</td></tr>
+    <tr><td>100 Ω oder mehr</td><td>Nichtkonformität: Für eine Haushaltsanlage verlangt die A.O.E.A. einen Erdungswiderstand unter 100 Ω. Der Erder muss vor der Prüfung verbessert werden.</td></tr>
+  </tbody>
+</table>
+<figure class="illu">
+  <svg viewBox="0 0 640 170" role="img" aria-label="Skala der Schwellen von Ampliplan für den Erdungswiderstand: von 0 bis 30 Ohm konform (Anforderung kleiner oder gleich 30 Ohm); von über 30 bis 100 Ohm Warnung, zusätzliche Maßnahmen werden verlangt (Differenzstrom-Schutzeinrichtungen 30 mA); über 100 Ohm nicht konform, der Erder muss verbessert werden.">
+    <text class="m" x="320" y="36" text-anchor="middle">Erdungswiderstand: Schwellen von Ampliplan</text>
+    <rect class="f-good thin" x="40" y="50" width="180" height="36"/>
+    <rect class="f-warn thin" x="220" y="50" width="190" height="36"/>
+    <rect class="f-bad thin" x="410" y="50" width="190" height="36"/>
+    <text class="b t-good" x="130" y="73" text-anchor="middle">Konform</text>
+    <text class="b" x="315" y="73" text-anchor="middle">Warnung</text>
+    <text class="b t-bad" x="505" y="73" text-anchor="middle">Nicht konform</text>
+    <path class="thin" d="M40 86 V94 M220 86 V94 M410 86 V94"/>
+    <text class="m" x="40" y="110" text-anchor="middle">0 Ω</text>
+    <text class="m" x="220" y="110" text-anchor="middle">30 Ω</text>
+    <text class="m" x="410" y="110" text-anchor="middle">100 Ω</text>
+    <text class="m" x="130" y="134" text-anchor="middle">ohne zusätzliche Maßnahme</text>
+    <text class="m" x="315" y="134" text-anchor="middle">zusätzliche Maßnahmen</text>
+    <text class="s" x="315" y="152" text-anchor="middle">(FI-Schalter 30 mA)</text>
+    <text class="m" x="505" y="134" text-anchor="middle">Erder verbessern</text>
+  </svg>
+  <figcaption>Die drei von Ampliplan angewandten Bereiche (Skala nicht maßstabsgetreu). Zwischen 30 und 100 Ω entscheidet die zugelassene Stelle nach den Bedingungen der A.O.E.A.</figcaption>
+</figure>
+<p>Diese Schwellen wendet die Anwendung an, um Ihnen bei der Vorbereitung der Prüfung zu helfen. Der Zwischenfall zwischen 30 und 100 Ω hängt von den tatsächlich eingebauten Differenzstrom-Schutzeinrichtungen ab: Die zugelassene Stelle entscheidet, da ihr Bericht bescheinigt, dass die Differenzstrom-Schutzeinrichtungen zum gemessenen Erdungswiderstand passen (A.O.E.A., 6.4.6.4).</p>
+
+<h2 id="prise-de-terre">Der Erder selbst</h2>
+<p>Zwei Ausführungen sind in einem Haus üblich:</p>
+<ul>
+  <li>der <a href="lexique.html#boucle-de-terre">Ringerder</a>: ein blanker Kupferleiter (mindestens 35 mm²), der beim Bau auf der Baugrubensohle senkrecht unter den Außenwänden verlegt wird. Er ist <strong>Pflicht</strong> bei jedem neuen Gebäude, dessen Fundamente mindestens 60 cm tief reichen (A.O.E.A., 5.4.2.1 b), und bietet einen großen Kontakt mit dem Boden;</li>
+  <li>der <a href="lexique.html#piquet-de-terre">Staberder</a>: ein in den Boden getriebener Metallstab (mindestens 1,50 m). Die A.O.E.A. sieht ihn als ergänzenden Erder vor, der verwendet wird, wenn kein Ringerder verlegt werden kann, oft in bestehenden Gebäuden, oder wenn der Ringerder keinen ausreichend niedrigen Wert liefert. Mehrere miteinander verbundene und ausreichend voneinander entfernte Staberder senken den Widerstand.</li>
+</ul>
+<p>Der Erder ist über den Erdungsleiter mit der Erdungsschiene des Verteilers verbunden, über einen Erdungsschalter (eine lösbare Klemme), mit dem man ihn für die Messung von der Anlage trennen kann. Siehe <a href="mise-a-la-terre.html">Die Erdung</a>.</p>
+
+<h2 id="variations">Warum der Wert schwankt</h2>
+<ul>
+  <li><strong>Die Bodenart</strong>: Ein lehmiger und feuchter Boden leitet besser als ein sandiger, felsiger oder sehr trockener Boden.</li>
+  <li><strong>Die Jahreszeit</strong>: Nach einem trockenen Sommer ist der Widerstand oft höher als im Winter. Ein Wert knapp unter der Schwelle kann sie einige Monate später überschreiten.</li>
+  <li><strong>Die Alterung</strong>: Eine korrodierte Verbindung zwischen Erdungsleiter und Staberder oder ein schlecht angezogener Erdungsschalter erhöhen den gemessenen Wert.</li>
+  <li><strong>Bauarbeiten</strong>: Eine Terrasse, ein betonierter Weg oder eine Drainage verändern manchmal die Feuchtigkeit um einen Staberder.</li>
+</ul>
+
+<h2 id="mesure">Wie man ihn misst</h2>
+<p>Die Messung erfolgt mit einem <strong>speziellen Gerät</strong> (einem Erdungsmessgerät oder einem Installationstester). Die A.O.E.A. sieht vor, dass er bei jeder Konformitätsprüfung von der zugelassenen Stelle gemessen wird (A.O.E.A., 6.4.5.2); der Installateur misst ihn in der Regel ebenfalls. Es gibt mehrere Methoden: mit Hilfserdern, die in einem Abstand zum Erder in den Boden gesteckt werden, oder mit einer Messzange. Das Prinzip bleibt dasselbe: einen bekannten Strom zwischen dem Erder und dem Boden fließen lassen, die daraus entstehende Spannung messen und daraus den Widerstand ableiten.</p>
+<p>Das ist keine Messung, die man selbst durchführt: Das Öffnen des Erdungsschalters nimmt der ganzen Anlage während der Messung ihren Schutz, und eine schlecht durchgeführte Messung ergibt einen irreführenden Wert.</p>
+
+<h2 id="ameliorer">Wenn die Erde zu hoch ist</h2>
+<p>Der Elektriker prüft zuerst die Verbindungen (Erdungsschalter, Anschluss am Staberder) und fügt dann bei Bedarf zusätzliche Staberder hinzu, die mit dem vorhandenen Erder verbunden werden. Eine neue Messung bestätigt das Ergebnis. Die <a href="liaisons-equipotentielles.html">Potentialausgleichsverbindungen</a> ersetzen keinen guten Erder: Sie verbinden die Körper miteinander, aber die Ableitung in den Boden bleibt Sache des Erders.</p>
+<p>In <a href="../../app/">Ampliplan</a> wird eine neue Anlage ohne gezeichneten Erder als nicht konform gemeldet; bei einer bestehenden Anlage verlangt die Anwendung, sein Vorhandensein vor Ort festzustellen und seinen Widerstand zu messen. Siehe auch <a href="controle-organisme-agree.html">Die Prüfung durch eine zugelassene Stelle</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Der Erdungswiderstand gibt an, wie leicht der Fehlerstrom vom Erder in den Boden übergeht.</li><li>Je <strong>kleiner</strong> er ist, desto niedriger bleibt die Spannung, die an einem fehlerhaften Körper auftritt.</li><li>Die A.O.E.A. verlangt in einer Haushaltsanlage weniger als <strong>100 Ω</strong>; über <strong>30 Ω</strong> werden zusätzliche Differenzstrom-Schutzeinrichtungen verlangt. Ampliplan wendet diese beiden Schwellen an.</li><li>Der Erder ist ein Ringerder auf der Baugrubensohle (Pflicht bei einem neuen Gebäude mit ausreichend tiefen Fundamenten) oder Staberder; der Wert schwankt mit der Bodenfeuchte.</li><li>Die Messung erfolgt mit einem speziellen Gerät, durch den Installateur oder die zugelassene Stelle.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Meine Erde hat 45 Ω: Ist das schlimm?</summary><div>Ein Wert zwischen 30 und 100 Ω bleibt nach der A.O.E.A. zulässig, sofern die für diesen Fall vorgesehenen zusätzlichen Differenzstrom-Schutzeinrichtungen vorhanden sind (A.O.E.A., 4.2.4.3 b); ohne sie ist die Anlage nicht konform. Ampliplan prüft diese Differenzstrom-Schutzeinrichtungen im Schema und meldet, was fehlt. Prüfen Sie die Bedingungen der A.O.E.A. mit Ihrem Installateur oder der zugelassenen Stelle, und klären Sie, ob der Erder verbessert werden kann.</div></details>
+    <details><summary>Wie verbessert man eine zu hohe Erde?</summary><div>Meist durch das Hinzufügen eines oder mehrerer miteinander verbundener Staberder, durch Prüfen der Verbindungen des Erdungsleiters oder durch Instandsetzen eines korrodierten Erders. Das ist Arbeit für einen Elektriker, gefolgt von einer neuen Messung.</div></details>
+    <details><summary>Kann man die Erde an eine Wasserleitung anschließen?</summary><div>Nein, eine Rohrleitung ist kein Erder: In einer Haushaltsanlage lässt die A.O.E.A. nur die von ihr beschriebenen Erder zu (Ringerder, waagerecht vergrabener Leiter, Stäbe, Staberder oder senkrecht eingetriebener Leiter) (A.O.E.A., 5.4.2.1). Die metallenen Rohrleitungen werden über die Potentialausgleichsverbindungen mit der Erdungsschiene verbunden.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft.</li><li>Ampliplan: Regeln zum Erdungswiderstand (30 Ω und 100 Ω) und Seite „Messungen und Prüfungen“ des gedruckten Dossiers.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="resistance-isolement.html">← Der Isolationswiderstand</a><a class="next" href="test-differentiel.html">Eine Differenzstrom-Schutzeinrichtung prüfen →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="mise-a-la-terre.html">Die Erdung</a><span>Wozu die Erde einer Anlage dient, Ringerder oder Staberder, Rolle von Erdungsschalter und Erdungsschiene und anzustrebende Werte des Erdungswiderstands.</span></li><li><a href="differentiel.html">Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA)</a><span>Wie eine Differenzstrom-Schutzeinrichtung arbeitet, warum in Belgien 300 mA am Anfang und 30 mA für manche Stromkreise, und die Typen AC, A, F und B.</span></li><li><a href="controle-organisme-agree.html">Die Prüfung durch eine zugelassene Stelle</a><span>Neue Anlage, Änderung oder Verkauf: wozu die Prüfung durch eine zugelassene Stelle dient, welche Unterlagen vorzubereiten sind und was gemessen wird.</span></li><li><a href="liaisons-equipotentielles.html">Die Potentialausgleichsverbindungen</a><span>Haupt- und zusätzliche Potentialausgleichsverbindungen: welche Leitungen und Metallteile mit der Erde verbunden werden und warum im Badezimmer.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Kontrollen, Messungen und Störungen</h2><ul class="learn-list"><li><a href="controle-organisme-agree.html">Die Prüfung durch eine zugelassene Stelle</a><span>Neue Anlage, Änderung oder Verkauf: wozu die Prüfung durch eine zugelassene Stelle dient, welche Unterlagen vorzubereiten sind und was gemessen wird.</span></li><li><a href="continuite.html">Die Durchgängigkeitsmessung</a><span>Wozu die Durchgängigkeitsmessung der Schutzleiter und Potentialausgleichsverbindungen dient, wie sie abläuft und woran sie scheitert.</span></li><li><a href="resistance-isolement.html">Der Isolationswiderstand</a><span>Was der Isolationswiderstand einer elektrischen Anlage misst, warum er sinkt (Feuchtigkeit, beschädigtes Kabel) und welchen Wert die A.O.E.A. verlangt.</span></li><li><a href="test-differentiel.html">Eine Differenzstrom-Schutzeinrichtung prüfen</a><span>Die Prüftaste einer Differenzstrom-Schutzeinrichtung, die Prüfung mit dem Messgerät und die Auslösezeit: was jede Prüfung zeigt und was Ampliplan erwartet.</span></li><li><a href="differentiel-qui-saute.html">Die Differenzstrom-Schutzeinrichtung löst aus: Was tun?</a><span>Ihr FI-Schalter löst aus und hält nicht mehr? Ein einfaches, vorsichtiges Vorgehen, um Gerät oder Stromkreis zu finden, und wann ein Elektriker nötig ist.</span></li><li><a href="disjoncteur-qui-saute.html">Der Leitungsschutzschalter löst aus: Was tun?</a><span>Ein auslösender Leitungsschutzschalter meldet Überlast oder Kurzschluss. Wie man sie unterscheidet, das schuldige Gerät findet, wann ein Elektriker nötig ist.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

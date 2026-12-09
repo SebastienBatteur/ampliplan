@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Drahtgebundene Bussysteme (KNX und andere)",
+  "pageTitle": "Der KNX-Bus erklärt: Kabel, Versorgung, Programmierung — Ampliplan",
+  "description": "Wie ein drahtgebundener Hausautomationsbus wie KNX funktioniert: eigenes Buskabel, Versorgung mit Kleinspannung, Adressen, Programmierung und Verlegeregeln.",
+  "rubrique": "domotique",
+  "order": 3,
+  "related": ["domotique-introduction", "preparer-cablage-domotique", "organiser-tableau", "volets-domotique"],
+  "retenir": [
+    "Ein Bus verbindet alle Taster, Sensoren und Aktoren über <strong>ein und dasselbe</strong> Kommunikationskabel, getrennt von der 230-V-Verkabelung.",
+    "Bei KNX wird der Bus mit Kleinspannung (etwa 30 V Gleichspannung) von einer eigenen Spannungsversorgung im Verteiler gespeist.",
+    "Die Aktoren (Relais, Dimmer, Rollladensteuerungen) befinden sich im Verteiler; jeder Laststromkreis führt sternförmig zu seinem Punkt.",
+    "Ohne <strong>Programmierung</strong> funktioniert nichts: Das Projekt und die Adressen müssen aufbewahrt werden, sie gehören zum Dossier der Anlage.",
+    "Die Laststromkreise folgen allen Regeln der A.O.E.A.: zum Querschnitt passender Leitungsschutzschalter, Differenzstrom-Schutzeinrichtung, Erde."
+  ],
+  "faq": [
+    { "q": "Darf das Buskabel im selben Rohr wie die 230-V-Kabel verlegt werden?", "a": "Der Bus ist ein Stromkreis mit Sicherheitskleinspannung: Die A.O.E.A. verlangt, dass er von den anderen Stromkreisen getrennt ist, entweder durch einen Abstand von mindestens 10 mm, durch eine zusätzliche Isolierung seiner Leiter (Mantel, Rohr) oder durch eine Isolierung, die für die höchste Spannung ausgelegt ist (A.O.E.A., 4.2.5.3 c). Die Hersteller geben an, was ihr Kabel erlaubt. In der Praxis verwendet man getrennte Rohre und mischt die Leiter in den Dosen nicht: Das ist sicherer und einfacher zu prüfen und zu reparieren." },
+    { "q": "Was passiert, wenn die Spannungsversorgung des Busses ausfällt?", "a": "Die Taster und Sensoren kommunizieren nicht mehr, und die Aktoren behalten in der Regel ihren letzten Zustand oder nehmen den in ihrer Parametrierung vorgesehenen Zustand an. Deshalb ist die Spannungsversorgung des Busses ein hochwertiges Gerät, das im Verteiler sitzt und durch einen eigenen Leitungsschutzschalter geschützt ist." },
+    { "q": "Braucht man einen Fachmann, um eine KNX-Anlage zu programmieren?", "a": "Die Programmierung erfolgt mit einer eigenen Software und erfordert eine Schulung. Viele Privatpersonen überlassen diesen Schritt einem Systemintegrator. Das Wichtigste ist, am Ende der Arbeiten die Projektdatei zu erhalten." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Installationsunterlagen der Hersteller von KNX-Geräten (zum Beispiel ABB und Siemens: Buskabel, Versorgung mit SELV, Topologie ohne Schleife); Software ETS der KNX-Vereinigung." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">In einer klassischen Anlage ist jeder Schalter über 230-V-Drähte mit der Lampe verbunden, die er schaltet. Mit einem drahtgebundenen <a href="lexique.html#bus">Bus</a> sind alle Taster, Sensoren und Module über <strong>ein einziges Kommunikationskabel</strong> verbunden, und es sind Nachrichten, die darüber laufen. Einer der am weitesten verbreiteten offenen Busse ist <a href="lexique.html#knx">KNX</a>, ein genormtes System, das von zahlreichen Herstellern unterstützt wird.</p>
+
+<h2 id="principe">Das Prinzip des Busses</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Prinzip eines drahtgebundenen Busses: Ein Taster, ein Melder und ein Fühler sind an dasselbe Buskabel mit Kleinspannung angeschlossen, das zum Verteiler zur Spannungsversorgung des Busses und zu den Aktoren führt. Der Taster sendet die Nachricht Wohnzimmer ein; der Aktor schaltet die 230 V, und jede Lampe hat ihr eigenes Kabel bis zum Verteiler.">
+    <rect class="box" x="40" y="30" width="110" height="40" rx="10"/>
+    <text x="95" y="55" text-anchor="middle">Taster</text>
+    <rect class="box" x="190" y="30" width="110" height="40" rx="10"/>
+    <text x="245" y="55" text-anchor="middle">Melder</text>
+    <rect class="box" x="340" y="30" width="110" height="40" rx="10"/>
+    <text x="395" y="55" text-anchor="middle">Fühler</text>
+    <path class="acc" d="M40 110 H600 M95 70 V110 M245 70 V110 M395 70 V110 M125 110 V172 M415 110 V172"/>
+    <text class="s t-acc" x="105" y="95">„Wohnzimmer ein“</text>
+    <text class="m" x="620" y="100" text-anchor="end">Buskabel (Kleinspannung)</text>
+    <rect class="box" x="40" y="140" width="580" height="95" rx="10"/>
+    <text class="b" x="55" y="160">Verteiler</text>
+    <rect class="box" x="60" y="172" width="130" height="50" rx="10"/>
+    <text class="b" x="125" y="193" text-anchor="middle">Versorgung</text>
+    <text class="m" x="125" y="210" text-anchor="middle">des Busses</text>
+    <rect class="box" x="230" y="172" width="370" height="50" rx="10"/>
+    <text class="b" x="415" y="193" text-anchor="middle">Aktoren (Relais)</text>
+    <text class="m" x="415" y="210" text-anchor="middle">schalten die 230 V</text>
+    <path class="ph" d="M330 222 V256 M415 222 V256 M500 222 V256"/>
+    <circle class="f-lit" cx="330" cy="270" r="14"/>
+    <path d="M320 260 L340 280 M320 280 L340 260"/>
+    <circle cx="415" cy="270" r="14"/>
+    <path d="M405 260 L425 280 M405 280 L425 260"/>
+    <circle cx="500" cy="270" r="14"/>
+    <path d="M490 260 L510 280 M490 280 L510 260"/>
+    <text class="m" x="308" y="274" text-anchor="end">Wohnzimmer</text>
+    <text class="m" x="60" y="274">230-V-Kreise sternförmig</text>
+  </svg>
+  <figcaption>Die Taster und Sensoren senden nur Nachrichten über das Buskabel. Nur die Aktoren im Verteiler schalten die 230 V, und jeder Lichtpunkt hat sein eigenes Kabel bis zum Verteiler.</figcaption>
+</figure>
+<p>Stellen Sie sich ein Gespräch auf einer gemeinsamen Leitung vor. Wenn Sie einen Taster drücken, sendet dieser eine kurze Nachricht über den Bus: „Gruppe Wohnzimmer einschalten“. Alle Geräte hören sie, aber nur der betroffene Aktor im Verteiler schließt das Relais des Wohnzimmerstromkreises. Der Taster führt nie den Strom der Lampe.</p>
+<p>Zwei Gerätefamilien sind an den Bus angeschlossen:</p>
+<ul>
+  <li>die <strong>Sensoren</strong>: Taster, Präsenzmelder, Temperaturfühler, Wetterstationen, Fensterkontakte;</li>
+  <li>die <strong>Aktoren</strong>: Relaismodule, Dimmer, <a href="volets-domotique.html">Rollladensteuerungen</a>, Heizungsventile. Sie sitzen meist auf der Hutschiene im Verteiler.</li>
+</ul>
+<p>Bei KNX ist die Intelligenz verteilt: Jedes Gerät hat seine eigene Elektronik und kennt seine Aufgabe. Eine zentrale Steuerung ist nicht zwingend nötig; ein defektes Gerät hindert die anderen in der Regel nicht am Funktionieren (ein Kurzschluss auf dem Kabel dagegen legt die ganze Linie lahm).</p>
+
+<h2 id="alimentation">Die Spannungsversorgung des Busses</h2>
+<p>Laut den Unterlagen der Hersteller wird der KNX-Bus mit <a href="lexique.html#tbts">Sicherheitskleinspannung</a> (SELV) von etwa 30 V Gleichspannung gespeist, und zwar von einer <strong>eigenen Spannungsversorgung</strong>, die im <a href="lexique.html#tableau-electrique">Verteiler</a> eingebaut ist. Wie jeder SELV-Stromkreis ist der Bus weder mit der Erde noch mit anderen Stromkreisen verbunden (A.O.E.A., 4.2.5.5 c). Diese Spannung dient gleichzeitig dazu, die Nachrichten zu übertragen und die Elektronik der Taster und Sensoren zu versorgen. Die Aktoren hingegen schalten die 230 V der Laststromkreise.</p>
+<p>Die Spannungsversorgung ist selbst ein 230-V-Gerät: Sie ist an einen Stromkreis angeschlossen, der durch einen <a href="disjoncteur.html">Leitungsschutzschalter</a> geschützt ist, oft zusammen mit einem etwaigen Server oder Gateway. Eine Spannungsversorgung kann nur eine begrenzte Zahl von Geräten speisen; eine große Anlage wird in mehrere Linien aufgeteilt, jede mit ihrer eigenen Spannungsversorgung, die durch Koppler verbunden sind.</p>
+
+<h2 id="cable">Das Buskabel</h2>
+<p>Der Bus verwendet ein spezielles Kabel mit verdrillten Adernpaaren, oft an seinem grünen Mantel zu erkennen. Es enthält üblicherweise zwei Paare: Ein Paar (rot für Plus, schwarz für Minus) dient dem Bus, das andere bleibt in Reserve. Einige übliche Verlegeregeln:</p>
+<ul>
+  <li><strong>keine Schleife</strong>: Laut den Herstellern wird der Bus als Linie, Baum oder Stern verkabelt, aber das Kabel wird nie in sich geschlossen;</li>
+  <li><strong>begrenzte Länge</strong> pro Linie und begrenzter Abstand zwischen der Spannungsversorgung und den Geräten, gemäß den Werten des Herstellers;</li>
+  <li><strong>Trennung von den 230 V</strong>: Die A.O.E.A. schreibt eine Schutztrennung zwischen einem SELV-Stromkreis und den anderen Stromkreisen vor (mindestens 10 mm, zusätzliche Isolierung oder Isolierung für die höchste Spannung: A.O.E.A., 4.2.5.3 c); in der Praxis getrennte Rohre und keine gemischten Leiter in den Dosen;</li>
+  <li><strong>Kennzeichnung</strong>: Das Buskabel muss sich von Telefon- oder Netzwerkkabeln unterscheiden lassen, damit ein späterer Handwerker nichts anderes daran anschließt.</li>
+</ul>
+
+<h2 id="puissance">Die Laststromkreise</h2>
+<p>Bei einem Bus ist jede Bedienstelle mit dem Bus verbunden, und jeder Lichtpunkt, jede Gruppe geschalteter Steckdosen oder jeder Rollladen ist <strong>sternförmig</strong> mit dem Verteiler verbunden, über sein eigenes 230-V-Kabel bis zum Ausgang des Aktors. Diese Stromkreise bleiben gewöhnliche Stromkreise: Der Leitungsschutzschalter passt zum Querschnitt (höchstens 16 A bei 1,5 mm², höchstens 20 A bei 2,5 mm²), die Beleuchtungs- und Steckdosenstromkreise liegen in einer neuen Wohnung hinter einer <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> von 30 mA (A.O.E.A., 4.2.4.3 b), und die Erde begleitet jedes Kabel.</p>
+<p>Jeder Ausgang eines Aktors hat einen Höchststrom: Ein 10-A-Relaismodul schaltet keinen Backofen mit 3 500 W. Bei großen Lasten steuert der Aktor ein <a href="lexique.html#contacteur">Schütz</a>. Das <a href="lire-unifilaire.html">Einstrich-Schema</a> zeigt die geschalteten Stromkreise und ihre Schutzeinrichtungen; die Aktoren und Schütze darin einzuzeichnen (mit einem in der Legende festgelegten Schaltzeichen) ist unerlässlich, um die Anlage zu verstehen; siehe auch <a href="organiser-tableau.html">Den Verteiler ordnen</a>, denn ein Verteiler mit Hausautomation braucht viel Platz.</p>
+
+<h2 id="programmation">Die Programmierung</h2>
+<p>Eine neue KNX-Anlage tut nichts, solange sie nicht programmiert ist. Man verwendet eine spezielle Software (ETS, herausgegeben von der KNX-Vereinigung), um:</p>
+<ol>
+  <li>jedem Gerät eine <strong>physikalische Adresse</strong> zu geben, die es auf dem Bus kennzeichnet;</li>
+  <li><strong>Gruppenadressen</strong> anzulegen, die eine Funktion („Licht Küche“) mit den Tastern, die sie bedienen, und mit dem Ausgang, der sie ausführt, verbinden;</li>
+  <li>die <strong>Parameter</strong> einzustellen: Dauer eines Treppenlichtautomaten, Verhalten bei Wiederkehr der Spannung, Laufzeit eines Rollladens.</li>
+</ol>
+<p>Die Projektdatei ist wertvoll: Ohne sie läuft eine Änderung der Anlage fast darauf hinaus, alles neu zu programmieren. Verlangen Sie sie am Ende der Arbeiten und bewahren Sie sie mit der Liste der Adressen beim <a href="dossier-installation.html">Dossier der Anlage</a> auf.</p>
+
+<h2 id="autres-systemes">Die anderen drahtgebundenen Systeme</h2>
+<p>KNX ist nicht der einzige Bus. Genannt seien, ohne sie zu vergleichen:</p>
+<ul>
+  <li><strong>DALI</strong>, ein Bus speziell für das Schalten und Dimmen der Beleuchtung, häufig in Büros;</li>
+  <li><strong>Modbus</strong>, viel verwendet, um Zähler, Wechselrichter oder Wärmepumpen auszulesen;</li>
+  <li><strong>herstellereigene Systeme</strong> (zum Beispiel Niko Home Control oder Loxone), mit eigenem Buskabel und eigenem Konfigurationswerkzeug.</li>
+</ul>
+<p>Das Prinzip ist dasselbe: ein Kommunikationskabel mit Kleinspannung, Aktoren im Verteiler und sternförmige Laststromkreise. Was sich ändert, ist die Offenheit: Bei einem offenen System arbeiten Geräte verschiedener Marken zusammen, und jeder geschulte Systemintegrator kann die Anlage übernehmen.</p>
+
+<h2 id="securite">Sicherheit</h2>
+<p>Der Bus selbst führt Kleinspannung, aber die Aktoren und die Laststromkreise führen 230 V. Schalten Sie die betroffenen Stromkreise im Verteiler ab, verhindern Sie ihr Wiedereinschalten während der Arbeit und stellen Sie die Spannungsfreiheit fest, bevor Sie eingreifen. Eine neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer <a href="lexique.html#organisme-agree">zugelassenen Stelle</a> kontrolliert, auf der Grundlage von Schemata, mit denen sich jeder Stromkreis verfolgen lassen muss.</p>

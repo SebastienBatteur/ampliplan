@@ -1,0 +1,120 @@
+<!--
+{
+  "title": "What is electricity?",
+  "pageTitle": "What is electricity? The basics explained — Ampliplan",
+  "description": "Electricity explained simply: electrons, closed circuit, voltage, current and power, with the water analogy and its limits. The starting point.",
+  "rubrique": "bases",
+  "order": 1,
+  "related": ["tension", "courant", "puissance-energie", "simple-allumage"],
+  "retenir": [
+    "Electric current is a movement of charges (electrons in a copper wire).",
+    "It only flows in a <strong>closed circuit</strong>: out through the phase, back through the neutral.",
+    "Four quantities are enough to start with: <strong>voltage</strong> (V), <strong>current</strong> (A), <strong>resistance</strong> (Ω) and <strong>power</strong> (W).",
+    "The water analogy helps understanding, but electricity does not “flow” out of an open wire and it acts on the human body: always switch off the power before working."
+  ],
+  "faq": [
+    { "q": "Do the electrons travel from the power station to my lamp?", "a": "No. In a wire, electrons move forward very slowly and, with alternating current, they mostly go back and forth on the spot. What travels almost instantly is the push (the energy), as in a pipe already full of water: water comes out of the tap as soon as it is opened." },
+    { "q": "Why does a bird sitting on a power line not get a shock?", "a": "Because it touches only one wire: there is no voltage difference between its two feet, so no current flows through it. A person who touches a phase with their feet on the ground, however, closes a circuit to earth." },
+    { "q": "Is household electricity dangerous even at 230 V?", "a": "Yes. A current of a few tens of milliamperes through the body can be fatal. That is why today’s installations have earthing, a main RCD and 30 mA RCDs (in particular for sockets, lighting and the bathroom). They greatly reduce the risk without removing it: so always switch off the circuit before any work." }
+  ],
+  "sources": [
+    { "label": "Basic physics and electrical engineering textbooks (concepts of charge, current, voltage)." },
+    { "label": "Electrical units (V, A, W, Wh): sbg-energy.com", "url": "https://sbg-energy.com/unites-electriques" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Electricity runs the house, but you cannot see it. Yet to wire a lamp, choose a cable or understand why a circuit breaker trips, a few simple ideas are enough: charges that move, a closed circuit, and four quantities that can be measured. This article lays these foundations; the following ones go into each quantity in detail.</p>
+
+<h2 id="charges">Charges that move</h2>
+<p>All matter is made of atoms, with a nucleus and electrons around it. In metals such as copper, some electrons are loosely bound to their atom: they can move from one atom to another. When they are all pushed in the same direction, you get an electric <a href="lexique.html#courant">current</a>.</p>
+<p>Materials fall into two families:</p>
+<ul>
+  <li><strong>conductors</strong>, which let current through: copper, aluminium, most metals, but also tap water and the human body;</li>
+  <li><strong>insulators</strong>, which block it: the PVC of sheaths, rubber, glass, porcelain, dry air.</li>
+</ul>
+<p>An electrical cable combines the two: a copper core to conduct, a plastic covering to insulate and protect.</p>
+
+<h2 id="circuit">The closed circuit</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 260" role="img" aria-label="Closed circuit: the phase leaves the board, passes through the closed switch and reaches the lit lamp; the neutral brings the current back from the lamp to the board. Arrows show the current making a complete loop.">
+    <rect class="box" x="20" y="50" width="120" height="180" rx="10"/>
+    <text class="b" x="75" y="78" text-anchor="middle">Board</text>
+    <text class="m" x="75" y="150" text-anchor="middle">230 V</text>
+    <text x="128" y="105" text-anchor="end">L</text>
+    <text x="128" y="205" text-anchor="end">N</text>
+    <path class="ph" d="M140 100 H290"/>
+    <path class="ph" d="M340 100 H560 V128"/>
+    <circle cx="290" cy="100" r="3"/>
+    <circle cx="340" cy="100" r="3"/>
+    <line x1="290" y1="100" x2="340" y2="100"/>
+    <text class="m" x="315" y="124" text-anchor="middle">closed switch</text>
+    <circle class="f-lit" cx="560" cy="150" r="22"/>
+    <path d="M545 135 L575 165 M545 165 L575 135"/>
+    <text class="b" x="528" y="145" text-anchor="end">lamp on</text>
+    <path class="n" d="M560 172 V200 H140"/>
+    <path class="acc" d="M268 100 l-10 -6 M268 100 l-10 6 M455 100 l-10 -6 M455 100 l-10 6 M345 200 l10 -6 M345 200 l10 6"/>
+    <text class="m" x="155" y="88">phase: outward</text>
+    <text class="m" x="350" y="222" text-anchor="middle">neutral: current returns</text>
+    <text class="t-acc" x="330" y="165" text-anchor="middle">the current makes a complete loop</text>
+  </svg>
+  <figcaption>A closed circuit: the current goes out through the phase, passes through the lamp and comes back through the neutral. Opening the switch breaks the loop, and the lamp goes out.</figcaption>
+</figure>
+<p>Current only flows if it can make a complete loop: leave the source, pass through the appliance and come back to the source. This is called a closed <a href="lexique.html#circuit">circuit</a>. In a house, the outward path is the <a href="lexique.html#phase">phase</a> and the return path is the <a href="lexique.html#neutre">neutral</a> (on Belgian networks without neutral, a second phase: see <a href="alternatif-mono-tri.html">single-phase and three-phase</a>).</p>
+<p>A switch does nothing more than open or close this loop. Open, it breaks the path: no more current, the lamp goes out. Closed, it restores it. That is the whole principle of <a href="simple-allumage.html">one-way switching</a>.</p>
+<p>If the current finds a shorter path than intended, without going through an appliance, it is a <a href="lexique.html#court-circuit">short circuit</a>: the current becomes huge and the circuit breaker must cut off immediately. If the path goes through a person, it is an <a href="lexique.html#electrisation">electric shock</a>.</p>
+
+<h2 id="grandeurs">Four quantities to understand everything</h2>
+<table>
+  <thead><tr><th>Quantity</th><th>Symbol</th><th>Unit</th><th>What it describes</th></tr></thead>
+  <tbody>
+    <tr><td>Voltage</td><td>U</td><td>volt (V)</td><td>The “push” between two points</td></tr>
+    <tr><td>Current (intensity)</td><td>I</td><td>ampere (A)</td><td>The amount of charge passing each second</td></tr>
+    <tr><td>Resistance</td><td>R</td><td>ohm (Ω)</td><td>How hard it is for the current to pass</td></tr>
+    <tr><td>Power</td><td>P</td><td>watt (W)</td><td>The energy converted each second (heat, light, movement)</td></tr>
+  </tbody>
+</table>
+<p>They are linked by two formulas used every day: <strong>U = R × I</strong> (<a href="resistance-loi-ohm.html">Ohm’s law</a>) and <strong>P = U × I</strong> (<a href="puissance-energie.html">power</a>). With them, you can calculate the current of a kettle, the cross-section of a cable or the consumption of a lamp. A summary table of units can also be found on the <a href="https://sbg-energy.com/unites-electriques">electrical units</a> page.</p>
+
+<h2 id="eau">The water analogy</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Water analogy: a pump pushes water around a closed loop of pipe. The pump’s pressure corresponds to voltage, the flow in the pipe to current, a half-closed tap to resistance, and a paddle wheel turned by the water to power.">
+    <path class="acc" d="M110 120 V60 H280 M320 60 H540 V122 M540 178 V240 H110 V180"/>
+    <circle class="box" cx="110" cy="150" r="30"/>
+    <path class="f-ink" d="M110 136 L98 160 L122 160 Z"/>
+    <text class="b" x="152" y="145">pump</text>
+    <text class="m" x="152" y="163">pressure = voltage</text>
+    <path class="f-acc" d="M280 46 L320 74 L320 46 L280 74 Z"/>
+    <text class="m" x="300" y="34" text-anchor="middle">half-closed tap</text>
+    <text class="m" x="300" y="96" text-anchor="middle">= resistance</text>
+    <circle class="box" cx="540" cy="150" r="28"/>
+    <path class="thin" d="M512 150 H568 M540 122 V178 M520 130 L560 170 M520 170 L560 130"/>
+    <text class="b" x="498" y="145" text-anchor="end">paddle wheel</text>
+    <text class="m" x="498" y="163" text-anchor="end">work = power</text>
+    <path d="M195 60 l-10 -6 M195 60 l-10 6 M430 60 l-10 -6 M430 60 l-10 6 M540 100 l-6 -10 M540 100 l6 -10 M330 240 l10 -6 M330 240 l10 6 M110 210 l-6 10 M110 210 l6 10"/>
+    <text class="m" x="325" y="266" text-anchor="middle">flow (litres per second) = current</text>
+  </svg>
+  <figcaption>Like water in a closed loop, current needs a push (the voltage), flows at a certain rate (the current), is slowed by resistance and does work (the power).</figcaption>
+</figure>
+<p>To picture these quantities, a circuit is often compared to a water system:</p>
+<ul>
+  <li><strong>voltage</strong> is the water pressure (the pressure difference between the inlet and the outlet of a pipe);</li>
+  <li><strong>current</strong> is the flow, in litres per second;</li>
+  <li><strong>resistance</strong> is the narrowness of the pipe or a half-closed tap;</li>
+  <li><strong>power</strong> is the work the water can do, for example by turning a wheel: it takes both pressure and flow.</li>
+</ul>
+<p>This picture is useful, but it has its limits:</p>
+<ul>
+  <li>a cut wire does not “leak”: without a closed circuit, no current comes out, whereas an open pipe empties;</li>
+  <li>household current is <a href="lexique.html#alternatif">alternating</a>: it changes direction 100 times a second, which no water network does;</li>
+  <li>electrical “pressure” acts through the human body without being seen or heard: you cannot trust your senses. A wire can be live without any visible sign.</li>
+</ul>
+
+<h2 id="vitesse">Slow and yet instant</h2>
+<p>In a copper wire, electrons move forward very slowly, far less than a millimetre per second on average. Yet the lamp comes on as soon as you press the switch. The reason: the wire is already full of electrons from one end to the other. As soon as the circuit is closed, the push is passed on to all of them at the same time, like water coming straight out of a pipe that is already full. What travels fast is the energy, not the electrons.</p>
+
+<h2 id="maison">Where household electricity comes from</h2>
+<p>The public network brings electricity to the <a href="lexique.html#compteur">meter</a>, then to the <a href="lexique.html#tableau-electrique">electrical board</a>. There, it is shared out into circuits (lighting, sockets, cooker…), each protected against overcurrent by a circuit breaker (or, in old installations, a fuse), and RCDs add protection for people. The usual voltage is 230 V, at a frequency of 50 Hz.</p>
+
+<h2 id="securite">One rule above all</h2>
+<p>Understanding electricity does not excuse you from taking precautions. Before touching a wire, a socket or a light fitting, <strong>switch off the circuit at the board, prevent it from being switched back on during the work and check that no voltage is present</strong> with a suitable tester. A new installation, like any significant modification or extension, must then be inspected by an <a href="controle-organisme-agree.html">approved body</a> before it is put into use (RGIE, 6.4.1 and 6.4.7.3).</p>

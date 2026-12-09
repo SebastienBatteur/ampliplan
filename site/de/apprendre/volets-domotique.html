@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Vernetzte Rollläden: Module, Szenen — Ampliplan</title>
+<meta name="description" content="Rollläden vernetzen: Module hinter der Bedienung, Szenen, Wind- und Sonnensensoren und die nötige Verkabelung (Neutralleiter und Erde in der Dose).">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/volets-domotique.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Rollläden und Hausautomation","description":"Rollläden vernetzen: Module hinter der Bedienung, Szenen, Wind- und Sonnensensoren und die nötige Verkabelung (Neutralleiter und Erde in der Dose).","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/volets-domotique.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Rollläden und Hausautomation","item":"https://ampliplan.org/de/apprendre/volets-domotique.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Vernetzte Rollläden: Module, Szenen — Ampliplan">
+<meta property="og:description" content="Rollläden vernetzen: Module hinter der Bedienung, Szenen, Wind- und Sonnensensoren und die nötige Verkabelung (Neutralleiter und Erde in der Dose).">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/volets-domotique.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/volets-domotique.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/volets-domotique.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/volets-domotique.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#volets">Rollläden und motorisierte Fensterflügel</a></nav>
+  <article>
+  <h1>Rollläden und Hausautomation</h1>
+  <p class="lead">Rollläden sind oft das Erste, was man in einem Haus automatisiert: sie bei Tagesanbruch öffnen, bei Einbruch der Nacht schließen, sie herunterfahren, wenn die Sonne auf eine Fassade brennt. Die <a href="lexique.html#domotique">Hausautomation</a> macht das möglich, vorausgesetzt, die Verkabelung wurde dafür geplant. Dieser Artikel gibt einen Überblick über die Lösungen und darüber, was man in den Wänden vorsehen muss.</p>
+
+<h2 id="solutions">Drei Arten, einen Rollladen zu vernetzen</h2>
+<ul>
+  <li><strong>Ein Modul hinter der Bedienung</strong>: ein kleines Gehäuse, das in der Dose der Rollladenbedienung Platz findet. Die Wandbedienung wird an das Modul angeschlossen, das selbst den Motor versorgt. Das Modul kommuniziert über WLAN, <a href="lexique.html#zigbee">Zigbee</a> oder eine andere Funkverbindung. Siehe <a href="relais-connectes.html">Vernetzte Relais</a>.</li>
+  <li><strong>Ein Funkmotor</strong>: Der Motor enthält seinen eigenen Empfänger. Er erhält eine Dauerversorgung (Phase, Neutralleiter, Erde) und gehorcht Fernbedienungen oder einem Gateway.</li>
+  <li><strong>Ein Drahtbussystem</strong>: Rollladenaktoren im Verteiler, ein <a href="lexique.html#bus">Bus</a>kabel zu den Tastern, wie bei <a href="bus-knx.html">KNX</a>. Jeder Motor erhält ein 4-adriges Kabel vom Verteiler.</li>
+</ul>
+<p>In allen drei Fällen ändert sich der Motor selbst nicht: Er hat immer zwei Drehrichtungen, einen Neutralleiter und eine Erde (siehe <a href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter</a>), und er darf nie beide Richtungen gleichzeitig erhalten. Die für Rollläden vorgesehenen Module haben diese Verriegelung eingebaut.</p>
+
+<h2 id="module">Wie ein Modul angeschlossen wird</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 325" role="img" aria-label="Vernetztes Modul in der Dose der Rollladenbedienung: Die Wandbedienung ist mit den beiden Eingängen des Moduls verbunden; das Modul erhält Phase und Neutralleiter, die zusammen mit der Erde in der Dose vorhanden sind, und versorgt selbst die Auf- und Ab-Drähte des Motors; Neutralleiter und Erde laufen weiter bis zum Motor. Das Modul kommuniziert per Funk mit einem Gateway oder einer App, die auch die Wind- und Sonnensensoren empfängt.">
+    <rect class="box" x="150" y="20" width="160" height="40" rx="10"/>
+    <text x="230" y="45" text-anchor="middle">Gateway / App</text>
+    <rect class="box" x="400" y="20" width="80" height="40" rx="10"/>
+    <text x="440" y="45" text-anchor="middle">Wind</text>
+    <rect class="box" x="500" y="20" width="90" height="40" rx="10"/>
+    <text x="545" y="45" text-anchor="middle">Sonne</text>
+    <path class="thin dash acc" d="M400 40 H310"/>
+    <path class="thin dash acc" d="M545 60 V80 H290 V60"/>
+    <path class="thin dash acc" d="M230 145 V60"/>
+    <text class="s t-acc" x="238" y="100">Funk</text>
+    <rect class="thin dash" x="60" y="110" width="240" height="200" rx="10"/>
+    <text class="m" x="75" y="130">Dose der Bedienung</text>
+    <rect class="box" x="75" y="145" width="80" height="45" rx="10"/>
+    <text class="s" x="115" y="172" text-anchor="middle">Bedienung</text>
+    <rect class="box" x="180" y="145" width="100" height="95" rx="10"/>
+    <text class="b" x="230" y="168" text-anchor="middle">Modul</text>
+    <path class="thin" d="M155 160 H180 M155 175 H180"/>
+    <path class="ph" d="M55 220 H180"/>
+    <path class="n" d="M55 255 H420 M230 255 V240"/>
+    <circle class="f-ink" cx="230" cy="255" r="3"/>
+    <path class="pe" d="M55 285 H420"/>
+    <path class="pe2" d="M55 285 H420"/>
+    <text x="50" y="224" text-anchor="end">L</text>
+    <text x="50" y="259" text-anchor="end">N</text>
+    <text x="50" y="289" text-anchor="end">PE</text>
+    <text class="m" x="65" y="214">Phase</text>
+    <text class="m" x="65" y="249">Neutralleiter</text>
+    <text class="m" x="65" y="279">Erde</text>
+    <path class="rt" d="M280 180 H420"/>
+    <path class="rt" d="M280 205 H420"/>
+    <text class="m" x="308" y="174">Auf</text>
+    <text class="m" x="308" y="199">Ab</text>
+    <rect class="box" x="420" y="160" width="110" height="145" rx="10"/>
+    <text class="b" x="475" y="185" text-anchor="middle">Motor</text>
+    <path class="acc" d="M462 270 V225 M462 225 l-5 8 M462 225 l5 8"/>
+    <path class="acc" d="M488 225 V270 M488 270 l-5 -8 M488 270 l5 -8"/>
+  </svg>
+  <figcaption>Das Modul sitzt hinter der Bedienung: Es braucht den Neutralleiter in der Dose für seine Versorgung und steuert allein Auf- und Abfahrt. Die Wind- und Sonnensensoren laufen über das Gateway, das die Befehle an das Modul sendet.</figcaption>
+</figure>
+<p>Ein typisches Rollladenmodul hat Klemmen für:</p>
+<ul>
+  <li>die Versorgung: <a href="lexique.html#phase">Phase</a> (L) und <a href="lexique.html#neutre">Neutralleiter</a> (N);</li>
+  <li>zwei Eingänge, verbunden mit den Ausgängen der Wandbedienung (oder mit zwei Tastern);</li>
+  <li>zwei Ausgänge zu den Auf- und Ab-Drähten des Motors.</li>
+</ul>
+<p>Das genaue Schema hängt vom Hersteller ab: Manche Bedienungen haben Schalter, andere <a href="lexique.html#bouton-poussoir">Taster</a>, und das Modul muss entsprechend konfiguriert werden. Folgen Sie seiner Anleitung, und schalten Sie den Stromkreis immer ab, sichern Sie ihn gegen Wiedereinschalten und stellen Sie die Spannungsfreiheit fest, bevor Sie die Dose öffnen.</p>
+<p>Nach dem Anschluss wird das Modul <strong>kalibriert</strong>: Es fährt den Rollladen ganz hoch und herunter und misst die Dauer. Danach kann es den Rollladen auf halbe Höhe oder auf 30 % Öffnung fahren, indem es den Motor im richtigen Moment abschaltet. Wird später ein Endschalter verstellt, muss man neu kalibrieren.</p>
+
+<h2 id="scenarios">Die Szenen</h2>
+<p>Eine Szene ist eine Regel: „Wenn dies passiert, tu das“. Für Rollläden sind die häufigsten:</p>
+<ul>
+  <li><strong>Zeitplan</strong>: um 7 Uhr unter der Woche öffnen, um 9 Uhr am Wochenende.</li>
+  <li><strong>Sonnenaufgang und -untergang</strong>: Die Uhrzeit folgt automatisch den Jahreszeiten.</li>
+  <li><strong>Anwesenheitssimulation</strong>: im Urlaub Öffnen und Schließen zu leicht wechselnden Zeiten.</li>
+  <li><strong>Zentrales Schließen</strong>: Eine Taste „Ich gehe“ schließt alle Rollläden, wie eine <a href="commande-groupee-volets.html">Gruppensteuerung</a>, ohne zusätzliche Drähte.</li>
+  <li><strong>Sommerkomfort</strong>: die Rollläden einer Fassade herunterfahren, wenn die Sonne darauf brennt und die Innentemperatur einen Schwellenwert überschreitet.</li>
+</ul>
+<p>Eine Software wie Home Assistant ermöglicht es, diese Bedingungen zu verknüpfen. Siehe den Artikel über <a href="scenarios-home-assistant.html">Szenen in Home Assistant</a>.</p>
+
+<h2 id="capteurs">Wind-, Sonnen- und Regensensoren</h2>
+<ul>
+  <li><strong>Sonnensensor</strong> (Helligkeit): nützlich für Rollläden und Jalousien einer exponierten Fassade, um die Hitze zu begrenzen.</li>
+  <li><strong>Windsensor</strong> (Anemometer): Er fährt Markisen und Raffstores automatisch ein, wenn der Wind auffrischt. Für einen Rollladen ist der Wind in der Regel weniger kritisch.</li>
+  <li><strong>Regensensor</strong>: Er schließt eine offen gebliebene Lichtkuppel oder ein Dachfenster (siehe <a href="fenetre-motorisee.html">Fenster, Lichtkuppeln und motorisierte Fensterflügel</a>).</li>
+</ul>
+<p>Vorsicht bei Frost: Ein durch Eis blockierter Rollladen darf nicht von einer automatischen Szene gewaltsam bewegt werden. Viele Motoren erkennen das Hindernis und halten an; prüfen Sie, was Ihrer vorsieht.</p>
+
+<h2 id="cablage">Die Verkabelung vorbereiten</h2>
+<p>Hausautomation bereitet man vor allem beim Ziehen der Kabel vor. Für jeden Rollladen sieht man üblicherweise vor:</p>
+<ul>
+  <li>in der <strong>Dose der Bedienung</strong>: die Phase, den <strong>Neutralleiter</strong> und die <a href="lexique.html#terre">Erde</a>, auch wenn die klassische Bedienung sie nicht nutzt. Ohne Neutralleiter können die meisten Module nicht versorgt werden;</li>
+  <li>zwischen Bedienung und Rollladen: ein 4-adriges Kabel (Auf, Ab, Neutralleiter, Erde);</li>
+  <li>nahe dem Rollladenkasten: eine zugängliche <a href="lexique.html#boite-de-derivation">Abzweigdose</a>, in der auch ein Modul Platz finden kann;</li>
+  <li>ausreichend <strong>tiefe</strong> Dosen hinter den Bedienungen, denn ein Modul braucht Platz hinter dem Einsatz;</li>
+  <li>falls eine zentrale Lösung in Betracht kommt, ein Kabel von jedem Rollladen bis zum Verteiler oder ein freies Rohr für ein Buskabel. Ein Buskabel teilt ein Kabel oder ein Rohr mit 230-V-Leitern nur, wenn seine Leiter einzeln oder durch seinen Mantel für die höchste Spannung isoliert sind (A.O.E.A., 5.2.1.3); für einen Bus mit Sicherheitskleinspannung siehe auch die Trennungsregeln in <a href="bus-knx.html#cable">Drahtgebundene Bussysteme</a>. Ein getrenntes Rohr erübrigt die Frage.</li>
+</ul>
+<p>Siehe auch <a href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten</a>. Module und Motoren bleiben an 230 V angeschlossene Geräte: Sie müssen für den Einsatz geeignet und in Dosen eingebaut sein, und die neue Anlage wird, wie jede wichtige Änderung oder Erweiterung, von einer zugelassenen Stelle kontrolliert.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Ein <strong>vernetztes Rollladenmodul</strong> wird hinter der Bedienung oder nahe dem Motor angebracht und ersetzt den Kontakt der Bedienung.</li><li>Die meisten Module brauchen den <strong>Neutralleiter</strong> in der Bedienungsdose: Sehen Sie Neutralleiter und Erde in jeder Dose vor.</li><li>Ein Modul wird kalibriert: Es misst die Auf- und Abfahrzeit, um die Position des Rollladens zu kennen.</li><li>Szenen (Uhrzeit, Sonnenaufgang, Abwesenheit) und Sensoren (Sonne, Wind, Regen) machen die Rollläden automatisch; es ist ratsam, eine Einzelbedienung zu behalten, die ohne Box und Netzwerk funktioniert.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Kann ich meine vorhandenen Rollläden vernetzen, ohne alles neu zu verkabeln?</summary><div>Oft ja, wenn die Dose der Rollladenbedienung den Neutralleiter enthält: Ein Modul passt hinter die vorhandene Bedienung. Ohne Neutralleiter muss man einen Draht ziehen, ein Modul wählen, das ohne ihn auskommt, falls es eines für Ihren Fall gibt, oder das Modul nahe dem Motor anbringen, wo der Neutralleiter vorhanden ist.</div></details>
+    <details><summary>Was passiert, wenn das WLAN oder die Hausautomationsbox ausfällt?</summary><div>Bei einem gut installierten Modul funktioniert die Wandbedienung weiter: Sie ist an das Modul angeschlossen, das den Motor vor Ort steuert. Nur die Szenen und die Fernbedienung gehen verloren. Das sollte man vor dem Kauf prüfen.</div></details>
+    <details><summary>Ist ein Windsensor für Rollläden sinnvoll?</summary><div>Unverzichtbar ist er vor allem für Markisen und Raffstores, die der Wind abreißen kann. Für Rollläden ist ein Sonnen- oder Temperatursensor oft nützlicher, um die Hitze im Sommer zu begrenzen.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>Dokumentation der Hersteller von Hausautomationsmodulen für Rollläden und von Funkmotoren.</li><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft; 5.2.1.3 (Stromkreise unterschiedlicher Spannung im selben Kabel oder Rohr), 5.3.3.2 c (keine einpolige Bedienung im Neutralleiter).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="fenetre-motorisee.html">← Motorisierte Fenster, Lichtkuppeln und Fensterflügel</a><span></span></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="preparer-cablage-domotique.html">Die Verkabelung für die Hausautomation vorbereiten</a><span>Bauen oder renovieren mit Blick auf Hausautomation: Neutralleiter in jeder Dose, Sternverkabelung, tiefe Dosen, Leerrohre, Netzwerk, großer Verteiler.</span></li><li><a href="scenarios-home-assistant.html">Szenarien, Sensoren und Home Assistant</a><span>Szenarien mit Sensoren erstellen, zwischen lokaler Steuerung und Cloud wählen, die Privatsphäre schützen und die Energie mit Home Assistant steuern.</span></li><li><a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a><span>Mehrere Rollläden mit einem Handgriff bedienen: warum man zwei Motoren nicht parallel schaltet, Zentralsteuerrelais und Steuermodule.</span></li><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, WLAN: die Funktechnik</a><span>Zigbee, Z-Wave, WLAN, Thread und Matter erklärt: Vermaschung, Batterien, Reichweite, Stärken und Grenzen jedes Funkprotokolls für die Hausautomation.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Rollläden und motorisierte Fensterflügel</h2><ul class="learn-list"><li><a href="volet-roulant.html">Einen Rollladen anschließen</a><span>Rollladenschalter und Rohrmotor anschließen: Auf, Ab, Neutralleiter und Erde, Aderfarben, zu vermeidende Fehler, Übung und Einstrich-Schema.</span></li><li><a href="moteur-de-volet.html">Der Rollladenmotor und seine Endschalter</a><span>Der Rohrmotor eines Rollladens: seine 4 Adern (Auf, Ab, Neutralleiter, Erde), die Endschalter und warum man nie beide Richtungen versorgen darf.</span></li><li><a href="commande-groupee-volets.html">Mehrere Rollläden gemeinsam bedienen</a><span>Mehrere Rollläden mit einem Handgriff bedienen: warum man zwei Motoren nicht parallel schaltet, Zentralsteuerrelais und Steuermodule.</span></li><li><a href="fenetre-motorisee.html">Motorisierte Fenster, Lichtkuppeln und Fensterflügel</a><span>Eine Lichtkuppel, ein Dachfenster oder einen Flügel mit Motor für zwei Richtungen und Öffnen/Schließen verdrahten: wie ein Rollladen, mit Übung und Schema.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!--
+{
+  "title": "The light dimmer",
+  "pageTitle": "Light dimmer: wiring and LEDs — Ampliplan",
+  "description": "Replacing a switch with a dimmer: 2-wire or 3-wire dimmer, LED compatibility, minimum load, flickering and mistakes to avoid.",
+  "rubrique": "cablages",
+  "order": 8,
+  "related": ["simple-allumage", "va-et-vient", "telerupteur", "relais-connectes"],
+  "retenir": [
+    "A dimmer is wired in place of the switch, <strong>on the phase</strong>: incoming terminal and outgoing terminal to the lamp.",
+    "The lamps must be marked <strong>dimmable</strong>, and the dimmer must state a compatible LED power.",
+    "Many dimmers have a <strong>minimum load</strong>: below it, the light flickers or does not go off completely.",
+    "A 3-wire dimmer (with neutral) generally works better with small LED loads than a 2-wire dimmer.",
+    "The manufacturer’s documentation is what counts: power ratings, lamp types, two-way arrangement."
+  ],
+  "faq": [
+    { "q": "Why do my LEDs flicker with my dimmer?", "a": "Most often, the power of the lamps is below the dimmer’s minimum load, or the dimming principle does not suit the lamps. Check that the lamps are dimmable, add a lamp to the circuit, adjust the low threshold if the dimmer allows it, or choose a dimmer designed for LEDs (often trailing-edge, or with neutral)." },
+    { "q": "Can a dimmer be fitted on two-way switching?", "a": "Yes, with equipment designed for it: some dimmers replace one of the two switches of the two-way circuit, others accept push buttons or secondary stations. The diagram depends on the model: follow the manufacturer’s instructions." },
+    { "q": "My dimmer gets warm, is that normal?", "a": "A dimmer gives off a little heat, that is normal. If it becomes very hot, it is probably overloaded or fitted in a box that is too tight, next to other dimmers. The instructions often give a reduced power in these cases: respect it." }
+  ],
+  "sources": [
+    { "label": "Documentation from manufacturers of dimmers and LED lamps (power ratings, minimum loads, compatibility)." },
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">A <a href="lexique.html#variateur">dimmer</a> replaces a switch and lets you adjust the brightness of the light. The wiring is almost the same as for <a href="simple-allumage.html">one-way switching</a>; the real difficulty lies elsewhere: choosing a dimmer that gets on well with today’s LED lamps.</p>
+
+<h2 id="principe">The principle</h2>
+<p>Like a <a href="lexique.html#interrupteur">switch</a>, the dimmer is placed <strong>on the phase</strong>, between the board and the lamp. Instead of simply opening or closing the circuit, it “chops” the alternating voltage: on each half-cycle, it lets only part of the wave through. The less it lets through, the dimmer the light.</p>
+<p>There are two main ways of chopping the wave:</p>
+<ul>
+  <li><strong>leading-edge</strong> (the dimmer waits before letting the current through): the traditional technique, designed for incandescent bulbs and some transformers;</li>
+  <li><strong>trailing-edge</strong> (it lets the current through then cuts before the end of the half-cycle): often better suited to LED lamps and electronic power supplies.</li>
+</ul>
+<p>Many recent dimmers are called <strong>universal</strong>: they choose the mode automatically or are set by hand. The manufacturer’s instructions say which mode suits which lamps.</p>
+
+<h2 id="deux-ou-trois-fils">2-wire or 3-wire dimmer</h2>
+<p>This is the most important practical question when buying.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Two diagrams side by side. On the left, 2-wire dimmer: the phase goes into the dimmer, the switched live comes out of it to the lamp, the neutral goes straight to the lamp without passing through the dimmer; its electronics are supplied through the lamp. On the right, 3-wire dimmer: same wiring, with in addition a neutral wire that goes up to terminal N of the dimmer; its electronics are supplied between phase and neutral.">
+    <text class="b" x="165" y="35" text-anchor="middle">2-wire dimmer</text>
+    <text class="b" x="475" y="35" text-anchor="middle">3-wire dimmer</text>
+    <line class="thin dash" x1="320" y1="20" x2="320" y2="305"/>
+    <rect class="box" x="90" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="140" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="98" y="112">L</text>
+    <rect class="box" x="215" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="257" cy="210" r="20"/>
+    <path d="M243 196 L271 224 M243 224 L271 196"/>
+    <text class="b" x="257" y="255" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M40 95 H90"/>
+    <path class="rt" d="M190 95 H245 V170"/>
+    <path class="n" d="M40 210 H215"/>
+    <text x="30" y="100" text-anchor="end">L</text>
+    <text x="30" y="215" text-anchor="end">N</text>
+    <text class="m" x="45" y="87">phase</text>
+    <text class="m" x="195" y="87">switched live</text>
+    <text class="m" x="45" y="202">neutral</text>
+    <text class="m" x="165" y="288" text-anchor="middle">electronics supplied</text>
+    <text class="m" x="165" y="303" text-anchor="middle">through the lamp</text>
+    <rect class="box" x="400" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="450" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="408" y="112">L</text>
+    <text class="s" x="455" y="122" text-anchor="middle">N</text>
+    <rect class="box" x="525" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="567" cy="210" r="20"/>
+    <path d="M553 196 L581 224 M553 224 L581 196"/>
+    <text class="b" x="567" y="255" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M350 95 H400"/>
+    <path class="rt" d="M500 95 H555 V170"/>
+    <path class="n" d="M350 210 H525"/>
+    <path class="n" d="M455 210 V130"/>
+    <circle class="f-ink" cx="455" cy="210" r="4"/>
+    <text x="340" y="100" text-anchor="end">L</text>
+    <text x="340" y="215" text-anchor="end">N</text>
+    <text class="m" x="355" y="87">phase</text>
+    <text class="m" x="505" y="87">switched live</text>
+    <text class="m" x="355" y="202">neutral</text>
+    <text class="m" x="475" y="288" text-anchor="middle">electronics supplied</text>
+    <text class="m" x="475" y="303" text-anchor="middle">between phase and neutral</text>
+  </svg>
+  <figcaption>The 3-wire dimmer also receives the neutral: its electronics no longer depend on the lamp, which makes it more stable with small LED loads. The lamp’s earth, unchanged, is not drawn.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>2-wire dimmer</th><th>3-wire dimmer</th></tr></thead>
+  <tbody>
+    <tr><td>Terminals</td><td>Incoming phase, outgoing to the lamp</td><td>Incoming phase, outgoing to the lamp, <strong>neutral</strong></td></tr>
+    <tr><td>Where to fit it</td><td>Directly in place of an existing switch</td><td>Only if the neutral is present in the box</td></tr>
+    <tr><td>Supply to its electronics</td><td>Through the lamp, even when off</td><td>Between phase and neutral, without passing through the lamp</td></tr>
+    <tr><td>Small LED loads</td><td>Risk of flickering or residual glow</td><td>Generally more stable</td></tr>
+  </tbody>
+</table>
+<p>In a standard switch box, there is often only the phase and the <a href="lexique.html#retour-lampe">switched live</a>: the <a href="lexique.html#neutre">neutral</a> goes straight from the junction box to the lamp. A 3-wire dimmer then requires bringing the neutral <strong>of the same circuit</strong> to the switch (one more blue wire in the conduit, or a new cable), never that of another circuit: it would stay live when this circuit is switched off, and the RCD could trip for no apparent reason. If you are preparing a renovation, bringing the neutral into every control box makes the choice easier later (dimmer, smart module, detector). See <a href="preparer-cablage-domotique.html">Preparing the wiring for home automation</a>.</p>
+
+<h2 id="led">Compatibility with LEDs</h2>
+<p>A 60 W incandescent bulb behaved like a simple resistance: any dimmer could dim it. A 6 W LED lamp contains a small electronic power supply that does not necessarily like having its voltage chopped. Three checks avoid most problems:</p>
+<ol>
+  <li><strong>The lamp is marked “dimmable”</strong> (a pictogram on the packaging). A non-dimmable lamp on a dimmer can flicker, buzz or deteriorate quickly.</li>
+  <li><strong>The dimmer states an LED power</strong>, and not only a power for incandescent lamps. The LED power allowed is often much lower than the “conventional” power printed in large type: read the table in the instructions.</li>
+  <li><strong>The minimum load is reached.</strong> Many dimmers need a minimum power to work properly. With two LED spotlights of a few watts, you may be below it: the light flickers, does not go down low, or stays faintly lit once “off”.</li>
+</ol>
+<p>Some dimmers have a low-threshold setting (a small potentiometer or a menu): it prevents the lamp from going off or flickering at the bottom of the range. Lamp manufacturers sometimes publish lists of tested dimmers: this is the most reliable information.</p>
+
+<h2 id="cablage">Wiring a dimmer step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on during the work and verify the absence of voltage on each wire with a suitable voltage detector.</li>
+  <li>Identify the wires of the old switch: the incoming <a href="lexique.html#phase">phase</a> and the outgoing wire to the lamp. Note them before disconnecting them.</li>
+  <li>Connect the phase to the dimmer’s incoming terminal (often marked L) and the switched live to the outgoing terminal (often marked with an arrow or a lamp symbol).</li>
+  <li>For a 3-wire model, connect the neutral (blue) to terminal N.</li>
+  <li>Fix the dimmer without crushing the wires, switch the power back on, then try the whole adjustment range.</li>
+</ol>
+<p>The lamp’s neutral and earth do not change: they stay connected as for one-way switching.</p>
+
+<h2 id="plusieurs-points">Dimming from several places</h2>
+<p>A dimmer on its own does not replace a <a href="va-et-vient.html">two-way</a> switch without precautions. Depending on the model, you can:</p>
+<ul>
+  <li>fit a dimmer designed for two-way switching in one place and a two-way switch in the other;</li>
+  <li>use a dimmer with <strong>secondary stations</strong> (additional controls connected to the main dimmer);</li>
+  <li>place a modular dimmer in the board, controlled by <a href="lexique.html#bouton-poussoir">push buttons</a>, on the same principle as an <a href="telerupteur.html">impulse relay</a>.</li>
+</ul>
+<p>Each manufacturer has its own diagram: follow the instructions, and do not mix brands that are not designed to work together. Like any control device, the dimmer must comply with the standard that applies to it (RGIE, 5.3.5.4 a): prefer a model from a recognised brand, sold with complete instructions.</p>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Non-dimmable lamps</strong>: they flicker or age badly, even with a good dimmer.</li>
+  <li><strong>Overloaded dimmer</strong>: it heats up and gets damaged. Add up the power of all the lamps and compare with the LED power in the instructions, taking into account the reductions stated when several dimmers are fitted side by side.</li>
+  <li><strong>Dimmer on a socket</strong>: a light dimmer is not made to control a socket, into which a vacuum cleaner or a heater could be plugged.</li>
+  <li><strong>Neutral swapped with the phase</strong> on a 3-wire model: the dimmer does not work or gets damaged.</li>
+</ul>
+
+<h2 id="unifilaire">In the single-line diagram</h2>
+<p>On the <a href="lexique.html#schema-unifilaire">single-line diagram</a>, the dimmer is a switch with a particular symbol. In Ampliplan, choose the “Dimmer” type on the switch: the circuit remains a lighting circuit, protected at the board by a circuit breaker suited to the cable cross-section and by a 30 mA RCD in a new domestic installation.</p>

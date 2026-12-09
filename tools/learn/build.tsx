@@ -49,19 +49,20 @@ export function stripTags(s: string): string {
 /** Texte d'un champ qui peut contenir du HTML simple (liens, <strong>) : retiré pour les attributs et les données. */
 const plain = (s: string) => stripTags(s).replace(/&nbsp;/g, ' ');
 
-export function readArticles(root: string): Article[] {
-  const dir = join(root, 'learn', LANG);
+export function readArticles(root: string, lang: Lang = LANG): Article[] {
+  const dir = join(root, 'learn', lang);
+  if (!existsSync(dir)) return [];
   return readdirSync(dir)
     .filter((f) => f.endsWith('.html'))
     .map((f) => {
       const src = readFileSync(join(dir, f), 'utf8').replace(/\r\n/g, '\n');
       const m = /^<!--\s*(\{[\s\S]*?\})\s*-->\n?/.exec(src);
-      if (!m) throw new Error(`learn/${LANG}/${f} : en-tête JSON absent`);
+      if (!m) throw new Error(`learn/${lang}/${f} : en-tête JSON absent`);
       let meta: ArticleMeta;
       try {
         meta = JSON.parse(m[1]);
       } catch (e) {
-        throw new Error(`learn/${LANG}/${f} : en-tête JSON invalide (${(e as Error).message})`, { cause: e });
+        throw new Error(`learn/${lang}/${f} : en-tête JSON invalide (${(e as Error).message})`, { cause: e });
       }
       return { ...meta, slug: f.replace(/\.html$/, ''), body: src.slice(m[0].length).trim() };
     });
@@ -89,7 +90,36 @@ export function readAlerts(root: string, lang: Lang = LANG): Alert[] {
 export const alertFile = (slug: string) => `alerte-${slug}.html`;
 export const ALERTS_FILE = 'alertes.html';
 
-export const readRubriques = (root: string): Rubrique[] => JSON.parse(readFileSync(join(root, 'learn', LANG, 'rubriques.json'), 'utf8'));
+export const readRubriques = (root: string, lang: Lang = LANG): Rubrique[] => JSON.parse(readFileSync(join(root, 'learn', lang, 'rubriques.json'), 'utf8'));
+export const hasRubriques = (root: string, lang: Lang) => existsSync(join(root, 'learn', lang, 'rubriques.json'));
+
+/** Textes traduits d'un exercice (learn/<langue>/exercices.json) ; le reste (bornes, solution, cas) est commun. */
+export interface ExerciseText {
+  title: string;
+  task: string;
+  unifilarCaption: string;
+  labels: Record<string, string>;
+  circuitNames?: Record<string, string>;
+}
+export function readExerciseTexts(root: string, lang: Lang): Record<string, ExerciseText> {
+  const p = join(root, 'learn', lang, 'exercices.json');
+  return lang !== 'fr' && existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {};
+}
+
+/** Exercice dans la langue de la page : titres, consigne, noms des appareils et des circuits remplacés. */
+export function localExercise(mod: ExerciseModule, tx: ExerciseText | undefined): ExerciseModule {
+  if (!tx) return mod;
+  const names = tx.circuitNames ?? {};
+  return {
+    exercise: { ...mod.exercise, title: tx.title, task: tx.task, devices: mod.exercise.devices.map((d) => ({ ...d, label: tx.labels[d.id] ?? d.label })) },
+    unifilar: (node) =>
+      mod.unifilar((kind, props, children) => {
+        const name = props?.circuitName;
+        return node(kind, typeof name === 'string' && names[name] ? { ...props, circuitName: names[name] } : props, children);
+      }),
+    unifilarCaption: tx.unifilarCaption,
+  };
+}
 export const readLexique = (root: string, lang: Lang = LANG): LexEntry[] => JSON.parse(readFileSync(join(root, 'learn', lang, 'lexique.json'), 'utf8'));
 export const hasLexique = (root: string, lang: Lang) => existsSync(join(root, 'learn', lang, 'lexique.json'));
 
@@ -105,7 +135,7 @@ export async function readExercises(root: string): Promise<Map<string, ExerciseM
 }
 
 /** Schéma unifilaire d'un exercice (SVG statique, mêmes symboles et même mise en page que l'application). */
-export function unifilarSvg(mod: ExerciseModule): string {
+export function unifilarSvg(mod: ExerciseModule, lang: Lang = LANG): string {
   let n = 0;
   const node: MakeNode = (kind, props = {}, children = []) => {
     const x = createNode(kind, props);
@@ -116,8 +146,8 @@ export function unifilarSvg(mod: ExerciseModule): string {
   const roots: ElNode[] = mod.unifilar(node);
   const project = emptyProject();
   project.roots = roots;
-  const t = (k: string) => translate(LANG, k);
-  const labelFn = makeLabelFn(project, computeNumbering(roots), LANG, t);
+  const t = (k: string) => translate(lang, k);
+  const labelFn = makeLabelFn(project, computeNumbering(roots), lang, t);
   const lay = layoutUnifilar(roots, labelFn, { up: true });
   const pad = 12;
   const svg = (
@@ -252,58 +282,78 @@ const crumbs = (items: { name: string; url: string }[]) => ({
 });
 const disclaimer = (lang: Lang) => `<p class="note learn-note">${STR[lang].disclaimer}</p>`;
 
-function articlePage(a: Article, all: Article[], rubs: Rubrique[], ex: Map<string, ExerciseModule>): string {
+/**
+ * Articles d'une langue : la traduction quand elle existe, sinon l'article français (lien marqué hreflang="fr" et
+ * « (Frans) »). En français, tous les articles sont « locaux ».
+ */
+interface ArticleSet {
+  lang: Lang;
+  fr: Article[];
+  /** Articles traduits dans la langue (en français : tous). */
+  local: Map<string, Article>;
+}
+const shown = (s: ArticleSet, slug: string) => s.local.get(slug) ?? s.fr.find((x) => x.slug === slug)!;
+const isLocal = (s: ArticleSet, slug: string) => s.local.has(slug);
+/** Lien vers un article depuis une page de la langue (avec hreflang="fr" s'il n'est pas traduit). */
+const artLink = (s: ArticleSet, slug: string, frag = '') =>
+  isLocal(s, slug) ? `href="${slug}.html${frag}"` : `href="${rootOf(s.lang)}apprendre/${slug}.html${frag}" hreflang="fr"`;
+const artTitle = (s: ArticleSet, slug: string) => esc(plain(shown(s, slug).title)) + (isLocal(s, slug) ? '' : esc(STR[s.lang].art.frTag));
+
+function articlePage(a: Article, set: ArticleSet, rubs: Rubrique[], ex: Map<string, ExerciseModule>, extx: Record<string, ExerciseText> = {}, alts: Lang[] = [set.lang]): string {
+  const lang = set.lang;
+  const S = STR[lang];
+  const base = baseOf(lang);
+  const L = (s: string) => localizeLinks(s, lang, set.local);
   const rub = rubs.find((r) => r.id === a.rubrique)!;
-  const same = all.filter((x) => x.rubrique === a.rubrique).sort((x, y) => x.order - y.order);
-  const i = same.indexOf(a);
+  const same = set.fr.filter((x) => x.rubrique === a.rubrique).sort((x, y) => x.order - y.order);
+  const i = same.findIndex((x) => x.slug === a.slug);
   const prev = same[i - 1];
   const next = same[i + 1];
-  const bySlug = new Map(all.map((x) => [x.slug, x]));
-  const card = (x: Article) => `<li><a href="${x.slug}.html">${esc(plain(x.title))}</a><span>${esc(x.description)}</span></li>`;
+  const card = (slug: string) => `<li><a ${artLink(set, slug)}>${artTitle(set, slug)}</a><span>${esc(shown(set, slug).description)}</span></li>`;
 
   let exo = '';
   const scripts: string[] = [];
   if (a.exercise) {
-    const mod = ex.get(a.exercise);
-    if (!mod) throw new Error(`${a.slug} : exercice « ${a.exercise} » introuvable`);
+    const frMod = ex.get(a.exercise);
+    if (!frMod) throw new Error(`${a.slug} : exercice « ${a.exercise} » introuvable`);
+    const mod = localExercise(frMod, extx[a.exercise]);
     const json = JSON.stringify(mod.exercise).replace(/</g, '\\u003c');
     exo = `
   <section class="exo-sec" id="exercice">
-    <h2>Exercice : ${mod.exercise.title}</h2>
+    <h2>${S.art.exercise}${mod.exercise.title}</h2>
     <p>${mod.exercise.task}</p>
-    <div class="exo"><script type="application/json">${json}</script><p class="muted">L’exercice interactif demande JavaScript. La solution est décrite dans l’article ci-dessus.</p></div>
-    <h3 id="unifilaire">Le même circuit dans un schéma unifilaire</h3>
-    <figure class="uni-fig">${unifilarSvg(mod)}<figcaption>${mod.unifilarCaption}</figcaption></figure>
-    <p><a class="btn" href="../app/">Dessiner ce circuit dans Ampliplan</a></p>
+    <div class="exo"><script type="application/json">${json}</script><p class="muted">${S.art.needsJs}</p></div>
+    <h3 id="unifilaire">${S.art.unifilar}</h3>
+    <figure class="uni-fig">${unifilarSvg(mod, lang)}<figcaption>${mod.unifilarCaption}</figcaption></figure>
+    <p><a class="btn" href="${rootOf(lang)}app/">${S.art.draw}</a></p>
   </section>`;
     scripts.push('cablage-sim.js', 'cablage.js');
   }
   const faq = a.faq?.length
-    ? `\n  <section class="learn-faq"><h2 id="questions">Questions fréquentes</h2>\n${a.faq.map((f) => `    <details><summary>${f.q}</summary><div>${f.a}</div></details>`).join('\n')}\n  </section>`
+    ? `\n  <section class="learn-faq"><h2 id="questions">${S.art.faq}</h2>\n${a.faq.map((f) => `    <details><summary>${f.q}</summary><div>${L(f.a)}</div></details>`).join('\n')}\n  </section>`
     : '';
   const sources = a.sources?.length
-    ? `\n  <section class="learn-sources"><h2 id="sources">Sources</h2><ul>${a.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}">${s.label}</a>` : s.label}</li>`).join('')}</ul></section>`
+    ? `\n  <section class="learn-sources"><h2 id="sources">${S.art.sources}</h2><ul>${a.sources.map((s) => `<li>${s.url ? `<a href="${esc(s.url)}">${s.label}</a>` : s.label}</li>`).join('')}</ul></section>`
     : '';
-  const related = (a.related ?? []).map((s) => {
-    const x = bySlug.get(s);
-    if (!x) throw new Error(`${a.slug} : article lié « ${s} » introuvable`);
-    return x;
-  });
+  for (const s of a.related ?? []) if (!set.fr.some((x) => x.slug === s)) throw new Error(`${a.slug} : article lié « ${s} » introuvable`);
+  const related = a.related ?? [];
   const body = `<main class="learn">
-  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › <a href="./">Apprendre</a> › <a href="./#${rub.id}">${esc(rub.title)}</a></nav>
+  <nav class="crumbs" aria-label="${S.crumbsAria}"><a href="../">${S.home}</a> › <a href="./">${S.learn}</a> › <a href="./#${rub.id}">${esc(rub.title)}</a></nav>
   <article>
   <h1>${a.title}</h1>
-  ${a.body}
-  <section class="retenir"><h2 id="a-retenir">À retenir</h2><ul>${a.retenir.map((r) => `<li>${r}</li>`).join('')}</ul></section>${exo}${faq}${sources}
+  ${L(a.body)}
+  <section class="retenir"><h2 id="a-retenir">${S.art.retenir}</h2><ul>${a.retenir.map((r) => `<li>${L(r)}</li>`).join('')}</ul></section>${exo}${faq}${sources}
   </article>
-  <nav class="pager" aria-label="Dans la rubrique">${prev ? `<a class="prev" href="${prev.slug}.html">← ${esc(plain(prev.title))}</a>` : '<span></span>'}${next ? `<a class="next" href="${next.slug}.html">${esc(plain(next.title))} →</a>` : '<span></span>'}</nav>
-  ${related.length ? `<section class="learn-more"><h2 id="complements">Articles complémentaires</h2><ul class="learn-list">${related.map(card).join('')}</ul></section>` : ''}
-  <section class="learn-more"><h2 id="rubrique">Dans la même rubrique : ${esc(rub.title)}</h2><ul class="learn-list">${same.filter((x) => x !== a).map(card).join('')}</ul></section>
-  ${disclaimer('fr')}
+  <nav class="pager" aria-label="${S.art.pagerAria}">${prev ? `<a class="prev" ${artLink(set, prev.slug)}>← ${artTitle(set, prev.slug)}</a>` : '<span></span>'}${next ? `<a class="next" ${artLink(set, next.slug)}>${artTitle(set, next.slug)} →</a>` : '<span></span>'}</nav>
+  ${related.length ? `<section class="learn-more"><h2 id="complements">${S.art.complements}</h2><ul class="learn-list">${related.map(card).join('')}</ul></section>` : ''}
+  <section class="learn-more"><h2 id="rubrique">${S.art.sameRub}${esc(rub.title)}</h2><ul class="learn-list">${same.filter((x) => x.slug !== a.slug).map((x) => card(x.slug)).join('')}</ul></section>
+  ${disclaimer(lang)}
 </main>`;
-  const url = BASE + a.slug + '.html';
+  const url = base + a.slug + '.html';
   return page({
     file: a.slug + '.html',
+    lang,
+    alts,
     title: a.pageTitle ?? `${plain(a.title)} — Ampliplan`,
     description: a.description,
     type: 'article',
@@ -315,49 +365,54 @@ function articlePage(a: Article, all: Article[], rubs: Rubrique[], ex: Map<strin
         '@type': 'Article',
         headline: plain(a.title),
         description: a.description,
-        inLanguage: 'fr',
+        inLanguage: lang,
         dateModified: a.updated,
         mainEntityOfPage: url,
         isAccessibleForFree: true,
         publisher: PUBLISHER,
       },
       crumbs([
-        { name: 'Accueil', url: 'https://ampliplan.org/' },
-        { name: 'Apprendre', url: BASE },
+        { name: S.home, url: SITE + (lang === 'fr' ? '' : lang + '/') },
+        { name: S.learn, url: base },
         { name: plain(a.title), url },
       ]),
     ],
   });
 }
 
-function hubPage(all: Article[], rubs: Rubrique[], lex: LexEntry[]): string {
+function hubPage(set: ArticleSet, rubs: Rubrique[], lex: LexEntry[], alts: Lang[] = [set.lang]): string {
+  const lang = set.lang;
+  const S = STR[lang];
+  const base = baseOf(lang);
   const sections = rubs
     .map((r) => {
-      const list = all.filter((a) => a.rubrique === r.id).sort((x, y) => x.order - y.order);
+      const list = set.fr.filter((a) => a.rubrique === r.id).sort((x, y) => x.order - y.order);
       return `  <section class="learn-rub" id="${r.id}">
     <h2>${esc(r.title)}</h2>
     <p>${r.intro}</p>
-    <ol class="learn-tiles">${list.map((a) => `<li><a href="${a.slug}.html"><strong>${esc(plain(a.title))}</strong><span>${esc(a.description)}</span>${a.exercise ? '<em>Exercice de câblage</em>' : ''}</a></li>`).join('')}</ol>
+    <ol class="learn-tiles">${list.map((a) => `<li><a ${artLink(set, a.slug)}><strong>${artTitle(set, a.slug)}</strong><span>${esc(shown(set, a.slug).description)}</span>${a.exercise ? `<em>${S.art.exoTag}</em>` : ''}</a></li>`).join('')}</ol>
   </section>`;
     })
     .join('\n');
   const body = `<main class="learn hub">
-  <h1>Apprendre l’électricité de la maison</h1>
-  <p class="lead">De la tension et du courant jusqu’à la domotique : les notions de base, les câbles, les protections, les contrôles et les montages courants, expliqués simplement. Chaque montage a son exercice de câblage interactif et son schéma unifilaire.</p>
-  <nav class="learn-toc" aria-label="Rubriques">${rubs.map((r) => `<a href="#${r.id}">${esc(r.title)}</a>`).join('')}<a href="lexique.html">Lexique (${lex.length} mots)</a><a href="${ALERTS_FILE}">Alertes du contrôle</a></nav>
+  <h1>${S.learnHub.title}</h1>
+  <p class="lead">${S.learnHub.lead}</p>
+  <nav class="learn-toc" aria-label="${S.learnHub.tocAria}">${rubs.map((r) => `<a href="#${r.id}">${esc(r.title)}</a>`).join('')}<a href="lexique.html">${S.learnHub.lexicon(lex.length)}</a><a href="${ALERTS_FILE}">${S.alerts}</a></nav>
 ${sections}
-  ${disclaimer('fr')}
+  ${disclaimer(lang)}
 </main>`;
   return page({
     file: 'index.html',
-    title: 'Apprendre l’électricité de la maison — Ampliplan',
-    description: 'Cours gratuits sur l’électricité domestique en Belgique : bases, câbles, protections, contrôles, câblages avec exercices interactifs, volets et domotique.',
+    lang,
+    alts,
+    title: S.learnHub.pageTitle,
+    description: S.learnHub.description,
     body,
     ld: [
-      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Apprendre l’électricité de la maison', url: BASE, inLanguage: 'fr', publisher: PUBLISHER },
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: S.learnHub.title, url: base, inLanguage: lang, publisher: PUBLISHER },
       crumbs([
-        { name: 'Accueil', url: 'https://ampliplan.org/' },
-        { name: 'Apprendre', url: BASE },
+        { name: S.home, url: SITE + (lang === 'fr' ? '' : lang + '/') },
+        { name: S.learn, url: base },
       ]),
     ],
   });
@@ -366,26 +421,25 @@ ${sections}
 const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
 /**
- * Liens d'un texte traduit (fiche, lexique), écrit pour site/apprendre/ : depuis site/<langue>/apprendre/, un article
- * reste en français (lien vers apprendre/, marqué hreflang="fr"), l'application et la page de transparence aussi ;
- * fiches, page des alertes et lexique existent dans la langue et gardent leur lien.
+ * Liens d'un texte écrit pour site/apprendre/, depuis site/<langue>/apprendre/ : un article reste local s'il est
+ * traduit, sinon il mène à la version française (hreflang="fr") ; l'application et la page de transparence (en
+ * français) aussi. Fiches, page des alertes et lexique existent dans la langue et gardent leur lien.
  */
-export function localizeLinks(html: string, lang: Lang): string {
+export function localizeLinks(html: string, lang: Lang, local?: Map<string, unknown>): string {
   if (lang === 'fr') return html;
   const R = rootOf(lang);
   return html.replace(/href="([^"#]*)((?:#[^"]*)?)"/g, (m, file: string, frag: string) => {
     if (file === '../app/') return `href="${R}app/${frag}"`;
-    if (/^[a-z0-9-]+\.html$/.test(file) && file !== 'lexique.html' && file !== ALERTS_FILE && !file.startsWith('alerte-'))
+    if (/^[a-z0-9-]+\.html$/.test(file) && file !== 'lexique.html' && file !== ALERTS_FILE && !file.startsWith('alerte-') && !local?.has(file.replace(/\.html$/, '')))
       return `href="${R}apprendre/${file}${frag}" hreflang="fr"`;
     return m;
   });
 }
 
-function lexiquePage(lex: LexEntry[], all: Article[], lang: Lang = LANG, alts: Lang[] = [lang]): string {
+function lexiquePage(lex: LexEntry[], set: ArticleSet, alts: Lang[] = [set.lang]): string {
+  const lang = set.lang;
   const S = STR[lang];
   const base = baseOf(lang);
-  const artHref = (s: string) => (lang === 'fr' ? `${s}.html` : `${rootOf(lang)}apprendre/${s}.html" hreflang="fr`);
-  const bySlug = new Map(all.map((a) => [a.slug, a]));
   const sorted = [...lex].sort((a, b) => norm(a.term).localeCompare(norm(b.term), lang));
   const letter = (e: LexEntry) => norm(e.term).replace(/[^a-z0-9]/g, '').charAt(0).toUpperCase();
   const letters = [...new Set(sorted.map(letter))];
@@ -396,11 +450,10 @@ ${sorted
   .filter((e) => letter(e) === L)
   .map((e) => {
     const see = (e.see ?? []).map((s) => {
-      const a = bySlug.get(s);
-      if (!a) throw new Error(`lexique « ${e.id} » : article « ${s} » introuvable`);
-      return `<a href="${artHref(s)}">${esc(plain(a.title))}</a>`;
+      if (!set.fr.some((a) => a.slug === s)) throw new Error(`lexique « ${e.id} » : article « ${s} » introuvable`);
+      return `<a ${artLink(set, s)}>${artTitle(set, s)}</a>`;
     });
-    return `    <div class="lex" id="${e.id}"><dt>${e.term}</dt><dd>${localizeLinks(e.def, lang)}${see.length ? ` <span class="lex-see">${S.lex.see} ${see.join(', ')}</span>` : ''}</dd></div>`;
+    return `    <div class="lex" id="${e.id}"><dt>${e.term}</dt><dd>${localizeLinks(e.def, lang, set.local)}${see.length ? ` <span class="lex-see">${S.lex.see} ${see.join(', ')}</span>` : ''}</dd></div>`;
   })
   .join('\n')}
   </dl></section>`,
@@ -473,22 +526,19 @@ export function alertMessage(ruleId: string, lang: Lang = LANG): string {
 
 const QUOTE: Record<Lang, [string, string]> = { fr: ['« ', ' »'], nl: ['“', '”'], en: ['“', '”'], de: ['„', '“'] };
 
-function alertPage(a: Alert, articles: Article[], lang: Lang = LANG, alts: Lang[] = [lang]): string {
+function alertPage(a: Alert, set: ArticleSet, alts: Lang[] = [set.lang]): string {
+  const lang = set.lang;
   const S = STR[lang];
   const base = baseOf(lang);
-  const L = (s: string) => localizeLinks(s, lang);
-  const bySlug = new Map(articles.map((x) => [x.slug, x]));
+  const L = (s: string) => localizeLinks(s, lang, set.local);
   const meta = BE_RULES[a.ruleId];
   const kind = meta?.kind ?? ASSIST_KIND[a.ruleId] ?? 'info';
   const hazard = meta?.hazard && meta.hazard !== 'none' ? translate(lang, 'hazard.' + meta.hazard) : '';
   const req = requirementOfRule(a.ruleId);
   const msg = alertMessage(a.ruleId, lang);
   const refs = [...new Set((req?.references ?? []).filter((r) => r.source.startsWith('RGIE')).map((r) => r.ref + (r.page ? ` (${S.alert.page} ${r.page})` : '')))];
-  const related = (a.related ?? []).map((s) => {
-    const x = bySlug.get(s);
-    if (!x) throw new Error(`alerte ${a.slug} : article lié « ${s} » introuvable`);
-    return x;
-  });
+  const related = a.related ?? [];
+  for (const s of related) if (!set.fr.some((x) => x.slug === s)) throw new Error(`alerte ${a.slug} : article lié « ${s} » introuvable`);
   const solutions = a.solutions
     .map(
       (s, i) => `    <li class="alert-sol">
@@ -502,7 +552,6 @@ function alertPage(a: Alert, articles: Article[], lang: Lang = LANG, alts: Lang[
     ? `<p><strong>${S.alert.natureLabel}</strong> ${esc(S.nature[req.nature])}.${refs.length ? ` <strong>${S.alert.reference}</strong> ${S.book}, ${esc(refs.join(' ; '))}.` : ''}</p>`
     : `<p><strong>${S.alert.natureLabel}</strong> ${S.alert.toolNature}</p>`;
   const transparency = lang === 'fr' ? TRANSPARENCY_FILE : `${rootOf(lang)}apprendre/${TRANSPARENCY_FILE}" hreflang="fr`;
-  const artHref = (s: string) => (lang === 'fr' ? `${s}.html` : `${rootOf(lang)}apprendre/${s}.html" hreflang="fr`);
   const [qo, qc] = QUOTE[lang];
   const body = `<main class="learn alert-page">
   <nav class="crumbs" aria-label="${S.crumbsAria}"><a href="../">${S.home}</a> › <a href="./">${S.learn}</a> › <a href="${ALERTS_FILE}">${S.alerts}</a></nav>
@@ -523,7 +572,7 @@ ${solutions}
   <p class="muted">${S.alert.classification(S.kind[kind], esc(hazard))}</p>
   <p class="muted">${S.alert.notValidated} <a href="${transparency}">${S.alert.transparency}</a>.</p>
   </article>
-  ${related.length ? `<section class="learn-more"><h2 id="complements">${S.alert.understand}</h2>${S.alert.inFrench ? `<p class="muted">${S.alert.inFrench}</p>` : ''}<ul class="learn-list">${related.map((x) => `<li><a href="${artHref(x.slug)}">${esc(plain(x.title))}</a><span>${esc(x.description)}</span></li>`).join('')}</ul></section>` : ''}
+  ${related.length ? `<section class="learn-more"><h2 id="complements">${S.alert.understand}</h2>${S.alert.inFrench && related.some((s) => !isLocal(set, s)) ? `<p class="muted">${S.alert.inFrench}</p>` : ''}<ul class="learn-list">${related.map((s) => `<li><a ${artLink(set, s)}>${artTitle(set, s)}</a><span>${esc(shown(set, s).description)}</span></li>`).join('')}</ul></section>` : ''}
   <p><a href="${ALERTS_FILE}">${S.alert.back}</a></p>
   ${disclaimer(lang)}
 </main>`;
@@ -629,16 +678,29 @@ function langIndex(lang: Lang, nAlerts: number, nLex: number): string {
   });
 }
 
-/** Langues (français compris) où la fiche ou le lexique existe : pour les liens hreflang et le menu des langues. */
+/** Langues (français compris) où chaque page existe : pour les liens hreflang et le menu des langues. */
 function availability(root: string) {
   const alertLangs = new Map<string, Lang[]>();
+  const artLangs = new Map<string, Lang[]>();
   const lexLangs: Lang[] = [];
+  const hubLangs: Lang[] = [];
+  const add = (m: Map<string, Lang[]>, k: string, l: Lang) => m.set(k, [...(m.get(k) ?? []), l]);
   for (const l of LANGS) {
-    for (const a of readAlerts(root, l)) alertLangs.set(a.slug, [...(alertLangs.get(a.slug) ?? []), l]);
+    for (const a of readAlerts(root, l)) add(alertLangs, a.slug, l);
+    for (const a of readArticles(root, l)) add(artLangs, a.slug, l);
     if (hasLexique(root, l)) lexLangs.push(l);
+    if (l === 'fr' || hasRubriques(root, l)) hubLangs.push(l);
   }
-  const hubLangs = LANGS.filter((l) => readAlerts(root, l).length);
-  return { alertLangs, lexLangs, hubLangs };
+  const alertsHubLangs = LANGS.filter((l) => readAlerts(root, l).length);
+  return { alertLangs, artLangs, lexLangs, hubLangs, alertsHubLangs };
+}
+
+function checkLexIds(lex: LexEntry[]) {
+  const ids = new Set<string>();
+  for (const e of lex) {
+    if (ids.has(e.id)) throw new Error(`lexique : « ${e.id} » en double`);
+    ids.add(e.id);
+  }
 }
 
 /** Toutes les pages françaises de la section : chemin dans site/apprendre → contenu. */
@@ -648,40 +710,50 @@ export async function build(root: string): Promise<Map<string, string>> {
   const lex = readLexique(root);
   const ex = await readExercises(root);
   for (const a of all) if (!rubs.some((r) => r.id === a.rubrique)) throw new Error(`${a.slug} : rubrique « ${a.rubrique} » inconnue`);
-  const ids = new Set<string>();
-  for (const e of lex) {
-    if (ids.has(e.id)) throw new Error(`lexique : « ${e.id} » en double`);
-    ids.add(e.id);
-  }
+  checkLexIds(lex);
   const av = availability(root);
+  const set: ArticleSet = { lang: 'fr', fr: all, local: new Map(all.map((a) => [a.slug, a])) };
   const out = new Map<string, string>();
-  out.set('index.html', hubPage(all, rubs, lex));
-  out.set('lexique.html', lexiquePage(lex, all, 'fr', av.lexLangs));
-  for (const a of all) out.set(a.slug + '.html', articlePage(a, all, rubs, ex));
+  out.set('index.html', hubPage(set, rubs, lex, av.hubLangs));
+  out.set('lexique.html', lexiquePage(lex, set, av.lexLangs));
+  for (const a of all) out.set(a.slug + '.html', articlePage(a, set, rubs, ex, {}, av.artLangs.get(a.slug)));
   out.set(TRANSPARENCY_FILE, transparencyPage(all));
   const alerts = readAlerts(root);
   if (alerts.length) {
-    out.set(ALERTS_FILE, alertsHub(alerts, 'fr', av.hubLangs));
-    for (const a of alerts) out.set(alertFile(a.slug), alertPage(a, all, 'fr', av.alertLangs.get(a.slug)));
+    out.set(ALERTS_FILE, alertsHub(alerts, 'fr', av.alertsHubLangs));
+    for (const a of alerts) out.set(alertFile(a.slug), alertPage(a, set, av.alertLangs.get(a.slug)));
   }
   return out;
 }
 
-/** Pages d'une langue traduite : chemin dans site/<langue>/apprendre → contenu (fiches traduites et lexique). */
-export function buildLang(root: string, lang: Lang): Map<string, string> {
-  const all = readArticles(root);
+/**
+ * Pages d'une langue traduite : chemin dans site/<langue>/apprendre → contenu. Articles traduits (les autres renvoient
+ * à la version française), fiches, lexique ; accueil complet dès que les rubriques sont traduites.
+ */
+export async function buildLang(root: string, lang: Lang): Promise<Map<string, string>> {
+  const fr = readArticles(root);
   const av = availability(root);
-  const fr = new Set(readAlerts(root).map((a) => a.slug));
+  const frAlerts = new Set(readAlerts(root).map((a) => a.slug));
   const alerts = readAlerts(root, lang);
-  for (const a of alerts) if (!fr.has(a.slug)) throw new Error(`learn/${lang}/alertes/${a.slug}.json : pas de fiche française du même nom`);
+  for (const a of alerts) if (!frAlerts.has(a.slug)) throw new Error(`learn/${lang}/alertes/${a.slug}.json : pas de fiche française du même nom`);
+  const arts = readArticles(root, lang);
+  for (const a of arts) if (!fr.some((x) => x.slug === a.slug)) throw new Error(`learn/${lang}/${a.slug}.html : pas d’article français du même nom`);
+  const set: ArticleSet = { lang, fr, local: new Map(arts.map((a) => [a.slug, a])) };
   const lex = hasLexique(root, lang) ? readLexique(root, lang) : [];
+  checkLexIds(lex);
   const out = new Map<string, string>();
-  out.set('index.html', langIndex(lang, alerts.length, lex.length));
-  if (lex.length) out.set('lexique.html', lexiquePage(lex, all, lang, av.lexLangs));
+  if (hasRubriques(root, lang)) out.set('index.html', hubPage(set, readRubriques(root, lang), lex, av.hubLangs));
+  else out.set('index.html', langIndex(lang, alerts.length, lex.length));
+  if (arts.length) {
+    const rubs = hasRubriques(root, lang) ? readRubriques(root, lang) : readRubriques(root);
+    const ex = await readExercises(root);
+    const extx = readExerciseTexts(root, lang);
+    for (const a of arts) out.set(a.slug + '.html', articlePage(a, set, rubs, ex, extx, av.artLangs.get(a.slug)));
+  }
+  if (lex.length) out.set('lexique.html', lexiquePage(lex, set, av.lexLangs));
   if (alerts.length) {
-    out.set(ALERTS_FILE, alertsHub(alerts, lang, av.hubLangs));
-    for (const a of alerts) out.set(alertFile(a.slug), alertPage(a, all, lang, av.alertLangs.get(a.slug)));
+    out.set(ALERTS_FILE, alertsHub(alerts, lang, av.alertsHubLangs));
+    for (const a of alerts) out.set(alertFile(a.slug), alertPage(a, set, av.alertLangs.get(a.slug)));
   }
   return out;
 }
-

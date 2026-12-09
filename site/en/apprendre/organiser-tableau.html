@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Organising your electrical board (RCDs, circuits) — Ampliplan</title>
+<meta name="description" content="Main RCD, 30 mA RCDs, circuit breakers, spare space and labels: how to organise a Belgian electrical board that is clear, safe and easy to troubleshoot.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/organiser-tableau.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Organising the electrical board","description":"Main RCD, 30 mA RCDs, circuit breakers, spare space and labels: how to organise a Belgian electrical board that is clear, safe and easy to troubleshoot.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/organiser-tableau.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Organising the electrical board","item":"https://ampliplan.org/en/apprendre/organiser-tableau.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Organising your electrical board (RCDs, circuits) — Ampliplan">
+<meta property="og:description" content="Main RCD, 30 mA RCDs, circuit breakers, spare space and labels: how to organise a Belgian electrical board that is clear, safe and easy to troubleshoot.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/organiser-tableau.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/organiser-tableau.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/organiser-tableau.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/organiser-tableau.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#schemas">Board and diagrams</a></nav>
+  <article>
+  <h1>Organising the electrical board</h1>
+  <p class="lead">The <a href="lexique.html#tableau-electrique">electrical board</a> is the heart of the installation: all the circuits start there, and that is where you switch off the power before working. A well-organised board is safer, easier to troubleshoot and simpler to extend. Here is how to structure and document it.</p>
+
+<h2 id="structure">The structure of a board</h2>
+<p>A domestic board reads like a tree, in the same order as the <a href="lire-unifilaire.html">single-line diagram</a>:</p>
+<ol>
+  <li><strong>The incoming supply</strong>, from the meter.</li>
+  <li><strong>The main RCD</strong>, with a sensitivity of 300 mA at most and a rating of at least 40 A, placed at the origin of the installation: it protects the whole installation and also serves to isolate it (RGIE, 4.2.4.3 b and 5.3.5.3 a).</li>
+  <li><strong>The 30 mA RCDs</strong>, each at the head of a group of circuits.</li>
+  <li><strong>The circuit breakers</strong>, one per circuit, with a rating suited to the cable cross-section (see <a href="section-des-cables.html">Cable cross-section</a>).</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 330" role="img" aria-label="Board in blocks: the incoming supply from the meter feeds the main RCD of 300 mA at most; this feeds two 30 mA RCDs; each protects a group of circuit breakers, one per circuit, referenced A to F: kitchen sockets, upstairs lighting, washing machine, living room sockets, ground floor lighting, garden.">
+    <rect class="box" x="230" y="20" width="180" height="36" rx="10"/>
+    <text class="b" x="320" y="43" text-anchor="middle">Supply (meter)</text>
+    <line x1="320" y1="56" x2="320" y2="76"/>
+    <rect class="box" x="210" y="76" width="220" height="40" rx="10"/>
+    <text class="b" x="320" y="92" text-anchor="middle">Main RCD</text>
+    <text class="m" x="320" y="108" text-anchor="middle">300 mA at most</text>
+    <path d="M320 116 V132 M165 132 H475 M165 132 V148 M475 132 V148"/>
+    <rect class="box f-acc" x="95" y="148" width="140" height="36" rx="10"/>
+    <text x="165" y="171" text-anchor="middle">30 mA RCD</text>
+    <rect class="box f-acc" x="405" y="148" width="140" height="36" rx="10"/>
+    <text x="475" y="171" text-anchor="middle">30 mA RCD</text>
+    <path d="M165 184 V204 M85 204 H245 M85 204 V220 M165 204 V220 M245 204 V220"/>
+    <path d="M475 184 V204 M395 204 H555 M395 204 V220 M475 204 V220 M555 204 V220"/>
+    <rect class="box" x="60" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="140" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="220" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="370" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="450" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="530" y="220" width="50" height="30" rx="8"/>
+    <text class="b" x="85" y="240" text-anchor="middle">A</text>
+    <text class="b" x="165" y="240" text-anchor="middle">B</text>
+    <text class="b" x="245" y="240" text-anchor="middle">C</text>
+    <text class="b" x="395" y="240" text-anchor="middle">D</text>
+    <text class="b" x="475" y="240" text-anchor="middle">E</text>
+    <text class="b" x="555" y="240" text-anchor="middle">F</text>
+    <text class="m" x="85" y="268" text-anchor="middle">Kitchen</text>
+    <text class="m" x="85" y="283" text-anchor="middle">sockets</text>
+    <text class="m" x="165" y="268" text-anchor="middle">Upstairs</text>
+    <text class="m" x="165" y="283" text-anchor="middle">lighting</text>
+    <text class="m" x="245" y="268" text-anchor="middle">Washer</text>
+    <text class="m" x="395" y="268" text-anchor="middle">Lounge</text>
+    <text class="m" x="395" y="283" text-anchor="middle">sockets</text>
+    <text class="m" x="475" y="268" text-anchor="middle">Ground fl.</text>
+    <text class="m" x="475" y="283" text-anchor="middle">lighting</text>
+    <text class="m" x="555" y="268" text-anchor="middle">Garden</text>
+    <text class="m" x="320" y="312" text-anchor="middle">Each 30 mA RCD protects eight circuits at most.</text>
+  </svg>
+  <figcaption>The board reads like a tree: the incoming supply, the main RCD, then 30 mA RCDs that each protect a group of circuit breakers, one per circuit, referenced A, B, C…</figcaption>
+</figure>
+<p>The devices clip onto standard rails (DIN rails). Their width is counted in <strong>modules</strong> of 17.5 mm: a circuit breaker takes up one or two modules depending on the range, a four-pole RCD often takes up four (see the manufacturer’s data sheet).</p>
+
+<h2 id="differentiels">Which circuits behind a 30 mA RCD?</h2>
+<p>In a new installation, the following circuits are placed behind a 30 mA <a href="differentiel.html">RCD</a>:</p>
+<ul>
+  <li>the <strong>sockets</strong> (except those reserved for a fixed or stationary appliance) and the <strong>lighting</strong> (for installations started on or after 1<sup>st</sup> June 2023);</li>
+  <li>the circuits of a <strong>bathroom</strong> or a room with a shower;</li>
+  <li>the <strong>washing machine</strong>, the <strong>tumble dryer</strong> and the <strong>dishwasher</strong>.</li>
+</ul>
+<p>In a domestic installation, all RCDs must be at least <strong>type A</strong> (RGIE, 5.3.5.3 a); type AC is no longer suitable.</p>
+<p>Since the same date, a 30 mA RCD that protects these circuits supplies <strong>eight</strong> of them at most (RGIE 4.2.4.3 b); a 30 mA RCD added only for fixed appliances is not limited. In practice, a house therefore often has two, three or four 30 mA RCDs.</p>
+<p>Watch out for <strong>discrimination</strong> (good practice; the RGIE does not set values here): for a fault to cut off only the group concerned, an RCD placed behind another must be more sensitive (30 mA behind 300 mA). Two 30 mA RCDs one behind the other are likely to trip together. And even a 300 mA RCD upstream of a 30 mA RCD may trip at the same time during a clear-cut leak: for full discrimination, the upstream device must be time-delayed (selective, “S”). See <a href="differentiel.html">The RCD</a>.</p>
+
+<h2 id="repartir">Spreading the circuits wisely</h2>
+<p>When an RCD trips, it cuts off all its circuits. To limit the inconvenience, it is common to spread:</p>
+<ul>
+  <li>the <strong>lighting of one floor</strong> over two RCDs, so that there is still light if one trips;</li>
+  <li>the <strong>freezer</strong> or the fridge so that it is not cut off together with a circuit at risk of a fault (outdoors, utility room);</li>
+  <li>the <strong>outdoor circuits</strong> (garden, terrace), more exposed to damp, onto an RCD that does not cut off the essentials of the house.</li>
+</ul>
+<p>Some appliances must have their own <strong>dedicated circuit</strong>: in a home, any stationary appliance of 2,600 W or more, the washing machine, the dishwasher, the tumble dryer, the cooker, the hob and the oven; stationary electric heating appliances have one or more dedicated circuits (RGIE, 5.2.1.2); for a charging station installed or replaced on or after 1<sup>st</sup> November 2022, each connection point also has its dedicated circuit (RGIE, 7.22.3), generally protected by its own RCD of 30 mA at most (RGIE, 7.22.4.1). A separate circuit for a smaller water heater, a boiler or a heat pump is good practice, often required by the manufacturer. In <a href="alternatif-mono-tri.html">three-phase</a>, the circuits are also spread over the three phases to balance the load.</p>
+<p>In a domestic installation, each single-phase circuit has overcurrent detection on <strong>both</strong> its conductors, unless an RCD at the same level detects the overcurrent on the phase and cuts off both conductors (RGIE, 4.4.4.2). On a 3 × 230 V network (without neutral), this is all the more important: both conductors of the circuit are phases, hence two-pole circuit breakers that protect and cut off both.</p>
+
+<h2 id="ordre">A readable order</h2>
+<p>A clear layout follows the tree: on each row, a 30 mA RCD followed by its circuit breakers, then a few spare modules at the end of the row. The main RCD and whatever is not under 30 mA go on the main row. You then read the board from left to right and from top to bottom, just as you read the diagram.</p>
+<p>Keep <strong>free modules</strong>: a charging station, a heat pump, solar panels or a home-automation circuit may well be added.</p>
+
+<h2 id="etiquettes">Labels</h2>
+<p>The RGIE requires control, protective and isolating devices to be marked clearly, visibly and indelibly (RGIE, 3.1.3.1), and the supply voltage to be indicated on each board (RGIE, 3.1.3.3 a). In practice, each circuit breaker and each RCD carries a label with its <strong>reference</strong> (the letter of the circuit, A, B, C…) and its <strong>use</strong> (“Kitchen sockets”, “Upstairs lighting”). These references are the same as on the single-line diagram and on the <a href="plan-de-position.html">position plan</a>: within seconds, you find which circuit breaker to switch off for a given socket.</p>
+<p>A faded handwritten label or vague names (“Miscellaneous”, “Sockets 2”) waste time in the event of a breakdown, and can lead to the wrong circuit being switched off. After switching off, prevent it from being switched back on and always check that there is no voltage before working.</p>
+
+<h2 id="voltaplan">Organising the board with Ampliplan</h2>
+<p>In <a href="../../app/">Ampliplan</a>, the Board tab shows the rows and the devices at their real width in modules. “Automatic layout” arranges the board as described above: one row per 30 mA RCD followed by its circuit breakers, with the spare space at the end of the row. You can then move the devices with the mouse, or align a photo of the existing board to compare.</p>
+<p>The check flags in particular a circuit that should be behind a 30 mA RCD, a 30 mA RCD that protects more than eight circuits, two RCDs without discrimination, an appliance that shares its circuit when it should have a dedicated one, and, as advice, a circuit without a name (the RGIE requires clear marking, not a name). The board labels are printed at 1:1 scale, ready to cut out.</p>
+<p>The board, like the rest of the installation, is checked by an <a href="controle-organisme-agree.html">approved body</a> during the inspection.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>Usual order: incoming supply, main RCD (300 mA at most), 30 mA RCDs, then the circuit breakers of each circuit.</li><li>New installation: sockets, lighting, bathroom, washing machine, tumble dryer and dishwasher behind a 30 mA RCD; at most 8 circuits per 30 mA RCD (RGIE 4.2.4.3 b).</li><li>Spread the circuits of one area over several RCDs: a trip does not plunge the whole house into darkness.</li><li>Each protective device is marked clearly and indelibly (RGIE 3.1.3.1): in practice, its reference and its use, identical to the diagram.</li><li>Keep free modules in reserve for future additions.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>How many circuits can be put behind a 30 mA RCD?</summary><div>A 30 mA RCD that protects sockets, lighting, the bathroom or washing appliances supplies eight final circuits at most (RGIE, 4.2.4.3 b). A 30 mA RCD added only for fixed appliances is not limited. An installation whose construction began before 1 June 2023 may keep more than eight circuits per 30 mA RCD in service (RGIE, 6.5.8.1; for older installations, 8.2.1 and 8.2.2). Fewer circuits per RCD also means fewer circuits switched off when it trips.</div></details>
+    <details><summary>Can a 30 mA RCD be placed behind another 30 mA RCD?</summary><div>It is not useful: in the event of a fault, both are likely to trip together. Downstream of an RCD, a more sensitive RCD is placed (30 mA behind 300 mA), or a selective RCD (type S) is used upstream.</div></details>
+    <details><summary>Should free space be left in the board?</summary><div>It is strongly recommended: a charging station, a heat pump or solar panels often require new circuits. Without spare space, an extra enclosure has to be added or part of the board redone.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy.</li><li>Ampliplan, user guide (for the part about the application only: it is not a regulatory source).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="symboles-electriques.html">← Electrical symbols</a><a class="next" href="dossier-installation.html">The installation file →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="differentiel.html">The RCD (30 mA, 300 mA)</a><span>How an RCD works, why 300 mA at the origin and 30 mA for some circuits in Belgium, and what types AC, A, F and B mean.</span></li><li><a href="disjoncteur.html">The circuit breaker (and the fuse)</a><span>What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.</span></li><li><a href="lire-unifilaire.html">Reading a single-line diagram</a><span>How to read the single-line diagram of a Belgian installation: reading direction, board, RCDs, circuits A, B, C, points A1, A2 and cable labels.</span></li><li><a href="differentiel-qui-saute.html">The RCD keeps tripping: what to do?</a><span>Your RCD trips and will not stay on? A simple, careful method to find the appliance or circuit at fault, and when to call an electrician.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Board and diagrams</h2><ul class="learn-list"><li><a href="lire-unifilaire.html">Reading a single-line diagram</a><span>How to read the single-line diagram of a Belgian installation: reading direction, board, RCDs, circuits A, B, C, points A1, A2 and cable labels.</span></li><li><a href="plan-de-position.html">The position plan</a><span>The position plan shows where sockets, switches, light points and the board are in each room: content, A1, A2 references, tips for drawing it.</span></li><li><a href="symboles-electriques.html">Electrical symbols</a><span>Socket, switch, light point, circuit breaker, RCD: the electrical symbols used in Belgian diagrams, and when a legend is needed.</span></li><li><a href="dossier-installation.html">The installation file</a><span>Single-line diagram, position plans, legend, mandatory information: what the file of a Belgian electrical installation contains and how to prepare it.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

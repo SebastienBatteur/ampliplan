@@ -1,0 +1,182 @@
+<!--
+{
+  "title": "Controlling from three or more places (intermediate switch)",
+  "pageTitle": "Intermediate switching: wiring three control points — Ampliplan",
+  "description": "Switching a lamp from three or more places: the role of the intermediate switch on the strappers, wiring, mistakes, and when an impulse relay is better.",
+  "rubrique": "cablages",
+  "order": 4,
+  "exercise": "va-et-vient-trois-points",
+  "related": ["va-et-vient", "telerupteur", "lire-unifilaire"],
+  "retenir": [
+    "For a third control point, keep the two two-way switches at the ends and insert an <strong>intermediate switch</strong> on the strappers.",
+    "The intermediate switch has four terminals: two receive the strappers from the first two-way switch, two go on to the second.",
+    "Each extra point needs one more intermediate switch, always placed between the two two-way switches.",
+    "Beyond three points, an impulse relay is usually simpler and cheaper to wire."
+  ],
+  "faq": [
+    { "q": "Inverseur, permutateur, croisement: is it the same device?", "a": "In everyday language, yes: depending on the catalogues and the regions, the four-terminal intermediate switch is called “inverseur”, “permutateur” or “interrupteur de croisement” in French; the RGIE symbols name it “intermediate switch for two-way switching”. Check on the data sheet that it really has four terminals and is used to control from three or more places." },
+    { "q": "Can the intermediate switch be placed at the start or the end of the chain?", "a": "No. Both ends must be two-way switches: one receives the phase on its common terminal, the other sends the switched live from its common terminal. Intermediate switches always go between the two, on the strappers." },
+    { "q": "How many intermediate switches can be fitted?", "a": "In theory, as many as there are extra control points. In practice, each intermediate switch adds strappers to run and connections to make; from four points, most electricians choose an impulse relay." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low-voltage and extra-low-voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Wiring accessory manufacturers’ documentation (intermediate switches, terminal marking)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">A long corridor with three doors, a through room, a staircase over three floors: sometimes the same lamp needs to be controlled from <strong>three or more places</strong>. <a href="va-et-vient.html">Two-way switching</a> is no longer enough, but you only need to add one device to it: the <a href="lexique.html#inverseur">intermediate switch</a>.</p>
+
+<h2 id="principe">The principle</h2>
+<p>Start from ordinary two-way switching: the <a href="lexique.html#phase">phase</a> on the common terminal of the first switch, two <a href="lexique.html#navette">strappers</a> between the two switches, the switched live on the common terminal of the second. For a third point, cut the two strappers and insert the intermediate switch in the middle.</p>
+<p>The intermediate switch has two positions:</p>
+<ul>
+  <li><strong>straight</strong>: strapper 1 continues on strapper 1, strapper 2 on strapper 2;</li>
+  <li><strong>crossed</strong>: the strappers are swapped, 1 goes on to 2 and 2 to 1.</li>
+</ul>
+<p>Swapping the strappers amounts to reversing the state of the lamp. So each of the three controls changes the state of the lamp, whatever the position of the other two. In the exercise below, all eight combinations are checked.</p>
+
+<h2 id="bornes">The terminals of the intermediate switch</h2>
+<p>The intermediate switch has <strong>four terminals</strong>, grouped in pairs: an input pair (the two strappers coming from the first two-way switch) and an output pair (the two strappers to the second). The marking depends on the manufacturer: numbers, arrows, or pairs placed on either side of the mechanism. The diagram on the back of the device or the instructions show which terminals form a pair; this is the most important point of the setup.</p>
+<p>In the exercise, terminals 1 and 2 receive the strappers from two-way switch 1, and terminals 3 and 4 go on to two-way switch 2. In the straight position, 1 is connected to 3 and 2 to 4; in the crossed position, 1 to 4 and 2 to 3.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 215" role="img" aria-label="The two positions of the intermediate switch. Straight position: terminal 1 is connected to terminal 3 and terminal 2 to terminal 4. Crossed position: terminal 1 is connected to terminal 4 and terminal 2 to terminal 3. The strappers from two-way switch 1 come in on terminals 1 and 2, those of two-way switch 2 leave from terminals 3 and 4.">
+    <text class="b" x="170" y="35" text-anchor="middle">Straight position</text>
+    <rect class="box" x="90" y="50" width="160" height="120" rx="10"/>
+    <circle cx="112" cy="85" r="3"/>
+    <circle cx="112" cy="135" r="3"/>
+    <circle cx="228" cy="85" r="3"/>
+    <circle cx="228" cy="135" r="3"/>
+    <line x1="115" y1="85" x2="225" y2="85"/>
+    <line x1="115" y1="135" x2="225" y2="135"/>
+    <text class="s" x="112" y="75" text-anchor="middle">1</text>
+    <text class="s" x="112" y="125" text-anchor="middle">2</text>
+    <text class="s" x="228" y="75" text-anchor="middle">3</text>
+    <text class="s" x="228" y="125" text-anchor="middle">4</text>
+    <path class="rt" d="M30 85 H90"/>
+    <path class="rt" d="M30 135 H90"/>
+    <path class="rt" d="M250 85 H300"/>
+    <path class="rt" d="M250 135 H300"/>
+    <text class="m" x="60" y="160" text-anchor="middle">input</text>
+    <text class="m" x="275" y="160" text-anchor="middle">output</text>
+    <text x="170" y="195" text-anchor="middle">1 → 3, 2 → 4</text>
+    <text class="b" x="490" y="35" text-anchor="middle">Crossed position</text>
+    <rect class="box" x="410" y="50" width="160" height="120" rx="10"/>
+    <circle cx="432" cy="85" r="3"/>
+    <circle cx="432" cy="135" r="3"/>
+    <circle cx="548" cy="85" r="3"/>
+    <circle cx="548" cy="135" r="3"/>
+    <line x1="435" y1="87" x2="545" y2="133"/>
+    <line x1="435" y1="133" x2="545" y2="87"/>
+    <text class="s" x="432" y="75" text-anchor="middle">1</text>
+    <text class="s" x="432" y="125" text-anchor="middle">2</text>
+    <text class="s" x="548" y="75" text-anchor="middle">3</text>
+    <text class="s" x="548" y="125" text-anchor="middle">4</text>
+    <path class="rt" d="M350 85 H410"/>
+    <path class="rt" d="M350 135 H410"/>
+    <path class="rt" d="M570 85 H620"/>
+    <path class="rt" d="M570 135 H620"/>
+    <text class="m" x="380" y="160" text-anchor="middle">input</text>
+    <text class="m" x="595" y="160" text-anchor="middle">output</text>
+    <text x="490" y="195" text-anchor="middle">1 → 4, 2 → 3</text>
+  </svg>
+  <figcaption>The strappers from two-way switch 1 arrive on terminals 1 and 2, those of two-way switch 2 leave from terminals 3 and 4. In the crossed position, the intermediate switch swaps the two strappers: the lamp changes state.</figcaption>
+</figure>
+<h2 id="fils">The role of each wire</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Wiring diagram for control from three places: the phase goes from the board to the common terminal C of two-way switch 1; two strappers go from its terminals 1 and 2 to terminals 1 and 2 of the intermediate switch; two strappers go from terminals 3 and 4 of the intermediate switch to terminals 1 and 2 of two-way switch 2; the switched live goes from the common terminal C of two-way switch 2 to the lamp; the neutral and the earth go from the board to the lamp. The intermediate switch is in the straight position and the lamp is on.">
+    <rect class="box" x="15" y="40" width="90" height="230" rx="10"/>
+    <text class="b" x="60" y="66" text-anchor="middle">Board</text>
+    <text x="95" y="87" text-anchor="end">L</text>
+    <text x="95" y="220" text-anchor="end">N</text>
+    <text x="95" y="257" text-anchor="end">PE</text>
+    <rect class="box" x="195" y="20" width="110" height="110" rx="10"/>
+    <text class="b" x="250" y="42" text-anchor="middle">Two-way 1</text>
+    <circle cx="213" cy="82" r="3"/>
+    <circle cx="288" cy="66" r="3"/>
+    <circle cx="288" cy="98" r="3"/>
+    <line x1="213" y1="82" x2="285" y2="67"/>
+    <text class="s" x="213" y="104" text-anchor="middle">C</text>
+    <text class="s" x="288" y="57" text-anchor="middle">1</text>
+    <text class="s" x="288" y="117" text-anchor="middle">2</text>
+    <rect class="box" x="345" y="20" width="90" height="110" rx="10"/>
+    <text class="b" x="390" y="42" text-anchor="middle">Intermed.</text>
+    <circle cx="362" cy="66" r="3"/>
+    <circle cx="362" cy="98" r="3"/>
+    <circle cx="418" cy="66" r="3"/>
+    <circle cx="418" cy="98" r="3"/>
+    <line x1="365" y1="66" x2="415" y2="66"/>
+    <line x1="365" y1="98" x2="415" y2="98"/>
+    <text class="s" x="362" y="57" text-anchor="middle">1</text>
+    <text class="s" x="362" y="117" text-anchor="middle">2</text>
+    <text class="s" x="418" y="57" text-anchor="middle">3</text>
+    <text class="s" x="418" y="117" text-anchor="middle">4</text>
+    <rect class="box" x="475" y="20" width="110" height="110" rx="10"/>
+    <text class="b" x="530" y="42" text-anchor="middle">Two-way 2</text>
+    <circle cx="492" cy="66" r="3"/>
+    <circle cx="492" cy="98" r="3"/>
+    <circle cx="567" cy="82" r="3"/>
+    <line x1="567" y1="82" x2="495" y2="67"/>
+    <text class="s" x="492" y="57" text-anchor="middle">1</text>
+    <text class="s" x="492" y="117" text-anchor="middle">2</text>
+    <text class="s" x="567" y="104" text-anchor="middle">C</text>
+    <rect class="box" x="450" y="180" width="170" height="95" rx="10"/>
+    <circle class="f-lit" cx="535" cy="222" r="22"/>
+    <path d="M518 205 L552 239 M518 239 L552 205"/>
+    <text class="b" x="535" y="266" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M105 82 H195"/>
+    <path class="rt" d="M305 66 H345"/>
+    <path class="rt" d="M305 98 H345"/>
+    <path class="rt" d="M435 66 H475"/>
+    <path class="rt" d="M435 98 H475"/>
+    <path class="rt" d="M585 82 H610 V180"/>
+    <path class="n" d="M105 215 H450"/>
+    <path class="pe" d="M105 252 H450"/>
+    <path class="pe2" d="M105 252 H450"/>
+    <text class="m" x="112" y="76">phase (brown)</text>
+    <text class="m" x="325" y="150" text-anchor="middle">strappers</text>
+    <text class="m" x="455" y="150" text-anchor="middle">strappers</text>
+    <text class="m" x="602" y="165" text-anchor="end">switched live</text>
+    <text class="m" x="115" y="207">neutral (blue)</text>
+    <text class="m" x="115" y="244">earth (green-and-yellow)</text>
+  </svg>
+  <figcaption>The intermediate switch is inserted in the middle of the strappers. Here, it is in the straight position and both two-way switches are on strapper 1: the lamp is on. Flipping any of the three controls switches it off.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → common terminal of two-way switch 1</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Strappers (2)</td><td>Two-way switch 1 → intermediate switch (input pair)</td><td>Black and grey, for example</td></tr>
+    <tr><td>Strappers (2)</td><td>Intermediate switch (output pair) → two-way switch 2</td><td>Black and grey, for example; never blue or green-and-yellow</td></tr>
+    <tr><td>Switched live</td><td>Common terminal of two-way switch 2 → lamp</td><td>Black, grey or brown</td></tr>
+    <tr><td>Neutral and earth</td><td>Board → lamp</td><td>Blue; green-and-yellow</td></tr>
+  </tbody>
+</table>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on by mistake, then check that no voltage is present with a suitable tester.</li>
+  <li>Place the two two-way switches at the ends and the intermediate switch between them.</li>
+  <li>Bring the phase to the common terminal of two-way switch 1.</li>
+  <li>Connect its terminals 1 and 2 to the input pair of the intermediate switch.</li>
+  <li>Connect the output pair of the intermediate switch to terminals 1 and 2 of two-way switch 2.</li>
+  <li>Connect the common terminal of two-way switch 2 to the lamp; bring the neutral and the earth to the lamp.</li>
+  <li>Switch the power back on and try each control, with the others in several positions.</li>
+</ol>
+<p>As with two-way switching, the order of the two wires of the same pair does not matter: crossing two strappers only reverses the meaning of the positions. The exercise accepts it.</p>
+
+<h2 id="quatre-points">Four points and more</h2>
+<p>For each extra control point, one more intermediate switch is added to the chain: two-way switch, intermediate switch, intermediate switch, two-way switch for four points. The principle stays the same, but the wiring gets heavier: each intermediate switch receives two strappers and sends two on, and each connection is a chance to make a mistake.</p>
+
+<h2 id="telerupteur">When to prefer an impulse relay</h2>
+<p>Beyond three control points, most installers switch to an <a href="telerupteur.html">impulse relay</a>. With it, each control point is a simple <a href="lexique.html#bouton-poussoir">push button</a>, connected by only two conductors, and all the buttons are connected in parallel. Adding a point means adding a button, without touching the others. A push button also usually costs less than an intermediate switch.</p>
+<p>For three points, both solutions have their merits: the intermediate switch avoids a device in the board and the little click of the impulse relay; the impulse relay simplifies the cables and leaves the door open to central control or <a href="domotique-introduction.html">home automation</a>.</p>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Pairs wrongly identified</strong> on the intermediate switch: the two strappers from the same two-way switch arrive on one input terminal and one output terminal. The intermediate switch then links the strappers to each other in one position, and the lamp no longer responds correctly.</li>
+  <li><strong>Intermediate switch at the end of the chain</strong>: it can neither receive the phase nor supply the lamp correctly.</li>
+  <li><strong>Neutral through the switches</strong>: a single-pole switch is never placed on the neutral (RGIE, 5.3.3.2 c); the neutral goes directly to the lamp.</li>
+</ul>
+<p>On a <a href="lire-unifilaire.html">single-line diagram</a>, the setup reads as a chain: two-way switch, intermediate switch, two-way switch, then the light point. Any new installation, like any significant modification or extension, is inspected by an <a href="controle-organisme-agree.html">approved body</a>.</p>

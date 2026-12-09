@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Overbelasting en kortsluiting",
+  "pageTitle": "Overbelasting en kortsluiting: wat is het verschil? — Ampliplan",
+  "description": "Overbelasting of kortsluiting: oorzaken, gevolgen, hoe de vermogensschakelaar op elk reageert en hoe u herkent welke uw stroombaan deed uitvallen.",
+  "rubrique": "protections",
+  "order": 3,
+  "related": ["disjoncteur", "courbes-disjoncteur", "disjoncteur-qui-saute", "puissance-energie"],
+  "retenir": [
+    "Een <strong>overbelasting</strong> is een iets te grote stroom die aanhoudt: te veel toestellen op dezelfde stroombaan.",
+    "Een <strong>kortsluiting</strong> is een rechtstreeks contact tussen twee geleiders: de stroom wordt in een oogwenk enorm.",
+    "De overbelasting wordt uitgeschakeld door de thermische ontkoppelaar (in seconden of minuten, soms meer dan een uur bij een kleine overschrijding), de kortsluiting door de magnetische (in milliseconden).",
+    "Een fout tussen de fase en de aarde is een derde geval: het differentieel detecteert die het best."
+  ],
+  "faq": [
+    { "q": "De vermogensschakelaar schakelde uit na enkele minuten werking van de oven en de vaatwasser: wat gebeurt er?", "a": "Dat is typisch voor een overbelasting: de twee toestellen samen overschrijden het kaliber van de stroombaan, en de thermische ontkoppelaar heeft na een tijd uitgeschakeld. Laat ze op die stroombaan niet tegelijk werken. In een installatie die aan het huidige AREI voldoet, hebben de oven en de vaatwasser elk hun eigen aparte stroombaan: laat dat punt nakijken door een elektricien." },
+    { "q": "De vermogensschakelaar schakelt uit zodra ik hem weer inschakel: overbelasting of kortsluiting?", "a": "Een onmiddellijke uitschakeling, zelfs met de toestellen uitgetrokken, wijst op een kortsluiting of een isolatiefout in de bedrading. Laat de stroombaan uitgeschakeld en doe een beroep op een elektricien." },
+    { "q": "Kan een verlengsnoer met meervoudige contactdoos een overbelasting veroorzaken?", "a": "Ja, en het kan zelfs opwarmen voordat de vermogensschakelaar reageert als het een kleinere doorsnede heeft dan de stroombaan. Respecteer het maximale vermogen dat op de meervoudige contactdoos staat en sluit er niet meerdere verwarmingstoestellen op aan." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "AREI, Boek 1: 2.6.4 (conventionele niet-uitschakelstroom), 4.4.3.2 (beveiliging tegen overbelasting), 5.2.1.2 (aparte stroombanen), 5.3.5.2 b (acht contactdozen per stroombaan)." },
+    { "label": "Documentatie van fabrikanten van modulaire vermogensschakelaars." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Men zegt vaak dat een vermogensschakelaar “springt” zonder te zeggen waarom. Toch reageert hij op twee heel verschillende fouten: de <strong>overbelasting</strong> en de <strong>kortsluiting</strong>. Ze van elkaar onderscheiden helpt om te begrijpen wat er in een stroombaan gebeurt en om correct te reageren wanneer de stroom uitgevallen is.</p>
+
+<h2 id="surcharge">De overbelasting: te veel toestellen tegelijk</h2>
+<p>Een <a href="lexique.html#surcharge">overbelasting</a> ontstaat wanneer men van een stroombaan meer stroom vraagt dan waarvoor ze ontworpen is, zonder dat er een fout in de bedrading zit. De stroom blijft “redelijk” (iets boven het kaliber, soms het dubbele), maar hij houdt aan.</p>
+<p>Voorbeeld: een stroombaan met contactdozen beveiligd met 20 A voedt een waterkoker van 2 000 W, een microgolfoven van 1 200 W en een bijverwarming van 2 000 W. Het totale <a href="puissance-energie.html">vermogen</a> is 5 200 W, of ongeveer 23 A bij 230 V (vermogen gedeeld door de spanning). De kabel van 2,5 mm² begint meer op te warmen dan voorzien.</p>
+<p>Het gevaar is niet onmiddellijk, maar wel reëel: een kabel die lang overbelast wordt, veroudert, zijn isolatie gaat achteruit, de verbindingen warmen op. Het is de <strong>thermische ontkoppelaar</strong> van de <a href="disjoncteur.html">vermogensschakelaar</a> die dat opvangt. Hij reageert des te sneller naarmate de overbelasting groter is. In het voorbeeld is de overschrijding klein (ongeveer 15 %): de thermische ontkoppelaar kan de stroom lang laten passeren, soms meer dan een uur, voordat hij uitschakelt. Dat is gewild: het AREI bepaalt voor elke vermogensschakelaar een stroom, iets hoger dan zijn kaliber, die hij minstens een uur moet verdragen zonder uit te schakelen (AREI, 2.6.4), en de kabel wordt gekozen om die overschrijdingen te verdragen (AREI, 4.4.3.2). Zo wordt ook vermeden dat hij uitschakelt bij een gewone kortstondige piek.</p>
+
+<h2 id="court-circuit">De kortsluiting: een rechtstreeks contact</h2>
+<p>Een <a href="lexique.html#court-circuit">kortsluiting</a> is een rechtstreeks contact tussen twee geleiders op verschillende spanningen, typisch de <a href="lexique.html#phase">fase</a> en de <a href="lexique.html#neutre">nulgeleider</a>, zonder toestel ertussen om de stroom te beperken. Alleen de zeer kleine <a href="resistance-loi-ohm.html">weerstand</a> van de kabels houdt hem tegen, en de stroom stijgt in een oogwenk tot honderden, zelfs duizenden ampère.</p>
+<p>Typische oorzaken: een nagel of een schroef die door een kabel in een muur gaat, een slecht vastgezette draad die een andere klem raakt in een doos, een beschadigd toestel, een bedradingsfout (fase en nulgeleider rechtstreeks met elkaar verbonden).</p>
+<p>Het gevaar is onmiddellijk: elektrische boog, rondspattend gesmolten metaal, plotse opwarming. De <strong>magnetische ontkoppelaar</strong> schakelt uit binnen enkele milliseconden, zodra de stroom zijn drempel overschrijdt (zie <a href="courbes-disjoncteur.html">De curven B, C en D</a>). De vermogensschakelaar moet ook een voldoende <a href="lexique.html#pouvoir-de-coupure">onderbrekingsvermogen</a> hebben om die stroom te onderbreken zonder vernield te worden.</p>
+
+<h2 id="comparaison">De twee fouten naast elkaar</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Twee stroombanen naast elkaar. Links de overbelasting: een vermogensschakelaar van 20 A voedt drie toestellen van 2 000 W, 1 200 W en 2 000 W, samen ongeveer 23 A, iets boven het kaliber; de thermische ontkoppelaar schakelt uit in seconden of minuten. Rechts de kortsluiting: de fase raakt rechtstreeks de nulgeleider vóór het toestel, de stroom stijgt tot honderden of duizenden ampère en de magnetische ontkoppelaar schakelt uit binnen enkele milliseconden.">
+    <rect class="box" x="15" y="15" width="295" height="255" rx="10"/>
+    <rect class="box" x="330" y="15" width="295" height="255" rx="10"/>
+    <text class="b" x="162" y="40" text-anchor="middle">Overbelasting</text>
+    <text class="b" x="477" y="40" text-anchor="middle">Kortsluiting</text>
+    <path class="ph" d="M90 90 H262"/>
+    <path class="n" d="M90 150 H262"/>
+    <path class="thin" d="M136 90 V105 M136 135 V150 M196 90 V105 M196 135 V150 M256 90 V105 M256 135 V150"/>
+    <rect class="f-warn" x="110" y="105" width="52" height="30" rx="6"/>
+    <rect class="f-warn" x="170" y="105" width="52" height="30" rx="6"/>
+    <rect class="f-warn" x="230" y="105" width="52" height="30" rx="6"/>
+    <text class="s" x="136" y="124" text-anchor="middle">2 000 W</text>
+    <text class="s" x="196" y="124" text-anchor="middle">1 200 W</text>
+    <text class="s" x="256" y="124" text-anchor="middle">2 000 W</text>
+    <rect class="box" x="30" y="70" width="60" height="100" rx="8"/>
+    <text class="s" x="60" y="105" text-anchor="middle">Autom.</text>
+    <text class="b" x="60" y="130" text-anchor="middle">20 A</text>
+    <text class="b t-bad" x="190" y="62" text-anchor="middle">ongeveer 23 A</text>
+    <text class="m" x="162" y="195" text-anchor="middle">Stroom iets boven het kaliber</text>
+    <text x="162" y="220" text-anchor="middle">Uitschakeling: thermisch</text>
+    <text class="m" x="162" y="240" text-anchor="middle">in seconden of minuten</text>
+    <path class="ph" d="M405 90 H585 V105"/>
+    <path class="n" d="M585 135 V150 H405"/>
+    <rect class="f-warn" x="560" y="105" width="50" height="30" rx="6"/>
+    <text class="s" x="585" y="124" text-anchor="middle">toestel</text>
+    <path class="bad" d="M470 90 V150 M480 114 l10 -6 l-4 10 l10 -6"/>
+    <path class="acc" d="M410 99 H461 V141 H410 M410 141 l8 -5 M410 141 l8 5"/>
+    <rect class="box" x="345" y="70" width="60" height="100" rx="8"/>
+    <text class="s" x="375" y="125" text-anchor="middle">Autom.</text>
+    <text class="b t-bad" x="477" y="62" text-anchor="middle">honderden tot duizenden A</text>
+    <text class="m" x="470" y="170" text-anchor="middle">rechtstreeks contact</text>
+    <text class="m" x="477" y="195" text-anchor="middle">Enorme stroom, in een oogwenk</text>
+    <text x="477" y="220" text-anchor="middle">Uitschakeling: magnetisch</text>
+    <text class="m" x="477" y="240" text-anchor="middle">binnen enkele milliseconden</text>
+  </svg>
+  <figcaption>Overbelasting: een iets te grote stroom die aanhoudt, zonder haast uitgeschakeld door de thermische ontkoppelaar. Kortsluiting: een rechtstreeks contact dat de stroom doet exploderen, binnen enkele milliseconden uitgeschakeld door de magnetische ontkoppelaar.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>Overbelasting</th><th>Kortsluiting</th></tr></thead>
+  <tbody>
+    <tr><td>Oorzaak</td><td>Te veel toestellen, toestel te krachtig voor de stroombaan</td><td>Rechtstreeks contact tussen geleiders, bedradingsfout</td></tr>
+    <tr><td>Stroom</td><td>Iets boven het kaliber</td><td>Tientallen keren het kaliber, of meer</td></tr>
+    <tr><td>Gevaar</td><td>Geleidelijke opwarming van de kabel</td><td>Boog, plotse opwarming, brand</td></tr>
+    <tr><td>Wie schakelt uit</td><td>Thermische ontkoppelaar</td><td>Magnetische ontkoppelaar</td></tr>
+    <tr><td>Tijd</td><td>Seconden tot minuten, soms meer dan een uur</td><td>Enkele milliseconden</td></tr>
+  </tbody>
+</table>
+
+<h2 id="defaut-terre">En de aardfout?</h2>
+<p>Er is een derde geval: de fase raakt een metalen deel dat met de <a href="lexique.html#terre">aarde</a> verbonden is, bijvoorbeeld het omhulsel van een wasmachine waarvan een interne draad blootligt. De foutstroom vloeit dan weg via de beschermingsgeleider en de aardverbinding. Naargelang de <a href="lexique.html#resistance-de-terre">aardingsweerstand</a> kan die stroom te klein zijn om de vermogensschakelaar te laten reageren, terwijl het omhulsel toch gevaarlijk wordt om aan te raken. Dat is precies wat het <a href="differentiel.html">differentieel</a> detecteert: het ziet dat een deel van de stroom niet via de nulgeleider terugkomt.</p>
+
+<h2 id="reconnaitre">De fout herkennen wanneer de vermogensschakelaar uitgeschakeld is</h2>
+<ul>
+  <li><strong>Hij schakelde uit na een zekere tijd</strong>, terwijl meerdere toestellen werkten: waarschijnlijk een overbelasting. Trek een of twee toestellen uit en schakel opnieuw in.</li>
+  <li><strong>Hij schakelde onmiddellijk uit</strong> bij het insteken of het aanzetten van een toestel: waarschijnlijk een kortsluiting in dat toestel of zijn snoer. Gebruik het niet meer voordat het nagekeken is.</li>
+  <li><strong>Hij schakelt uit zodra u hem weer inschakelt</strong>, zelfs zonder iets aangesloten: een kortsluiting in de bedrading is waarschijnlijk. Laat de stroombaan uitgeschakeld en doe een beroep op een elektricien.</li>
+  <li><strong>Het is het differentieel dat uitgeschakeld is</strong>, niet de vermogensschakelaar: het gaat eerder om een lek naar de aarde. Zie <a href="differentiel-qui-saute.html">Een differentieel dat uitschakelt</a>.</li>
+</ul>
+<p>Voor de volledige aanpak, zie <a href="disjoncteur-qui-saute.html">Een vermogensschakelaar die uitschakelt</a>.</p>
+
+<h2 id="prevenir">Voorkomen is beter dan genezen</h2>
+<p>Een goed ontwerp vermijdt de meeste overbelastingen, en in een woning legt het AREI er verschillende elementen van op: een aparte stroombaan voor de wasmachine, de droogkast, de vaatwasser, het fornuis, de kookplaat, de oven en elk vast toestel van 2 600 W of meer (AREI, 5.2.1.2), ten hoogste acht contactdozen (enkelvoudig of meervoudig) per stroombaan (AREI, 5.3.5.2 b) en een <a href="section-des-cables.html">kabeldoorsnede</a> die bij het kaliber past. Voor kortsluitingen blijft zorg voor de verbindingen en voor het markeren van ingebouwde kabels de beste preventie. En vóór elke ingreep: schakel de stroombaan uit en ga de afwezigheid van spanning na.</p>

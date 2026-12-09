@@ -1,0 +1,122 @@
+<!--
+{
+  "title": "De dag/nachtcontactor van de boiler",
+  "pageTitle": "Dag/nachtcontactor van de elektrische boiler — Ampliplan",
+  "description": "Hoe een elektrische boiler tijdens de daluren opwarmt: rol van de contactor, signaal van de meter, standen auto en geforceerd, voorzorgen.",
+  "rubrique": "cablages",
+  "order": 12,
+  "related": ["puissance-energie", "telerupteur", "organiser-tableau", "disjoncteur"],
+  "retenir": [
+    "De contactor is een <strong>gestuurde schakelaar</strong>: een kleine spoel bedient contacten die een groot toestel kunnen onderbreken.",
+    "Het signaal dat de spoel stuurt komt van de <strong>meter</strong> (of van een aparte ontvanger), volgens de meter en het tarief.",
+    "De boiler staat op een <strong>eigen stroombaan</strong>, met een vermogensschakelaar en een doorsnede die bij zijn vermogen passen; vanaf 2 600 W legt het AREI de aparte stroombaan op.",
+    "Veel contactoren hebben een stand <strong>auto</strong>, een <strong>geforceerde werking</strong> en een stand <strong>uit</strong>.",
+    "De aansluiting aan de kant van de meter hangt af van de distributienetbeheerder: laat ze over aan een vakman."
+  ],
+  "faq": [
+    { "q": "Mijn boiler warmt 's nachts niet meer op: wat controleren?", "a": "Kijk eerst naar de stand van de keuzeschakelaar van de contactor (auto, geforceerde werking, uit) en naar de vermogensschakelaar van de stroombaan. Warmt de geforceerde werking het water op, maar de stand auto niet, dan komt het stuursignaal misschien niet meer aan: dat gebeurt vaak na een vervanging van de meter. Laat de aansluiting controleren door een elektricien of de distributienetbeheerder." },
+    { "q": "Verandert de digitale meter iets?", "a": "Hij kan de manier veranderen waarop het daltariefsignaal gegeven wordt: sommige meters hebben daarvoor een contact of een relais, en de aansluiting van de oude ontvanger moet bij de vervanging soms aangepast worden. Informeer bij uw distributienetbeheerder of bij een elektricien." },
+    { "q": "Heb ik een contactor nodig als ik alleen een enkelvoudig tarief heb?", "a": "Nee, de boiler kan dan permanent gevoed worden en door zijn thermostaat geregeld. De contactor blijft nuttig om de boiler te sturen met een schakelklok of met zonneproductie, maar dat is een andere instelling." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van modulaire contactoren en elektrische boilers." },
+    { "label": "SBG Energy: de digitale meter (algemene uitleg).", "url": "https://sbg-energy.com/compteur-communicant" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Een elektrische boiler verbruikt veel, maar hij hoeft niet op te warmen op het moment dat men een douche neemt: het volstaat dat het water warm is wanneer men het nodig heeft. Met een meter met twee tarieven laat men hem dus tijdens de daluren opwarmen. Dat is de rol van de <strong>dag/nachtcontactor</strong>, die in het verdeelbord geplaatst is.</p>
+
+<h2 id="pourquoi">Waarom een contactor?</h2>
+<p>Een gewone elektrische boiler heeft een <a href="lexique.html#puissance">vermogen</a> in de orde van 2 000 tot 3 000 W. Bij 2 400 W trekt hij ongeveer 10 A (2 400 ÷ 230). Hij warmt soms meerdere uren na elkaar op: over een jaar zijn dat veel <a href="lexique.html#kilowattheure">kilowatturen</a>. Die tegen het daltarief laten lopen verlaagt de factuur, zonder iets aan het comfort te veranderen.</p>
+<p>Er is dus een toestel nodig dat de boiler alleen voedt wanneer het lage tarief actief is. Een gewone schakelaar zou niet volstaan: niemand wil opstaan om hem aan te zetten. De <a href="lexique.html#contacteur">contactor</a> doet dat werk automatisch, op basis van een signaal.</p>
+
+<h2 id="principe">Het principe van de contactor</h2>
+<p>Een contactor lijkt op een groot <a href="lexique.html#relais">relais</a>:</p>
+<ul>
+  <li>een <strong>spoel</strong> (klemmen vaak gemerkt A1 en A2): wanneer ze gevoed wordt, trekt ze de contacten aan;</li>
+  <li><strong>vermogenscontacten</strong> die de stroombaan van de boiler sluiten.</li>
+</ul>
+<p>De spoel verbruikt zeer weinig; de contacten laten de volledige stroom van de boiler door. Zo stuurt een klein signaal een groot toestel. Het verschil met de <a href="telerupteur.html">teleruptor</a>: de contactor heeft geen geheugen. Hij blijft gesloten zolang de spoel gevoed wordt en opent zodra het signaal wegvalt.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 300" role="img" aria-label="Schema van de dag/nachtcontactor. Bovenaan het stuurcircuit: het daltariefsignaal komt op de spoel van de contactor. De contactor heeft vooraan een keuzeschakelaar met drie standen: 0, auto en I, hier op auto. De spoel bedient het vermogenscontact. Onderaan het vermogenscircuit: de fase vertrekt van de vermogensschakelaar, gaat door het gesloten contact en voedt het verwarmingselement van de boiler; de nulgeleider gaat rechtstreeks naar het verwarmingselement, de groen-gele aarde naar de kuip.">
+    <text class="b t-acc" x="95" y="30" text-anchor="middle">Stuurcircuit</text>
+    <rect class="box" x="20" y="40" width="150" height="60" rx="10"/>
+    <text class="b" x="95" y="65" text-anchor="middle">Signaal</text>
+    <text class="m" x="95" y="85" text-anchor="middle">daluren</text>
+    <path d="M170 70 H210 V132 H298 M298 132 l-8 -5 M298 132 l-8 5"/>
+    <rect class="box" x="240" y="40" width="160" height="190" rx="10"/>
+    <text class="b" x="320" y="62" text-anchor="middle">Contactor</text>
+    <rect class="f-acc thin" x="296" y="75" width="48" height="20" rx="5"/>
+    <text class="s" x="280" y="89" text-anchor="middle">0</text>
+    <text class="s b" x="320" y="89" text-anchor="middle">auto</text>
+    <text class="s" x="360" y="89" text-anchor="middle">I</text>
+    <text class="s" x="320" y="110" text-anchor="middle">keuzeschakelaar</text>
+    <rect x="300" y="120" width="40" height="25"/>
+    <text class="s" x="348" y="137">spoel</text>
+    <path class="thin dash" d="M320 145 V196"/>
+    <circle cx="300" cy="205" r="3"/>
+    <circle cx="340" cy="205" r="3"/>
+    <line x1="300" y1="205" x2="340" y2="205"/>
+    <text class="s" x="320" y="224" text-anchor="middle">contact</text>
+    <text class="b" x="95" y="150" text-anchor="middle">Vermogenscircuit</text>
+    <rect class="box" x="20" y="160" width="150" height="120" rx="10"/>
+    <text class="b" x="95" y="185" text-anchor="middle">Automaat</text>
+    <text x="162" y="210" text-anchor="end">L</text>
+    <text x="162" y="250" text-anchor="end">N</text>
+    <text x="162" y="275" text-anchor="end">PE</text>
+    <rect class="box" x="500" y="120" width="120" height="160" rx="10"/>
+    <text class="b" x="560" y="145" text-anchor="middle">Boiler</text>
+    <rect x="548" y="180" width="24" height="50"/>
+    <path class="ph" d="M170 205 H300"/>
+    <path class="ph" d="M340 205 H460 V165 H560 V180"/>
+    <path class="n" d="M170 245 H560 V230"/>
+    <path class="pe" d="M170 270 H600 V230"/>
+    <path class="pe2" d="M170 270 H600 V230"/>
+    <circle class="f-ink" cx="600" cy="230" r="4"/>
+    <text class="s" x="606" y="220" text-anchor="middle">kuip</text>
+    <text class="m" x="178" y="197">fase</text>
+    <text class="m" x="178" y="237">nul</text>
+    <text class="m" x="178" y="262">aarde</text>
+  </svg>
+  <figcaption>Het kleine daltariefsignaal voedt de spoel; de spoel sluit het contact, dat de volledige stroom van de boiler doorlaat. Met de keuzeschakelaar vooraan kan men de werking (I) of de uitschakeling (0) forceren.</figcaption>
+</figure>
+
+<h2 id="signal">Waar komt het signaal vandaan?</h2>
+<p>Het signaal “daluren” wordt gegeven door de distributienetbeheerder. Volgens de <a href="lexique.html#compteur">meter</a> en de periode waarin de installatie werd aangelegd, komt het op verschillende manieren aan: een aparte ontvanger naast de meter, een contact dat in de meter ingebouwd is, of een relais van de digitale meter. In alle gevallen dient dat contact om de spoel van de contactor te voeden (of te onderbreken).</p>
+<p>Dat deel van de installatie hangt af van de meter, het gekozen tarief en de regels van de distributienetbeheerder. Het verandert soms bij de vervanging van een oude meter door een digitale meter. Pas het niet zelf aan: doe een beroep op een elektricien, en bij twijfel op de distributienetbeheerder. Om de digitale meters in het algemeen te begrijpen, kunt u <a href="https://sbg-energy.com/compteur-communicant">deze uitlegpagina over de digitale meter</a> raadplegen.</p>
+
+<h2 id="selecteur">Auto, geforceerde werking, uit</h2>
+<p>Veel modulaire contactoren die voor dit gebruik bedoeld zijn, hebben vooraan een kleine keuzeschakelaar:</p>
+<table>
+  <thead><tr><th>Stand</th><th>Effect</th><th>Wanneer gebruiken</th></tr></thead>
+  <tbody>
+    <tr><td>Auto</td><td>De boiler warmt alleen op wanneer het signaal aanwezig is</td><td>Normaal</td></tr>
+    <tr><td>Geforceerde werking (I)</td><td>De boiler wordt permanent gevoed, ongeacht het tarief</td><td>Af en toe, wanneer er warm water tekortschiet (gasten, terug van vakantie)</td></tr>
+    <tr><td>Uit (0)</td><td>De boiler wordt nooit gevoed</td><td>Langdurige afwezigheid, onderhoud</td></tr>
+  </tbody>
+</table>
+<p>Bij sommige modellen keert de geforceerde werking vanzelf terug naar de stand auto; bij andere moet u eraan denken. Een vergeten geforceerde werking laat het water opwarmen tegen het volle tarief. De precieze standen hangen af van de fabrikant: de handleiding en de markering vooraan zijn bepalend.</p>
+
+<h2 id="circuit">De stroombaan van de boiler</h2>
+<p>De boiler heeft zijn <strong>eigen stroombaan</strong> in het verdeelbord, die door de contacten van de contactor loopt. In een huishoudelijke installatie legt het AREI een aparte stroombaan op voor elk toestel met vaste standplaats van 2 600 W of meer (AREI, 5.2.1.2); daaronder is het de gebruikelijke praktijk, en in elk geval nodig opdat de contactor alleen de boiler zou sturen:</p>
+<ul>
+  <li>een <a href="disjoncteur.html">vermogensschakelaar</a> waarvan het kaliber overeenkomt met de doorsnede van de kabel en het vermogen van het toestel: in een huishoudelijke installatie hoogstens 20 A voor 2,5 mm², hoogstens 16 A voor 1,5 mm² (AREI, 4.4.1.4, tabel 4.11), waarbij een lager kaliber nodig kan zijn volgens de plaatsingswijze en de handleiding;</li>
+  <li>een differentieel stroomopwaarts: minstens het hoofddifferentieel van de installatie (hoogstens 300 mA). De 30 mA is niet opgelegd voor een vast toestel zoals de boiler, tenzij zijn stroombaan een badkamer of een douche bedient; en als de spreidingsweerstand van de aarding hoger is dan 30 ohm, wordt deze stroombaan bovendien beschermd door een differentieel van hoogstens 100 mA (AREI, 4.2.4.3 b). Volg ook de handleiding;</li>
+  <li>een groen-gele beschermingsgeleider die aangesloten is op de kuip, die van metaal is;</li>
+  <li>de contactor, met een nominale stroom die volstaat voor de boiler.</li>
+</ul>
+<p>De thermostaat van de boiler blijft zijn rol spelen: wanneer het water de ingestelde temperatuur bereikt heeft, onderbreekt hij het verwarmingselement, ook als de contactor gesloten is. De contactor beslist <em>wanneer</em> de boiler mag opwarmen; de thermostaat beslist <em>of</em> hij het nodig heeft.</p>
+
+<h2 id="securite">Voorzorgen</h2>
+<ul>
+  <li><strong>De juiste stroombaan uitschakelen</strong>, het opnieuw inschakelen verhinderen en met een geschikte detector nagaan dat er geen spanning is vóór elke ingreep aan de boiler: de spoel van de contactor en de boiler kunnen door verschillende stroombanen gevoed worden.</li>
+  <li><strong>Een boiler die niet opwarmt, staat niet noodzakelijk spanningsloos</strong>: de contactor kan op elk moment sluiten wanneer het signaal aankomt.</li>
+  <li><strong>De contactor aanduiden</strong> in het verdeelbord, met een duidelijk etiket. Zie <a href="organiser-tableau.html">Het verdeelbord organiseren</a>.</li>
+</ul>
+<p>Wordt de boiler gevoed door een aparte meter met een ander tarief (bijvoorbeeld “exclusief nacht”), dan vraagt het AREI de beveiligingen van deze stroombaan te groeperen op een apart paneel, op minstens 10 cm van de andere, of in een apart verdeelbord, behalve met toestemming of volgens voorschriften van de distributienetbeheerder (AREI, 5.3.5.1 c).</p>
+<p>Een nieuwe installatie moet, net als elke belangrijke wijziging of uitbreiding, vóór de ingebruikname gecontroleerd worden door een <a href="lexique.html#organisme-agree">erkend organisme</a>.</p>
+
+<h2 id="autres-usages">Andere manieren om de boiler te sturen</h2>
+<p>Dezelfde contactor kan door iets anders dan het signaal van de meter gestuurd worden: een schakelklok, een domoticamodule, of een energiebeheerder die het water opwarmt wanneer zonnepanelen meer produceren dan de woning verbruikt. Het elektrische principe verandert niet: een contact stuurt de spoel, de spoel sluit de stroombaan van de boiler.</p>

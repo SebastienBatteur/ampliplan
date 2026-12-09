@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "De continuïteitsmeting",
+  "pageTitle": "Continuïteitsmeting van aarding en verbindingen — Ampliplan",
+  "description": "Waartoe de continuïteitsmeting van beschermingsgeleiders en equipotentiale verbindingen dient, hoe ze werkt en waardoor ze mislukt.",
+  "rubrique": "controles",
+  "order": 2,
+  "related": ["mise-a-la-terre", "liaisons-equipotentielles", "controle-organisme-agree", "resistance-loi-ohm"],
+  "retenir": [
+    "De continuïteitsmeting gaat na of de <strong>beschermingsgeleider</strong> elke contactdoos en elke massa goed met de aardingsstrip verbindt.",
+    "Ze geldt ook voor de <strong>equipotentiale verbindingen</strong> (water, gas, verwarming, metalen delen).",
+    "Ze gebeurt <strong>spanningsloos</strong>, met een toestel dat zeer kleine weerstanden meet.",
+    "Een hoge waarde of geen continuïteit wijst op een doorgeknipte draad, een losse klem of een vergeten verbinding.",
+    "Een contactdoos die “werkt”, kan best een onderbroken aarding hebben: alleen de meting brengt dat aan het licht."
+  ],
+  "faq": [
+    { "q": "Volstaat een stopcontacttester met lampjes?", "a": "Hij geeft een snelle aanwijzing over de aansluiting van een contactdoos, maar vervangt geen continuïteitsmeting: hij zegt niet of de verbinding van goede kwaliteit is, noch of de metalen massa’s en de equipotentiale verbindingen goed aangesloten zijn." },
+    { "q": "Waarom meten als alles werkt?", "a": "Omdat de beschermingsgeleider alleen bij een fout dient. De toestellen werken normaal zonder hem: een onderbroken aarding blijft onzichtbaar tot de dag waarop ze iemand zou moeten beschermen." },
+    { "q": "Kan ik deze meting zelf doen?", "a": "Ze vraagt een geschikt meettoestel, een spanningsloze installatie en de kennis om het resultaat te interpreteren. Ze wordt gedaan door de installateur en, bij de keuring, door het erkend organisme." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Ampliplan: controle “Equipotentiale verbindingen” en pagina “Metingen en testen” van het afgedrukte dossier." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De aarding beschermt alleen als de draad die ernaartoe leidt van begin tot einde intact is. De <strong>meting van de <a href="lexique.html#continuite">continuïteit</a></strong> gaat precies dat na: dat elke contactdoos, elk metalen verlichtingstoestel en elke leiding die met de aarding verbonden is, dat ook echt is, via een elektrische weg met een kleine weerstand.</p>
+
+<h2 id="pourquoi">Waarom deze meting?</h2>
+<p>In een installatie verbindt de <a href="lexique.html#conducteur-de-protection">beschermingsgeleider</a> (de groen-gele draad) de aardingsklem van elke contactdoos en van elk lichtpunt met de aardingsstrip van het verdeelbord, en vandaar met de aardverbinding van het gebouw. Normaal loopt er geen stroom door.</p>
+<p>Zijn rol blijkt bij een fout: als een <a href="lexique.html#phase">fase</a>draad de metalen behuizing van een wasmachine raakt, vloeit de foutstroom weg via de beschermingsgeleider. Het <a href="differentiel.html">differentieel</a> detecteert dat lek en schakelt uit. Is de groen-gele draad ergens onderbroken, dan blijft de behuizing onder spanning, en is het de persoon die ze aanraakt die een weg naar de aarde biedt. Zie <a href="mise-a-la-terre.html">De aarding</a>.</p>
+<p>Omdat er bij normaal gebruik niets door deze draad loopt, valt een onderbreking niet op. De lamp brandt, de contactdoos voedt de stofzuiger. Vandaar de noodzaak om hem te meten.</p>
+
+<h2 id="quoi">Wat wordt gecontroleerd</h2>
+<ul>
+  <li><strong>De beschermingsgeleiders van de stroombanen</strong>: tussen de aardingsstrip en de aardingsklem van elke contactdoos, van elk lichtpunt, van elk vast toestel van <a href="lexique.html#classe-i">klasse I</a> (een toestel met een metalen behuizing die met de aarding verbonden is).</li>
+  <li><strong>De <a href="liaisons-equipotentielles.html">equipotentiale verbindingen</a></strong>: de draden die de metalen leidingen van water, gas, verwarming en sommige delen van de structuur met de aarding verbinden. Ze voorkomen dat er een spanningsverschil ontstaat tussen twee metalen delen die men tegelijk kan aanraken.</li>
+  <li><strong>De bijkomende equipotentiale verbindingen</strong>, bijvoorbeeld in een badkamer, wanneer ze bestaan.</li>
+</ul>
+
+<h2 id="principe">Het principe van de meting</h2>
+<p>De meting gebeurt met de <strong>installatie spanningsloos</strong>. Het gebruikte toestel (een ohmmeter voor kleine weerstanden, vaak ingebouwd in installatietesters) stuurt een kleine stroom tussen twee punten, bijvoorbeeld de aardingsstrip en de aardingsklem van een contactdoos, en leidt daaruit de <a href="lexique.html#resistance">weerstand</a> van de weg af, volgens de <a href="resistance-loi-ohm.html">wet van Ohm</a>.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 260" role="img" aria-label="Principe van de continuïteitsmeting, installatie spanningsloos: de groen-gele beschermingsgeleider verbindt de aardingsstrip van het verdeelbord met de aardingsklem van een contactdoos. De ohmmeter is met twee snoeren aangesloten tussen de aardingsstrip en de aardingsklem van de contactdoos, en meet de weerstand van deze weg, die zeer klein moet zijn.">
+    <rect class="box" x="20" y="30" width="150" height="130" rx="10"/>
+    <text class="b" x="95" y="56" text-anchor="middle">Verdeelbord</text>
+    <text class="s t-acc" x="95" y="78" text-anchor="middle">spanningsloos</text>
+    <text class="m" x="95" y="100" text-anchor="middle">aardingsstrip</text>
+    <rect class="f-acc" x="40" y="110" width="110" height="12" rx="3"/>
+    <rect class="box" x="470" y="30" width="150" height="140" rx="10"/>
+    <text class="b" x="545" y="52" text-anchor="middle">Contactdoos</text>
+    <circle cx="545" cy="92" r="22"/>
+    <circle class="f-ink" cx="535" cy="92" r="4"/>
+    <circle class="f-ink" cx="555" cy="92" r="4"/>
+    <path d="M545 72 V80"/>
+    <path class="pe" d="M150 116 H500 V140"/>
+    <path class="pe2" d="M150 116 H500 V140"/>
+    <circle class="f-ink" cx="500" cy="140" r="4"/>
+    <text class="m" x="512" y="144">aardingsklem</text>
+    <text class="m" x="320" y="104" text-anchor="middle">beschermingsgeleider (groen-geel)</text>
+    <rect class="box" x="250" y="180" width="140" height="64" rx="10"/>
+    <text class="b" x="320" y="205" text-anchor="middle">Ohmmeter</text>
+    <text class="m" x="320" y="228" text-anchor="middle">R zeer klein = goed</text>
+    <path class="acc dash" d="M250 212 H95 V122"/>
+    <path class="acc dash" d="M390 212 H500 V144"/>
+  </svg>
+  <figcaption>De ohmmeter meet, spanningsloos, de weerstand van de beschermingsgeleider tussen de aardingsstrip en de aardingsklem van een contactdoos. Een zeer kleine waarde bevestigt de verbinding; een onderbreking of een hoge waarde wijst op een fout.</figcaption>
+</figure>
+<p>Een goede beschermingsgeleider heeft een zeer kleine weerstand: enkele fracties van een <a href="lexique.html#ohm">ohm</a> voor een huishoudelijke stroombaan. De waarde hangt af van de lengte en de doorsnede van de draad: een draad van 2,5 mm² over 30 m heeft een kleinere weerstand dan een draad van 1,5 mm² van dezelfde lengte. De keurder beoordeelt het resultaat volgens de installatie; wat vooral telt, is dat er <strong>geen onderbreking en geen abnormaal hoge waarde</strong> is ten opzichte van de andere punten.</p>
+<p>Een gewone multimeter in de stand “piep” geeft slechts een ruwe aanwijzing: hij kan piepen door een middelmatige verbinding heen. Installatiemeettoestellen zijn voor dit werk ontworpen en compenseren de weerstand van hun eigen snoeren.</p>
+
+<h2 id="causes">Waardoor de meting mislukt</h2>
+<table>
+  <thead><tr><th>Vaststelling</th><th>Vaak voorkomende oorzaken</th></tr></thead>
+  <tbody>
+    <tr><td>Helemaal geen continuïteit</td><td>Groen-gele draad niet aangesloten in een doos of aan de contactdoos, draad doorgesneden bij het boren, aardingsklem vergeten op een verlichtingstoestel.</td></tr>
+    <tr><td>Hogere weerstand dan op de andere punten</td><td>Slecht aangedraaide klem, niet volledig ingestoken verbindingsklem, geoxideerde draad, verbinding via de schroef van een metalen doos in plaats van een echte verbinding.</td></tr>
+    <tr><td>Leiding niet verbonden</td><td>Equipotentiale verbinding vergeten na de vervanging van een watermeter of van een deel van de leidingen, losse of gecorrodeerde klemband.</td></tr>
+    <tr><td>Massa niet verbonden</td><td>Metalen verlichtingstoestel, vaste elektrische radiator of boiler waarvan de aarding niet aangesloten is.</td></tr>
+  </tbody>
+</table>
+<p>Een klassiek geval: de vervanging van een stuk metalen buis door een kunststofbuis. De leidingen daarachter zijn niet meer via de leidingen zelf met de aarding verbonden; soms moeten de equipotentiale verbindingen herzien worden.</p>
+
+<h2 id="corriger">Een continuïteitsfout verhelpen</h2>
+<p>Het zoeken gebeurt stap voor stap, van het foutieve punt naar het verdeelbord toe: aftakdozen, klemmen, verbindingsklemmen. Het is werk voor een elektricien: elke ingreep gebeurt nadat <strong>de stroom uitgeschakeld is, het opnieuw inschakelen verhinderd is en de afwezigheid van spanning nagegaan is</strong> met een geschikt toestel. Zodra de fout verholpen is, wordt de meting opnieuw gedaan ter bevestiging.</p>
+<p>Gebruik de beschermingsgeleider nooit voor iets anders, en gebruik de nulgeleider nooit als aarding: het zijn twee verschillende geleiders, met verschillende rollen. Zie <a href="couleurs-des-fils.html">De kleuren van de draden</a>.</p>
+
+<h2 id="controle">Bij de keuring</h2>
+<p>Voor een huishoudelijke installatie omvat het verslag van het erkend organisme de controle van de continuïteit van de equipotentiale verbindingen (hoofd- en bijkomende) en van de beschermingsgeleiders van de contactdozen en van de vaste toestellen van klasse I (AREI, 6.4.6.4). Deze controle gebeurt samen met de meting van de aarding, van de isolatie en de controle van de differentiëlen (zie <a href="controle-organisme-agree.html">De keuring door een erkend organisme</a>). In <a href="../app/">Ampliplan</a> kunt u in het tabblad Project noteren of de equipotentiale verbindingen conform zijn. Zolang dit punt niet ingevuld is, geeft de toepassing aan dat een controle ter plaatse nodig is; staat het op “niet conform”, dan meldt ze het als een non-conformiteit, met dit advies: de geleidende delen (water, gas, verwarming, structuur) met de vereiste doorsnede op de aardingsstrip aansluiten.</p>

@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Wiring two-way switching (diagram and exercise) — Ampliplan</title>
+<meta name="description" content="Controlling a lamp from two places: common, strappers, switched live, wiring variants, frequent mistakes and an interactive exercise.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/va-et-vient.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/va-et-vient.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/va-et-vient.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/va-et-vient.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/va-et-vient.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/va-et-vient.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Two-way switching","description":"Controlling a lamp from two places: common, strappers, switched live, wiring variants, frequent mistakes and an interactive exercise.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/va-et-vient.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Two-way switching","item":"https://ampliplan.org/en/apprendre/va-et-vient.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Wiring two-way switching (diagram and exercise) — Ampliplan">
+<meta property="og:description" content="Controlling a lamp from two places: common, strappers, switched live, wiring variants, frequent mistakes and an interactive exercise.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/va-et-vient.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/va-et-vient.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/va-et-vient.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/va-et-vient.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#cablages">Wiring lighting and sockets</a></nav>
+  <article>
+  <h1>Two-way switching</h1>
+  <p class="lead"><a href="lexique.html#va-et-vient">Two-way switching</a> lets you switch the same lamp on and off from <strong>two places</strong>: at the top and bottom of a staircase, at the two doors of a living room, at the entrance to a bedroom and near the bed. Each switch reverses the state of the lamp, whatever the position of the other.</p>
+
+<h2 id="vocabulaire">The vocabulary: common, strappers, switched live</h2>
+<p>A two-way switch is not a switch that “opens” or “closes”: it is a <strong>changeover</strong>. It has three terminals:</p>
+<ul>
+  <li>the <strong>common</strong> (often marked C, L or with a particular mark): the terminal that is always connected to one of the other two;</li>
+  <li>two output terminals (1 and 2, or two arrows): depending on the position of the rocker, the common is connected to terminal 1 or to terminal 2.</li>
+</ul>
+<p>The two wires connecting terminals 1 and 2 of the first switch to terminals 1 and 2 of the second are called the <a href="lexique.html#navette">strappers</a>. The wire running from the common of the second switch to the lamp is the <a href="lexique.html#retour-lampe">switched live</a>, as in <a href="simple-allumage.html">one-way switching</a>.</p>
+
+<h2 id="principe">How it works</h2>
+<p>The <a href="lexique.html#phase">phase</a> arrives at the common of the first switch. Depending on its position, it goes out on strapper 1 or on strapper 2. At the other end, the second switch connects its common either to strapper 1 or to strapper 2. The lamp lights when both switches “choose” the same strapper, and goes out otherwise.</p>
+<table>
+  <thead><tr><th>Switch 1</th><th>Switch 2</th><th>Lamp</th></tr></thead>
+  <tbody>
+    <tr><td>Position 1</td><td>Position 1</td><td>On</td></tr>
+    <tr><td>Position 1</td><td>Position 2</td><td>Off</td></tr>
+    <tr><td>Position 2</td><td>Position 1</td><td>Off</td></tr>
+    <tr><td>Position 2</td><td>Position 2</td><td>On</td></tr>
+  </tbody>
+</table>
+<p>Whatever the starting state, flipping either switch changes the state of the lamp. If the strappers are crossed (terminal 1 to terminal 2), the table is simply reversed: the circuit works just as well. The exercise below in fact accepts both.</p>
+
+<h2 id="fils">The role of each wire</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Wiring diagram of two-way switching: the phase runs from the board to the common C of two-way switch 1; two strappers connect terminals 1 and 2 of two-way switch 1 to terminals 1 and 2 of two-way switch 2; the switched live leaves from the common C of two-way switch 2 to the lamp; the neutral and the earth run directly from the board to the lamp. Both switches are on strapper 1 and the lamp is on.">
+    <rect class="box" x="15" y="40" width="110" height="230" rx="10"/>
+    <text class="b" x="70" y="66" text-anchor="middle">Board</text>
+    <text x="110" y="87" text-anchor="end">L</text>
+    <text x="110" y="220" text-anchor="end">N</text>
+    <text x="110" y="257" text-anchor="end">PE</text>
+    <rect class="box" x="220" y="20" width="130" height="110" rx="10"/>
+    <text class="b" x="285" y="42" text-anchor="middle">Two-way 1</text>
+    <circle cx="242" cy="82" r="3"/>
+    <circle cx="330" cy="66" r="3"/>
+    <circle cx="330" cy="98" r="3"/>
+    <line x1="242" y1="82" x2="327" y2="67"/>
+    <text class="s" x="242" y="104" text-anchor="middle">C</text>
+    <text class="s" x="330" y="57" text-anchor="middle">1</text>
+    <text class="s" x="330" y="117" text-anchor="middle">2</text>
+    <rect class="box" x="440" y="20" width="130" height="110" rx="10"/>
+    <text class="b" x="505" y="42" text-anchor="middle">Two-way 2</text>
+    <circle cx="460" cy="66" r="3"/>
+    <circle cx="460" cy="98" r="3"/>
+    <circle cx="548" cy="82" r="3"/>
+    <line x1="548" y1="82" x2="463" y2="67"/>
+    <text class="s" x="460" y="57" text-anchor="middle">1</text>
+    <text class="s" x="460" y="117" text-anchor="middle">2</text>
+    <text class="s" x="548" y="104" text-anchor="middle">C</text>
+    <rect class="box" x="460" y="180" width="160" height="95" rx="10"/>
+    <circle class="f-lit" cx="540" cy="220" r="22"/>
+    <path d="M523 203 L557 237 M523 237 L557 203"/>
+    <text class="b" x="540" y="266" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M125 82 H220"/>
+    <path class="rt" d="M350 66 H440"/>
+    <path class="rt" d="M350 98 H440"/>
+    <path class="rt" d="M570 82 H600 V180"/>
+    <path class="n" d="M125 215 H460"/>
+    <path class="pe" d="M125 252 H460"/>
+    <path class="pe2" d="M125 252 H460"/>
+    <text class="m" x="132" y="76">phase (brown)</text>
+    <text class="m" x="395" y="60" text-anchor="middle">strapper 1</text>
+    <text class="m" x="395" y="114" text-anchor="middle">strapper 2</text>
+    <text class="m" x="592" y="158" text-anchor="end">switched live</text>
+    <text class="m" x="135" y="207">neutral (blue)</text>
+    <text class="m" x="135" y="244">earth (green-yellow)</text>
+  </svg>
+  <figcaption>Both switches “choose” strapper 1: the current flows and the lamp is on. Flipping either one sends the current onto the other strapper, where it is not expected: the lamp goes out.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → common of switch 1</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Strappers (2)</td><td>Terminals 1 and 2 of switch 1 → terminals 1 and 2 of switch 2</td><td>Black and grey, for example</td></tr>
+    <tr><td>Switched live</td><td>Common of switch 2 → lamp (terminal L)</td><td>Black, grey or brown</td></tr>
+    <tr><td>Neutral</td><td>Board → lamp</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Board → light point</td><td>Green-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>The <a href="lexique.html#neutre">neutral</a> never passes through the switches: it goes directly to the lamp. The colours of the strappers and the switched live are only a convention, apart from two RGIE rules: never green-yellow, and no blue in a circuit that includes a neutral (RGIE, 5.1.6.2).</p>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on by mistake, then check that there is no voltage with a suitable tester.</li>
+  <li>Locate the <strong>common</strong> of each switch (marking or instructions).</li>
+  <li>Bring the phase to the common of switch 1.</li>
+  <li>Pull the two strappers between terminals 1 and 2 of both switches.</li>
+  <li>Connect the common of switch 2 to terminal L of the lamp.</li>
+  <li>Bring the neutral and the earth to the lamp.</li>
+  <li>Switch the power back on and try the four combinations.</li>
+</ol>
+
+<h2 id="variantes">Wiring variants</h2>
+<p>The electrical diagram is always the same, but the route of the wires depends on where the boxes are:</p>
+<ul>
+  <li><strong>In a chain</strong>: the phase runs from the board to switch 1, the strappers go to switch 2, and the switched live leaves switch 2 for the lamp. This is the layout used in the exercise.</li>
+  <li><strong>Everything in the ceiling box</strong>: the phase, the neutral and the earth arrive in a <a href="lexique.html#boite-de-derivation">junction box</a> near the lamp. From this box, three conductors run to each switch: to the first, the phase and the two strappers; to the second, the two strappers and the switched live. The strappers are connected to each other in the box.</li>
+  <li><strong>Lamp between the two switches</strong>: common in a hallway. The strappers then pass through the lamp’s box, where they are simply extended.</li>
+</ul>
+<p>Whatever the variant, connect the wires in accessible boxes, with suitable connectors: see <a href="tubes-et-boites.html">Tubes and boxes</a>.</p>
+
+<h2 id="erreurs">Frequent mistakes</h2>
+<ul>
+  <li><strong>Common wrongly identified</strong>: the phase or the switched live arrives at a strapper terminal. The lamp then only works in certain positions, or only one switch controls it.</li>
+  <li><strong>Neutral sent through the switches</strong>: the switches then switch the neutral instead of the phase, and the lamp, when off, may remain live. This is forbidden (RGIE, 5.3.3.2 c): the neutral goes directly to the lamp.</li>
+  <li><strong>Phase and neutral joined</strong> by mistake in the same connector: this is a <a href="lexique.html#court-circuit">short circuit</a>, and the circuit breaker trips when the power is switched back on.</li>
+  <li><strong>Blue strappers</strong>: the circuit works, but this live wire passes for a neutral. In a circuit that includes a neutral, the RGIE reserves blue for the neutral (RGIE, 5.1.6.2).</li>
+</ul>
+
+<h2 id="plus-de-points">And for three places or more?</h2>
+<p>For a third control point, an <a href="lexique.html#inverseur">intermediate switch</a> is inserted on the strappers: see <a href="va-et-vient-trois-points.html">Controlling from three places or more</a>. Beyond that, the <a href="telerupteur.html">impulse relay</a> and its push buttons become simpler to wire.</p>
+<p>In a single-line diagram, two-way switching is drawn as two switches in a chain before the light point. Any new installation, like any significant modification or extension, is inspected by an <a href="controle-organisme-agree.html">approved body</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>Two-way switching controls a lamp from <strong>two places</strong>: each switch reverses the state of the lamp.</li><li>Each switch has a <strong>common</strong> and two other terminals; the two wires linking these terminals from one switch to the other are the <strong>strappers</strong>.</li><li>The phase arrives at the common of the first switch; the switched live leaves from the common of the second.</li><li>Crossing the two strappers changes nothing: the circuit still works.</li><li>Beyond two control points, you add an intermediate switch, or move to an impulse relay.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Exercise: wire two-way switching</h2>
+    <p>Connect the supply, the two two-way switches and the lamp so that <strong>each</strong> switch turns the lamp on or off, whatever the position of the other. Remember the two strappers between the switches, try all the positions, then click “Check”.</p>
+    <div class="exo"><script type="application/json">{"id":"va-et-vient","title":"wire two-way switching","task":"Connect the supply, the two two-way switches and the lamp so that \u003cstrong>each\u003c/strong> switch turns the lamp on or off, whatever the position of the other. Remember the two strappers between the switches, try all the positions, then click “Check”.","devices":[{"id":"src","type":"supply","label":"Supply (board)","x":10,"y":10},{"id":"s1","type":"twoway","label":"Two-way switch 1","x":190,"y":10},{"id":"lamp","type":"lamp","label":"Lamp","x":10,"y":250,"side":"top"},{"id":"s2","type":"twoway","label":"Two-way switch 2","x":190,"y":250,"side":"top"}],"h":350,"toggle":{"inputs":["s1","s2"],"output":"lamp"},"solution":[{"a":"src.L","b":"s1.C","color":"brown"},{"a":"s1.1","b":"s2.1","color":"black"},{"a":"s1.2","b":"s2.2","color":"grey"},{"a":"s2.C","b":"lamp.L","color":"black"},{"a":"src.N","b":"lamp.N","color":"blue"},{"a":"src.PE","b":"lamp.PE","color":"gy"}]}</script><p class="muted">The interactive exercise needs JavaScript. The solution is described in the article above.</p></div>
+    <h3 id="unifilaire">The same circuit in a single-line diagram</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 248 214" width="496" role="img" aria-label="16 A circuit breaker, 3G1,5 mm² cable, two two-way switches in a chain, then the light point. The strappers are not drawn one by one: the single-line diagram only shows that both switches control the same lamp."><g transform="translate(32,114)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="128" font-size="11" text-anchor="start" class="bold ">A · Lighting</text><text x="50" y="140" font-size="10" text-anchor="start" class="muted">C16 A · 1P+N</text><text x="50" y="152" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,74)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="95" font-size="10" text-anchor="start" class="muted">XVB 3G1.5</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><g><circle cx="14" cy="0" r="4" class="bg"></circle><line x1="16" y1="-3.48" x2="21" y2="-16"></line><line x1="21" y1="-16" x2="26" y2="-16"></line><line x1="12" y1="3.48" x2="7" y2="16"></line><line x1="7" y1="16" x2="2" y2="16"></line></g></g></g><text x="64" y="23" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="80" y1="42" x2="92" y2="42" class="wire"></line><g transform="translate(92,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><g><circle cx="14" cy="0" r="4" class="bg"></circle><line x1="16" y1="-3.48" x2="21" y2="-16"></line><line x1="21" y1="-16" x2="26" y2="-16"></line><line x1="12" y1="3.48" x2="7" y2="16"></line><line x1="7" y1="16" x2="2" y2="16"></line></g></g></g><text x="108" y="23" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="124" y1="42" x2="136" y2="42" class="wire"></line><g transform="translate(136,42)" class="sym"><g><line x1="0" y1="0" x2="17" y2="0"></line><line x1="9" y1="-8" x2="25" y2="8"></line><line x1="25" y1="-8" x2="9" y2="8"></line></g></g><text x="152" y="27" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="32" y1="74" x2="32" y2="42" class="wire"></line><line x1="32" y1="114" x2="32" y2="108" class="wire"></line></svg><figcaption>16 A circuit breaker, 3G1,5 mm² cable, two two-way switches in a chain, then the light point. The strappers are not drawn one by one: the single-line diagram only shows that both switches control the same lamp.</figcaption></figure>
+    <p><a class="btn" href="../../app/">Draw this circuit in Ampliplan</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Can a two-way switch be used as a simple switch?</summary><div>Yes. Using only the common and one of the two other terminals, a two-way switch works like a simple switch. This is handy when you want to allow for a future second control point.</div></details>
+    <details><summary>The lamp only lights in certain switch positions: why?</summary><div>It is almost always a wrongly identified common: the phase or the switched live is connected to a strapper terminal. Locate the common on each switch (instructions, marking, or measurement with a continuity tester, power off) and redo the connections.</div></details>
+    <details><summary>How many wires are needed between the two switches?</summary><div>Two strappers at least. Depending on the route, the phase or the switched live is added, for example when both switches are supplied from the same box: you then pull a cable or wires with three conductors.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy.</li><li>Documentation from wiring accessory manufacturers (two-way switches, terminal marking).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="double-allumage.html">← Two-gang switching</a><a class="next" href="va-et-vient-trois-points.html">Controlling from three or more places (intermediate switch) →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="va-et-vient-trois-points.html">Controlling from three or more places (intermediate switch)</a><span>Switching a lamp from three or more places: the role of the intermediate switch on the strappers, wiring, mistakes, and when an impulse relay is better.</span></li><li><a href="telerupteur.html">Push buttons and impulse relay</a><span>The impulse relay: coil, contact, push buttons in parallel, step-by-step wiring, and why it replaces two-way switching beyond three points.</span></li><li><a href="simple-allumage.html">One-way switching</a><span>Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.</span></li><li><a href="tubes-et-boites.html">Tubes, conduits and boxes</a><span>Flexible or rigid conduit, flush box, junction box: what each part of a concealed installation is for and the rules to follow.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Wiring lighting and sockets</h2><ul class="learn-list"><li><a href="simple-allumage.html">One-way switching</a><span>Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.</span></li><li><a href="double-allumage.html">Two-gang switching</a><span>A two-gang switch to control two lamps separately: terminals, switched lives, colours, variants and an interactive wiring exercise.</span></li><li><a href="va-et-vient-trois-points.html">Controlling from three or more places (intermediate switch)</a><span>Switching a lamp from three or more places: the role of the intermediate switch on the strappers, wiring, mistakes, and when an impulse relay is better.</span></li><li><a href="telerupteur.html">Push buttons and impulse relay</a><span>The impulse relay: coil, contact, push buttons in parallel, step-by-step wiring, and why it replaces two-way switching beyond three points.</span></li><li><a href="minuterie.html">The staircase timer</a><span>A staircase timer turns the light on for a set time, then off by itself: principle, wiring with push buttons, settings and the difference from an impulse relay.</span></li><li><a href="detecteur-de-mouvement.html">The motion detector</a><span>Motion detector: infrared principle, 3-wire (phase, neutral, output) or 2-wire connection, settings, LEDs and an interactive wiring exercise.</span></li><li><a href="variateur.html">The light dimmer</a><span>Replacing a switch with a dimmer: 2-wire or 3-wire dimmer, LED compatibility, minimum load, flickering and mistakes to avoid.</span></li><li><a href="prise-de-courant.html">The socket</a><span>Wiring sockets in Belgium: earth compulsory, 2.5 mm² and 20 A, 8 points per circuit, 30 mA, shutters, looping or junction box.</span></li><li><a href="prise-commandee.html">The socket controlled by a switch</a><span>Switching on a floor lamp from the switch by the door: wiring a switched socket, choosing the cross-section and the switch, avoiding mistakes.</span></li><li><a href="sonnette.html">The doorbell and its transformer</a><span>How a wired doorbell works: safety transformer, extra-low voltage, push button and bell, step-by-step wiring and common faults.</span></li><li><a href="contacteur-jour-nuit.html">The water heater’s day/night contactor</a><span>How an electric water heater heats during off-peak hours: the contactor’s role, the meter signal, auto and forced-on positions, precautions.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

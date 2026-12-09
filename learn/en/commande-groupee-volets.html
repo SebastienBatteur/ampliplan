@@ -1,0 +1,106 @@
+<!--
+{
+  "title": "Controlling several shutters together",
+  "pageTitle": "Group control of roller shutters — Ampliplan",
+  "description": "Controlling several roller shutters in one go: why not to put two motors in parallel, central control relays and control modules.",
+  "rubrique": "volets",
+  "order": 3,
+  "related": ["volet-roulant", "moteur-de-volet", "volets-domotique", "relais-connectes"],
+  "retenir": [
+    "Two shutter motors are not connected in parallel on a simple control, unless the manufacturer explicitly allows it.",
+    "Each motor keeps <strong>its own control or its own relay</strong>; the general control acts on these relays.",
+    "One <strong>central control relay</strong> per motor allows both a local control and a general control, without conflict.",
+    "Radio or bus motors are grouped by programming, with no extra control wires."
+  ],
+  "faq": [
+    { "q": "I have two shutters side by side: can I connect them to the same switch?", "a": "With conventional wired motors, it is not advisable: through the motors’ capacitors, one can supply the other in both directions, which makes them overheat and damages them. Use one central control relay per motor, or a motor whose instructions explicitly allow parallel connection." },
+    { "q": "Can the individual controls be kept with a general control?", "a": "Yes, that is precisely the role of central control relays: each shutter is controlled from its own room, and a general control (often near the front door) raises or lowers them all." },
+    { "q": "Is a larger cable cross-section needed for several shutters?", "a": "Rarely: a shutter motor draws around 0.5 to 1.2 A (see its label). Add up the currents of the motors that can run together: about ten motors generally stay below 16 A, the maximum rating of a 1.5 mm² circuit in a home (RGIE, 4.4.1.4, table 4.11), provided that this circuit supplies no socket (RGIE, 5.2.1.2, table 5.1). What matters most is planning the route of the control wires." }
+  ],
+  "sources": [
+    { "label": "Instructions from manufacturers of tubular motors, central control relays and shutter control modules (parallel connection is excluded or allowed depending on the model and its type of limit switch)." },
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy; 5.3.3.2 d (one device may control several appliances operating simultaneously), 5.2.1.2 and table 5.1, table 4.11." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Closing all the ground-floor shutters in one go in the evening is handy. But you cannot simply connect several motors to the same <a href="volet-roulant.html">shutter switch</a>: conventional tubular motors would supply one another. The solution is one <a href="lexique.html#relais">relay</a> per motor, or motors controlled by radio or by bus.</p>
+
+<h2 id="besoin">Local control and general control</h2>
+<p>There are two levels:</p>
+<ul>
+  <li>the <strong>local control</strong>: the shutter switch in each room, which only controls the shutter of that room;</li>
+  <li>the <strong>general control</strong> (or central control): a control, often near the entrance or in the living room, that raises or lowers all the shutters in a group.</li>
+</ul>
+<p>You can also plan intermediate groups: all the shutters on one side of the house, all those upstairs. The principle stays the same: the general control sends an order, and each motor is driven by its own control device.</p>
+
+<h2 id="parallele">Why not two motors in parallel</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 280" role="img" aria-label="Comparison. On the left, wrong: a single shutter switch whose up and down outputs are connected to both motors in parallel; one motor can supply the other through its capacitor. On the right, right: a general control only sends orders to two relays, and each relay supplies its own motor.">
+    <line class="thin dash" x1="320" y1="15" x2="320" y2="265"/>
+    <text class="b t-bad" x="162" y="28" text-anchor="middle">Wrong: two motors in parallel</text>
+    <rect class="box" x="112" y="70" width="100" height="44" rx="10"/>
+    <text x="162" y="97" text-anchor="middle">Switch</text>
+    <path class="rt" d="M162 70 V50 M60 170 V50 H265 V170"/>
+    <path class="rt" d="M162 114 V135 M100 170 V135 H225 V170"/>
+    <circle class="f-ink" cx="162" cy="50" r="3"/>
+    <circle class="f-ink" cx="162" cy="135" r="3"/>
+    <text class="s" x="162" y="44" text-anchor="middle">up</text>
+    <text class="s" x="162" y="152" text-anchor="middle">down</text>
+    <rect class="box bad" x="50" y="170" width="60" height="50" rx="10"/>
+    <text class="b" x="80" y="201" text-anchor="middle">M</text>
+    <rect class="box bad" x="215" y="170" width="60" height="50" rx="10"/>
+    <text class="b" x="245" y="201" text-anchor="middle">M</text>
+    <text class="t-bad" x="162" y="245" text-anchor="middle">One motor supplies the other</text>
+    <text class="m" x="162" y="262" text-anchor="middle">through its capacitor</text>
+    <text class="b t-good" x="477" y="28" text-anchor="middle">Right: one relay per motor</text>
+    <rect class="box" x="402" y="45" width="150" height="40" rx="10"/>
+    <text x="477" y="70" text-anchor="middle">General control</text>
+    <path class="thin" d="M477 85 V102 M400 120 V102 H555 V120"/>
+    <circle class="f-ink" cx="477" cy="102" r="3"/>
+    <text class="m" x="477" y="118" text-anchor="middle">orders</text>
+    <rect class="box good" x="350" y="120" width="100" height="40" rx="10"/>
+    <text x="400" y="145" text-anchor="middle">Relay</text>
+    <rect class="box good" x="505" y="120" width="100" height="40" rx="10"/>
+    <text x="555" y="145" text-anchor="middle">Relay</text>
+    <path class="rt" d="M390 160 V195 M410 160 V195"/>
+    <path class="rt" d="M545 160 V195 M565 160 V195"/>
+    <rect class="box" x="370" y="195" width="60" height="45" rx="10"/>
+    <text class="b" x="400" y="222" text-anchor="middle">M</text>
+    <rect class="box" x="525" y="195" width="60" height="45" rx="10"/>
+    <text class="b" x="555" y="222" text-anchor="middle">M</text>
+    <text class="t-good" x="477" y="262" text-anchor="middle">Each motor stays separate</text>
+  </svg>
+  <figcaption>Two motors on the same control interfere with each other through their capacitors. With one relay per motor, the general control only carries an order, and each motor stops at its own limit switches.</figcaption>
+</figure>
+<p>The simplest idea would be to connect the up output of the control to the up wires of both motors, and the down output to their down wires. With most wired motors, this is a bad idea, for a reason that comes from how they are built (see <a href="moteur-de-volet.html">The shutter motor and its limit switches</a>).</p>
+<p>Each motor contains a <strong>capacitor connected between its two direction wires</strong>. Suppose both shutters are going up. The first reaches the top: its <a href="lexique.html#fin-de-course">limit switch</a> cuts off its up winding. But the second motor is still running, and through its capacitor a voltage appears on its down wire, and therefore also on the down wire of the first motor, which is connected to it. The first motor then receives a voltage on its down direction when it should be stopped: it may start again, vibrate or overheat, and the two motors interfere with each other.</p>
+<p>The result is the same as a control that would supply <strong>both directions at once</strong>: overheating, wear and, in the end, a destroyed motor or capacitor. Some electronic motors are designed for parallel connection; in that case, the instructions say so explicitly. Without that statement, count on <strong>one motor per control contact</strong>.</p>
+<p>It is not the RGIE that forbids it: it allows one device to control several appliances that operate at the same time (RGIE, 5.3.3.2 d). The limit comes from how the motors are built, so it is the manufacturer’s instructions that decide.</p>
+<p>There is a second, simpler reason: the contact of the shutter switch is sized for one motor. Giving it several makes it age faster.</p>
+
+<h2 id="relais">Central control relays</h2>
+<p>A central control relay (also called a group control module or box) is placed near each motor, in a <a href="lexique.html#boite-de-derivation">junction box</a>, behind the local control or in the shutter box. It receives:</p>
+<ul>
+  <li>the permanent supply: <a href="lexique.html#phase">phase</a>, neutral, earth;</li>
+  <li>the orders from the shutter’s local control;</li>
+  <li>the orders from the general control, through two wires (up, down) that run from one relay to the next.</li>
+</ul>
+<p>The relay alone supplies its motor, with an interlock that prevents up and down at the same time. The motors thus remain <strong>electrically separate</strong>: each stops at its own limit switches, without disturbing the others. The general control wires only carry an order, not the motors’ current.</p>
+<p>Depending on the model, the general control may or may not have priority (override the local controls). The connection diagram differs from one manufacturer to another: follow the instructions of the module you are installing.</p>
+
+<h2 id="alternatives">Other solutions</h2>
+<ul>
+  <li><strong>Radio motors</strong>: each motor receives a permanent supply and obeys remote controls. A “general” remote control is simply programmed on all the motors. No control wire to pull.</li>
+  <li><strong>Smart modules</strong>: one module per shutter, behind the local control, connected by Wi-Fi or <a href="lexique.html#zigbee">Zigbee</a>; groups are created in an app. See <a href="volets-domotique.html">Shutters and home automation</a> and <a href="relais-connectes.html">Smart relays</a>.</li>
+  <li><strong>Wired bus</strong> (for example <a href="lexique.html#knx">KNX</a>): shutter actuators in the board, a bus cable to the buttons; groups are defined during programming.</li>
+</ul>
+
+<h2 id="cablage">Planning the wiring</h2>
+<p>A central control is best decided <strong>before the works</strong>. To keep all options open, it is common to plan:</p>
+<ul>
+  <li>a 4-conductor cable between the shutter’s box and its local control, and the neutral and earth in the control box;</li>
+  <li>a spare conduit between the boxes of the shutters in the same group, for the general control wires or a bus cable;</li>
+  <li>an accessible junction box near each shutter box.</li>
+</ul>
+<p>A circuit reserved for the shutters, in 1.5 mm² protected in the board by a <a href="disjoncteur.html">circuit breaker</a> of 16 A at most (with no socket on this circuit), also makes troubleshooting easier; the RGIE does not require it. As with any electrical work, switch off the circuit, prevent it from being switched back on and check that there is no voltage before working; a new installation, like any significant modification or extension, is inspected by an approved body.</p>

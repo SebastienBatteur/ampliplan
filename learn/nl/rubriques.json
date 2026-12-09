@@ -1,0 +1,10 @@
+[
+  { "id": "bases", "title": "De basis van elektriciteit", "intro": "Spanning, stroom, weerstand, vermogen: de vier grootheden die al de rest verklaren, en hoe ze samenwerken in een stroombaan." },
+  { "id": "cables", "title": "Kabels en geleiders", "intro": "Kleuren van de draden, soorten kabels, doorsnede en spanningsval: de juiste kabel kiezen voor elke stroombaan." },
+  { "id": "protections", "title": "Beveiligingen", "intro": "Vermogensschakelaars, differentiëlen, aarding en overspanningsbeveiliging: wat de kabels, de toestellen en vooral de personen beschermt." },
+  { "id": "controles", "title": "Controles, metingen en storingen", "intro": "Wat het erkend organisme meet, wat de waarden betekenen, en hoe u de oorzaak zoekt van een vermogensschakelaar of een differentieel dat springt." },
+  { "id": "cablages", "title": "Bedrading van verlichting en contactdozen", "intro": "Enkelpolige schakeling, wisselschakeling, teleruptor, melder, contactdozen: elke schakeling met haar bedradingsoefening en haar eendraadsschema." },
+  { "id": "volets", "title": "Rolluiken en gemotoriseerde ramen", "intro": "Motoren met twee draairichtingen, rolluikschakelaars, groepsbediening: een rolluik bedraden zonder ooit tegelijk omhoog en omlaag te voeden." },
+  { "id": "domotique", "title": "Domotica", "intro": "Van de teleruptor tot slimme relais en bedrade bussen: een bestuurbare installatie voorbereiden en bedraden." },
+  { "id": "schemas", "title": "Verdeelbord en schema’s", "intro": "Een eendraadsschema en een situatieplan lezen en tekenen, het verdeelbord indelen en het dossier voor het erkend organisme voorbereiden." }
+]

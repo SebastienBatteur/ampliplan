@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Voltage drop in a cable: a simple calculation — Ampliplan</title>
+<meta name="description" content="Why the voltage falls at the end of a long cable, the simple formula to calculate it with a worked example, and what Ampliplan checks for each circuit.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/chute-de-tension.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/chute-de-tension.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/chute-de-tension.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/chute-de-tension.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/chute-de-tension.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/chute-de-tension.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Voltage drop","description":"Why the voltage falls at the end of a long cable, the simple formula to calculate it with a worked example, and what Ampliplan checks for each circuit.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/chute-de-tension.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Voltage drop","item":"https://ampliplan.org/en/apprendre/chute-de-tension.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Voltage drop in a cable: a simple calculation — Ampliplan">
+<meta property="og:description" content="Why the voltage falls at the end of a long cable, the simple formula to calculate it with a worked example, and what Ampliplan checks for each circuit.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/chute-de-tension.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/chute-de-tension.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/chute-de-tension.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/chute-de-tension.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#cables">Cables and conductors</a></nav>
+  <article>
+  <h1>Voltage drop</h1>
+  <p class="lead">Plug a drill into the end of a 50-metre extension lead: it turns a little more slowly than next to the board. The reason is <strong>voltage drop</strong>: the cable itself uses up part of the voltage. This article explains where it comes from, how to estimate it with a simple formula, and how Ampliplan checks it for each circuit.</p>
+
+<h2 id="principe">The principle</h2>
+<p>A copper conductor is not perfect: it has a small <a href="resistance-loi-ohm.html">resistance</a>. According to Ohm’s law, a current flowing through a resistance causes a voltage difference across it (U = R × I). Part of the 230 V from the board therefore stays “in the cable”, and the appliance at the end gets a little less.</p>
+<p>This loss depends on three things:</p>
+<ul>
+  <li>the <strong>length</strong> of the cable: the longer it is, the greater its resistance;</li>
+  <li>the <a href="lexique.html#section">cross-section</a>: the smaller it is, the greater the resistance;</li>
+  <li>the <strong>current</strong>: the more powerful the appliance, the greater the loss.</li>
+</ul>
+
+<h2 id="formule">The simple formula</h2>
+<p>For a 230 V single-phase circuit, the <a href="lexique.html#chute-de-tension">voltage drop</a> can be estimated as follows:</p>
+<p><strong>ΔU = 2 × ρ × L × I ÷ S</strong></p>
+<ul>
+  <li>ΔU: voltage drop, in volts;</li>
+  <li>2: the current goes out through the phase and comes back through the neutral;</li>
+  <li>ρ (rho): the resistivity of copper, about <strong>0.0225 Ω·mm²/m</strong> at its operating temperature (cold copper is a little better, but a cable in service warms up);</li>
+  <li>L: the length of the cable, in metres (counted once, not there and back);</li>
+  <li>I: the current, in amperes;</li>
+  <li>S: the cross-section, in mm².</li>
+</ul>
+<p>The result is often expressed as a percentage of the voltage: ΔU % = 100 × ΔU ÷ 230.</p>
+<p>This formula applies to a resistive load (kettle, heater, water heater) and to the small cross-sections of a house. For a motor or a large cable, the full method adds a term linked to the power factor and the reactance of the cable: the simple formula then gives an order of magnitude.</p>
+
+<h2 id="exemples">Two worked examples</h2>
+<p><strong>A 2,000 W kettle</strong> at the end of a 2.5 mm² socket circuit, 30 metres from the board. The current is about 2,000 ÷ 230 ≈ 8.7 A. The drop is 2 × 0.0225 × 30 × 8.7 ÷ 2.5 ≈ 4.7 V, or about 2 % of 230 V.</p>
+<p><strong>The same circuit, loaded up to the rating</strong> of its circuit breaker (20 A): 2 × 0.0225 × 30 × 20 ÷ 2.5 = 10.8 V, or 4.7 %. This is the worst case: the circuit carries everything its protection allows.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 295" role="img" aria-label="A 2.5 mm², 30-metre cable connects the board to an appliance. Below the cable, a graph shows the voltage falling steadily with distance: 4.7 volts are missing at the end with an 8.7-ampere kettle, and 10.8 volts with 20 amperes, the rating of the circuit breaker.">
+    <rect class="box" x="20" y="30" width="100" height="50" rx="10"/>
+    <text class="b" x="70" y="60" text-anchor="middle">Board</text>
+    <rect class="box" x="520" y="30" width="100" height="50" rx="10"/>
+    <text class="b" x="570" y="60" text-anchor="middle">Appliance</text>
+    <line class="ph" x1="120" y1="55" x2="520" y2="55"/>
+    <text class="m" x="320" y="45" text-anchor="middle">2.5 mm² cable, 30 m</text>
+    <line x1="120" y1="110" x2="120" y2="262"/>
+    <line x1="120" y1="262" x2="525" y2="262"/>
+    <text class="m" x="112" y="129" text-anchor="end">230 V</text>
+    <text class="m" x="112" y="200" text-anchor="end">voltage</text>
+    <line class="thin dash" x1="120" y1="125" x2="520" y2="125"/>
+    <text class="m" x="530" y="129">no current</text>
+    <line class="acc" x1="120" y1="125" x2="520" y2="177"/>
+    <text class="b" x="530" y="175">−4.7 V</text>
+    <text class="m" x="530" y="190">8.7 A</text>
+    <line class="bad" x1="120" y1="125" x2="520" y2="245"/>
+    <text class="b t-bad" x="530" y="243">−10.8 V</text>
+    <text class="m" x="530" y="258">20 A</text>
+    <text class="m" x="120" y="279" text-anchor="middle">0 m</text>
+    <text class="m" x="320" y="279" text-anchor="middle">distance from the board</text>
+    <text class="m" x="520" y="279" text-anchor="middle">30 m</text>
+  </svg>
+  <figcaption>Along the cable, the voltage falls steadily. At the end of 30 m of 2.5 mm², 4.7 V are missing with the kettle (8.7 A) and 10.8 V at the 20 A rating. The vertical scale is enlarged.</figcaption>
+</figure>
+<p>These examples show the two levers: the drop is <strong>proportional to the length</strong> (60 metres would give twice as much) and <strong>inversely proportional to the cross-section</strong> (4 mm² instead of 2.5 would reduce it by more than a third).</p>
+
+<h2 id="cumul">The drop adds up from the meter</h2>
+<p>The current of a circuit does not start at the circuit breaker: it comes from the meter, goes through the link to the board, and sometimes through the supply of a sub-board. Each of these cables has its own voltage drop, which adds to that of the circuit. A sub-board in a distant garage, supplied by an already long cable, leaves less margin for its circuits.</p>
+
+<h2 id="voltaplan">What Ampliplan calculates</h2>
+<p>In <a href="../../app/">Ampliplan</a>, as soon as the cable lengths are known, the RGIE check tab calculates for each circuit:</p>
+<ul>
+  <li>the <strong>drop at the rating</strong> of the protection, over the worst-case route of the circuit (the farthest point): this is the cautious calculation, always available;</li>
+  <li>the <strong>cumulative drop from the meter</strong>, adding the known upstream cables (link to the board, supply of a sub-board);</li>
+  <li>the <strong>drop with the actual current</strong>, when the power of each appliance on the circuit is entered: each cable section then carries only the current of the appliances located after it.</li>
+</ul>
+<p>The RGIE sets no maximum percentage: it requires the drop to remain compatible with safe operation of the appliances and limits it to the values of good practice (RGIE, 5.2.1.2 b and 5.2.5). Ampliplan therefore compares the result with recognised reference points: 3 % for a lighting-only circuit and 5 % for other uses, reference values commonly attributed to annex G (informative) of IEC 60364-5-52, which Ampliplan has not been able to consult, for an installation supplied by the public low-voltage network. Exceeding them is reported as a warning, not as a breach of the RGIE. If the calculation at the rating exceeds the limit but the calculation with the entered power values stays below it, the circuit is not declared faulty, but a note reminds you that it only stays that way as long as the loads do not exceed those power values.</p>
+<p>Lengths can be entered, or <strong>estimated from the position plan</strong>: right-angled route along the walls, rises and drops according to the height of each point, 10 % margin. An estimated length is marked “≈”.</p>
+<p>These calculations are <strong>estimates using the conventional method</strong>. They help to spot a circuit that is too long or a cross-section that is too small, but they replace neither a full study nor the opinion of the <a href="controle-organisme-agree.html">approved body</a>.</p>
+
+<h2 id="remedes">What to do if the drop is too high?</h2>
+<ul>
+  <li><strong>Increase the cross-section</strong>: go from 2.5 to 4 mm², for example, on a long circuit.</li>
+  <li><strong>Shorten the route</strong>: a cable that goes round the house can often take a more direct path.</li>
+  <li><strong>Split the circuit in two</strong>: each half carries less current over a shorter length.</li>
+  <li><strong>Bring the source closer</strong>: a sub-board near the distant circuits, supplied by a large cable.</li>
+</ul>
+<p>An excessive drop often goes hand in hand with another problem: in the event of a short circuit at the end of a very long cable, the fault current may remain too low to trip the circuit breaker instantly. Ampliplan also calculates this maximum protected length. See <a href="section-des-cables.html">Cable cross-sections</a>.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>A cable has resistance: part of the voltage is lost along the way, all the more so as the cable is long and thin.</li><li>Simple single-phase formula, for a resistive load: ΔU = 2 × ρ × L × I ÷ S (ρ ≈ 0.0225 Ω·mm²/m for copper in service).</li><li>Doubling the length doubles the drop; doubling the cross-section halves it.</li><li>The RGIE sets no percentage: it refers to good practice. Ampliplan applies 3 % (lighting) and 5 % (other uses), guide values from IEC 60364-5-52.</li><li>Remedies: a larger cross-section, a shorter circuit, or a circuit split in two.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Is a voltage drop dangerous?</summary><div>Not directly, but it points to a circuit that is too long or too thin: the appliances get less voltage (struggling motors, less effective lighting) and the cable loses energy as heat. A very long circuit can also prevent the circuit breaker from cutting off fast enough in the event of a short circuit at its far end.</div></details>
+    <details><summary>Why multiply by 2 in the formula?</summary><div>The current goes out through the phase and comes back through the neutral: it travels the length of the cable twice. In balanced three-phase, √3 (about 1.73) is used instead of 2, and the result is compared with 400 V instead of 230 V.</div></details>
+    <details><summary>Does the RGIE set a maximum voltage drop?</summary><div>It sets no figure. It requires the voltage drop to remain compatible with safe operation of the appliances and to be limited to the values of good practice (RGIE, 5.2.1.2 b and 5.2.5). The 3 % and 5 % often quoted come from an informative annex of the IEC 60364-5-52 standard: they are reference points, not Belgian regulatory thresholds.</div></details>
+    <details><summary>Do you need to know the exact length of the cables?</summary><div>A good estimate is enough to spot a problem. Ampliplan can estimate each length from the position plan (route along the walls, rises and drops, 10 % margin); a measured and entered length always takes priority.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>Ampliplan, calculation documentation (docs/calc.md): conventional method of IEC 60364-5-52, annex G, resistivity of copper in service 0.0225 Ω·mm²/m.</li><li>IEC 60364-5-52 (Low-voltage electrical installations, selection and erection of wiring systems), annex G.</li><li>RGIE, Book 1: subsection 5.2.1.2 b (selection of wiring systems, p. 129) and section 5.2.5 (voltage drop limited to the values of good practice, p. 138).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="section-des-cables.html">← Cable cross-section</a><a class="next" href="tubes-et-boites.html">Tubes, conduits and boxes →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="section-des-cables.html">Cable cross-section</a><span>1.5 mm² for lighting, 2.5 mm² for sockets: how a cable’s cross-section is chosen together with the circuit breaker rating, with a table of matches.</span></li><li><a href="resistance-loi-ohm.html">Resistance and Ohm’s law</a><span>Electrical resistance in ohms and Ohm’s law U = R × I, with practical calculations: kettle, 1.5 mm² cable, short circuit and human body.</span></li><li><a href="tension.html">Voltage (U, in volts)</a><span>Electrical voltage, in volts: what it measures, why it is measured between two points, the values to know (230 V, 400 V, SELV) and its dangers.</span></li><li><a href="disjoncteur.html">The circuit breaker (and the fuse)</a><span>What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Cables and conductors</h2><ul class="learn-list"><li><a href="couleurs-des-fils.html">Wire colours</a><span>Brown, blue, green-and-yellow, black, grey: what each electrical wire colour is for in Belgium, and why you should never rely on colour alone.</span></li><li><a href="types-de-cables.html">Types of cable (XVB, VOB…)</a><span>XVB, VOB, H07V-K, H05VV-F: what these cable names mean, where to use them, and how to read a designation such as 3G2,5 on a Belgian diagram.</span></li><li><a href="section-des-cables.html">Cable cross-section</a><span>1.5 mm² for lighting, 2.5 mm² for sockets: how a cable’s cross-section is chosen together with the circuit breaker rating, with a table of matches.</span></li><li><a href="tubes-et-boites.html">Tubes, conduits and boxes</a><span>Flexible or rigid conduit, flush box, junction box: what each part of a concealed installation is for and the rules to follow.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

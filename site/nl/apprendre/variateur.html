@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Lichtdimmer: bedrading en ledlampen — Ampliplan</title>
+<meta name="description" content="Een schakelaar door een dimmer vervangen: 2-draads- of 3-draadsdimmer, compatibiliteit met leds, minimale belasting, knipperen en te vermijden fouten.">
+<link rel="canonical" href="https://ampliplan.org/nl/apprendre/variateur.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/variateur.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/variateur.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/variateur.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/variateur.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/variateur.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"De lichtdimmer","description":"Een schakelaar door een dimmer vervangen: 2-draads- of 3-draadsdimmer, compatibiliteit met leds, minimale belasting, knipperen en te vermijden fouten.","inLanguage":"nl","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/nl/apprendre/variateur.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/nl/"},{"@type":"ListItem","position":2,"name":"Leren","item":"https://ampliplan.org/nl/apprendre/"},{"@type":"ListItem","position":3,"name":"De lichtdimmer","item":"https://ampliplan.org/nl/apprendre/variateur.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Lichtdimmer: bedrading en ledlampen — Ampliplan">
+<meta property="og:description" content="Een schakelaar door een dimmer vervangen: 2-draads- of 3-draadsdimmer, compatibiliteit met leds, minimale belasting, knipperen en te vermijden fouten.">
+<meta property="og:url" content="https://ampliplan.org/nl/apprendre/variateur.html">
+<meta property="og:locale" content="nl_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Handleiding</a>
+    <a href="./">Leren</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Broncode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan steunen via GitHub Sponsors (vrijblijvend)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Steunen</span></a>
+    <a class="btn primary" href="../../app/">Toepassing openen</a>
+    <details class="lang"><summary aria-label="Taal : Nederlands"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>NL</summary><div class="lang-menu"><a href="../../apprendre/variateur.html" lang="fr" hreflang="fr">Français</a><a href="./" aria-current="true" lang="nl">Nederlands</a><a href="../../en/apprendre/variateur.html" lang="en" hreflang="en">English</a><a href="../../de/apprendre/variateur.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Kruimelpad"><a href="../">Home</a> › <a href="./">Leren</a> › <a href="./#cablages">Bedrading van verlichting en contactdozen</a></nav>
+  <article>
+  <h1>De lichtdimmer</h1>
+  <p class="lead">Een <a href="lexique.html#variateur">dimmer</a> vervangt een schakelaar en laat toe de lichtsterkte te regelen. De bedrading is bijna dezelfde als die van een <a href="simple-allumage.html">enkelpolige schakeling</a>; de echte moeilijkheid ligt elders: een dimmer kiezen die goed overweg kan met de ledlampen van vandaag.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Net als een <a href="lexique.html#interrupteur">schakelaar</a> staat de dimmer <strong>op de fase</strong>, tussen het verdeelbord en de lamp. In plaats van de stroombaan gewoon te openen of te sluiten, “versnijdt” hij de wisselspanning: bij elke halve periode laat hij maar een deel van de golf door. Hoe minder hij doorlaat, hoe zwakker het licht.</p>
+<p>Er zijn twee grote manieren om de golf te versnijden:</p>
+<ul>
+  <li><strong>faseaansnijding</strong> (de dimmer wacht voordat hij de stroom doorlaat): de historische techniek, bedoeld voor gloeilampen en sommige transformatoren;</li>
+  <li><strong>faseafsnijding</strong> (hij laat de stroom door en onderbreekt hem voor het einde van de halve periode): vaak beter geschikt voor ledlampen en elektronische voedingen.</li>
+</ul>
+<p>Veel recente dimmers heten <strong>universeel</strong>: ze kiezen de werkwijze automatisch of worden manueel ingesteld. De handleiding van de fabrikant vermeldt welke werkwijze bij welke lampen past.</p>
+
+<h2 id="deux-ou-trois-fils">2-draads- of 3-draadsdimmer</h2>
+<p>Dat is de belangrijkste praktische vraag bij de aankoop.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Twee schema’s naast elkaar. Links een 2-draadsdimmer: de fase komt de dimmer binnen, de lampdraad gaat eruit naar de lamp, de nulgeleider gaat rechtstreeks naar de lamp zonder langs de dimmer te passeren; zijn elektronica wordt via de lamp gevoed. Rechts een 3-draadsdimmer: dezelfde bedrading, met daarbij een nulgeleiderdraad die tot klem N van de dimmer loopt; zijn elektronica wordt gevoed tussen fase en nulgeleider.">
+    <text class="b" x="165" y="35" text-anchor="middle">2-draadsdimmer</text>
+    <text class="b" x="475" y="35" text-anchor="middle">3-draadsdimmer</text>
+    <line class="thin dash" x1="320" y1="20" x2="320" y2="305"/>
+    <rect class="box" x="90" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="140" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="98" y="112">L</text>
+    <rect class="box" x="215" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="257" cy="210" r="20"/>
+    <path d="M243 196 L271 224 M243 224 L271 196"/>
+    <text class="b" x="257" y="255" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M40 95 H90"/>
+    <path class="rt" d="M190 95 H245 V170"/>
+    <path class="n" d="M40 210 H215"/>
+    <text x="30" y="100" text-anchor="end">L</text>
+    <text x="30" y="215" text-anchor="end">N</text>
+    <text class="m" x="45" y="87">fase</text>
+    <text class="m" x="195" y="87">lampdraad</text>
+    <text class="m" x="45" y="202">nulgeleider</text>
+    <text class="m" x="165" y="288" text-anchor="middle">elektronica gevoed</text>
+    <text class="m" x="165" y="303" text-anchor="middle">via de lamp</text>
+    <rect class="box" x="400" y="60" width="100" height="70" rx="10"/>
+    <text class="b" x="450" y="88" text-anchor="middle">Dimmer</text>
+    <text class="s" x="408" y="112">L</text>
+    <text class="s" x="455" y="122" text-anchor="middle">N</text>
+    <rect class="box" x="525" y="170" width="85" height="95" rx="10"/>
+    <circle class="f-lit" cx="567" cy="210" r="20"/>
+    <path d="M553 196 L581 224 M553 224 L581 196"/>
+    <text class="b" x="567" y="255" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M350 95 H400"/>
+    <path class="rt" d="M500 95 H555 V170"/>
+    <path class="n" d="M350 210 H525"/>
+    <path class="n" d="M455 210 V130"/>
+    <circle class="f-ink" cx="455" cy="210" r="4"/>
+    <text x="340" y="100" text-anchor="end">L</text>
+    <text x="340" y="215" text-anchor="end">N</text>
+    <text class="m" x="355" y="87">fase</text>
+    <text class="m" x="505" y="87">lampdraad</text>
+    <text class="m" x="355" y="202">nulgeleider</text>
+    <text class="m" x="475" y="288" text-anchor="middle">elektronica gevoed</text>
+    <text class="m" x="475" y="303" text-anchor="middle">tussen fase en nulgeleider</text>
+  </svg>
+  <figcaption>De 3-draadsdimmer krijgt daarnaast de nulgeleider: zijn elektronica hangt niet meer af van de lamp, wat hem stabieler maakt met kleine ledbelastingen. De aarding van de lamp, ongewijzigd, is niet getekend.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>2-draadsdimmer</th><th>3-draadsdimmer</th></tr></thead>
+  <tbody>
+    <tr><td>Klemmen</td><td>Aankomende fase, vertrek naar de lamp</td><td>Aankomende fase, vertrek naar de lamp, <strong>nulgeleider</strong></td></tr>
+    <tr><td>Waar plaatsen</td><td>Rechtstreeks in plaats van een bestaande schakelaar</td><td>Alleen als de nulgeleider in de doos aanwezig is</td></tr>
+    <tr><td>Voeding van zijn elektronica</td><td>Via de lamp, ook als die uit is</td><td>Tussen fase en nulgeleider, zonder via de lamp te gaan</td></tr>
+    <tr><td>Kleine ledbelastingen</td><td>Kans op knipperen of een restgloed</td><td>Meestal stabieler</td></tr>
+  </tbody>
+</table>
+<p>In een klassieke schakelaardoos vindt u vaak alleen de fase en de <a href="lexique.html#retour-lampe">lampdraad</a>: de <a href="lexique.html#neutre">nulgeleider</a> gaat rechtstreeks van de aftakdoos naar de lamp. Een 3-draadsdimmer vraagt dan om de nulgeleider <strong>van dezelfde stroombaan</strong> tot aan de schakelaar te brengen (een blauwe draad extra in de buis, of een nieuwe kabel), nooit die van een andere stroombaan: hij zou onder spanning blijven als men deze stroombaan uitschakelt, en het differentieel zou zonder zichtbare reden kunnen uitschakelen. Als u een renovatie voorbereidt, maakt het aanbrengen van de nulgeleider in elke bedieningsdoos de keuze later gemakkelijker (dimmer, slimme module, melder). Zie <a href="preparer-cablage-domotique.html">De bekabeling voorbereiden voor domotica</a>.</p>
+
+<h2 id="led">De compatibiliteit met leds</h2>
+<p>Een gloeilamp van 60 W gedroeg zich als een eenvoudige weerstand: om het even welke dimmer kon ze dimmen. Een ledlamp van 6 W bevat een kleine elektronische voeding die het niet noodzakelijk graag heeft dat haar spanning versneden wordt. Drie controles voorkomen de meeste problemen:</p>
+<ol>
+  <li><strong>De lamp is aangeduid als “dimbaar”</strong> (een pictogram op de verpakking). Een niet-dimbare lamp op een dimmer kan knipperen, brommen of snel beschadigd raken.</li>
+  <li><strong>De dimmer geeft een ledvermogen op</strong>, en niet alleen een vermogen voor gloeilampen. Het toegelaten ledvermogen is vaak veel lager dan het “klassieke” vermogen dat in grote letters staat: lees de tabel in de handleiding.</li>
+  <li><strong>De minimale belasting wordt bereikt.</strong> Veel dimmers hebben een minimaal vermogen nodig om correct te werken. Met twee ledspots van enkele watt kunt u eronder zitten: het licht knippert, gaat niet laag genoeg, of blijft licht branden wanneer het “uit” staat.</li>
+</ol>
+<p>Sommige dimmers hebben een instelling voor de ondergrens (een kleine potentiometer of een menu): ze voorkomt dat de lamp uitgaat of flikkert onderaan het regelbereik. Fabrikanten van lampen publiceren soms lijsten van geteste dimmers: dat is de betrouwbaarste informatie.</p>
+
+<h2 id="cablage">Een dimmer stap voor stap bedraden</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat ze tijdens het werk weer ingeschakeld wordt en op elke draad de afwezigheid van spanning nagaan met een geschikte spanningstester.</li>
+  <li>De draden van de oude schakelaar herkennen: de aanvoer van de <a href="lexique.html#phase">fase</a> en het vertrek naar de lamp. Noteer ze voordat u ze losmaakt.</li>
+  <li>De fase aansluiten op de aanvoerklem van de dimmer (vaak gemarkeerd L) en de lampdraad op de vertrekklem (vaak gemarkeerd met een pijl of een lampsymbool).</li>
+  <li>Bij een 3-draadsmodel de nulgeleider (blauw) op klem N aansluiten.</li>
+  <li>De dimmer bevestigen zonder de draden te pletten, de stroom weer inschakelen, en dan het volledige regelbereik uitproberen.</li>
+</ol>
+<p>De nulgeleider en de aarding van de lamp veranderen niet: ze blijven aangesloten zoals bij een enkelpolige schakeling.</p>
+
+<h2 id="plusieurs-points">Dimmen vanaf meerdere plaatsen</h2>
+<p>Een dimmer alleen vervangt niet zonder meer een schakelaar van een <a href="va-et-vient.html">wisselschakeling</a>. Naargelang het model kunt u:</p>
+<ul>
+  <li>op de ene plaats een dimmer plaatsen die voor wisselschakeling voorzien is en op de andere een wisselschakelaar;</li>
+  <li>een dimmer met <strong>nevenposten</strong> gebruiken (extra bedieningen die met de hoofddimmer verbonden zijn);</li>
+  <li>een modulaire dimmer in het verdeelbord plaatsen, bediend met <a href="lexique.html#bouton-poussoir">drukknoppen</a>, volgens hetzelfde principe als een <a href="telerupteur.html">teleruptor</a>.</li>
+</ul>
+<p>Elke fabrikant heeft zijn schema: volg de handleiding, en combineer geen merken die niet voorzien zijn om samen te werken. Zoals elk bedieningstoestel moet de dimmer voldoen aan de norm die erop van toepassing is (AREI, 5.3.5.4 a): kies bij voorkeur een model van een erkend merk, verkocht met een volledige handleiding.</p>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Niet-dimbare lampen</strong>: ze knipperen of verouderen slecht, zelfs met een goede dimmer.</li>
+  <li><strong>Te zwaar belaste dimmer</strong>: hij warmt op en raakt beschadigd. Tel het vermogen van alle lampen op en vergelijk met het ledvermogen in de handleiding, rekening houdend met de verminderingen die opgegeven worden wanneer meerdere dimmers naast elkaar gemonteerd zijn.</li>
+  <li><strong>Dimmer op een stopcontact</strong>: een lichtdimmer is niet gemaakt om een stopcontact te bedienen, waarop men een stofzuiger of een radiator zou kunnen aansluiten.</li>
+  <li><strong>Nulgeleider verwisseld met de fase</strong> op een 3-draadsmodel: de dimmer werkt niet of raakt beschadigd.</li>
+</ul>
+
+<h2 id="unifilaire">In het eendraadsschema</h2>
+<p>Op het <a href="lexique.html#schema-unifilaire">eendraadsschema</a> is de dimmer een schakelaar met een bijzonder symbool. Kies in Ampliplan het type “Dimmer” bij de schakelaar: de stroombaan blijft een verlichtingsstroombaan, in het verdeelbord beveiligd door een vermogensschakelaar die past bij de doorsnede van de kabel en door een differentieel van 30 mA in een nieuwe huishoudelijke installatie.</p>
+  <section class="retenir"><h2 id="a-retenir">Om te onthouden</h2><ul><li>Een dimmer bedraadt u in plaats van de schakelaar, <strong>op de fase</strong>: klem voor de aanvoer en klem voor het vertrek naar de lamp.</li><li>De lampen moeten als <strong>dimbaar</strong> aangeduid zijn, en de dimmer moet een compatibel ledvermogen opgeven.</li><li>Veel dimmers hebben een <strong>minimale belasting</strong>: daaronder knippert het licht of gaat het niet helemaal uit.</li><li>Een 3-draadsdimmer (met nulgeleider) werkt met kleine ledbelastingen meestal beter dan een 2-draadsdimmer.</li><li>De documentatie van de fabrikant is doorslaggevend: vermogens, soorten lampen, montage in wisselschakeling.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Veelgestelde vragen</h2>
+    <details><summary>Waarom knipperen mijn leds met mijn dimmer?</summary><div>Meestal is het vermogen van de lampen lager dan de minimale belasting van de dimmer, of past het dimprincipe niet bij de lampen. Ga na of de lampen dimbaar zijn, voeg een lamp toe op de stroombaan, stel de ondergrens in als de dimmer dat toelaat, of kies een dimmer die voor leds bedoeld is (vaak met faseafsnijding, of met nulgeleider).</div></details>
+    <details><summary>Kan ik een dimmer op een wisselschakeling plaatsen?</summary><div>Ja, met materiaal dat ervoor voorzien is: sommige dimmers vervangen een van de twee schakelaars van de wisselschakeling, andere aanvaarden drukknoppen of nevenposten. Het schema hangt af van het model: volg de handleiding van de fabrikant.</div></details>
+    <details><summary>Mijn dimmer wordt warm, is dat normaal?</summary><div>Een dimmer geeft wat warmte af, dat is normaal. Als hij heel warm wordt, is hij waarschijnlijk te zwaar belast of gemonteerd in een te krappe doos, naast andere dimmers. De handleiding vermeldt in die gevallen vaak een verminderd vermogen: respecteer het.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Bronnen</h2><ul><li>Documentatie van fabrikanten van dimmers en ledlampen (vermogens, minimale belastingen, compatibiliteit).</li><li>AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie.</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In de rubriek"><a class="prev" href="detecteur-de-mouvement.html">← De bewegingsmelder</a><a class="next" href="prise-de-courant.html">Het stopcontact →</a></nav>
+  <section class="learn-more"><h2 id="complements">Aanvullende artikels</h2><ul class="learn-list"><li><a href="simple-allumage.html">De enkelpolige schakeling</a><span>Een enkelpolige schakelaar bedraden die een lamp bedient: rol van elke draad, kleuren, te vermijden fouten, interactieve oefening en eendraadsschema.</span></li><li><a href="va-et-vient.html">De wisselschakeling</a><span>Een lamp vanaf twee plaatsen bedienen: gemeenschappelijke klem, wisseldraden, lampdraad, bekabelingsvarianten, vaak voorkomende fouten en interactieve oefening.</span></li><li><a href="telerupteur.html">Drukknoppen en teleruptor</a><span>De teleruptor: spoel, contact, drukknoppen in parallel, stap voor stap bekabelen, en waarom hij vanaf drie punten de wisselschakeling vervangt.</span></li><li><a href="relais-connectes.html">Slimme relais en modules</a><span>Een slim relais achter een schakelaar of een module op DIN-rail installeren: waarom de nulgeleider nodig is, bedrading, stroomgrenzen en fouten.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In dezelfde rubriek: Bedrading van verlichting en contactdozen</h2><ul class="learn-list"><li><a href="simple-allumage.html">De enkelpolige schakeling</a><span>Een enkelpolige schakelaar bedraden die een lamp bedient: rol van elke draad, kleuren, te vermijden fouten, interactieve oefening en eendraadsschema.</span></li><li><a href="double-allumage.html">De serieschakeling</a><span>Een dubbele schakelaar om twee lampen afzonderlijk te bedienen: klemmen, lampdraden, kleuren, varianten en interactieve bedradingsoefening.</span></li><li><a href="va-et-vient.html">De wisselschakeling</a><span>Een lamp vanaf twee plaatsen bedienen: gemeenschappelijke klem, wisseldraden, lampdraad, bekabelingsvarianten, vaak voorkomende fouten en interactieve oefening.</span></li><li><a href="va-et-vient-trois-points.html">Bedienen vanaf drie of meer plaatsen (kruisschakelaar)</a><span>Een lamp bedienen vanaf drie of meer plaatsen: rol van de kruisschakelaar op de wisseldraden, bekabeling, fouten en wanneer een teleruptor beter is.</span></li><li><a href="telerupteur.html">Drukknoppen en teleruptor</a><span>De teleruptor: spoel, contact, drukknoppen in parallel, stap voor stap bekabelen, en waarom hij vanaf drie punten de wisselschakeling vervangt.</span></li><li><a href="minuterie.html">De trapminuterie</a><span>De minuterie schakelt in voor een instelbare duur en daarna vanzelf uit: principe, bedrading met drukknoppen, instellingen en verschil met de teleruptor.</span></li><li><a href="detecteur-de-mouvement.html">De bewegingsmelder</a><span>Bewegingsmelder: infraroodprincipe, aansluiting met 3 draden (fase, nulgeleider, uitgang) of 2 draden, instellingen, leds en interactieve bedradingsoefening.</span></li><li><a href="prise-de-courant.html">Het stopcontact</a><span>Stopcontacten bedraden in België: aarding verplicht, 2,5 mm² en 20 A, 8 punten per stroombaan, 30 mA, afsluitklepjes, doorlussen of aftakdoos.</span></li><li><a href="prise-commandee.html">De contactdoos geschakeld met een schakelaar</a><span>Een staande lamp aansteken met de schakelaar bij de deur: een geschakelde contactdoos bekabelen, doorsnede en schakelaar kiezen, fouten vermijden.</span></li><li><a href="sonnette.html">De deurbel en zijn transformator</a><span>Hoe een bedrade deurbel werkt: veiligheidstransformator, zeer lage spanning, drukknop en bel, bekabeling stap voor stap en vaak voorkomende storingen.</span></li><li><a href="contacteur-jour-nuit.html">De dag/nachtcontactor van de boiler</a><span>Hoe een elektrische boiler tijdens de daluren opwarmt: rol van de contactor, signaal van de meter, standen auto en geforceerd, voorzorgen.</span></li></ul></section>
+  <p class="note learn-note">Deze pagina’s leggen de principes uit. Ze vervangen noch de officiële tekst van het AREI noch een bekwame elektricien. Vóór elke ingreep: schakel de stroombaan uit aan het bord, verhinder dat iemand ze tijdens het werk weer inschakelt, en controleer de afwezigheid van spanning met een geschikt toestel. Een nieuwe installatie, en elke belangrijke wijziging of uitbreiding (bijvoorbeeld een toegevoegde stroombaan), wordt vóór de ingebruikname gecontroleerd door een erkend organisme.</p>
+</main>
+<footer>Ampliplan — gratis en open source — <a href="./">Leren</a> — <a href="lexique.html">Woordenlijst</a> — <a href="alertes.html">Meldingen van de controle</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Wat Ampliplan van het AREI controleert (Frans)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Gebruiksvoorwaarden</a> — licentie <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">broncode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

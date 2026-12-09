@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Scenes, sensors and Home Assistant",
+  "pageTitle": "Home-automation scenes and Home Assistant: local, energy — Ampliplan",
+  "description": "Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.",
+  "rubrique": "domotique",
+  "order": 6,
+  "related": ["sans-fil-zigbee-wifi", "domotique-introduction", "puissance-energie", "contacteur-jour-nuit"],
+  "retenir": [
+    "A scene always follows the same logic: a <strong>trigger</strong>, <strong>conditions</strong>, <strong>actions</strong>.",
+    "<strong>Local</strong> control keeps working without the Internet and keeps your data at home; the cloud depends on an outside service.",
+    "Home Assistant is free, open-source software that brings together devices from many brands and protocols on a small computer installed at home.",
+    "Energy management (meter, solar panels, water heater) controls large loads: contactors and protections must be sized accordingly.",
+    "Safety functions and basic lighting must never depend solely on software."
+  ],
+  "faq": [
+    { "q": "Do you need to be a computer expert to use Home Assistant?", "a": "Not for everyday use: installation on a dedicated box is guided, and scenes are created in a graphical interface. Advanced features take a little practice, and the community publishes many examples." },
+    { "q": "What happens if the home-automation server breaks down?", "a": "The scenes stop, but a well-designed installation keeps working manually: the switches act directly on the relays, and essential functions do not depend on the server. Back up the configuration regularly." },
+    { "q": "Can you read the consumption from the Belgian digital meter?", "a": "Yes, through the digital meter’s P1 port, after activation with the grid operator. A small module connected to this port sends the data to Home Assistant or other software." }
+  ],
+  "sources": [
+    { "label": "Official Home Assistant documentation (free, open-source home-automation software)." },
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Once the relays and sensors are in place, <a href="lexique.html#domotique">home automation</a> really comes into its own with <strong>scenes</strong>: rules that chain actions together automatically. To create them, you use the manufacturer’s app or software that brings all the devices together, such as Home Assistant. The choice between local and cloud control matters as much as the choice of devices.</p>
+
+<h2 id="scenario">Anatomy of a scene</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 145" role="img" aria-label="A scene in three boxes: if motion is detected in the hallway (trigger), and only if it is dark (optional condition), then switch on the lighting at 20% for two minutes (action).">
+    <text class="b t-acc" x="110" y="22" text-anchor="middle">IF</text>
+    <text class="b t-acc" x="325" y="22" text-anchor="middle">AND IF</text>
+    <text class="b t-acc" x="535" y="22" text-anchor="middle">THEN</text>
+    <rect class="box" x="20" y="34" width="180" height="96" rx="10"/>
+    <text class="b" x="110" y="58" text-anchor="middle">Trigger</text>
+    <text x="110" y="88" text-anchor="middle">motion</text>
+    <text x="110" y="106" text-anchor="middle">in the hallway</text>
+    <path d="M200 82 H236 M236 82 l-8 -5 M236 82 l-8 5"/>
+    <rect class="box dash" x="240" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="325" y="58" text-anchor="middle">Condition</text>
+    <text x="325" y="88" text-anchor="middle">only</text>
+    <text x="325" y="106" text-anchor="middle">if it is dark</text>
+    <text class="m" x="325" y="122" text-anchor="middle">optional</text>
+    <path d="M410 82 H446 M446 82 l-8 -5 M446 82 l-8 5"/>
+    <rect class="box" x="450" y="34" width="170" height="96" rx="10"/>
+    <rect class="f-acc" x="450" y="34" width="170" height="96" rx="10"/>
+    <text class="b" x="535" y="58" text-anchor="middle">Action</text>
+    <text x="535" y="88" text-anchor="middle">switch on at 20%</text>
+    <text x="535" y="106" text-anchor="middle">for two minutes</text>
+  </svg>
+  <figcaption>A scene reads like a sentence: a trigger, optional conditions, then actions. Here, at night, motion in the hallway switches on the lighting at 20% for two minutes.</figcaption>
+</figure>
+<p>Every scene breaks down into three parts:</p>
+<ul>
+  <li>a <strong>trigger</strong>: a button pressed, a time, sunset, motion detected, a window opened, a measured power;</li>
+  <li>optional <strong>conditions</strong>: “only if it is dark”, “only if nobody is at home”;</li>
+  <li><strong>actions</strong>: switch on, switch off, close, send a notification.</li>
+</ul>
+<p>Concrete examples:</p>
+<ul>
+  <li>“At sunset, close the ground-floor shutters” (see <a href="volets-domotique.html">Shutters and home automation</a>);</li>
+  <li>“If a window stays open for more than ten minutes, turn off the room’s thermostat”;</li>
+  <li>“A long press on the entrance button switches off the whole house”;</li>
+  <li>“At night, motion in the hallway switches on the lighting at 20% for two minutes”.</li>
+</ul>
+
+<h2 id="capteurs">Sensors</h2>
+<p>Scenes are only as good as the information available. Common sensors are <a href="detecteur-de-mouvement.html">motion</a> and presence detectors, temperature and humidity probes, door and window contacts, light sensors, water leak detectors and the <a href="lexique.html#puissance">power</a> measurements built into some relays or sockets. Many run on batteries and communicate wirelessly: see <a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, Wi-Fi: wireless</a>.</p>
+
+<h2 id="local-cloud">Local or cloud?</h2>
+<table>
+  <thead><tr><th></th><th>Local control</th><th>Cloud control</th></tr></thead>
+  <tbody>
+    <tr><td>Without the Internet</td><td>Keeps working</td><td>Reduced or stopped functions</td></tr>
+    <tr><td>Responsiveness</td><td>Immediate</td><td>Depends on the connection and the server</td></tr>
+    <tr><td>Data</td><td>Stays at home</td><td>Passes through the manufacturer’s servers</td></tr>
+    <tr><td>Lifespan</td><td>Independent of the manufacturer</td><td>Tied to the survival of the service</td></tr>
+    <tr><td>Setting up</td><td>Requires a server at home</td><td>An app is enough</td></tr>
+  </tbody>
+</table>
+<p>An online service can change its terms, start charging or shut down: perfectly working devices then become unusable. For equipment fixed in the walls for fifteen years, local control is a safeguard.</p>
+
+<h2 id="vie-privee">Privacy and IT security</h2>
+<p>A presence detector reveals when you are at home; a consumption curve reveals your routine. This data deserves to be protected:</p>
+<ul>
+  <li>prefer devices and software that work locally, and read what the manufacturer does with the data;</li>
+  <li>for remote access, use an encrypted solution rather than opening a port on your router;</li>
+  <li>install updates, use strong passwords and, if possible, a separate network for connected devices;</li>
+  <li>avoid connected cameras and microphones in living areas if how they work seems unclear to you.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant</h2>
+<p>Home Assistant is free, open-source software that runs on a small computer at home (dedicated box, mini PC, Raspberry Pi-type board). It brings together devices from many brands and protocols: Wi-Fi relays, a Zigbee or Z-Wave network via a radio dongle, Matter devices, a KNX interface, an inverter, a charging station. It lets you create dashboards, scenes (called automations) and energy monitoring. It works without the Internet; remote access is available as an option.</p>
+<p>Other software exists (for example Jeedom, openHAB or Domoticz), with the same philosophy of local control.</p>
+
+<h2 id="energie">Managing energy</h2>
+<p>Home automation becomes very useful with a digital meter and solar panels: you can follow consumption in real time and move the big consumers to the hours of solar production or to off-peak hours. Examples: start the water heater when the panels produce a surplus, charge the car according to the sun, limit power peaks.</p>
+<p>To go further, these pages by the same author cover the energy side in detail:</p>
+<ul>
+  <li>reading the digital meter through its P1 port: <a href="https://sbg-energy.com/port-p1-compteur">the meter’s P1 port</a>;</li>
+  <li>getting the meter data into Home Assistant: <a href="https://sbg-energy.com/donnees-compteur/#home-assistant">meter data and Home Assistant</a>;</li>
+  <li>managing the energy of a solar installation: <a href="https://sbg-energy.com/ems-photovoltaique">EMS and solar panels</a>;</li>
+  <li>sending the solar surplus to the water heater: <a href="https://sbg-energy.com/routeur-solaire">the solar diverter</a>.</li>
+</ul>
+<p>On the electrical side, watch the power ratings: a 2,400 W water heater draws about 10 A, a charging station much more. These loads are not controlled with a small smart plug. For a water heater, you use a <a href="lexique.html#contacteur">contactor</a> in the board, driven by the home-automation module, as with the <a href="contacteur-jour-nuit.html">water heater’s day/night contactor</a>. A charging station, on the other hand, is controlled through its own interface (charging current setting provided by the manufacturer) rather than by cutting its supply. The circuit keeps its circuit breaker suited to the cross-section, and the contactor appears on the <a href="lire-unifilaire.html">single-line diagram</a>.</p>
+
+<h2 id="garde-fous">Safeguards</h2>
+<ul>
+  <li>The lighting must always be able to be switched on with a button, without the server.</li>
+  <li>Electrical protections (circuit breakers, <a href="differentiel.html">RCDs</a>) are never replaced by software.</li>
+  <li>A scene that controls a motor or heating must provide for a safe stop in the event of a failure.</li>
+  <li>Any change to the wiring to add relays or contactors is done with the power off, reconnection prevented and absence of voltage verified; a new installation, like any significant modification or extension, is inspected by an <a href="lexique.html#organisme-agree">approved body</a>.</li>
+</ul>

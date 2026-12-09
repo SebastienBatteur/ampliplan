@@ -1,0 +1,115 @@
+<!--
+{
+  "title": "Zigbee, Z-Wave, wifi: draadloos",
+  "pageTitle": "Zigbee, Z-Wave, wifi, Thread, Matter: draadloos — Ampliplan",
+  "description": "Zigbee, Z-Wave, wifi, Thread en Matter uitgelegd: mesh, batterijen, bereik, sterke punten en grenzen van elk draadloos protocol voor domotica.",
+  "rubrique": "domotique",
+  "order": 4,
+  "related": ["relais-connectes", "scenarios-home-assistant", "domotique-introduction", "volets-domotique"],
+  "retenir": [
+    "Draadloze toestellen communiceren via radio, maar de relais blijven op de 230 V aangesloten en volgen dezelfde regels als elke stroombaan.",
+    "Zigbee, Z-Wave en Thread vormen een <strong>mesh-netwerk</strong>: de toestellen die op het net gevoed worden, geven de berichten van de andere door.",
+    "Wifi is eenvoudig op te zetten, maar verbruikt meer en belast de router; veel toestellen hangen af van een onlinedienst.",
+    "Matter is een gemeenschappelijke laag die bovenop wifi en Thread werkt, om toestellen van verschillende merken te laten samenwerken.",
+    "Sensoren op batterijen geven niets door: voor een betrouwbaar netwerk zijn goed verspreide toestellen op netvoeding nodig."
+  ],
+  "faq": [
+    { "q": "Welk protocol kiezen voor een bestaande woning?", "a": "Er is geen eenduidig antwoord. Een mesh-netwerk (Zigbee, Z-Wave of Thread) past goed bij veel sensoren op batterijen en relais verspreid over de woning. Wifi past bij enkele losse toestellen. Belangrijk is een gateway of software te kiezen die lokaal werkt, en consequent te blijven." },
+    { "q": "Hoelang gaan de batterijen van de sensoren mee?", "a": "Dat verschilt sterk naargelang het toestel, het protocol en hoe vaak berichten verstuurd worden: van enkele maanden tot meerdere jaren. Domoticasoftware kan het batterijniveau tonen en waarschuwen voordat een sensor stopt." },
+    { "q": "Zijn de golven van domoticatoestellen gevaarlijk?", "a": "Die toestellen zenden uit met een laag vermogen en meestal kort. Ze zijn onderworpen aan dezelfde Europese regels als andere radioapparatuur. Als u de golven liever beperkt, blijft een bedrade oplossing mogelijk voor de belangrijkste functies." }
+  ],
+  "sources": [
+    { "label": "Documentatie van de fabrikanten en van de organisaties die deze protocollen publiceren (Connectivity Standards Alliance voor Zigbee en Matter, Z-Wave Alliance, Thread Group)." },
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Draadloos heeft <a href="lexique.html#domotique">domotica</a> toegankelijk gemaakt voor bestaande woningen: geen sleuven, geen buskabel, een module achter de schakelaar en een sensor op de muur geplakt. Maar “draadloos” betekent niet “zonder regels”: elk protocol heeft zijn sterke punten en zijn grenzen, en 230 V blijft 230 V.</p>
+
+<h2 id="ce-qui-est-sans-fil">Wat echt draadloos is</h2>
+<p>Alleen de <strong>bediening</strong> gaat via radio. Een <a href="relais-connectes.html">slim relais</a> blijft aangesloten op de fase en de nulgeleider, en voedt de lamp via een draad. De stroombaan behoudt haar <a href="disjoncteur.html">vermogensschakelaar</a> aangepast aan de <a href="lexique.html#section">doorsnede</a> en haar <a href="differentiel.html">differentieel</a>. De enige volledig draadloze toestellen zijn die op batterijen: drukknoppen, melders, temperatuursensoren, raamcontacten.</p>
+
+<h2 id="maillage">Het mesh-netwerk</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 315" role="img" aria-label="Vergelijking van twee netwerken. Links Zigbee als mesh-netwerk: de gateway, een relais, een stekkerdoos en een lamp op netvoeding geven elkaar de berichten door; een sensor op batterij gaat via het relais of de lamp, zonder zelf iets door te geven. Rechts wifi in ster: elk toestel praat rechtstreeks met de router.">
+    <text class="b" x="160" y="22" text-anchor="middle">Zigbee: mesh-netwerk</text>
+    <text class="b" x="480" y="22" text-anchor="middle">Wifi: stervormig netwerk</text>
+    <path class="thin dash" d="M320 15 V280"/>
+    <path class="thin dash acc" d="M80 53 L90 150 M80 53 L230 100 M90 150 L230 100 M90 150 L220 195 M230 100 L220 195 M90 150 L150 245 M220 195 L150 245"/>
+    <path class="thin dash acc" d="M480 140 L380 65 M480 140 L580 65 M480 140 L380 215 M480 140 L580 215"/>
+    <rect class="box" x="25" y="35" width="110" height="36" rx="10"/>
+    <text x="80" y="58" text-anchor="middle">Gateway</text>
+    <circle class="box" cx="90" cy="150" r="16"/>
+    <circle class="f-acc acc" cx="90" cy="150" r="16"/>
+    <circle class="box" cx="230" cy="100" r="16"/>
+    <circle class="f-acc acc" cx="230" cy="100" r="16"/>
+    <circle class="box" cx="220" cy="195" r="16"/>
+    <circle class="f-acc acc" cx="220" cy="195" r="16"/>
+    <circle class="box" cx="150" cy="245" r="12"/>
+    <circle class="dash" cx="150" cy="245" r="12"/>
+    <text class="m" x="68" y="154" text-anchor="end">relais</text>
+    <text class="m" x="252" y="104">stekker</text>
+    <text class="m" x="242" y="199">lamp</text>
+    <text class="m" x="150" y="276" text-anchor="middle">sensor op batterij</text>
+    <rect class="box" x="430" y="122" width="100" height="36" rx="10"/>
+    <text class="b" x="480" y="145" text-anchor="middle">Router</text>
+    <circle class="box" cx="380" cy="65" r="16"/>
+    <circle class="f-acc acc" cx="380" cy="65" r="16"/>
+    <circle class="box" cx="580" cy="65" r="16"/>
+    <circle class="f-acc acc" cx="580" cy="65" r="16"/>
+    <circle class="box" cx="380" cy="215" r="16"/>
+    <circle class="f-acc acc" cx="380" cy="215" r="16"/>
+    <circle class="box" cx="580" cy="215" r="16"/>
+    <circle class="f-acc acc" cx="580" cy="215" r="16"/>
+    <text class="m" x="380" y="97" text-anchor="middle">stekker</text>
+    <text class="m" x="580" y="97" text-anchor="middle">relais</text>
+    <text class="m" x="380" y="247" text-anchor="middle">lamp</text>
+    <text class="m" x="580" y="247" text-anchor="middle">relais</text>
+    <text class="m" x="480" y="276" text-anchor="middle">alles gaat via de router</text>
+    <circle class="box" cx="30" cy="298" r="7"/>
+    <circle class="f-acc acc" cx="30" cy="298" r="7"/>
+    <text class="m" x="44" y="302">toestel op net: geeft door</text>
+    <circle class="dash" cx="230" cy="298" r="7"/>
+    <text class="m" x="244" y="302">toestel op batterij: geeft niet door</text>
+  </svg>
+  <figcaption>Bij Zigbee geven de toestellen op netvoeding de berichten door: de sensor op batterij heeft meerdere wegen naar de gateway, maar geeft zelf niets door. Bij wifi moet elk toestel binnen bereik van de router zijn.</figcaption>
+</figure>
+<p>In een stervormig netwerk praat elk toestel rechtstreeks met de gateway: als het te ver staat, wordt het niet gehoord. In een <strong>mesh-netwerk</strong> dienen de toestellen op netvoeding als radiorelais: het bericht van een sensor achteraan in de tuin gaat via een module in de keuken en dan via een slimme stekkerdoos in de woonkamer, voordat het de gateway bereikt. Als een weg verdwijnt, vindt het netwerk een andere.</p>
+<p>Praktisch gevolg: <strong>toestellen op batterijen geven niets door</strong>, om energie te sparen. Een netwerk dat alleen uit sensoren op batterijen bestaat, ver van de gateway, zal kwetsbaar zijn. Men verspreidt dus toestellen op netvoeding (relais, stekkerdozen, slimme lampen) over de woning, vooral tussen de gateway en de afgelegen zones.</p>
+
+<h2 id="protocoles">De belangrijkste protocollen</h2>
+<table>
+  <thead><tr><th>Protocol</th><th>Frequentie</th><th>Netwerk</th><th>Sterke punten</th><th>Grenzen</th></tr></thead>
+  <tbody>
+    <tr><td>Zigbee</td><td>2,4 GHz</td><td>Mesh, met een coördinator</td><td>Zeer verspreid, laag verbruik, veel sensoren op batterijen</td><td>Zelfde band als wifi; compatibiliteit tussen merken soms gedeeltelijk</td></tr>
+    <tr><td>Z-Wave</td><td>868 MHz-band in Europa</td><td>Mesh, met een controller</td><td>Weinig radioconcurrentie, goed bereik door muren heen, interoperabiliteitscertificering</td><td>Beperktere keuze aan toestellen, vaak hogere prijzen</td></tr>
+    <tr><td>Wifi</td><td>2,4 GHz (soms 5 GHz)</td><td>Ster rond de router</td><td>Geen gateway te kopen, meteen geïnstalleerd</td><td>Hoog verbruik (weinig toestellen op batterijen), belast de router, vaak afhankelijk van een onlinedienst</td></tr>
+    <tr><td>Thread</td><td>2,4 GHz</td><td>Mesh, met een border router</td><td>Laag verbruik, netwerk gebaseerd op IP, ontworpen voor Matter</td><td>Recenter; vraagt een border router (vaak ingebouwd in een speaker of een modem)</td></tr>
+  </tbody>
+</table>
+<p><a href="lexique.html#zigbee">Zigbee</a> en Z-Wave hebben elk een <strong>gateway</strong> nodig (of een radiostick aangesloten op een kleine computer) die hun berichten vertaalt voor uw software of uw app. Er bestaan ook Bluetooth-toestellen, vooral voor gebruik van dichtbij.</p>
+
+<h2 id="matter">Matter: een gemeenschappelijke taal</h2>
+<p>Matter is geen nieuwe radio: het is een <strong>gemeenschappelijke laag</strong> die werkt bovenop wifi, Thread of een netwerkkabel. Een Matter-toestel kan door meerdere ecosystemen tegelijk bediend worden (bijvoorbeeld de app van een fabrikant, een spraakassistent en Home Assistant), en de sturing gebeurt lokaal, zonder verplicht via internet te gaan. De beschikbare functies hangen af van de soorten toestellen die de norm voorziet en van de ondersteunde versie: controleer of de functie die u interesseert wel gedekt is.</p>
+
+<h2 id="piles">De batterijen</h2>
+<p>Draadloze sensoren gebruiken knoopcellen of staafbatterijen. Hoelang ze meegaan, hangt af van het toestel en het gebruik: een deurcontact dat één bericht per dag stuurt, gaat veel langer mee dan een melder die elke doorgang meldt. Enkele goede gewoonten:</p>
+<ul>
+  <li>het batterijniveau opvolgen in de domoticasoftware en een waarschuwing instellen;</li>
+  <li>een voorraad van de gebruikte modellen bijhouden;</li>
+  <li>voor een belangrijke functie (alarm, waterlekdetectie) waar mogelijk een toestel op netvoeding verkiezen;</li>
+  <li>gebruikte batterijen naar een inzamelpunt brengen.</li>
+</ul>
+
+<h2 id="fiabilite">Betrouwbaarheid en goede gewoonten</h2>
+<ul>
+  <li><strong>Behoud een lokale bediening</strong>: de schakelaar die met het relais verbonden is, moet de lamp aansteken, ook als de gateway of het netwerk buiten dienst is.</li>
+  <li><strong>Plaats de gateway centraal</strong> in de woning, weg van het metalen verdeelbord en op afstand van de wifirouter om storingen op de 2,4 GHz-band te beperken.</li>
+  <li><strong>Beperk het aantal ecosystemen</strong>: drie apps en drie gateways maken het herstellen ingewikkeld.</li>
+  <li><strong>Kies voor lokaal</strong>: een toestel dat alleen via een externe server werkt, kan stoppen met werken als de dienst ophoudt. Zie <a href="scenarios-home-assistant.html">Scenario’s, sensoren en Home Assistant</a>.</li>
+  <li><strong>Beveilig het netwerk</strong>: een sterk wachtwoord voor de wifi, regelmatige updates, en een apart netwerk voor de slimme toestellen als uw router dat toelaat.</li>
+</ul>
+
+<h2 id="installation">Installatie en controle</h2>
+<p>Een draadloze module achter een schakelaar plaatsen blijft een ingreep op de 230 V: schakel de stroombaan uit in het verdeelbord, verhinder dat ze tijdens het werk opnieuw wordt ingeschakeld en ga na dat er geen spanning is. De bediende punten staan op het <a href="lire-unifilaire.html">eendraadsschema</a> met het symbool van de draadloze bedieningseenheid uit tabel 2.23, de doos met de module staat op het situatieplan, en een nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een <a href="lexique.html#organisme-agree">erkend organisme</a>.</p>

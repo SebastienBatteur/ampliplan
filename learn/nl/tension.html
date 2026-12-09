@@ -1,0 +1,86 @@
+<!--
+{
+  "title": "De spanning (U, in volt)",
+  "pageTitle": "De elektrische spanning (U, in volt) uitgelegd — Ampliplan",
+  "description": "De elektrische spanning, in volt: wat ze meet, waarom ze tussen twee punten gemeten wordt, de waarden om te kennen (230 V, 400 V, ZLVS) en haar gevaren.",
+  "rubrique": "bases",
+  "order": 2,
+  "related": ["courant", "resistance-loi-ohm", "alternatif-mono-tri", "chute-de-tension"],
+  "retenir": [
+    "De spanning (U) is de “druk” die de stroom doet vloeien; ze wordt gemeten in <strong>volt</strong> (V).",
+    "Een spanning bestaat altijd <strong>tussen twee punten</strong>: fase en nulgeleider, fase en aarde, twee fasen.",
+    "Thuis: 230 V tussen fase en nulgeleider; 400 V tussen twee fasen van een net 3N × 400 V.",
+    "De 230 V is een effectieve waarde: de spanning stijgt in werkelijkheid tot ongeveer 325 V bij elke halve periode.",
+    "Het is de spanning die de stroom door het lichaam duwt: een draad onder spanning herkent men niet “op het zicht”."
+  ],
+  "faq": [
+    { "q": "Waarom toont mijn multimeter 236 V en niet 230 V?", "a": "230 V is de nominale waarde van het net. De werkelijke spanning varieert met enkele procenten volgens het uur, de belasting van de wijk en de afstand tot de transformator. Een klein verschil is normaal." },
+    { "q": "Welke spanning is gevaarlijk?", "a": "Het gevaar hangt af van de stroom die door het lichaam gaat, dus van de spanning en van de weerstand van het lichaam (droge of natte huid). Het AREI legt spanningsgrenzen vast volgens de toestand van de huid: 50 V wisselspanning voor een droge huid, 25 V voor een natte huid, 12 V voor een ondergedompeld lichaam (AREI, 2.4.1). De zeer lage veiligheidsspanning (ZLVS) blijft onder die grenzen. De 230 V in huis kan dodelijk zijn." },
+    { "q": "Kan een draad die niets raakt onder spanning staan?", "a": "Ja. Een draad die met de fase verbonden is, staat onder spanning, zelfs als er geen enkel toestel werkt: de spanning is er, alleen de gesloten stroombaan ontbreekt opdat de stroom zou vloeien. Sluit die stroombaan zich door uw lichaam, dan wordt u geëlektriseerd." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Basishandboeken elektrotechniek (spanning, effectieve waarde, piekwaarde)." },
+    { "label": "Elektrische eenheden: sbg-energy.com", "url": "https://sbg-energy.com/unites-electriques" }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">De <a href="lexique.html#tension">spanning</a> is de grootheid die men op alle etiketten leest: 230 V op een lamp, 12 V op een voeding, 400 V op een driefasige kookplaat. Zij “duwt” de stroom door de draden. Begrijpen wat ze voorstelt, en tussen welke punten ze gemeten wordt, is de sleutel om veilig te werken.</p>
+
+<h2 id="definition">Een verschil tussen twee punten</h2>
+<p>De spanning, genoteerd als <strong>U</strong>, wordt gemeten in <a href="lexique.html#volt">volt</a> (V). Men noemt ze ook “potentiaalverschil”, en het belangrijke woord is <em>verschil</em>: een spanning bestaat altijd <strong>tussen twee punten</strong>. Zeggen “deze draad staat op 230 V” is een verkorte vorm van “er staat 230 V tussen deze draad en de nulgeleider (of de aarde)”.</p>
+<p>In het beeld van het water komt de spanning overeen met het drukverschil tussen twee plaatsen in een buis. Is er geen verschil, dan beweegt het water niet, zelfs als de druk overal hoog is. Zo gaat er ook geen stroom door een vogel die op één enkele draad van een lijn zit: zijn twee poten staan op dezelfde potentiaal.</p>
+<p>Een spanning kan bestaan zonder stroom. Een contactdoos waarop niets aangesloten is, heeft 230 V tussen haar twee gaten, maar er vloeit geen stroom zolang men er geen toestel op aansluit. Daarom kan een draad “in rust” gevaarlijk zijn.</p>
+
+<h2 id="valeurs">De waarden om te kennen</h2>
+<table>
+  <thead><tr><th>Voorbeeld</th><th>Spanning</th></tr></thead>
+  <tbody>
+    <tr><td>Ronde batterij AA</td><td>1,5 V</td></tr>
+    <tr><td>USB-lader</td><td>5 V (soms meer bij snelladen)</td></tr>
+    <tr><td>Autobatterij, voeding van ledstrips</td><td>12 V of 24 V</td></tr>
+    <tr><td>Contactdoos, verlichting in huis</td><td>230 V</td></tr>
+    <tr><td>Tussen twee fasen van een net 3N × 400 V</td><td>400 V</td></tr>
+    <tr><td>Lijnen van het distributie- en transmissienet</td><td>van enkele duizenden tot honderdduizenden volt</td></tr>
+  </tbody>
+</table>
+<p>In België komt men twee soorten netten tegen: het 3N × 400 V (drie fasen en een nulgeleider, 230 V tussen een fase en de nulgeleider) en het 3 × 230 V, zonder nulgeleider, waar de 230 V tussen twee fasen staat. Beide worden uitgelegd in <a href="alternatif-mono-tri.html">Wisselstroom, eenfasig en driefasig</a>.</p>
+
+<h2 id="tbts">De zeer lage veiligheidsspanning</h2>
+<p>Onder een bepaalde drempel kan de spanning geen gevaarlijke stroom door het lichaam sturen. Die drempel, de conventionele spanningsgrens genoemd, hangt af van de toestand van de huid: bij wisselspanning 50 V voor een droge of zweetvochtige huid, 25 V voor een natte huid en 12 V voor een lichaam dat in water ondergedompeld is (AREI, 2.4.1, tabel 2.3). De <a href="lexique.html#tbts">ZLVS</a>, de zeer lage veiligheidsspanning, overschrijdt die grens niet, zelfs niet bij een fout. Men gebruikt ze voor deurbellen, sommige verlichting, speelgoed of uitrusting dicht bij water, waar de lagere waarden gelden. Ze komt van een veiligheidsbron, bijvoorbeeld een veiligheidstransformator of een batterij, en haar stroombanen zijn gescheiden van de stroombanen op 230 V (AREI, 4.2.5.3).</p>
+
+<h2 id="efficace">230 V: een “effectieve” waarde</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Kromme van de netspanning over twee perioden: ze stijgt tot ongeveer 325 volt, gaat terug door nul, daalt tot min 325 volt en stijgt weer. Een stippellijn duidt de effectieve waarde van 230 volt aan, lager dan de piek.">
+    <path d="M80 25 V255 M80 140 H610"/>
+    <text class="m" x="72" y="144" text-anchor="end">0 V</text>
+    <text class="m" x="88" y="22">U</text>
+    <text class="m" x="610" y="158" text-anchor="end">tijd</text>
+    <path class="thin dash" d="M80 40 H600"/>
+    <path class="acc dash" d="M80 69 H600"/>
+    <text class="m" x="600" y="34" text-anchor="end">piek: 325 V</text>
+    <text class="t-acc b" x="600" y="63" text-anchor="end">effectief: 230 V</text>
+    <polyline class="ph" points="80 140 88.1 120.5 96.3 101.7 104.4 84.4 112.5 69.3 120.6 56.9 128.8 47.6 136.9 41.9 145 40 153.1 41.9 161.3 47.6 169.4 56.9 177.5 69.3 185.6 84.4 193.8 101.7 201.9 120.5 210 140 218.1 159.5 226.3 178.3 234.4 195.6 242.5 210.7 250.6 223.1 258.8 232.4 266.9 238.1 275 240 283.1 238.1 291.3 232.4 299.4 223.1 307.5 210.7 315.6 195.6 323.8 178.3 331.9 159.5 340 140 348.1 120.5 356.3 101.7 364.4 84.4 372.5 69.3 380.6 56.9 388.8 47.6 396.9 41.9 405 40 413.1 41.9 421.3 47.6 429.4 56.9 437.5 69.3 445.6 84.4 453.8 101.7 461.9 120.5 470 140 478.1 159.5 486.3 178.3 494.4 195.6 502.5 210.7 510.6 223.1 518.8 232.4 526.9 238.1 535 240 543.1 238.1 551.3 232.4 559.4 223.1 567.5 210.7 575.6 195.6 583.8 178.3 591.9 159.5 600 140"/>
+    <path class="thin" d="M80 253 V263 M80 258 H340 M340 253 V263"/>
+    <text class="m" x="210" y="278" text-anchor="middle">één periode (50 per seconde)</text>
+  </svg>
+  <figcaption>De netspanning schommelt voortdurend. Ze stijgt tot ongeveer 325 V, maar haar effectieve waarde, die multimeters tonen en die men in berekeningen gebruikt, is 230 V.</figcaption>
+</figure>
+<p>De netspanning is een wisselspanning: ze schommelt 50 keer per seconde tussen een positieve en een negatieve waarde. Het getal 230 V is niet haar maximum, maar haar <strong>effectieve waarde</strong>: die van een gelijkspanning die een weerstand precies evenveel zou opwarmen. In werkelijkheid stijgt de spanning tot ongeveer <strong>325 V</strong> (230 × 1,414) bij elke halve periode, en gaat ze daarna terug door nul.</p>
+<p>Het is de effectieve waarde die multimeters tonen en die men in alle berekeningen gebruikt (P = U × I, U = R × I). Maar de isolatie van kabels en toestellen moet de piekwaarde verdragen, en meer. Zie ook de pagina over de <a href="https://sbg-energy.com/frequence-50hz">frequentie van 50 Hz</a>.</p>
+
+<h2 id="mesurer">Een spanning meten</h2>
+<p>Men meet een spanning met een voltmeter (of een multimeter in de stand V~ voor wisselspanning) door de twee meetpennen op de twee te vergelijken punten te plaatsen: <strong>parallel</strong> op wat men meet, zonder iets los te koppelen. Op het net is dat een meting onder spanning: ze vraagt een toestel dat voor dit gebruik bedoeld is (meetcategorie vermeld op het toestel, CAT III of hoger), snoeren in goede staat, en opleiding. Zonder dat laat u ze aan een elektricien over. Drie metingen zijn klassiek op een contactdoos of een stroombaan:</p>
+<ul>
+  <li>fase – nulgeleider: ongeveer 230 V;</li>
+  <li>fase – aarde: ongeveer 230 V op een net 3N × 400 V (op een net 3 × 230 V normaal ongeveer 133 V, maar deze waarde kan variëren);</li>
+  <li>nulgeleider – aarde: bijna 0 V (op een net 3N × 400 V).</li>
+</ul>
+<p>Om vóór een ingreep de afwezigheid van spanning na te gaan, gebruikt men een geschikte detector of tester, ontworpen voor dit gebruik, en controleert men vóór en na de meting of hij werkt. Men controleert alle geleiders, en men verhindert het opnieuw onder spanning brengen tijdens het werk (vermogensschakelaar vergrendeld of gesignaleerd). Een gewone testschroevendraaier volstaat niet om te garanderen dat een stroombaan spanningsloos is.</p>
+
+<h2 id="chute">De spanning daalt langs de kabels</h2>
+<p>Een kabel heeft een kleine <a href="resistance-loi-ohm.html">weerstand</a>. Wanneer er stroom door gaat, “verliest” men onderweg een deel van de spanning: dat is de <a href="lexique.html#chute-de-tension">spanningsval</a>. Op een lange kabel met een kleine doorsnede die een groot toestel voedt, kan die hinderlijk worden (motor die moeite heeft, verlichting die zwakker wordt). Men beperkt hem door een aangepaste doorsnede te kiezen: zie <a href="chute-de-tension.html">De spanningsval</a>.</p>
+
+<h2 id="danger">Spanning en gevaar</h2>
+<p>Het is de spanning die de stroom door het menselijk lichaam duwt als dat een stroombaan sluit, bijvoorbeeld tussen een fase en de grond. Hoe hoger de spanning en hoe vochtiger de huid, hoe sterker die stroom. Vóór elke ingreep: <strong>schakel de stroombaan uit in het verdeelbord, verhinder het opnieuw onder spanning brengen en ga de afwezigheid van spanning na</strong> met een geschikt toestel: dat is de enige manier om zeker te zijn dat een draad niet meer gevaarlijk is.</p>

@@ -1,0 +1,90 @@
+<!--
+{
+  "title": "Die Durchgängigkeitsmessung",
+  "pageTitle": "Durchgängigkeit von Erde und Potentialausgleich — Ampliplan",
+  "description": "Wozu die Durchgängigkeitsmessung der Schutzleiter und Potentialausgleichsverbindungen dient, wie sie abläuft und woran sie scheitert.",
+  "rubrique": "controles",
+  "order": 2,
+  "related": ["mise-a-la-terre", "liaisons-equipotentielles", "controle-organisme-agree", "resistance-loi-ohm"],
+  "retenir": [
+    "Die Durchgängigkeitsmessung prüft, ob der <strong>Schutzleiter</strong> jede Steckdose und jeden Körper wirklich mit der Erdungsschiene verbindet.",
+    "Sie betrifft auch die <strong>Potentialausgleichsverbindungen</strong> (Wasser, Gas, Heizung, metallene Teile).",
+    "Sie erfolgt <strong>im spannungsfreien Zustand</strong>, mit einem Gerät, das sehr kleine Widerstände misst.",
+    "Ein hoher Wert oder fehlende Durchgängigkeit weist auf einen unterbrochenen Draht, eine lose Klemme oder eine vergessene Verbindung hin.",
+    "Eine Steckdose, die „funktioniert“, kann durchaus eine unterbrochene Erde haben: Nur die Messung zeigt es."
+  ],
+  "faq": [
+    { "q": "Genügt ein Steckdosentester mit Leuchtanzeigen?", "a": "Er gibt einen schnellen Hinweis auf den Anschluss einer Steckdose, ersetzt aber keine Durchgängigkeitsmessung: Er sagt weder, ob die Verbindung von guter Qualität ist, noch ob die metallenen Körper und die Potentialausgleichsverbindungen richtig angeschlossen sind." },
+    { "q": "Warum messen, wenn alles funktioniert?", "a": "Weil der Schutzleiter nur bei einem Fehler zum Einsatz kommt. Die Geräte funktionieren ohne ihn ganz normal: Eine unterbrochene Erde bleibt unsichtbar bis zu dem Tag, an dem sie jemanden schützen sollte." },
+    { "q": "Kann man diese Messung selbst durchführen?", "a": "Sie erfordert ein geeignetes Messgerät, eine spannungsfreie Anlage und das Wissen, das Ergebnis zu deuten. Sie wird vom Installateur und bei der Prüfung von der zugelassenen Stelle durchgeführt." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Ampliplan: Prüfung „Potentialausgleichsverbindungen“ und Seite „Messungen und Prüfungen“ des gedruckten Dossiers." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Die Erde schützt nur, wenn der Draht, der zu ihr führt, vom Anfang bis zum Ende intakt ist. Genau das prüft die <strong>Messung der <a href="lexique.html#continuite">Durchgängigkeit</a></strong>: dass jede Steckdose, jede metallene Leuchte und jede mit der Erde verbundene Rohrleitung es wirklich ist, über einen elektrischen Weg mit geringem Widerstand.</p>
+
+<h2 id="pourquoi">Warum diese Messung?</h2>
+<p>In einer Anlage verbindet der <a href="lexique.html#conducteur-de-protection">Schutzleiter</a> (der grün-gelbe Draht) die Erdungsklemme jeder Steckdose und jedes Lichtpunkts mit der Erdungsschiene des Verteilers und dann mit dem Erder des Gebäudes. Im Normalbetrieb fließt darin kein Strom.</p>
+<p>Seine Aufgabe zeigt sich bei einem Fehler: Berührt ein Draht der <a href="lexique.html#phase">Phase</a> das Metallgehäuse einer Waschmaschine, fließt der Fehlerstrom über den Schutzleiter ab. Die <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> erkennt diesen Ableitstrom und schaltet ab. Ist der grün-gelbe Draht irgendwo unterbrochen, bleibt das Gehäuse unter Spannung, und die Person, die es berührt, bietet einen Weg zur Erde. Siehe <a href="mise-a-la-terre.html">Die Erdung</a>.</p>
+<p>Da in diesem Draht im normalen Gebrauch nichts fließt, fällt eine Unterbrechung nicht auf. Die Lampe leuchtet, die Steckdose versorgt den Staubsauger. Deshalb muss man messen.</p>
+
+<h2 id="quoi">Was geprüft wird</h2>
+<ul>
+  <li><strong>Die Schutzleiter der Stromkreise</strong>: zwischen der Erdungsschiene und der Erdungsklemme jeder Steckdose, jedes Lichtpunkts, jedes ortsfesten Geräts der <a href="lexique.html#classe-i">Schutzklasse I</a> (ein Gerät mit geerdetem Metallgehäuse).</li>
+  <li><strong>Die <a href="liaisons-equipotentielles.html">Potentialausgleichsverbindungen</a></strong>: die Drähte, die die metallenen Rohrleitungen für Wasser, Gas und Heizung sowie bestimmte Teile der Konstruktion mit der Erde verbinden. Sie verhindern, dass zwischen zwei metallenen Teilen, die man gleichzeitig berühren kann, eine Spannungsdifferenz entsteht.</li>
+  <li><strong>Die zusätzlichen Potentialausgleichsverbindungen</strong>, zum Beispiel in einem Badezimmer, falls vorhanden.</li>
+</ul>
+
+<h2 id="principe">Das Messprinzip</h2>
+<p>Die Messung erfolgt <strong>bei spannungsfreier Anlage</strong>. Das verwendete Gerät (ein Ohmmeter für kleine Widerstände, oft in Installationstester eingebaut) lässt einen kleinen Strom zwischen zwei Punkten fließen, zum Beispiel zwischen der Erdungsschiene und der Erdungsklemme einer Steckdose, und leitet daraus den <a href="lexique.html#resistance">Widerstand</a> des Weges ab, nach dem <a href="resistance-loi-ohm.html">Ohmschen Gesetz</a>.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 260" role="img" aria-label="Prinzip der Durchgängigkeitsmessung bei spannungsfreier Anlage: Der grün-gelbe Schutzleiter verbindet die Erdungsschiene des Verteilers mit der Erdungsklemme einer Steckdose. Das Ohmmeter ist mit zwei Messleitungen zwischen der Erdungsschiene und der Erdungsklemme der Steckdose angeschlossen und misst den Widerstand dieses Weges, der sehr klein sein muss.">
+    <rect class="box" x="20" y="30" width="150" height="130" rx="10"/>
+    <text class="b" x="95" y="56" text-anchor="middle">Verteiler</text>
+    <text class="s t-acc" x="95" y="78" text-anchor="middle">spannungsfrei</text>
+    <text class="m" x="95" y="100" text-anchor="middle">Erdungsschiene</text>
+    <rect class="f-acc" x="40" y="110" width="110" height="12" rx="3"/>
+    <rect class="box" x="470" y="30" width="150" height="140" rx="10"/>
+    <text class="b" x="545" y="52" text-anchor="middle">Steckdose</text>
+    <circle cx="545" cy="92" r="22"/>
+    <circle class="f-ink" cx="535" cy="92" r="4"/>
+    <circle class="f-ink" cx="555" cy="92" r="4"/>
+    <path d="M545 72 V80"/>
+    <path class="pe" d="M150 116 H500 V140"/>
+    <path class="pe2" d="M150 116 H500 V140"/>
+    <circle class="f-ink" cx="500" cy="140" r="4"/>
+    <text class="m" x="512" y="144">Erdungsklemme</text>
+    <text class="m" x="320" y="104" text-anchor="middle">Schutzleiter (grün-gelb)</text>
+    <rect class="box" x="250" y="180" width="140" height="64" rx="10"/>
+    <text class="b" x="320" y="205" text-anchor="middle">Ohmmeter</text>
+    <text class="m" x="320" y="228" text-anchor="middle">R sehr klein = gut</text>
+    <path class="acc dash" d="M250 212 H95 V122"/>
+    <path class="acc dash" d="M390 212 H500 V144"/>
+  </svg>
+  <figcaption>Das Ohmmeter misst im spannungsfreien Zustand den Widerstand des Schutzleiters zwischen der Erdungsschiene und der Erdungsklemme einer Steckdose. Ein sehr kleiner Wert bestätigt die Verbindung; eine Unterbrechung oder ein hoher Wert weist auf einen Fehler hin.</figcaption>
+</figure>
+<p>Ein guter Schutzleiter hat einen sehr kleinen Widerstand: Bruchteile eines <a href="lexique.html#ohm">Ohms</a> bei einem Haushaltsstromkreis. Der Wert hängt von der Länge und dem Querschnitt des Drahtes ab: Ein Draht von 2,5 mm² auf 30 m hat einen kleineren Widerstand als ein Draht von 1,5 mm² gleicher Länge. Der Prüfer beurteilt das Ergebnis je nach Anlage; entscheidend ist vor allem, dass es <strong>weder eine Unterbrechung noch einen im Vergleich zu den anderen Punkten ungewöhnlich hohen Wert</strong> gibt.</p>
+<p>Ein gewöhnliches Multimeter in der Stellung „Piepser“ gibt nur einen groben Hinweis: Es kann auch über eine mangelhafte Verbindung piepen. Installationsmessgeräte sind für diese Arbeit ausgelegt und gleichen den Widerstand ihrer eigenen Messleitungen aus.</p>
+
+<h2 id="causes">Woran die Messung scheitert</h2>
+<table>
+  <thead><tr><th>Befund</th><th>Häufige Ursachen</th></tr></thead>
+  <tbody>
+    <tr><td>Überhaupt keine Durchgängigkeit</td><td>Grün-gelber Draht in einer Dose oder an der Steckdose nicht angeschlossen, Draht beim Bohren durchtrennt, Erdungsklemme an einer Leuchte vergessen.</td></tr>
+    <tr><td>Widerstand höher als an den anderen Punkten</td><td>Schlecht angezogene Klemme, nicht ganz eingesteckter Verbinder, oxidierter Draht, Anschluss über die Schraube einer Metalldose statt einer echten Verbindung.</td></tr>
+    <tr><td>Rohrleitung nicht verbunden</td><td>Potentialausgleichsverbindung nach dem Austausch eines Wasserzählers oder eines Rohrstücks vergessen, lose oder korrodierte Schelle.</td></tr>
+    <tr><td>Körper nicht verbunden</td><td>Metallene Leuchte, fest installierter Elektroheizkörper oder Warmwasserbereiter, dessen Erde nicht angeschlossen wurde.</td></tr>
+  </tbody>
+</table>
+<p>Ein klassischer Fall: Ein Stück Metallrohr wird durch Kunststoffrohr ersetzt. Die dahinterliegenden Rohrleitungen sind nicht mehr über die Rohrleitung selbst mit der Erde verbunden; manchmal müssen die Potentialausgleichsverbindungen überarbeitet werden.</p>
+
+<h2 id="corriger">Einen Durchgängigkeitsfehler beheben</h2>
+<p>Die Suche erfolgt Schritt für Schritt, vom fehlerhaften Punkt zum Verteiler hin: Abzweigdosen, Klemmen, Verbinder. Das ist Arbeit für einen Elektriker: Jeder Eingriff erfolgt erst, nachdem <strong>der Strom abgeschaltet, gegen Wiedereinschalten gesichert und die Spannungsfreiheit festgestellt</strong> wurde, mit einem geeigneten Gerät. Nach der Behebung des Fehlers wird die Messung zur Bestätigung wiederholt.</p>
+<p>Verwenden Sie den Schutzleiter nie für etwas anderes, und verwenden Sie nie den Neutralleiter als Erde: Das sind zwei verschiedene Leiter mit unterschiedlichen Aufgaben. Siehe <a href="couleurs-des-fils.html">Die Aderfarben</a>.</p>
+
+<h2 id="controle">Bei der Prüfung</h2>
+<p>Bei einer Haushaltsanlage umfasst der Bericht der zugelassenen Stelle die Prüfung der Durchgängigkeit der Potentialausgleichsverbindungen (Haupt- und zusätzliche) und der Schutzleiter der Steckdosen und der ortsfesten Geräte der Schutzklasse I (A.O.E.A., 6.4.6.4). Diese Prüfung erfolgt zusammen mit der Messung der Erde, der Isolation und der Prüfung der Differenzstrom-Schutzeinrichtungen (siehe <a href="controle-organisme-agree.html">Die Prüfung durch eine zugelassene Stelle</a>). In <a href="../app/">Ampliplan</a> können Sie in der Registerkarte Projekt vermerken, ob die Potentialausgleichsverbindungen konform sind. Solange dieser Punkt nicht ausgefüllt ist, zeigt die Anwendung an, dass eine Prüfung vor Ort nötig ist; ist er als „nicht konform“ vermerkt, meldet sie ihn als Nichtkonformität, mit diesem Rat: die leitfähigen Teile (Wasser, Gas, Heizung, Konstruktion) mit dem erforderlichen Querschnitt an die Erdungsschiene anschließen.</p>

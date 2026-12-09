@@ -1,0 +1,117 @@
+<!--
+{
+  "title": "Een differentieel testen",
+  "pageTitle": "Een differentieel testen: testknop en meting — Ampliplan",
+  "description": "De testknop van een differentieel, de test met een meettoestel en de uitschakeltijd: wat elke test controleert en wat Ampliplan verwacht.",
+  "rubrique": "controles",
+  "order": 5,
+  "related": ["differentiel", "differentiel-qui-saute", "controle-organisme-agree", "organiser-tableau"],
+  "retenir": [
+    "De <strong>testknop</strong> controleert of het mechanisme van het differentieel werkt; druk er regelmatig op.",
+    "Hij meet noch de werkelijke gevoeligheid noch de uitschakeltijd: dat is de rol van een <strong>meettoestel</strong>.",
+    "In Ampliplan moet het differentieel bij zijn nominale stroom uitschakelen in <strong>ten hoogste 300 ms</strong> (500 ms voor een selectief differentieel “S”).",
+    "Een differentieel dat bij de test niet uitschakelt, moet nagekeken of vervangen worden.",
+    "Bij de controle kijkt het erkend organisme de differentiëlen na en of ze passen bij de aardingsweerstand."
+  ],
+  "faq": [
+    { "q": "Hoe vaak moet ik op de testknop drukken?", "a": "Regelmatig, volgens de frequentie in de handleiding van de fabrikant. De knop laat het mechanisme werken, dat kan vastlopen als het nooit gebruikt wordt. Verwittig de bewoners: de betrokken stroombanen worden even uitgeschakeld." },
+    { "q": "Het differentieel laat zich na de test niet opnieuw inschakelen: wat nu?", "a": "Duw de hendel naar beneden en zet hem dan stevig weer omhoog. Als hij niet ingeschakeld blijft terwijl er geen enkel toestel defect is, doe dan een beroep op een elektricien: het differentieel of een stroombaan stroomafwaarts moet onderzocht worden." },
+    { "q": "Waarom schakelt mijn differentieel niet uit als ik op test druk?", "a": "Dat wijst op een defect: het zou ook bij een echte fout niet kunnen uitschakelen. Laat het zonder uitstel nakijken en, indien nodig, vervangen door een elektricien." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van differentieelinrichtingen." },
+    { "label": "Ampliplan: regels over de test van de differentiëlen en de pagina “Metingen en testen” van het afgedrukte dossier." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Het <a href="lexique.html#differentiel">differentieel</a> is de beveiliging die het gevaar beperkt wanneer er stroom naar de aarde weglekt, bijvoorbeeld door een persoon die een onderdeel onder spanning aanraakt. Het verkleint het risico sterk, zonder een absolute garantie te zijn: het reageert bijvoorbeeld niet op een contact tussen de fase en de nulgeleider. Het moet dan wel werken op de dag dat u het nodig hebt. Er zijn twee manieren om het te testen: de <strong>testknop</strong>, binnen ieders bereik, en de <strong>test met een meettoestel</strong>, uitgevoerd door de installateur en door het erkend organisme.</p>
+
+<h2 id="rappel">Even herhalen: wat een differentieel doet</h2>
+<p>Een differentieel vergelijkt voortdurend de stroom die via de <a href="lexique.html#phase">fase</a> vertrekt met de stroom die via de <a href="lexique.html#neutre">nulgeleider</a> terugkomt. Als er een deel ontbreekt, lekt dat ergens anders weg, naar de aarde of door een persoon. Zodra dat verschil zijn gevoeligheid bereikt (bijvoorbeeld 30 mA of 300 mA), schakelt het uit. Zie <a href="differentiel.html">Het differentieel</a>.</p>
+<p>In een nieuwe installatie in België vindt u een hoofddifferentieel van ten hoogste 300 mA, en differentiëlen van ten hoogste 30 mA (hoge gevoeligheid) voor de stroombanen van contactdozen (behalve contactdozen voorbehouden voor vaste toestellen), van verlichting, van de badkamer, van de wasmachine, van de droogkast en van de vaatwasser (AREI, 4.2.4.3 b).</p>
+
+<h2 id="bouton">De testknop</h2>
+<p>Elk differentieel heeft een knop gemerkt “T” of “Test”. Door erop te drukken, veroorzaakt u bewust een klein intern lek: het differentieel moet onmiddellijk uitschakelen, en alle stroombanen die het beveiligt, worden uitgeschakeld.</p>
+<ol>
+  <li>Verwittig de bewoners en zet gevoelige toestellen uit (bijvoorbeeld een computer die in gebruik is).</li>
+  <li>Druk kort op de testknop.</li>
+  <li>De hendel moet naar de onderste stand omklappen.</li>
+  <li>Zet de hendel weer omhoog om opnieuw in te schakelen.</li>
+  <li>Zet de toestellen die het nodig hebben opnieuw op het juiste uur (oven, wekker).</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 250" role="img" aria-label="De testknop in drie stappen: 1, u drukt op de knop T van het differentieel, wat een intern lek nabootst; 2, het differentieel schakelt uit, de hendel valt naar de onderste stand en de stroombanen zijn uitgeschakeld; 3, u zet de hendel weer omhoog om opnieuw in te schakelen en de stroom komt terug.">
+    <rect class="box" x="40" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="80" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="84" y="60" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="75" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="95" y="149" text-anchor="middle">T</text>
+    <text class="s" x="95" y="176" text-anchor="middle">30 mA</text>
+    <rect class="box" x="265" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="305" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="309" y="90" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="300" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="320" y="149" text-anchor="middle">T</text>
+    <text class="s" x="320" y="176" text-anchor="middle">30 mA</text>
+    <rect class="box" x="490" y="40" width="110" height="150" rx="10"/>
+    <rect class="thin" x="530" y="56" width="30" height="64" rx="4"/>
+    <rect class="f-ink" x="534" y="60" width="22" height="26" rx="3"/>
+    <rect class="f-acc" x="525" y="132" width="40" height="24" rx="5"/>
+    <text class="b" x="545" y="149" text-anchor="middle">T</text>
+    <text class="s" x="545" y="176" text-anchor="middle">30 mA</text>
+    <path class="acc" d="M20 144 H70 M70 144 l -7 -5 M70 144 l -7 5"/>
+    <path d="M162 115 H253 M253 115 l -8 -5 M253 115 l -8 5"/>
+    <path d="M387 115 H478 M478 115 l -8 -5 M478 115 l -8 5"/>
+    <text class="b" x="95" y="214" text-anchor="middle">1. Op T drukken</text>
+    <text class="m" x="95" y="232" text-anchor="middle">intern lek nagebootst</text>
+    <text class="b" x="320" y="214" text-anchor="middle">2. Het schakelt uit</text>
+    <text class="m" x="320" y="232" text-anchor="middle">stroombanen uit</text>
+    <text class="b" x="545" y="214" text-anchor="middle">3. Inschakelen</text>
+    <text class="m" x="545" y="232" text-anchor="middle">hendel omhoog</text>
+  </svg>
+  <figcaption>Een druk op “T” moet de hendel meteen doen vallen. Als hij niet omklapt, moet het differentieel door een elektricien nagekeken worden.</figcaption>
+</figure>
+<p>De testknop controleert of <strong>het onderbrekingsmechanisme werkt</strong>. Een differentieel dat nooit wordt aangesproken, kan vastlopen: het regelmatig testen, zoals de fabrikanten aanraden, houdt het in goede staat. Als de hendel niet omklapt, moet het differentieel zonder uitstel door een elektricien nagekeken worden.</p>
+
+<h2 id="limites">Wat de knop niet zegt</h2>
+<p>De testknop bootst een vast lek na, binnen in het toestel. Hij controleert niet:</p>
+<ul>
+  <li>of het differentieel <strong>bij de juiste stroom</strong> uitschakelt (bijvoorbeeld 30 mA, en niet 60 mA);</li>
+  <li>of het <strong>snel genoeg</strong> uitschakelt;</li>
+  <li>of de installatie stroomafwaarts correct met de aarde verbonden is.</li>
+</ul>
+<p>Daarvoor is een test met een meettoestel nodig.</p>
+
+<h2 id="mesure">De test met een meettoestel</h2>
+<p>De installateur en het erkend organisme gebruiken een differentieeltester (vaak ingebouwd in een installatietester). Aangesloten op een contactdoos of op een beveiligde stroombaan, veroorzaakt het toestel een gecontroleerd lek naar de aarde, met een precieze waarde, en meet het twee dingen:</p>
+<ul>
+  <li>de <strong>stroom</strong> waarbij het differentieel uitschakelt;</li>
+  <li>de <strong>uitschakeltijd</strong>, in milliseconden (ms), bij de nominale differentiaalstroom (de gevoeligheid die op het toestel staat).</li>
+</ul>
+<p>Deze test gebeurt onder spanning: hij is voorbehouden aan een bevoegd persoon die over het juiste materiaal beschikt. Het is geen test om zelf te doen, en ook niet met een eenvoudige stopcontacttester met lampjes: ook al hebben sommige van die testers een knop “RCD”, ze meten de uitschakeltijd niet en vervangen de test met een meettoestel niet.</p>
+
+<h2 id="valeurs">De verwachte waarden in Ampliplan</h2>
+<p>Het AREI legt geen maximale tijd per type differentieel vast: het legt een algemene veiligheidscurve op (toelaatbare duur naargelang de aanrakingsspanning). Ampliplan neemt de gebruikelijke maximale waarden over uit de productnormen van de differentiëlen, bij de nominale differentiaalstroom:</p>
+<table>
+  <thead><tr><th>Differentieel</th><th>Maximale uitschakeltijd (Ampliplan)</th></tr></thead>
+  <tbody>
+    <tr><td>Gewoon differentieel (30 mA, 300 mA…)</td><td>300 ms</td></tr>
+    <tr><td>Selectief differentieel (gemerkt “S”)</td><td>500 ms</td></tr>
+  </tbody>
+</table>
+<p>Een selectief differentieel is bewust vertraagd: aan het hoofd van de installatie geplaatst, laat het de differentiëlen van 30 mA eronder de tijd om eerst uit te schakelen. Zo zet een fout op één stroombaan niet het hele huis zonder stroom.</p>
+<p>Voorbeeld: een differentieel van 30 mA dat in 25 ms uitschakelt, is conform. Een gewoon differentieel van 300 mA dat er 420 ms over doet, overschrijdt de referentiewaarde: Ampliplan toont “Uitschakeltijd van 420 ms, boven de referentiewaarde van 300 ms” en raadt aan het differentieel te laten nakijken en daarna de test opnieuw te doen.</p>
+
+<h2 id="voltaplan">De testen invoeren in Ampliplan</h2>
+<p>In het tabblad Project van <a href="../app/">Ampliplan</a> heeft elk differentieel dat in het schema getekend is een eigen testregel: uitschakeltijd in ms en resultaat (conform of niet conform).</p>
+<ul>
+  <li>Zonder genoteerde test meldt de applicatie dat de test en de uitschakeltijd nog ter plaatse gecontroleerd moeten worden.</li>
+  <li>Een test die als “niet conform” is genoteerd, wordt gemeld als een niet-conformiteit, met het advies het differentieel te vervangen of na te kijken en daarna de test opnieuw te doen.</li>
+  <li>Een tijd boven de referentiewaarde wordt gemeld als een waarschuwing, die bevestigd moet worden: de test opnieuw doen en dan het differentieel laten nakijken. Die waarden komen uit de normen van de toestellen, niet uit het AREI.</li>
+</ul>
+<p>Het afgedrukte dossier neemt elk differentieel op in de pagina “Metingen en testen”, met de stroombanen die het beveiligt, de gemeten tijd en de eis. Die waarden bereiden de controle voor; het is het erkend organisme dat de officiële controle uitvoert, en zijn verslag bevestigt dat de differentiëlen aangepast zijn aan de aardingsweerstand (AREI, 6.4.6.4) (zie <a href="controle-organisme-agree.html">De controle door een erkend organisme</a>).</p>
+
+<h2 id="echec">Als de test mislukt</h2>
+<p>Een differentieel dat niet of te laat uitschakelt, beveiligt niet meer correct. Het moet door een elektricien vervangen worden door een gelijkwaardig toestel (zelfde gevoeligheid, zelfde type, aangepast kaliber). Probeer het intussen nooit te overbruggen: zonder differentieel kan een contact met een onderdeel onder spanning dodelijk zijn. Als uw differentieel daarentegen te vaak uitschakelt, zie <a href="differentiel-qui-saute.html">Het differentieel springt: wat nu?</a></p>

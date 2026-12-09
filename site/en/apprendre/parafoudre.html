@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Surge protective device (SPD): how, why, where — Ampliplan</title>
+<meta name="description" content="How a surge protective device protects your appliances against overvoltages from lightning and the network, when it is useful, and where it goes in the board.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/parafoudre.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The surge protective device","description":"How a surge protective device protects your appliances against overvoltages from lightning and the network, when it is useful, and where it goes in the board.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/parafoudre.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"The surge protective device","item":"https://ampliplan.org/en/apprendre/parafoudre.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Surge protective device (SPD): how, why, where — Ampliplan">
+<meta property="og:description" content="How a surge protective device protects your appliances against overvoltages from lightning and the network, when it is useful, and where it goes in the board.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/parafoudre.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/parafoudre.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/parafoudre.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/parafoudre.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#protections">Protective devices</a></nav>
+  <article>
+  <h1>The surge protective device</h1>
+  <p class="lead">A storm passes, and the next day the internet box, the television or the boiler’s circuit board no longer works. These failures are often due to an <strong>overvoltage</strong>: a sudden, very brief rise in voltage on the network. The <strong>surge protective device</strong> is the device, placed in the board, that limits these overvoltages before they reach your appliances.</p>
+
+<h2 id="surtension">Where do overvoltages come from?</h2>
+<p>The network <a href="lexique.html#tension">voltage</a> is normally 230 V between phase and neutral. A transient overvoltage is a spike that can reach several thousand volts, for a few millionths of a second. Its main causes:</p>
+<ul>
+  <li><strong>lightning</strong>, striking an overhead line or near the building: even at a distance, it induces an overvoltage in the cables;</li>
+  <li><strong>switching operations on the network</strong>: large loads being switched on, switching by the grid operator.</li>
+</ul>
+<p>This spike is too brief to make a <a href="disjoncteur.html">circuit breaker</a> or an <a href="differentiel.html">RCD</a> react, as they monitor current, not voltage. Yet it is enough to destroy electronic components, which are ever more numerous in a house.</p>
+
+<h2 id="principe">How a surge protective device works</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="How a surge protective device works: an overvoltage arrives from the network on the phase and the neutral. The surge protective device, connected between these conductors and earth, becomes conductive and diverts the overvoltage to earth. The appliances only receive a limited voltage.">
+    <path class="bad" d="M25 60 H60 L68 25 L76 60 H110"/>
+    <text class="m t-bad" x="120" y="45">overvoltage</text>
+    <path class="bad" d="M140 68 H220 M220 68 l-7 -4 M220 68 l-7 4"/>
+    <path class="ph" d="M15 80 H520"/>
+    <path class="n" d="M15 120 H520"/>
+    <text class="m" x="20" y="98">phase</text>
+    <text class="m" x="20" y="138">neutral</text>
+    <path class="ph" d="M275 80 V112 a8 8 0 0 1 0 16 V150"/>
+    <path class="n" d="M325 120 V150"/>
+    <circle class="f-ink" cx="275" cy="80" r="4"/>
+    <circle class="f-ink" cx="325" cy="120" r="4"/>
+    <rect class="box" x="250" y="150" width="100" height="50" rx="10"/>
+    <text class="b" x="300" y="180" text-anchor="middle">SPD</text>
+    <path class="pe" d="M300 200 V232"/>
+    <path class="pe2" d="M300 200 V232"/>
+    <path d="M280 236 H320 M286 243 H314 M293 250 H307"/>
+    <text class="m" x="330" y="248">earth</text>
+    <path class="bad" d="M235 135 V225 M235 225 l-4 -8 M235 225 l4 -8"/>
+    <text class="m t-bad" x="245" y="248" text-anchor="end">spike diverted to earth</text>
+    <path class="good" d="M420 60 H455 L463 45 L471 60 H505"/>
+    <text class="m t-good" x="463" y="35" text-anchor="middle">limited</text>
+    <rect class="box" x="520" y="60" width="100" height="80" rx="10"/>
+    <text class="b" x="570" y="104" text-anchor="middle">Appliances</text>
+  </svg>
+  <figcaption>Normally, the surge protective device lets nothing through. During an overvoltage, it becomes conductive and diverts the spike to earth: the appliances only receive a limited voltage.</figcaption>
+</figure>
+<p>The <a href="lexique.html#parafoudre">surge protective device</a> is connected between the live conductors (phases and neutral) and <a href="lexique.html#terre">earth</a>. Normally, it behaves like an open circuit: it lets no current through and consumes nothing. As soon as the voltage exceeds a certain threshold, it becomes conductive in a fraction of a microsecond and diverts the overvoltage to earth. The voltage reaching the appliances thus stays limited to a level they can withstand. Once the spike has passed, it becomes insulating again.</p>
+<p>A direct consequence: <strong>a surge protective device without good earthing loses most of its effectiveness</strong>, since it is mainly through earth that it gets rid of the energy. See <a href="mise-a-la-terre.html">Earthing</a>.</p>
+
+<h2 id="types">Types of surge protective devices</h2>
+<p>Surge protective devices are commonly divided into three types, defined by their product standard (and not by the RGIE), according to the energy they can discharge and where they are placed:</p>
+<table>
+  <thead><tr><th>Type</th><th>Role</th><th>Where</th></tr></thead>
+  <tbody>
+    <tr><td>Type 1</td><td>Discharge very high energy, linked to a nearby lightning strike</td><td>Origin of the installation, especially for a building fitted with a lightning conductor</td></tr>
+    <tr><td>Type 2</td><td>General protection against overvoltages transmitted by the network</td><td>Main board (the most common case in homes)</td></tr>
+    <tr><td>Type 3</td><td>Fine protection, as close as possible to sensitive appliances</td><td>Sub-board, socket or enclosure near the appliance</td></tr>
+  </tbody>
+</table>
+<p>There are also surge protective devices for telephone, data or aerial lines: an overvoltage can come in that way too.</p>
+
+<h2 id="quand">When is it useful?</h2>
+<p>A surge protective device is particularly worthwhile:</p>
+<ul>
+  <li>in a region or on a site exposed to storms, on high ground or isolated;</li>
+  <li>when the building is supplied by an <strong>overhead line</strong>;</li>
+  <li>when the building has a lightning conductor (a type 1 surge protective device should then be considered);</li>
+  <li>when the house contains expensive or essential equipment: <a href="domotique-introduction.html">home automation</a>, heat pump, photovoltaic inverter, alarm, medical equipment, computer equipment for working from home.</li>
+</ul>
+<p>In a house with an underground connection, in town, the risk is lower, but not zero: the choice remains a question of the cost of the surge protective device against the value of the equipment protected. The RGIE requires protection against overvoltages “according to good practice” (RGIE, 4.5.1), without setting specific cases where a surge protective device would be compulsory; it also requires these devices to be installed so that their operation creates no danger. On an installation with an IT system, as is often the case on a 3 × 230 V network, it also provides for a surge limiter at the origin of the installation, between the earth electrode and the neutral or a phase, when necessary (RGIE, 4.5.3); the installer or the <a href="lexique.html#organisme-agree">approved body</a> will tell you what applies to your installation.</p>
+
+<h2 id="installation">In the board</h2>
+<p>The type 2 surge protective device comes as a board module, placed at the origin of the installation. A few common installation points:</p>
+<ul>
+  <li>it is preceded by a <strong>protective device</strong> (circuit breaker or fuse, as specified by the manufacturer), to isolate it if it reaches the end of its life;</li>
+  <li>its connecting conductors, especially to the earth bar, are <strong>as short as possible</strong>: every centimetre of cable reduces its effectiveness;</li>
+  <li>it has an <strong>end-of-life indicator</strong>: after discharging several overvoltages, its cartridge wears out and must be replaced.</li>
+</ul>
+<p>On the <a href="lire-unifilaire.html">single-line diagram</a>, the surge protective device appears as a device in the main board, connected to earth. See also <a href="organiser-tableau.html">Organising a board</a>.</p>
+
+<h2 id="limites">What it does not do</h2>
+<ul>
+  <li>It does not protect against overloads or short circuits (that is the circuit breaker).</li>
+  <li>It does not protect people against electric shock (that is the RCD together with the earth).</li>
+  <li>It does not protect against a direct lightning strike on the building (that is the role of a lightning conductor).</li>
+  <li>It does not correct a lasting overvoltage, for example due to a broken neutral on the network.</li>
+</ul>
+<p>Adding a surge protective device is a modification of the board: have it done by an electrician, with the installation de-energised and the absence of voltage checked, then ask them whether the modification is significant within the meaning of the RGIE: if so, it is inspected by an approved body before it is put into use.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>The surge protective device protects <strong>appliances</strong> against brief, violent overvoltages (lightning, switching operations on the network).</li><li>It diverts the overvoltage to <strong>earth</strong>: without good earthing, it loses most of its effectiveness.</li><li>It replaces neither the circuit breaker nor the RCD, which protect against other faults.</li><li>It is mainly worthwhile in an exposed area, with an overhead line, or when the house contains a lot of electronics (home automation, heat pump, solar panels).</li><li>It wears out: an indicator light or window shows when the cartridge needs replacing.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Is a surge protective device compulsory in Belgium?</summary><div>The RGIE requires people and property to be protected against overvoltages (atmospheric phenomena, switching operations on the network) “according to good practice” (RGIE, 4.5.1), without drawing up a list of houses where a surge protective device would be compulsory. It only provides, in an IT system, for a surge limiter at the origin of the installation “if necessary” (RGIE, 4.5.3). The need therefore depends on the situation and the exposure of the installation. Ask your installer or the approved body what applies to you; in many houses, it is mainly a choice to protect equipment.</div></details>
+    <details><summary>Is a “surge protection” power strip enough?</summary><div>It protects the appliances plugged into it locally, as an addition. It does not protect the rest of the installation and is not very effective against a large overvoltage coming in through the network. A surge protective device in the board protects everything; the two can complement each other.</div></details>
+    <details><summary>Does the surge protective device protect against a direct lightning strike on the house?</summary><div>No, not on its own. Protection against a direct strike is the job of a lightning conductor (an external lightning protection system). The surge protective device limits the overvoltages that come in through the cables.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy (chapter 4.5, protection against overvoltages).</li><li>Documentation from manufacturers of modular surge protective devices (types, connection, end-of-life indication).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="liaisons-equipotentielles.html">← Equipotential bonding</a><span></span></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="mise-a-la-terre.html">Earthing</a><span>What an installation’s earth is for, earth loop or earth rod, the role of the earth disconnector and of the earth bar, and earth resistance values to aim for.</span></li><li><a href="organiser-tableau.html">Organising the electrical board</a><span>Main RCD, 30 mA RCDs, circuit breakers, spare space and labels: how to organise a Belgian electrical board that is clear, safe and easy to troubleshoot.</span></li><li><a href="disjoncteur.html">The circuit breaker (and the fuse)</a><span>What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.</span></li><li><a href="domotique-introduction.html">Home automation: the principles</a><span>Understanding home automation: from impulse relays to smart relays, wired and wireless buses, what changes in the wiring and what the RGIE still requires.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Protective devices</h2><ul class="learn-list"><li><a href="disjoncteur.html">The circuit breaker (and the fuse)</a><span>What a circuit breaker is for, how to read its rating and its breaking capacity in kA, and how it differs from the fuses of old installations.</span></li><li><a href="courbes-disjoncteur.html">Circuit breaker curves B, C and D</a><span>What the letter B, C or D on a circuit breaker means, the magnetic tripping thresholds as multiples of the rating, and which curve to choose at home.</span></li><li><a href="surcharge-court-circuit.html">Overload and short circuit</a><span>Overload or short circuit: causes, consequences, how the circuit breaker reacts to each one and how to tell which one tripped your circuit.</span></li><li><a href="differentiel.html">The RCD (30 mA, 300 mA)</a><span>How an RCD works, why 300 mA at the origin and 30 mA for some circuits in Belgium, and what types AC, A, F and B mean.</span></li><li><a href="mise-a-la-terre.html">Earthing</a><span>What an installation’s earth is for, earth loop or earth rod, the role of the earth disconnector and of the earth bar, and earth resistance values to aim for.</span></li><li><a href="liaisons-equipotentielles.html">Equipotential bonding</a><span>Main and supplementary equipotential bonding: which metal pipes and parts to connect to earth, and why it matters in the bathroom.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

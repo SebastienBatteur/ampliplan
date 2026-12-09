@@ -1,0 +1,150 @@
+<!--
+{
+  "title": "Push buttons and impulse relay",
+  "pageTitle": "Wiring an impulse relay and its push buttons — Ampliplan",
+  "description": "The impulse relay: coil, contact, push buttons in parallel, step-by-step wiring, and why it replaces two-way switching beyond three points.",
+  "rubrique": "cablages",
+  "order": 5,
+  "exercise": "telerupteur",
+  "related": ["va-et-vient-trois-points", "minuterie", "relais-connectes", "organiser-tableau"],
+  "retenir": [
+    "An impulse relay is a <strong>latching relay</strong>: each pulse on its coil flips its contact, from on to off or the reverse.",
+    "The push buttons are connected <strong>in parallel</strong>: each only needs two conductors, the phase and the return to the coil.",
+    "Two separate circuits: the <strong>control</strong> (buttons → coil A1-A2) and the <strong>power</strong> (contact → lamp).",
+    "Beyond three control points, it is simpler and often cheaper than two-way switching with intermediate switches.",
+    "The impulse relay keeps its state: the lamp stays on until the next press, unlike a staircase timer."
+  ],
+  "faq": [
+    { "q": "My impulse relay clicks but the lamp does not come on: what should I check?", "a": "If the impulse relay clicks, the control works: the coil is receiving the pulses. The problem is on the side of the contact or the lamp: no phase at the contact input, switched live disconnected, lamp or driver out of order. Switch off the circuit before any check." },
+    { "q": "Can illuminated push buttons be used with an impulse relay?", "a": "Yes, but with care: the small current flowing through the indicator lights passes through the coil. Beyond a certain number of indicator lights, stated by the impulse relay manufacturer, the coil may vibrate or stay stuck. The instructions give this maximum number." },
+    { "q": "The lamp switches on or off by itself from time to time: why?", "a": "A faulty or damp push button, or long control cables that pick up interference, can cause unwanted pulses. Disconnect the buttons one by one to find the culprit, with the power switched off for each intervention." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy (single-line diagram symbols)." },
+    { "label": "Documentation from impulse relay manufacturers (terminals A1, A2, coil voltages, number of illuminated push buttons)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The <a href="lexique.html#telerupteur">impulse relay</a> controls a lamp from as many places as you like, with simple <a href="lexique.html#bouton-poussoir">push buttons</a>. One press switches on, the next press switches off, whichever button is used. It is the usual solution for corridors, halls and staircases from three or four control points.</p>
+
+<h2 id="principe">The principle</h2>
+<p>An impulse relay is a special kind of <a href="lexique.html#relais">relay</a>: it has a <strong>mechanical memory</strong>. It comprises:</p>
+<ul>
+  <li>a <strong>coil</strong> (terminals A1 and A2): when it receives a pulse of current, it pulls in a mechanism;</li>
+  <li>a <strong>contact</strong> (terminals 1 and 2, or other markings depending on the manufacturer): at each pulse, the mechanism flips it. If open, it closes; if closed, it opens. It then stays in that position without drawing any current.</li>
+</ul>
+<p>Push buttons, on the other hand, only close the circuit while they are pressed: when released, they open by themselves. They therefore do not control the lamp directly, but send a short pulse to the coil.</p>
+
+<h2 id="deux-circuits">Two circuits: control and power</h2>
+<p>The arrangement is easier to understand in two parts.</p>
+<ul>
+  <li><strong>The control circuit</strong>: the <a href="lexique.html#phase">phase</a> goes to one terminal of each push button; the other terminal of each button is connected to A1; A2 is connected to the <a href="lexique.html#neutre">neutral</a>. Pressing any button energises the coil.</li>
+  <li><strong>The power circuit</strong>: the phase arrives at the input of the contact; the output of the contact goes to the lamp (this is the switched live); neutral and earth go directly to the lamp.</li>
+</ul>
+<p>The buttons are in <strong>parallel</strong>: each one connects the phase to the coil’s control wire. There are no strappers, and no order to respect between them.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 330" role="img" aria-label="Wiring diagram of an impulse relay. Control circuit: the phase goes to terminal 1 of each push button; terminal 2 of each push button joins a common control wire connected to terminal A1 of the coil; terminal A2 is connected to the neutral. Power circuit: the phase arrives at terminal 1 of the contact, terminal 2 goes to the lamp through the switched live; neutral and earth go from the board to the lamp. The push buttons are released, the contact has stayed closed and the lamp is on.">
+    <rect class="box" x="15" y="30" width="100" height="285" rx="10"/>
+    <text class="b" x="65" y="56" text-anchor="middle">Board</text>
+    <text x="100" y="95" text-anchor="end">L</text>
+    <text x="100" y="277" text-anchor="end">N</text>
+    <text x="100" y="307" text-anchor="end">PE</text>
+    <rect class="box" x="170" y="40" width="100" height="62" rx="10"/>
+    <text class="b" x="220" y="60" text-anchor="middle">Button 1</text>
+    <path d="M212 72 H228 M220 72 V80 M198 80 H242"/>
+    <circle cx="188" cy="90" r="3"/>
+    <circle cx="252" cy="90" r="3"/>
+    <text class="s" x="180" y="94" text-anchor="end">1</text>
+    <text class="s" x="260" y="94">2</text>
+    <rect class="box" x="170" y="120" width="100" height="62" rx="10"/>
+    <text class="b" x="220" y="140" text-anchor="middle">Button 2</text>
+    <path d="M212 152 H228 M220 152 V160 M198 160 H242"/>
+    <circle cx="188" cy="170" r="3"/>
+    <circle cx="252" cy="170" r="3"/>
+    <text class="s" x="180" y="174" text-anchor="end">1</text>
+    <text class="s" x="260" y="174">2</text>
+    <rect class="box" x="330" y="130" width="150" height="130" rx="10"/>
+    <text class="b" x="405" y="150" text-anchor="middle">Impulse relay</text>
+    <circle cx="352" cy="170" r="3"/>
+    <rect x="343" y="180" width="18" height="32"/>
+    <circle cx="352" cy="222" r="3"/>
+    <path d="M352 173 V180 M352 212 V219"/>
+    <text class="s" x="360" y="174">A1</text>
+    <text class="s" x="360" y="226">A2</text>
+    <circle cx="452" cy="170" r="3"/>
+    <circle cx="452" cy="222" r="3"/>
+    <line x1="452" y1="173" x2="452" y2="219"/>
+    <text class="s" x="444" y="174" text-anchor="end">1</text>
+    <text class="s" x="444" y="226" text-anchor="end">2</text>
+    <path class="thin dash" d="M361 196 H446"/>
+    <text class="s" x="352" y="246" text-anchor="middle">coil</text>
+    <text class="s" x="452" y="246" text-anchor="middle">contact</text>
+    <rect class="box" x="530" y="150" width="90" height="110" rx="10"/>
+    <circle class="f-lit" cx="575" cy="200" r="22"/>
+    <path d="M558 183 L592 217 M558 217 L592 183"/>
+    <text class="b" x="575" y="252" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M115 90 H170"/>
+    <path class="ph" d="M452 130 V24 H150 V170 H170"/>
+    <path class="rt" d="M270 90 H290 V170"/>
+    <path class="rt" d="M270 170 H330"/>
+    <path class="rt" d="M480 222 H505 V138 H575 V150"/>
+    <path class="n" d="M115 272 H575 V260"/>
+    <path class="n" d="M352 272 V260"/>
+    <path class="pe" d="M115 302 H605 V260"/>
+    <path class="pe2" d="M115 302 H605 V260"/>
+    <circle class="f-ink" cx="150" cy="90" r="4"/>
+    <circle class="f-ink" cx="290" cy="170" r="4"/>
+    <circle class="f-ink" cx="352" cy="272" r="4"/>
+    <text class="m" x="300" y="44">phase (brown)</text>
+    <text class="m" x="298" y="114">control</text>
+    <text class="m" x="505" y="130">switched live</text>
+    <text class="m" x="130" y="264">neutral (blue)</text>
+    <text class="m" x="130" y="294">earth (green-and-yellow)</text>
+    <text class="t-acc" x="165" y="218">control circuit</text>
+    <text class="t-acc" x="620" y="72" text-anchor="end">power circuit</text>
+  </svg>
+  <figcaption>On the left, the control circuit: the push buttons, in parallel, send a pulse to the coil (A1, A2). On the right, the power circuit: the contact (1, 2) supplies the lamp. The push buttons are released, but the contact stays closed until the next pulse.</figcaption>
+</figure>
+
+<h2 id="fils">The role of each wire</h2>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → each push button and contact input</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Coil return (control)</td><td>Each button → terminal A1</td><td>Black or grey</td></tr>
+    <tr><td>Neutral</td><td>Board → terminal A2 and lamp</td><td>Blue</td></tr>
+    <tr><td>Switched live</td><td>Contact output → lamp</td><td>Black or grey</td></tr>
+    <tr><td>Earth</td><td>Board → light point</td><td>Green-and-yellow, only</td></tr>
+  </tbody>
+</table>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on by mistake, then check that there is no voltage with a suitable tester, at the buttons as well as at the lamp: in an existing installation, the control is sometimes supplied by a different circuit from the lamp.</li>
+  <li>Connect the neutral to terminal A2 of the coil.</li>
+  <li>Bring the phase to one terminal of each push button.</li>
+  <li>Connect the other terminal of each button to terminal A1 (control wire common to all the buttons).</li>
+  <li>Bring the phase to the input of the contact, and connect the output of the contact to the lamp.</li>
+  <li>Bring the neutral and the earth to the lamp.</li>
+  <li>Switch the power back on and try each button: one press switches on, the next switches off.</li>
+</ol>
+<p>In the exercise below, the sequence of presses is checked: button 1 (on), button 2 (off), button 2 (on), button 1 (off). A button that supplied the lamp directly does not pass: the lamp would go off as soon as it is released.</p>
+
+<h2 id="pourquoi">Why it replaces two-way switching</h2>
+<p>With two-way switching, each additional control point requires an <a href="lexique.html#inverseur">intermediate switch</a>, connected by four <a href="lexique.html#navette">strappers</a> (two coming in, two going out). For five points in a long corridor: two two-way switches, three intermediate switches and strappers all the way along.</p>
+<p>With an impulse relay, the five points are five identical push buttons, each connected by two conductors to the same pair of wires (phase and control). Adding a point later simply means tapping one more button onto these two wires, without changing anything for the others. That is why the impulse relay is commonly chosen from three or four control points. See also <a href="va-et-vient-trois-points.html">Controlling from three or more places</a>.</p>
+
+<h2 id="ou-placer">Where to put the impulse relay?</h2>
+<p>Most often, the impulse relay is a modular device clipped onto a rail in the <a href="organiser-tableau.html">electrical board</a>, next to the circuit’s circuit breaker. There are also models to be fitted in a box, behind a button or near the lamp. In the board, it is accessible and easy to replace; its little click at each switching disturbs nobody there.</p>
+<p>The coil most often works at 230 V, but there are impulse relays with an extra-low voltage coil (for example 12 or 24 V), supplied by a safety transformer (<a href="lexique.html#tbts">SELV</a>): the buttons are then not at 230 V. The SELV control circuit must remain separate from the 230 V: conductors at least 10 mm apart, or fitted with additional insulation (sheath, conduit), or insulated for the highest voltage if they share a cable or a conduit (RGIE, 4.2.5.3 c). It is connected neither to earth nor to another circuit (RGIE, 4.2.5.5 c). Follow the instructions for the coil voltage. The contact, for its part, goes on the lamp’s phase, like a switch. Many models also have a lever on the front to switch by hand, useful for testing the power circuit.</p>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Buttons in series</strong> instead of in parallel: all the buttons would have to be pressed at once.</li>
+  <li><strong>Lamp connected to the control circuit</strong>: it only lights up while the button is pressed.</li>
+  <li><strong>A2 forgotten</strong>: the coil is never supplied, the impulse relay stays silent.</li>
+  <li><strong>Buttons placed on the neutral side</strong> (permanent phase on A1, buttons between A2 and the neutral): the impulse relay works, but the coil and the buttons remain live at rest. The RGIE forbids placing a single-pole control device on the neutral (RGIE, 5.3.3.2 c).</li>
+  <li><strong>Too many illuminated push buttons</strong>: their small permanent current can make the coil vibrate or stick; respect the number stated by the manufacturer.</li>
+</ul>
+<p>The impulse relay is also the gateway to central control and <a href="relais-connectes.html">smart relays</a>. For a lamp that switches off by itself after a few minutes, see <a href="minuterie.html">The staircase timer</a>. Any new installation, like any significant modification or extension, is inspected by an <a href="controle-organisme-agree.html">approved body</a>.</p>

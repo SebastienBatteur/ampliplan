@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Wiring a switched socket (diagram and exercise) — Ampliplan</title>
+<meta name="description" content="Switching on a floor lamp from the switch by the door: wiring a switched socket, choosing the cross-section and the switch, avoiding mistakes.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/prise-commandee.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/prise-commandee.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/prise-commandee.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/prise-commandee.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/prise-commandee.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/prise-commandee.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"The socket controlled by a switch","description":"Switching on a floor lamp from the switch by the door: wiring a switched socket, choosing the cross-section and the switch, avoiding mistakes.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/prise-commandee.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"The socket controlled by a switch","item":"https://ampliplan.org/en/apprendre/prise-commandee.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Wiring a switched socket (diagram and exercise) — Ampliplan">
+<meta property="og:description" content="Switching on a floor lamp from the switch by the door: wiring a switched socket, choosing the cross-section and the switch, avoiding mistakes.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/prise-commandee.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/prise-commandee.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/prise-commandee.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/prise-commandee.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#cablages">Wiring lighting and sockets</a></nav>
+  <article>
+  <h1>The socket controlled by a switch</h1>
+  <p class="lead">In a living room or a bedroom, it is nice to switch on the floor lamp from the switch by the door. The classic solution is the <strong>switched socket</strong>: an ordinary socket whose supply goes through a switch. The setup combines two things already covered: <a href="simple-allumage.html">one-way switching</a> and the <a href="prise-de-courant.html">socket</a>.</p>
+
+<h2 id="principe">The principle</h2>
+<p>The <a href="lexique.html#interrupteur">switch</a> is placed on the <a href="lexique.html#phase">phase</a>, between the board and the socket. When it is open, the socket is no longer supplied and the lamp plugged into it goes out. When it is closed, the socket receives the phase and the lamp comes on, provided its own switch has been left in the “on” position.</p>
+<p>The <a href="lexique.html#neutre">neutral</a> (blue) and the protective conductor (green-and-yellow) do not go through the switch: they go directly to the socket. The neutral is never switched on its own: the RGIE forbids placing a single-pole control device on the neutral (RGIE, 5.3.3.2 c), because the “off” socket would remain connected to the phase.</p>
+<p>The room often also has <strong>permanent</strong> sockets, always live, on the same circuit. That is what the exercise shows: one switched socket and one permanent socket.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 320" role="img" aria-label="Wiring diagram: the brown phase goes from the board to the switch and, through a branch, directly to the permanent socket. The black or grey switched live goes from the switch to the switched socket. The blue neutral and the green-and-yellow earth go from the board to both sockets without passing through the switch.">
+    <rect class="box" x="20" y="60" width="110" height="210" rx="10"/>
+    <text class="b" x="75" y="85" text-anchor="middle">Board</text>
+    <text x="122" y="115" text-anchor="end">L</text>
+    <text x="122" y="215" text-anchor="end">N</text>
+    <text x="122" y="245" text-anchor="end">PE</text>
+    <rect class="box" x="240" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="295" y="42" text-anchor="middle">Switch</text>
+    <circle cx="272" cy="64" r="3"/>
+    <circle cx="318" cy="64" r="3"/>
+    <line x1="272" y1="64" x2="318" y2="64"/>
+    <rect class="box" x="170" y="150" width="100" height="120" rx="10"/>
+    <rect class="box" x="490" y="150" width="110" height="120" rx="10"/>
+    <path class="ph" d="M130 110 H272 V82"/>
+    <path class="ph" d="M220 110 V180"/>
+    <path class="rt" d="M318 82 V110 H545 V180"/>
+    <path class="n" d="M130 210 H545"/>
+    <path class="pe" d="M130 240 H545"/>
+    <path class="pe2" d="M130 240 H545"/>
+    <circle class="f-ink" cx="220" cy="110" r="4"/>
+    <circle class="f-ink" cx="220" cy="180" r="4"/>
+    <circle class="f-ink" cx="220" cy="210" r="4"/>
+    <circle class="f-ink" cx="220" cy="240" r="4"/>
+    <circle class="f-ink" cx="545" cy="180" r="4"/>
+    <circle class="f-ink" cx="545" cy="210" r="4"/>
+    <circle class="f-ink" cx="545" cy="240" r="4"/>
+    <text class="m" x="140" y="102">phase</text>
+    <text class="m" x="360" y="102">switched live (black or grey)</text>
+    <text class="m" x="300" y="202">neutral (blue)</text>
+    <text class="m" x="300" y="232">earth (green-and-yellow)</text>
+    <text class="b" x="220" y="290" text-anchor="middle">Permanent socket</text>
+    <text class="m" x="220" y="307" text-anchor="middle">always supplied</text>
+    <text class="b" x="545" y="290" text-anchor="middle">Switched socket</text>
+    <text class="m" x="545" y="307" text-anchor="middle">follows the switch</text>
+  </svg>
+  <figcaption>Only the phase of the switched socket goes through the switch; the permanent socket receives the phase directly. The neutral and the earth go to both sockets without being switched.</figcaption>
+</figure>
+
+<h2 id="fils">The role of each wire</h2>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → switch (terminal L), and to the permanent sockets</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Switched live (controlled wire)</td><td>Switch (terminal 1) → switched socket (terminal L)</td><td>Black or grey; never blue or green-and-yellow</td></tr>
+    <tr><td>Neutral</td><td>Board → each socket (terminal N)</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Board → each socket (earth terminal)</td><td>Green-and-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>The wire between the switch and the socket plays the same role as the <a href="lexique.html#retour-lampe">switched live</a> of a light.</p>
+
+<h2 id="section">A socket is still a socket</h2>
+<p>This is the point most often forgotten. Even if you think you will only plug in a 10 W lamp, someone may one day plug in a 2,000 W portable heater. The switched socket must therefore follow the rules of a socket circuit:</p>
+<ul>
+  <li><strong>2.5 mm² cross-section</strong> along the whole route, including the cable that goes up to the switch and back down to the socket;</li>
+  <li><strong>circuit breaker of 20 A at most</strong> (RGIE, 4.4.1.4, table 4.11), and 30 mA RCD in a new installation;</li>
+  <li><strong>earth</strong> connected and socket with shutters, like any 16 A socket;</li>
+  <li><strong>one more socket point</strong> within the circuit’s limit of 8 points.</li>
+</ul>
+<p>Connecting the switched socket to the lighting circuit, wired in 1.5 mm² and protected at 16 A, is a classic mistake, and it is forbidden: a circuit with a socket is at least 2.5 mm² (RGIE, 5.2.1.2). See <a href="section-des-cables.html">Cable cross-sections</a>.</p>
+
+<h2 id="interrupteur">Choosing the switch</h2>
+<p>The switch contact carries all the current of the appliance plugged in. The rated current is marked on the switch (often 10 A or 16 A; the instructions state the permitted loads, for example for LED lamps or motors). The RGIE requires switching devices to comply with their standard and to be designed for the use they are intended for (RGIE, 5.3.5.4 a). A socket can supply a 16 A appliance: a 16 A switch is therefore the safest choice. Choose a model suited to whatever may be plugged into the socket, not just to the planned lamp. If in doubt, the manufacturer’s instructions prevail.</p>
+<p>There are also <strong>sockets with a built-in switch</strong>: the switch is on the socket itself, and often cuts both poles. They are used more to switch off an appliance on the spot than to switch on a lamp from the door.</p>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on during the work, then check that no voltage is present on each wire with a suitable voltage detector.</li>
+  <li>Bring the <strong>phase</strong> (brown) to terminal L of the switch. If a permanent socket is supplied at the same place, the phase continues there too.</li>
+  <li>Connect terminal 1 of the switch to terminal L of the switched socket: this is the <strong>switched live</strong> (black or grey).</li>
+  <li>Bring the <strong>neutral</strong> (blue) and the <strong>earth</strong> (green-and-yellow) to each socket, by looping from socket to socket or from a <a href="lexique.html#boite-de-derivation">junction box</a>.</li>
+  <li>Switch the power back on and try the switch: the switched socket goes on and off, the permanent socket stays live.</li>
+</ol>
+
+<h2 id="reperer">Marking the switched socket</h2>
+<p>A switched socket looks like any other. If a freezer or a broadband router is plugged into it, they will switch off the first time someone walks through the room. A few habits avoid the surprise:</p>
+<ul>
+  <li>a socket of a different colour, a mark on the cover or a small label;</li>
+  <li>the switched socket shown on the <a href="plan-de-position.html">position plan</a> and in the installation file;</li>
+  <li>a logical position (near the place planned for the lamp, for example next to the sofa).</li>
+</ul>
+
+<h2 id="variantes">Variants</h2>
+<ul>
+  <li><strong>Control from two places</strong>: two <a href="va-et-vient.html">two-way</a> switches instead of the one-way switch.</li>
+  <li><strong>Several sockets switched together</strong>: they are connected in parallel on the same switched live, like several lamps on one-way switching.</li>
+  <li><strong>Wireless control</strong>: a radio module or a smart plug, without a new cable. See <a href="relais-connectes.html">Relays and smart modules</a>.</li>
+</ul>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Control wire in 1.5 mm²</strong>: forbidden on a socket circuit, whatever the rating of the circuit breaker.</li>
+  <li><strong>Switch on the neutral</strong>: the socket seems off but remains connected to the phase.</li>
+  <li><strong>Switch too weak</strong> for the appliance plugged in: it heats up.</li>
+  <li><strong>Blue wire used as a switched live</strong>: the next person will take it for a neutral.</li>
+</ul>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>A switched socket is wired like one-way switching: the switch cuts the <strong>phase</strong>, the neutral and the earth go directly to the socket.</li><li>It is still a socket: <strong>2.5 mm²</strong> along the whole route, including up to the switch, behind a circuit breaker of 20 A at most.</li><li>The switch must withstand the current of whatever will be plugged in: check its marking.</li><li>It counts as one socket point within the limit of 8 per circuit.</li><li>Mark it (cover, label, plan) so that nobody plugs a freezer into it.</li></ul></section>
+  <section class="exo-sec" id="exercice">
+    <h2>Exercise: wire a switched socket</h2>
+    <p>The switch must turn socket 1 on and off (a floor lamp is plugged into it); socket 2 always stays live. Both sockets receive the neutral and the earth. Choose the colour of each wire, try the switch, then click “Check”.</p>
+    <div class="exo"><script type="application/json">{"id":"prise-commandee","title":"wire a switched socket","task":"The switch must turn socket 1 on and off (a floor lamp is plugged into it); socket 2 always stays live. Both sockets receive the neutral and the earth. Choose the colour of each wire, try the switch, then click “Check”.","devices":[{"id":"src","type":"supply","label":"Supply (board)","x":10,"y":10},{"id":"s1","type":"switch","label":"Switch","x":168,"y":10},{"id":"p1","type":"socket","label":"Socket 1 (switched)","x":304,"y":10},{"id":"p2","type":"socket","label":"Socket 2 (permanent)","x":462,"y":10}],"h":190,"cases":[{"set":{"s1":"off"},"expect":{"p1":false,"p2":true}},{"set":{"s1":"on"},"expect":{"p1":true,"p2":true}}],"solution":[{"a":"src.L","b":"s1.L","color":"brown"},{"a":"s1.L","b":"p2.L","color":"brown"},{"a":"s1.1","b":"p1.L","color":"black"},{"a":"src.N","b":"p1.N","color":"blue"},{"a":"p1.N","b":"p2.N","color":"blue"},{"a":"src.PE","b":"p1.PE","color":"gy"},{"a":"p1.PE","b":"p2.PE","color":"gy"}]}</script><p class="muted">The interactive exercise needs JavaScript. The solution is described in the article above.</p></div>
+    <h3 id="unifilaire">The same circuit in a single-line diagram</h3>
+    <figure class="uni-fig"><svg class="uni" viewBox="-12 -12 271.68 268" width="543" role="img" aria-label="Socket circuit (20 A circuit breaker, 2.5 mm²): one permanent socket and, behind the one-way switch, a switched socket. The whole circuit, including the wire that goes through the switch, is in 2.5 mm²."><g transform="translate(32,168)" class="sym"><g><line x1="0" y1="0" x2="0" y2="16"></line><line x1="0" y1="40" x2="-10" y2="19"></line><line x1="-11.5" y1="15" x2="-8.5" y2="21.5" style="stroke-width:4.5"></line><line x1="0" y1="40" x2="0" y2="56"></line></g></g><text x="50" y="182" font-size="11" text-anchor="start" class="bold ">A · Living room sockets</text><text x="50" y="194" font-size="10" text-anchor="start" class="muted">C20 A · 1P+N</text><text x="50" y="206" font-size="10" text-anchor="start" class="muted">3000 A</text><g transform="translate(32,128)" class="sym"><g><line x1="0" y1="0" x2="0" y2="34"></line><line x1="-5" y1="21" x2="5" y2="13"></line><text x="-7" y="14" font-size="7" text-anchor="end">3</text><g transform="translate(-9,29) rotate(90)" class="thin"><path d="M-3 4 V0 H3 V4" class="nofill"></path><circle cx="8" cy="1" r="2.5" class="nofill"></circle></g></g></g><text x="45" y="149" font-size="10" text-anchor="start" class="muted">XVB 3G2.5</text><line x1="32" y1="96" x2="48" y2="96" class="wire"></line><g transform="translate(48,96)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><path d="M18 -8 A8 8 0 0 0 18 8" class="nofill"></path><path d="M18 -8 v-3 M18 8 v3" class="nofill"></path><line x1="10" y1="-10" x2="10" y2="10"></line></g></g><text x="60" y="79" font-size="9" text-anchor="middle" class="bold ">A1</text><line x1="32" y1="42" x2="48" y2="42" class="wire"></line><g transform="translate(48,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><g><circle cx="14" cy="0" r="4" class="bg"></circle><line x1="16" y1="-3.48" x2="21" y2="-16"></line><line x1="21" y1="-16" x2="26" y2="-16"></line></g></g></g><text x="64" y="23" font-size="9" text-anchor="middle" class="bold ">A2</text><line x1="80" y1="42" x2="92" y2="42" class="wire"></line><g transform="translate(92,42)" class="sym"><g><line x1="0" y1="0" x2="44" y2="0"></line><line x1="19" y1="4" x2="25" y2="-4"></line></g></g><text x="118.68" y="36" font-size="9" text-anchor="middle" class="muted">XVB 3G2.5</text><line x1="145.36" y1="42" x2="157.36" y2="42" class="wire"></line><g transform="translate(157.36,42)" class="sym"><g><line x1="0" y1="0" x2="10" y2="0"></line><path d="M18 -8 A8 8 0 0 0 18 8" class="nofill"></path><path d="M18 -8 v-3 M18 8 v3" class="nofill"></path><line x1="10" y1="-10" x2="10" y2="10"></line></g></g><text x="169.36" y="25" font-size="9" text-anchor="middle" class="bold ">A2</text><line x1="32" y1="128" x2="32" y2="42" class="wire"></line><line x1="32" y1="168" x2="32" y2="162" class="wire"></line></svg><figcaption>Socket circuit (20 A circuit breaker, 2.5 mm²): one permanent socket and, behind the one-way switch, a switched socket. The whole circuit, including the wire that goes through the switch, is in 2.5 mm².</figcaption></figure>
+    <p><a class="btn" href="../../app/">Draw this circuit in Ampliplan</a></p>
+  </section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Can a socket be controlled from the lighting circuit?</summary><div>Not if that circuit is in 1.5 mm²: the RGIE reserves 1.5 mm² for circuits that have no sockets at all (RGIE, 5.2.1.2), even when protected at 16 A. A mixed socket and lighting circuit is allowed, but it then follows the socket rules in full: 2.5 mm² throughout, 20 A at most, 8 points at most (RGIE, 5.3.5.2 b). The simplest option is still to put the switched socket on a 2.5 mm² socket circuit, with a control wire also in 2.5 mm².</div></details>
+    <details><summary>Can a socket be controlled from two places?</summary><div>Yes: replace the one-way switch with two two-way switches, or use an impulse relay controlled by push buttons. The principle stays the same: only the phase is switched.</div></details>
+    <details><summary>Is there a solution without running a new cable?</summary><div>Yes: a smart plug or a radio module controlled by a wireless switch. It is handy in rented homes or for light renovation, but it depends on a battery or an app. See the article on relays and smart modules.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low-voltage and extra-low-voltage installations), 2026 version: official text published by the FPS Economy.</li><li>Switch manufacturers’ documentation (rated current of the contacts).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="prise-de-courant.html">← The socket</a><a class="next" href="sonnette.html">The doorbell and its transformer →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="prise-de-courant.html">The socket</a><span>Wiring sockets in Belgium: earth compulsory, 2.5 mm² and 20 A, 8 points per circuit, 30 mA, shutters, looping or junction box.</span></li><li><a href="simple-allumage.html">One-way switching</a><span>Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.</span></li><li><a href="relais-connectes.html">Smart relays and modules</a><span>Fitting a smart relay behind a switch or a DIN rail module: why the neutral is needed, wiring, current limits and mistakes.</span></li><li><a href="plan-de-position.html">The position plan</a><span>The position plan shows where sockets, switches, light points and the board are in each room: content, A1, A2 references, tips for drawing it.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Wiring lighting and sockets</h2><ul class="learn-list"><li><a href="simple-allumage.html">One-way switching</a><span>Wiring a simple switch that controls a lamp: the role of each wire, colours, mistakes to avoid, interactive exercise and single-line diagram.</span></li><li><a href="double-allumage.html">Two-gang switching</a><span>A two-gang switch to control two lamps separately: terminals, switched lives, colours, variants and an interactive wiring exercise.</span></li><li><a href="va-et-vient.html">Two-way switching</a><span>Controlling a lamp from two places: common, strappers, switched live, wiring variants, frequent mistakes and an interactive exercise.</span></li><li><a href="va-et-vient-trois-points.html">Controlling from three or more places (intermediate switch)</a><span>Switching a lamp from three or more places: the role of the intermediate switch on the strappers, wiring, mistakes, and when an impulse relay is better.</span></li><li><a href="telerupteur.html">Push buttons and impulse relay</a><span>The impulse relay: coil, contact, push buttons in parallel, step-by-step wiring, and why it replaces two-way switching beyond three points.</span></li><li><a href="minuterie.html">The staircase timer</a><span>A staircase timer turns the light on for a set time, then off by itself: principle, wiring with push buttons, settings and the difference from an impulse relay.</span></li><li><a href="detecteur-de-mouvement.html">The motion detector</a><span>Motion detector: infrared principle, 3-wire (phase, neutral, output) or 2-wire connection, settings, LEDs and an interactive wiring exercise.</span></li><li><a href="variateur.html">The light dimmer</a><span>Replacing a switch with a dimmer: 2-wire or 3-wire dimmer, LED compatibility, minimum load, flickering and mistakes to avoid.</span></li><li><a href="prise-de-courant.html">The socket</a><span>Wiring sockets in Belgium: earth compulsory, 2.5 mm² and 20 A, 8 points per circuit, 30 mA, shutters, looping or junction box.</span></li><li><a href="sonnette.html">The doorbell and its transformer</a><span>How a wired doorbell works: safety transformer, extra-low voltage, push button and bell, step-by-step wiring and common faults.</span></li><li><a href="contacteur-jour-nuit.html">The water heater’s day/night contactor</a><span>How an electric water heater heats during off-peak hours: the contactor’s role, the meter signal, auto and forced-on positions, precautions.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+<script src="../../apprendre/cablage-sim.js"></script>
+<script src="../../apprendre/cablage.js"></script>
+</body>
+</html>

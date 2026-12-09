@@ -1,0 +1,111 @@
+<!--
+{
+  "title": "Der Isolationswiderstand",
+  "pageTitle": "Isolationswiderstand: Prinzip und Werte — Ampliplan",
+  "description": "Was der Isolationswiderstand einer elektrischen Anlage misst, warum er sinkt (Feuchtigkeit, beschädigtes Kabel) und welchen Wert die A.O.E.A. verlangt.",
+  "rubrique": "controles",
+  "order": 3,
+  "related": ["differentiel-qui-saute", "controle-organisme-agree", "types-de-cables", "resistance-loi-ohm"],
+  "retenir": [
+    "Der Isolationswiderstand misst die Güte der Trennung zwischen den Leitern und zwischen den Leitern und der Erde.",
+    "Er wird in <strong>Megaohm</strong> (MΩ) angegeben: Je höher, desto besser.",
+    "Für einen Stromkreis mit 230 V oder 400 V verlangt die A.O.E.A. <strong>mindestens 0,5 MΩ</strong>, gemessen mit 500 V Gleichspannung bei getrennten Geräten; Ampliplan meldet jeden niedrigeren Wert.",
+    "Feuchtigkeit, ein gequetschtes oder angebohrtes Kabel, ein defektes Gerät lassen die Isolation sinken.",
+    "Die Messung erfolgt im spannungsfreien Zustand, mit einem eigenen Gerät, durch eine sachkundige Person."
+  ],
+  "faq": [
+    { "q": "Lässt eine schlechte Isolation die Differenzstrom-Schutzeinrichtung auslösen?", "a": "Oft ja: Ein Isolationsfehler zur Erde lässt Strom abfließen, und die Differenzstrom-Schutzeinrichtung schaltet ab, wenn dieser Fehlerstrom zu groß wird. Eine Differenzstrom-Schutzeinrichtung, die bei feuchtem Wetter auslöst, ist ein klassischer Hinweis." },
+    { "q": "Kann man die Isolation mit einem Multimeter messen?", "a": "Nein. Ein Multimeter misst mit einer sehr kleinen Spannung und deckt keinen Isolierstoff auf, der unter Spannung nachgibt. Die Isolationsmessung erfolgt mit einem besonderen Gerät, das eine Prüfgleichspannung anlegt." },
+    { "q": "Warum muss man die Geräte vor der Messung trennen?", "a": "Die Prüfspannung könnte empfindliche Elektronik beschädigen, und angeschlossene Geräte verfälschen die Messung. Der Prüfer gibt an, was zu trennen ist." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." },
+    { "label": "Ampliplan: Regel „Isolationswiderstand unzureichend“ und Seite „Messungen und Prüfungen“ des gedruckten Dossiers." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Ein Elektrokabel besteht aus Kupferleitern, die von Isolierstoff umgeben sind. Solange der Isolierstoff seine Arbeit tut, bleibt der Strom in den Drähten. Der <strong><a href="lexique.html#isolement">Isolationswiderstand</a></strong> misst die Güte dieser Trennung, Stromkreis für Stromkreis. Er gehört zu den Messungen, die bei der Kontrolle durch die zugelassene Stelle durchgeführt werden.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Ein vollkommener Isolierstoff hätte einen unendlichen <a href="lexique.html#resistance">Widerstand</a>: Kein Strom würde hindurchfließen. In Wirklichkeit fließt immer ein winziger Strom durch den Isolierstoff und entlang der Oberflächen. Solange er winzig bleibt, ist die Anlage in Ordnung.</p>
+<p>Die Messung besteht darin, an der <strong>spannungsfreien</strong> Anlage eine Prüfgleichspannung zwischen zwei Teilen anzulegen, die sich nie berühren sollten:</p>
+<ul>
+  <li>zwischen den aktiven Leitern (<a href="lexique.html#phase">Phase</a> und <a href="lexique.html#neutre">Neutralleiter</a>) und der Erde;</li>
+  <li>zwischen den aktiven Leitern untereinander.</li>
+</ul>
+<p>Das Gerät misst den Ableitstrom und leitet daraus nach dem <a href="resistance-loi-ohm.html">ohmschen Gesetz</a> einen Widerstand ab. Das Ergebnis wird in <strong>Megaohm</strong> (MΩ) angegeben: 1 MΩ = 1 000 000 Ω. Eine neuere, trockene Anlage zeigt üblicherweise Werte, die weit über dem verlangten Minimum liegen.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 230" role="img" aria-label="Prinzip der Isolationsmessung an einem spannungsfreien Kabel: Das Isolationsmessgerät legt eine Prüfgleichspannung zwischen Phase und Neutralleiter, die auf einer Seite zusammengeschlossen sind, und dem Schutzleiter auf der anderen Seite an. Durch den Isolierstoff ist der Ableitstrom nahezu null; das Gerät leitet daraus einen Widerstand in Megaohm ab.">
+    <rect class="box" x="20" y="60" width="150" height="110" rx="10"/>
+    <text class="b" x="95" y="88" text-anchor="middle">Isolations-</text>
+    <text class="b" x="95" y="106" text-anchor="middle">messgerät</text>
+    <text class="m" x="95" y="132" text-anchor="middle">Prüfspannung</text>
+    <text class="m" x="95" y="148" text-anchor="middle">(Gleichspannung)</text>
+    <text class="m" x="95" y="195" text-anchor="middle">Ergebnis in MΩ</text>
+    <text class="b" x="445" y="42" text-anchor="middle">Kabel, spannungsfrei</text>
+    <rect class="box" x="270" y="55" width="350" height="150" rx="10"/>
+    <text class="m" x="300" y="80">Phase</text>
+    <text class="m" x="300" y="125">Neutralleiter</text>
+    <text class="m" x="300" y="170">Erde</text>
+    <path class="ph" d="M290 90 H600"/>
+    <path class="n" d="M290 135 H600"/>
+    <path class="pe" d="M290 180 H600"/>
+    <path class="pe2" d="M290 180 H600"/>
+    <path class="acc" d="M170 100 H240 V90 H290 M240 100 V135 H290"/>
+    <path class="acc" d="M170 150 H220 V180 H290"/>
+    <path class="thin dash" d="M400 143 V171 M400 171 l -4 -7 M400 171 l 4 -7"/>
+    <text class="m" x="412" y="161">Ableitstrom nahezu null</text>
+  </svg>
+  <figcaption>Im spannungsfreien Zustand legt das Gerät eine Prüfspannung zwischen Leitern an, die sich nie berühren sollten, hier zwischen den aktiven Leitern und der Erde (man misst auch zwischen Phase und Neutralleiter). Ein guter Isolierstoff lässt nur einen winzigen Ableitstrom durch: Der Widerstand in MΩ ist hoch.</figcaption>
+</figure>
+<h2 id="valeur">Welcher Wert?</h2>
+<p>Die A.O.E.A. legt die Regel fest: Für jeden Stromkreis muss bei getrennten Verbrauchsgeräten der Isolationswiderstand in Ohm mindestens das 1 000-Fache der Prüfspannung in Volt betragen. Die Messung erfolgt mit Gleichstrom, bei einer Prüfspannung, die vom Stromkreis abhängt (A.O.E.A., 6.4.5.1, Tabelle 6.1):</p>
+<table>
+  <thead><tr><th>Stromkreis</th><th>Prüfspannung (Gleichspannung)</th><th>Mindestwiderstand</th></tr></thead>
+  <tbody>
+    <tr><td>Kleinspannung, versorgt über einen Sicherheitstransformator</td><td>250 V</td><td>250 kΩ (0,25 MΩ)</td></tr>
+    <tr><td>Bis 500 V (die Stromkreise mit 230 V und 400 V eines Hauses)</td><td>500 V</td><td>500 kΩ (0,5 MΩ)</td></tr>
+    <tr><td>Von 500 V bis 1 000 V</td><td>1 000 V</td><td>1 000 kΩ (1 MΩ)</td></tr>
+  </tbody>
+</table>
+<p>In Ampliplan wird der Isolationswiderstand im Reiter Projekt in MΩ erfasst, Stromkreis für Stromkreis oder als allgemeiner Wert (Stromkreise zusammen gemessen), und die Anwendung wendet den Grenzwert der Stromkreise mit 230 V und 400 V an:</p>
+<table>
+  <thead><tr><th>Erfasster Wert</th><th>Was Ampliplan anzeigt</th></tr></thead>
+  <tbody>
+    <tr><td>0,5 MΩ oder mehr</td><td>Konform auf der Seite „Messungen und Prüfungen“ (Anforderung: ≥ 0,5 MΩ).</td></tr>
+    <tr><td>Weniger als 0,5 MΩ</td><td>Nichtkonformität des gemessenen Stromkreises: „Isolationswiderstand unzureichend“. Bei einem allgemeinen Wert verlangt Ampliplan, Stromkreis für Stromkreis zu messen, um den fehlerhaften zu finden.</td></tr>
+    <tr><td>Nicht erfasst</td><td>Information: Messung durchzuführen und zu erfassen.</td></tr>
+  </tbody>
+</table>
+<p>Ein Wert knapp über dem Minimum ist deshalb noch keine gute Nachricht: Er zeigt oft, dass ein Fehler beginnt. Die Stromkreise untereinander zu vergleichen ist aufschlussreich: Zeigen alle hohe Werte bis auf einen, ist dieser zu untersuchen.</p>
+
+<h2 id="causes">Warum die Isolation sinkt</h2>
+<ul>
+  <li><strong>Feuchtigkeit</strong>: eine schlecht verschlossene Außen-Abzweigdose, eine Gartensteckdose, ein feuchter Keller, ein Unterputzrohr, in dem Wasser steht. Das ist die häufigste Ursache.</li>
+  <li><strong>Ein beschädigtes Kabel</strong>: unter einer Fußleiste gequetscht, von einer Schraube oder einem Nagel durchbohrt, beim Einziehen der Drähte in ein Rohr eingeschnitten, von Nagetieren angefressen.</li>
+  <li><strong>Ein gealterter Isolierstoff</strong>: In alten Anlagen werden manche Isolierstoffe spröde und reißen.</li>
+  <li><strong>Ein defektes Gerät</strong>: Ein Heizelement eines Warmwasserbereiters, Backofens oder einer Waschmaschine mit gerissener Hülle lässt Strom zum Gehäuse abfließen.</li>
+  <li><strong>Ein schlechter Anschluss</strong>: eine Kupferlitze, die aus einer Klemme herausragt und die Dose oder den Erdungsdraht berührt.</li>
+</ul>
+<p>Auch die Wahl des Kabels zählt: Jeder Typ hat seinen Einsatzbereich (unter Putz, auf Putz, im Erdreich, im Freien). Siehe <a href="types-de-cables.html">Die Kabeltypen</a>.</p>
+
+<h2 id="consequences">Die Folgen einer schlechten Isolation</h2>
+<p>Ein Strom, der zur Erde abfließt, bedeutet zunächst eine <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a>, die auslöst, manchmal unvorhersehbar (bei Regen, wenn ein Gerät heizt). Siehe <a href="differentiel-qui-saute.html">Die Differenzstrom-Schutzeinrichtung löst aus: Was tun?</a></p>
+<p>Schlimmer noch: Ein Fehlerstrom kann ein berührbares Metallteil unter Spannung setzen oder sich örtlich erwärmen und den Isolierstoff weiter beschädigen. Ein Fehler zwischen Phase und Neutralleiter kann sich auch zu einem <a href="lexique.html#court-circuit">Kurzschluss</a> entwickeln. Daher lohnt es sich, vor der Inbetriebnahme zu messen, und jedes Mal, wenn ein Zweifel aufkommt.</p>
+
+<h2 id="mesure">Wer misst, und wie?</h2>
+<p>Die Isolationsmessung erfolgt mit einem <strong>eigenen Gerät</strong> (einem Isolationsmessgerät, oft in einen Installationstester integriert, das die Prüfspannung mit einem Strom von 1 bis 5 mA liefern kann). Bei der Konformitätskontrolle führt sie die zugelassene Stelle durch (A.O.E.A., 6.4.5.1); der Installateur führt sie in der Regel auch vor dem Besuch durch. Das ist keine Messung zum Improvisieren:</p>
+<ul>
+  <li>Die Anlage muss abgeschaltet, gegen Wiedereinschalten gesichert und die Spannungsfreiheit festgestellt sein;</li>
+  <li>die Prüfspannung ist höher als die Netzspannung: Sie kann angeschlossen gebliebene elektronische Geräte beschädigen (Dimmer, Melder, Netzteile, Internetbox);</li>
+  <li>die Verbrauchsgeräte sind getrennt und bestimmte Teile (zum Beispiel der Überspannungsschutz) abgeklemmt, um das Ergebnis nicht zu verfälschen;</li>
+  <li>die Prüfspannung bleibt nach der Messung einen Augenblick auf den Leitern (Kondensatorwirkung): Das Gerät muss sie entladen, bevor man sie berührt;</li>
+  <li>man muss einen niedrigen Wert deuten und den Fehler finden können.</li>
+</ul>
+<p>Um einen Fehler zu finden, misst der Elektriker Stromkreis für Stromkreis, dann Abschnitt für Abschnitt, und öffnet dabei die Abzweigdosen, bis der betroffene Teil eingegrenzt ist.</p>
+<p>Für einen Privatmann liegt die nützliche Rolle woanders: die Anzeichen einer nachlassenden Isolation bemerken (eine Differenzstrom-Schutzeinrichtung, die bei feuchtem Wetter auslöst, eine Außensteckdose, die nass bleibt, ein sichtbar beschädigtes Kabel) und sie dem Elektriker melden. Versuchen Sie nicht, eine Dose oder Steckdose unter Spannung zu „trocknen“: Schalten Sie zuerst den Stromkreis im Verteiler ab.</p>
+
+<h2 id="voltaplan">In Ampliplan</h2>
+<p>Der erfasste Wert erscheint im gedruckten Dossier auf der Seite „Messungen und Prüfungen“, mit Anforderung und Ergebnis. Solange der Isolationswiderstand (oder der Erdungswiderstand) nicht erfasst ist, zeigt <a href="../app/">Ampliplan</a> „Messwerte nicht erfasst“ an. Es sind vom Installateur ermittelte Werte: Die Konformitätskontrolle wird weiterhin von der zugelassenen Stelle durchgeführt (siehe <a href="controle-organisme-agree.html">Die Kontrolle durch eine zugelassene Stelle</a>).</p>

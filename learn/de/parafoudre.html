@@ -1,0 +1,108 @@
+<!--
+{
+  "title": "Der Überspannungsschutz",
+  "pageTitle": "Der Überspannungsschutz: Prinzip, Nutzen, Einbau — Ampliplan",
+  "description": "Wie ein Überspannungsschutz Ihre Geräte vor Überspannungen durch Blitz und Netz schützt, wann er nützlich ist und wie er im Verteiler eingebaut wird.",
+  "rubrique": "protections",
+  "order": 7,
+  "related": ["mise-a-la-terre", "organiser-tableau", "disjoncteur", "domotique-introduction"],
+  "retenir": [
+    "Der Überspannungsschutz schützt die <strong>Geräte</strong> vor kurzen und heftigen Überspannungen (Blitz, Schalthandlungen im Netz).",
+    "Er leitet die Überspannung zur <strong>Erde</strong> ab: Ohne gute Erdung verliert er den Großteil seiner Wirksamkeit.",
+    "Er ersetzt weder den Leitungsschutzschalter noch die Differenzstrom-Schutzeinrichtung, die vor anderen Fehlern schützen.",
+    "Er ist vor allem in exponierter Lage sinnvoll, bei einer Freileitung oder wenn das Haus viel Elektronik enthält (Hausautomation, Wärmepumpe, Photovoltaikmodule).",
+    "Er nutzt sich ab: Eine Kontrolllampe oder ein Sichtfenster zeigt an, wann die Patrone ausgetauscht werden muss."
+  ],
+  "faq": [
+    { "q": "Ist der Überspannungsschutz in Belgien Pflicht?", "a": "Die A.O.E.A. verlangt, dass Personen und Güter vor Überspannungen (atmosphärische Phänomene, Schalthandlungen im Netz) „nach den Regeln des Fachs“ geschützt werden (A.O.E.A., 4.5.1), ohne eine Liste der Häuser aufzustellen, in denen ein Überspannungsschutz Pflicht wäre. Sie sieht lediglich im IT-System eine Überspannungsbegrenzungseinrichtung am Speisepunkt der Anlage „falls erforderlich“ vor (A.O.E.A., 4.5.3). Der Bedarf hängt also von der Lage und der Exposition der Anlage ab. Fragen Sie Ihren Installateur oder die zugelassene Stelle, was bei Ihnen gilt; in vielen Häusern ist es vor allem eine Entscheidung zum Schutz der Geräte." },
+    { "q": "Genügt eine Steckdosenleiste mit „Überspannungsschutz“?", "a": "Sie schützt örtlich die dort angeschlossenen Geräte, als Ergänzung. Sie schützt nicht den Rest der Anlage und ist gegen eine große, über das Netz ankommende Überspannung wenig wirksam. Ein Überspannungsschutz im Verteiler schützt das Ganze; beide können sich ergänzen." },
+    { "q": "Schützt der Überspannungsschutz vor einem direkten Blitzeinschlag ins Haus?", "a": "Nein, nicht allein. Der Schutz vor einem direkten Einschlag ist Sache eines Blitzableiters (äußere Blitzschutzanlage). Der Überspannungsschutz begrenzt die Überspannungen, die über die Kabel ankommen." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft (Kapitel 4.5, Schutz gegen Überspannungen)." },
+    { "label": "Unterlagen der Hersteller von Überspannungsschutz-Reiheneinbaugeräten (Typen, Anschluss, Anzeige des Lebensdauerendes)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Ein Gewitter zieht vorüber, und am nächsten Tag funktionieren die Internetbox, der Fernseher oder die Elektronikplatine des Heizkessels nicht mehr. Diese Ausfälle sind oft auf eine <strong>Überspannung</strong> zurückzuführen: einen plötzlichen und sehr kurzen Anstieg der Spannung im Netz. Der <strong>Überspannungsschutz</strong> ist das im Verteiler eingebaute Gerät, das diese Überspannungen begrenzt, bevor sie Ihre Geräte erreichen.</p>
+
+<h2 id="surtension">Woher kommen Überspannungen?</h2>
+<p>Die <a href="lexique.html#tension">Spannung</a> des Netzes beträgt normalerweise 230 V zwischen Phase und Neutralleiter. Eine transiente Überspannung ist eine Spitze, die mehrere tausend Volt erreichen kann, während einiger millionstel Sekunden. Ihre Hauptursachen:</p>
+<ul>
+  <li><strong>der Blitz</strong>, der in eine Freileitung oder in der Nähe des Gebäudes einschlägt: Selbst aus der Entfernung induziert er eine Überspannung in den Kabeln;</li>
+  <li><strong>die Schalthandlungen im Netz</strong>: Einschalten großer Lasten, Umschaltungen des Verteilnetzbetreibers.</li>
+</ul>
+<p>Diese Spitze ist zu kurz, um einen <a href="disjoncteur.html">Leitungsschutzschalter</a> oder eine <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> reagieren zu lassen, die den Strom und nicht die Spannung überwachen. Sie genügt jedoch, um elektronische Bauteile zu zerstören, von denen es in einem Haus immer mehr gibt.</p>
+
+<h2 id="principe">Das Prinzip des Überspannungsschutzes</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Prinzip des Überspannungsschutzes: Eine Überspannung kommt über das Netz auf der Phase und dem Neutralleiter an. Der Überspannungsschutz, zwischen diesen Leitern und der Erde angeschlossen, wird leitend und leitet die Überspannung zur Erde ab. Die Geräte erhalten nur noch eine begrenzte Spannung.">
+    <path class="bad" d="M25 60 H60 L68 25 L76 60 H110"/>
+    <text class="m t-bad" x="120" y="45">Überspannung</text>
+    <path class="bad" d="M140 68 H220 M220 68 l-7 -4 M220 68 l-7 4"/>
+    <path class="ph" d="M15 80 H520"/>
+    <path class="n" d="M15 120 H520"/>
+    <text class="m" x="20" y="98">Phase</text>
+    <text class="m" x="20" y="138">Neutralleiter</text>
+    <path class="ph" d="M275 80 V112 a8 8 0 0 1 0 16 V150"/>
+    <path class="n" d="M325 120 V150"/>
+    <circle class="f-ink" cx="275" cy="80" r="4"/>
+    <circle class="f-ink" cx="325" cy="120" r="4"/>
+    <rect class="box" x="250" y="150" width="100" height="50" rx="10"/>
+    <text class="b" x="300" y="180" text-anchor="middle">Ableiter</text>
+    <path class="pe" d="M300 200 V232"/>
+    <path class="pe2" d="M300 200 V232"/>
+    <path d="M280 236 H320 M286 243 H314 M293 250 H307"/>
+    <text class="m" x="330" y="248">Erde</text>
+    <path class="bad" d="M235 135 V225 M235 225 l-4 -8 M235 225 l4 -8"/>
+    <text class="m t-bad" x="245" y="248" text-anchor="end">Spitze zur Erde abgeleitet</text>
+    <path class="good" d="M420 60 H455 L463 45 L471 60 H505"/>
+    <text class="m t-good" x="463" y="35" text-anchor="middle">begrenzt</text>
+    <rect class="box" x="520" y="60" width="100" height="80" rx="10"/>
+    <text class="b" x="570" y="104" text-anchor="middle">Geräte</text>
+  </svg>
+  <figcaption>Im Normalbetrieb lässt der Überspannungsschutz nichts durch. Bei einer Überspannung wird er leitend und leitet die Spitze zur Erde ab: Die Geräte erhalten nur eine begrenzte Spannung.</figcaption>
+</figure>
+<p>Der <a href="lexique.html#parafoudre">Überspannungsschutz</a> wird zwischen den aktiven Leitern (Phasen und Neutralleiter) und der <a href="lexique.html#terre">Erde</a> angeschlossen. Im Normalbetrieb verhält er sich wie ein offener Stromkreis: Er lässt keinen Strom durch und verbraucht nichts. Sobald die Spannung eine bestimmte Schwelle überschreitet, wird er in einem Bruchteil einer Mikrosekunde leitend und leitet die Überspannung zur Erde ab. Die Spannung, die bei den Geräten ankommt, bleibt so auf ein Niveau begrenzt, das sie aushalten. Ist die Spitze vorbei, wird er wieder isolierend.</p>
+<p>Direkte Folge: <strong>Ein Überspannungsschutz ohne gute Erde verliert den Großteil seiner Wirksamkeit</strong>, da er die Energie hauptsächlich über sie abführt. Siehe <a href="mise-a-la-terre.html">Die Erdung</a>.</p>
+
+<h2 id="types">Die Typen von Überspannungsschutz</h2>
+<p>Üblicherweise teilt man Überspannungsschutzgeräte in drei Typen ein, die durch ihre Herstellungsnorm (und nicht durch die A.O.E.A.) festgelegt sind, je nach der Energie, die sie ableiten können, und dem Ort, an dem man sie einbaut:</p>
+<table>
+  <thead><tr><th>Typ</th><th>Aufgabe</th><th>Wo</th></tr></thead>
+  <tbody>
+    <tr><td>Typ 1</td><td>Eine sehr hohe Energie ableiten, verbunden mit einem nahen Blitzeinschlag</td><td>Anfang der Anlage, insbesondere bei einem Gebäude mit Blitzableiter</td></tr>
+    <tr><td>Typ 2</td><td>Allgemeiner Schutz gegen über das Netz übertragene Überspannungen</td><td>Hauptverteiler (der häufigste Fall in Wohnungen)</td></tr>
+    <tr><td>Typ 3</td><td>Feinschutz, so nah wie möglich an empfindlichen Geräten</td><td>Unterverteiler, Steckdose oder Gehäuse in der Nähe des Geräts</td></tr>
+  </tbody>
+</table>
+<p>Es gibt auch Überspannungsschutzgeräte für Telefon-, Daten- oder Antennenleitungen: Auch dort kann eine Überspannung eindringen.</p>
+
+<h2 id="quand">Wann ist er nützlich?</h2>
+<p>Ein Überspannungsschutz ist besonders sinnvoll:</p>
+<ul>
+  <li>in einer gewitterreichen Gegend oder an einem exponierten Standort, erhöht oder abgelegen;</li>
+  <li>wenn das Gebäude über eine <strong>Freileitung</strong> versorgt wird;</li>
+  <li>wenn das Gebäude einen Blitzableiter hat (dann ist ein Überspannungsschutz Typ 1 zu prüfen);</li>
+  <li>wenn das Haus teure oder unverzichtbare Geräte enthält: <a href="domotique-introduction.html">Hausautomation</a>, Wärmepumpe, Photovoltaik-Wechselrichter, Alarmanlage, medizinische Geräte, Computer für das Homeoffice.</li>
+</ul>
+<p>In einem unterirdisch angeschlossenen Haus in der Stadt ist das Risiko geringer, aber nicht null: Die Wahl bleibt eine Frage der Kosten des Überspannungsschutzes im Verhältnis zum Wert der geschützten Geräte. Die A.O.E.A. verlangt einen Schutz gegen Überspannungen „nach den Regeln des Fachs“ (A.O.E.A., 4.5.1), ohne genaue Fälle festzulegen, in denen ein Überspannungsschutz Pflicht wäre; sie verlangt auch, dass diese Einrichtungen so installiert werden, dass ihr Betrieb keine Gefahr darstellt. Bei einer Anlage im IT-System, wie es in einem Netz 3 × 230 V oft der Fall ist, sieht sie außerdem eine Überspannungsbegrenzungseinrichtung am Speisepunkt der Anlage vor, zwischen dem Erder und dem Neutralleiter oder einer Phase, wenn das erforderlich ist (A.O.E.A., 4.5.3); der Installateur oder die <a href="lexique.html#organisme-agree">zugelassene Stelle</a> sagt Ihnen, was für Ihre Anlage gilt.</p>
+
+<h2 id="installation">Im Verteiler</h2>
+<p>Der Überspannungsschutz Typ 2 ist ein Reiheneinbaugerät für den Verteiler, das am Anfang der Anlage eingebaut wird. Einige übliche Punkte der Ausführung:</p>
+<ul>
+  <li>ihm ist eine <strong>Schutzeinrichtung</strong> vorgeschaltet (Leitungsschutzschalter oder Sicherung, je nach Herstellerangaben), um ihn am Ende seiner Lebensdauer abzutrennen;</li>
+  <li>seine Anschlussleiter, insbesondere zur Erdungsschiene, sind <strong>so kurz wie möglich</strong>: Jeder Zentimeter Kabel verringert seine Wirksamkeit;</li>
+  <li>er hat eine <strong>Anzeige des Lebensdauerendes</strong>: Nachdem er mehrere Überspannungen abgeleitet hat, nutzt sich seine Patrone ab und muss ausgetauscht werden.</li>
+</ul>
+<p>Im <a href="lire-unifilaire.html">Einstrich-Schema</a> erscheint der Überspannungsschutz als Gerät des Hauptverteilers, mit der Erde verbunden. Siehe auch <a href="organiser-tableau.html">Einen Verteiler organisieren</a>.</p>
+
+<h2 id="limites">Was er nicht tut</h2>
+<ul>
+  <li>Er schützt nicht vor Überlasten oder Kurzschlüssen (das ist der Leitungsschutzschalter).</li>
+  <li>Er schützt Personen nicht vor einer Körperdurchströmung (das ist die Differenzstrom-Schutzeinrichtung mit der Erde).</li>
+  <li>Er schützt nicht vor einem direkten Blitzeinschlag in das Gebäude (das ist die Aufgabe eines Blitzableiters).</li>
+  <li>Er behebt keine dauerhafte Überspannung, zum Beispiel infolge einer Unterbrechung des Neutralleiters im Netz.</li>
+</ul>
+<p>Der Einbau eines Überspannungsschutzes ist eine Änderung des Verteilers: Lassen Sie ihn von einem Elektriker ausführen, bei spannungsfreier Anlage und festgestellter Spannungsfreiheit, und fragen Sie ihn dann, ob die Änderung im Sinne der A.O.E.A. wichtig ist: In diesem Fall wird sie vor ihrer Ingebrauchnahme von einer zugelassenen Stelle geprüft.</p>

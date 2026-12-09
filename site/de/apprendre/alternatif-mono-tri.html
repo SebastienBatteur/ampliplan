@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Wechselstrom, einphasig und dreiphasig in Belgien — Ampliplan</title>
+<meta name="description" content="Wechselstrom mit 50 Hz, einphasig 230 V, belgische Netze 3 × 230 V ohne Neutralleiter und 3N × 400 V, Drehstromleistung, cos φ und Voltampere erklärt.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/alternatif-mono-tri.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/alternatif-mono-tri.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/alternatif-mono-tri.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/alternatif-mono-tri.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/alternatif-mono-tri.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/alternatif-mono-tri.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Wechselstrom, einphasig und dreiphasig","description":"Wechselstrom mit 50 Hz, einphasig 230 V, belgische Netze 3 × 230 V ohne Neutralleiter und 3N × 400 V, Drehstromleistung, cos φ und Voltampere erklärt.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/alternatif-mono-tri.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Wechselstrom, einphasig und dreiphasig","item":"https://ampliplan.org/de/apprendre/alternatif-mono-tri.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Wechselstrom, einphasig und dreiphasig in Belgien — Ampliplan">
+<meta property="og:description" content="Wechselstrom mit 50 Hz, einphasig 230 V, belgische Netze 3 × 230 V ohne Neutralleiter und 3N × 400 V, Drehstromleistung, cos φ und Voltampere erklärt.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/alternatif-mono-tri.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/alternatif-mono-tri.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/alternatif-mono-tri.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/alternatif-mono-tri.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#bases">Die Grundlagen der Elektrizität</a></nav>
+  <article>
+  <h1>Wechselstrom, einphasig und dreiphasig</h1>
+  <p class="lead">Eine Batterie liefert einen Strom, der immer in dieselbe Richtung fließt. Das Stromnetz dagegen liefert <a href="lexique.html#alternatif">Wechselstrom</a>, verteilt als <a href="lexique.html#monophase">einphasiger</a> oder <a href="lexique.html#triphase">dreiphasiger</a> Strom. In Belgien bestehen zwei Netzarten nebeneinander, und der Unterschied zählt bei der Wahl eines Geräts, einer Ladestation oder einer Schutzeinrichtung.</p>
+
+<h2 id="alternatif">Gleichstrom und Wechselstrom</h2>
+<p>Bei <strong>Gleichstrom</strong> (Batterien, Akkus, Solarmodule vor dem Wechselrichter) behält die Spannung immer dasselbe Vorzeichen, und der Strom fließt nur in eine Richtung. Bei <strong>Wechselstrom</strong> schwingt die Spannung regelmäßig zwischen einem positiven und einem negativen Wert und geht dabei durch null: Der Strom ändert bei jeder Halbwelle seine Richtung.</p>
+<p>Das europäische Netz arbeitet mit einer <a href="lexique.html#frequence">Frequenz</a> von <strong>50 Hz</strong>: Die Spannung durchläuft 50 vollständige Zyklen pro Sekunde und ändert also 100 Mal pro Sekunde ihre Richtung. Ein Zyklus dauert 20 Millisekunden. Die Seite <a href="https://sbg-energy.com/frequence-50hz">Frequenz von 50 Hz</a> erklärt, wie dieser Wert im ganzen Netz gehalten wird.</p>
+<p>Warum Wechselstrom? Weil er sich leicht umspannen lässt: Ein Transformator erhöht die Spannung, um die Energie mit geringen Verlusten über lange Strecken zu transportieren, und senkt sie dann in der Nähe der Wohnhäuser. Die 230 V sind ein Effektivwert; tatsächlich steigt die Spannung bei jeder Halbwelle bis auf etwa 325 V (siehe <a href="tension.html">Die Spannung</a>).</p>
+
+<h2 id="monophase">Einphasig</h2>
+<p>Ein einphasiger Stromkreis verwendet zwei aktive Leiter, zwischen denen 230 V zur Verfügung stehen. Das gilt für alle Steckdosen und die Beleuchtung eines Hauses. Je nach Netz sind diese beiden Leiter:</p>
+<ul>
+  <li>eine <a href="lexique.html#phase">Phase</a> und der <a href="lexique.html#neutre">Neutralleiter</a> (Netz 3N × 400 V);</li>
+  <li>zwei Phasen (Netz 3 × 230 V, ohne Neutralleiter).</li>
+</ul>
+<p>Für das angeschlossene Gerät ändert das nichts: Es erhält 230 V. Für die Anlage schon: Bei zwei Phasen stehen beide Leiter gegenüber der Erde unter Spannung.</p>
+
+<h2 id="triphase">Dreiphasig</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 265" role="img" aria-label="Die Spannungen der drei Phasen L1, L2 und L3 über einen Zyklus von 20 Millisekunden: drei gleich hohe Kurven, jeweils um ein Drittel Zyklus versetzt, sodass sie nie gleichzeitig ihr Maximum erreichen.">
+    <path d="M90 40 V220 M90 130 H610"/>
+    <text class="m" x="82" y="134" text-anchor="end">0</text>
+    <text class="m" x="610" y="150" text-anchor="end">Zeit</text>
+    <polyline class="ph" points="90 130 100 119.6 110 109.3 120 99.4 130 90 140 81.3 150 73.4 160 66.5 170 60.7 180 56.1 190 52.7 200 50.7 210 50 220 50.7 230 52.7 240 56.1 250 60.7 260 66.5 270 73.4 280 81.3 290 90 300 99.4 310 109.3 320 119.6 330 130 340 140.4 350 150.7 360 160.6 370 170 380 178.7 390 186.6 400 193.5 410 199.3 420 203.9 430 207.3 440 209.3 450 210 460 209.3 470 207.3 480 203.9 490 199.3 500 193.5 510 186.6 520 178.7 530 170 540 160.6 550 150.7 560 140.4 570 130"/>
+    <polyline points="90 199.3 100 203.9 110 207.3 120 209.3 130 210 140 209.3 150 207.3 160 203.9 170 199.3 180 193.5 190 186.6 200 178.7 210 170 220 160.6 230 150.7 240 140.4 250 130 260 119.6 270 109.3 280 99.4 290 90 300 81.3 310 73.4 320 66.5 330 60.7 340 56.1 350 52.7 360 50.7 370 50 380 50.7 390 52.7 400 56.1 410 60.7 420 66.5 430 73.4 440 81.3 450 90 460 99.4 470 109.3 480 119.6 490 130 500 140.4 510 150.7 520 160.6 530 170 540 178.7 550 186.6 560 193.5 570 199.3"/>
+    <polyline class="rt" points="90 60.7 100 66.5 110 73.4 120 81.3 130 90 140 99.4 150 109.3 160 119.6 170 130 180 140.4 190 150.7 200 160.6 210 170 220 178.7 230 186.6 240 193.5 250 199.3 260 203.9 270 207.3 280 209.3 290 210 300 209.3 310 207.3 320 203.9 330 199.3 340 193.5 350 186.6 360 178.7 370 170 380 160.6 390 150.7 400 140.4 410 130 420 119.6 430 109.3 440 99.4 450 90 460 81.3 470 73.4 480 66.5 490 60.7 500 56.1 510 52.7 520 50.7 530 50 540 50.7 550 52.7 560 56.1 570 60.7"/>
+    <text class="b" x="210" y="38" text-anchor="middle">L1</text>
+    <text class="b" x="370" y="38" text-anchor="middle">L2</text>
+    <text class="b" x="530" y="38" text-anchor="middle">L3</text>
+    <path class="thin" d="M90 225 V235 M90 230 H570 M570 225 V235"/>
+    <text class="m" x="330" y="252" text-anchor="middle">ein Zyklus: 20 ms</text>
+  </svg>
+  <figcaption>Die drei Phasen haben dieselbe Spannung, aber um ein Drittel Zyklus versetzt: Wenn eine ihr Maximum erreicht, steigen oder fallen die beiden anderen.</figcaption>
+</figure>
+<p>Drehstrom verwendet drei Phasen, bezeichnet mit L1, L2 und L3. Ihre Spannungen haben denselben Wert, sind aber um ein Drittel Zyklus versetzt: Wenn eine ihr Maximum erreicht, sind die beiden anderen gerade am Fallen oder Steigen. Die Spannung <strong>zwischen zwei Phasen</strong> ist um den Faktor √3 (etwa 1,73) größer als die zwischen einer Phase und dem Sternpunkt.</p>
+<p>Diese Versetzung hat zwei große Vorteile: Man überträgt mehr Leistung mit wenigen zusätzlichen Leitern, und man erzeugt leicht ein Drehfeld, das Drehstrommotoren ohne Hilfsmittel anlaufen lässt.</p>
+
+<h2 id="reseaux-belges">Die beiden belgischen Netze</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 265" role="img" aria-label="Vergleich der beiden belgischen Netze. Links das 3N × 400 V: drei Phasen und ein Neutralleiter, 400 Volt zwischen zwei Phasen und 230 Volt zwischen einer Phase und dem Neutralleiter; eine Steckdose nutzt eine Phase und den Neutralleiter. Rechts das 3 × 230 V: drei Phasen ohne Neutralleiter, 230 Volt zwischen zwei Phasen; eine Steckdose nutzt zwei Phasen.">
+    <rect class="box" x="20" y="15" width="285" height="235" rx="10"/>
+    <rect class="box" x="335" y="15" width="285" height="235" rx="10"/>
+    <text class="b" x="162" y="45" text-anchor="middle">3N × 400 V</text>
+    <text class="b" x="477" y="45" text-anchor="middle">3 × 230 V</text>
+    <path class="ph" d="M60 80 H285"/>
+    <path d="M60 116 H285"/>
+    <path class="rt" d="M60 152 H285"/>
+    <path class="n" d="M60 188 H285"/>
+    <text x="50" y="85" text-anchor="end">L1</text>
+    <text x="50" y="121" text-anchor="end">L2</text>
+    <text x="50" y="157" text-anchor="end">L3</text>
+    <text x="50" y="193" text-anchor="end">N</text>
+    <path class="acc" d="M120 84 V112 M120 84 l-4 7 M120 84 l4 7 M120 112 l-4 -7 M120 112 l4 -7"/>
+    <text class="t-acc b" x="130" y="103">400 V</text>
+    <path class="acc" d="M210 156 V184 M210 156 l-4 7 M210 156 l4 7 M210 184 l-4 -7 M210 184 l4 -7"/>
+    <text class="t-acc b" x="220" y="175">230 V</text>
+    <text class="m" x="162" y="230" text-anchor="middle">Steckdose: Phase + Neutralleiter</text>
+    <path class="ph" d="M375 80 H600"/>
+    <path d="M375 116 H600"/>
+    <path class="rt" d="M375 152 H600"/>
+    <text x="365" y="85" text-anchor="end">L1</text>
+    <text x="365" y="121" text-anchor="end">L2</text>
+    <text x="365" y="157" text-anchor="end">L3</text>
+    <path class="acc" d="M450 84 V112 M450 84 l-4 7 M450 84 l4 7 M450 112 l-4 -7 M450 112 l4 -7"/>
+    <text class="t-acc b" x="460" y="103">230 V</text>
+    <text class="m" x="477" y="193" text-anchor="middle">kein Neutralleiter</text>
+    <text class="m" x="477" y="230" text-anchor="middle">Steckdose: zwei Phasen</text>
+  </svg>
+  <figcaption>Eine Steckdose erhält in beiden Netzen 230 V, aber nicht auf dieselbe Weise: Bei 3 × 230 V sind ihre beiden Leiter Phasen, die beide gegenüber der Erde unter Spannung stehen.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>3N × 400 V</th><th>3 × 230 V</th></tr></thead>
+  <tbody>
+    <tr><td>Leiter</td><td>3 Phasen + Neutralleiter</td><td>3 Phasen, ohne Neutralleiter</td></tr>
+    <tr><td>Zwischen zwei Phasen</td><td>400 V</td><td>230 V</td></tr>
+    <tr><td>Zwischen einer Phase und dem Neutralleiter</td><td>230 V</td><td>kein Neutralleiter</td></tr>
+    <tr><td>Zwischen einer Phase und der Erde</td><td>etwa 230 V</td><td>etwa 133 V im Normalbetrieb, bis 230 V im Fehlerfall</td></tr>
+    <tr><td>Einphasig 230 V erhalten durch</td><td>eine Phase + Neutralleiter</td><td>zwei Phasen</td></tr>
+  </tbody>
+</table>
+<p>Das 3N × 400 V ist der in Europa am weitesten verbreitete Standard. Das 3 × 230 V ohne Neutralleiter ist in vielen belgischen Gemeinden noch stark vertreten. Seine Besonderheiten werden auf der Seite <a href="https://sbg-energy.com/3x230-sans-neutre">3 × 230 V ohne Neutralleiter</a> ausführlich beschrieben.</p>
+<p>Praktische Folge bei 3 × 230 V: Es gibt keinen Neutralleiter auf Erdpotential, die beiden Leiter eines einphasigen Stromkreises sind Phasen. Dieses Netz wird in der Regel als IT-System betrieben: Kein Punkt ist direkt mit der Erde verbunden, und die Spannung zwischen einer Phase und der Erde ist nicht fest (etwa 133 V im Normalbetrieb, bis 230 V, wenn irgendwo im Netz eine andere Phase einen Erdschluss hat). Man verwendet daher Schutzeinrichtungen, die beide Leiter abschalten, und ein dreiphasiges Gerät für 400 V zwischen den Phasen kann dort nicht ohne Weiteres angeschlossen werden. Prüfen Sie immer die vom Hersteller angegebene Eignung.</p>
+
+<h2 id="puissance-tri">Die Leistung bei Drehstrom</h2>
+<p>Einphasig gilt P = U × I × cos φ (der cos φ wird weiter unten erklärt; bei einem Heizgerät beträgt er 1). Bei symmetrischem Drehstrom verwendet man die Spannung zwischen den Phasen:</p>
+<p><strong>P = √3 × U × I × cos φ</strong> &nbsp; (√3 ≈ 1,73)</p>
+<p>Vergleichen wir zwei dreiphasige Anschlüsse mit 16 A pro Phase, bei cos φ = 1:</p>
+<ul>
+  <li>bei 3N × 400 V: 1,73 × 400 × 16 ≈ <strong>11 000 W</strong> (11 kW);</li>
+  <li>bei 3 × 230 V: 1,73 × 230 × 16 ≈ <strong>6 400 W</strong> (6,4 kW).</li>
+</ul>
+<p>Deshalb liefert eine Ladestation mit 11 kW, die bei 3N × 400 V üblich ist, an einem Netz 3 × 230 V nicht dieselbe Leistung. Die Wahl des Anschlusses wird auf der Seite <a href="https://sbg-energy.com/raccordement-mono-tri">einphasiger oder dreiphasiger Anschluss</a> erklärt.</p>
+<p>In einer dreiphasigen Anlage verteilt man die einphasigen Stromkreise auf die drei Phasen, damit diese gleichmäßig belastet werden. Siehe <a href="organiser-tableau.html">Den Verteiler einteilen</a>.</p>
+
+<h2 id="cos-phi">Der cos φ und die Voltampere</h2>
+<p>Bei einem Heizkörper oder einem Wasserkocher folgt der Strom genau der Spannung: P = U × I. Bei einem Motor, einem Transformator oder manchen elektronischen Geräten ist der Strom gegenüber der Spannung verschoben. Ein Teil des Stroms pendelt hin und her, ohne nützliche Arbeit zu leisten. Bei Elektronik wird der Strom außerdem verzerrt: Man spricht dann eher vom <em>Leistungsfaktor</em>, der beide Effekte berücksichtigt.</p>
+<p>Man unterscheidet dann:</p>
+<ul>
+  <li>die <strong>Scheinleistung</strong> S = U × I, in Voltampere (VA): Sie müssen die Kabel und die Schutzeinrichtungen tragen;</li>
+  <li>die <strong>Wirkleistung</strong> P = U × I × cos φ, in Watt (W): Sie heizt, beleuchtet oder treibt an.</li>
+</ul>
+<p>Der <strong>cos φ</strong> (Leistungsfaktor) liegt zwischen 0 und 1. Beispiel: Ein Motor, der bei 230 V 5 A aufnimmt, entspricht 230 × 5 = 1 150 VA. Bei einem cos φ von 0,8 nimmt er nur 1 150 × 0,8 = 920 W Wirkleistung auf (seine mechanische Leistung ist wegen seines Wirkungsgrads noch etwas kleiner). Das Kabel führt aber sehr wohl 5 A. Deshalb wird die Leistung eines Anschlusses oder eines Transformators in VA oder kVA angegeben: 9,2 kVA für einen einphasigen Anschluss mit 40 A bei 230 V.</p>
+
+<h2 id="securite">Und die Sicherheit?</h2>
+<p>Unabhängig vom Netz kann jeder aktive Leiter gefährlich sein. Glauben Sie bei 3 × 230 V nicht, dass einer der beiden Drähte eines einphasigen Stromkreises „harmlos“ ist: Es sind zwei Phasen. Vor jedem Eingriff <strong>schalten Sie den Stromkreis im Verteiler ab, sichern ihn gegen Wiedereinschalten und stellen die Spannungsfreiheit</strong> an allen Leitern mit einem geeigneten Gerät fest.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Der Strom aus dem Netz ist <strong>Wechselstrom</strong>: Er ändert 100 Mal pro Sekunde seine Richtung (50 Hz).</li><li><strong>Einphasig</strong> bedeutet zwei aktive Leiter (Phase und Neutralleiter, oder zwei Phasen), zwischen denen 230 V anliegen.</li><li>In Belgien bestehen zwei Netze nebeneinander: <strong>3N × 400 V</strong> (drei Phasen und ein Neutralleiter) und <strong>3 × 230 V</strong> (drei Phasen, ohne Neutralleiter).</li><li>Dreiphasig gilt P = √3 × U × I × cos φ: Mit cos φ = 1 ergeben 16 A pro Phase etwa 11 kW bei 3N × 400 V, aber nur 6,4 kW bei 3 × 230 V.</li><li>Der cos φ verbindet die Wirkleistung (W) mit der Scheinleistung (VA), die die Kabel belastet.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Wie erfahre ich, ob mein Netz 3 × 230 V oder 3N × 400 V ist?</summary><div>Die Angabe steht oft auf dem Zähler oder auf dem Hauptleitungsschutzschalter, und Ihr Verteilnetzbetreiber kann sie Ihnen mitteilen. Ein Elektriker kann auch messen: Bei 3N × 400 V misst man 230 V zwischen einer Phase und dem Neutralleiter und 400 V zwischen zwei Phasen; bei 3 × 230 V 230 V zwischen zwei Phasen und im Normalbetrieb etwa 133 V zwischen einer Phase und der Erde (dieser Wert ist nicht fest: Bei einem Fehler im Netz kann er bis auf 230 V steigen).</div></details>
+    <details><summary>Brauche ich im Haus Drehstrom?</summary><div>Nicht immer. Drehstrom wird bei großen Leistungen nützlich: Schnellladestation, große Wärmepumpe, große Werkstatt. Für eine gewöhnliche Wohnung reicht ein einphasiger Anschluss oft aus. Die Wahl hängt von der Gesamtleistung und den vorgesehenen Geräten ab.</div></details>
+    <details><summary>Warum ist die Spannung Wechselspannung und nicht Gleichspannung?</summary><div>Weil sich Wechselstrom sehr leicht umspannen lässt: Transformatoren erhöhen die Spannung für den Transport über lange Strecken mit geringen Verlusten und senken sie dann in der Nähe der Wohnhäuser auf 230 V. Die Generatoren der Kraftwerke erzeugen übrigens von Natur aus Wechselstrom.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>Lehrbücher der Elektrotechnik (Wechselstrom, Drehstromsysteme, Leistungsfaktor).</li><li><a href="https://sbg-energy.com/raccordement-mono-tri">Einphasiger oder dreiphasiger Anschluss: sbg-energy.com</a></li><li><a href="https://sbg-energy.com/3x230-sans-neutre">Das Netz 3 × 230 V ohne Neutralleiter: sbg-energy.com</a></li><li><a href="https://sbg-energy.com/frequence-50hz">Die Frequenz von 50 Hz: sbg-energy.com</a></li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="puissance-energie.html">← Leistung und Energie (W, kWh)</a><a class="next" href="serie-et-parallele.html">Reihen- und Parallelschaltung →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="tension.html">Die Spannung (U, in Volt)</a><span>Die elektrische Spannung in Volt: was sie misst, warum man sie zwischen zwei Punkten misst, die wichtigen Werte (230 V, 400 V, SELV) und ihre Gefahren.</span></li><li><a href="puissance-energie.html">Leistung und Energie (W, kWh)</a><span>Watt und Kilowattstunden ohne Verwechslung: P = U × I, Verbrauch eines Wasserkochers, einer LED-Lampe, eines Standby-Geräts, und den Zähler ablesen.</span></li><li><a href="couleurs-des-fils.html">Die Farben der Adern</a><span>Braun, Blau, Grün-Gelb, Schwarz, Grau: wofür jede Aderfarbe in Belgien steht und warum man sich nie allein auf die Farbe verlassen darf.</span></li><li><a href="organiser-tableau.html">Den Verteiler ordnen</a><span>Haupt-FI-Schalter, 30-mA-Einrichtungen, Leitungsschutzschalter, Reserve, Beschriftungen: einen belgischen Verteiler klar, sicher und wartungsfreundlich ordnen.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Die Grundlagen der Elektrizität</h2><ul class="learn-list"><li><a href="electricite-c-est-quoi.html">Was ist Elektrizität?</a><span>Elektrizität einfach erklärt: Elektronen, geschlossener Stromkreis, Spannung, Strom und Leistung, mit dem Wasservergleich und seinen Grenzen. Der Ausgangspunkt.</span></li><li><a href="tension.html">Die Spannung (U, in Volt)</a><span>Die elektrische Spannung in Volt: was sie misst, warum man sie zwischen zwei Punkten misst, die wichtigen Werte (230 V, 400 V, SELV) und ihre Gefahren.</span></li><li><a href="courant.html">Der Strom (I, in Ampere)</a><span>Der Strom in Ampere: was er misst, der Strom einer LED-Lampe oder eines Wasserkochers, warum er Kabel erwärmt und einen Leitungsschutzschalter auslöst.</span></li><li><a href="resistance-loi-ohm.html">Der Widerstand und das Ohmsche Gesetz</a><span>Der elektrische Widerstand in Ohm und das Ohmsche Gesetz U = R × I, mit konkreten Rechnungen: Wasserkocher, Kabel 1,5 mm², Kurzschluss und Körper.</span></li><li><a href="puissance-energie.html">Leistung und Energie (W, kWh)</a><span>Watt und Kilowattstunden ohne Verwechslung: P = U × I, Verbrauch eines Wasserkochers, einer LED-Lampe, eines Standby-Geräts, und den Zähler ablesen.</span></li><li><a href="serie-et-parallele.html">Reihen- und Parallelschaltung</a><span>Reihe oder parallel: was sich für Spannung und Strom ändert, warum Lampen und Steckdosen im Haus parallel geschaltet sind und wo man die Reihenschaltung findet.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

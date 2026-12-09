@@ -2,9 +2,9 @@
 // et simulateur de câblage (site/apprendre/cablage-sim.js) sur des montages justes et faux.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { alertMessage, build, buildLang, hasLexique, readAlerts, readArticles, readLexique, stripTags } from '../tools/learn/build';
+import { alertMessage, build, buildLang, hasLexique, hasRubriques, readAlerts, readArticles, readExercises, readExerciseTexts, readLexique, readRubriques, stripTags } from '../tools/learn/build';
 import { TRANSLATED } from '../tools/learn/i18n';
-import { checkAlert, checkAlertTranslation, checkArticle, checkExercise, checkLexiqueTranslation, loadSim, readPlan } from '../tools/learn/validate';
+import { checkAlert, checkAlertTranslation, checkArticle, checkArticleTranslation, checkExercise, checkLearnExtras, checkLexiqueTranslation, loadSim, readPlan } from '../tools/learn/validate';
 import { ALERT_PAGES, alertPageUrl } from '../src/rules/alertPages';
 import { BE_RULES } from '../src/rules/be/catalog';
 import type { Exercise, ExoWire } from '../tools/learn/types';
@@ -53,8 +53,8 @@ describe('Apprendre : sources', () => {
     expect(onDisk.sort()).toEqual([...pages.keys()].sort());
   });
 
-  it.each(TRANSLATED)('les pages de site/%s/apprendre sont à jour (npm run learn:build)', (lang) => {
-    const pages = buildLang(ROOT, lang);
+  it.each(TRANSLATED)('les pages de site/%s/apprendre sont à jour (npm run learn:build)', async (lang) => {
+    const pages = await buildLang(ROOT, lang);
     const dir = join(ROOT, 'site', lang, 'apprendre');
     for (const [f, html] of pages) expect(readFileSync(join(dir, f), 'utf8'), f).toBe(html);
     const onDisk = readdirSync(dir).filter((f) => f.endsWith('.html'));
@@ -95,6 +95,16 @@ describe('Apprendre : fiches des alertes', () => {
       const fr = new Map(alerts.map((a) => [a.slug, a]));
       expect(tr.flatMap((a) => checkAlertTranslation(fr.get(a.slug)!, a, lang))).toEqual([]);
       for (const a of tr) expect(alertMessage(a.ruleId, lang), `${a.ruleId} : message en ${lang}`).not.toBe('');
+    });
+    it('chaque article est traduit, fidèle à la structure française', () => {
+      const fr = new Map(readArticles(ROOT).map((a) => [a.slug, a]));
+      const arts = readArticles(ROOT, lang);
+      expect(arts.map((a) => a.slug).sort()).toEqual([...fr.keys()].sort());
+      expect(arts.flatMap((a) => checkArticleTranslation(fr.get(a.slug)!, a, lang))).toEqual([]);
+    });
+    it('rubriques et exercices traduits', async () => {
+      expect(hasRubriques(ROOT, lang)).toBe(true);
+      expect(checkLearnExtras(readRubriques(ROOT), readRubriques(ROOT, lang), await readExercises(ROOT), readExerciseTexts(ROOT, lang), lang)).toEqual([]);
     });
   });
 });

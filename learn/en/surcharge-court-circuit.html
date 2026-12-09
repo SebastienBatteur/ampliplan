@@ -1,0 +1,103 @@
+<!--
+{
+  "title": "Overload and short circuit",
+  "pageTitle": "Overload and short circuit: what is the difference? — Ampliplan",
+  "description": "Overload or short circuit: causes, consequences, how the circuit breaker reacts to each one and how to tell which one tripped your circuit.",
+  "rubrique": "protections",
+  "order": 3,
+  "related": ["disjoncteur", "courbes-disjoncteur", "disjoncteur-qui-saute", "puissance-energie"],
+  "retenir": [
+    "An <strong>overload</strong> is a current slightly too high that lasts: too many appliances on the same circuit.",
+    "A <strong>short circuit</strong> is a direct contact between two conductors: the current becomes enormous in an instant.",
+    "An overload is cut by the thermal trip (in seconds or minutes, sometimes more than an hour for a small excess), a short circuit by the magnetic trip (in milliseconds).",
+    "A fault between the phase and the earth is a third case: it is the RCD that detects it best."
+  ],
+  "faq": [
+    { "q": "The circuit breaker tripped after the oven and the dishwasher had been running for a few minutes: what is happening?", "a": "That is typical of an overload: the two appliances together exceed the rating of the circuit, and the thermal trip cut off after a while. Avoid running them at the same time on this circuit. In an installation that complies with the current RGIE, the oven and the dishwasher each have their own dedicated circuit: have an electrician check this point." },
+    { "q": "The circuit breaker trips as soon as I switch it back on: overload or short circuit?", "a": "An immediate trip, even with the appliances unplugged, points to a short circuit or an insulation fault in the wiring. Leave the circuit off and call an electrician." },
+    { "q": "Can a multi-socket extension lead cause an overload?", "a": "Yes, and it can heat up even before the circuit breaker reacts if its cross-section is smaller than that of the circuit. Respect the maximum power stated on the multi-socket and avoid plugging several heating appliances into it." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "RGIE, Book 1: 2.6.4 (conventional non-tripping current), 4.4.3.2 (protection against overloads), 5.2.1.2 (dedicated circuits), 5.3.5.2 b (eight socket-outlets per circuit)." },
+    { "label": "Documentation from manufacturers of modular circuit breakers." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">People often say a circuit breaker has “tripped” without saying why. Yet it reacts to two very different faults: <strong>overload</strong> and <strong>short circuit</strong>. Telling them apart helps you understand what is happening in a circuit and react correctly when the power is cut.</p>
+
+<h2 id="surcharge">Overload: too many appliances at once</h2>
+<p>An <a href="lexique.html#surcharge">overload</a> occurs when a circuit is asked to carry more current than it is designed for, without there being any fault in the wiring. The current remains “reasonable” (a little above the rating, sometimes double), but it lasts.</p>
+<p>Example: a socket circuit protected at 20 A supplies a 2,000 W kettle, a 1,200 W microwave oven and a 2,000 W portable heater. The total <a href="puissance-energie.html">power</a> is 5,200 W, that is about 23 A at 230 V (power divided by voltage). The 2.5 mm² cable starts to heat up more than intended.</p>
+<p>The danger is not immediate, but it is real: a cable that is overloaded for a long time ages, its insulation deteriorates, the connections heat up. It is the <strong>thermal trip</strong> of the <a href="disjoncteur.html">circuit breaker</a> that deals with this. It reacts all the faster the greater the overload. In the example, the excess is small (about 15%): the thermal trip may let it go on for a long time, sometimes more than an hour, before cutting off. This is intentional: for each circuit breaker, the RGIE defines a current, slightly higher than its rating, that it must withstand for at least one hour without tripping (RGIE, 2.6.4), and the cable is chosen to withstand these excesses (RGIE, 4.4.3.2). This also avoids cutting off on a mere passing peak.</p>
+
+<h2 id="court-circuit">Short circuit: a direct contact</h2>
+<p>A <a href="lexique.html#court-circuit">short circuit</a> is a direct contact between two conductors at different voltages, typically the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a>, with no appliance between them to limit the current. Only the very low <a href="resistance-loi-ohm.html">resistance</a> of the cables opposes it, and the current rises in an instant to hundreds, or even thousands, of amperes.</p>
+<p>Typical causes: a nail or screw going through a cable in a wall, a loose wire touching another terminal in a box, a damaged appliance, a wiring mistake (phase and neutral connected directly).</p>
+<p>The danger is immediate: electric arc, molten metal spatter, sudden heating. The <strong>magnetic trip</strong> cuts off within a few milliseconds, as soon as the current exceeds its threshold (see <a href="courbes-disjoncteur.html">Curves B, C and D</a>). The circuit breaker must also have a sufficient <a href="lexique.html#pouvoir-de-coupure">breaking capacity</a> to interrupt this current without being destroyed.</p>
+
+<h2 id="comparaison">The two faults side by side</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 285" role="img" aria-label="Two circuits side by side. On the left, the overload: a 20 A circuit breaker supplies three appliances of 2,000 W, 1,200 W and 2,000 W, that is about 23 A, slightly above the rating; the thermal trip cuts off in seconds or minutes. On the right, the short circuit: the phase touches the neutral directly before the appliance, the current rises to hundreds or thousands of amperes and the magnetic trip cuts off within a few milliseconds.">
+    <rect class="box" x="15" y="15" width="295" height="255" rx="10"/>
+    <rect class="box" x="330" y="15" width="295" height="255" rx="10"/>
+    <text class="b" x="162" y="40" text-anchor="middle">Overload</text>
+    <text class="b" x="477" y="40" text-anchor="middle">Short circuit</text>
+    <path class="ph" d="M90 90 H262"/>
+    <path class="n" d="M90 150 H262"/>
+    <path class="thin" d="M136 90 V105 M136 135 V150 M196 90 V105 M196 135 V150 M256 90 V105 M256 135 V150"/>
+    <rect class="f-warn" x="110" y="105" width="52" height="30" rx="6"/>
+    <rect class="f-warn" x="170" y="105" width="52" height="30" rx="6"/>
+    <rect class="f-warn" x="230" y="105" width="52" height="30" rx="6"/>
+    <text class="s" x="136" y="124" text-anchor="middle">2,000 W</text>
+    <text class="s" x="196" y="124" text-anchor="middle">1,200 W</text>
+    <text class="s" x="256" y="124" text-anchor="middle">2,000 W</text>
+    <rect class="box" x="30" y="70" width="60" height="100" rx="8"/>
+    <text class="s" x="60" y="105" text-anchor="middle">MCB</text>
+    <text class="b" x="60" y="130" text-anchor="middle">20 A</text>
+    <text class="b t-bad" x="190" y="62" text-anchor="middle">about 23 A</text>
+    <text class="m" x="162" y="195" text-anchor="middle">Current slightly above the rating</text>
+    <text x="162" y="220" text-anchor="middle">Cut by: thermal trip</text>
+    <text class="m" x="162" y="240" text-anchor="middle">in seconds or minutes</text>
+    <path class="ph" d="M405 90 H585 V105"/>
+    <path class="n" d="M585 135 V150 H405"/>
+    <rect class="f-warn" x="560" y="105" width="50" height="30" rx="6"/>
+    <text class="s" x="585" y="124" text-anchor="middle">appliance</text>
+    <path class="bad" d="M470 90 V150 M480 114 l10 -6 l-4 10 l10 -6"/>
+    <path class="acc" d="M410 99 H461 V141 H410 M410 141 l8 -5 M410 141 l8 5"/>
+    <rect class="box" x="345" y="70" width="60" height="100" rx="8"/>
+    <text class="s" x="375" y="125" text-anchor="middle">MCB</text>
+    <text class="b t-bad" x="477" y="62" text-anchor="middle">hundreds to thousands of A</text>
+    <text class="m" x="470" y="170" text-anchor="middle">direct contact</text>
+    <text class="m" x="477" y="195" text-anchor="middle">Enormous current, in an instant</text>
+    <text x="477" y="220" text-anchor="middle">Cut by: magnetic trip</text>
+    <text class="m" x="477" y="240" text-anchor="middle">within a few milliseconds</text>
+  </svg>
+  <figcaption>Overload: a current slightly too strong that lasts, cut without hurry by the thermal trip. Short circuit: a direct contact that makes the current explode, cut within a few milliseconds by the magnetic trip.</figcaption>
+</figure>
+<table>
+  <thead><tr><th></th><th>Overload</th><th>Short circuit</th></tr></thead>
+  <tbody>
+    <tr><td>Cause</td><td>Too many appliances, appliance too powerful for the circuit</td><td>Direct contact between conductors, wiring fault</td></tr>
+    <tr><td>Current</td><td>Slightly above the rating</td><td>Tens of times the rating, or more</td></tr>
+    <tr><td>Danger</td><td>Gradual heating of the cable</td><td>Arc, sudden heating, fire</td></tr>
+    <tr><td>What cuts off</td><td>Thermal trip</td><td>Magnetic trip</td></tr>
+    <tr><td>Time</td><td>Seconds to minutes, sometimes more than an hour</td><td>A few milliseconds</td></tr>
+  </tbody>
+</table>
+
+<h2 id="defaut-terre">And the earth fault?</h2>
+<p>There is a third case: the phase touches a metal part connected to <a href="lexique.html#terre">earth</a>, for example the casing of a washing machine with a stripped internal wire. The fault current then flows away through the protective conductor and the earth electrode. Depending on the <a href="lexique.html#resistance-de-terre">earth electrode resistance</a>, this current may be too low to make the circuit breaker react, while making the casing dangerous to touch. This is precisely what the <a href="differentiel.html">RCD</a> detects, as it sees that part of the current is not coming back through the neutral.</p>
+
+<h2 id="reconnaitre">Recognising the fault when the circuit breaker has tripped</h2>
+<ul>
+  <li><strong>It tripped after a while</strong>, when several appliances were running: probably an overload. Unplug one or two appliances, then reset.</li>
+  <li><strong>It tripped instantly</strong> when an appliance was plugged in or switched on: probably a short circuit in that appliance or its cord. Do not use it again until it has been checked.</li>
+  <li><strong>It trips as soon as it is reset</strong>, even with nothing plugged in: a short circuit in the wiring is likely. Leave the circuit off and call an electrician.</li>
+  <li><strong>It is the RCD that tripped</strong>, not the circuit breaker: it is more likely an earth leakage. See <a href="differentiel-qui-saute.html">An RCD that trips</a>.</li>
+</ul>
+<p>For the full procedure, see <a href="disjoncteur-qui-saute.html">A circuit breaker that trips</a>.</p>
+
+<h2 id="prevenir">Prevention rather than cure</h2>
+<p>Good design avoids most overloads, and, in a dwelling, the RGIE requires several of its elements: a dedicated circuit for the washing machine, the tumble dryer, the dishwasher, the cooker, the hob, the oven and any fixed appliance of 2,600 W or more (RGIE, 5.2.1.2), at most eight socket-outlets (single or multiple) per circuit (RGIE, 5.3.5.2 b) and a <a href="section-des-cables.html">cable cross-section</a> suited to the rating. For short circuits, care taken over connections and over marking concealed cables remains the best prevention. And before any work: switch off the circuit and verify the absence of voltage.</p>

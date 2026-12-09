@@ -1,0 +1,97 @@
+<!--
+{
+  "title": "De weerstand en de wet van Ohm",
+  "pageTitle": "De weerstand en de wet van Ohm (U = R × I) — Ampliplan",
+  "description": "De elektrische weerstand in ohm en de wet van Ohm U = R × I, met concrete berekeningen: waterkoker, kabel van 1,5 mm², kortsluiting en menselijk lichaam.",
+  "rubrique": "bases",
+  "order": 4,
+  "related": ["courant", "puissance-energie", "chute-de-tension", "resistance-isolement"],
+  "retenir": [
+    "De weerstand (R) meet hoe moeilijk de stroom erdoor geraakt; hij wordt uitgedrukt in <strong>ohm</strong> (Ω).",
+    "Wet van Ohm: <strong>U = R × I</strong>, dus I = U ÷ R en R = U ÷ I.",
+    "Een kabel heeft meer weerstand naarmate hij <strong>langer</strong> en <strong>dunner</strong> is: dat is de oorsprong van de spanningsval.",
+    "Een weerstand van bijna nul tussen fase en nulgeleider is een kortsluiting: de stroom wordt enorm.",
+    "Men meet een weerstand alleen op een <strong>spanningsloze</strong> stroombaan."
+  ],
+  "faq": [
+    { "q": "Waarom warmt een te dunne kabel op?", "a": "Omdat zijn weerstand hoger is. De warmte die in een geleider ontstaat, is gelijk aan R × I²: bij dezelfde stroom warmt een kabel met een dubbele weerstand dubbel zoveel op. Daarom wordt de doorsnede gekozen volgens de stroom van de stroombaan." },
+    { "q": "Geldt de wet van Ohm voor een ledlamp of een lader?", "a": "Niet rechtstreeks. Ze beschrijft weerstanden, kabels en verwarmingstoestellen goed. Een led, een lader of een motor gedraagt zich complexer: hun stroom volgt niet zomaar de spanning. Voor die toestellen redeneert men eerder met het vermogen dat op het etiket staat." },
+    { "q": "Wat meet men met een ohmmeter op een installatie?", "a": "De continuïteit van de geleiders (een zeer kleine weerstand, bijvoorbeeld die van de aardingsdraad) en, met een speciaal toestel, de isolatieweerstand tussen geleiders, die integendeel zeer hoog moet zijn. Deze metingen gebeuren altijd met de stroombaan uitgeschakeld." }
+  ],
+  "sources": [
+    { "label": "Basishandboeken elektrotechniek (wet van Ohm, resistiviteit van koper, joule-effect)." },
+    { "label": "AREI, Boek 1 (installaties op lage en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Waarom warmt een waterkoker op, waarom doet een lange kabel de spanning dalen, waarom doet een kortsluiting de vermogensschakelaar in een flits uitschakelen? Dat alles wordt verklaard door de <a href="lexique.html#resistance">weerstand</a> en door een heel eenvoudige formule, de wet van Ohm, die spanning, stroom en weerstand met elkaar verbindt.</p>
+
+<h2 id="resistance">Wat is weerstand?</h2>
+<p>De weerstand, genoteerd als <strong>R</strong>, meet hoe moeilijk de stroom door een materiaal gaat. Hij wordt uitgedrukt in <a href="lexique.html#ohm">ohm</a> (symbool Ω, de Griekse letter omega). In het beeld van het water is het de nauwte van de buis: een dunne en lange buis remt het debiet meer af dan een brede en korte buis.</p>
+<p>Grootteordes:</p>
+<ul>
+  <li>enkele honderdsten tot enkele tienden van een ohm voor een koperdraad in huis;</li>
+  <li>enkele tientallen ohm voor het verwarmingselement van een waterkoker of een radiator;</li>
+  <li>miljoenen ohm (megohm, MΩ) voor een goed isolatiemateriaal tussen twee geleiders.</li>
+</ul>
+
+<h2 id="loi-ohm">De wet van Ohm: U = R × I</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 240" role="img" aria-label="Driehoek van de wet van Ohm: U bovenaan, R en I onderaan naast elkaar. Door de gezochte grootheid te verbergen, leest men de formule: U is gelijk aan R maal I, I is gelijk aan U gedeeld door R, R is gelijk aan U gedeeld door I. Voorbeeld van de waterkoker: 230 gedeeld door 8,7 geeft ongeveer 26 ohm.">
+    <path class="f-acc acc" d="M160 40 L260 210 H60 Z"/>
+    <path class="acc" d="M107 130 H213 M160 130 V210"/>
+    <text class="b" x="160" y="100" text-anchor="middle">U</text>
+    <text class="m" x="160" y="118" text-anchor="middle">volt</text>
+    <text class="b" x="124" y="170" text-anchor="middle">R</text>
+    <text class="m" x="124" y="188" text-anchor="middle">ohm</text>
+    <text class="b" x="196" y="170" text-anchor="middle">I</text>
+    <text class="m" x="196" y="188" text-anchor="middle">ampère</text>
+    <text class="m" x="320" y="40">Verberg de gezochte grootheid:</text>
+    <text class="b" x="320" y="85">U = R × I</text>
+    <text class="m" x="420" y="85">R naast I: vermenigvuldigen</text>
+    <text class="b" x="320" y="130">I = U ÷ R</text>
+    <text class="m" x="420" y="130">U boven R: delen</text>
+    <text class="b" x="320" y="175">R = U ÷ I</text>
+    <text class="m" x="420" y="175">waterkoker: 230 ÷ 8,7 ≈ 26 Ω</text>
+  </svg>
+  <figcaption>De driehoek van de wet van Ohm: verberg de grootheid die u zoekt, en de formule blijft over. Naast elkaar: vermenigvuldigen; boven elkaar: delen.</figcaption>
+</figure>
+<p>Voor een geleider of een weerstand zijn spanning, stroom en weerstand verbonden door:</p>
+<p><strong>U = R × I</strong> &nbsp; (volt = ohm × ampère)</p>
+<p>Men gebruikt ze in de drie richtingen:</p>
+<ul>
+  <li><strong>I = U ÷ R</strong>: bij dezelfde spanning is de stroom sterker naarmate de weerstand kleiner is;</li>
+  <li><strong>R = U ÷ I</strong>: men leidt de weerstand af uit een meting van spanning en stroom;</li>
+  <li><strong>U = R × I</strong>: de spanning die “verbruikt” wordt door een weerstand waar een stroom door gaat.</li>
+</ul>
+<p>Met water: bij dezelfde druk laat een smalle buis minder debiet door. Maar ook hier heeft de vergelijking een grens: in een elektrische draad zet de weerstand de energie om in <strong>warmte</strong>, wat een buis niet merkbaar doet.</p>
+
+<h2 id="bouilloire">Voorbeeld 1: de waterkoker</h2>
+<p>Een waterkoker van 2 000 W op 230 V vraagt ongeveer 8,7 A (zie <a href="courant.html">De stroom</a>). Zijn verwarmingsweerstand is dus:</p>
+<p>R = U ÷ I = 230 ÷ 8,7 ≈ <strong>26 Ω</strong></p>
+<p>Zou men dezelfde weerstand op 115 V aansluiten, dan zou de stroom gehalveerd worden (4,35 A), en het vermogen door vier gedeeld: het water zou ongeveer vier keer langer nodig hebben om op te warmen. Daarom moet een toestel op zijn nominale spanning gebruikt worden.</p>
+
+<h2 id="cable">Voorbeeld 2: de weerstand van een kabel</h2>
+<p>De weerstand van een draad hangt af van drie dingen: het materiaal, de lengte en de <a href="lexique.html#section">doorsnede</a>. Voor koper rekent men met een resistiviteit van ongeveer 0,0175 Ω voor een draad van 1 m lang en 1 mm² doorsnede, bij 20 °C. Vandaar de formule:</p>
+<p>R ≈ 0,0175 × lengte (m) ÷ doorsnede (mm²)</p>
+<p>Neem een stroombaan van 1,5 mm² met een lengte van 20 m. De stroom gaat heen via de fase en terug via de nulgeleider, samen 40 m draad:</p>
+<p>R ≈ 0,0175 × 40 ÷ 1,5 ≈ <strong>0,47 Ω</strong></p>
+<p>Voert deze stroombaan 10 A, dan is de spanning die in de kabel verloren gaat U = R × I = 0,47 × 10 ≈ <strong>4,7 V</strong>. Het toestel aan het einde krijgt nog maar ongeveer 225 V. Dat is de <a href="lexique.html#chute-de-tension">spanningsval</a>; men verkleint hem met een dikkere of kortere kabel. Zie <a href="chute-de-tension.html">De spanningsval</a>.</p>
+<p>De weerstand stijgt ook met de temperatuur: een warme kabel geleidt iets minder goed. Voor een kabel in gebruik rekent men eerder met 0,0225: dat is de waarde die Ampliplan gebruikt om de spanningsval te berekenen.</p>
+
+<h2 id="court-circuit">Voorbeeld 3: de kortsluiting</h2>
+<p>Bij een <a href="lexique.html#court-circuit">kortsluiting</a> raakt de fase de nulgeleider zonder toestel ertussen. Er blijft alleen de weerstand van de kabels en van het net over, enkele tienden van een ohm. Met 0,5 Ω in totaal:</p>
+<p>I = U ÷ R = 230 ÷ 0,5 = <strong>460 A</strong></p>
+<p>Dat is tientallen keren de normale stroom van een stroombaan. De <a href="disjoncteur.html">vermogensschakelaar</a> moet in een fractie van een seconde uitschakelen, voordat de kabels beschadigd raken. Hoe kleiner de weerstand van de lus, hoe hoger deze stroom.</p>
+
+<h2 id="corps">Voorbeeld 4: het menselijk lichaam</h2>
+<p>Het menselijk lichaam geleidt de stroom, met een weerstand die sterk varieert: hoger met een droge huid, veel lager met een natte huid of een groot contactoppervlak. Het is maar een grootteorde, geen zekere waarde: laten we 1 000 Ω onthouden. Op 230 V:</p>
+<p>I = 230 ÷ 1 000 = <strong>0,23 A</strong>, of 230 mA</p>
+<p>Dat ligt ruim boven de enkele tientallen milliampère die dodelijk kunnen zijn. Dat is de bestaansreden van de <a href="differentiel.html">differentiëlen</a> van 30 mA en van de <a href="lexique.html#terre">aarding</a>, en de reden waarom men altijd spanningsloos werkt.</p>
+
+<h2 id="chaleur">Weerstand en warmte</h2>
+<p>Elke weerstand waar een stroom door gaat, warmt op. Het vermogen dat in warmte omgezet wordt, is <strong>P = R × I²</strong> (joule-effect). Het kwadraat telt: de stroom verdubbelen vermenigvuldigt de warmte met vier. In de kabel van voorbeeld 2, bij 10 A: 0,47 × 10 × 10 ≈ 47 W die als warmte verloren gaat langs de muren. Bij 20 A zou dat bijna 190 W zijn. Om deze opwarming te beperken, wordt in een woning het kaliber begrensd volgens de doorsnede: ten hoogste 16 A voor een vermogensschakelaar op een stroombaan van 1,5 mm² (AREI, 4.4.1.4).</p>
+
+<h2 id="mesurer">Een weerstand meten</h2>
+<p>Men meet een weerstand met een ohmmeter (of een multimeter in de stand Ω), die zelf een kleine stroom stuurt. De meting gebeurt dus <strong>altijd op een uitgeschakelde stroombaan die spanningsloos bevonden is</strong>, anders kan het toestel vernield worden en is de meting fout. Op een installatie controleert men zo de <a href="continuite.html">continuïteit</a> van de beschermingsgeleiders en, met een speciaal toestel, de <a href="resistance-isolement.html">isolatieweerstand</a>.</p>

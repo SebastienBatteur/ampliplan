@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Der Überspannungsschutz: Prinzip, Nutzen, Einbau — Ampliplan</title>
+<meta name="description" content="Wie ein Überspannungsschutz Ihre Geräte vor Überspannungen durch Blitz und Netz schützt, wann er nützlich ist und wie er im Verteiler eingebaut wird.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/parafoudre.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/parafoudre.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Der Überspannungsschutz","description":"Wie ein Überspannungsschutz Ihre Geräte vor Überspannungen durch Blitz und Netz schützt, wann er nützlich ist und wie er im Verteiler eingebaut wird.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/parafoudre.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Der Überspannungsschutz","item":"https://ampliplan.org/de/apprendre/parafoudre.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Der Überspannungsschutz: Prinzip, Nutzen, Einbau — Ampliplan">
+<meta property="og:description" content="Wie ein Überspannungsschutz Ihre Geräte vor Überspannungen durch Blitz und Netz schützt, wann er nützlich ist und wie er im Verteiler eingebaut wird.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/parafoudre.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/parafoudre.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/parafoudre.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/parafoudre.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#protections">Schutzeinrichtungen</a></nav>
+  <article>
+  <h1>Der Überspannungsschutz</h1>
+  <p class="lead">Ein Gewitter zieht vorüber, und am nächsten Tag funktionieren die Internetbox, der Fernseher oder die Elektronikplatine des Heizkessels nicht mehr. Diese Ausfälle sind oft auf eine <strong>Überspannung</strong> zurückzuführen: einen plötzlichen und sehr kurzen Anstieg der Spannung im Netz. Der <strong>Überspannungsschutz</strong> ist das im Verteiler eingebaute Gerät, das diese Überspannungen begrenzt, bevor sie Ihre Geräte erreichen.</p>
+
+<h2 id="surtension">Woher kommen Überspannungen?</h2>
+<p>Die <a href="lexique.html#tension">Spannung</a> des Netzes beträgt normalerweise 230 V zwischen Phase und Neutralleiter. Eine transiente Überspannung ist eine Spitze, die mehrere tausend Volt erreichen kann, während einiger millionstel Sekunden. Ihre Hauptursachen:</p>
+<ul>
+  <li><strong>der Blitz</strong>, der in eine Freileitung oder in der Nähe des Gebäudes einschlägt: Selbst aus der Entfernung induziert er eine Überspannung in den Kabeln;</li>
+  <li><strong>die Schalthandlungen im Netz</strong>: Einschalten großer Lasten, Umschaltungen des Verteilnetzbetreibers.</li>
+</ul>
+<p>Diese Spitze ist zu kurz, um einen <a href="disjoncteur.html">Leitungsschutzschalter</a> oder eine <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> reagieren zu lassen, die den Strom und nicht die Spannung überwachen. Sie genügt jedoch, um elektronische Bauteile zu zerstören, von denen es in einem Haus immer mehr gibt.</p>
+
+<h2 id="principe">Das Prinzip des Überspannungsschutzes</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Prinzip des Überspannungsschutzes: Eine Überspannung kommt über das Netz auf der Phase und dem Neutralleiter an. Der Überspannungsschutz, zwischen diesen Leitern und der Erde angeschlossen, wird leitend und leitet die Überspannung zur Erde ab. Die Geräte erhalten nur noch eine begrenzte Spannung.">
+    <path class="bad" d="M25 60 H60 L68 25 L76 60 H110"/>
+    <text class="m t-bad" x="120" y="45">Überspannung</text>
+    <path class="bad" d="M140 68 H220 M220 68 l-7 -4 M220 68 l-7 4"/>
+    <path class="ph" d="M15 80 H520"/>
+    <path class="n" d="M15 120 H520"/>
+    <text class="m" x="20" y="98">Phase</text>
+    <text class="m" x="20" y="138">Neutralleiter</text>
+    <path class="ph" d="M275 80 V112 a8 8 0 0 1 0 16 V150"/>
+    <path class="n" d="M325 120 V150"/>
+    <circle class="f-ink" cx="275" cy="80" r="4"/>
+    <circle class="f-ink" cx="325" cy="120" r="4"/>
+    <rect class="box" x="250" y="150" width="100" height="50" rx="10"/>
+    <text class="b" x="300" y="180" text-anchor="middle">Ableiter</text>
+    <path class="pe" d="M300 200 V232"/>
+    <path class="pe2" d="M300 200 V232"/>
+    <path d="M280 236 H320 M286 243 H314 M293 250 H307"/>
+    <text class="m" x="330" y="248">Erde</text>
+    <path class="bad" d="M235 135 V225 M235 225 l-4 -8 M235 225 l4 -8"/>
+    <text class="m t-bad" x="245" y="248" text-anchor="end">Spitze zur Erde abgeleitet</text>
+    <path class="good" d="M420 60 H455 L463 45 L471 60 H505"/>
+    <text class="m t-good" x="463" y="35" text-anchor="middle">begrenzt</text>
+    <rect class="box" x="520" y="60" width="100" height="80" rx="10"/>
+    <text class="b" x="570" y="104" text-anchor="middle">Geräte</text>
+  </svg>
+  <figcaption>Im Normalbetrieb lässt der Überspannungsschutz nichts durch. Bei einer Überspannung wird er leitend und leitet die Spitze zur Erde ab: Die Geräte erhalten nur eine begrenzte Spannung.</figcaption>
+</figure>
+<p>Der <a href="lexique.html#parafoudre">Überspannungsschutz</a> wird zwischen den aktiven Leitern (Phasen und Neutralleiter) und der <a href="lexique.html#terre">Erde</a> angeschlossen. Im Normalbetrieb verhält er sich wie ein offener Stromkreis: Er lässt keinen Strom durch und verbraucht nichts. Sobald die Spannung eine bestimmte Schwelle überschreitet, wird er in einem Bruchteil einer Mikrosekunde leitend und leitet die Überspannung zur Erde ab. Die Spannung, die bei den Geräten ankommt, bleibt so auf ein Niveau begrenzt, das sie aushalten. Ist die Spitze vorbei, wird er wieder isolierend.</p>
+<p>Direkte Folge: <strong>Ein Überspannungsschutz ohne gute Erde verliert den Großteil seiner Wirksamkeit</strong>, da er die Energie hauptsächlich über sie abführt. Siehe <a href="mise-a-la-terre.html">Die Erdung</a>.</p>
+
+<h2 id="types">Die Typen von Überspannungsschutz</h2>
+<p>Üblicherweise teilt man Überspannungsschutzgeräte in drei Typen ein, die durch ihre Herstellungsnorm (und nicht durch die A.O.E.A.) festgelegt sind, je nach der Energie, die sie ableiten können, und dem Ort, an dem man sie einbaut:</p>
+<table>
+  <thead><tr><th>Typ</th><th>Aufgabe</th><th>Wo</th></tr></thead>
+  <tbody>
+    <tr><td>Typ 1</td><td>Eine sehr hohe Energie ableiten, verbunden mit einem nahen Blitzeinschlag</td><td>Anfang der Anlage, insbesondere bei einem Gebäude mit Blitzableiter</td></tr>
+    <tr><td>Typ 2</td><td>Allgemeiner Schutz gegen über das Netz übertragene Überspannungen</td><td>Hauptverteiler (der häufigste Fall in Wohnungen)</td></tr>
+    <tr><td>Typ 3</td><td>Feinschutz, so nah wie möglich an empfindlichen Geräten</td><td>Unterverteiler, Steckdose oder Gehäuse in der Nähe des Geräts</td></tr>
+  </tbody>
+</table>
+<p>Es gibt auch Überspannungsschutzgeräte für Telefon-, Daten- oder Antennenleitungen: Auch dort kann eine Überspannung eindringen.</p>
+
+<h2 id="quand">Wann ist er nützlich?</h2>
+<p>Ein Überspannungsschutz ist besonders sinnvoll:</p>
+<ul>
+  <li>in einer gewitterreichen Gegend oder an einem exponierten Standort, erhöht oder abgelegen;</li>
+  <li>wenn das Gebäude über eine <strong>Freileitung</strong> versorgt wird;</li>
+  <li>wenn das Gebäude einen Blitzableiter hat (dann ist ein Überspannungsschutz Typ 1 zu prüfen);</li>
+  <li>wenn das Haus teure oder unverzichtbare Geräte enthält: <a href="domotique-introduction.html">Hausautomation</a>, Wärmepumpe, Photovoltaik-Wechselrichter, Alarmanlage, medizinische Geräte, Computer für das Homeoffice.</li>
+</ul>
+<p>In einem unterirdisch angeschlossenen Haus in der Stadt ist das Risiko geringer, aber nicht null: Die Wahl bleibt eine Frage der Kosten des Überspannungsschutzes im Verhältnis zum Wert der geschützten Geräte. Die A.O.E.A. verlangt einen Schutz gegen Überspannungen „nach den Regeln des Fachs“ (A.O.E.A., 4.5.1), ohne genaue Fälle festzulegen, in denen ein Überspannungsschutz Pflicht wäre; sie verlangt auch, dass diese Einrichtungen so installiert werden, dass ihr Betrieb keine Gefahr darstellt. Bei einer Anlage im IT-System, wie es in einem Netz 3 × 230 V oft der Fall ist, sieht sie außerdem eine Überspannungsbegrenzungseinrichtung am Speisepunkt der Anlage vor, zwischen dem Erder und dem Neutralleiter oder einer Phase, wenn das erforderlich ist (A.O.E.A., 4.5.3); der Installateur oder die <a href="lexique.html#organisme-agree">zugelassene Stelle</a> sagt Ihnen, was für Ihre Anlage gilt.</p>
+
+<h2 id="installation">Im Verteiler</h2>
+<p>Der Überspannungsschutz Typ 2 ist ein Reiheneinbaugerät für den Verteiler, das am Anfang der Anlage eingebaut wird. Einige übliche Punkte der Ausführung:</p>
+<ul>
+  <li>ihm ist eine <strong>Schutzeinrichtung</strong> vorgeschaltet (Leitungsschutzschalter oder Sicherung, je nach Herstellerangaben), um ihn am Ende seiner Lebensdauer abzutrennen;</li>
+  <li>seine Anschlussleiter, insbesondere zur Erdungsschiene, sind <strong>so kurz wie möglich</strong>: Jeder Zentimeter Kabel verringert seine Wirksamkeit;</li>
+  <li>er hat eine <strong>Anzeige des Lebensdauerendes</strong>: Nachdem er mehrere Überspannungen abgeleitet hat, nutzt sich seine Patrone ab und muss ausgetauscht werden.</li>
+</ul>
+<p>Im <a href="lire-unifilaire.html">Einstrich-Schema</a> erscheint der Überspannungsschutz als Gerät des Hauptverteilers, mit der Erde verbunden. Siehe auch <a href="organiser-tableau.html">Einen Verteiler organisieren</a>.</p>
+
+<h2 id="limites">Was er nicht tut</h2>
+<ul>
+  <li>Er schützt nicht vor Überlasten oder Kurzschlüssen (das ist der Leitungsschutzschalter).</li>
+  <li>Er schützt Personen nicht vor einer Körperdurchströmung (das ist die Differenzstrom-Schutzeinrichtung mit der Erde).</li>
+  <li>Er schützt nicht vor einem direkten Blitzeinschlag in das Gebäude (das ist die Aufgabe eines Blitzableiters).</li>
+  <li>Er behebt keine dauerhafte Überspannung, zum Beispiel infolge einer Unterbrechung des Neutralleiters im Netz.</li>
+</ul>
+<p>Der Einbau eines Überspannungsschutzes ist eine Änderung des Verteilers: Lassen Sie ihn von einem Elektriker ausführen, bei spannungsfreier Anlage und festgestellter Spannungsfreiheit, und fragen Sie ihn dann, ob die Änderung im Sinne der A.O.E.A. wichtig ist: In diesem Fall wird sie vor ihrer Ingebrauchnahme von einer zugelassenen Stelle geprüft.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Der Überspannungsschutz schützt die <strong>Geräte</strong> vor kurzen und heftigen Überspannungen (Blitz, Schalthandlungen im Netz).</li><li>Er leitet die Überspannung zur <strong>Erde</strong> ab: Ohne gute Erdung verliert er den Großteil seiner Wirksamkeit.</li><li>Er ersetzt weder den Leitungsschutzschalter noch die Differenzstrom-Schutzeinrichtung, die vor anderen Fehlern schützen.</li><li>Er ist vor allem in exponierter Lage sinnvoll, bei einer Freileitung oder wenn das Haus viel Elektronik enthält (Hausautomation, Wärmepumpe, Photovoltaikmodule).</li><li>Er nutzt sich ab: Eine Kontrolllampe oder ein Sichtfenster zeigt an, wann die Patrone ausgetauscht werden muss.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Ist der Überspannungsschutz in Belgien Pflicht?</summary><div>Die A.O.E.A. verlangt, dass Personen und Güter vor Überspannungen (atmosphärische Phänomene, Schalthandlungen im Netz) „nach den Regeln des Fachs“ geschützt werden (A.O.E.A., 4.5.1), ohne eine Liste der Häuser aufzustellen, in denen ein Überspannungsschutz Pflicht wäre. Sie sieht lediglich im IT-System eine Überspannungsbegrenzungseinrichtung am Speisepunkt der Anlage „falls erforderlich“ vor (A.O.E.A., 4.5.3). Der Bedarf hängt also von der Lage und der Exposition der Anlage ab. Fragen Sie Ihren Installateur oder die zugelassene Stelle, was bei Ihnen gilt; in vielen Häusern ist es vor allem eine Entscheidung zum Schutz der Geräte.</div></details>
+    <details><summary>Genügt eine Steckdosenleiste mit „Überspannungsschutz“?</summary><div>Sie schützt örtlich die dort angeschlossenen Geräte, als Ergänzung. Sie schützt nicht den Rest der Anlage und ist gegen eine große, über das Netz ankommende Überspannung wenig wirksam. Ein Überspannungsschutz im Verteiler schützt das Ganze; beide können sich ergänzen.</div></details>
+    <details><summary>Schützt der Überspannungsschutz vor einem direkten Blitzeinschlag ins Haus?</summary><div>Nein, nicht allein. Der Schutz vor einem direkten Einschlag ist Sache eines Blitzableiters (äußere Blitzschutzanlage). Der Überspannungsschutz begrenzt die Überspannungen, die über die Kabel ankommen.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Nieder- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft (Kapitel 4.5, Schutz gegen Überspannungen).</li><li>Unterlagen der Hersteller von Überspannungsschutz-Reiheneinbaugeräten (Typen, Anschluss, Anzeige des Lebensdauerendes).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="liaisons-equipotentielles.html">← Die Potentialausgleichsverbindungen</a><span></span></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="mise-a-la-terre.html">Die Erdung</a><span>Wozu die Erde einer Anlage dient, Ringerder oder Staberder, Rolle von Erdungsschalter und Erdungsschiene und anzustrebende Werte des Erdungswiderstands.</span></li><li><a href="organiser-tableau.html">Den Verteiler ordnen</a><span>Haupt-FI-Schalter, 30-mA-Einrichtungen, Leitungsschutzschalter, Reserve, Beschriftungen: einen belgischen Verteiler klar, sicher und wartungsfreundlich ordnen.</span></li><li><a href="disjoncteur.html">Der Leitungsschutzschalter (und die Sicherung)</a><span>Wozu ein Leitungsschutzschalter dient, wie man Nennstrom und Ausschaltvermögen in kA liest und was ihn von den Sicherungen alter Anlagen unterscheidet.</span></li><li><a href="domotique-introduction.html">Hausautomation: die Grundlagen</a><span>Hausautomation verstehen: vom Stromstoßschalter zu vernetzten Relais, Draht- und Funkbus, was sich an der Verkabelung ändert, was die A.O.E.A. weiter verlangt.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Schutzeinrichtungen</h2><ul class="learn-list"><li><a href="disjoncteur.html">Der Leitungsschutzschalter (und die Sicherung)</a><span>Wozu ein Leitungsschutzschalter dient, wie man Nennstrom und Ausschaltvermögen in kA liest und was ihn von den Sicherungen alter Anlagen unterscheidet.</span></li><li><a href="courbes-disjoncteur.html">Die Charakteristiken B, C und D der Leitungsschutzschalter</a><span>Was der Buchstabe B, C oder D auf einem Leitungsschutzschalter bedeutet, die magnetischen Auslöseschwellen und welche Charakteristik bei Ihnen passt.</span></li><li><a href="surcharge-court-circuit.html">Überlast und Kurzschluss</a><span>Überlast oder Kurzschluss: Ursachen, Folgen, wie der Leitungsschutzschalter auf beide reagiert und wie man erkennt, was Ihren Stromkreis ausgelöst hat.</span></li><li><a href="differentiel.html">Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA)</a><span>Wie eine Differenzstrom-Schutzeinrichtung arbeitet, warum in Belgien 300 mA am Anfang und 30 mA für manche Stromkreise, und die Typen AC, A, F und B.</span></li><li><a href="mise-a-la-terre.html">Die Erdung</a><span>Wozu die Erde einer Anlage dient, Ringerder oder Staberder, Rolle von Erdungsschalter und Erdungsschiene und anzustrebende Werte des Erdungswiderstands.</span></li><li><a href="liaisons-equipotentielles.html">Die Potentialausgleichsverbindungen</a><span>Haupt- und zusätzliche Potentialausgleichsverbindungen: welche Leitungen und Metallteile mit der Erde verbunden werden und warum im Badezimmer.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,92 @@
+<!--
+{
+  "title": "De trapminuterie",
+  "pageTitle": "De trapminuterie: principe en aansluiting — Ampliplan",
+  "description": "De minuterie schakelt in voor een instelbare duur en daarna vanzelf uit: principe, bedrading met drukknoppen, instellingen en verschil met de teleruptor.",
+  "rubrique": "cablages",
+  "order": 6,
+  "related": ["telerupteur", "detecteur-de-mouvement", "organiser-tableau"],
+  "retenir": [
+    "Een minuterie schakelt de verlichting in bij een druk op een drukknop en <strong>schakelt ze vanzelf uit</strong> na een instelbare duur.",
+    "Zoals bij de teleruptor worden de drukknoppen <strong>parallel</strong> aangesloten en vragen ze elk maar twee geleiders.",
+    "Teleruptor: één druk schakelt in, een volgende schakelt uit. Minuterie: één druk schakelt in, de tijd schakelt uit.",
+    "De precieze aansluiting (de zogenaamde “3-draads-” of “4-draadsschakeling”, verlichte drukknoppen) hangt af van het model: de handleiding is doorslaggevend."
+  ],
+  "faq": [
+    { "q": "Kan ik een teleruptor door een minuterie vervangen?", "a": "Vaak wel, want beide worden bediend met parallelle drukknoppen en worden in het verdeelbord geplaatst. Kijk in de handleiding van de minuterie naar het aansluitschema en het toegelaten aantal verlichte drukknoppen, en laat de wijziging keuren als ze deel uitmaakt van werken die aan de keuring onderworpen zijn." },
+    { "q": "Het licht gaat uit terwijl ik nog op de trap ben: wat nu?", "a": "Verleng de duur met de instelknop van de minuterie, of druk opnieuw op een drukknop: de meeste minuteries starten dan de tijdvertraging opnieuw. Sommige modellen hebben ook een uitschakelwaarschuwing, die het licht dimt of laat knipperen voordat het uitgaat." },
+    { "q": "Minuterie of bewegingsmelder?", "a": "De minuterie vraagt een handeling (drukken), de melder schakelt in zodra hij iemand ziet. In een gemeenschappelijke trappenhal combineert men soms beide principes; in een kelder of een garage waar men de handen vol heeft, is de melder vaak handiger." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie (symbolen van het eendraadsschema)." },
+    { "label": "Documentatie van fabrikanten van modulaire minuteries (aansluiting, instellingen, verlichte drukknoppen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">In een trappenhal, een kelder of een gang van een appartementsgebouw vergeet men gemakkelijk het licht uit te doen. De <a href="lexique.html#minuterie">minuterie</a> lost het probleem op: een druk op een knop doet het licht branden, en het gaat vanzelf uit na een vooraf ingestelde tijd, bijvoorbeeld twee minuten.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Een trapminuterie is een toestel, meestal modulair en in het verdeelbord geplaatst, met een contact dat door een tijdvertraging gestuurd wordt. Ze wordt bediend met <a href="lexique.html#bouton-poussoir">drukknoppen</a>, zoals een <a href="telerupteur.html">teleruptor</a>:</p>
+<ol>
+  <li>u drukt op een knop: de minuterie krijgt een impuls en sluit haar contact;</li>
+  <li>de lamp gaat branden en de tijdvertraging start;</li>
+  <li>aan het einde van de ingestelde duur opent de minuterie haar contact en gaat de lamp uit.</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 235" role="img" aria-label="Tijdlijn van een minuterie: bovenaan krijgt de drukknop een korte druk; onderaan gaat de lamp branden op het moment van de druk, blijft branden gedurende de ingestelde duur, en gaat vanzelf uit aan het einde van die duur.">
+    <text class="b" x="110" y="70" text-anchor="end">Knop</text>
+    <text class="b" x="110" y="150" text-anchor="end">Lamp</text>
+    <path d="M125 80 H180 V50 H194 V80 H615"/>
+    <rect class="f-lit" x="180" y="120" width="340" height="50"/>
+    <path d="M125 170 H180 V120 H520 V170 H615"/>
+    <path class="thin dash" d="M180 50 V200 M520 112 V200"/>
+    <path class="acc" d="M186 195 H514 M186 195 l8 -5 M186 195 l8 5 M514 195 l-8 -5 M514 195 l-8 5"/>
+    <text class="t-acc" x="350" y="215" text-anchor="middle">ingestelde duur</text>
+    <text class="b" x="187" y="38" text-anchor="middle">1. impuls</text>
+    <text class="on-lit" x="350" y="150" text-anchor="middle">2. brandt, de tijd loopt</text>
+    <text class="b" x="520" y="105" text-anchor="middle">3. uitschakeling</text>
+    <text class="m" x="152" y="160" text-anchor="middle">uit</text>
+    <text class="m" x="567" y="160" text-anchor="middle">uit</text>
+  </svg>
+  <figcaption>Een korte druk volstaat: de minuterie doet de lamp branden, telt de ingestelde duur af en schakelt ze daarna vanzelf uit, zonder verdere druk.</figcaption>
+</figure>
+<p>Op de meeste modellen start een nieuwe druk terwijl het licht brandt de tijdvertraging opnieuw vanaf het begin: men zegt dat de minuterie herstartbaar is.</p>
+<p>Veel elektronische minuteries blijven ook aftellen als een knop ingedrukt blijft, klem zit of opzettelijk geblokkeerd wordt: het licht gaat dan toch uit. Dat is nuttig in de gemeenschappelijke delen van een appartementsgebouw, waar men niet elke knop in het oog houdt. Controleer die functie op de technische fiche als ze voor u belangrijk is.</p>
+
+<h2 id="difference">Teleruptor of minuterie: het verschil</h2>
+<table>
+  <thead><tr><th></th><th>Teleruptor</th><th>Minuterie</th></tr></thead>
+  <tbody>
+    <tr><td>Eén druk</td><td>Verandert de toestand: schakelt in als uit, schakelt uit als aan</td><td>Schakelt in (of start de duur opnieuw)</td></tr>
+    <tr><td>Uitschakeling</td><td>Met een nieuwe druk</td><td>Automatisch, aan het einde van de duur</td></tr>
+    <tr><td>Vergeten licht</td><td>Blijft branden</td><td>Gaat vanzelf uit</td></tr>
+    <tr><td>Typisch gebruik</td><td>Gang, hal, woonkamer met meerdere toegangen</td><td>Trappenhal, kelder, gemeenschappelijke delen</td></tr>
+  </tbody>
+</table>
+<p>De twee toestellen lijken in het verdeelbord op elkaar en worden op dezelfde manier bediend. Het gedrag verschilt: de teleruptor gehoorzaamt, de minuterie beslist over het uitschakelen. In een woning past de teleruptor bij kamers waar men blijft; de minuterie bij doorgangsruimten.</p>
+
+<h2 id="raccordement">De aansluiting</h2>
+<p>Het principe is hetzelfde als voor de teleruptor:</p>
+<ul>
+  <li><strong>bediening</strong>: de <a href="lexique.html#phase">fase</a> gaat naar elke drukknop; de andere klem van elke knop gaat naar de bedieningsingang van de minuterie. De knoppen staan parallel, met elk twee geleiders;</li>
+  <li><strong>voeding</strong>: de minuterie krijgt de fase en de <a href="lexique.html#neutre">nulgeleider</a>, want haar elektronica of haar tijdmotor moet permanent gevoed worden;</li>
+  <li><strong>vermogen</strong>: de uitgang van de minuterie vertrekt naar de lampen; nulgeleider en aarding gaan rechtstreeks naar elk lichtpunt.</li>
+</ul>
+<p>Veel minuteries laten twee aansluitingen toe, de “3-draadsschakeling” en de “4-draadsschakeling” genoemd, die verschillen in de manier waarop de drukknoppen en de lampen de geleiders delen. De keuze hangt onder meer af van de bestaande installatie en van de verlichte drukknoppen. De klemmen en de schema’s verschillen van fabrikant tot fabrikant: volg dat van de handleiding, zonder te improviseren.</p>
+<p>Vóór elke ingreep <strong>schakelt u de stroombaan uit in het verdeelbord, verhindert u dat ze per vergissing weer ingeschakeld wordt en gaat u de afwezigheid van spanning na</strong> met een geschikte tester, ook op de knoppen: in een appartementsgebouw kunnen ze gevoed worden door een andere stroombaan dan die van uw woning.</p>
+
+<h2 id="reglages">De gebruikelijke instellingen</h2>
+<ul>
+  <li><strong>Duur</strong>: instelbaar met een knop op de voorkant, doorgaans van enkele tientallen seconden tot meerdere minuten naargelang het model. Stel ze in op de werkelijke tijd van een verplaatsing, zonder overdrijven.</li>
+  <li><strong>Permanent aan</strong>: met een keuzeschakelaar kunt u vaak het licht permanent laten branden, voor een verhuizing of werken.</li>
+  <li><strong>Uitschakelwaarschuwing</strong>: op sommige modellen dimt of knippert het licht kort voordat het uitgaat, zodat u tijd hebt om opnieuw te drukken.</li>
+  <li><strong>Verlichte drukknoppen</strong>: hun verklikkers helpen om de knop in het donker te vinden, maar de minuterie aanvaardt er maar een beperkt aantal van; het staat in de handleiding.</li>
+</ul>
+
+<h2 id="lampes">Minuterie en ledlampen</h2>
+<p>Leds verdragen frequent inschakelen goed, wat ze een goede keuze maakt achter een minuterie. Controleer wel het vermogen en het type lampen dat de minuterie toelaat: de drivers van leds veroorzaken een grote inschakelstroom, en fabrikanten geven vaak een lager maximaal ledvermogen op dan voor klassieke lampen. Voor een trappenhal met tien spots van 6 W, samen 60 W, zijn de meeste modulaire minuteries geschikt, maar de handleiding blijft de referentie.</p>
+
+<h2 id="schema">Op het eendraadsschema</h2>
+<p>Bij zijn grafische symbolen voorziet het AREI een eigen symbool voor de minuterie, verschillend van dat van de teleruptor en dat van de drukknop. In Ampliplan plaatst u ze als een relais van het type minuterie, met de drukknoppen stroomopwaarts en de lichtpunten stroomafwaarts, zoals de teleruptor. Zie <a href="lire-unifilaire.html">Een eendraadsschema lezen</a>.</p>
+<p>Wilt u liever dat het licht zonder knop aangaat, zodra er iemand voorbijkomt, lees dan <a href="detecteur-de-mouvement.html">De bewegingsmelder</a>. Elke nieuwe installatie, net als elke belangrijke wijziging of uitbreiding, wordt gekeurd door een <a href="controle-organisme-agree.html">erkend organisme</a>.</p>

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Electrical voltage (U, in volts) explained — Ampliplan</title>
+<meta name="description" content="Electrical voltage, in volts: what it measures, why it is measured between two points, the values to know (230 V, 400 V, SELV) and its dangers.">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/tension.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/tension.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/tension.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/tension.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/tension.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/tension.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Voltage (U, in volts)","description":"Electrical voltage, in volts: what it measures, why it is measured between two points, the values to know (230 V, 400 V, SELV) and its dangers.","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/tension.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Voltage (U, in volts)","item":"https://ampliplan.org/en/apprendre/tension.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Electrical voltage (U, in volts) explained — Ampliplan">
+<meta property="og:description" content="Electrical voltage, in volts: what it measures, why it is measured between two points, the values to know (230 V, 400 V, SELV) and its dangers.">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/tension.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/tension.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/tension.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/tension.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#bases">Electricity basics</a></nav>
+  <article>
+  <h1>Voltage (U, in volts)</h1>
+  <p class="lead"><a href="lexique.html#tension">Voltage</a> is the quantity you read on every label: 230 V on a lamp, 12 V on a power supply, 400 V on a three-phase hob. It is what “pushes” current through the wires. Understanding what it represents, and between which points it is measured, is the key to working safely.</p>
+
+<h2 id="definition">A difference between two points</h2>
+<p>Voltage, written <strong>U</strong>, is measured in <a href="lexique.html#volt">volts</a> (V). It is also called “potential difference”, and the important word is <em>difference</em>: a voltage always exists <strong>between two points</strong>. Saying “this wire is at 230 V” is shorthand for “there are 230 V between this wire and the neutral (or earth)”.</p>
+<p>In the water analogy, voltage corresponds to the difference in pressure between two places in a pipe. If there is no difference, the water does not move, even if the pressure is high everywhere. Likewise, a bird perched on a single wire of a line has no current passing through it: its two feet are at the same potential.</p>
+<p>A voltage can exist without current. A socket with nothing plugged in has 230 V between its two holes, but no current flows until an appliance is plugged in. That is why a wire “at rest” can be dangerous.</p>
+
+<h2 id="valeurs">The values to know</h2>
+<table>
+  <thead><tr><th>Example</th><th>Voltage</th></tr></thead>
+  <tbody>
+    <tr><td>AA battery</td><td>1.5 V</td></tr>
+    <tr><td>USB charger</td><td>5 V (sometimes more with fast charging)</td></tr>
+    <tr><td>Car battery, LED strip power supply</td><td>12 V or 24 V</td></tr>
+    <tr><td>Socket, household lighting</td><td>230 V</td></tr>
+    <tr><td>Between two phases of a 3N × 400 V network</td><td>400 V</td></tr>
+    <tr><td>Distribution and transmission network lines</td><td>from a few thousand to several hundred thousand volts</td></tr>
+  </tbody>
+</table>
+<p>In Belgium, there are two types of network: 3N × 400 V (three phases and a neutral, 230 V between a phase and the neutral) and 3 × 230 V, without a neutral, where the 230 V is between two phases. Both are explained in <a href="alternatif-mono-tri.html">Alternating current, single-phase and three-phase</a>.</p>
+
+<h2 id="tbts">Safety extra-low voltage</h2>
+<p>Below a certain threshold, voltage cannot drive a dangerous current through the body. This threshold, called the conventional limit voltage, depends on the condition of the skin: for AC, 50 V for dry skin or skin damp with sweat, 25 V for wet skin and 12 V for a body immersed in water (RGIE, 2.4.1, table 2.3). <a href="lexique.html#tbts">SELV</a>, safety extra-low voltage, does not exceed this limit, even in the event of a fault. It is used for doorbells, some lighting, toys or equipment placed near water, where the lower values apply. It comes from a safety source, for example a safety transformer or a battery, and its circuits are separated from the 230 V circuits (RGIE, 4.2.5.3).</p>
+
+<h2 id="efficace">230 V: an “RMS” value</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Curve of the network voltage over two cycles: it rises to about 325 volts, goes back through zero, falls to minus 325 volts and rises again. A dotted line marks the RMS value of 230 volts, lower than the peak.">
+    <path d="M80 25 V255 M80 140 H610"/>
+    <text class="m" x="72" y="144" text-anchor="end">0 V</text>
+    <text class="m" x="88" y="22">U</text>
+    <text class="m" x="610" y="158" text-anchor="end">time</text>
+    <path class="thin dash" d="M80 40 H600"/>
+    <path class="acc dash" d="M80 69 H600"/>
+    <text class="m" x="600" y="34" text-anchor="end">peak: 325 V</text>
+    <text class="t-acc b" x="600" y="63" text-anchor="end">RMS: 230 V</text>
+    <polyline class="ph" points="80 140 88.1 120.5 96.3 101.7 104.4 84.4 112.5 69.3 120.6 56.9 128.8 47.6 136.9 41.9 145 40 153.1 41.9 161.3 47.6 169.4 56.9 177.5 69.3 185.6 84.4 193.8 101.7 201.9 120.5 210 140 218.1 159.5 226.3 178.3 234.4 195.6 242.5 210.7 250.6 223.1 258.8 232.4 266.9 238.1 275 240 283.1 238.1 291.3 232.4 299.4 223.1 307.5 210.7 315.6 195.6 323.8 178.3 331.9 159.5 340 140 348.1 120.5 356.3 101.7 364.4 84.4 372.5 69.3 380.6 56.9 388.8 47.6 396.9 41.9 405 40 413.1 41.9 421.3 47.6 429.4 56.9 437.5 69.3 445.6 84.4 453.8 101.7 461.9 120.5 470 140 478.1 159.5 486.3 178.3 494.4 195.6 502.5 210.7 510.6 223.1 518.8 232.4 526.9 238.1 535 240 543.1 238.1 551.3 232.4 559.4 223.1 567.5 210.7 575.6 195.6 583.8 178.3 591.9 159.5 600 140"/>
+    <path class="thin" d="M80 253 V263 M80 258 H340 M340 253 V263"/>
+    <text class="m" x="210" y="278" text-anchor="middle">one cycle (there are 50 per second)</text>
+  </svg>
+  <figcaption>The network voltage oscillates continuously. It rises to about 325 V, but its RMS value, the one multimeters show and the one used in calculations, is 230 V.</figcaption>
+</figure>
+<p>The network voltage is alternating: it oscillates 50 times per second between a positive and a negative value. The figure 230 V is not its maximum, but its <strong>RMS value</strong>: that of a direct voltage that would heat a resistance by exactly the same amount. In reality, the voltage rises to about <strong>325 V</strong> (230 × 1.414) in each half-cycle, then goes back through zero.</p>
+<p>It is the RMS value that multimeters show and that is used in all calculations (P = U × I, U = R × I). But the insulation of cables and appliances must withstand the peak value, and more. See also the page on the <a href="https://sbg-energy.com/frequence-50hz">50 Hz frequency</a>.</p>
+
+<h2 id="mesurer">Measuring a voltage</h2>
+<p>A voltage is measured with a voltmeter (or a multimeter on the V~ setting for AC) by placing the two probes on the two points to compare: <strong>in parallel</strong> with what is being measured, without disconnecting anything. On the network, this is a live measurement: it requires an instrument designed for this use (measurement category marked on the instrument, CAT III or higher), leads in good condition, and training. Without these, leave it to an electrician. Three measurements are typical on a socket or a circuit:</p>
+<ul>
+  <li>phase – neutral: about 230 V;</li>
+  <li>phase – earth: about 230 V on a 3N × 400 V network (on a 3 × 230 V network, about 133 V normally, but this value can vary);</li>
+  <li>neutral – earth: close to 0 V (on a 3N × 400 V network).</li>
+</ul>
+<p>To check that no voltage is present before working, use a suitable detector or tester, designed for this purpose, and check that it works before and after the measurement. Check all the conductors, and prevent the circuit from being switched back on during the work (circuit breaker locked or marked with a sign). A simple screwdriver tester is not enough to guarantee that a circuit is de-energised.</p>
+
+<h2 id="chute">Voltage drops along cables</h2>
+<p>A cable has a small <a href="resistance-loi-ohm.html">resistance</a>. When current flows through it, part of the voltage is “lost” along the way: this is the <a href="lexique.html#chute-de-tension">voltage drop</a>. On a long, small cross-section cable supplying a large appliance, it can become a problem (motor struggling, lighting dimming). It is limited by choosing a suitable cross-section: see <a href="chute-de-tension.html">Voltage drop</a>.</p>
+
+<h2 id="danger">Voltage and danger</h2>
+<p>It is voltage that pushes current through the human body if the body closes a circuit, for example between a phase and the floor. The higher the voltage and the wetter the skin, the stronger this current. Before any work, <strong>switch off the circuit at the board, prevent it from being switched back on and check that no voltage is present</strong> with a suitable instrument: it is the only way to be sure a wire is no longer dangerous.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>Voltage (U) is the “push” that makes current flow; it is measured in <strong>volts</strong> (V).</li><li>A voltage always exists <strong>between two points</strong>: phase and neutral, phase and earth, two phases.</li><li>At home: 230 V between phase and neutral; 400 V between two phases of a 3N × 400 V network.</li><li>230 V is an RMS value: the voltage actually rises to about 325 V in each half-cycle.</li><li>It is voltage that pushes current through the body: a live wire cannot be recognised by eye.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Why does my multimeter show 236 V and not 230 V?</summary><div>230 V is the nominal value of the network. The actual voltage varies by a few per cent depending on the time of day, the load in the neighbourhood and the distance from the transformer. A small difference is normal.</div></details>
+    <details><summary>What voltage is dangerous?</summary><div>The danger depends on the current passing through the body, and therefore on the voltage and the body’s resistance (dry or wet skin). The RGIE sets limit voltages according to the condition of the skin: 50 V AC for dry skin, 25 V for wet skin, 12 V for an immersed body (RGIE, 2.4.1). Safety extra-low voltage (SELV) stays below these limits. The 230 V in the house can kill.</div></details>
+    <details><summary>Can a wire that touches nothing be live?</summary><div>Yes. A wire connected to the phase is live even if no appliance is running: the voltage is there, only a closed circuit is missing for current to flow. If that circuit closes through your body, you get an electric shock.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy.</li><li>Basic electrical engineering textbooks (voltage, RMS value, peak value).</li><li><a href="https://sbg-energy.com/unites-electriques">Electrical units: sbg-energy.com</a></li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="electricite-c-est-quoi.html">← What is electricity?</a><a class="next" href="courant.html">Current (I, in amperes) →</a></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="courant.html">Current (I, in amperes)</a><span>Current in amperes: what it measures, the current of an LED lamp or a kettle, why it heats cables and trips a circuit breaker.</span></li><li><a href="resistance-loi-ohm.html">Resistance and Ohm’s law</a><span>Electrical resistance in ohms and Ohm’s law U = R × I, with practical calculations: kettle, 1.5 mm² cable, short circuit and human body.</span></li><li><a href="alternatif-mono-tri.html">Alternating current, single-phase and three-phase</a><span>AC at 50 Hz, 230 V single-phase, Belgian 3 × 230 V networks without neutral and 3N × 400 V, three-phase power, cos φ and volt-amperes explained.</span></li><li><a href="chute-de-tension.html">Voltage drop</a><span>Why the voltage falls at the end of a long cable, the simple formula to calculate it with a worked example, and what Ampliplan checks for each circuit.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Electricity basics</h2><ul class="learn-list"><li><a href="electricite-c-est-quoi.html">What is electricity?</a><span>Electricity explained simply: electrons, closed circuit, voltage, current and power, with the water analogy and its limits. The starting point.</span></li><li><a href="courant.html">Current (I, in amperes)</a><span>Current in amperes: what it measures, the current of an LED lamp or a kettle, why it heats cables and trips a circuit breaker.</span></li><li><a href="resistance-loi-ohm.html">Resistance and Ohm’s law</a><span>Electrical resistance in ohms and Ohm’s law U = R × I, with practical calculations: kettle, 1.5 mm² cable, short circuit and human body.</span></li><li><a href="puissance-energie.html">Power and energy (W, kWh)</a><span>Watts and kilowatt-hours without confusion: P = U × I, working out the consumption of a kettle, an LED lamp, standby, and reading the meter.</span></li><li><a href="alternatif-mono-tri.html">Alternating current, single-phase and three-phase</a><span>AC at 50 Hz, 230 V single-phase, Belgian 3 × 230 V networks without neutral and 3N × 400 V, three-phase power, cos φ and volt-amperes explained.</span></li><li><a href="serie-et-parallele.html">Series and parallel circuits</a><span>Series or parallel: what changes for voltage and current, why the lamps and sockets of a house are in parallel, and where series is found.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Smart roller shutters: modules, scenes — Ampliplan</title>
+<meta name="description" content="Making your roller shutters smart: modules behind the switch, scenes, wind and sun sensors, and wiring to plan (neutral and earth in the box).">
+<link rel="canonical" href="https://ampliplan.org/en/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/volets-domotique.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/volets-domotique.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Shutters and home automation","description":"Making your roller shutters smart: modules behind the switch, scenes, wind and sun sensors, and wiring to plan (neutral and earth in the box).","inLanguage":"en","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/en/apprendre/volets-domotique.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://ampliplan.org/en/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://ampliplan.org/en/apprendre/"},{"@type":"ListItem","position":3,"name":"Shutters and home automation","item":"https://ampliplan.org/en/apprendre/volets-domotique.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Smart roller shutters: modules, scenes — Ampliplan">
+<meta property="og:description" content="Making your roller shutters smart: modules behind the switch, scenes, wind and sun sensors, and wiring to plan (neutral and earth in the box).">
+<meta property="og:url" content="https://ampliplan.org/en/apprendre/volets-domotique.html">
+<meta property="og:locale" content="en_GB">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Guide</a>
+    <a href="./">Learn</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Source code</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Sponsor Ampliplan on GitHub Sponsors (optional)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Sponsor</span></a>
+    <a class="btn primary" href="../../app/">Open the app</a>
+    <details class="lang"><summary aria-label="Language : English"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>EN</summary><div class="lang-menu"><a href="../../apprendre/volets-domotique.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/volets-domotique.html" lang="nl" hreflang="nl">Nederlands</a><a href="./" aria-current="true" lang="en">English</a><a href="../../de/apprendre/volets-domotique.html" lang="de" hreflang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="./">Learn</a> › <a href="./#volets">Roller shutters and motorised openings</a></nav>
+  <article>
+  <h1>Shutters and home automation</h1>
+  <p class="lead">Roller shutters are often the first thing that gets automated in a house: opening them at daybreak, closing them at nightfall, lowering them when the sun beats down on one side of the house. <a href="lexique.html#domotique">Home automation</a> makes this possible, provided the wiring was designed for it. This article reviews the solutions and what needs to be planned in the walls.</p>
+
+<h2 id="solutions">Three ways to connect a shutter</h2>
+<ul>
+  <li><strong>A module behind the switch</strong>: a small unit that fits in the box of the shutter switch. The wall switch is connected to the module, which itself supplies the motor. The module communicates by Wi-Fi, <a href="lexique.html#zigbee">Zigbee</a> or another radio link. See <a href="relais-connectes.html">Smart relays</a>.</li>
+  <li><strong>A radio motor</strong>: the motor contains its own receiver. It receives a permanent supply (phase, neutral, earth) and obeys remote controls or a gateway.</li>
+  <li><strong>A wired bus system</strong>: shutter actuators in the board, a <a href="lexique.html#bus">bus</a> cable to the buttons, as with <a href="bus-knx.html">KNX</a>. Each motor receives a 4-conductor cable from the board.</li>
+</ul>
+<p>In all three cases, the motor itself does not change: it still has two directions, a neutral and an earth (see <a href="moteur-de-volet.html">The shutter motor and its limit switches</a>), and it must never receive both directions at the same time. Modules designed for shutters include this interlock.</p>
+
+<h2 id="module">How a module is connected</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 325" role="img" aria-label="Smart module in the box of the shutter switch: the wall switch is connected to the two inputs of the module; the module receives the phase and the neutral, present in the box together with the earth, and itself supplies the motor’s up and down wires; the neutral and the earth continue to the motor. The module communicates by radio with a gateway or an app, which also receives the wind and sun sensors.">
+    <rect class="box" x="150" y="20" width="160" height="40" rx="10"/>
+    <text x="230" y="45" text-anchor="middle">Gateway / app</text>
+    <rect class="box" x="400" y="20" width="80" height="40" rx="10"/>
+    <text x="440" y="45" text-anchor="middle">Wind</text>
+    <rect class="box" x="500" y="20" width="90" height="40" rx="10"/>
+    <text x="545" y="45" text-anchor="middle">Sun</text>
+    <path class="thin dash acc" d="M400 40 H310"/>
+    <path class="thin dash acc" d="M545 60 V80 H290 V60"/>
+    <path class="thin dash acc" d="M230 145 V60"/>
+    <text class="s t-acc" x="238" y="100">radio</text>
+    <rect class="thin dash" x="60" y="110" width="240" height="200" rx="10"/>
+    <text class="m" x="75" y="130">Switch box</text>
+    <rect class="box" x="75" y="145" width="80" height="45" rx="10"/>
+    <text class="s" x="115" y="172" text-anchor="middle">Switch</text>
+    <rect class="box" x="180" y="145" width="100" height="95" rx="10"/>
+    <text class="b" x="230" y="168" text-anchor="middle">Module</text>
+    <path class="thin" d="M155 160 H180 M155 175 H180"/>
+    <path class="ph" d="M55 220 H180"/>
+    <path class="n" d="M55 255 H420 M230 255 V240"/>
+    <circle class="f-ink" cx="230" cy="255" r="3"/>
+    <path class="pe" d="M55 285 H420"/>
+    <path class="pe2" d="M55 285 H420"/>
+    <text x="50" y="224" text-anchor="end">L</text>
+    <text x="50" y="259" text-anchor="end">N</text>
+    <text x="50" y="289" text-anchor="end">PE</text>
+    <text class="m" x="65" y="214">phase</text>
+    <text class="m" x="65" y="249">neutral</text>
+    <text class="m" x="65" y="279">earth</text>
+    <path class="rt" d="M280 180 H420"/>
+    <path class="rt" d="M280 205 H420"/>
+    <text class="m" x="308" y="174">up</text>
+    <text class="m" x="308" y="199">down</text>
+    <rect class="box" x="420" y="160" width="110" height="145" rx="10"/>
+    <text class="b" x="475" y="185" text-anchor="middle">Motor</text>
+    <path class="acc" d="M462 270 V225 M462 225 l-5 8 M462 225 l5 8"/>
+    <path class="acc" d="M488 225 V270 M488 270 l-5 -8 M488 270 l5 -8"/>
+  </svg>
+  <figcaption>The module fits behind the switch: it needs the neutral in the box to be supplied, and it alone controls up and down. The wind and sun sensors go through the gateway, which sends the orders to the module.</figcaption>
+</figure>
+<p>A typical shutter module has terminals for:</p>
+<ul>
+  <li>the supply: <a href="lexique.html#phase">phase</a> (L) and <a href="lexique.html#neutre">neutral</a> (N);</li>
+  <li>two inputs, connected to the outputs of the wall switch (or to two push buttons);</li>
+  <li>two outputs, to the motor’s up and down wires.</li>
+</ul>
+<p>The exact diagram depends on the manufacturer: some controls are switches, others are <a href="lexique.html#bouton-poussoir">push buttons</a>, and the module must be configured accordingly. Follow its instructions, and always switch off the circuit, prevent it from being switched back on and check that there is no voltage before opening the box.</p>
+<p>Once connected, the module is <strong>calibrated</strong>: it raises and lowers the shutter all the way and measures the times. It can then put the shutter at half height or 30% open, by stopping the motor at the right moment. If a limit switch is later readjusted, it must be recalibrated.</p>
+
+<h2 id="scenarios">Scenes</h2>
+<p>A scene is a rule: “when this happens, do that”. For shutters, the most common are:</p>
+<ul>
+  <li><strong>Schedule</strong>: open at 7 am on weekdays, at 9 am at the weekend.</li>
+  <li><strong>Sunrise and sunset</strong>: the time follows the seasons automatically.</li>
+  <li><strong>Presence simulation</strong>: during the holidays, opening and closing at slightly varying times.</li>
+  <li><strong>General closing</strong>: a “leaving” button closes all the shutters, like a <a href="commande-groupee-volets.html">group control</a>, without extra wires.</li>
+  <li><strong>Summer comfort</strong>: lowering the shutters on one side of the house when the sun beats down on it and the indoor temperature exceeds a threshold.</li>
+</ul>
+<p>Software such as Home Assistant makes it possible to combine these conditions. See the article on <a href="scenarios-home-assistant.html">scenes in Home Assistant</a>.</p>
+
+<h2 id="capteurs">Wind, sun and rain sensors</h2>
+<ul>
+  <li><strong>Sun sensor</strong> (light level): useful for the shutters and blinds on an exposed side of the house, to limit the heat.</li>
+  <li><strong>Wind sensor</strong> (anemometer): it automatically retracts awnings and external blinds when the wind picks up. For a roller shutter, wind is generally less critical.</li>
+  <li><strong>Rain sensor</strong>: it closes a roof dome or a roof window left open (see <a href="fenetre-motorisee.html">Motorised windows, domes and openings</a>).</li>
+</ul>
+<p>Beware of frost: a shutter stuck by ice must not be forced by an automatic scene. Many motors detect the obstacle and stop; check what yours provides for.</p>
+
+<h2 id="cablage">Preparing the wiring</h2>
+<p>Home automation is mostly prepared when the cables are pulled. For each shutter, it is common to plan:</p>
+<ul>
+  <li>in the <strong>switch box</strong>: the phase, the <strong>neutral</strong> and the <a href="lexique.html#terre">earth</a>, even if the conventional switch does not use them. Without a neutral, most modules cannot be supplied;</li>
+  <li>between the switch and the shutter: a 4-conductor cable (up, down, neutral, earth);</li>
+  <li>near the shutter box: an accessible <a href="lexique.html#boite-de-derivation">junction box</a>, where a module can also find room;</li>
+  <li>sufficiently <strong>deep</strong> boxes behind the switches, as a module takes up room behind the mechanism;</li>
+  <li>if a centralised solution is being considered, a cable from each shutter to the board, or a spare conduit for a bus cable. A bus cable only shares a cable or a conduit with 230 V conductors if its conductors are insulated, individually or by its sheath, for the highest voltage (RGIE, 5.2.1.3); for a bus at safety extra-low voltage, see also the separation rules in <a href="bus-knx.html#cable">Wired buses</a>. A separate conduit avoids the question.</li>
+</ul>
+<p>See also <a href="preparer-cablage-domotique.html">Preparing the wiring for home automation</a>. The modules and motors are still appliances connected to 230 V: they must be suitable for the use, installed in boxes, and the new installation, like any significant modification or extension, is inspected by an approved body.</p>
+  <section class="retenir"><h2 id="a-retenir">Key points</h2><ul><li>A <strong>smart shutter module</strong> is placed behind the switch or near the motor and replaces the switch’s contact.</li><li>Most modules need the <strong>neutral</strong> in the switch box: plan neutral and earth in every box.</li><li>A module is calibrated: it measures the up and down travel times to know the shutter’s position.</li><li>Scenes (time, sunrise, absence) and sensors (sun, wind, rain) make the shutters automatic; it is wise to keep a local control that works without the hub or the network.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Frequently asked questions</h2>
+    <details><summary>Can I make my existing shutters smart without rewiring everything?</summary><div>Often yes, if the box of the shutter switch contains the neutral: a module slips in behind the existing switch. Without a neutral, you need to pull a wire, choose a module that does without one if such a module exists for your case, or place the module near the motor, where the neutral is present.</div></details>
+    <details><summary>What happens if the Wi-Fi or the home-automation hub fails?</summary><div>With a properly installed module, the wall switch keeps working: it is connected to the module, which controls the motor locally. Only the scenes and remote control are lost. This is a point to check before buying.</div></details>
+    <details><summary>Is a wind sensor useful for roller shutters?</summary><div>It is above all essential for awnings and adjustable external blinds, which the wind can tear off. For roller shutters, a sun or temperature sensor is often more useful, to limit the heat in summer.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Sources</h2><ul><li>Documentation from manufacturers of home-automation shutter modules and radio motors.</li><li>RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy; 5.2.1.3 (circuits of different voltages in the same cable or conduit), 5.3.3.2 c (no single-pole control on the neutral).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In this section"><a class="prev" href="fenetre-motorisee.html">← Motorised windows, rooflights and openings</a><span></span></nav>
+  <section class="learn-more"><h2 id="complements">Related articles</h2><ul class="learn-list"><li><a href="preparer-cablage-domotique.html">Preparing the wiring for home automation</a><span>Building or renovating with home automation in mind: neutral in every box, star wiring, deep boxes, spare conduits, network, large board.</span></li><li><a href="scenarios-home-assistant.html">Scenes, sensors and Home Assistant</a><span>Creating home-automation scenes with sensors, choosing between local and cloud control, protecting your privacy and managing energy with Home Assistant.</span></li><li><a href="commande-groupee-volets.html">Controlling several shutters together</a><span>Controlling several roller shutters in one go: why not to put two motors in parallel, central control relays and control modules.</span></li><li><a href="sans-fil-zigbee-wifi.html">Zigbee, Z-Wave, Wi-Fi: wireless</a><span>Zigbee, Z-Wave, Wi-Fi, Thread and Matter explained: mesh, batteries, range, strengths and limits of each wireless protocol for home automation.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In the same section: Roller shutters and motorised openings</h2><ul class="learn-list"><li><a href="volet-roulant.html">Wiring a roller shutter</a><span>Wiring a shutter switch and a tubular motor: up, down, neutral and earth, wire colours, mistakes to avoid, exercise and single-line diagram.</span></li><li><a href="moteur-de-volet.html">The shutter motor and its limit switches</a><span>The tubular motor of a roller shutter: its 4 wires (up, down, neutral, earth), the limit switches, and why both directions must never be supplied.</span></li><li><a href="commande-groupee-volets.html">Controlling several shutters together</a><span>Controlling several roller shutters in one go: why not to put two motors in parallel, central control relays and control modules.</span></li><li><a href="fenetre-motorisee.html">Motorised windows, rooflights and openings</a><span>Wiring a dome rooflight, roof window or opening with a two-direction motor and an open / close control: same principle as a shutter, exercise and diagram.</span></li></ul></section>
+  <p class="note learn-note">These pages explain the principles. They replace neither the official RGIE text nor a qualified electrician. Before any work: switch the circuit off at the consumer unit, make sure nobody can switch it back on while you work, and check that no voltage is present with a suitable tester. A new installation, and any significant modification or extension (an added circuit, for example), is inspected by an approved body before it is put into use.</p>
+</main>
+<footer>Ampliplan — free and open source — <a href="./">Learn</a> — <a href="lexique.html">Glossary</a> — <a href="alertes.html">Check alerts</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">What Ampliplan checks in the RGIE (French)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Privacy</a> — <a href="../terms.html">Terms of use</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">source code</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

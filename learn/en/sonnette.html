@@ -1,0 +1,112 @@
+<!--
+{
+  "title": "The doorbell and its transformer",
+  "pageTitle": "Wiring a doorbell and its transformer — Ampliplan",
+  "description": "How a wired doorbell works: safety transformer, extra-low voltage, push button and bell, step-by-step wiring and common faults.",
+  "rubrique": "cablages",
+  "order": 11,
+  "related": ["telerupteur", "tension", "types-de-cables", "symboles-electriques"],
+  "retenir": [
+    "The classic doorbell works at <strong>extra-low voltage</strong>: a transformer steps the 230 V down to a few volts.",
+    "The <strong>safety</strong> transformer separates the doorbell circuit from the mains: in normal operation, the button outside does not carry 230 V.",
+    "The push button is in <strong>series</strong> with the bell, on the transformer’s secondary.",
+    "The 230 V side of the transformer is a circuit like any other: protected at the board, wired with the usual colours. The doorbell wires are kept separate from the 230 V wires.",
+    "Choose the transformer voltage according to the bell (stated by the manufacturer)."
+  ],
+  "faq": [
+    { "q": "What voltage for a doorbell?", "a": "The one stated on the bell or chime. Doorbell transformers often have several outputs of a few volts (for example 8 V and 12 V): you choose the output that matches the bell. Too low a voltage gives a weak sound; too high, it wears out the bell." },
+    { "q": "My doorbell no longer rings: where do I start?", "a": "First check that the circuit breaker of the transformer’s circuit is switched on. Next, look at the outside button, exposed to the rain: an oxidised contact is a common fault. Finally, the transformer itself may have failed; checking it on the 230 V side is done with the circuit switched off or by a qualified person." },
+    { "q": "Can a wired doorbell be replaced by a wireless model?", "a": "Yes. A battery-powered wireless doorbell needs no wiring. If the transformer is no longer used, have it removed or cleanly disconnected, and note the change in the installation file." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by FPS Economy." },
+    { "label": "Documentation from manufacturers of doorbell transformers and chimes." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">The doorbell is often the first set-up people take apart out of curiosity. It is also a good example of <strong>extra-low voltage</strong>: the button at the front door, exposed to the rain and touched by every visitor, is never connected to 230 V. A small transformer takes care of that.</p>
+
+<h2 id="principe">The principle</h2>
+<p>A wired doorbell has three components:</p>
+<ul>
+  <li>a <strong>doorbell transformer</strong>, often placed in the <a href="lexique.html#tableau-electrique">electrical board</a> (a DIN-rail module) or in a box near the bell;</li>
+  <li>a <a href="lexique.html#bouton-poussoir">push button</a>, next to the door;</li>
+  <li>a <strong>bell</strong> or a chime, inside.</li>
+</ul>
+<p>The transformer steps the mains <a href="lexique.html#tension">voltage</a> (230 V) down to a few volts. The button and the bell are connected <a href="serie-et-parallele.html">in series</a> on this low voltage: as long as nobody presses, the circuit is open; a press closes the circuit and the bell rings. Unlike the <a href="telerupteur.html">impulse relay</a>, nothing is kept in memory: the bell only works while the button is pressed.</p>
+<figure class="illu">
+  <svg viewBox="0 0 640 270" role="img" aria-label="Diagram of a doorbell. On the left, the 230 V mains side: the phase and the neutral run from the board to the transformer’s primary winding. The two windings are separated by a double insulation barrier. On the right, the extra-low-voltage doorbell side: the secondary winding, the push button and the bell form a loop in series; the button is open as long as nobody presses it.">
+    <text class="b" x="165" y="30" text-anchor="middle">Mains side: 230 V</text>
+    <text class="b t-acc" x="475" y="30" text-anchor="middle">Doorbell side: extra-low voltage</text>
+    <line class="thin dash" x1="320" y1="40" x2="320" y2="70"/>
+    <line class="thin dash" x1="320" y1="210" x2="320" y2="260"/>
+    <rect class="box" x="20" y="70" width="100" height="140" rx="10"/>
+    <text class="b" x="70" y="95" text-anchor="middle">Board</text>
+    <text x="112" y="115" text-anchor="end">L</text>
+    <text x="112" y="179" text-anchor="end">N</text>
+    <rect class="box" x="255" y="70" width="130" height="140" rx="10"/>
+    <text class="b" x="320" y="92" text-anchor="middle">Transformer</text>
+    <path d="M300 110 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16 a8 8 0 0 0 0 16"/>
+    <path d="M340 110 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16 a8 8 0 0 1 0 16"/>
+    <line x1="316" y1="105" x2="316" y2="185"/>
+    <line x1="324" y1="105" x2="324" y2="185"/>
+    <path class="ph" d="M120 110 H300"/>
+    <path class="n" d="M120 174 H300"/>
+    <text class="m" x="135" y="102">phase</text>
+    <text class="m" x="135" y="166">neutral</text>
+    <path d="M340 110 H430"/>
+    <circle cx="430" cy="110" r="3"/>
+    <circle cx="480" cy="110" r="3"/>
+    <path d="M425 98 H485 M455 98 V84 M447 84 H463"/>
+    <text class="m" x="455" y="72" text-anchor="middle">Push button</text>
+    <path d="M480 110 H575 V130"/>
+    <rect class="box" x="530" y="130" width="90" height="70" rx="10"/>
+    <text class="b" x="575" y="170" text-anchor="middle">Bell</text>
+    <path d="M340 174 V230 H575 V200"/>
+    <text class="m" x="165" y="255" text-anchor="middle">circuit protected at the board</text>
+    <text class="m" x="480" y="255" text-anchor="middle">a few volts, separated from the mains</text>
+  </svg>
+  <figcaption>The transformer separates two worlds: the 230 V stays on the left, in the board; the door button and the bell, in series, see only a few volts. The bell rings only when the button is pressed.</figcaption>
+</figure>
+
+<h2 id="tbts">Safety extra-low voltage</h2>
+<p>The RGIE speaks of extra-low voltage up to 50 V AC. A doorbell works well below that, with a few volts. Voltage alone is not enough, though: this circuit must also be unable to receive 230 V by accident.</p>
+<p>That is the role of the <strong>safety transformer</strong>. Its two windings are separated by reinforced insulation: even in the event of an internal fault, the 230 V does not pass to the doorbell side. A circuit supplied in this way, separated from the mains and from earth, is called <a href="lexique.html#tbts">SELV</a> (safety extra-low voltage). Its live parts are connected neither to earth nor to another circuit. With a voltage of a few volts (at most 25 V AC on dry skin, 12 V on wet skin), the RGIE does not require additional protection against direct contact (RGIE, 4.2.2.2): this is what allows a simple button to be used outside and thin wire for the doorbell.</p>
+<p>A safety transformer bears a specific symbol on its casing. Do not use an old charger or just any power supply instead: nothing guarantees the same separation.</p>
+
+<h2 id="deux-cotes">The two sides of the transformer</h2>
+<table>
+  <thead><tr><th></th><th>Mains side (primary)</th><th>Doorbell side (secondary)</th></tr></thead>
+  <tbody>
+    <tr><td>Voltage</td><td>230 V</td><td>A few volts (depending on the output chosen)</td></tr>
+    <tr><td>Connected to</td><td>Phase and neutral of a circuit protected at the board</td><td>Push button and bell, in series</td></tr>
+    <tr><td>Cable</td><td>Usual installation cable, standard colours</td><td>Bell wire or small signal cable</td></tr>
+    <tr><td>Working on it</td><td>Circuit switched off at the board, absence of voltage verified</td><td>No significant electrical danger, but switch off anyway</td></tr>
+  </tbody>
+</table>
+<p>The primary is supplied by a circuit protected by a circuit breaker and an RCD, like any appliance. The doorbell wires must be kept separate from the 230 V conductors. The RGIE accepts three ways of doing this (RGIE, 4.2.5.3 c): a gap of at least 10 mm between the two, additional insulation around the doorbell wires (sheath, separate conduit), or doorbell wires insulated for the highest voltage present if they share a cable or a conduit with the 230 V. Ordinary bell wire is generally not designed for this: do not slip it into a conduit that contains 230 V.</p>
+
+<h2 id="cablage">Wiring a doorbell step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> that will supply the transformer, prevent it from being switched back on during the work and check that there is no voltage with a suitable tester.</li>
+  <li>Connect the transformer’s <strong>primary</strong> to the <a href="lexique.html#phase">phase</a> and the <a href="lexique.html#neutre">neutral</a> (terminals marked on the casing, often 230 V or L and N).</li>
+  <li>Choose the <strong>secondary output</strong> that matches the bell’s voltage (stated on the bell or in its instructions).</li>
+  <li>Connect one secondary terminal to one terminal of the bell.</li>
+  <li>Connect the other secondary terminal to the push button, then the button to the bell’s second terminal.</li>
+  <li>Switch the power back on and try it.</li>
+</ol>
+<p>To ring from two doors, two buttons are placed in parallel: each one closes the same circuit. Some chimes have separate inputs to give a different sound depending on the door: in that case, follow the instructions.</p>
+
+<h2 id="pannes">Common faults</h2>
+<ul>
+  <li><strong>Nothing rings</strong>: circuit breaker tripped, broken wire, oxidised button, or failed transformer.</li>
+  <li><strong>The bell buzzes faintly</strong>: voltage too low (wrong transformer output) or poor contact.</li>
+  <li><strong>The bell rings non-stop</strong>: button stuck or button wires touching, often because of damp.</li>
+</ul>
+
+<h2 id="modernes">Modern doorbells and video door phones</h2>
+<p>Video door phones and smart doorbells often have their own power supply, and sometimes a specific cable between the door and the indoor screen. Some models reuse the transformer and wires of an old doorbell, others do not: the manufacturer’s instructions state the voltage and power required. Finally, a battery-powered wireless doorbell needs no wiring at all.</p>
+
+<h2 id="schemas">In diagrams</h2>
+<p>On the <a href="lexique.html#schema-unifilaire">single-line diagram</a>, the transformer is drawn under the circuit that supplies it, followed by the push button and the bell. In Ampliplan, add a transformer under the circuit’s cable, then a push button and a bell; the bell symbol is one of the RGIE symbols. See <a href="symboles-electriques.html">Electrical symbols</a>.</p>

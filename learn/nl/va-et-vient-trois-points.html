@@ -1,0 +1,182 @@
+<!--
+{
+  "title": "Bedienen vanaf drie of meer plaatsen (kruisschakelaar)",
+  "pageTitle": "Bediening op drie plaatsen: kruisschakelaar bekabelen — Ampliplan",
+  "description": "Een lamp bedienen vanaf drie of meer plaatsen: rol van de kruisschakelaar op de wisseldraden, bekabeling, fouten en wanneer een teleruptor beter is.",
+  "rubrique": "cablages",
+  "order": 4,
+  "exercise": "va-et-vient-trois-points",
+  "related": ["va-et-vient", "telerupteur", "lire-unifilaire"],
+  "retenir": [
+    "Voor een derde bedieningspunt behoudt men de twee wisselschakelaars aan de uiteinden en voegt men een <strong>kruisschakelaar</strong> in op de wisseldraden.",
+    "De kruisschakelaar heeft vier klemmen: twee krijgen de wisseldraden van de eerste wisselschakelaar, twee vertrekken naar de tweede.",
+    "Elk bijkomend punt vraagt een kruisschakelaar meer, altijd geplaatst tussen de twee wisselschakelaars.",
+    "Vanaf meer dan drie punten is een teleruptor meestal eenvoudiger en goedkoper om te bekabelen."
+  ],
+  "faq": [
+    { "q": "Kruisschakelaar, tussenschakelaar, omkeerschakelaar: is dat hetzelfde toestel?", "a": "In de omgangstaal wel: volgens de catalogi en de streken heet de tussenschakelaar met vier klemmen kruisschakelaar, tussenschakelaar of omkeerschakelaar; de symbolen van het AREI noemen hem “kruisschakelaar”. Controleer op de technische fiche dat hij wel vier klemmen heeft en dient om vanaf drie of meer plaatsen te bedienen." },
+    { "q": "Mag men de kruisschakelaar aan het begin of aan het einde van de keten plaatsen?", "a": "Nee. Aan beide uiteinden moeten wisselschakelaars staan: de ene krijgt de fase op zijn gemeenschappelijke klem, de andere stuurt de lampdraad vanaf zijn gemeenschappelijke klem. De kruisschakelaars komen altijd tussen de twee, op de wisseldraden." },
+    { "q": "Hoeveel kruisschakelaars mag men plaatsen?", "a": "In theorie evenveel als er bijkomende bedieningspunten zijn. In de praktijk voegt elke kruisschakelaar wisseldraden toe die getrokken moeten worden en verbindingen die gemaakt moeten worden; vanaf vier punten kiezen de meeste elektriciens voor een teleruptor." }
+  ],
+  "sources": [
+    { "label": "AREI, Boek 1 (installaties op laagspanning en zeer lage spanning), versie 2026: officiële tekst gepubliceerd door de FOD Economie." },
+    { "label": "Documentatie van fabrikanten van schakelmateriaal (kruisschakelaars, merking van de klemmen)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Een lange gang met drie deuren, een doorloopkamer, een trap over drie verdiepingen: soms moet dezelfde lamp bediend worden vanaf <strong>drie of meer plaatsen</strong>. De <a href="va-et-vient.html">wisselschakeling</a> volstaat dan niet meer, maar het volstaat er één toestel aan toe te voegen: de <a href="lexique.html#inverseur">kruisschakelaar</a>.</p>
+
+<h2 id="principe">Het principe</h2>
+<p>Men vertrekt van een klassieke wisselschakeling: de <a href="lexique.html#phase">fase</a> op de gemeenschappelijke klem van de eerste schakelaar, twee <a href="lexique.html#navette">wisseldraden</a> tussen de twee schakelaars, de lampdraad op de gemeenschappelijke klem van de tweede. Voor een derde punt onderbreekt men de twee wisseldraden en voegt men de kruisschakelaar in het midden in.</p>
+<p>De kruisschakelaar heeft twee standen:</p>
+<ul>
+  <li><strong>recht</strong>: wisseldraad 1 loopt door op wisseldraad 1, wisseldraad 2 op wisseldraad 2;</li>
+  <li><strong>gekruist</strong>: de wisseldraden worden verwisseld, 1 gaat verder op 2 en 2 op 1.</li>
+</ul>
+<p>De wisseldraden verwisselen komt neer op de toestand van de lamp omkeren. Zo verandert elk van de drie bedieningen de toestand van de lamp, ongeacht de stand van de twee andere. In de oefening hieronder worden de acht combinaties nagegaan.</p>
+
+<h2 id="bornes">De klemmen van de kruisschakelaar</h2>
+<p>De kruisschakelaar heeft <strong>vier klemmen</strong>, gegroepeerd per paar: een ingangspaar (de twee wisseldraden die van de eerste wisselschakelaar komen) en een uitgangspaar (de twee wisseldraden naar de tweede). De merking hangt af van de fabrikant: cijfers, pijlen, of paren aan weerszijden van het mechanisme. Het schema op de achterkant van het toestel of de handleiding toont welke klemmen een paar vormen; dat is het belangrijkste punt van de schakeling.</p>
+<p>In de oefening krijgen klemmen 1 en 2 de wisseldraden van wisselschakelaar 1, en vertrekken klemmen 3 en 4 naar wisselschakelaar 2. In rechte stand is 1 verbonden met 3 en 2 met 4; in gekruiste stand 1 met 4 en 2 met 3.</p>
+
+<figure class="illu">
+  <svg viewBox="0 0 640 215" role="img" aria-label="De twee standen van de kruisschakelaar. Rechte stand: klem 1 is verbonden met klem 3 en klem 2 met klem 4. Gekruiste stand: klem 1 is verbonden met klem 4 en klem 2 met klem 3. De wisseldraden van wisselschakelaar 1 komen binnen op klemmen 1 en 2, die van wisselschakelaar 2 vertrekken vanaf klemmen 3 en 4.">
+    <text class="b" x="170" y="35" text-anchor="middle">Rechte stand</text>
+    <rect class="box" x="90" y="50" width="160" height="120" rx="10"/>
+    <circle cx="112" cy="85" r="3"/>
+    <circle cx="112" cy="135" r="3"/>
+    <circle cx="228" cy="85" r="3"/>
+    <circle cx="228" cy="135" r="3"/>
+    <line x1="115" y1="85" x2="225" y2="85"/>
+    <line x1="115" y1="135" x2="225" y2="135"/>
+    <text class="s" x="112" y="75" text-anchor="middle">1</text>
+    <text class="s" x="112" y="125" text-anchor="middle">2</text>
+    <text class="s" x="228" y="75" text-anchor="middle">3</text>
+    <text class="s" x="228" y="125" text-anchor="middle">4</text>
+    <path class="rt" d="M30 85 H90"/>
+    <path class="rt" d="M30 135 H90"/>
+    <path class="rt" d="M250 85 H300"/>
+    <path class="rt" d="M250 135 H300"/>
+    <text class="m" x="60" y="160" text-anchor="middle">ingang</text>
+    <text class="m" x="275" y="160" text-anchor="middle">uitgang</text>
+    <text x="170" y="195" text-anchor="middle">1 → 3, 2 → 4</text>
+    <text class="b" x="490" y="35" text-anchor="middle">Gekruiste stand</text>
+    <rect class="box" x="410" y="50" width="160" height="120" rx="10"/>
+    <circle cx="432" cy="85" r="3"/>
+    <circle cx="432" cy="135" r="3"/>
+    <circle cx="548" cy="85" r="3"/>
+    <circle cx="548" cy="135" r="3"/>
+    <line x1="435" y1="87" x2="545" y2="133"/>
+    <line x1="435" y1="133" x2="545" y2="87"/>
+    <text class="s" x="432" y="75" text-anchor="middle">1</text>
+    <text class="s" x="432" y="125" text-anchor="middle">2</text>
+    <text class="s" x="548" y="75" text-anchor="middle">3</text>
+    <text class="s" x="548" y="125" text-anchor="middle">4</text>
+    <path class="rt" d="M350 85 H410"/>
+    <path class="rt" d="M350 135 H410"/>
+    <path class="rt" d="M570 85 H620"/>
+    <path class="rt" d="M570 135 H620"/>
+    <text class="m" x="380" y="160" text-anchor="middle">ingang</text>
+    <text class="m" x="595" y="160" text-anchor="middle">uitgang</text>
+    <text x="490" y="195" text-anchor="middle">1 → 4, 2 → 3</text>
+  </svg>
+  <figcaption>De wisseldraden van wisselschakelaar 1 komen aan op klemmen 1 en 2, die van wisselschakelaar 2 vertrekken vanaf klemmen 3 en 4. In gekruiste stand verwisselt de kruisschakelaar de twee wisseldraden: de lamp verandert van toestand.</figcaption>
+</figure>
+<h2 id="fils">De rol van elke draad</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Bekabelingsschema van een bediening vanaf drie plaatsen: de fase gaat van het verdeelbord naar de gemeenschappelijke klem C van wisselschakelaar 1; twee wisseldraden gaan van zijn klemmen 1 en 2 naar klemmen 1 en 2 van de kruisschakelaar; twee wisseldraden vertrekken vanaf klemmen 3 en 4 van de kruisschakelaar naar klemmen 1 en 2 van wisselschakelaar 2; de lampdraad vertrekt vanaf de gemeenschappelijke klem C van wisselschakelaar 2 naar de lamp; de nulgeleider en de aarding gaan van het verdeelbord naar de lamp. De kruisschakelaar staat in rechte stand en de lamp brandt.">
+    <rect class="box" x="15" y="40" width="90" height="230" rx="10"/>
+    <text class="b" x="60" y="66" text-anchor="middle">Bord</text>
+    <text x="95" y="87" text-anchor="end">L</text>
+    <text x="95" y="220" text-anchor="end">N</text>
+    <text x="95" y="257" text-anchor="end">PE</text>
+    <rect class="box" x="195" y="20" width="110" height="110" rx="10"/>
+    <text class="b" x="250" y="42" text-anchor="middle">Wisselsch. 1</text>
+    <circle cx="213" cy="82" r="3"/>
+    <circle cx="288" cy="66" r="3"/>
+    <circle cx="288" cy="98" r="3"/>
+    <line x1="213" y1="82" x2="285" y2="67"/>
+    <text class="s" x="213" y="104" text-anchor="middle">C</text>
+    <text class="s" x="288" y="57" text-anchor="middle">1</text>
+    <text class="s" x="288" y="117" text-anchor="middle">2</text>
+    <rect class="box" x="345" y="20" width="90" height="110" rx="10"/>
+    <text class="b" x="390" y="42" text-anchor="middle">Kruissch.</text>
+    <circle cx="362" cy="66" r="3"/>
+    <circle cx="362" cy="98" r="3"/>
+    <circle cx="418" cy="66" r="3"/>
+    <circle cx="418" cy="98" r="3"/>
+    <line x1="365" y1="66" x2="415" y2="66"/>
+    <line x1="365" y1="98" x2="415" y2="98"/>
+    <text class="s" x="362" y="57" text-anchor="middle">1</text>
+    <text class="s" x="362" y="117" text-anchor="middle">2</text>
+    <text class="s" x="418" y="57" text-anchor="middle">3</text>
+    <text class="s" x="418" y="117" text-anchor="middle">4</text>
+    <rect class="box" x="475" y="20" width="110" height="110" rx="10"/>
+    <text class="b" x="530" y="42" text-anchor="middle">Wisselsch. 2</text>
+    <circle cx="492" cy="66" r="3"/>
+    <circle cx="492" cy="98" r="3"/>
+    <circle cx="567" cy="82" r="3"/>
+    <line x1="567" y1="82" x2="495" y2="67"/>
+    <text class="s" x="492" y="57" text-anchor="middle">1</text>
+    <text class="s" x="492" y="117" text-anchor="middle">2</text>
+    <text class="s" x="567" y="104" text-anchor="middle">C</text>
+    <rect class="box" x="450" y="180" width="170" height="95" rx="10"/>
+    <circle class="f-lit" cx="535" cy="222" r="22"/>
+    <path d="M518 205 L552 239 M518 239 L552 205"/>
+    <text class="b" x="535" y="266" text-anchor="middle">Lamp</text>
+    <path class="ph" d="M105 82 H195"/>
+    <path class="rt" d="M305 66 H345"/>
+    <path class="rt" d="M305 98 H345"/>
+    <path class="rt" d="M435 66 H475"/>
+    <path class="rt" d="M435 98 H475"/>
+    <path class="rt" d="M585 82 H610 V180"/>
+    <path class="n" d="M105 215 H450"/>
+    <path class="pe" d="M105 252 H450"/>
+    <path class="pe2" d="M105 252 H450"/>
+    <text class="m" x="112" y="76">fase (bruin)</text>
+    <text class="m" x="325" y="150" text-anchor="middle">wisseldraden</text>
+    <text class="m" x="455" y="150" text-anchor="middle">wisseldraden</text>
+    <text class="m" x="602" y="165" text-anchor="end">lampdraad</text>
+    <text class="m" x="115" y="207">nulgeleider (blauw)</text>
+    <text class="m" x="115" y="244">aarding (groen-geel)</text>
+  </svg>
+  <figcaption>De kruisschakelaar is in het midden van de wisseldraden ingevoegd. Hier staat hij in rechte stand en staan beide wisselschakelaars op wisseldraad 1: de lamp brandt. Eender welke van de drie bedieningen omzetten doet ze uitgaan.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Draad</th><th>Van → naar</th><th>Gebruikelijke kleur</th></tr></thead>
+  <tbody>
+    <tr><td>Fase</td><td>Verdeelbord → gemeenschappelijke klem van wisselschakelaar 1</td><td>Bruin (of zwart, grijs)</td></tr>
+    <tr><td>Wisseldraden (2)</td><td>Wisselschakelaar 1 → kruisschakelaar (ingangspaar)</td><td>Zwart en grijs, bijvoorbeeld</td></tr>
+    <tr><td>Wisseldraden (2)</td><td>Kruisschakelaar (uitgangspaar) → wisselschakelaar 2</td><td>Zwart en grijs, bijvoorbeeld; nooit blauw of groen-geel</td></tr>
+    <tr><td>Lampdraad</td><td>Gemeenschappelijke klem van wisselschakelaar 2 → lamp</td><td>Zwart, grijs of bruin</td></tr>
+    <tr><td>Nulgeleider en aarding</td><td>Verdeelbord → lamp</td><td>Blauw; groen-geel</td></tr>
+  </tbody>
+</table>
+
+<h2 id="etapes">Stap voor stap bekabelen</h2>
+<ol>
+  <li><strong>De stroombaan uitschakelen</strong> in het verdeelbord, verhinderen dat iemand ze per vergissing opnieuw inschakelt, en dan met een geschikte tester nagaan dat er geen spanning is.</li>
+  <li>De twee wisselschakelaars aan de uiteinden plaatsen en de kruisschakelaar ertussen.</li>
+  <li>De fase naar de gemeenschappelijke klem van wisselschakelaar 1 brengen.</li>
+  <li>Zijn klemmen 1 en 2 verbinden met het ingangspaar van de kruisschakelaar.</li>
+  <li>Het uitgangspaar van de kruisschakelaar verbinden met klemmen 1 en 2 van wisselschakelaar 2.</li>
+  <li>De gemeenschappelijke klem van wisselschakelaar 2 verbinden met de lamp; nulgeleider en aarding naar de lamp brengen.</li>
+  <li>De stroom opnieuw inschakelen en elke bediening uitproberen, in verschillende standen van de andere.</li>
+</ol>
+<p>Net als bij de wisselschakeling heeft de volgorde van de twee draden van eenzelfde paar geen belang: twee wisseldraden kruisen keert alleen de zin van de standen om. De oefening aanvaardt dat.</p>
+
+<h2 id="quatre-points">Vier punten en meer</h2>
+<p>Voor elk bijkomend bedieningspunt voegt men een kruisschakelaar meer toe in de keten: wisselschakelaar, kruisschakelaar, kruisschakelaar, wisselschakelaar voor vier punten. Het principe blijft hetzelfde, maar de bekabeling wordt zwaarder: elke kruisschakelaar krijgt twee wisseldraden en stuurt er twee door, en elke verbinding is een kans op een fout.</p>
+
+<h2 id="telerupteur">Wanneer een teleruptor beter is</h2>
+<p>Vanaf meer dan drie bedieningspunten schakelen de meeste installateurs over op een <a href="telerupteur.html">teleruptor</a>. Daarmee is elk bedieningspunt een eenvoudige <a href="lexique.html#bouton-poussoir">drukknop</a>, verbonden met slechts twee geleiders, en worden alle drukknoppen parallel aangesloten. Een punt toevoegen komt neer op een drukknop toevoegen, zonder aan de andere te raken. Een drukknop kost meestal ook minder dan een kruisschakelaar.</p>
+<p>Voor drie punten zijn beide oplossingen te verdedigen: de kruisschakelaar vermijdt een toestel in het verdeelbord en het kleine klikgeluid van de teleruptor; de teleruptor vereenvoudigt de kabels en laat de deur open voor een centrale bediening of voor <a href="domotique-introduction.html">domotica</a>.</p>
+
+<h2 id="erreurs">Veelgemaakte fouten</h2>
+<ul>
+  <li><strong>Slecht geïdentificeerde paren</strong> op de kruisschakelaar: de twee wisseldraden van dezelfde wisselschakelaar komen aan op een ingangsklem en een uitgangsklem. De kruisschakelaar verbindt de wisseldraden dan in één stand met elkaar, en de lamp reageert niet meer correct.</li>
+  <li><strong>Kruisschakelaar aan het einde van de keten</strong>: hij kan de fase niet correct ontvangen en de lamp niet correct voeden.</li>
+  <li><strong>Nulgeleider in de schakelaars</strong>: een eenpolige schakelaar wordt nooit op de nulgeleider geplaatst (AREI, 5.3.3.2 c); de nulgeleider gaat rechtstreeks naar de lamp.</li>
+</ul>
+<p>In een <a href="lire-unifilaire.html">eendraadsschema</a> leest men de schakeling als een keten: wisselschakelaar, kruisschakelaar, wisselschakelaar, en dan het lichtpunt. Elke nieuwe installatie wordt, net als elke belangrijke wijziging of uitbreiding, gecontroleerd door een <a href="controle-organisme-agree.html">erkend organisme</a>.</p>

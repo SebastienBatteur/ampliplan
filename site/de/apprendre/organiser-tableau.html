@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
+<title>Den Verteiler ordnen (FI-Schalter, Stromkreise) — Ampliplan</title>
+<meta name="description" content="Haupt-FI-Schalter, 30-mA-Einrichtungen, Leitungsschutzschalter, Reserve, Beschriftungen: einen belgischen Verteiler klar, sicher und wartungsfreundlich ordnen.">
+<link rel="canonical" href="https://ampliplan.org/de/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="fr" href="https://ampliplan.org/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="nl" href="https://ampliplan.org/nl/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="en" href="https://ampliplan.org/en/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="de" href="https://ampliplan.org/de/apprendre/organiser-tableau.html">
+<link rel="alternate" hreflang="x-default" href="https://ampliplan.org/apprendre/organiser-tableau.html">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Den Verteiler ordnen","description":"Haupt-FI-Schalter, 30-mA-Einrichtungen, Leitungsschutzschalter, Reserve, Beschriftungen: einen belgischen Verteiler klar, sicher und wartungsfreundlich ordnen.","inLanguage":"de","dateModified":"2026-11-27","mainEntityOfPage":"https://ampliplan.org/de/apprendre/organiser-tableau.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://ampliplan.org/de/"},{"@type":"ListItem","position":2,"name":"Lernen","item":"https://ampliplan.org/de/apprendre/"},{"@type":"ListItem","position":3,"name":"Den Verteiler ordnen","item":"https://ampliplan.org/de/apprendre/organiser-tableau.html"}]}</script>
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Ampliplan">
+<meta property="og:title" content="Den Verteiler ordnen (FI-Schalter, Stromkreise) — Ampliplan">
+<meta property="og:description" content="Haupt-FI-Schalter, 30-mA-Einrichtungen, Leitungsschutzschalter, Reserve, Beschriftungen: einen belgischen Verteiler klar, sicher und wartungsfreundlich ordnen.">
+<meta property="og:url" content="https://ampliplan.org/de/apprendre/organiser-tableau.html">
+<meta property="og:locale" content="de_BE">
+<meta property="og:image" content="https://ampliplan.org/social.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="Ampliplan — ampliplan.org">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg">
+<link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+<header class="top"><div class="in">
+  <a class="brand" href="../"><img src="../../icon.svg" alt="">Ampliplan</a>
+  <nav class="links">
+    <a href="../guide.html">Anleitung</a>
+    <a href="./">Lernen</a>
+    <a href="../faq.html">FAQ</a>
+    <a class="repo-link" href="#">Quellcode</a>
+    <a class="btn sponsor" href="https://github.com/sponsors/SebastienBatteur" title="Ampliplan über GitHub Sponsors unterstützen (freiwillig)"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="currentColor" d="M8 14.25.345 6.595a4.25 4.25 0 0 1 6.01-6.01L8 2.23l1.645-1.645a4.25 4.25 0 0 1 6.01 6.01Z"/></svg><span>Unterstützen</span></a>
+    <a class="btn primary" href="../../app/">App öffnen</a>
+    <details class="lang"><summary aria-label="Sprache : Deutsch"><svg aria-hidden="true" viewBox="0 0 16 16" width="16" height="16"><path fill="none" stroke="currentColor" stroke-width="1.3" d="M8 1.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13Zm-6.5 6.5h13M8 1.5c-1.8 1.8-2.7 4-2.7 6.5s.9 4.7 2.7 6.5c1.8-1.8 2.7-4 2.7-6.5S9.8 3.3 8 1.5Z"/></svg>DE</summary><div class="lang-menu"><a href="../../apprendre/organiser-tableau.html" lang="fr" hreflang="fr">Français</a><a href="../../nl/apprendre/organiser-tableau.html" lang="nl" hreflang="nl">Nederlands</a><a href="../../en/apprendre/organiser-tableau.html" lang="en" hreflang="en">English</a><a href="./" aria-current="true" lang="de">Deutsch</a></div></details>
+  </nav>
+</div></header>
+<main class="learn">
+  <nav class="crumbs" aria-label="Brotkrümelnavigation"><a href="../">Startseite</a> › <a href="./">Lernen</a> › <a href="./#schemas">Verteiler und Schemas</a></nav>
+  <article>
+  <h1>Den Verteiler ordnen</h1>
+  <p class="lead">Der <a href="lexique.html#tableau-electrique">Verteiler</a> ist das Herz der Anlage: Alle Stromkreise beginnen dort, und dort schaltet man den Strom ab, bevor man eingreift. Ein gut geordneter Verteiler ist sicherer, leichter zu warten und einfacher zu erweitern. So gliedern und dokumentieren Sie ihn.</p>
+
+<h2 id="structure">Der Aufbau eines Verteilers</h2>
+<p>Ein Haushaltsverteiler liest sich wie ein Baum, in derselben Reihenfolge wie das <a href="lire-unifilaire.html">Einstrich-Schema</a>:</p>
+<ol>
+  <li><strong>Die Einspeisung</strong>, vom Zähler.</li>
+  <li><strong>Die Haupt-Differenzstrom-Schutzeinrichtung</strong>, mit einer Empfindlichkeit von höchstens 300 mA und mindestens 40 A, am Anfang der Anlage: Sie schützt die ganze Anlage und dient auch zu ihrer Trennung (A.O.E.A., 4.2.4.3 b und 5.3.5.3 a).</li>
+  <li><strong>Die 30-mA-Differenzstrom-Schutzeinrichtungen</strong>, jede am Kopf einer Gruppe von Stromkreisen.</li>
+  <li><strong>Die Leitungsschutzschalter</strong>, einer pro Stromkreis, mit einem zum Kabelquerschnitt passenden Nennstrom (siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a>).</li>
+</ol>
+<figure class="illu">
+  <svg viewBox="0 0 640 330" role="img" aria-label="Verteiler als Blockschema: Die Einspeisung vom Zähler versorgt die Haupt-Differenzstrom-Schutzeinrichtung von höchstens 300 mA; diese versorgt zwei 30-mA-Differenzstrom-Schutzeinrichtungen; jede schützt eine Gruppe von Leitungsschutzschaltern, einer pro Stromkreis, gekennzeichnet mit A bis F: Steckdosen Küche, Beleuchtung Obergeschoss, Waschmaschine, Steckdosen Wohnzimmer, Beleuchtung Erdgeschoss, Garten.">
+    <rect class="box" x="230" y="20" width="180" height="36" rx="10"/>
+    <text class="b" x="320" y="43" text-anchor="middle">Einspeisung (Zähler)</text>
+    <line x1="320" y1="56" x2="320" y2="76"/>
+    <rect class="box" x="210" y="76" width="220" height="40" rx="10"/>
+    <text class="b" x="320" y="92" text-anchor="middle">Haupt-FI-Schalter</text>
+    <text class="m" x="320" y="108" text-anchor="middle">höchstens 300 mA</text>
+    <path d="M320 116 V132 M165 132 H475 M165 132 V148 M475 132 V148"/>
+    <rect class="box f-acc" x="95" y="148" width="140" height="36" rx="10"/>
+    <text x="165" y="171" text-anchor="middle">FI-Schalter 30 mA</text>
+    <rect class="box f-acc" x="405" y="148" width="140" height="36" rx="10"/>
+    <text x="475" y="171" text-anchor="middle">FI-Schalter 30 mA</text>
+    <path d="M165 184 V204 M85 204 H245 M85 204 V220 M165 204 V220 M245 204 V220"/>
+    <path d="M475 184 V204 M395 204 H555 M395 204 V220 M475 204 V220 M555 204 V220"/>
+    <rect class="box" x="60" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="140" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="220" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="370" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="450" y="220" width="50" height="30" rx="8"/>
+    <rect class="box" x="530" y="220" width="50" height="30" rx="8"/>
+    <text class="b" x="85" y="240" text-anchor="middle">A</text>
+    <text class="b" x="165" y="240" text-anchor="middle">B</text>
+    <text class="b" x="245" y="240" text-anchor="middle">C</text>
+    <text class="b" x="395" y="240" text-anchor="middle">D</text>
+    <text class="b" x="475" y="240" text-anchor="middle">E</text>
+    <text class="b" x="555" y="240" text-anchor="middle">F</text>
+    <text class="m" x="85" y="268" text-anchor="middle">Steckdosen</text>
+    <text class="m" x="85" y="283" text-anchor="middle">Küche</text>
+    <text class="m" x="165" y="268" text-anchor="middle">Licht</text>
+    <text class="m" x="165" y="283" text-anchor="middle">OG</text>
+    <text class="m" x="245" y="268" text-anchor="middle">Waschmasch.</text>
+    <text class="m" x="395" y="268" text-anchor="middle">Steckdosen</text>
+    <text class="m" x="395" y="283" text-anchor="middle">Wohnzimmer</text>
+    <text class="m" x="475" y="268" text-anchor="middle">Licht</text>
+    <text class="m" x="475" y="283" text-anchor="middle">EG</text>
+    <text class="m" x="555" y="268" text-anchor="middle">Garten</text>
+    <text class="m" x="320" y="312" text-anchor="middle">Jede 30-mA-Einrichtung schützt höchstens acht Stromkreise.</text>
+  </svg>
+  <figcaption>Der Verteiler liest sich wie ein Baum: die Einspeisung, die Haupt-Differenzstrom-Schutzeinrichtung, dann 30-mA-Differenzstrom-Schutzeinrichtungen, die jeweils eine Gruppe von Leitungsschutzschaltern schützen, einer pro Stromkreis, gekennzeichnet mit A, B, C …</figcaption>
+</figure>
+<p>Die Geräte werden auf genormten Schienen (Hutschienen) befestigt. Ihre Breite wird in <strong>Modulen</strong> von 17,5 mm gezählt: Ein Leitungsschutzschalter belegt je nach Baureihe ein oder zwei Module, eine vierpolige Differenzstrom-Schutzeinrichtung oft vier (siehe Datenblatt des Herstellers).</p>
+
+<h2 id="differentiels">Welche Stromkreise hinter eine 30-mA-Einrichtung?</h2>
+<p>In einer neuen Anlage liegen folgende Stromkreise hinter einer <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> von 30 mA:</p>
+<ul>
+  <li>die <strong>Steckdosen</strong> (außer denen, die einem fest angeschlossenen oder ortsfesten Gerät vorbehalten sind) und die <strong>Beleuchtung</strong> (bei Anlagen, die seit dem 1.6.2023 begonnen wurden);</li>
+  <li>die Stromkreise eines <strong>Badezimmers</strong> oder eines Raums mit Dusche;</li>
+  <li>die <strong>Waschmaschine</strong>, der <strong>Wäschetrockner</strong> und der <strong>Geschirrspüler</strong>.</li>
+</ul>
+<p>In einer Haushaltsanlage müssen alle Differenzstrom-Schutzeinrichtungen mindestens vom <strong>Typ A</strong> sein (A.O.E.A., 5.3.5.3 a); Typ AC genügt nicht mehr.</p>
+<p>Seit demselben Datum versorgt eine 30-mA-Differenzstrom-Schutzeinrichtung, die diese Stromkreise schützt, höchstens <strong>acht</strong> davon (A.O.E.A. 4.2.4.3 b); eine nur für ortsfeste Geräte hinzugefügte 30-mA-Einrichtung ist nicht begrenzt. In der Praxis hat ein Haus daher oft zwei, drei oder vier 30-mA-Differenzstrom-Schutzeinrichtungen.</p>
+<p>Achten Sie auf die <strong>Selektivität</strong> (Regel der Technik, die A.O.E.A. legt hier keine Werte fest): Damit ein Fehler nur die betroffene Gruppe abschaltet, muss eine Differenzstrom-Schutzeinrichtung hinter einer anderen empfindlicher sein (30 mA hinter 300 mA). Zwei 30-mA-Einrichtungen hintereinander können zusammen auslösen. Und selbst eine 300-mA-Einrichtung vor einer 30-mA-Einrichtung kann bei einem satten Fehlerstrom gleichzeitig mit ihr auslösen: Für eine vollständige Selektivität muss das vorgeschaltete Gerät verzögert sein (selektiv „S“). Siehe <a href="differentiel.html">Die Differenzstrom-Schutzeinrichtung</a>.</p>
+
+<h2 id="repartir">Klug verteilen</h2>
+<p>Wenn eine Differenzstrom-Schutzeinrichtung auslöst, schaltet sie alle ihre Stromkreise ab. Um die Störung zu begrenzen, verteilt man üblicherweise:</p>
+<ul>
+  <li>die <strong>Beleuchtung eines Geschosses</strong> auf zwei Differenzstrom-Schutzeinrichtungen, damit Licht bleibt, wenn eine auslöst;</li>
+  <li>den <strong>Gefrierschrank</strong> oder den Kühlschrank so, dass er nicht zusammen mit einem fehleranfälligen Stromkreis (außen, Waschküche) abgeschaltet wird;</li>
+  <li>die <strong>Außenstromkreise</strong> (Garten, Terrasse), die der Feuchtigkeit stärker ausgesetzt sind, auf eine Differenzstrom-Schutzeinrichtung, die nicht das Wesentliche des Hauses abschaltet.</li>
+</ul>
+<p>Bestimmte Geräte müssen ihren <strong>eigenen Stromkreis</strong> haben: in einer Wohnung jedes ortsfeste Gerät mit 2 600 W oder mehr, die Waschmaschine, der Geschirrspüler, der Wäschetrockner, der Herd, das Kochfeld und der Backofen; ortsfeste elektrische Heizgeräte haben einen oder mehrere eigene Stromkreise (A.O.E.A., 5.2.1.2); bei einer seit dem 1.11.2022 installierten oder ersetzten Ladestation hat zudem jeder Anschlusspunkt seinen eigenen Stromkreis (A.O.E.A., 7.22.3), in der Regel geschützt durch eine eigene Differenzstrom-Schutzeinrichtung von höchstens 30 mA (A.O.E.A., 7.22.4.1). Ein getrennter Stromkreis für einen kleineren Warmwasserbereiter, einen Heizkessel oder eine Wärmepumpe ist gute Praxis und wird oft vom Hersteller verlangt. Bei <a href="alternatif-mono-tri.html">Dreiphasenstrom</a> verteilt man die Stromkreise außerdem auf die drei Phasen, um die Last auszugleichen.</p>
+<p>In einer Haushaltsanlage hat jeder einphasige Stromkreis eine Überstromerfassung in <strong>beiden</strong> Leitern, außer wenn eine Differenzstrom-Schutzeinrichtung auf derselben Ebene den Überstrom in der Phase erfasst und beide Leiter abschaltet (A.O.E.A., 4.4.4.2). In einem 3 × 230-V-Netz (ohne Neutralleiter) ist das umso wichtiger: Beide Leiter des Stromkreises sind Phasen, daher zweipolige Leitungsschutzschalter, die beide schützen und abschalten.</p>
+
+<h2 id="ordre">Eine übersichtliche Reihenfolge</h2>
+<p>Eine klare Anordnung folgt dem Baum: auf jeder Reihe eine 30-mA-Differenzstrom-Schutzeinrichtung, gefolgt von ihren Leitungsschutzschaltern, dann einige Reservemodule am Ende der Reihe. Die Haupteinrichtung und alles, was nicht hinter 30 mA liegt, kommen auf die Hauptreihe. So liest man den Verteiler von links nach rechts und von oben nach unten, wie man das Schema liest.</p>
+<p>Halten Sie <strong>freie Module</strong> bereit: Eine Ladestation, eine Wärmepumpe, Solarpaneele oder ein Hausautomationsstromkreis kommen vielleicht hinzu.</p>
+
+<h2 id="etiquettes">Die Beschriftungen</h2>
+<p>Die A.O.E.A. verlangt, dass Steuerungs-, Schutz- und Trenneinrichtungen deutlich, gut sichtbar und wischfest gekennzeichnet sind (A.O.E.A., 3.1.3.1) und dass die Versorgungsspannung auf jedem Verteiler angegeben ist (A.O.E.A., 3.1.3.3 a). In der Praxis trägt jeder Leitungsschutzschalter und jede Differenzstrom-Schutzeinrichtung ein Etikett mit ihrer <strong>Kennzeichnung</strong> (dem Buchstaben des Stromkreises, A, B, C …) und ihrer <strong>Verwendung</strong> („Steckdosen Küche“, „Beleuchtung Obergeschoss“). Diese Kennzeichnungen sind dieselben wie auf dem Einstrich-Schema und auf dem <a href="plan-de-position.html">Lageplan</a>: In wenigen Sekunden findet man, welchen Leitungsschutzschalter man für eine bestimmte Steckdose abschalten muss.</p>
+<p>Ein verblasstes handgeschriebenes Etikett oder vage Namen („Diverses“, „Steckdosen 2“) kosten bei einer Störung Zeit und können dazu führen, dass der falsche Stromkreis abgeschaltet wird. Sichern Sie nach dem Abschalten gegen Wiedereinschalten und stellen Sie immer die Spannungsfreiheit fest, bevor Sie eingreifen.</p>
+
+<h2 id="voltaplan">Den Verteiler mit Ampliplan ordnen</h2>
+<p>In <a href="../../app/">Ampliplan</a> zeigt die Registerkarte Verteiler die Reihen und die Geräte in ihrer tatsächlichen Breite in Modulen. „Automatische Anordnung“ ordnet den Verteiler wie oben beschrieben: eine Reihe pro 30-mA-Differenzstrom-Schutzeinrichtung, gefolgt von ihren Leitungsschutzschaltern, die Reserve am Ende der Reihe. Anschließend können Sie die Geräte mit der Maus verschieben oder ein Foto des bestehenden Verteilers zum Vergleich hinterlegen.</p>
+<p>Die Prüfung meldet unter anderem einen Stromkreis, der hinter einer 30-mA-Einrichtung liegen müsste, eine 30-mA-Differenzstrom-Schutzeinrichtung, die mehr als acht Stromkreise schützt, zwei Differenzstrom-Schutzeinrichtungen ohne Selektivität, ein Gerät, das seinen Stromkreis teilt, obwohl es einen eigenen haben müsste, und, als Ratschlag, einen Stromkreis ohne Namen (die A.O.E.A. verlangt eine klare Kennzeichnung, keinen Namen). Die Beschriftungen des Verteilers werden im Maßstab 1:1 gedruckt, fertig zum Ausschneiden.</p>
+<p>Der Verteiler wird, wie der Rest der Anlage, bei der Kontrolle von einer <a href="controle-organisme-agree.html">zugelassenen Stelle</a> geprüft.</p>
+  <section class="retenir"><h2 id="a-retenir">Das Wichtigste</h2><ul><li>Übliche Reihenfolge: Einspeisung, Haupt-Differenzstrom-Schutzeinrichtung (höchstens 300 mA), 30-mA-Differenzstrom-Schutzeinrichtungen, dann die Leitungsschutzschalter jedes Stromkreises.</li><li>Neue Anlage: Steckdosen, Beleuchtung, Badezimmer, Waschmaschine, Wäschetrockner und Geschirrspüler hinter einer 30-mA-Einrichtung; höchstens 8 Stromkreise pro 30-mA-Einrichtung (A.O.E.A. 4.2.4.3 b).</li><li>Verteilen Sie die Stromkreise eines Bereichs auf mehrere Differenzstrom-Schutzeinrichtungen: Eine Auslösung taucht nicht das ganze Haus ins Dunkel.</li><li>Jede Schutzeinrichtung ist deutlich und wischfest gekennzeichnet (A.O.E.A. 3.1.3.1): in der Praxis ihre Kennzeichnung und ihre Verwendung, identisch mit dem Schema.</li><li>Halten Sie freie Module als Reserve für künftige Erweiterungen frei.</li></ul></section>
+  <section class="learn-faq"><h2 id="questions">Häufige Fragen</h2>
+    <details><summary>Wie viele Stromkreise darf man hinter eine 30-mA-Differenzstrom-Schutzeinrichtung legen?</summary><div>Eine 30-mA-Differenzstrom-Schutzeinrichtung, die Steckdosen, Beleuchtung, Badezimmer oder Waschgeräte schützt, versorgt höchstens acht Endstromkreise (A.O.E.A., 4.2.4.3 b). Eine nur für ortsfeste Geräte hinzugefügte 30-mA-Einrichtung ist nicht begrenzt. Eine Anlage, deren Ausführung vor dem 1.6.2023 begonnen hat, darf mehr als acht Stromkreise pro 30-mA-Einrichtung in Betrieb behalten (A.O.E.A., 6.5.8.1; für ältere Anlagen 8.2.1 und 8.2.2). Weniger Stromkreise pro Differenzstrom-Schutzeinrichtung bedeuten auch weniger abgeschaltete Stromkreise, wenn sie auslöst.</div></details>
+    <details><summary>Kann man eine 30-mA-Einrichtung hinter eine andere 30-mA-Einrichtung setzen?</summary><div>Das ist nicht sinnvoll: Bei einem Fehler können beide zusammen auslösen. Hinter eine Differenzstrom-Schutzeinrichtung setzt man eine empfindlichere (30 mA hinter 300 mA), oder man verwendet davor eine selektive Differenzstrom-Schutzeinrichtung (Typ S).</div></details>
+    <details><summary>Sollte man im Verteiler Platz frei lassen?</summary><div>Das ist sehr zu empfehlen: Eine Ladestation, eine Wärmepumpe oder Solarpaneele verlangen oft neue Stromkreise. Ohne Reserve muss man ein Gehäuse hinzufügen oder einen Teil des Verteilers neu machen.</div></details>
+  </section>
+  <section class="learn-sources"><h2 id="sources">Quellen</h2><ul><li>A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: offizieller Text, veröffentlicht vom FÖD Wirtschaft.</li><li>Ampliplan, Benutzerhandbuch (nur für den Teil über die Anwendung: Es ist keine Vorschriftenquelle).</li></ul></section>
+  </article>
+  <nav class="pager" aria-label="In dieser Rubrik"><a class="prev" href="symboles-electriques.html">← Die elektrischen Schaltzeichen</a><a class="next" href="dossier-installation.html">Das Dossier der Anlage →</a></nav>
+  <section class="learn-more"><h2 id="complements">Weiterführende Artikel</h2><ul class="learn-list"><li><a href="differentiel.html">Die Differenzstrom-Schutzeinrichtung (30 mA, 300 mA)</a><span>Wie eine Differenzstrom-Schutzeinrichtung arbeitet, warum in Belgien 300 mA am Anfang und 30 mA für manche Stromkreise, und die Typen AC, A, F und B.</span></li><li><a href="disjoncteur.html">Der Leitungsschutzschalter (und die Sicherung)</a><span>Wozu ein Leitungsschutzschalter dient, wie man Nennstrom und Ausschaltvermögen in kA liest und was ihn von den Sicherungen alter Anlagen unterscheidet.</span></li><li><a href="lire-unifilaire.html">Ein Einstrich-Schema lesen</a><span>Wie man das Einstrich-Schema einer belgischen Anlage liest: Leserichtung, Verteiler, FI-Schalter, Stromkreise A, B, C, Punkte A1, A2 und Kabelbeschriftungen.</span></li><li><a href="differentiel-qui-saute.html">Die Differenzstrom-Schutzeinrichtung löst aus: Was tun?</a><span>Ihr FI-Schalter löst aus und hält nicht mehr? Ein einfaches, vorsichtiges Vorgehen, um Gerät oder Stromkreis zu finden, und wann ein Elektriker nötig ist.</span></li></ul></section>
+  <section class="learn-more"><h2 id="rubrique">In derselben Rubrik: Verteiler und Schemas</h2><ul class="learn-list"><li><a href="lire-unifilaire.html">Ein Einstrich-Schema lesen</a><span>Wie man das Einstrich-Schema einer belgischen Anlage liest: Leserichtung, Verteiler, FI-Schalter, Stromkreise A, B, C, Punkte A1, A2 und Kabelbeschriftungen.</span></li><li><a href="plan-de-position.html">Der Lageplan</a><span>Der Lageplan zeigt, wo Steckdosen, Schalter, Lichtpunkte und Verteiler in jedem Raum sind: Inhalt, Kennzeichnung A1, A2, Tipps zum Zeichnen.</span></li><li><a href="symboles-electriques.html">Die elektrischen Schaltzeichen</a><span>Steckdose, Schalter, Lichtpunkt, LS-Schalter, Differenzstrom-Schutzeinrichtung: belgische Schaltzeichen und wann eine Legende nötig ist.</span></li><li><a href="dossier-installation.html">Das Dossier der Anlage</a><span>Einstrich-Schema, Lagepläne, Legende, Pflichtangaben: was das Dossier einer belgischen Elektroanlage enthält und wie man es vorbereitet.</span></li></ul></section>
+  <p class="note learn-note">Diese Seiten erklären die Grundsätze. Sie ersetzen weder den amtlichen Text der A.O.E.A. noch eine fachkundige Elektrofachkraft. Vor jedem Eingriff: Schalten Sie den Stromkreis am Verteiler ab, verhindern Sie, dass er während der Arbeit wieder eingeschaltet wird, und prüfen Sie die Spannungsfreiheit mit einem geeigneten Gerät. Eine neue Anlage sowie jede wesentliche Änderung oder Erweiterung (zum Beispiel ein hinzugefügter Stromkreis) wird vor der Inbetriebnahme von einer zugelassenen Stelle geprüft.</p>
+</main>
+<footer>Ampliplan — kostenlos und Open Source — <a href="./">Lernen</a> — <a href="lexique.html">Glossar</a> — <a href="alertes.html">Meldungen der Prüfung</a> — <a href="../../apprendre/regles-rgie.html" hreflang="fr">Was Ampliplan von der A.O.E.A. prüft (Französisch)</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Datenschutz</a> — <a href="../terms.html">Nutzungsbedingungen</a> — Lizenz <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">Quellcode</a></footer>
+<script src="../../site.js"></script>
+
+</body>
+</html>

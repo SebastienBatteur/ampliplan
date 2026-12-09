@@ -1,0 +1,105 @@
+<!--
+{
+  "title": "Die Ausschaltung",
+  "pageTitle": "Ausschaltung verdrahten (Schema und Übung) — Ampliplan",
+  "description": "Einen einfachen Schalter für eine Lampe verdrahten: Aufgabe jeder Ader, Farben, häufige Fehler, interaktive Übung und Einstrich-Schema.",
+  "rubrique": "cablages",
+  "order": 1,
+  "exercise": "simple-allumage",
+  "related": ["double-allumage", "va-et-vient", "couleurs-des-fils"],
+  "retenir": [
+    "Der Schalter kommt in die <strong>Phase</strong>, nie in den Neutralleiter (A.O.E.A., 5.3.3.2 c). Er schaltet die Lampe, ersetzt aber nicht das Abschalten im Verteiler vor einem Eingriff.",
+    "Der Neutralleiter (blau) und die Erde (grün-gelb) gehen direkt zur Lampe, ohne über den Schalter zu laufen; jeder Lichtpunkt erhält die Erde.",
+    "Die Ader zwischen Schalter und Lampe heißt <strong>Schaltdraht</strong>.",
+    "Mehrere gemeinsam geschaltete Lampen werden parallel an denselben Schaltdraht angeschlossen."
+  ],
+  "faq": [
+    { "q": "Kann man zwei Lampen an einen einzigen Schalter anschließen?", "a": "Ja. Die Lampen werden parallel angeschlossen: Jede erhält den Schaltdraht und den Neutralleiter, und jede ist mit der Erde verbunden. Der Schalter schaltet sie gemeinsam ein und aus." },
+    { "q": "Warum leuchtet die Lampe schwach, wenn der Schalter offen ist?", "a": "Das kommt bei manchen LED-Lampen häufig vor: Ein schwacher Strom fließt über die Kapazitäten der Kabel oder über die Kontrolllampe eines Schalters. Das ist an sich kein Zeichen für einen Fehler, und ein Schalter ohne Kontrolllampe oder eine geeignete Lampe löst das Problem oft. Dieses Glimmen zeigt aber, dass die Lampe mit dem Netz verbunden bleibt: Schalten Sie den Stromkreis im Verteiler ab, bevor Sie sie berühren." },
+    { "q": "Muss man den Leitungsschutzschalter ausschalten, um eine Glühbirne zu wechseln?", "a": "Das ist die richtige Vorgehensweise. Auch wenn der Schalter die Phase unterbricht, ist ein Verdrahtungsfehler immer möglich: Schalten Sie den Stromkreis vor jedem Eingriff im Verteiler ab." }
+  ],
+  "sources": [
+    { "label": "A.O.E.A., Buch 1 (Niederspannungs- und Kleinspannungsanlagen), Fassung 2026: amtlicher Text, veröffentlicht vom FÖD Wirtschaft." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Die Ausschaltung ist die Grundschaltung der Beleuchtung: <strong>ein Schalter</strong> an einer einzigen Stelle schaltet <strong>eine oder mehrere Lampen</strong> ein und aus. Es ist der erste Stromkreis, den man verdrahten können muss, und alle anderen Schaltungen (Serienschaltung, Wechselschaltung, Stromstoßschalter) bauen auf seinem Prinzip auf.</p>
+
+<h2 id="principe">Das Prinzip</h2>
+<p>Eine Lampe leuchtet, wenn sie gleichzeitig mit der <a href="lexique.html#phase">Phase</a> und dem <a href="lexique.html#neutre">Neutralleiter</a> verbunden ist: Der Strom fließt über den einen hinein und über den anderen wieder hinaus. Der Schalter sitzt <strong>in der Phase</strong>, zwischen dem Verteiler und der Lampe. Geschlossen lässt er den Strom durch; offen unterbricht er ihn.</p>
+<p>Man unterbricht die Phase und nicht den Neutralleiter aus Sicherheitsgründen: Würde der Schalter den Neutralleiter unterbrechen, bliebe die ausgeschaltete Lampe mit der Phase verbunden. Wer beim Wechseln der Glühbirne die Fassung berührt, könnte dann eine Körperdurchströmung erleiden. Die A.O.E.A. drückt es so aus: Ein einpoliges Schaltgerät wird nicht im Neutralleiter angeordnet (A.O.E.A., 5.3.3.2 c).</p>
+<p>In einem <strong>3 × 230 V</strong>-Netz gibt es keinen Neutralleiter: Die Lampe wird zwischen zwei Phasen versorgt, und ein einfacher Schalter unterbricht nur eine davon. Die ausgeschaltete Lampe bleibt dann mit der anderen Phase verbunden. Siehe <a href="couleurs-des-fils.html#reseau-3x230">Achtung beim 3 × 230-V-Netz</a>. In allen Netzen dient der Schalter dazu, die Lampe zu schalten, nicht dazu, sie für einen Eingriff spannungsfrei zu machen: Dafür schaltet man im Verteiler ab.</p>
+
+<h2 id="fils">Die Aufgabe jeder Ader</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Verdrahtungsschema einer Ausschaltung: Die Phase geht vom Verteiler zum Schalter, der Schaltdraht vom Schalter zur Lampe, Neutralleiter und Erde gehen direkt vom Verteiler zur Lampe.">
+    <rect class="box" x="20" y="40" width="130" height="210" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Verteiler</text>
+    <text x="132" y="95" text-anchor="end">L</text>
+    <text x="132" y="155" text-anchor="end">N</text>
+    <text x="132" y="215" text-anchor="end">PE</text>
+    <rect class="box" x="290" y="20" width="110" height="62" rx="10"/>
+    <text class="b" x="345" y="42" text-anchor="middle">Schalter</text>
+    <circle cx="322" cy="64" r="3"/>
+    <circle cx="368" cy="64" r="3"/>
+    <line x1="322" y1="64" x2="368" y2="64"/>
+    <rect class="box" x="500" y="130" width="120" height="120" rx="10"/>
+    <circle class="f-lit" cx="575" cy="190" r="24"/>
+    <path d="M558 173 L592 207 M558 207 L592 173"/>
+    <text class="b" x="575" y="242" text-anchor="middle">Lampe</text>
+    <path class="ph" d="M150 90 H322 V82"/>
+    <path class="rt" d="M368 82 V112 H470 V160 H500"/>
+    <path class="n" d="M150 150 H450 V190 H500"/>
+    <path class="pe" d="M150 210 H430 V225 H500"/>
+    <path class="pe2" d="M150 210 H430 V225 H500"/>
+    <text class="m" x="200" y="82">Phase (braun)</text>
+    <text class="m" x="378" y="128">Schaltdraht (schwarz/grau)</text>
+    <text class="m" x="200" y="142">Neutralleiter (blau)</text>
+    <text class="m" x="200" y="202">Erde (grün-gelb)</text>
+  </svg>
+  <figcaption>Die Ausschaltung Ader für Ader: Nur die Phase läuft über den Schalter. Neutralleiter und Erde gehen direkt vom Verteiler zur Lampe.</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Ader</th><th>Von → nach</th><th>Übliche Farbe</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Verteiler → Schalter (Klemme L)</td><td>Braun (oder schwarz, grau)</td></tr>
+    <tr><td>Schaltdraht</td><td>Schalter (Klemme 1) → Lampe (Klemme L)</td><td>Schwarz, grau oder braun; nie grün-gelb und nie blau in einem Stromkreis mit Neutralleiter</td></tr>
+    <tr><td>Neutralleiter</td><td>Verteiler → Lampe (Klemme N)</td><td>Blau</td></tr>
+    <tr><td>Erde</td><td>Verteiler → Lampe (Erdungsklemme)</td><td>Grün-gelb, ausschließlich</td></tr>
+  </tbody>
+</table>
+<p>Grün-gelb ist dem <a href="lexique.html#conducteur-de-protection">Schutzleiter</a> (der Erde) vorbehalten: In einem Haus verwendet man es nie für etwas anderes. Blau ist in einem Stromkreis mit Neutralleiter dem Neutralleiter vorbehalten (A.O.E.A., 5.1.6.2). Die anderen Farben (braun, schwarz, grau) sind nur ein Brauch: Die Farbe allein beweist nie die Aufgabe einer Ader. Siehe <a href="couleurs-des-fils.html">Die Farben der Adern</a>.</p>
+
+<h2 id="materiel">Das Material</h2>
+<ul>
+  <li>Ein <strong>einfacher Schalter</strong> (einpolig genannt): zwei Klemmen, oft mit L (Zuleitung der Phase) und 1 oder einem Pfeil (Abgang zur Lampe) gekennzeichnet.</li>
+  <li>Ein <strong>Lichtpunkt</strong>: eine Dose an der Decke oder an der Wand, mit Klemmen für die Lampe oder die Leuchte.</li>
+  <li><strong>Kabel</strong>: Für einen Beleuchtungsstromkreis im Haushalt verwendet man üblicherweise 1,5 mm². In einer Haushaltsanlage begrenzt die A.O.E.A. seinen Schutz auf einen Leitungsschutzschalter von 16 A oder eine Sicherung von 10 A (A.O.E.A., 4.4.1.4, Tabelle 4.11). Siehe <a href="section-des-cables.html">Der Querschnitt der Kabel</a>.</li>
+  <li><strong>Verbindungsklemmen</strong> (Hebel- oder Steckklemmen) in einer Abzweigdose, wenn mehrere Adern verbunden werden müssen.</li>
+</ul>
+
+<h2 id="etapes">Schritt für Schritt verdrahten</h2>
+<ol>
+  <li><strong>Im Verteiler den Stromkreis abschalten</strong>, ein versehentliches Wiedereinschalten verhindern (Schild, Vorhängeschloss, wenn der Leitungsschutzschalter es erlaubt), dann mit einem geeigneten Prüfgerät die Spannungsfreiheit feststellen.</li>
+  <li>Die <strong>Phase</strong> (braun) vom Verteiler zur Klemme L des Schalters führen.</li>
+  <li>Die Klemme 1 des Schalters mit der Klemme L der Lampe verbinden: Das ist der <strong>Schaltdraht</strong> (schwarz oder grau).</li>
+  <li>Den <strong>Neutralleiter</strong> (blau) vom Verteiler direkt zur Klemme N der Lampe führen.</li>
+  <li>Die <strong>Erde</strong> (grün-gelb) zur Erdungsklemme des Lichtpunkts führen, auch wenn die jetzige Lampe sie nicht braucht. Das ist keine Option: In einer Haushaltsanlage enthalten die Leitungen einen Schutzleiter, außer denen, die nur zu einem Schalter gehen (A.O.E.A., 5.4.3.6), und das Gehäuse einer Leuchte der Schutzklasse I wird damit verbunden (A.O.E.A., 4.2.4.3 a).</li>
+  <li>Den Strom wieder einschalten und ausprobieren.</li>
+</ol>
+
+<h2 id="plusieurs-lampes">Mehrere Lampen am selben Schalter</h2>
+<p>Um mehrere Lampen gemeinsam einzuschalten (zum Beispiel zwei Wandleuchten), schließt man sie <a href="serie-et-parallele.html">parallel</a> an: Der Schaltdraht geht zu jeder Lampe, ebenso der Neutralleiter, und jeder Lichtpunkt erhält die Erde. So erhält jede Lampe die volle Netzspannung (230 V). In Reihe würden sie sich dagegen die Spannung teilen und schwach leuchten, bei vielen LED-Lampen sogar gar nicht.</p>
+
+<h2 id="erreurs">Häufige Fehler</h2>
+<ul>
+  <li><strong>Schalter im Neutralleiter</strong>: Die Lampe geht normal an und aus, bleibt aber im ausgeschalteten Zustand unter Spannung. Der Fehler fällt im Gebrauch nicht auf, deshalb lohnt sich die Prüfung; die A.O.E.A. verbietet ihn (5.3.3.2 c).</li>
+  <li><strong>Phase direkt mit dem Neutralleiter verbunden</strong> (zum Beispiel indem man die beiden Zuleitungsadern am Schalter anklemmt): Sobald der Schalter schließt, entsteht ein <a href="lexique.html#court-circuit">Kurzschluss</a>, und der Leitungsschutzschalter löst aus.</li>
+  <li><strong>Vergessene Erde</strong> an einer Metallleuchte: Bei einem Fehler kann das Gehäuse beim Berühren gefährlich werden.</li>
+  <li><strong>Zweckentfremdete Farben</strong>: Eine blaue Ader als Schaltdraht täuscht die Person, die später eingreift, und die A.O.E.A. verbietet es in einem Stromkreis mit Neutralleiter (A.O.E.A., 5.1.6.2).</li>
+</ul>
+
+<h2 id="tableau">Im Verteiler</h2>
+<p>Der Beleuchtungsstromkreis wird im Verteiler durch einen zum Kabelquerschnitt passenden <a href="disjoncteur.html">Leitungsschutzschalter</a> und durch eine <a href="differentiel.html">Differenzstrom-Schutzeinrichtung</a> geschützt. In einer neuen Haushaltsanlage in Belgien wird die Beleuchtung hinter eine hochempfindliche Differenzstrom-Schutzeinrichtung (höchstens 30 mA) angeschlossen, die der Haupt-Differenzstrom-Schutzeinrichtung nachgeschaltet ist (A.O.E.A., 4.2.4.3 b). Diese Regel gilt für Anlagen, deren Ausführung ab dem 1.6.2023 begonnen hat, und für jeden seitdem hinzugefügten oder wesentlich geänderten Stromkreis. Eine solche Differenzstrom-Schutzeinrichtung schützt höchstens acht Endstromkreise.</p>
+<p>Eine Wohnung mit mehr als zwei Räumen hat mindestens zwei getrennte Beleuchtungsstromkreise, damit eine einzige Auslösung nicht die ganze Wohnung ins Dunkel taucht. Lampen und Steckdosen dürfen sich einen Stromkreis teilen: Dieser Stromkreis folgt dann den Regeln der Steckdosenstromkreise, und eine Lampe oder eine Gruppe von Lampen, die von demselben Schalter geschaltet wird, zählt im Rahmen der Grenze von acht pro Stromkreis als eine Steckdose (A.O.E.A., 5.3.5.2 b). In einer alten Anlage (vor dem 1.10.1981 ausgeführt) darf ein einziger bestehender Beleuchtungsstromkreis in Betrieb bleiben (A.O.E.A., 8.2.1).</p>

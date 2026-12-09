@@ -1,0 +1,129 @@
+<!--
+{
+  "title": "Two-gang switching",
+  "pageTitle": "Wiring two-gang switching (diagram and exercise) — Ampliplan",
+  "description": "A two-gang switch to control two lamps separately: terminals, switched lives, colours, variants and an interactive wiring exercise.",
+  "rubrique": "cablages",
+  "order": 2,
+  "exercise": "double-allumage",
+  "related": ["simple-allumage", "va-et-vient", "couleurs-des-fils", "serie-et-parallele"],
+  "retenir": [
+    "A two-gang switch is two simple switches in one housing, with a <strong>shared incoming phase</strong>.",
+    "Each rocker has its own <strong>switched live</strong>: three conductors are therefore needed between the switch and the lamps (phase, switched live 1, switched live 2), plus the neutral and the earth on the lamp side.",
+    "The neutral and the earth go straight to the lamps, without passing through the switch.",
+    "The switched lives are told apart by their colour (black, grey) or by a marker: never blue or green-and-yellow."
+  ],
+  "faq": [
+    { "q": "What is the difference between a two-gang switch and a two-gang two-way switch?", "a": "The two-gang switch controls two circuits from a single place. The two-gang two-way switch combines two two-way switches in one housing: each rocker controls its lamp from two places, with two strappers per rocker." },
+    { "q": "Can a lamp and a fan be controlled with a two-gang switch?", "a": "Yes, it is a common use, for example in a bathroom or a WC: one rocker for the lighting, the other for the extractor fan. The principle is the same, the fan takes the place of the second lamp; check its instructions, as some models also need a permanent supply." },
+    { "q": "Are two circuit breakers needed for two-gang switching?", "a": "No. Both lamps are usually on the same lighting circuit, protected by a single circuit breaker at the board. The two-gang switch only separates the control." }
+  ],
+  "sources": [
+    { "label": "RGIE, Book 1 (low and extra-low voltage installations), 2026 version: official text published by the FPS Economy." },
+    { "label": "Manufacturers’ documentation for wiring accessories (two-gang switches, terminals and marking)." }
+  ],
+  "updated": "2026-11-27"
+}
+-->
+<p class="lead">Two-gang switching lets you control <strong>two lamps, or two groups of lamps, separately</strong> from the same place, with a single housing: the two-gang switch. It is found wherever two lights share the same wall: the ceiling light and wall lights of a living room, the general lighting and spotlights of a kitchen, the lamp and fan of a bathroom.</p>
+
+<h2 id="principe">The principle</h2>
+<p>A two-gang switch is two simple <a href="lexique.html#interrupteur">switches</a> brought together under one plate, with two rockers. Inside, the two switches share the same incoming <a href="lexique.html#phase">phase</a>: so only one phase wire is brought in. Each rocker then has its own output, which goes to “its” lamp.</p>
+<p>The arrangement is nothing more than two <a href="simple-allumage.html">one-way switching circuits</a> side by side. If you can wire one-way switching, you can wire two-gang switching: you just need to keep the two outputs apart.</p>
+
+<h2 id="bornes">The terminals of the two-gang switch</h2>
+<p>A two-gang switch usually has three terminals:</p>
+<ul>
+  <li><strong>L</strong> (or a terminal marked with an incoming arrow): the incoming phase, shared by both rockers. On some models there are two L terminals linked together inside; only one is used, or the other serves to continue on to another device.</li>
+  <li><strong>1</strong>: the output of rocker 1, to lamp 1.</li>
+  <li><strong>2</strong>: the output of rocker 2, to lamp 2.</li>
+</ul>
+<p>The marking varies from one manufacturer to another (L, 1, 2 or arrows, sometimes a small diagram on the back of the device). If in doubt, the instructions or the diagram printed on the mechanism are what count.</p>
+
+<h2 id="fils">The role of each wire</h2>
+<figure class="illu">
+  <svg viewBox="0 0 640 290" role="img" aria-label="Wiring diagram for two-gang switching: the phase goes from the board to terminal L of the two-gang switch; terminal 1 goes to lamp 1 via switched live 1, terminal 2 to lamp 2 via switched live 2; the neutral and the earth go from the board to lamp 1 then to lamp 2. Rocker 1 is closed and lamp 1 is on; rocker 2 is open and lamp 2 is off.">
+    <rect class="box" x="20" y="40" width="130" height="230" rx="10"/>
+    <text class="b" x="85" y="66" text-anchor="middle">Board</text>
+    <text x="132" y="115" text-anchor="end">L</text>
+    <text x="132" y="205" text-anchor="end">N</text>
+    <text x="132" y="245" text-anchor="end">PE</text>
+    <rect class="box" x="240" y="20" width="170" height="78" rx="10"/>
+    <text class="b" x="325" y="40" text-anchor="middle">Two-gang switch</text>
+    <path class="thin" d="M262 73 V60 H358"/>
+    <circle cx="262" cy="76" r="3"/>
+    <circle cx="322" cy="76" r="3"/>
+    <circle cx="380" cy="76" r="3"/>
+    <line x1="300" y1="60" x2="320" y2="73"/>
+    <line x1="358" y1="60" x2="384" y2="52"/>
+    <text class="s" x="254" y="80" text-anchor="end">L</text>
+    <text class="s" x="314" y="80" text-anchor="end">1</text>
+    <text class="s" x="372" y="80" text-anchor="end">2</text>
+    <rect class="box" x="300" y="170" width="130" height="100" rx="10"/>
+    <circle class="f-lit" cx="365" cy="210" r="22"/>
+    <path d="M348 193 L382 227 M348 227 L382 193"/>
+    <text class="b" x="365" y="262" text-anchor="middle">Lamp 1</text>
+    <rect class="box" x="480" y="170" width="130" height="100" rx="10"/>
+    <circle cx="545" cy="210" r="22"/>
+    <path d="M528 193 L562 227 M528 227 L562 193"/>
+    <text class="b" x="545" y="262" text-anchor="middle">Lamp 2</text>
+    <path class="ph" d="M150 110 H262 V98"/>
+    <path class="rt" d="M322 98 V170"/>
+    <path class="rt" d="M380 98 V120 H545 V170"/>
+    <path class="n" d="M150 200 H300"/>
+    <path class="n" d="M430 200 H480"/>
+    <path class="pe" d="M150 240 H300"/>
+    <path class="pe2" d="M150 240 H300"/>
+    <path class="pe" d="M430 240 H480"/>
+    <path class="pe2" d="M430 240 H480"/>
+    <text class="m" x="160" y="102">phase (brown)</text>
+    <text class="m" x="330" y="150">return 1 (black)</text>
+    <text class="m" x="440" y="112">return 2 (grey)</text>
+    <text class="m" x="160" y="192">neutral (blue)</text>
+    <text class="m" x="160" y="232">earth (green-and-yellow)</text>
+  </svg>
+  <figcaption>Two one-way switching circuits sharing the same phase: each rocker has its own switched live to its lamp. Here, rocker 1 is closed (lamp 1 on) and rocker 2 open (lamp 2 off).</figcaption>
+</figure>
+<table>
+  <thead><tr><th>Wire</th><th>From → to</th><th>Usual colour</th></tr></thead>
+  <tbody>
+    <tr><td>Phase</td><td>Board → switch (terminal L)</td><td>Brown (or black, grey)</td></tr>
+    <tr><td>Switched live 1</td><td>Switch (terminal 1) → lamp 1 (terminal L)</td><td>Black</td></tr>
+    <tr><td>Switched live 2</td><td>Switch (terminal 2) → lamp 2 (terminal L)</td><td>Grey (or marked black)</td></tr>
+    <tr><td>Neutral</td><td>Board → lamp 1 → lamp 2</td><td>Blue</td></tr>
+    <tr><td>Earth</td><td>Board → each light point</td><td>Green-and-yellow, only</td></tr>
+  </tbody>
+</table>
+<p>The two wires leaving the switch are <a href="lexique.html#retour-lampe">switched lives</a>. Using two different colours (black and grey, for example) avoids mixing them up in the ceiling box, and helps whoever works on it ten years from now. Blue remains reserved for the neutral, since the circuit includes one, and green-and-yellow for the earth (RGIE, 5.1.6.2): see <a href="couleurs-des-fils.html">Wire colours</a>.</p>
+
+<h2 id="etapes">Wiring step by step</h2>
+<ol>
+  <li><strong>Switch off the circuit</strong> at the board, prevent it from being switched back on by mistake, then verify the absence of voltage with a suitable tester.</li>
+  <li>Run the <strong>phase</strong> (brown) to terminal L of the two-gang switch.</li>
+  <li>Connect terminal 1 to terminal L of lamp 1 (black switched live).</li>
+  <li>Connect terminal 2 to terminal L of lamp 2 (grey switched live).</li>
+  <li>Run the <strong>neutral</strong> (blue) to lamp 1, then from lamp 1 to lamp 2, or from the <a href="lexique.html#boite-de-derivation">junction box</a> to each one.</li>
+  <li>Run the <strong>earth</strong> (green-and-yellow) to each light point.</li>
+  <li>Switch the power back on and test each rocker separately, then both together.</li>
+</ol>
+<p>In the exercise below, all four combinations are checked: everything off, rocker 1 only, rocker 2 only, both rockers.</p>
+
+<h2 id="cables">How many conductors between the switch and the lamps?</h2>
+<p>Between the switch and the ceiling box, at least <strong>three conductors</strong> are needed: the phase and the two switched lives. The neutral has no business in the switch: it goes straight to the lamps. On the lamp side, each light point gets its switched live, the neutral and the earth.</p>
+<p>With single wires pulled through conduit, you choose the colours freely: one brown, one black, one grey. With a cable, choose one whose colours let you keep blue for the neutral and green-and-yellow for the earth. See <a href="types-de-cables.html">Cable types</a> and <a href="tubes-et-boites.html">Conduits and boxes</a>.</p>
+
+<h2 id="variantes">Variants</h2>
+<ul>
+  <li><strong>Two groups of lamps</strong>: each rocker can control several lamps, connected <a href="serie-et-parallele.html">in parallel</a> on its switched live. For example, rocker 1 for three 5 W spotlights above the worktop, rocker 2 for the ceiling light.</li>
+  <li><strong>Lamp and fan</strong>: the second rocker controls a bathroom extractor fan. Some extractor fans with a time delay also need a permanent phase: follow the instructions.</li>
+  <li><strong>Two-gang two-way switch</strong>: two <a href="va-et-vient.html">two-way switches</a> in one housing, to control two lamps from two places. Each rocker then has its common and its two strappers.</li>
+</ul>
+
+<h2 id="erreurs">Common mistakes</h2>
+<ul>
+  <li><strong>Switched lives swapped</strong>: the left rocker turns on the right lamp. It is not dangerous, but it is confusing; mark the wires before closing the boxes.</li>
+  <li><strong>Neutral passed through the switch</strong>: a rocker would break the neutral instead of the phase, and the lamp would stay live when off. The RGIE prohibits it (RGIE, 5.3.3.2 c).</li>
+  <li><strong>Phase on an output terminal</strong> instead of terminal L: the lamp on that output stays on permanently, and the other lamp only lights when both rockers are pressed.</li>
+  <li><strong>Earth forgotten</strong> on one of the two light points, often the second one, added afterwards.</li>
+</ul>
+<p>As for any lighting circuit, the inspection of a new installation, like that of a significant modification or extension, is carried out by an <a href="controle-organisme-agree.html">approved body</a>.</p>
