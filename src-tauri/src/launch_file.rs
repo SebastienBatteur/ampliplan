@@ -113,7 +113,14 @@ impl ProjectWindows {
         self.pending.lock().unwrap_or_else(|e| e.into_inner())
     }
 
+    /// Tant que la page n'a pas pris le projet qui lui est destiné, la fenêtre reste occupée par lui : un second
+    /// double-clic pendant le démarrage ne le remplace pas (il ouvre une autre fenêtre).
     pub fn set_file(&self, label: &str, file: WindowFile) {
+        let reserved = self.pending().get(label).cloned();
+        let file = match reserved {
+            Some(path) => WindowFile { path: Some(path), blank: false },
+            None => file,
+        };
         self.files().insert(label.to_string(), file);
     }
 
@@ -256,6 +263,15 @@ mod tests {
         assert_eq!(w.take("projet-1"), None);
         w.offer(MAIN, old.clone(), &granted, &readable);
         assert!(readable.contains(&old) && granted.contains(&old));
+
+        // Démarrage : la page se dit vide avant d'avoir pris son projet ; un second double-clic ne le remplace pas
+        w.set_file(MAIN, WindowFile::default());
+        let labels = vec![MAIN.to_string()];
+        assert_eq!(choose(&w.snapshot(&labels), &project), Target::New);
+        assert_eq!(choose(&w.snapshot(&labels), &old), Target::Focus(MAIN.into()));
+        assert_eq!(w.take(MAIN), Some(old.clone()));
+        w.set_file(MAIN, WindowFile::default());
+        assert_eq!(choose(&w.snapshot(&labels), &project), Target::Reuse(MAIN.into()), "projet pris puis abandonné : fenêtre libre");
 
         fs::remove_dir_all(&dir).unwrap();
     }
