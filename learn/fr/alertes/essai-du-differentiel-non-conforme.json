@@ -5,7 +5,7 @@
   "plain": "L’essai du différentiel a échoué (il ne coupe pas, ou pas comme il faut), ou il n’a pas encore été fait ni noté.",
   "why": [
     "Le différentiel est la protection qui sauve des vies en cas de contact avec un fil sous tension. Un différentiel bloqué ou trop lent ne protège plus rien, sans que rien ne le montre en usage normal.",
-    "Le fonctionnement des différentiels est vérifié par un essai lors du contrôle."
+    "Lors d’une visite de contrôle, l’organisme agréé essaie chaque différentiel avec son bouton de test, puis avec un courant de défaut de 2,5 à 2,75 fois sa sensibilité (RGIE, 6.5.7.2)."
   ],
   "solutions": [
     {
@@ -21,7 +21,7 @@
       "title": "Remplacer le différentiel",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Si le bouton test ne fait rien ou si la mesure est mauvaise : remplacer l’appareil par un modèle de même calibre et de même sensibilité, au moins de type A.",
+        "Si le bouton test ne fait rien ou si la mesure est mauvaise : remplacer l’appareil par un modèle de même sensibilité, au moins de type A. Pour le différentiel de tête, 40 A au moins, même si l’ancien était plus petit (RGIE, 5.3.5.3 a).",
         "Vérifier aussi le câblage : un neutre partagé entre deux différentiels ou un neutre raccordé avant le différentiel empêche un essai correct."
       ]
     }

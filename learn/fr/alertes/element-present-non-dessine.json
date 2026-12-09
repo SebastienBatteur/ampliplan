@@ -4,7 +4,7 @@
   "description": "Alerte « confirmé présent sur place mais non dessiné » : pourquoi le schéma doit montrer ce qui existe et comment le compléter.",
   "plain": "Vous avez confirmé qu’un équipement existe sur place (prise de terre, différentiel…), mais il n’est pas dessiné. L’installation est bonne sur ce point, mais le schéma est incomplet.",
   "why": [
-    "Le schéma unifilaire doit représenter les équipements présents avec leurs caractéristiques (RGIE, 3.1.2.2 a). Ce n’est pas une non-conformité de l’installation, mais l’organisme agréé attend un schéma complet."
+    "Le RGIE demande que le schéma unifilaire montre au moins les protections et les différentiels, avec leur type et leurs caractéristiques (RGIE, 3.1.2.2 a). Un équipement présent mais pas dessiné rend le schéma incomplet. Ce n’est pas une non-conformité de l’installation."
   ],
   "solutions": [
     {

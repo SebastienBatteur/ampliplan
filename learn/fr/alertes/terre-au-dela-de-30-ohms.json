@@ -1,25 +1,26 @@
 {
   "ruleId": "R-EARTH-30",
-  "title": "Terre entre 30 et 100 Ω : mesures à ajouter",
+  "title": "Terre de plus de 30 Ω : mesures à ajouter",
   "description": "Alerte « terre au-delà de 30 Ω » : pourquoi une terre entre 30 et 100 Ω demande des différentiels en plus, et comment se mettre en règle.",
   "plain": "La terre mesure plus de 30 Ω (mais moins de 100 Ω). C’est admis, à condition d’ajouter des protections : au moins deux différentiels 30 mA (16 prises au plus chacun) et, en plus du différentiel général, un différentiel de 100 mA au plus pour les autres circuits. Ces conditions ne sont pas toutes réunies.",
   "why": [
-    "Avec une terre moyenne, un défaut laisse une tension plus élevée sur les carcasses. Le RGIE compense par des différentiels plus sensibles, qui coupent plus tôt, et en répartissant les prises pour qu’un déclenchement ne coupe pas tout (RGIE, 4.2.4.3 b)."
+    "Avec une terre moyenne, un défaut laisse une tension plus élevée sur les carcasses. Le RGIE compense par des différentiels plus sensibles, qui coupent plus tôt, et en répartissant les prises pour qu’un déclenchement ne coupe pas tout (RGIE, 4.2.4.3 b).",
+    "Installation dont l’exécution a commencé avant le 1/6/2023 : elle peut garder en service un différentiel 30 mA pour tout l’éclairage et un différentiel 30 mA par circuit ou groupe de circuits de 16 socles au plus (RGIE, 6.5.8.1 point 1 ; 8.2.1 point 16 ; 8.2.2 point 10). Ampliplan passe alors l’alerte en « à vérifier »."
   ],
   "solutions": [
     {
-      "title": "Améliorer la terre sous 30 Ω",
+      "title": "Ramener la terre à 30 Ω ou moins",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
         "Ajouter des prises de terre complémentaires, comme pour une terre trop élevée : piquets de 1,50 m au moins ou conducteur en cuivre de 35 mm² enterré à 0,80 m sur 15 m au moins.",
-        "Une fois sous 30 Ω, les mesures complémentaires ne sont plus nécessaires."
+        "À 30 Ω ou moins, les mesures complémentaires ne sont plus nécessaires : le RGIE les demande au-delà de 30 Ω."
       ]
     },
     {
       "title": "Ajouter les protections demandées",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Prévoir au moins deux différentiels 30 mA et répartir les prises : au plus 16 socles simples ou multiples sur chacun (un appareil fixe compte comme un socle).",
+        "Prévoir au moins deux différentiels 30 mA et répartir les prises : au plus 16 socles simples ou multiples sur chacun. Un appareil fixe compte comme un socle ; plusieurs appareils fixes commandés par un même interrupteur comptent aussi pour un seul socle.",
         "Placer les autres circuits (ceux qui ne sont pas derrière un 30 mA) derrière un différentiel de 100 mA au plus, ajouté en complément du différentiel général, par circuit ou par groupe de circuits.",
         "Dessiner ces changements dans l’unifilaire : l’alerte disparaît quand les conditions sont réunies."
       ]

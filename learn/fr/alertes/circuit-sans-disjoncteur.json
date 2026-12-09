@@ -5,14 +5,14 @@
   "plain": "Aucun disjoncteur ni fusible ne protège ce circuit. Il y a peut-être un interrupteur différentiel, mais celui-ci ne coupe pas en cas de surcharge ou de court-circuit.",
   "why": [
     "Un câble qui transporte trop de courant chauffe, fond son isolant et peut mettre le feu. Seul un disjoncteur ou un fusible coupe dans ce cas.",
-    "Chaque canalisation doit être protégée contre les surcharges et les courts-circuits (RGIE, 4.4.4.1)."
+    "Chaque circuit doit avoir à son origine une protection contre les courts-circuits et contre les surcharges (RGIE, 4.4.4.1 et 4.4.3.2)."
   ],
   "solutions": [
     {
       "title": "Ajouter un disjoncteur",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Placer un disjoncteur en tête du circuit, de calibre adapté à la section du câble (par ex. 20 A pour 2,5 mm², 16 A pour 1,5 mm²).",
+        "Placer un disjoncteur en tête du circuit, de calibre adapté à la section du câble : au plus 16 A pour 1,5 mm² et 20 A pour 2,5 mm² (RGIE, 4.4.1.4, tableau 4.11).",
         "Ou utiliser un disjoncteur différentiel, qui fait les deux."
       ]
     },
@@ -21,7 +21,7 @@
       "who": "Vous, dans Ampliplan",
       "steps": [
         "Si un disjoncteur existe mais n’est pas dessiné, ajoutez-le dans l’unifilaire au-dessus du circuit.",
-        "Pour le câble qui part du compteur : la protection du gestionnaire de réseau peut suffire, si c’est le premier câble après le coffret et qu’il ne change pas jusqu’au tableau."
+        "Pour le premier câble après le coffret du compteur : la protection du gestionnaire de réseau peut suffire jusqu’au premier point de connexion, si la nature, la composition et la section du câble ne changent pas (RGIE, 5.3.5.5 j)."
       ]
     }
   ],

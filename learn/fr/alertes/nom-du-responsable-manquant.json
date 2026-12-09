@@ -2,9 +2,9 @@
   "ruleId": "R-DOC-INSTALLER",
   "title": "Nom du responsable des travaux manquant",
   "description": "Alerte « nom du responsable des travaux manquant » : pourquoi ce nom doit figurer sur les schémas et plans, et où le compléter.",
-  "plain": "Le nom de la personne ou de l’entreprise responsable des travaux électriques n’est pas indiqué. Il doit figurer sur les schémas et les plans.",
+  "plain": "Le nom de la personne ou de l’entreprise responsable des travaux électriques n’est pas indiqué. Il doit figurer sur les schémas unifilaires et les plans de position.",
   "why": [
-    "Le RGIE demande que les schémas et plans remis à l’organisme agréé portent certaines mentions : responsable des travaux et sa qualité, adresse, tension et nature du courant, numéro, version et date (RGIE, 3.1.2.1). Sans elles, le dossier peut être refusé à la visite de contrôle. Ce n’est pas un défaut de l’installation elle-même."
+    "Le RGIE demande que les schémas unifilaires et les plans de position portent le nom et la qualité du responsable des travaux, ainsi que l’adresse de l’installation ; la tension et la nature du courant figurent sur le schéma unifilaire (RGIE, 3.1.2.1). Les schémas, les plans et les documents portent un numéro, une version et la date de cette version (RGIE, 3.1.2). Une mention manquante peut être relevée comme infraction au contrôle. Ce n’est pas un défaut de l’installation elle-même."
   ],
   "solutions": [
     {

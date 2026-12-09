@@ -2,7 +2,7 @@
   "ruleId": "R-KIND-UNKNOWN",
   "title": "Installation neuve ou existante ?",
   "description": "Alerte « installation neuve ou existante » : pourquoi Ampliplan a besoin de le savoir, et comment l’indiquer pour un contrôle juste.",
-  "plain": "Le projet ne dit pas s’il s’agit d’une installation neuve ou existante. En attendant, Ampliplan la contrôle comme une installation neuve, le cas le plus strict.",
+  "plain": "Le projet ne dit pas s’il s’agit d’une installation neuve ou existante. En attendant, Ampliplan la contrôle comme une installation neuve, le cas le plus strict, sauf si sa date de réalisation est antérieure au 1/6/2020.",
   "why": [
     "Les règles ne sont pas les mêmes : une installation existante bénéficie de dérogations selon son époque, et ce qui n’est pas dessiné y est « inconnu » plutôt qu’« absent ». Une installation neuve doit respecter toutes les règles actuelles."
   ],

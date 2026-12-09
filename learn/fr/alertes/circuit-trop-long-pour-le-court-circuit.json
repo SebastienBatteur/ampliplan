@@ -2,10 +2,10 @@
   "ruleId": "R-ICC-LMAX",
   "title": "Circuit trop long pour la protection",
   "description": "Alerte « longueur maximale protégée » : pourquoi un circuit trop long n’est plus bien protégé contre les courts-circuits, et comment corriger.",
-  "plain": "Le circuit est si long qu’un court-circuit au bout ne produirait pas assez de courant pour faire couper le disjoncteur instantanément. Le défaut pourrait durer et chauffer.",
+  "plain": "Le circuit est si long qu’un court-circuit au bout ne ferait peut-être pas couper le disjoncteur assez vite. Le défaut pourrait durer et chauffer le câble.",
   "why": [
     "Un disjoncteur coupe un court-circuit « en magnétique » seulement si le courant dépasse un seuil (environ 5 fois le calibre en courbe B, 10 fois en courbe C). La résistance d’un long câble fin limite ce courant.",
-    "C’est un avertissement : la méthode de calcul est une estimation, à confirmer par un spécialiste."
+    "Le RGIE demande que le plus faible courant de court-circuit, au bout du circuit, fasse couper la protection avant que le câble ne surchauffe (RGIE, 4.4.2.1 et 5.3.5.5 h). Ampliplan prend comme seuil le déclenchement magnétique, plus prudent que le RGIE : c’est un avertissement à faire confirmer par un spécialiste."
   ],
   "solutions": [
     {

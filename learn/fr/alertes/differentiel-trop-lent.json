@@ -20,7 +20,7 @@
       "title": "Remplacer le différentiel",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Si la mesure se confirme, le mécanisme est usé ou encrassé : remplacer le différentiel par un neuf, de même calibre et de même sensibilité, au moins de type A."
+        "Si la mesure se confirme, le mécanisme est usé ou encrassé : remplacer le différentiel par un neuf, de même sensibilité, au moins de type A. Pour le différentiel de tête, 40 A au moins (RGIE, 5.3.5.3 a)."
       ]
     }
   ],

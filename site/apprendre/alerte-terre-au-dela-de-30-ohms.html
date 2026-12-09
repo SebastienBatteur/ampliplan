@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
-<title>Terre entre 30 et 100 Ω : mesures à ajouter — Ampliplan</title>
+<title>Terre de plus de 30 Ω : mesures à ajouter — Ampliplan</title>
 <meta name="description" content="Alerte « terre au-delà de 30 Ω » : pourquoi une terre entre 30 et 100 Ω demande des différentiels en plus, et comment se mettre en règle.">
 <link rel="canonical" href="https://ampliplan.org/apprendre/alerte-terre-au-dela-de-30-ohms.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Terre entre 30 et 100 Ω : mesures à ajouter","description":"Alerte « terre au-delà de 30 Ω » : pourquoi une terre entre 30 et 100 Ω demande des différentiels en plus, et comment se mettre en règle.","inLanguage":"fr","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/apprendre/alerte-terre-au-dela-de-30-ohms.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ampliplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://ampliplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Alertes du contrôle","item":"https://ampliplan.org/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Terre entre 30 et 100 Ω : mesures à ajouter","item":"https://ampliplan.org/apprendre/alerte-terre-au-dela-de-30-ohms.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Terre de plus de 30 Ω : mesures à ajouter","description":"Alerte « terre au-delà de 30 Ω » : pourquoi une terre entre 30 et 100 Ω demande des différentiels en plus, et comment se mettre en règle.","inLanguage":"fr","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/apprendre/alerte-terre-au-dela-de-30-ohms.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ampliplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://ampliplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Alertes du contrôle","item":"https://ampliplan.org/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Terre de plus de 30 Ω : mesures à ajouter","item":"https://ampliplan.org/apprendre/alerte-terre-au-dela-de-30-ohms.html"}]}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ampliplan">
-<meta property="og:title" content="Terre entre 30 et 100 Ω : mesures à ajouter — Ampliplan">
+<meta property="og:title" content="Terre de plus de 30 Ω : mesures à ajouter — Ampliplan">
 <meta property="og:description" content="Alerte « terre au-delà de 30 Ω » : pourquoi une terre entre 30 et 100 Ω demande des différentiels en plus, et comment se mettre en règle.">
 <meta property="og:url" content="https://ampliplan.org/apprendre/alerte-terre-au-dela-de-30-ohms.html">
 <meta property="og:locale" content="fr_BE">
@@ -39,24 +39,25 @@
 <main class="learn alert-page">
   <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › <a href="./">Apprendre</a> › <a href="alertes.html">Alertes du contrôle</a></nav>
   <article>
-  <h1>Terre entre 30 et 100 Ω : mesures à ajouter</h1>
+  <h1>Terre de plus de 30 Ω : mesures à ajouter</h1>
   <p class="alert-tags"><span class="alert-kind">Non-conformité</span> <span class="alert-hazard">Danger modéré</span> <code>R-EARTH-30</code></p>
   <blockquote class="alert-msg"><p>Message affiché dans Ampliplan :</p><p>« Résistance de terre de … Ω (&gt; 30 Ω) : mesures complémentaires de 4.2.4.3 b non réunies (… différentiel(s) haute sensibilité, au moins 2 ; jusqu’à … points (socles ou appareils fixes) sur un même, au plus 16 ; … circuit(s) sans différentiel de 100 mA au plus). »</p></blockquote>
   <h2 id="en-clair">En clair</h2>
   <p class="lead">La terre mesure plus de 30 Ω (mais moins de 100 Ω). C’est admis, à condition d’ajouter des protections : au moins deux différentiels 30 mA (16 prises au plus chacun) et, en plus du différentiel général, un différentiel de 100 mA au plus pour les autres circuits. Ces conditions ne sont pas toutes réunies.</p>
   <h2 id="pourquoi">Pourquoi</h2>
   <p>Avec une terre moyenne, un défaut laisse une tension plus élevée sur les carcasses. Le RGIE compense par des différentiels plus sensibles, qui coupent plus tôt, et en répartissant les prises pour qu’un déclenchement ne coupe pas tout (RGIE, 4.2.4.3 b).</p>
+  <p>Installation dont l’exécution a commencé avant le 1/6/2023 : elle peut garder en service un différentiel 30 mA pour tout l’éclairage et un différentiel 30 mA par circuit ou groupe de circuits de 16 socles au plus (RGIE, 6.5.8.1 point 1 ; 8.2.1 point 16 ; 8.2.2 point 10). Ampliplan passe alors l’alerte en « à vérifier ».</p>
   <h2 id="solutions">Comment le résoudre : les solutions</h2>
   <ol class="alert-sols">
     <li class="alert-sol">
-      <h3>Solution 1 : Améliorer la terre sous 30 Ω</h3>
+      <h3>Solution 1 : Ramener la terre à 30 Ω ou moins</h3>
       <p class="alert-who"><strong>Qui :</strong> Un électricien (travail dans le tableau ou sur les circuits)</p>
-      <ol><li>Ajouter des prises de terre complémentaires, comme pour une terre trop élevée : piquets de 1,50 m au moins ou conducteur en cuivre de 35 mm² enterré à 0,80 m sur 15 m au moins.</li><li>Une fois sous 30 Ω, les mesures complémentaires ne sont plus nécessaires.</li></ol>
+      <ol><li>Ajouter des prises de terre complémentaires, comme pour une terre trop élevée : piquets de 1,50 m au moins ou conducteur en cuivre de 35 mm² enterré à 0,80 m sur 15 m au moins.</li><li>À 30 Ω ou moins, les mesures complémentaires ne sont plus nécessaires : le RGIE les demande au-delà de 30 Ω.</li></ol>
     </li>
     <li class="alert-sol">
       <h3>Solution 2 : Ajouter les protections demandées</h3>
       <p class="alert-who"><strong>Qui :</strong> Un électricien (travail dans le tableau ou sur les circuits)</p>
-      <ol><li>Prévoir au moins deux différentiels 30 mA et répartir les prises : au plus 16 socles simples ou multiples sur chacun (un appareil fixe compte comme un socle).</li><li>Placer les autres circuits (ceux qui ne sont pas derrière un 30 mA) derrière un différentiel de 100 mA au plus, ajouté en complément du différentiel général, par circuit ou par groupe de circuits.</li><li>Dessiner ces changements dans l’unifilaire : l’alerte disparaît quand les conditions sont réunies.</li></ol>
+      <ol><li>Prévoir au moins deux différentiels 30 mA et répartir les prises : au plus 16 socles simples ou multiples sur chacun. Un appareil fixe compte comme un socle ; plusieurs appareils fixes commandés par un même interrupteur comptent aussi pour un seul socle.</li><li>Placer les autres circuits (ceux qui ne sont pas derrière un 30 mA) derrière un différentiel de 100 mA au plus, ajouté en complément du différentiel général, par circuit ou par groupe de circuits.</li><li>Dessiner ces changements dans l’unifilaire : l’alerte disparaît quand les conditions sont réunies.</li></ol>
     </li>
   </ol>
   <h2 id="regle">La règle</h2>

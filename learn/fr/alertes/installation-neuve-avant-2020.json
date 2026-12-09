@@ -2,7 +2,7 @@
   "ruleId": "R-INSTALL-DATE",
   "title": "Installation neuve datée d’avant 2020",
   "description": "Alerte « installation neuve réalisée avant le 1/6/2020 » : pourquoi la date pose question et comment la corriger ou la faire confirmer.",
-  "plain": "Le projet est marqué « nouvelle installation », mais sa date de réalisation est antérieure au 1/6/2020, date d’entrée en vigueur du RGIE actuel (Livre 1). Les deux informations semblent se contredire.",
+  "plain": "Le projet est marqué « nouvelle installation », mais sa date de réalisation est antérieure au 1/6/2020, date d’entrée en vigueur du RGIE actuel (Livre 1). Vérifiez la date : elle décide des règles appliquées.",
   "why": [
     "La date décide des règles appliquées. Si la date est fausse, le contrôle peut être trop sévère ou trop souple."
   ],
@@ -11,14 +11,14 @@
       "title": "Corriger la date ou le type",
       "who": "Vous, dans Ampliplan",
       "steps": [
-        "Ouvrez l’onglet <strong>Projet</strong> : vérifiez la date d’installation et le « Type d’installation » (nouvelle ou existante)."
+        "Ouvrez l’onglet <strong>Projet</strong> : vérifiez la « Date de réalisation » et le « Type d’installation » (nouvelle ou existante)."
       ]
     },
     {
       "title": "Demander à l’organisme agréé",
       "who": "Vous, avec l’organisme agréé",
       "steps": [
-        "Si la date est juste (travaux commencés avant 2020 et contrôlés seulement maintenant), demandez à l’organisme agréé quelles règles il appliquera."
+        "Si la date est juste (travaux commencés avant le 1/6/2020, jamais contrôlés), le RGIE ne la traite pas comme une installation existante : les dérogations des installations « ancien RGIE » ne s’appliquent pas (RGIE, 8.2.2). Demandez à l’organisme agréé quelles règles il appliquera."
       ]
     }
   ],

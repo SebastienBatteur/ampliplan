@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
-<title>Câble sans type, section ni conducteurs — Ampliplan</title>
+<title>Câble : type, section ou conducteurs manquants — Ampliplan</title>
 <meta name="description" content="Alerte « canalisation sans caractéristiques » : quelles informations noter pour chaque câble du schéma, et où les trouver sur le câble.">
 <link rel="canonical" href="https://ampliplan.org/apprendre/alerte-cable-sans-caracteristiques.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Câble sans type, section ni conducteurs","description":"Alerte « canalisation sans caractéristiques » : quelles informations noter pour chaque câble du schéma, et où les trouver sur le câble.","inLanguage":"fr","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/apprendre/alerte-cable-sans-caracteristiques.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ampliplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://ampliplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Alertes du contrôle","item":"https://ampliplan.org/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Câble sans type, section ni conducteurs","item":"https://ampliplan.org/apprendre/alerte-cable-sans-caracteristiques.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Câble : type, section ou conducteurs manquants","description":"Alerte « canalisation sans caractéristiques » : quelles informations noter pour chaque câble du schéma, et où les trouver sur le câble.","inLanguage":"fr","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/apprendre/alerte-cable-sans-caracteristiques.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ampliplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://ampliplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Alertes du contrôle","item":"https://ampliplan.org/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Câble : type, section ou conducteurs manquants","item":"https://ampliplan.org/apprendre/alerte-cable-sans-caracteristiques.html"}]}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ampliplan">
-<meta property="og:title" content="Câble sans type, section ni conducteurs — Ampliplan">
+<meta property="og:title" content="Câble : type, section ou conducteurs manquants — Ampliplan">
 <meta property="og:description" content="Alerte « canalisation sans caractéristiques » : quelles informations noter pour chaque câble du schéma, et où les trouver sur le câble.">
 <meta property="og:url" content="https://ampliplan.org/apprendre/alerte-cable-sans-caracteristiques.html">
 <meta property="og:locale" content="fr_BE">
@@ -39,13 +39,14 @@
 <main class="learn alert-page">
   <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › <a href="./">Apprendre</a> › <a href="alertes.html">Alertes du contrôle</a></nav>
   <article>
-  <h1>Câble sans type, section ni conducteurs</h1>
+  <h1>Câble : type, section ou conducteurs manquants</h1>
   <p class="alert-tags"><span class="alert-kind">Information à compléter</span> <span class="alert-hazard">Danger modéré</span> <code>R-CABLE-DATA-MISSING</code></p>
   <blockquote class="alert-msg"><p>Message affiché dans Ampliplan :</p><p>« Canalisation sans caractéristiques (type, section, conducteurs). »</p></blockquote>
   <h2 id="en-clair">En clair</h2>
-  <p class="lead">Ce câble n’a aucune caractéristique dans le projet : ni type (XVB, VOB…), ni section, ni nombre de conducteurs. Le schéma unifilaire doit les indiquer.</p>
+  <p class="lead">Il manque des caractéristiques de ce câble : son type (XVB, VOB…), sa section ou son nombre de conducteurs. Le schéma unifilaire doit les indiquer.</p>
   <h2 id="pourquoi">Pourquoi</h2>
   <p>Ces informations permettent de vérifier que le câble convient à l’endroit où il est posé (encastré, enterré, à l’extérieur) et au courant qui le traverse (RGIE, 3.1.2.2 a).</p>
+  <p>Pour une partie d’avant le 1/10/1981, le schéma simplifié peut se limiter au type et à la section (RGIE, 8.2.1 point 7).</p>
   <h2 id="solutions">Comment le résoudre</h2>
   <ol class="alert-sols">
     <li class="alert-sol">

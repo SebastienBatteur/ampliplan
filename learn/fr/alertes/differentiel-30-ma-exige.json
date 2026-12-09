@@ -2,10 +2,10 @@
   "ruleId": "R-RCD30",
   "title": "Circuit qui doit être derrière un 30 mA",
   "description": "Alerte « différentiel 30 mA exigé » : quels circuits doivent être protégés en 30 mA en Belgique, pourquoi, et comment mettre ce circuit en règle.",
-  "plain": "Ce circuit doit être protégé par un différentiel de 30 mA (à haute sensibilité), et il ne l’est pas. Sont concernés la salle de bain, le lave-linge, le sèche-linge, le lave-vaisselle et, depuis le 1/6/2023, les prises et l’éclairage.",
+  "plain": "Ce circuit doit être protégé par un différentiel de 30 mA (à haute sensibilité), et il ne l’est pas. Sont toujours concernés la salle de bain, le lave-linge, le sèche-linge et le lave-vaisselle. Les prises (sauf celles réservées à des appareils fixes) et l’éclairage le sont aussi pour une installation commencée à partir du 1/6/2023, et pour tout circuit ajouté ou modifié de façon importante depuis.",
   "why": [
     "Un courant de 30 mA dans le corps peut déjà être dangereux. Un différentiel de 30 mA coupe assez tôt pour éviter le pire là où le risque de contact est le plus grand : eau, appareils qu’on manipule, prises.",
-    "Le RGIE impose cette protection pour ces circuits (RGIE, 4.2.4.3 b)."
+    "Le RGIE impose cette protection pour ces circuits, immédiatement en aval du différentiel d’origine (RGIE, 4.2.4.3 b)."
   ],
   "solutions": [
     {

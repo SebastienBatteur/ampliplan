@@ -1,17 +1,19 @@
 {
   "ruleId": "R-RCD30-DATE",
-  "title": "Date du tableau inconnue (règles du 1/6/2023)",
-  "description": "Alerte « date du tableau inconnue » : pourquoi la date du tableau change les règles 30 mA, et comment l’indiquer dans Ampliplan.",
-  "plain": "On ne sait pas si ce tableau a été fait (ou refait) avant ou après le 1/6/2023. Or les règles 30 mA pour les prises et l’éclairage, et la limite de 8 circuits par 30 mA, ne s’appliquent qu’aux tableaux faits à partir de cette date.",
+  "title": "Date des travaux inconnue (règles du 1/6/2023)",
+  "description": "Alerte « date du tableau inconnue » : pourquoi la date de début des travaux change les règles 30 mA, et comment l’indiquer dans Ampliplan.",
+  "plain": "On ne sait pas si l’exécution de cette partie de l’installation a commencé avant ou après le 1/6/2023. Les règles 30 mA pour les prises et l’éclairage, et la limite de 8 circuits par 30 mA, s’appliquent aux installations commencées à partir de cette date. Elles s’appliquent aussi aux modifications et extensions importantes faites depuis, par exemple l’ajout d’un circuit ou le remplacement du tableau par un modèle différent.",
   "why": [
-    "Sans cette date, Ampliplan ne peut pas savoir quelles règles appliquer : il ne suppose rien et vous le demande (RGIE, 4.2.4.3 b)."
+    "Une installation commencée avant le 1/6/2023 peut garder ses circuits de prises et d’éclairage sans 30 mA, et plus de 8 circuits par 30 mA. Cela vaut aussi après de petites modifications, pas après une modification ou une extension importante (RGIE, 6.5.8.1 point 1 ; 8.2.1 point 16 ; 8.2.2 point 10).",
+    "Projet ou travaux commencés avant le 1/6/2023, mais contrôlés après : l’ancienne règle reste possible, à condition d’en informer l’organisme agréé, qui le note dans le rapport (RGIE, 4.2.4.3 b, dernier alinéa). Sans cette date, Ampliplan ne suppose rien et vous la demande."
   ],
   "solutions": [
     {
       "title": "Indiquer la date",
       "who": "Vous, dans Ampliplan",
       "steps": [
-        "Sélectionnez le tableau et choisissez « Tableau fait ou refait : Avant le 1/6/2023 » ou « Le 1/6/2023 ou après » dans ses propriétés.",
+        "Sélectionnez le tableau et choisissez, dans ses propriétés « Tableau fait ou refait », « Avant le 1/6/2023 » ou « Le 1/6/2023 ou après », selon la date où les travaux ont commencé.",
+        "Un circuit ajouté après le 1/6/2023 suit les nouvelles règles : indiquez sa propre date dans « Réalisé le ».",
         "Ou répondez à la question posée dans le panneau Contrôle."
       ]
     },

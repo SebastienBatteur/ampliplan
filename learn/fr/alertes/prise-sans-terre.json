@@ -5,7 +5,7 @@
   "plain": "Cette prise n’a pas de broche de terre (la petite tige métallique qui sort de la prise), ou elle n’est pas reliée au fil de terre vert-jaune. En Belgique, toute prise d’une habitation doit en avoir une, reliée à la terre.",
   "why": [
     "Les appareils à carcasse métallique (lave-linge, four, frigo, outils…) sont raccordés à la terre par la prise. Si un fil se dénude à l’intérieur et touche la carcasse, le courant part par la terre et le <a href=\"differentiel.html\">différentiel</a> coupe aussitôt. Sans terre, la carcasse reste sous tension : la personne qui la touche devient le chemin du courant vers le sol.",
-    "C’est pour cela que le RGIE exige un contact de terre sur les socles de prise des installations domestiques (RGIE, 5.3.5.2 b). Seules exceptions : les prises en très basse tension de sécurité (TBTS) et celles alimentées par un transformateur de séparation individuel, comme une prise pour rasoir. C’est un défaut grave, relevé à chaque contrôle."
+    "C’est pour cela que le RGIE exige un contact de terre sur les socles de prise des installations domestiques (RGIE, 5.3.5.2 b). Exceptions : les prises en très basse tension de sécurité (TBTS), et celles alimentées par un transformateur de séparation individuel, comme une prise pour rasoir. Dans une partie d’avant le 1/10/1981, une prise sans contact de terre peut rester en service si son câble n’a pas de conducteur de terre et si elle est protégée par un différentiel de 30 mA au plus (RGIE, 8.2.1 point 6). Une broche de terre qui n’est reliée à rien n’est jamais admise."
   ],
   "solutions": [
     {
@@ -31,6 +31,14 @@
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
         "Si la prise ne sert plus, on peut la retirer : déconnecter les fils, les isoler dans une boîte fermée par un couvercle, ou retirer le câble."
+      ]
+    },
+    {
+      "title": "Partie d’avant 1981 : vérifier la dérogation",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Vérifiez qu’aucun fil vert-jaune n’arrive dans la boîte de la prise et que le circuit est derrière un différentiel de 30 mA au plus.",
+        "Si c’est le cas, la prise peut rester en service ; sinon, voir les solutions ci-dessus."
       ]
     },
     {

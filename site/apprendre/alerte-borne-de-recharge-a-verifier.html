@@ -46,18 +46,18 @@
   <p class="lead">Le projet contient une borne de recharge pour véhicule électrique. Ses règles propres (circuit dédié, différentiel, détection du courant continu) ne sont pas vérifiées automatiquement : il faut les contrôler soi-même.</p>
   <h2 id="pourquoi">Pourquoi</h2>
   <p>Une voiture électrique tire beaucoup de courant pendant des heures, et son chargeur peut produire des fuites en courant continu qui « aveuglent » un différentiel ordinaire.</p>
-  <p>Le RGIE prévoit des règles propres aux bornes (RGIE, 7.22.4.1) pour une installation ou un remplacement à partir du 1/11/2022.</p>
+  <p>Le chapitre 7.22 du RGIE s’applique aux bornes dont la réalisation ou le remplacement a commencé à partir du 1/11/2022 (RGIE, 7.22.3 ; 7.22.4.1). Si la date est inconnue, Ampliplan affiche l’alerte par prudence.</p>
   <h2 id="solutions">Comment le résoudre : les solutions</h2>
   <ol class="alert-sols">
     <li class="alert-sol">
       <h3>Solution 1 : Vérifier l’installation de la borne</h3>
       <p class="alert-who"><strong>Qui :</strong> Un électricien (travail dans le tableau ou sur les circuits)</p>
-      <ol><li>La borne a son propre circuit (un circuit dédié par point de connexion) ; elle n’est jamais raccordée par une prise de courant.</li><li>Ce circuit est protégé individuellement par un différentiel de 30 mA au plus.</li><li>Le point de connexion est aussi protégé contre les défauts avec une composante continue : soit par un différentiel qui reste efficace dans ce cas (en pratique, un type B), soit par un différentiel associé à un dispositif de détection du courant continu qui met la borne hors service. Ces protections peuvent être dans le tableau ou dans la borne : vérifiez sa fiche technique.</li></ol>
+      <ol><li>La borne a son propre circuit (un circuit dédié par point de connexion) ; elle n’est jamais raccordée par une prise de courant.</li><li>Si la protection se fait par coupure automatique (cas habituel), chaque circuit dédié en courant alternatif a son propre différentiel de 30 mA au plus, et le schéma TN-C est interdit pour ce circuit. Autre solution admise : la séparation de sécurité par un transformateur de séparation.</li><li>Le point de connexion est aussi protégé contre les défauts avec une composante continue : soit par un différentiel qui reste efficace dans ce cas (par exemple un type B ; le RGIE ne cite pas de type), soit par un différentiel associé à un dispositif de détection du courant continu qui met la borne hors service. Ces protections peuvent être dans le tableau ou dans la borne : vérifiez sa fiche technique.</li><li>Chaque circuit dédié a aussi sa propre protection contre les surintensités, dans le tableau ou dans la borne.</li></ol>
     </li>
     <li class="alert-sol">
       <h3>Solution 2 : Compléter le schéma</h3>
       <p class="alert-who"><strong>Qui :</strong> Vous, dans Ampliplan</p>
-      <ol><li>Dessinez la borne sur son circuit dédié avec son différentiel, et notez dans le projet le dispositif de détection du courant continu.</li></ol>
+      <ol><li>Dessinez la borne sur son circuit dédié avec son différentiel, et indiquez le « Type de différentiel ».</li></ol>
     </li>
   </ol>
   <h2 id="regle">La règle</h2>

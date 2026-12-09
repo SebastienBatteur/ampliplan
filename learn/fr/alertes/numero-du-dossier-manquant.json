@@ -2,9 +2,9 @@
   "ruleId": "R-DOC-NUMBER",
   "title": "Numéro du dossier manquant",
   "description": "Alerte « numéro du dossier manquant » : pourquoi le RGIE demande un numéro, une version et une date sur les schémas, et où les saisir.",
-  "plain": "Le dossier n’a pas de numéro. Le RGIE demande un numéro, une version et une date sur les schémas et les plans.",
+  "plain": "Le dossier n’a pas de numéro. Le RGIE demande un numéro, une version et une date sur les schémas, les plans et les documents.",
   "why": [
-    "Le numéro et la version permettent de savoir quel schéma correspond à l’installation réelle, surtout après des modifications. Le RGIE demande que les schémas et plans remis à l’organisme agréé portent certaines mentions : responsable des travaux et sa qualité, adresse, tension et nature du courant, numéro, version et date (RGIE, 3.1.2.1). Sans elles, le dossier peut être refusé à la visite de contrôle. Ce n’est pas un défaut de l’installation elle-même."
+    "Le numéro et la version permettent de savoir quel schéma correspond à l’installation réelle, surtout après des modifications. Le RGIE demande que les schémas unifilaires et les plans de position portent le nom et la qualité du responsable des travaux, ainsi que l’adresse de l’installation ; la tension et la nature du courant figurent sur le schéma unifilaire (RGIE, 3.1.2.1). Les schémas, les plans et les documents portent un numéro, une version et la date de cette version (RGIE, 3.1.2). Une mention manquante peut être relevée comme infraction au contrôle. Ce n’est pas un défaut de l’installation elle-même."
   ],
   "solutions": [
     {

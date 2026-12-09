@@ -5,14 +5,14 @@
   "plain": "Deux différentiels de même sensibilité sont placés l’un derrière l’autre (par exemple un 300 mA derrière un autre 300 mA). En cas de fuite, les deux risquent de couper en même temps, et toute la maison est dans le noir.",
   "why": [
     "Ce n’est pas une non-conformité : la sécurité est assurée. C’est une question de confort et de recherche de panne : on veut que seul le différentiel le plus proche du défaut coupe.",
-    "Le RGIE n’exige la sélectivité que pour les circuits de sécurité ; ailleurs c’est une bonne pratique."
+    "Le RGIE n’exige la sélectivité que pour les circuits de sécurité et les circuits critiques ; dans une maison, c’est une bonne pratique."
   ],
   "solutions": [
     {
       "title": "Mettre un différentiel plus sensible en aval",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Le différentiel en aval doit être plus sensible : par exemple un 30 mA derrière le 300 mA général."
+        "Le différentiel en aval doit être plus sensible : par exemple un 30 mA derrière le 300 mA général. Cela limite le risque que les deux coupent ensemble, sans le supprimer pour un gros défaut."
       ]
     },
     {

@@ -2,10 +2,10 @@
   "ruleId": "R-POLES-NO-NEUTRAL",
   "title": "Disjoncteur 1P+N sur un réseau 3 × 230 V",
   "description": "Alerte « réseau sans neutre » : pourquoi un disjoncteur 1P+N ne protège pas assez sur un réseau 3 × 230 V, et par quoi le remplacer.",
-  "plain": "Votre réseau est de type 3 × 230 V, sans neutre : les deux fils de chaque circuit sont des phases. Or ce circuit est protégé par un disjoncteur qui ne protège qu’un seul des deux fils (1P+N).",
+  "plain": "Votre réseau est de type 3 × 230 V, sans neutre : les deux fils de chaque circuit sont des phases. Or ce circuit est protégé par un disjoncteur qui ne surveille qu’un des deux fils (1P ou 1P+N), ou dont le nombre de pôles n’est pas indiqué.",
   "why": [
     "Sur un réseau 3 × 230 V, le fil bleu d’un circuit n’est pas un neutre à 0 V : il est sous tension. Un disjoncteur 1P+N ne surveille pas ce deuxième fil ; un défaut sur ce fil peut ne pas être coupé.",
-    "Il faut détecter la surintensité sur les deux conducteurs du circuit (RGIE, 4.4.4.1)."
+    "Chaque conducteur de phase doit avoir sa propre détection de surintensité (RGIE, 4.4.4.1 et 4.4.4.2). Seule exception : un disjoncteur différentiel qui surveille un conducteur et coupe les deux ; Ampliplan la signale « à vérifier »."
   ],
   "solutions": [
     {

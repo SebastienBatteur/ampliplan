@@ -5,7 +5,8 @@
   "plain": "Ce circuit compte plus de 8 « points ». Chaque prise, simple ou multiple, compte pour un point ; dans un circuit mixte, chaque appareil fixe ou groupe d’appareils commandés ensemble compte aussi.",
   "why": [
     "Trop de prises sur un circuit, c’est trop d’appareils branchés en même temps : le disjoncteur saute, ou le câble est souvent à sa limite.",
-    "Le RGIE limite à 8 socles par circuit terminal (RGIE, 5.3.5.2 b). Une prise double compte pour un."
+    "Le RGIE limite à 8 socles par circuit terminal (RGIE, 5.3.5.2 b). Une prise double compte pour un.",
+    "Dans une installation réalisée avant le 1/6/2020, plus de 8 prises peuvent rester sur un circuit, si la puissance des appareils fixes raccordés ne dépasse pas ce que le câble peut porter (RGIE, 8.2.1 point 6 ; 8.2.2 point 6). Ampliplan ne calcule pas cette condition : l’alerte passe en « à vérifier »."
   ],
   "solutions": [
     {

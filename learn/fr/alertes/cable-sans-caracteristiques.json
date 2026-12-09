@@ -1,10 +1,11 @@
 {
   "ruleId": "R-CABLE-DATA-MISSING",
-  "title": "Câble sans type, section ni conducteurs",
+  "title": "Câble : type, section ou conducteurs manquants",
   "description": "Alerte « canalisation sans caractéristiques » : quelles informations noter pour chaque câble du schéma, et où les trouver sur le câble.",
-  "plain": "Ce câble n’a aucune caractéristique dans le projet : ni type (XVB, VOB…), ni section, ni nombre de conducteurs. Le schéma unifilaire doit les indiquer.",
+  "plain": "Il manque des caractéristiques de ce câble : son type (XVB, VOB…), sa section ou son nombre de conducteurs. Le schéma unifilaire doit les indiquer.",
   "why": [
-    "Ces informations permettent de vérifier que le câble convient à l’endroit où il est posé (encastré, enterré, à l’extérieur) et au courant qui le traverse (RGIE, 3.1.2.2 a)."
+    "Ces informations permettent de vérifier que le câble convient à l’endroit où il est posé (encastré, enterré, à l’extérieur) et au courant qui le traverse (RGIE, 3.1.2.2 a).",
+    "Pour une partie d’avant le 1/10/1981, le schéma simplifié peut se limiter au type et à la section (RGIE, 8.2.1 point 7)."
   ],
   "solutions": [
     {

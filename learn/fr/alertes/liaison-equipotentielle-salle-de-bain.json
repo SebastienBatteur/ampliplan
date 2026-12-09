@@ -5,14 +5,15 @@
   "plain": "Dans une salle de bain ou une douche, toutes les parties métalliques qu’on peut toucher en même temps (tuyaux, baignoire métallique, radiateur, carcasses des appareils) doivent être reliées entre elles et à la terre, sur place. Cette liaison est absente, incomplète ou pas encore vérifiée.",
   "why": [
     "Mouillé, le corps conduit beaucoup mieux le courant : une petite différence de tension entre deux objets métalliques peut suffire à blesser. La liaison locale supprime cette différence.",
-    "Le RGIE l’exige dans tout local contenant une baignoire ou une douche (RGIE, 7.1.4.4)."
+    "Le RGIE l’exige dans tout local contenant une baignoire ou une douche (RGIE, 7.1.4.4).",
+    "Installation existante : si les travaux de la salle de bain ont commencé avant le 1/3/2025, une liaison incomplète peut rester en service (RGIE, 6.5.8.1). Dans une partie d’avant le 1/10/1981, elle peut manquer si le volume 2 est porté à 1 m (RGIE, 8.2.1 point 15)."
   ],
   "solutions": [
     {
       "title": "Réaliser la liaison",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Relier chaque élément métallique accessible (arrivées et évacuations métalliques, baignoire ou receveur métallique, radiateur, masses des appareils) avec un conducteur vert-jaune.",
+        "Relier chaque élément métallique accessible (arrivées et évacuations métalliques, baignoire ou receveur métallique, radiateur, masses des appareils) avec un conducteur vert-jaune : 2,5 mm² au moins s’il est protégé mécaniquement, 4 mm² sinon. Ne sont pas à relier : le matériel en TBTS, le matériel de classe II, les tuyaux en plastique et un radiateur alimenté uniquement par des tuyaux en plastique.",
         "Raccorder cette liaison au conducteur de protection du circuit de la salle de bain.",
         "Mesurer la continuité entre les éléments."
       ]

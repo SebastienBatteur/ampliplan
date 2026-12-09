@@ -4,7 +4,7 @@
   "description": "Alerte « sensibilité du différentiel non renseignée » : où lire 30 mA ou 300 mA sur l’appareil, pourquoi c’est important et comment la saisir.",
   "plain": "On ne sait pas si ce différentiel est un 30 mA, un 300 mA ou autre. Sans cette valeur, Ampliplan ne peut pas vérifier que les bons circuits sont protégés.",
   "why": [
-    "La sensibilité est le courant de fuite qui fait couper le différentiel. Le RGIE impose 300 mA au plus en tête de l’installation, et 30 mA au plus pour les salles de bain, le lavage et, en neuf, les prises et l’éclairage (RGIE, 4.2.4.3 b)."
+    "La sensibilité est le courant de fuite qui fait couper le différentiel. Le RGIE impose 300 mA au plus à l’origine de l’installation, et 30 mA au plus pour les salles de bain, le lavage et, pour une installation commencée à partir du 1/6/2023 ou un circuit ajouté depuis, les prises et l’éclairage (RGIE, 4.2.4.3 b)."
   ],
   "solutions": [
     {

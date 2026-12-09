@@ -4,7 +4,7 @@
   "description": "Alerte « différentiel de type AC » : pourquoi le RGIE exige le type A dans une habitation, comment reconnaître le type et le remplacer.",
   "plain": "Ce différentiel est de type AC. Dans une habitation, le RGIE exige au moins le type A.",
   "why": [
-    "Les appareils modernes (lave-linge, plaques à induction, chargeurs, éclairage LED, pompes à chaleur) peuvent produire des fuites de courant « hachées » qu’un différentiel AC ne voit pas bien. Le type A les détecte.",
+    "Les appareils modernes (lave-linge, plaques à induction, chargeurs de petits appareils, éclairage LED, pompes à chaleur) peuvent produire des fuites de courant « hachées » qu’un différentiel AC ne voit pas bien. Le type A les détecte. Une borne de recharge de voiture demande en plus une protection contre les fuites en courant continu (RGIE, 7.22.4.1).",
     "Le RGIE impose des différentiels au moins de type A dans une installation domestique (RGIE, 5.3.5.3 a)."
   ],
   "solutions": [

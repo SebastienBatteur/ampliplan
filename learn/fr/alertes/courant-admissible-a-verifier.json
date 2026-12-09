@@ -4,7 +4,7 @@
   "description": "Alerte « courant admissible à vérifier » : pourquoi Ampliplan ne peut pas conclure pour les grosses sections, et comment vérifier le câble.",
   "plain": "La section de ce câble dépasse ce que couvre le tableau simplifié du RGIE (au-delà de 35 mm²). Ampliplan ne peut pas dire seul si le calibre de la protection convient : il faut le vérifier avec les données du câble.",
   "why": [
-    "Le courant qu’un câble supporte sans trop chauffer dépend de sa section, mais aussi de la façon dont il est posé (encastré, sous tube, enterré), du nombre de câbles côte à côte et de la température. Pour les grosses sections, le RGIE demande de vérifier ce courant admissible (RGIE, 4.4.1.4)."
+    "Le courant qu’un câble supporte sans trop chauffer dépend de sa section, mais aussi de la façon dont il est posé (encastré, sous tube, enterré), du nombre de câbles côte à côte et de la température. Le calibre de la protection doit être inférieur à ce courant admissible (RGIE, 4.4.3.2). Pour une habitation, le tableau 4.11 donne un calibre maximal jusqu’à 35 mm² ; au-delà, il faut calculer le courant admissible."
   ],
   "solutions": [
     {
@@ -13,7 +13,7 @@
       "steps": [
         "Relever le type de câble, la section, le mode de pose et le nombre de câbles groupés.",
         "Lire le courant admissible dans la fiche technique du fabricant, en appliquant les facteurs de groupement et de température.",
-        "Vérifier que le calibre de la protection reste inférieur ou égal à ce courant admissible ; sinon, réduire le calibre ou augmenter la section."
+        "Vérifier que le calibre de la protection est inférieur à ce courant admissible, et que son courant conventionnel de fonctionnement ne dépasse pas 1,45 fois ce courant (à contrôler surtout avec des fusibles). Sinon, réduire le calibre ou augmenter la section."
       ]
     }
   ],

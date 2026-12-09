@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Page produite par tools/learn/build.tsx à partir de learn/ : modifier la source, puis npm run learn:build -->
-<title>Date du tableau inconnue (règles du 1/6/2023) — Ampliplan</title>
-<meta name="description" content="Alerte « date du tableau inconnue » : pourquoi la date du tableau change les règles 30 mA, et comment l’indiquer dans Ampliplan.">
+<title>Date des travaux inconnue (règles du 1/6/2023) — Ampliplan</title>
+<meta name="description" content="Alerte « date du tableau inconnue » : pourquoi la date de début des travaux change les règles 30 mA, et comment l’indiquer dans Ampliplan.">
 <link rel="canonical" href="https://ampliplan.org/apprendre/alerte-date-du-tableau-inconnue.html">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Date du tableau inconnue (règles du 1/6/2023)","description":"Alerte « date du tableau inconnue » : pourquoi la date du tableau change les règles 30 mA, et comment l’indiquer dans Ampliplan.","inLanguage":"fr","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/apprendre/alerte-date-du-tableau-inconnue.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ampliplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://ampliplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Alertes du contrôle","item":"https://ampliplan.org/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Date du tableau inconnue (règles du 1/6/2023)","item":"https://ampliplan.org/apprendre/alerte-date-du-tableau-inconnue.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Date des travaux inconnue (règles du 1/6/2023)","description":"Alerte « date du tableau inconnue » : pourquoi la date de début des travaux change les règles 30 mA, et comment l’indiquer dans Ampliplan.","inLanguage":"fr","dateModified":"2026-12-09","mainEntityOfPage":"https://ampliplan.org/apprendre/alerte-date-du-tableau-inconnue.html","isAccessibleForFree":true,"publisher":{"@type":"Organization","name":"Ampliplan","url":"https://ampliplan.org/"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://ampliplan.org/"},{"@type":"ListItem","position":2,"name":"Apprendre","item":"https://ampliplan.org/apprendre/"},{"@type":"ListItem","position":3,"name":"Alertes du contrôle","item":"https://ampliplan.org/apprendre/alertes.html"},{"@type":"ListItem","position":4,"name":"Date des travaux inconnue (règles du 1/6/2023)","item":"https://ampliplan.org/apprendre/alerte-date-du-tableau-inconnue.html"}]}</script>
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Ampliplan">
-<meta property="og:title" content="Date du tableau inconnue (règles du 1/6/2023) — Ampliplan">
-<meta property="og:description" content="Alerte « date du tableau inconnue » : pourquoi la date du tableau change les règles 30 mA, et comment l’indiquer dans Ampliplan.">
+<meta property="og:title" content="Date des travaux inconnue (règles du 1/6/2023) — Ampliplan">
+<meta property="og:description" content="Alerte « date du tableau inconnue » : pourquoi la date de début des travaux change les règles 30 mA, et comment l’indiquer dans Ampliplan.">
 <meta property="og:url" content="https://ampliplan.org/apprendre/alerte-date-du-tableau-inconnue.html">
 <meta property="og:locale" content="fr_BE">
 <meta property="og:image" content="https://ampliplan.org/social.png">
@@ -39,19 +39,20 @@
 <main class="learn alert-page">
   <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › <a href="./">Apprendre</a> › <a href="alertes.html">Alertes du contrôle</a></nav>
   <article>
-  <h1>Date du tableau inconnue (règles du 1/6/2023)</h1>
+  <h1>Date des travaux inconnue (règles du 1/6/2023)</h1>
   <p class="alert-tags"><span class="alert-kind">Information à compléter</span> <span class="alert-hazard">Danger élevé</span> <code>R-RCD30-DATE</code></p>
   <blockquote class="alert-msg"><p>Message affiché dans Ampliplan :</p><p>« Date du tableau inconnue : … point(s) dépendent des règles 30 mA du 1/6/2023 (prises et éclairage sous 30 mA, 8 circuits au plus par 30 mA ; RGIE 4.2.4.3 b). »</p></blockquote>
   <h2 id="en-clair">En clair</h2>
-  <p class="lead">On ne sait pas si ce tableau a été fait (ou refait) avant ou après le 1/6/2023. Or les règles 30 mA pour les prises et l’éclairage, et la limite de 8 circuits par 30 mA, ne s’appliquent qu’aux tableaux faits à partir de cette date.</p>
+  <p class="lead">On ne sait pas si l’exécution de cette partie de l’installation a commencé avant ou après le 1/6/2023. Les règles 30 mA pour les prises et l’éclairage, et la limite de 8 circuits par 30 mA, s’appliquent aux installations commencées à partir de cette date. Elles s’appliquent aussi aux modifications et extensions importantes faites depuis, par exemple l’ajout d’un circuit ou le remplacement du tableau par un modèle différent.</p>
   <h2 id="pourquoi">Pourquoi</h2>
-  <p>Sans cette date, Ampliplan ne peut pas savoir quelles règles appliquer : il ne suppose rien et vous le demande (RGIE, 4.2.4.3 b).</p>
+  <p>Une installation commencée avant le 1/6/2023 peut garder ses circuits de prises et d’éclairage sans 30 mA, et plus de 8 circuits par 30 mA. Cela vaut aussi après de petites modifications, pas après une modification ou une extension importante (RGIE, 6.5.8.1 point 1 ; 8.2.1 point 16 ; 8.2.2 point 10).</p>
+  <p>Projet ou travaux commencés avant le 1/6/2023, mais contrôlés après : l’ancienne règle reste possible, à condition d’en informer l’organisme agréé, qui le note dans le rapport (RGIE, 4.2.4.3 b, dernier alinéa). Sans cette date, Ampliplan ne suppose rien et vous la demande.</p>
   <h2 id="solutions">Comment le résoudre : les solutions</h2>
   <ol class="alert-sols">
     <li class="alert-sol">
       <h3>Solution 1 : Indiquer la date</h3>
       <p class="alert-who"><strong>Qui :</strong> Vous, dans Ampliplan</p>
-      <ol><li>Sélectionnez le tableau et choisissez « Tableau fait ou refait : Avant le 1/6/2023 » ou « Le 1/6/2023 ou après » dans ses propriétés.</li><li>Ou répondez à la question posée dans le panneau Contrôle.</li></ol>
+      <ol><li>Sélectionnez le tableau et choisissez, dans ses propriétés « Tableau fait ou refait », « Avant le 1/6/2023 » ou « Le 1/6/2023 ou après », selon la date où les travaux ont commencé.</li><li>Un circuit ajouté après le 1/6/2023 suit les nouvelles règles : indiquez sa propre date dans « Réalisé le ».</li><li>Ou répondez à la question posée dans le panneau Contrôle.</li></ol>
     </li>
     <li class="alert-sol">
       <h3>Solution 2 : Retrouver la date</h3>

@@ -2,9 +2,9 @@
   "ruleId": "R-OLD-RGIE",
   "title": "Projet établi selon l’ancien RGIE",
   "description": "Alerte « projet établi selon l’ancien RGIE » : ce que cela change pour une installation d’avant 2020, et comment lire les autres alertes.",
-  "plain": "Ce projet décrit une installation réalisée selon l’ancien RGIE (avant le 1/6/2020). C’est une simple information : les autres alertes montrent ce qu’il faudrait adapter pour respecter les règles actuelles.",
+  "plain": "Ce projet décrit une installation réalisée avant le 1/6/2020, date du RGIE actuel (Livre 1). C’est une simple information : les autres alertes montrent ce qui ne respecte pas les règles actuelles, compte tenu des dérogations prévues pour les installations existantes.",
   "why": [
-    "Une installation existante n’a pas à être refaite à chaque nouvelle version du RGIE. Mais lors d’une vente, d’une rénovation ou d’une extension, l’organisme agréé la compare aux règles en vigueur, avec des dérogations prévues pour les installations anciennes."
+    "Une installation existante n’a pas à être refaite à chaque nouvelle version du RGIE. Lors d’une visite de contrôle (périodique, ou à la vente pour une installation d’avant le 1/10/1981), l’organisme agréé applique le RGIE actuel avec les dérogations prévues pour les installations existantes (RGIE, 8.2.1 et 8.2.2). Une modification ou une extension importante est contrôlée avant sa mise en usage, pour la partie ajoutée ou modifiée (RGIE, 6.4.7.3)."
   ],
   "solutions": [
     {

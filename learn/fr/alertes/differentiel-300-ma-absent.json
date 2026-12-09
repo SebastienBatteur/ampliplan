@@ -2,7 +2,7 @@
   "ruleId": "R-RCD-MAIN",
   "title": "Circuit sans différentiel de 300 mA au plus",
   "description": "Alerte « pas de différentiel 300 mA » : pourquoi tout circuit doit être derrière un différentiel, et comment en ajouter un ou le confirmer.",
-  "plain": "Ce circuit n’est protégé par aucun différentiel de 300 mA ou moins. Tout circuit d’une habitation doit l’être, en général par le différentiel général placé en tête du tableau.",
+  "plain": "Ce circuit n’est protégé par aucun différentiel de 300 mA ou moins. Tout circuit d’une habitation doit l’être, en général par le différentiel général placé à l’origine de l’installation.",
   "why": [
     "Le différentiel coupe le courant dès qu’une partie s’échappe vers la terre, par exemple à travers une personne ou un isolant abîmé. Il protège contre l’électrocution et limite le risque d’incendie.",
     "Le RGIE impose au moins un différentiel de 300 mA au plus à l’origine de l’installation (RGIE, 4.2.4.3 b)."
@@ -12,7 +12,7 @@
       "title": "Ajouter un différentiel général",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Placer en tête du tableau un interrupteur différentiel 300 mA, de type A au moins et d’au moins 40 A.",
+        "Placer à l’origine de l’installation un interrupteur différentiel 300 mA, au moins de type A et d’au moins 40 A. Il peut être placé en tête du tableau principal si le câble qui alimente ce tableau est de classe II.",
         "Le dessiner dans l’unifilaire, au-dessus de tous les circuits."
       ]
     },

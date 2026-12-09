@@ -5,7 +5,7 @@
   "plain": "Ce circuit alimente des prises, mais son câble est plus fin que 2,5 mm² (souvent 1,5 mm²). Les circuits de prises demandent 2,5 mm² au moins.",
   "why": [
     "On branche sur une prise des appareils puissants (radiateur d’appoint, bouilloire, aspirateur). Un câble de 1,5 mm² n’est protégé qu’en 16 A : soit il chauffe, soit le disjoncteur saute.",
-    "Le RGIE impose 2,5 mm² dès qu’un circuit comporte une prise (RGIE, 5.2.1.2), protégé par un disjoncteur de 20 A ou un fusible de 16 A au plus."
+    "Le RGIE demande 2,5 mm² au moins dès qu’un circuit comporte une prise ; seuls les circuits sans prise peuvent descendre à 1,5 mm² (RGIE, 5.2.1.2). En 2,5 mm², la protection est au plus de 20 A en disjoncteur ou de 16 A en fusible (RGIE, 4.4.1.4, tableau 4.11)."
   ],
   "solutions": [
     {
@@ -28,7 +28,7 @@
       "title": "Socle intégré au tableau, ou partie d’avant 1981",
       "who": "Vous, dans Ampliplan",
       "steps": [
-        "Un socle simple intégré au tableau peut être en 0,75 mm² : indiquez le nombre de socles.",
+        "Un circuit intégré au tableau qui alimente un seul socle simple peut être en 0,75 mm², si sa protection est adaptée à cette section. Indiquez le nombre de socles.",
         "Pour une partie d’avant 1981, une section plus faible reste admise <strong>sous conditions</strong> : au moins 1 mm², et un câble de 1 mm² doit être protégé par un disjoncteur de 10 A ou un fusible de 6 A au plus. Une affichette doit aussi le signaler sur la porte du tableau.",
         "Si la section est sous 1 mm², ou si un câble de 1 mm² est protégé au-delà de 10 A (disjoncteur) ou de 6 A (fusible), l’exception ne s’applique pas : il faut remplacer le câble."
       ]
