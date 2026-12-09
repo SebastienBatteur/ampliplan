@@ -25,6 +25,21 @@ let currentHandle: FileSystemFileHandleLike | null = null;
 /** Chemin du fichier courant dans l'application de bureau. */
 let currentPath: string | null = null;
 /**
+ * Bureau : fichier dont vient le projet affiché, même quand « Enregistrer » ne le réécrira pas (ancien format, à
+ * convertir) ; une fenêtre par projet (src-tauri/src/launch_file.rs) s'en sert pour reconnaître un projet déjà ouvert.
+ */
+let openedPath: string | null = null;
+let openedListener: (() => void) | null = null;
+function setOpened(path: string | null) {
+  if (path === openedPath) return;
+  openedPath = path;
+  openedListener?.();
+}
+/** Appelé quand le fichier du projet affiché change (ouverture, « Enregistrer sous », nouveau projet). */
+export function onOpenedPathChange(fn: (() => void) | null) {
+  openedListener = fn;
+}
+/**
  * État du fichier juste après notre dernière écriture (date de modification, taille). Avant de réécrire, on le
  * compare au fichier actuel : s'il a changé (autre onglet, autre logiciel, client de synchronisation OneDrive…),
  * ConflictError au lieu d'écraser.
@@ -133,11 +148,12 @@ export async function openDesktopProject(): Promise<(OpenResult & { name: string
 }
 
 /** Bureau : fichier ouvert dans cette fenêtre (cible de « Enregistrer »), `null` s'il n'y en a pas. */
-export const currentDesktopPath = () => currentPath;
+export const currentDesktopPath = () => openedPath;
 
 /** Bureau : lecture d'un fichier dont le chemin est connu (boîte « Ouvrir », ou double-clic dans le système). */
 export async function openDesktopPicked(picked: { path: string; file: File }): Promise<OpenResult & { name: string }> {
   const r = await readProjectFile(picked.file);
+  setOpened(picked.path);
   if (!r.needsNewFile && picked.path.toLowerCase().endsWith(EXT)) {
     currentPath = picked.path;
     lastWritten = await pathState(picked.path);
@@ -149,6 +165,7 @@ export async function readProjectFile(file: File): Promise<OpenResult> {
   currentHandle = null;
   currentPath = null;
   lastWritten = null;
+  setOpened(null);
   const r = await openProjectData(file, file.name);
   const imported = r.format !== 'v1' && r.format !== 'v2';
   // Import : même nom, extension .ampliplan (l'extension d'origine, quelle qu'elle soit, est remplacée)
@@ -189,6 +206,7 @@ export async function saveProject(project: Project, fileName: string, saveAs = f
       throw e instanceof DesktopSaveError && e.kind === 'full' ? new StorageFullError('device', e.detail) : e;
     }
     currentPath = path;
+    setOpened(path);
     return path.split(/[\\/]/).pop() ?? name;
   }
   const w = window as PickerWindow;
@@ -261,7 +279,7 @@ export async function download(blob: Blob, name: string): Promise<string | null>
  * Bureau : `path` désigne-t-il le fichier ouvert (cible de « Enregistrer ») ? Chemins Windows comparés sans tenir
  * compte de la casse ni du sens des barres obliques.
  */
-export function isCurrentFile(path: string, current: string | null = currentPath): boolean {
+export function isCurrentFile(path: string, current: string | null = openedPath): boolean {
   if (!current) return false;
   const windows = /^[a-z]:[\\/]|^\\\\/i.test(path);
   const norm = (p: string) => (windows ? p.replace(/\//g, '\\').toLowerCase() : p);
@@ -272,6 +290,7 @@ export function resetHandle() {
   currentHandle = null;
   currentPath = null;
   lastWritten = null;
+  setOpened(null);
 }
 
 /** Vrai si « Enregistrer » réécrira un fichier déjà choisi (sinon, la boîte « Enregistrer sous » s'ouvre). */

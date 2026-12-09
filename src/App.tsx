@@ -64,7 +64,7 @@ import { ProjectPanel } from './ui/ProjectPanel';
 import { CheckPanel } from './ui/CheckPanel';
 import { useDerived } from './ui/derived';
 import { errorText } from './ui/errors';
-import { currentDesktopPath, isCurrentFile, isDesktop, openDesktopPicked, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject, type OpenResult } from './io/files';
+import { currentDesktopPath, isCurrentFile, isDesktop, onOpenedPathChange, openDesktopPicked, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject, type OpenResult } from './io/files';
 import { desktopLaunchFile, onDesktopLaunchFile, reportWindowFile } from './io/desktopSave';
 import { emptyProject, walk } from './model/tree';
 import { assetSession, IMPORT_ACCEPT } from './io/projectData';
@@ -433,6 +433,11 @@ export function App() {
   };
   const fileNameNow = useStore((st) => st.fileName);
   useEffect(reportWindow, [loadSeq, dirtyNow, fileNameNow]);
+  // Chemin changé sans autre changement visible (« Enregistrer sous » dans un autre dossier, même nom)
+  useEffect(() => {
+    onOpenedPathChange(reportWindow);
+    return () => onOpenedPathChange(null);
+  }, []);
 
   // Bureau : projet double-cliqué dans le système (extensions .ampliplan et .voltaplan associées à l'installation) ;
   // au lancement, et sur macOS aussi quand l'application est déjà ouverte (évènement envoyé par Rust)
