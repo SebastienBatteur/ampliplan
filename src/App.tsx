@@ -64,7 +64,8 @@ import { ProjectPanel } from './ui/ProjectPanel';
 import { CheckPanel } from './ui/CheckPanel';
 import { useDerived } from './ui/derived';
 import { errorText } from './ui/errors';
-import { isDesktop, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject } from './io/files';
+import { isDesktop, openDesktopPicked, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject, type OpenResult } from './io/files';
+import { desktopLaunchFile, onDesktopLaunchFile } from './io/desktopSave';
 import { emptyProject, walk } from './model/tree';
 import { assetSession, IMPORT_ACCEPT } from './io/projectData';
 import { makeDisplayImage } from './io/background';
@@ -110,20 +111,34 @@ export function App() {
       const opened = isDesktop ? await openDesktopProject() : null;
       const file = isDesktop ? null : await pickFile(accept);
       if (!opened && !file) return;
-      const r = opened ?? (await readProjectFile(file!));
-      s.loadProject(r.project, r.fileName);
-      // Import (Trikker, Volter) ou ancien format converti : aucun fichier Ampliplan n'existe encore sous ce nom.
-      // Non enregistré tant que l'utilisateur ne l'a pas fait (sinon « Projets récents » renverrait à un fichier absent)
-      if (r.needsNewFile) useStore.setState({ dirty: true });
-      location.current = { kind: 'device' };
-      setSaveState(null);
-      const nodes = [...walk(r.project.roots)].length;
-      const symbols = r.project.plan.pages.reduce((a, p) => a + p.symbols.length, 0);
-      // Fichier Trikker, Volter ou Eendraadschema : import ; projet Ampliplan : simple ouverture
-      setToast({ text: t(r.imported ? 'import.done' : 'open.done', { nodes, symbols }), warnings: r.warnings.map((w) => (typeof w === 'string' ? w : t(w.key, w.params))) });
+      showOpened(opened ?? (await readProjectFile(file!)));
     } catch (e) {
       setToast({ text: errorText(e, t) });
     }
+  };
+
+  /** Bureau : projet double-cliqué dans le système (src-tauri/src/launch_file.rs). */
+  const openLaunched = async () => {
+    try {
+      const picked = await desktopLaunchFile();
+      if (!picked || !(await confirmDiscard())) return;
+      showOpened(await openDesktopPicked(picked));
+    } catch (e) {
+      setToast({ text: errorText(e, t) });
+    }
+  };
+
+  const showOpened = (r: OpenResult) => {
+    s.loadProject(r.project, r.fileName);
+    // Import (Trikker, Volter) ou ancien format converti : aucun fichier Ampliplan n'existe encore sous ce nom.
+    // Non enregistré tant que l'utilisateur ne l'a pas fait (sinon « Projets récents » renverrait à un fichier absent)
+    if (r.needsNewFile) useStore.setState({ dirty: true });
+    location.current = { kind: 'device' };
+    setSaveState(null);
+    const nodes = [...walk(r.project.roots)].length;
+    const symbols = r.project.plan.pages.reduce((a, p) => a + p.symbols.length, 0);
+    // Fichier Trikker, Volter ou Eendraadschema : import ; projet Ampliplan : simple ouverture
+    setToast({ text: t(r.imported ? 'import.done' : 'open.done', { nodes, symbols }), warnings: r.warnings.map((w) => (typeof w === 'string' ? w : t(w.key, w.params))) });
   };
 
   /** État de l'enregistrement, affiché en permanence dans la barre (voir src/io/saveFlow.ts). */
@@ -389,6 +404,23 @@ export function App() {
     if (!isDesktop) return;
     syncCloseWarning(closeWarningArgs(dirtyNow, useStore.getState().t)).catch(() => undefined);
   }, [dirtyNow, langNow]);
+
+  // Bureau : projet double-cliqué dans le système (extensions .ampliplan et .voltaplan associées à l'installation) ;
+  // au lancement, et sur macOS aussi quand l'application est déjà ouverte (évènement envoyé par Rust)
+  useEffect(() => {
+    if (!isDesktop) return;
+    void openLaunched();
+    let stop: (() => void) | undefined;
+    let gone = false;
+    onDesktopLaunchFile(() => void openLaunched())
+      .then((un) => (gone ? un() : (stop = un)))
+      .catch(() => undefined);
+    return () => {
+      gone = true;
+      stop?.();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- une seule fois au lancement
+  }, []);
 
   useEffect(() => {
     document.title = `${s.dirty ? '• ' : ''}${s.project.meta.title || APP_NAME} — ${APP_NAME}`;

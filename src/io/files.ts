@@ -126,7 +126,11 @@ export interface OpenResult {
  */
 export async function openDesktopProject(): Promise<(OpenResult & { name: string }) | null> {
   const picked = await desktopOpenFile('Projet ' + APP_NAME);
-  if (!picked) return null;
+  return picked ? openDesktopPicked(picked) : null;
+}
+
+/** Bureau : lecture d'un fichier dont le chemin est connu (boîte « Ouvrir », ou double-clic dans le système). */
+export async function openDesktopPicked(picked: { path: string; file: File }): Promise<OpenResult & { name: string }> {
   const r = await readProjectFile(picked.file);
   if (!r.needsNewFile && picked.path.toLowerCase().endsWith(EXT)) {
     currentPath = picked.path;

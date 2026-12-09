@@ -44,6 +44,22 @@
     "active": true,
     "targets": "all",
     "category": "Productivity",
+    "fileAssociations": [
+      {
+        "ext": ["ampliplan"],
+        "name": "Projet Ampliplan",
+        "description": "Projet Ampliplan (schéma unifilaire, plan de position, tableau)",
+        "mimeType": "application/x-ampliplan",
+        "role": "Editor"
+      },
+      {
+        "ext": ["voltaplan"],
+        "name": "Projet Voltaplan",
+        "description": "Projet Voltaplan (ancien nom d'Ampliplan)",
+        "mimeType": "application/x-voltaplan",
+        "role": "Editor"
+      }
+    ],
     "license": "AGPL-3.0-only",
     "licenseFile": "../LICENSE",
     "shortDescription": "Schémas unifilaires et plans de position électriques",

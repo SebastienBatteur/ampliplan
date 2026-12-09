@@ -541,3 +541,17 @@ protections complémentaires.
   remplacé avant la fin), abandon et libération sans reste, temporaire altéré détecté, échecs sans reste,
   contenu binaire et vide, registre des écritures.
 - Manuels : lignes 11 à 15 de la liste de contrôle (section 11).
+
+## 14. Ouverture par double-clic (extensions associées)
+
+- **Installation** : `bundle.fileAssociations` (src-tauri/tauri.conf.json) associe `.ampliplan` et `.voltaplan` (ancien
+  nom) à l'application. Windows (MSI et NSIS), macOS (Info.plist) et Linux (.deb, .rpm : fichier `.desktop`) les
+  déclarent au système ; l'AppImage, qui ne s'installe pas, n'en déclare pas.
+- **Lancement** : Windows et Linux passent le chemin en argument, lu au démarrage ; macOS l'envoie par
+  `RunEvent::Opened`, au lancement ou application déjà ouverte (évènement `launch-file` vers la page).
+  Module : src-tauri/src/launch_file.rs ; page : `desktopLaunchFile` (src/io/desktopSave.ts), `openLaunched`
+  (src/App.tsx).
+- **Sécurité** : seul un fichier de projet existant, avec une des deux extensions, est accepté ; il devient lisible et
+  enregistrable comme un fichier choisi dans la boîte « Ouvrir ».
+- **Limite** : sous Windows et Linux, un double-clic alors que l'application est déjà ouverte lance une seconde
+  fenêtre (pas d'instance unique). [à vérifier sur une installation réelle]

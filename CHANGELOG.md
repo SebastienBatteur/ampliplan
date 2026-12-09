@@ -14,6 +14,8 @@
 - Anciens projets : un tableau rangé avant le 4 décembre avec des disjoncteurs 1P+N d'un module (sans réglage de
   gamme) s'ouvre avec « Gamme compacte » cochée quand elle seule garde la disposition sans chevauchement ; une remarque
   l'annonce. Les appareils s'affichaient les uns sur les autres.
+- Application de bureau : les fichiers `.ampliplan` et `.voltaplan` sont associés à Ampliplan à l'installation ;
+  un double-clic ouvre le projet (Windows, macOS, Linux en .deb et .rpm).
 
 ### Nom et logo (2026-12-08)
 

@@ -80,6 +80,24 @@ export async function desktopOpenFile(description: string, exts: string[] = DESK
   return { path, file: new File([bytes], name) };
 }
 
+/**
+ * Projet ouvert par double-clic dans le système (extensions associées à l'installation, src-tauri/src/launch_file.rs) :
+ * remis une seule fois, `null` s'il n'y en a pas. Le chemin est connu, comme après la boîte « Ouvrir ».
+ */
+export async function desktopLaunchFile(): Promise<{ path: string; file: File } | null> {
+  const path = await call<string | null>('take_launch_file');
+  if (!path) return null;
+  const bytes = await call<ArrayBuffer>('read_file', { path });
+  const name = path.split(/[\\/]/).pop() ?? 'projet';
+  return { path, file: new File([bytes], name) };
+}
+
+/** macOS : un projet est double-cliqué pendant que l'application est ouverte (évènement envoyé par Rust). */
+export async function onDesktopLaunchFile(listener: () => void): Promise<() => void> {
+  const { listen } = await import('@tauri-apps/api/event');
+  return listen('launch-file', listener);
+}
+
 /** Boîte « Enregistrer » du système (ouverte par Rust) ; `null` si l'utilisateur annule. */
 export function desktopPickPath(name: string, ext: string, description: string): Promise<string | null> {
   return call<string | null>('pick_save_path', { defaultName: name, ext: ext.replace(/^\./, ''), description });
