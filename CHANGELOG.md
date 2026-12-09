@@ -11,6 +11,9 @@
   un téléphone étroit où il est dans le menu ⋯.
 - Avis de fin d'ouverture ou d'import : les remarques sont dépliées quand il y en a 3 ou moins, et toucher leur titre
   ne ferme plus l'avis. L'annonce de la conversion d'un ancien fichier (format 1) passait inaperçue.
+- Anciens projets : un tableau rangé avant le 4 décembre avec des disjoncteurs 1P+N d'un module (sans réglage de
+  gamme) s'ouvre avec « Gamme compacte » cochée quand elle seule garde la disposition sans chevauchement ; une remarque
+  l'annonce. Les appareils s'affichaient les uns sur les autres.
 
 ### Nom et logo (2026-12-08)
 

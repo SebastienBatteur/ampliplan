@@ -1071,6 +1071,7 @@ export const nl: Partial<Dict> = {
   'print.kindHelp.anomalies': "Lijst van de vaststellingen (non-conformiteiten, ontbrekende gegevens, controles, aanbevelingen, afwijkingen) met de lijst van de stroombanen en de metingen.",
   'print.kindHelp.complete': 'Alle delen, ook de materiaallijst en de etiketten van het bord.',
   'print.workingDoc': 'WERKDOCUMENT',
+  'board.compactKept': 'Verdeelbord{name}: “Compact gamma” aangevinkt om de indeling van het bestand te behouden (automaten 1P+N op 1 module). Vink het uit in de eigenschappen als uw automaten 2 modules breed zijn.',
   'file.imagesRemoved': '{n} niet-ingebedde afbeelding(en) (externe adres of script) om veiligheidsredenen genegeerd.',
   'file.error.notJson': 'Dit bestand is geen leesbaar project (ongeldige of afgebroken JSON). Probeer een reservekopie of het automatische concept.',
   'file.error.unknownFormat': 'Onbekend bestandsformaat: dit is geen Ampliplan-project (.ampliplan), Trikker-bestand (.trik) of Eendraadschema-bestand (.eds).',

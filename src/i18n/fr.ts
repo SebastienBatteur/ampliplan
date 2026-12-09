@@ -1070,6 +1070,7 @@ export const fr = {
   'print.kindHelp.anomalies': 'Liste des constats (non-conformités, informations manquantes, vérifications, recommandations, dérogations) avec la liste des circuits et les mesures.',
   'print.kindHelp.complete': 'Toutes les parties, dont la liste du matériel et les étiquettes du tableau.',
   'print.workingDoc': 'DOCUMENT DE TRAVAIL',
+  'board.compactKept': 'Tableau{name} : « Gamme compacte » cochée pour garder la disposition du fichier (disjoncteurs 1P+N sur 1 module). Décochez-la dans ses propriétés si vos disjoncteurs font 2 modules.',
   'file.imagesRemoved': '{n} image(s) non intégrée(s) au projet (adresse externe ou script) ignorée(s) par sécurité.',
   'file.error.notJson': 'Ce fichier n’est pas un projet lisible (JSON invalide ou tronqué). Essayez une copie de sauvegarde ou le brouillon automatique.',
   'file.error.unknownFormat': 'Format de fichier inconnu : ce n’est pas un projet Ampliplan (.ampliplan), Trikker (.trik) ni Eendraadschema (.eds).',

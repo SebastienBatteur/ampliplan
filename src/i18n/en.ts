@@ -1071,6 +1071,7 @@ export const en: Partial<Dict> = {
   'print.kindHelp.anomalies': 'List of findings (non-compliances, missing information, checks, recommendations, derogations) with the circuit list and measurements.',
   'print.kindHelp.complete': 'All parts, including the bill of materials and board labels.',
   'print.workingDoc': 'WORKING DOCUMENT',
+  'board.compactKept': 'Board{name}: “Compact range” ticked to keep the layout of the file (1P+N breakers on 1 module). Untick it in its properties if your breakers take 2 modules.',
   'file.imagesRemoved': '{n} non-embedded image(s) (external address or script) ignored for security.',
   'file.error.notJson': 'This file is not a readable project (invalid or truncated JSON). Try a backup copy or the automatic draft.',
   'file.error.unknownFormat': 'Unknown file format: this is not a Ampliplan project (.ampliplan), a Trikker file (.trik) or an Eendraadschema file (.eds).',

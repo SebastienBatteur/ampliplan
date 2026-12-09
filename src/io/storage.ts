@@ -6,6 +6,7 @@
  * Google Drive, OneDrive et Dropbox : voir cloud.ts (identifiant d'application OAuth à enregistrer chez chaque service).
  */
 import { parseProjectText } from '../model/migrate';
+import { keepCompactLayouts } from '../board/legacyCompact';
 import type { Project } from '../model/types';
 import { FILE_EXT, LEGACY_EXTS, STORAGE_PREFIX } from '../brand';
 import type { SealedSecret } from '../ai/secureStore';
@@ -521,7 +522,9 @@ export function parseProjectChecked(text: string, name?: string): ReturnType<typ
   checkTextSize(text, name);
   const r = parseProjectText(text);
   const removed = sanitizeProjectImages(r.project);
-  return { ...r, removed };
+  // Ancien tableau rangé avec des disjoncteurs 1P+N d'un module : gamme compacte cochée (src/board/legacyCompact.ts)
+  const compact = keepCompactLayouts(r.project);
+  return { ...r, warnings: [...r.warnings, ...compact], removed };
 }
 
 export function parseProject(text: string, name?: string): Project {

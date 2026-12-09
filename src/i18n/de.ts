@@ -1091,6 +1091,7 @@ export const de: Partial<Dict> = {
   "print.kindHelp.anomalies": "Liste der Feststellungen (Nichtkonformitäten, fehlende Angaben, Prüfungen, Empfehlungen, Abweichungen) mit der Liste der Stromkreise und den Messungen.",
   "print.kindHelp.complete": "Alle Teile, einschließlich Materialliste und Verteilerbeschriftungen.",
   "print.workingDoc": "ARBEITSDOKUMENT",
+  "board.compactKept": "Verteiler{name}: „Kompakte Baureihe“ aktiviert, um die Anordnung der Datei zu erhalten (Leitungsschutzschalter 1P+N auf 1 Modul). Deaktivieren Sie sie in den Eigenschaften, wenn Ihre Schalter 2 Module breit sind.",
   "file.imagesRemoved": "{n} nicht im Projekt eingebettete(s) Bild(er) (externe Adresse oder Skript) aus Sicherheitsgründen ignoriert.",
   "file.error.notJson": "Diese Datei ist kein lesbares Projekt (JSON ungültig oder abgeschnitten). Versuchen Sie eine Sicherungskopie oder den automatischen Entwurf.",
   "file.error.unknownFormat": "Unbekanntes Dateiformat: Es ist weder ein Ampliplan-Projekt (.ampliplan) noch eine Trikker- (.trik) oder Eendraadschema-Datei (.eds).",
