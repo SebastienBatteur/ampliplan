@@ -54,7 +54,8 @@ export const BE_DEPENDENCIES: Record<string, RuleDependencies> = {
   'R-EARTH-MISSING': d({ meta: ['survey.earth', 'commonEarth'] }),
   'R-EARTH-VALUE': d({ meta: ['commonEarth'], measurements: ['earthResistanceOhm'] }),
   'R-EARTH-COMMON': d({ meta: ['commonEarth'], measurements: ['earthResistanceOhm'] }),
-  'R-EARTH-30': d({ downstream: CIRCUIT, meta: ['commonEarth'], measurements: ['earthResistanceOhm'] }),
+  // Seuls comptent les 30 mA qui alimentent un circuit du 5e alinéa de 4.2.4.3 b (type d'appareil, salle de bain).
+  'R-EARTH-30': d({ downstream: [...CIRCUIT, 'applianceType', 'wetRoom'], meta: ['commonEarth'], measurements: ['earthResistanceOhm'] }),
   'R-INSULATION': d({ node: CIRCUIT, downstream: CIRCUIT, measurements: ['insulationMOhm', 'insulationGeneral', 'insulationByCircuit'] }),
   'R-BONDING': d({ measurements: ['bondingOk'] }),
   'R-BONDING-SUPP': d({ tree: ['wetRoom'], measurements: ['supplementaryBonding'] }),
@@ -91,7 +92,8 @@ export const BE_DEPENDENCIES: Record<string, RuleDependencies> = {
   'R-RCD-MAIN': d({ node: CIRCUIT, upstream: RCD, downstream: ['series'], tree: RCD, meta: ['survey.rcd'] }),
   'R-RCD30': d({ node: [...CIRCUIT, 'wetRoom'], upstream: [...RCD, ...DATED], downstream: ['wetRoom', 'applianceType', 'power', 'series'], meta: ['survey.rcd30'] }),
   // Un circuit ajouté à partir du 1/6/2023 suit la règle (6.5.8.1, 1) : dates des circuits en aval
-  'R-RCD30-MAX': d({ node: [...RCD, ...DATED], upstream: DATED, downstream: [...CIRCUIT, ...DATED, ...PART] }),
+  // Limite de 8 seulement si le 30 mA alimente un circuit du 5e alinéa de 4.2.4.3 b (type d'appareil, salle de bain).
+  'R-RCD30-MAX': d({ node: [...RCD, ...DATED], upstream: DATED, downstream: [...CIRCUIT, ...DATED, ...PART, 'applianceType', 'wetRoom'] }),
   'R-RCD30-DATE': d({ node: [...CIRCUIT, ...DATED], upstream: [...RCD, ...DATED], downstream: [...CIRCUIT, 'wetRoom', 'applianceType', 'power', ...DATED] }),
   'R-VDROP': d({ node: CALC_CIRCUIT, upstream: [...CALC_CIRCUIT, ...CALC_LOADS], downstream: CALC_LOADS, meta: ['supply', 'mainCurrent'] }),
   'R-VDROP-RATING': d({ node: CALC_CIRCUIT, upstream: [...CALC_CIRCUIT, ...CALC_LOADS], downstream: CALC_LOADS, meta: ['supply', 'mainCurrent'] }),
