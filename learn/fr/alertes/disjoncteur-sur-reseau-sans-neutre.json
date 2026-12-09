@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-POLES-NO-NEUTRAL",
+  "title": "Disjoncteur 1P+N sur un réseau 3 × 230 V",
+  "description": "Alerte « réseau sans neutre » : pourquoi un disjoncteur 1P+N ne protège pas assez sur un réseau 3 × 230 V, et par quoi le remplacer.",
+  "plain": "Votre réseau est de type 3 × 230 V, sans neutre : les deux fils de chaque circuit sont des phases. Or ce circuit est protégé par un disjoncteur qui ne protège qu’un seul des deux fils (1P+N).",
+  "why": [
+    "Sur un réseau 3 × 230 V, le fil bleu d’un circuit n’est pas un neutre à 0 V : il est sous tension. Un disjoncteur 1P+N ne surveille pas ce deuxième fil ; un défaut sur ce fil peut ne pas être coupé.",
+    "Il faut détecter la surintensité sur les deux conducteurs du circuit (RGIE, 4.4.4.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Remplacer par un disjoncteur bipolaire (2P)",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Couper l’installation, remplacer le disjoncteur par un bipolaire 2P de même calibre et de même courbe.",
+        "Dans Ampliplan : cliquez sur le bouton « Disjoncteur bipolaire (2P) » sous l’alerte, ou choisissez 2P dans les propriétés de la protection."
+      ]
+    },
+    {
+      "title": "Corriger le réseau si c’est une erreur",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si votre compteur indique 230/400 V ou « 3N », le réseau a un neutre : corrigez le type de réseau dans l’onglet <strong>Projet</strong>."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "disjoncteur"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-SOCKET-APPLIANCES",
+  "title": "Plus d’appareils que de socles sur une prise",
+  "description": "Alerte « plus d’appareils que de socles » : pourquoi Ampliplan signale une prise qui porte trop d’appareils, et comment corriger le dessin.",
+  "plain": "Dans le schéma, cette prise porte plus d’appareils qu’elle n’a de socles (par exemple trois appareils sous une prise simple). Le dessin ne correspond donc pas à ce qui est réellement branché.",
+  "why": [
+    "C’est une vérification d’Ampliplan, pas une règle du RGIE : le nombre de socles compte dans la limite de points par circuit et dans la liste du matériel. Il doit être juste."
+  ],
+  "solutions": [
+    {
+      "title": "Indiquer le nombre de socles",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si c’est une prise double ou triple, sélectionnez-la et indiquez le bon « Nombre »."
+      ]
+    },
+    {
+      "title": "Une prise par appareil",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si ce sont des prises différentes, dessinez une prise par appareil."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

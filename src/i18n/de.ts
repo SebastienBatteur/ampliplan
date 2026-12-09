@@ -82,6 +82,7 @@ export const de: Partial<Dict> = {
   'check.officialText': "Amtlicher Text: {title}, Fassung {version} vom {date} (PDF, FÖD Wirtschaft).",
   'check.officialOlder': "Deutsche Übersetzung, älter als die französische und niederländische Fassung 07 vom 15.09.2026.",
   'check.advice': 'Hinweis',
+  'check.learnMore': "Mehr erfahren: Erklärung und Lösungen (auf Französisch)",
   'severity.error': 'Nicht konform',
   'severity.warning': 'Zu beheben',
   'severity.info': 'Info',

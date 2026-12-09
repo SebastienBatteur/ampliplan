@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-CONTRADICTION",
+  "title": "Informations contradictoires dans les sources",
+  "description": "Alerte « informations contradictoires » : pourquoi le contrôle d’un élément est suspendu quand deux sources ne disent pas la même chose.",
+  "plain": "Deux sources (photo, document, réponse saisie) donnent des valeurs différentes pour cet élément. Tant que ce n’est pas tranché, Ampliplan suspend le résultat du contrôle pour lui.",
+  "why": [
+    "Choisir au hasard une des deux valeurs pourrait cacher un défaut. Il vaut mieux vérifier une fois sur place."
+  ],
+  "solutions": [
+    {
+      "title": "Trancher la contradiction",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Ouvrez l’Assistant : la question ouverte montre les deux valeurs et leur origine.",
+        "Choisissez la bonne valeur (au besoin après vérification sur place) : le contrôle de l’élément reprend."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

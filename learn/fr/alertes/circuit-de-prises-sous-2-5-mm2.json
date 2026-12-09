@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-SOCKET-SECTION",
+  "title": "Circuit de prises en moins de 2,5 mm²",
+  "description": "Alerte « circuit de prises en 1,5 mm² » : pourquoi les prises demandent du 2,5 mm², les exceptions, et comment mettre le circuit en règle.",
+  "plain": "Ce circuit alimente des prises, mais son câble est plus fin que 2,5 mm² (souvent 1,5 mm²). Les circuits de prises demandent 2,5 mm² au moins.",
+  "why": [
+    "On branche sur une prise des appareils puissants (radiateur d’appoint, bouilloire, aspirateur). Un câble de 1,5 mm² n’est protégé qu’en 16 A : soit il chauffe, soit le disjoncteur saute.",
+    "Le RGIE impose 2,5 mm² dès qu’un circuit comporte une prise (RGIE, 5.2.1.2), protégé par un disjoncteur de 20 A ou un fusible de 16 A au plus."
+  ],
+  "solutions": [
+    {
+      "title": "Remplacer le câble par du 2,5 mm²",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Retirer le câble 1,5 mm² et tirer du 2,5 mm² (souvent possible dans les tubes existants).",
+        "Garder ou poser un disjoncteur de 20 A au plus.",
+        "Dans Ampliplan : bouton « Câble de 2,5 mm² » sous l’alerte."
+      ]
+    },
+    {
+      "title": "Retirer les prises du circuit",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Si le circuit est surtout un circuit d’éclairage, déplacer les prises sur un circuit de prises existant en 2,5 mm²."
+      ]
+    },
+    {
+      "title": "Socle intégré au tableau ou partie d’avant 1981",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Un socle simple intégré au tableau peut être en 0,75 mm² : indiquez le nombre de socles. Pour une partie d’avant 1981, la section est admise mais une affichette doit être collée sur la porte du tableau."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

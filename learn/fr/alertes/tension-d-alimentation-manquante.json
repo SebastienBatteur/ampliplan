@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-DOC-SUPPLY",
+  "title": "Tension et nature du courant manquantes",
+  "description": "Alerte « tension et nature du courant non indiquées » : quoi écrire sur le schéma unifilaire (230 V, 400 V…) et où le trouver.",
+  "plain": "Le schéma unifilaire n’indique pas la tension ni la nature du courant de l’alimentation, par exemple « 2 × 230 V ~ 50 Hz ».",
+  "why": [
+    "Le RGIE demande que les schémas et plans remis à l’organisme agréé portent certaines mentions : responsable des travaux et sa qualité, adresse, tension et nature du courant, numéro, version et date (RGIE, 3.1.2.1). Sans elles, le dossier peut être refusé à la visite de contrôle. Ce n’est pas un défaut de l’installation elle-même."
+  ],
+  "solutions": [
+    {
+      "title": "Indiquer l’alimentation",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Lisez les indications de votre compteur : monophasé 230 V, triphasé 3 × 230 V ou 3N × 400 V.",
+        "Ouvrez l’onglet <strong>Projet</strong> et indiquez le « Réseau », par exemple « 2 × 230 V ~ 50 Hz » ou « 3N × 400 V ~ 50 Hz »."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

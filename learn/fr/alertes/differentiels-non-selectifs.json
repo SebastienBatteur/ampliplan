@@ -1,0 +1,38 @@
+{
+  "ruleId": "R-RCD-SELECTIVITY",
+  "title": "Deux différentiels en cascade non sélectifs",
+  "description": "Alerte « pas de sélectivité » entre deux différentiels : pourquoi un défaut peut tout couper, et comment choisir les différentiels pour l’éviter.",
+  "plain": "Deux différentiels de même sensibilité sont placés l’un derrière l’autre (par exemple un 300 mA derrière un autre 300 mA). En cas de fuite, les deux risquent de couper en même temps, et toute la maison est dans le noir.",
+  "why": [
+    "Ce n’est pas une non-conformité : la sécurité est assurée. C’est une question de confort et de recherche de panne : on veut que seul le différentiel le plus proche du défaut coupe.",
+    "Le RGIE n’exige la sélectivité que pour les circuits de sécurité ; ailleurs c’est une bonne pratique."
+  ],
+  "solutions": [
+    {
+      "title": "Mettre un différentiel plus sensible en aval",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Le différentiel en aval doit être plus sensible : par exemple un 30 mA derrière le 300 mA général."
+      ]
+    },
+    {
+      "title": "Utiliser un différentiel sélectif en amont",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Remplacer le différentiel de tête par un modèle sélectif (marqué « S »), qui attend un peu avant de couper et laisse agir celui d’aval."
+      ]
+    },
+    {
+      "title": "Corriger le schéma",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si les deux différentiels sont en réalité côte à côte (en parallèle) et non l’un derrière l’autre, redessinez-les ainsi dans l’unifilaire."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

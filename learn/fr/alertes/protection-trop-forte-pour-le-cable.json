@@ -1,0 +1,41 @@
+{
+  "ruleId": "R-CABLE-PROT",
+  "title": "Disjoncteur trop fort pour le câble",
+  "description": "Alerte « protection trop forte pour le câble » : pourquoi le calibre doit suivre la section du câble, et comment corriger (tableau 4.11).",
+  "plain": "Le disjoncteur ou le fusible de ce circuit laisse passer plus de courant que ce que le câble supporte. En cas de surcharge, le câble chaufferait avant que la protection ne coupe.",
+  "why": [
+    "La protection est là pour le câble : elle doit couper avant qu’il ne chauffe trop. Un « gros » disjoncteur sur un « petit » câble, c’est un risque d’incendie dans les murs.",
+    "Calibre maximal selon le RGIE (tableau 4.11, installations domestiques) : 1,5 mm² → disjoncteur 16 A (fusible 10 A) ; 2,5 mm² → 20 A (16 A) ; 4 mm² → 25 A (20 A) ; 6 mm² → 40 A (32 A) ; 10 mm² → 63 A (50 A). (RGIE, 4.4.1.4)."
+  ],
+  "solutions": [
+    {
+      "title": "Réduire le calibre de la protection",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Remplacer le disjoncteur par un calibre adapté à la section (par ex. 16 A sur 1,5 mm², 20 A sur 2,5 mm²).",
+        "Dans Ampliplan : bouton « Choisir … A » sous l’alerte.",
+        "Si le disjoncteur saute ensuite souvent, le circuit est trop chargé : le partager en deux."
+      ]
+    },
+    {
+      "title": "Augmenter la section du câble",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Si le circuit a besoin de ce calibre (four, taque, borne), remplacer le câble par une section plus forte."
+      ]
+    },
+    {
+      "title": "Installation existante, valeurs inconnues",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Relevez la section imprimée sur le câble et le calibre lu sur la protection, puis saisissez-les."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

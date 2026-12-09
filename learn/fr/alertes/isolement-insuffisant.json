@@ -1,0 +1,42 @@
+{
+  "ruleId": "R-INSULATION",
+  "title": "Résistance d’isolement insuffisante",
+  "description": "Alerte « résistance d’isolement insuffisante » : ce que mesure l’isolement, pourquoi 0,5 MΩ est le minimum et comment trouver et réparer le défaut.",
+  "plain": "La mesure d’isolement est trop basse : quelque part, le courant « fuit » entre les fils ou vers la terre, à travers un isolant abîmé, de l’humidité ou un appareil en défaut. Le minimum est de 0,5 MΩ.",
+  "why": [
+    "Un isolement faible, c’est un début de défaut : il fait sauter le différentiel au hasard, chauffe et peut finir en court-circuit ou en incendie. Il peut aussi mettre une masse sous tension.",
+    "Le RGIE fixe un minimum de 0,5 MΩ pour les circuits jusqu’à 500 V, mesuré sous 500 V continu (RGIE, 6.4.5.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Trouver le circuit en défaut",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Débrancher tous les appareils (et les appareils raccordés en direct si possible).",
+        "Mesurer circuit par circuit avec un mesureur d’isolement (500 V).",
+        "Sur le circuit en défaut, ouvrir les boîtes une à une pour isoler le tronçon fautif."
+      ]
+    },
+    {
+      "title": "Réparer la cause",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Causes fréquentes : eau dans une boîte ou un luminaire extérieur, câble percé par un clou ou une vis, résistance de chauffe-eau ou de four en fin de vie, prise de jardin humide.",
+        "Sécher et remplacer les boîtes ou appareils en cause ; remplacer le tronçon de câble abîmé.",
+        "Refaire la mesure."
+      ]
+    },
+    {
+      "title": "Encoder les valeurs par circuit",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Dans l’onglet <strong>Projet</strong>, rubrique « Mesures », notez la valeur de chaque circuit (« Isolement par circuit ») : Ampliplan montre alors quel circuit pose problème."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-isolement",
+    "differentiel-qui-saute"
+  ],
+  "updated": "2026-12-09"
+}

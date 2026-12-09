@@ -1047,6 +1047,7 @@ export const fr = {
   'check.officialText': "Texte officiel : {title}, version {version} du {date} (PDF, SPF Économie).",
   'check.officialOlder': "Traduction plus ancienne que la version de référence.",
   'check.advice': 'Conseil',
+  'check.learnMore': "En savoir plus : explication et solutions",
   'severity.error': 'Non conforme',
   'severity.warning': 'À corriger',
   'severity.info': 'Info',

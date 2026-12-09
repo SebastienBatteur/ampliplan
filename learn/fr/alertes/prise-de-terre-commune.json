@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-EARTH-COMMON",
+  "title": "Prise de terre commune au-delà de 30 Ω",
+  "description": "Alerte « prise de terre commune » : pourquoi un immeuble à terre partagée doit rester sous 30 Ω, et qui doit l’améliorer et comment.",
+  "plain": "Votre logement utilise la prise de terre commune de l’immeuble, et sa résistance mesurée dépasse 30 Ω. Pour une terre partagée, le RGIE demande 30 Ω au plus.",
+  "why": [
+    "Une terre commune relie plusieurs logements : un défaut chez un voisin peut faire monter la tension de la terre chez vous. La limite est donc plus stricte qu’une terre individuelle (RGIE, 5.4.2.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Faire améliorer la terre de l’immeuble",
+      "who": "Le syndic ou le gestionnaire de l’immeuble, avec un électricien",
+      "steps": [
+        "Prévenir le syndic avec la valeur mesurée : la prise de terre est une partie commune.",
+        "L’électricien ajoute des piquets ou un conducteur enterré et contrôle les connexions communes.",
+        "Faire refaire la mesure, puis la noter dans l’onglet <strong>Projet</strong>, rubrique « Mesures »."
+      ]
+    },
+    {
+      "title": "Vérifier la saisie",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si votre logement a sa propre prise de terre, la terre n’est pas commune : corrigez la description de la terre dans le projet."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

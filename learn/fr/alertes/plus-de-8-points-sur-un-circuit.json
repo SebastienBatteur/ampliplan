@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-SOCKET-MAX",
+  "title": "Plus de 8 prises ou points sur un circuit",
+  "description": "Alerte « plus de 8 points sur un circuit » : comment le RGIE compte les prises et appareils d’un circuit, et comment répartir.",
+  "plain": "Ce circuit compte plus de 8 « points ». Chaque prise, simple ou multiple, compte pour un point ; dans un circuit mixte, chaque appareil fixe ou groupe d’appareils commandés ensemble compte aussi.",
+  "why": [
+    "Trop de prises sur un circuit, c’est trop d’appareils branchés en même temps : le disjoncteur saute, ou le câble est souvent à sa limite.",
+    "Le RGIE limite à 8 socles par circuit terminal (RGIE, 5.3.5.2 b). Une prise double compte pour un."
+  ],
+  "solutions": [
+    {
+      "title": "Créer un circuit supplémentaire",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Tirer un nouveau circuit depuis le tableau et y reprendre une partie des prises (par exemple celles d’une autre pièce).",
+        "Ajouter son disjoncteur et le placer derrière un différentiel 30 mA.",
+        "Redessiner la répartition dans Ampliplan."
+      ]
+    },
+    {
+      "title": "Regrouper des prises",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Deux prises simples côte à côte peuvent être remplacées par une prise double, qui compte pour un seul point."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-CURRENT-UNKNOWN",
+  "title": "Câble AC ou DC non précisé (solaire, batterie)",
+  "description": "Alerte « nature du courant non indiquée » sur un câble de panneau, d’onduleur ou de batterie : pourquoi le préciser et comment.",
+  "plain": "Ce câble se trouve après des panneaux solaires, un onduleur ou une batterie, et le projet ne dit pas s’il transporte du courant alternatif (AC, comme le réseau) ou continu (DC, comme les panneaux). Ampliplan n’a donc pas pu vérifier sa section.",
+  "why": [
+    "Les règles de section et de protection ne sont pas les mêmes en continu et en alternatif. Plutôt que de deviner, Ampliplan demande l’information."
+  ],
+  "solutions": [
+    {
+      "title": "Indiquer AC ou DC",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Entre les panneaux et l’onduleur, et entre une batterie et son convertisseur : courant continu (DC).",
+        "Entre l’onduleur et le tableau : courant alternatif (AC).",
+        "Sélectionnez le câble et choisissez AC ou DC dans ses propriétés : en AC, la section et la protection sont alors contrôlées."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

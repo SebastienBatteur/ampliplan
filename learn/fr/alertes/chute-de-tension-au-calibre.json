@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-VDROP-RATING",
+  "title": "Chute de tension correcte, mais pas au calibre",
+  "description": "Alerte « chute de tension au calibre » : pourquoi le circuit est conforme avec les puissances saisies, et ce qui changerait si on en ajoute.",
+  "plain": "Avec les appareils saisis, la chute de tension est correcte. Mais si le circuit était chargé jusqu’au calibre de son disjoncteur, elle serait trop forte. C’est une information, pas un défaut.",
+  "why": [
+    "Les circuits évoluent : un appareil plus puissant ou une prise de plus peut faire dépasser la limite. Cette information sert à ne pas l’oublier lors de travaux futurs."
+  ],
+  "solutions": [
+    {
+      "title": "Garder les puissances à jour",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Rien à faire tant que les appareils ne changent pas. En cas d’ajout, saisissez-le : Ampliplan refait le calcul."
+      ]
+    },
+    {
+      "title": "Prévoir de la marge",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Lors de travaux, une section supérieure sur ce circuit supprime la question."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension"
+  ],
+  "updated": "2026-12-09"
+}

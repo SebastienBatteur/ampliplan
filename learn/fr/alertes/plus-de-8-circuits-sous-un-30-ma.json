@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-RCD30-MAX",
+  "title": "Plus de 8 circuits derrière un 30 mA",
+  "description": "Alerte « plus de 8 circuits derrière un différentiel 30 mA » : pourquoi le RGIE limite à 8, et comment répartir les circuits.",
+  "plain": "Trop de circuits sont raccordés derrière ce même différentiel 30 mA : le maximum est de 8 circuits.",
+  "why": [
+    "Les petites fuites normales des appareils s’additionnent : avec trop de circuits, le différentiel saute sans raison apparente. Et quand il saute, une grande partie de la maison est coupée.",
+    "Depuis le 1/6/2023, le RGIE limite à 8 circuits terminaux par différentiel à haute sensibilité (RGIE, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Ajouter un différentiel 30 mA et répartir",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Ajouter un second différentiel 30 mA, de type A.",
+        "Répartir les circuits entre les deux, par exemple les prises d’un côté et l’éclairage de l’autre, ou par étage.",
+        "Redessiner la répartition dans l’unifilaire."
+      ]
+    },
+    {
+      "title": "Tableau d’avant le 1/6/2023 : l’indiquer",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si ce tableau a été fait avant le 1/6/2023, la limite ne s’applique pas : dans les propriétés du tableau, indiquez « Tableau fait ou refait : Avant le 1/6/2023 »."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

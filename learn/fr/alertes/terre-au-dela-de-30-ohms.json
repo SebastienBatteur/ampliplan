@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-EARTH-30",
+  "title": "Terre entre 30 et 100 Ω : mesures à ajouter",
+  "description": "Alerte « terre au-delà de 30 Ω » : pourquoi une terre entre 30 et 100 Ω demande des différentiels en plus, et comment se mettre en règle.",
+  "plain": "La terre mesure plus de 30 Ω (mais moins de 100 Ω). C’est admis, à condition d’ajouter des protections : au moins deux différentiels 30 mA (16 prises au plus chacun) et un différentiel de 100 mA au plus pour les autres circuits. Ces conditions ne sont pas toutes réunies.",
+  "why": [
+    "Avec une terre moyenne, un défaut laisse une tension plus élevée sur les carcasses. Le RGIE compense par des différentiels plus sensibles, qui coupent plus tôt, et en répartissant les prises pour qu’un déclenchement ne coupe pas tout (RGIE, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Améliorer la terre sous 30 Ω",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Ajouter des piquets de terre ou un conducteur enterré, comme pour une terre trop élevée.",
+        "Une fois sous 30 Ω, les mesures complémentaires ne sont plus nécessaires."
+      ]
+    },
+    {
+      "title": "Ajouter les protections demandées",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Prévoir au moins deux différentiels 30 mA et répartir les prises : au plus 16 socles sur chacun.",
+        "Placer les autres circuits derrière un différentiel de 100 mA au plus (souvent : remplacer le 300 mA général par un 100 mA).",
+        "Dessiner ces changements dans l’unifilaire : l’alerte disparaît quand les conditions sont réunies."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

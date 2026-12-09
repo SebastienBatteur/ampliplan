@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-HEAD-RATING",
+  "title": "Différentiel de tête de moins de 40 A",
+  "description": "Alerte « différentiel de tête de moins de 40 A » : pourquoi le différentiel général doit supporter au moins 40 A, et comment le remplacer.",
+  "plain": "Le différentiel placé en tête de l’installation a un calibre (intensité nominale) inférieur à 40 A. Le RGIE demande au moins 40 A.",
+  "why": [
+    "Tout le courant de la maison traverse le différentiel de tête. Un interrupteur différentiel ne se protège pas lui-même contre la surcharge : s’il est trop petit, il chauffe.",
+    "Le RGIE impose au moins 40 A pour le différentiel de tête (RGIE, 5.3.5.3 a). Une installation dont l’exécution a commencé avant le 16/9/1991 peut en être dispensée."
+  ],
+  "solutions": [
+    {
+      "title": "Remplacer le différentiel de tête",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Le remplacer par un interrupteur différentiel d’au moins 40 A (40 ou 63 A selon le branchement), même sensibilité, type A au moins.",
+        "Mettre à jour le calibre dans les propriétés du différentiel dans Ampliplan."
+      ]
+    },
+    {
+      "title": "Corriger la valeur si elle est fausse",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Vérifiez le calibre imprimé sur l’appareil (par ex. « 40 A ») et corrigez la propriété s’il a été mal saisi."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-OLD-RGIE",
+  "title": "Projet établi selon l’ancien RGIE",
+  "description": "Alerte « projet établi selon l’ancien RGIE » : ce que cela change pour une installation d’avant 2020, et comment lire les autres alertes.",
+  "plain": "Ce projet décrit une installation réalisée selon l’ancien RGIE (avant le 1/6/2020). C’est une simple information : les autres alertes montrent ce qu’il faudrait adapter pour respecter les règles actuelles.",
+  "why": [
+    "Une installation existante n’a pas à être refaite à chaque nouvelle version du RGIE. Mais lors d’une vente, d’une rénovation ou d’une extension, l’organisme agréé la compare aux règles en vigueur, avec des dérogations prévues pour les installations anciennes."
+  ],
+  "solutions": [
+    {
+      "title": "Lire les alertes comme une liste de travaux",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Commencez par les alertes « Danger élevé » (terre, différentiels, isolement) : ce sont les plus importantes pour la sécurité.",
+        "Ensuite, traitez les autres selon les travaux prévus."
+      ]
+    },
+    {
+      "title": "Préparer une mise en conformité",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Demandez un devis à un électricien en partant de cette liste, puis faites contrôler l’installation par un organisme agréé."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree",
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

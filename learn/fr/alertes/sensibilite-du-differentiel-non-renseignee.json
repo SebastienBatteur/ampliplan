@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-RCD-SENS-MISSING",
+  "title": "Sensibilité du différentiel non renseignée",
+  "description": "Alerte « sensibilité du différentiel non renseignée » : où lire 30 mA ou 300 mA sur l’appareil, pourquoi c’est important et comment la saisir.",
+  "plain": "On ne sait pas si ce différentiel est un 30 mA, un 300 mA ou autre. Sans cette valeur, Ampliplan ne peut pas vérifier que les bons circuits sont protégés.",
+  "why": [
+    "La sensibilité est le courant de fuite qui fait couper le différentiel. Le RGIE impose 300 mA au plus en tête de l’installation, et 30 mA au plus pour les salles de bain, le lavage et, en neuf, les prises et l’éclairage (RGIE, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Lire la sensibilité et la saisir",
+      "who": "Vous, en regardant les appareils du tableau",
+      "steps": [
+        "Sur la face avant du différentiel, cherchez « IΔn » suivi d’une valeur : 30 mA (0,03 A), 100 mA ou 300 mA (0,3 A).",
+        "Dans Ampliplan, sélectionnez le différentiel et indiquez la « Sensibilité différentielle » dans ses propriétés."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

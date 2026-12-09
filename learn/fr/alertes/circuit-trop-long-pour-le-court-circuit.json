@@ -1,0 +1,40 @@
+{
+  "ruleId": "R-ICC-LMAX",
+  "title": "Circuit trop long pour la protection",
+  "description": "Alerte « longueur maximale protégée » : pourquoi un circuit trop long n’est plus bien protégé contre les courts-circuits, et comment corriger.",
+  "plain": "Le circuit est si long qu’un court-circuit au bout ne produirait pas assez de courant pour faire couper le disjoncteur instantanément. Le défaut pourrait durer et chauffer.",
+  "why": [
+    "Un disjoncteur coupe un court-circuit « en magnétique » seulement si le courant dépasse un seuil (environ 5 fois le calibre en courbe B, 10 fois en courbe C). La résistance d’un long câble fin limite ce courant.",
+    "C’est un avertissement : la méthode de calcul est une estimation, à confirmer par un spécialiste."
+  ],
+  "solutions": [
+    {
+      "title": "Choisir une courbe B ou un calibre plus faible",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Un disjoncteur courbe B coupe avec un courant deux fois plus faible qu’un courbe C.",
+        "Un calibre plus faible abaisse aussi le seuil."
+      ]
+    },
+    {
+      "title": "Augmenter la section ou raccourcir",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Une section supérieure réduit la résistance du câble ; un circuit plus court aussi."
+      ]
+    },
+    {
+      "title": "Vérifier la longueur saisie",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Contrôlez la longueur de chaque câble du circuit dans ses propriétés : une longueur trop forte suffit à déclencher l’alerte."
+      ]
+    }
+  ],
+  "related": [
+    "courbes-disjoncteur",
+    "surcharge-court-circuit",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

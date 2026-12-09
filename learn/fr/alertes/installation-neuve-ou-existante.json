@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-KIND-UNKNOWN",
+  "title": "Installation neuve ou existante ?",
+  "description": "Alerte « installation neuve ou existante » : pourquoi Ampliplan a besoin de le savoir, et comment l’indiquer pour un contrôle juste.",
+  "plain": "Le projet ne dit pas s’il s’agit d’une installation neuve ou existante. En attendant, Ampliplan la contrôle comme une installation neuve, le cas le plus strict.",
+  "why": [
+    "Les règles ne sont pas les mêmes : une installation existante bénéficie de dérogations selon son époque, et ce qui n’est pas dessiné y est « inconnu » plutôt qu’« absent ». Une installation neuve doit respecter toutes les règles actuelles."
+  ],
+  "solutions": [
+    {
+      "title": "Indiquer le type d’installation",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Ouvrez l’onglet <strong>Projet</strong> et choisissez « Nouvelle installation » ou « Installation existante » dans « Type d’installation ».",
+        "Pour une installation existante, indiquez aussi sa date si vous la connaissez."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

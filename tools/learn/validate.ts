@@ -8,7 +8,9 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { runInNewContext } from 'node:vm';
-import { stripTags, type Article } from './build';
+import { stripTags, type Alert, type Article } from './build';
+import { ALERT_PAGES } from '../../src/rules/alertPages';
+import { requirementOfRule } from '../../src/regulations';
 import type { Exercise, ExerciseModule } from './types';
 
 interface Plan {
@@ -101,4 +103,41 @@ export async function checkExercise(root: string, id: string, sim: SimApi): Prom
   const ids = new Set(ex.devices.map((d) => d.id));
   for (const w of ex.solution) for (const k of [w.a, w.b]) if (!ids.has(k.split('.')[0])) e.push(`borne inconnue : ${k}`);
   return e.map((x) => `exercice ${id} : ${x}`);
+}
+
+/**
+ * Fiche d'une alerte : liée à son identifiant de règle, titre et description aux bonnes longueurs, au moins une
+ * solution avec ses étapes, liens vers des articles prévus, références RGIE vérifiées (liste du plan ou registre de la
+ * règle).
+ */
+export function checkAlert(a: Alert, plan: Plan): string[] {
+  const e: string[] = [];
+  if (ALERT_PAGES[a.ruleId] !== a.slug) e.push(`ALERT_PAGES[${a.ruleId}] devrait valoir « ${a.slug} » (src/rules/alertPages.ts)`);
+  const tab = `${a.title} — Ampliplan`;
+  if (tab.length > 70 || a.title.length < 10) e.push(`titre d’onglet de ${tab.length} caractères (≤ 70) : ${tab}`);
+  if (a.description.length < 70 || a.description.length > 160) e.push(`description de ${a.description.length} caractères (70 à 160)`);
+  if (!a.plain || stripTags(a.plain).length < 40) e.push('« plain » (en clair) trop court');
+  if (!a.why?.length) e.push('« why » vide');
+  if (!a.solutions?.length) e.push('aucune solution');
+  for (const s of a.solutions ?? []) {
+    if (!s.title || !s.who) e.push('solution sans titre ou sans « who »');
+    if (!s.steps?.length) e.push(`solution « ${s.title} » sans étapes`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(a.updated)) e.push('date « updated » invalide');
+  for (const r of a.related ?? []) if (!plan.articles.some((x) => x.slug === r)) e.push(`article lié inconnu : ${r}`);
+  const all = [a.plain, ...a.why, ...a.solutions.flatMap((s) => [s.title, s.who, ...s.steps])].join('\n');
+  if (/<(h\d|script|style|img|iframe)\b/.test(all)) e.push('balises admises : liens, <strong>, <em>, <code>');
+  for (const m of all.matchAll(/href="([^"#]*)(?:#([^"]*))?"/g)) {
+    const [, file, frag] = m;
+    if (/^https?:/.test(file) || ['../app/', '../guide.html', '../faq.html', 'regles-rgie.html', 'alertes.html'].includes(file)) continue;
+    if (file === 'lexique.html') {
+      if (!frag || !plan.lexique.includes(frag)) e.push(`mot du lexique non prévu : ${frag}`);
+    } else if (/^alerte-[a-z0-9-]+\.html$/.test(file)) {
+      if (!Object.values(ALERT_PAGES).some((x) => `alerte-${x}.html` === file)) e.push(`fiche inconnue : ${file}`);
+    } else if (!plan.articles.some((x) => x.slug + '.html' === file)) e.push(`lien vers un article non prévu : ${file}`);
+  }
+  const allowed = [...plan.rgieRefs, ...(requirementOfRule(a.ruleId)?.references ?? []).map((r) => r.ref)];
+  for (const m of all.matchAll(/RGIE,?\s+(?:art(?:icle)?\.?\s*)?(\d+(?:\.\d+)+(?:\s?[a-z]\b)?)/g))
+    if (!allowed.some((r) => r === m[1].trim() || r.startsWith(m[1].trim() + ' ') || r.startsWith(m[1].trim() + ','))) e.push(`référence RGIE non vérifiée : ${m[1]}`);
+  return e.map((x) => `alerte ${a.slug} : ${x}`);
 }

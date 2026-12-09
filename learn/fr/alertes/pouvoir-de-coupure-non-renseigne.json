@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-PROT-KA-MISSING",
+  "title": "Pouvoir de coupure non renseigné",
+  "description": "Alerte « pouvoir de coupure non renseigné » : où le lire sur un disjoncteur, à quoi il sert et comment le saisir dans le projet.",
+  "plain": "On ne connaît pas le pouvoir de coupure de cette protection : le courant de court-circuit le plus fort qu’elle peut couper sans se détruire.",
+  "why": [
+    "Lors d’un court-circuit, le courant peut atteindre des milliers d’ampères. Une protection dont le pouvoir de coupure est trop faible peut ne pas couper, voire éclater. Le connaître permet de vérifier le choix du matériel.",
+    "Ce n’est pas bloquant : c’est une information utile au dossier."
+  ],
+  "solutions": [
+    {
+      "title": "Lire la valeur et la saisir",
+      "who": "Vous, en regardant les appareils du tableau",
+      "steps": [
+        "Sur la face avant du disjoncteur, cherchez un nombre dans un petit rectangle, par exemple « 3000 », « 4500 » ou « 6000 » : c’est le pouvoir de coupure en ampères (3000 = 3 kA).",
+        "Dans Ampliplan, sélectionnez la protection et indiquez le « Pouvoir de coupure » dans ses propriétés."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

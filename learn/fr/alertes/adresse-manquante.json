@@ -1,0 +1,22 @@
+{
+  "ruleId": "R-DOC-ADDRESS",
+  "title": "Adresse de l’installation manquante",
+  "description": "Alerte « adresse de l’installation manquante » : pourquoi l’adresse est obligatoire sur les schémas et plans, et où la compléter.",
+  "plain": "L’adresse où se trouve l’installation n’est pas indiquée. Elle doit figurer sur les schémas et les plans.",
+  "why": [
+    "Le RGIE demande que les schémas et plans remis à l’organisme agréé portent certaines mentions : responsable des travaux et sa qualité, adresse, tension et nature du courant, numéro, version et date (RGIE, 3.1.2.1). Sans elles, le dossier peut être refusé à la visite de contrôle. Ce n’est pas un défaut de l’installation elle-même."
+  ],
+  "solutions": [
+    {
+      "title": "Compléter l’adresse",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Ouvrez l’onglet <strong>Projet</strong> et remplissez l’adresse du chantier (rue, numéro, code postal, commune)."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-SOCKET-CHILD",
+  "title": "Prise sans sécurité enfant (obturateurs)",
+  "description": "Alerte « prise sans sécurité enfant » : à quoi servent les obturateurs d’une prise, pourquoi c’est vérifié et comment s’en assurer.",
+  "plain": "Cette prise n’a pas d’obturateurs : les petits volets intérieurs qui bloquent l’entrée des trous tant qu’on n’y enfonce pas une vraie fiche. Ou on ne sait pas encore si elle en a.",
+  "why": [
+    "Les obturateurs empêchent un enfant d’introduire un objet métallique (clé, épingle) dans un seul trou de la prise.",
+    "Ce point est « à vérifier » : son contenu exact pour les prises posées avant le 1/3/2025 n’a pas été retrouvé dans le texte de 2026. Pour les prises posées depuis, voir l’alerte <a href=\"alerte-prise-sans-obturateurs-ipxx-d.html\">prise sans obturateurs (IPXX-D)</a>."
+  ],
+  "solutions": [
+    {
+      "title": "Vérifier la prise",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Regardez dans les trous : si vous voyez des volets en plastique qui ferment l’accès au métal, la prise a des obturateurs.",
+        "Dans Ampliplan, cochez « Sécurité enfant » dans les propriétés de la prise (ou bouton « Prise avec obturateurs »)."
+      ]
+    },
+    {
+      "title": "Remplacer la prise",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Poser une prise avec obturateurs et contact de terre. L’échange se fait circuit coupé, en quelques minutes."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

@@ -2,6 +2,7 @@ import { Check, CircleCheck, TriangleExclamationPoint } from 'lucide-react';
 import { StatusBadge } from './StatusBadge';
 import { useMemo, useState } from 'react';
 import { evaluateProject, officialText, summarize } from '../regulations';
+import { alertPageUrl } from '../rules/alertPages';
 import { useStore } from '../store';
 import { useDerived } from './derived';
 import {
@@ -235,6 +236,8 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
   const variantKey = typeof f.params?.variant === 'string' ? 'advice.' + f.ruleId + '.' + f.params.variant : '';
   const derogationAdvice = variantKey && t(variantKey) !== variantKey ? t(variantKey) : undefined;
   const knowledge = knowledgeText(f, t);
+  // Fiche publique de l'alerte (en français) : en clair, pourquoi, solutions
+  const learnUrl = alertPageUrl(f.ruleId);
   const knowledgeHelp = f.knowledge ? t('knowledge.help.' + f.knowledge) : '';
   const pageOf = node ? project.plan.pages.findIndex((pg) => pg.symbols.some((s) => s.nodeId === node.id)) : -1;
   const inBoard = !!node && Object.values(project.boards ?? {}).some((b) => b.slots[node.id]);
@@ -319,6 +322,13 @@ export function FindingItem({ f, compact }: { f: Finding; compact?: boolean }) {
             {advice ?? knowledgeHelp}
           </div>
         )
+      )}
+      {learnUrl && (
+        <div className="finding-learn">
+          <a href={learnUrl} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()}>
+            {t('check.learnMore')}
+          </a>
+        </div>
       )}
       {!compact && proposed.map((c) => <CorrectionItem key={c.id} c={c} />)}
       {(fixes.length > 0 || toProject) && (

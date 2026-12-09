@@ -14,8 +14,10 @@ import { computeNumbering, createNode, emptyProject } from '../../src/model/tree
 import { makeLabelFn } from '../../src/ui/labels';
 import { translate } from '../../src/i18n';
 import type { ElNode } from '../../src/model/types';
-import type { ArticleMeta, ExerciseModule, LexEntry, MakeNode, Rubrique } from './types';
-import { TRANSPARENCY_FILE, transparencyBody } from './transparency';
+import type { AlertMeta, ArticleMeta, ExerciseModule, LexEntry, MakeNode, Rubrique } from './types';
+import { NATURE_LABEL, TRANSPARENCY_FILE, transparencyBody } from './transparency';
+import { BE_RULES } from '../../src/rules/be/catalog';
+import { requirementOfRule } from '../../src/regulations';
 
 export const BASE = 'https://ampliplan.org/apprendre/';
 const LANG = 'fr';
@@ -58,6 +60,28 @@ export function readArticles(root: string): Article[] {
       return { ...meta, slug: f.replace(/\.html$/, ''), body: src.slice(m[0].length).trim() };
     });
 }
+
+export interface Alert extends AlertMeta {
+  slug: string;
+}
+
+/** Fiches des alertes : learn/fr/alertes/<slug>.json. */
+export function readAlerts(root: string): Alert[] {
+  const dir = join(root, 'learn', LANG, 'alertes');
+  if (!existsSync(dir)) return [];
+  return readdirSync(dir)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => {
+      try {
+        return { ...(JSON.parse(readFileSync(join(dir, f), 'utf8')) as AlertMeta), slug: f.replace(/\.json$/, '') };
+      } catch (e) {
+        throw new Error(`learn/${LANG}/alertes/${f} : JSON invalide (${(e as Error).message})`, { cause: e });
+      }
+    });
+}
+export const alertFile = (slug: string) => `alerte-${slug}.html`;
+export const ALERTS_FILE = 'alertes.html';
 
 export const readRubriques = (root: string): Rubrique[] => JSON.parse(readFileSync(join(root, 'learn', LANG, 'rubriques.json'), 'utf8'));
 export const readLexique = (root: string): LexEntry[] => JSON.parse(readFileSync(join(root, 'learn', LANG, 'lexique.json'), 'utf8'));
@@ -170,7 +194,7 @@ ${ld}
   </nav>
 </div></header>
 ${o.body}
-<footer>Ampliplan — gratuit et open source — <a href="./">Apprendre l'électricité</a> — <a href="lexique.html">Lexique</a> — <a href="regles-rgie.html">Ce qu’Ampliplan vérifie du RGIE</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Confidentialité</a> — <a href="../terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">code source</a></footer>
+<footer>Ampliplan — gratuit et open source — <a href="./">Apprendre l'électricité</a> — <a href="lexique.html">Lexique</a> — <a href="${ALERTS_FILE}">Alertes du contrôle</a> — <a href="regles-rgie.html">Ce qu’Ampliplan vérifie du RGIE</a> — <a href="../faq.html">FAQ</a> — <a href="../privacy.html">Confidentialité</a> — <a href="../terms.html">Conditions d'utilisation</a> — licence <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL v3</a> — <a class="repo-link" href="https://github.com/SebastienBatteur/ampliplan">code source</a></footer>
 <script src="../site.js"></script>
 ${(o.scripts ?? []).map((s) => `<script src="${s}"></script>`).join('\n')}
 </body>
@@ -279,7 +303,7 @@ function hubPage(all: Article[], rubs: Rubrique[], lex: LexEntry[]): string {
   const body = `<main class="learn hub">
   <h1>Apprendre l’électricité de la maison</h1>
   <p class="lead">De la tension et du courant jusqu’à la domotique : les notions de base, les câbles, les protections, les contrôles et les montages courants, expliqués simplement. Chaque montage a son exercice de câblage interactif et son schéma unifilaire.</p>
-  <nav class="learn-toc" aria-label="Rubriques">${rubs.map((r) => `<a href="#${r.id}">${esc(r.title)}</a>`).join('')}<a href="lexique.html">Lexique (${lex.length} mots)</a></nav>
+  <nav class="learn-toc" aria-label="Rubriques">${rubs.map((r) => `<a href="#${r.id}">${esc(r.title)}</a>`).join('')}<a href="lexique.html">Lexique (${lex.length} mots)</a><a href="${ALERTS_FILE}">Alertes du contrôle</a></nav>
 ${sections}
   ${DISCLAIMER}
 </main>`;
@@ -373,6 +397,145 @@ function transparencyPage(all: Article[]): string {
   });
 }
 
+// ——— Fiches des alertes ———
+
+/** Nature du constat dans l'application (catalogue des règles), dite simplement. */
+const KIND_LABEL: Record<string, string> = {
+  nonCompliance: 'Non-conformité',
+  manualCheck: 'À vérifier sur place',
+  missingData: 'Information à compléter',
+  recommendation: 'Recommandation',
+  warning: 'Avertissement',
+  info: 'Information',
+};
+/** Alertes de l'assistant (hors catalogue du référentiel) : informations dont l'origine n'est pas confirmée. */
+const ASSIST_KIND: Record<string, string> = { 'R-UNCONFIRMED': 'manualCheck', 'R-HISTORIC': 'manualCheck', 'R-CONTRADICTION': 'missingData' };
+
+/** Message de l'application, tel qu'il s'affiche, avec « … » à la place des valeurs propres au projet. */
+export function alertMessage(ruleId: string): string {
+  const k = 'rule.' + ruleId;
+  const t = translate(LANG, k);
+  return t === k ? '' : t.replace(/\{\w+\}/g, '…');
+}
+
+function alertPage(a: Alert, articles: Article[]): string {
+  const bySlug = new Map(articles.map((x) => [x.slug, x]));
+  const meta = BE_RULES[a.ruleId];
+  const kind = meta?.kind ?? ASSIST_KIND[a.ruleId] ?? 'info';
+  const hazard = meta?.hazard && meta.hazard !== 'none' ? translate(LANG, 'hazard.' + meta.hazard) : '';
+  const req = requirementOfRule(a.ruleId);
+  const msg = alertMessage(a.ruleId);
+  const refs = [...new Set((req?.references ?? []).filter((r) => r.source.startsWith('RGIE')).map((r) => r.ref + (r.page ? ` (page ${r.page})` : '')))];
+  const related = (a.related ?? []).map((s) => {
+    const x = bySlug.get(s);
+    if (!x) throw new Error(`alerte ${a.slug} : article lié « ${s} » introuvable`);
+    return x;
+  });
+  const solutions = a.solutions
+    .map(
+      (s, i) => `    <li class="alert-sol">
+      <h3>${a.solutions.length > 1 ? `Solution ${i + 1} : ` : ''}${s.title}</h3>
+      <p class="alert-who"><strong>Qui :</strong> ${s.who}</p>
+      <ol>${s.steps.map((x) => `<li>${x}</li>`).join('')}</ol>
+    </li>`,
+    )
+    .join('\n');
+  const rule = req
+    ? `<p><strong>Nature :</strong> ${esc(NATURE_LABEL[req.nature])}.${refs.length ? ` <strong>Texte de référence :</strong> RGIE Livre 1, ${esc(refs.join(' ; '))}.` : ''}</p>`
+    : '<p><strong>Nature :</strong> fonctionnement d’Ampliplan (le contrôle a besoin de cette information pour conclure) ; ce n’est pas une exigence du RGIE.</p>';
+  const body = `<main class="learn alert-page">
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › <a href="./">Apprendre</a> › <a href="${ALERTS_FILE}">Alertes du contrôle</a></nav>
+  <article>
+  <h1>${esc(a.title)}</h1>
+  <p class="alert-tags"><span class="alert-kind">${KIND_LABEL[kind]}</span>${hazard ? ` <span class="alert-hazard">${esc(hazard)}</span>` : ''} <code>${a.ruleId}</code></p>
+  ${msg ? `<blockquote class="alert-msg"><p>Message affiché dans Ampliplan :</p><p>« ${esc(msg)} »</p></blockquote>` : ''}
+  <h2 id="en-clair">En clair</h2>
+  <p class="lead">${a.plain}</p>
+  <h2 id="pourquoi">Pourquoi</h2>
+  ${a.why.map((x) => `<p>${x}</p>`).join('\n  ')}
+  <h2 id="solutions">${a.solutions.length > 1 ? 'Comment le résoudre : les solutions' : 'Comment le résoudre'}</h2>
+  <ol class="alert-sols">
+${solutions}
+  </ol>
+  <h2 id="regle">La règle</h2>
+  ${rule}
+  <p class="muted">L’interprétation de cette règle par Ampliplan n’a pas encore été validée par un spécialiste. Le texte officiel du RGIE et l’organisme agréé ont le dernier mot. <a href="${TRANSPARENCY_FILE}">Ce qu’Ampliplan vérifie du RGIE</a>.</p>
+  </article>
+  ${related.length ? `<section class="learn-more"><h2 id="complements">Pour comprendre</h2><ul class="learn-list">${related.map((x) => `<li><a href="${x.slug}.html">${esc(plain(x.title))}</a><span>${esc(x.description)}</span></li>`).join('')}</ul></section>` : ''}
+  <p><a href="${ALERTS_FILE}">← Toutes les alertes du contrôle</a></p>
+  ${DISCLAIMER}
+</main>`;
+  const url = BASE + alertFile(a.slug);
+  return page({
+    file: alertFile(a.slug),
+    title: `${a.title} — Ampliplan`,
+    description: a.description,
+    type: 'article',
+    body,
+    ld: [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: a.title,
+        description: a.description,
+        inLanguage: 'fr',
+        dateModified: a.updated,
+        mainEntityOfPage: url,
+        isAccessibleForFree: true,
+        publisher: PUBLISHER,
+      },
+      crumbs([
+        { name: 'Accueil', url: 'https://ampliplan.org/' },
+        { name: 'Apprendre', url: BASE },
+        { name: 'Alertes du contrôle', url: BASE + ALERTS_FILE },
+        { name: a.title, url },
+      ]),
+    ],
+  });
+}
+
+/** Groupes de la page des alertes, dans l'ordre (par nature du constat). */
+const ALERT_GROUPS: { kind: string[]; title: string; intro: string }[] = [
+  { kind: ['nonCompliance'], title: 'Non-conformités', intro: 'L’installation (ou le projet) ne respecte pas une exigence : des travaux sont nécessaires, ou une valeur est à corriger.' },
+  { kind: ['manualCheck'], title: 'À vérifier sur place', intro: 'Ampliplan ne peut pas conclure à partir du schéma : il faut regarder, mesurer ou confirmer sur place.' },
+  { kind: ['missingData'], title: 'Informations à compléter', intro: 'Il manque une information dans le projet ou sur le schéma. Le plus souvent, il suffit de la saisir.' },
+  { kind: ['warning', 'recommendation', 'info'], title: 'Avertissements, recommandations et informations', intro: 'Pas une non-conformité au sens du RGIE, mais un point à connaître ou à améliorer.' },
+];
+
+function alertsHub(alerts: Alert[]): string {
+  const kindOf = (a: Alert) => BE_RULES[a.ruleId]?.kind ?? ASSIST_KIND[a.ruleId] ?? 'info';
+  const sections = ALERT_GROUPS.map((g) => {
+    const list = alerts.filter((a) => g.kind.includes(kindOf(a))).sort((x, y) => norm(x.title).localeCompare(norm(y.title), 'fr'));
+    return list.length
+      ? `  <section class="learn-rub"><h2 id="${norm(g.title).replace(/[^a-z]+/g, '-').replace(/^-|-$/g, '')}">${esc(g.title)}</h2>
+    <p>${esc(g.intro)}</p>
+    <ul class="learn-list">${list.map((a) => `<li><a href="${alertFile(a.slug)}">${esc(a.title)}</a><span>${esc(a.description)}</span></li>`).join('')}</ul>
+  </section>`
+      : '';
+  }).join('\n');
+  const body = `<main class="learn hub">
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="../">Accueil</a> › <a href="./">Apprendre</a></nav>
+  <h1>Les alertes du contrôle RGIE</h1>
+  <p class="lead">Chaque alerte du contrôle d’Ampliplan a sa fiche : le message expliqué en clair, pourquoi la règle existe et comment résoudre le problème, avec des solutions concrètes. ${alerts.length} alertes, classées par nature.</p>
+${sections}
+  ${DISCLAIMER}
+</main>`;
+  return page({
+    file: ALERTS_FILE,
+    title: 'Les alertes du contrôle RGIE expliquées — Ampliplan',
+    description: 'Chaque alerte du contrôle RGIE d’Ampliplan expliquée simplement : ce qu’elle veut dire, pourquoi la règle existe et comment résoudre le problème.',
+    body,
+    ld: [
+      { '@context': 'https://schema.org', '@type': 'CollectionPage', name: 'Les alertes du contrôle RGIE', url: BASE + ALERTS_FILE, inLanguage: 'fr', publisher: PUBLISHER },
+      crumbs([
+        { name: 'Accueil', url: 'https://ampliplan.org/' },
+        { name: 'Apprendre', url: BASE },
+        { name: 'Alertes du contrôle', url: BASE + ALERTS_FILE },
+      ]),
+    ],
+  });
+}
+
 /** Toutes les pages de la section : chemin dans site/apprendre → contenu. */
 export async function build(root: string): Promise<Map<string, string>> {
   const all = readArticles(root);
@@ -390,5 +553,10 @@ export async function build(root: string): Promise<Map<string, string>> {
   out.set('lexique.html', lexiquePage(lex, all));
   for (const a of all) out.set(a.slug + '.html', articlePage(a, all, rubs, ex));
   out.set(TRANSPARENCY_FILE, transparencyPage(all));
+  const alerts = readAlerts(root);
+  if (alerts.length) {
+    out.set(ALERTS_FILE, alertsHub(alerts));
+    for (const a of alerts) out.set(alertFile(a.slug), alertPage(a, all));
+  }
   return out;
 }

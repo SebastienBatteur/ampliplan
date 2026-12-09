@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-RCD30-DATE",
+  "title": "Date du tableau inconnue (règles du 1/6/2023)",
+  "description": "Alerte « date du tableau inconnue » : pourquoi la date du tableau change les règles 30 mA, et comment l’indiquer dans Ampliplan.",
+  "plain": "On ne sait pas si ce tableau a été fait (ou refait) avant ou après le 1/6/2023. Or les règles 30 mA pour les prises et l’éclairage, et la limite de 8 circuits par 30 mA, ne s’appliquent qu’aux tableaux faits à partir de cette date.",
+  "why": [
+    "Sans cette date, Ampliplan ne peut pas savoir quelles règles appliquer : il ne suppose rien et vous le demande (RGIE, 4.2.4.3 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Indiquer la date",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Sélectionnez le tableau et choisissez « Tableau fait ou refait : Avant le 1/6/2023 » ou « Le 1/6/2023 ou après » dans ses propriétés.",
+        "Ou répondez à la question posée dans le panneau Contrôle."
+      ]
+    },
+    {
+      "title": "Retrouver la date",
+      "who": "Vous, avec vos papiers",
+      "steps": [
+        "Cherchez le procès-verbal du dernier contrôle, la facture de l’électricien ou la date notée sur le schéma du tableau."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

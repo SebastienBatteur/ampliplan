@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-CABLE-DATA-MISSING",
+  "title": "Câble sans type, section ni conducteurs",
+  "description": "Alerte « canalisation sans caractéristiques » : quelles informations noter pour chaque câble du schéma, et où les trouver sur le câble.",
+  "plain": "Ce câble n’a aucune caractéristique dans le projet : ni type (XVB, VOB…), ni section, ni nombre de conducteurs. Le schéma unifilaire doit les indiquer.",
+  "why": [
+    "Ces informations permettent de vérifier que le câble convient à l’endroit où il est posé (encastré, enterré, à l’extérieur) et au courant qui le traverse (RGIE, 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Relever et saisir les caractéristiques",
+      "who": "Vous (au besoin avec un électricien)",
+      "steps": [
+        "Lisez l’inscription sur la gaine : par exemple « XVB 3G2,5 » = câble XVB, 3 conducteurs dont la terre, 2,5 mm².",
+        "Dans Ampliplan, sélectionnez la canalisation et remplissez « Type de câble », « Section » et le nombre de conducteurs."
+      ]
+    }
+  ],
+  "related": [
+    "types-de-cables",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

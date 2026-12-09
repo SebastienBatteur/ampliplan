@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-HISTORIC",
+  "title": "Valeurs d’un ancien relevé à confirmer",
+  "description": "Alerte « valeurs enregistrées avant le suivi de leur origine » : pourquoi Ampliplan demande de les confirmer, et comment.",
+  "plain": "Ce relevé a été enregistré avec une ancienne version d’Ampliplan, qui ne retenait pas l’origine des valeurs. On ne sait pas si elles ont été saisies, lues sur une photo ou laissées par défaut.",
+  "why": [
+    "Une valeur par défaut peut faire croire qu’un point est en ordre alors que personne ne l’a vérifié. Les non-conformités trouvées restent signalées ; mais l’absence d’alerte n’est pas une preuve de conformité."
+  ],
+  "solutions": [
+    {
+      "title": "Confirmer les valeurs",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Vérifiez sur place les valeurs listées.",
+        "Confirmez-les (ou corrigez-les) dans les propriétés de chaque élément : le compteur de l’alerte diminue."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-PV-MANUAL",
+  "title": "Panneaux solaires : points à vérifier",
+  "description": "Alerte « installation photovoltaïque » : les mesures propres aux panneaux solaires à vérifier (repérage, étiquettes, terre des cadres).",
+  "plain": "Le projet contient des panneaux photovoltaïques. Leurs règles propres (documents, repérage des câbles, panneaux d’avertissement, mise à la terre des cadres) ne sont pas vérifiées automatiquement.",
+  "why": [
+    "Des panneaux solaires produisent du courant dès qu’il fait jour : même tableau coupé, une partie de l’installation reste sous tension. Les étiquettes et le repérage protègent les personnes qui interviennent, pompiers compris (RGIE, 7.112.2)."
+  ],
+  "solutions": [
+    {
+      "title": "Contrôler les points de 7.112",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Documents de l’installation (schémas, fiches de l’onduleur) disponibles.",
+        "Conducteurs en courant continu et en courant alternatif repérés.",
+        "Panneaux d’avertissement posés : « Ne pas déconnecter en charge » et « Installation électrique toujours sous tension ».",
+        "Cadres métalliques des modules mis à la terre, sauf interdiction du fabricant (2,5 mm² avec protection mécanique, 4 mm² sans)."
+      ]
+    },
+    {
+      "title": "Compléter le projet",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Dessinez les panneaux, l’onduleur et leurs câbles, en indiquant AC ou DC pour chaque câble."
+      ]
+    }
+  ],
+  "related": [
+    "alternatif-mono-tri",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

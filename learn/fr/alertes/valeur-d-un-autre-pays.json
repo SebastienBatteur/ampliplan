@@ -1,0 +1,27 @@
+{
+  "ruleId": "R-COUNTRY-OPTION",
+  "title": "Valeur propre à un autre pays",
+  "description": "Alerte « valeur qui n’existe pas dans le référentiel du pays » : pourquoi on ne mélange pas le matériel de deux pays, et comment corriger.",
+  "plain": "Une propriété du projet a une valeur qui n’existe pas dans les règles du pays choisi (par exemple une désignation de câble ou un type de matériel étranger).",
+  "why": [
+    "Les désignations et le matériel ne sont pas interchangeables d’un pays à l’autre : un câble ou un appareil admis ailleurs ne l’est pas forcément ici, et les règles ne savent pas le contrôler."
+  ],
+  "solutions": [
+    {
+      "title": "Choisir une valeur du pays",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Sélectionnez l’élément concerné et choisissez une valeur dans la liste proposée."
+      ]
+    },
+    {
+      "title": "Vérifier le pays du projet",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si le projet concerne un autre pays, choisissez le bon référentiel dans l’onglet <strong>Projet</strong>."
+      ]
+    }
+  ],
+  "related": [],
+  "updated": "2026-12-09"
+}

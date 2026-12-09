@@ -1,0 +1,32 @@
+{
+  "ruleId": "R-RCD-TRIP",
+  "title": "Différentiel trop lent à déclencher",
+  "description": "Alerte « temps de déclenchement » du différentiel : pourquoi un différentiel doit couper vite, quelle valeur est attendue et que faire.",
+  "plain": "Le temps mesuré pour que le différentiel coupe dépasse la valeur de référence (300 ms en général, 500 ms pour un différentiel sélectif « S »).",
+  "why": [
+    "Lors d’un choc électrique, chaque milliseconde compte : un différentiel lent laisse passer le courant plus longtemps dans le corps.",
+    "Cette valeur vient des normes de produit, pas du RGIE : c’est un avertissement, pas une non-conformité établie."
+  ],
+  "solutions": [
+    {
+      "title": "Refaire la mesure",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Vérifier que le testeur est réglé sur la bonne sensibilité et le bon type (général ou sélectif « S »).",
+        "Refaire l’essai et noter le temps dans les mesures du projet."
+      ]
+    },
+    {
+      "title": "Remplacer le différentiel",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Si la mesure se confirme, le mécanisme est usé ou encrassé : remplacer le différentiel par un neuf, de même calibre et de même sensibilité, au moins de type A."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

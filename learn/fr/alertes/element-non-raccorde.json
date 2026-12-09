@@ -1,0 +1,31 @@
+{
+  "ruleId": "R-DOC-LOOSE",
+  "title": "Élément pas raccordé à un circuit",
+  "description": "Alerte « élément non raccordé à un circuit » : pourquoi un élément du plan doit être relié à son circuit, et comment le raccorder.",
+  "plain": "Cet élément (prise, point lumineux, interrupteur…) est dessiné, mais rattaché à aucun circuit. Il n’apparaît donc pas sur le schéma unifilaire, n’a pas de numéro et n’est pas contrôlé.",
+  "why": [
+    "Chaque point lumineux, prise et commande doit figurer sur l’unifilaire, numéroté dans son circuit (RGIE, 3.1.2.1). Un élément « flottant » est souvent un oubli de dessin."
+  ],
+  "solutions": [
+    {
+      "title": "Le raccorder à son circuit",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Clic droit sur l’élément, puis « Raccorder au circuit… », et choisissez le circuit.",
+        "Ou sélectionnez-le et remplissez le champ « Circuit » de ses propriétés."
+      ]
+    },
+    {
+      "title": "Le supprimer",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si l’élément n’existe pas en vrai, supprimez-le du plan."
+      ]
+    }
+  ],
+  "related": [
+    "plan-de-position",
+    "lire-unifilaire"
+  ],
+  "updated": "2026-12-09"
+}

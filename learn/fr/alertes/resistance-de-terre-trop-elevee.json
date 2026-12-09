@@ -1,0 +1,35 @@
+{
+  "ruleId": "R-EARTH-VALUE",
+  "title": "Résistance de terre trop élevée (100 Ω ou plus)",
+  "description": "Alerte « Résistance de terre trop élevée » : ce que veut dire une terre de 100 Ω ou plus, pourquoi c’est dangereux et comment l’améliorer.",
+  "plain": "La prise de terre mesurée « passe mal » le courant vers le sol : sa résistance atteint ou dépasse 100 Ω, la limite du RGIE pour une habitation. La terre existe, mais elle n’est pas assez bonne.",
+  "why": [
+    "Plus la résistance de terre est élevée, plus la tension qui apparaît sur une carcasse en défaut est forte, et moins le courant de fuite est franc. Une terre trop « résistante » protège mal les personnes.",
+    "Le RGIE exige une résistance de dispersion inférieure à 100 Ω pour une installation domestique (RGIE, 4.2.3.2). Au contrôle, c’est une non-conformité."
+  ],
+  "solutions": [
+    {
+      "title": "Améliorer la prise de terre",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Ajouter un ou plusieurs piquets de terre, espacés d’au moins leur longueur, reliés au conducteur de terre existant.",
+        "Dans un sol sec ou rocheux, préférer des piquets plus longs ou un conducteur enterré en tranchée.",
+        "Vérifier les connexions : un raccord oxydé au piquet ou au sectionneur de terre suffit à fausser la valeur.",
+        "Refaire la mesure et la noter dans l’onglet <strong>Projet</strong>, rubrique « Mesures »."
+      ]
+    },
+    {
+      "title": "Vérifier la mesure",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Une erreur de saisie (virgule, unité) arrive vite : comparez la valeur encodée avec le rapport de mesure.",
+        "Si la mesure a été faite par temps très sec, elle peut être refaite : la valeur dépend de l’humidité du sol."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

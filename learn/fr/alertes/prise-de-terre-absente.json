@@ -1,0 +1,53 @@
+{
+  "ruleId": "R-EARTH-MISSING",
+  "title": "Aucune prise de terre",
+  "description": "Alerte « Aucune prise de terre » : à quoi sert la prise de terre, pourquoi elle est obligatoire et comment en installer une ou la confirmer.",
+  "plain": "Le projet ne contient pas de prise de terre : l’électrode enterrée (boucle ou piquet) qui relie l’installation au sol. Sans elle, les appareils et les prises ne sont pas protégés par la terre.",
+  "why": [
+    "Quand un défaut met une carcasse métallique sous tension, la prise de terre offre au courant un chemin facile vers le sol. Le courant de fuite fait alors déclencher le <a href=\"differentiel.html\">différentiel</a>, avant que quelqu’un ne touche l’appareil. Sans terre, ce courant passe par la personne.",
+    "Toute installation domestique doit avoir une prise de terre à laquelle les masses sont reliées (RGIE, 4.2.3.2). Son absence est une non-conformité grave."
+  ],
+  "solutions": [
+    {
+      "title": "Si la prise de terre existe : la dessiner",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Dans l’unifilaire, ajoutez une <strong>Barrette de terre</strong> et une <strong>Prise de terre</strong> au tableau principal.",
+        "Indiquez la résistance mesurée dans l’onglet <strong>Projet</strong>, rubrique « Mesures »."
+      ]
+    },
+    {
+      "title": "Installation existante, on ne sait pas : vérifier sur place",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Ouvrez la porte du tableau (sans démonter le capot) : cherchez un gros fil vert-jaune qui part de la barrette de terre, souvent via une petite borne qu’on peut ouvrir (sectionneur de terre), vers le sol ou le mur.",
+        "Faites mesurer sa résistance par un électricien (appareil de mesure de terre).",
+        "Dans le panneau Contrôle, cliquez sur « Confirmer présent » ou « Confirmer absent » sous l’alerte."
+      ]
+    },
+    {
+      "title": "Créer une prise de terre (maison existante)",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Enfoncer un ou plusieurs piquets de terre en cuivre dans le sol, à l’extérieur, ou poser un conducteur de terre dans une tranchée autour de la maison.",
+        "Les relier au sectionneur de terre puis à la barrette de terre du tableau.",
+        "Mesurer la résistance de dispersion : moins de 100 Ω exigés, et moins de 30 Ω pour éviter des mesures complémentaires."
+      ]
+    },
+    {
+      "title": "Construction neuve : boucle à fond de fouille",
+      "who": "L’entrepreneur, avant de couler les fondations, avec l’électricien",
+      "steps": [
+        "Poser un conducteur de cuivre nu en boucle au fond des fouilles, sous les fondations, avant le bétonnage.",
+        "Laisser sortir les deux extrémités près de l’emplacement du tableau.",
+        "Après raccordement, faire mesurer la résistance de terre."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "resistance-de-terre",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

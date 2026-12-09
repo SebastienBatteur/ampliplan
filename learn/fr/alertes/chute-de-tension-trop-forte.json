@@ -1,0 +1,38 @@
+{
+  "ruleId": "R-VDROP",
+  "title": "Chute de tension trop forte",
+  "description": "Alerte « chute de tension » : ce qu’elle veut dire, pourquoi un long circuit perd de la tension et les solutions concrètes pour la réduire.",
+  "plain": "Entre le compteur et l’appareil le plus éloigné du circuit, la tension baisse trop (au-delà de 3 % pour l’éclairage et 5 % pour les autres usages). Le câble est trop long ou trop fin pour le courant demandé.",
+  "why": [
+    "Un appareil qui reçoit une tension trop basse fonctionne mal (moteur qui peine, éclairage faible) et le câble perd de l’énergie en chaleur.",
+    "Le RGIE demande une chute compatible avec un bon fonctionnement sans fixer de chiffre ; Ampliplan applique les valeurs conseillées par la norme CEI 60364-5-52. C’est un avertissement."
+  ],
+  "solutions": [
+    {
+      "title": "Indiquer les puissances réelles",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Sans puissances, Ampliplan calcule au calibre de la protection, le pire cas. Indiquez la puissance de chaque appareil du circuit : le calcul devient réaliste et l’alerte disparaît souvent."
+      ]
+    },
+    {
+      "title": "Augmenter la section",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Passer au calibre de câble supérieur (par ex. 2,5 → 4 mm²) sur le tronçon le plus long."
+      ]
+    },
+    {
+      "title": "Raccourcir ou partager le circuit",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Rapprocher le départ (sous-tableau près des appareils) ou couper le circuit en deux circuits plus courts."
+      ]
+    }
+  ],
+  "related": [
+    "chute-de-tension",
+    "section-des-cables"
+  ],
+  "updated": "2026-12-09"
+}

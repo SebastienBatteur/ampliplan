@@ -1,0 +1,24 @@
+{
+  "ruleId": "R-DOC-NOT-DRAWN",
+  "title": "Élément présent sur place mais pas dessiné",
+  "description": "Alerte « confirmé présent sur place mais non dessiné » : pourquoi le schéma doit montrer ce qui existe et comment le compléter.",
+  "plain": "Vous avez confirmé qu’un équipement existe sur place (prise de terre, différentiel…), mais il n’est pas dessiné. L’installation est bonne sur ce point, mais le schéma est incomplet.",
+  "why": [
+    "Le schéma unifilaire doit représenter les équipements présents avec leurs caractéristiques (RGIE, 3.1.2.2 a). Ce n’est pas une non-conformité de l’installation, mais l’organisme agréé attend un schéma complet."
+  ],
+  "solutions": [
+    {
+      "title": "Dessiner l’élément",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Ajoutez-le dans l’unifilaire à sa place (par exemple la prise de terre sous la barrette de terre, le différentiel général en tête du tableau).",
+        "Remplissez ses caractéristiques (sensibilité, calibre, résistance mesurée…)."
+      ]
+    }
+  ],
+  "related": [
+    "lire-unifilaire",
+    "symboles-electriques"
+  ],
+  "updated": "2026-12-09"
+}

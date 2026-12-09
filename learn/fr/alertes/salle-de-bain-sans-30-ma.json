@@ -1,0 +1,30 @@
+{
+  "ruleId": "R-WETROOM-NAME",
+  "title": "Salle de bain probable sans différentiel 30 mA",
+  "description": "Alerte « le nom évoque une salle de bain » : pourquoi Ampliplan pose la question du 30 mA, et comment confirmer ou corriger.",
+  "plain": "Le nom du circuit ou de la pièce fait penser à une salle de bain ou une douche, mais le circuit n’est pas derrière un différentiel 30 mA. Ampliplan vous demande de confirmer.",
+  "why": [
+    "Les circuits d’un local avec baignoire ou douche doivent être protégés par un différentiel 30 mA (RGIE, 4.2.4.3 b). Ampliplan ne se fie pas au seul nom : c’est à vous de le confirmer."
+  ],
+  "solutions": [
+    {
+      "title": "Confirmer : c’est une salle de bain",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Dans les propriétés du circuit ou du point, mettez « Local avec baignoire ou douche » sur « oui ».",
+        "Puis suivez l’alerte <a href=\"alerte-differentiel-30-ma-exige.html\">différentiel 30 mA exigé</a> pour mettre le circuit derrière un 30 mA."
+      ]
+    },
+    {
+      "title": "Ce n’est pas une salle de bain",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Mettez « Local avec baignoire ou douche » sur « non » (par exemple pour un WC séparé sans douche) : l’alerte disparaît."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

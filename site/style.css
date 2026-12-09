@@ -851,6 +851,58 @@ mark {
 .learn-note {
   margin-top: 32px;
 }
+/* Fiches des alertes du contrôle */
+.alert-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  font-size: 14px;
+}
+.alert-kind,
+.alert-hazard {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 2px 10px;
+  background: var(--panel);
+  font-weight: 600;
+}
+.alert-hazard {
+  background: var(--warn-bg);
+  border-color: var(--warn-border);
+}
+.alert-msg {
+  margin: 16px 0;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--warn-border);
+  border-radius: 8px;
+  padding: 4px 16px;
+}
+.alert-msg p:first-child {
+  font-size: 14px;
+  color: var(--muted);
+  margin-bottom: 0;
+}
+.alert-sols {
+  list-style: none;
+  padding: 0;
+}
+.alert-sol {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--accent);
+  border-radius: 8px;
+  padding: 2px 18px 8px;
+  margin: 14px 0;
+}
+.learn article .alert-sol h3 {
+  margin-top: 12px;
+}
+.alert-who {
+  font-size: 15px;
+  color: var(--muted);
+}
 /* Page d'accueil de la rubrique */
 .learn-toc {
   display: flex;

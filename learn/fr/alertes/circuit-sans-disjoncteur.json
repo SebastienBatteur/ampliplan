@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-CABLE-NO-OVERCURRENT",
+  "title": "Circuit sans disjoncteur ni fusible",
+  "description": "Alerte « circuit sans protection contre les surintensités » : pourquoi un différentiel seul ne suffit pas, et comment protéger le circuit.",
+  "plain": "Aucun disjoncteur ni fusible ne protège ce circuit. Il y a peut-être un interrupteur différentiel, mais celui-ci ne coupe pas en cas de surcharge ou de court-circuit.",
+  "why": [
+    "Un câble qui transporte trop de courant chauffe, fond son isolant et peut mettre le feu. Seul un disjoncteur ou un fusible coupe dans ce cas.",
+    "Chaque canalisation doit être protégée contre les surcharges et les courts-circuits (RGIE, 4.4.4.1)."
+  ],
+  "solutions": [
+    {
+      "title": "Ajouter un disjoncteur",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Placer un disjoncteur en tête du circuit, de calibre adapté à la section du câble (par ex. 20 A pour 2,5 mm², 16 A pour 1,5 mm²).",
+        "Ou utiliser un disjoncteur différentiel, qui fait les deux."
+      ]
+    },
+    {
+      "title": "Corriger le schéma",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si un disjoncteur existe mais n’est pas dessiné, ajoutez-le dans l’unifilaire au-dessus du circuit.",
+        "Pour le câble qui part du compteur : la protection du gestionnaire de réseau peut suffire, si c’est le premier câble après le coffret et qu’il ne change pas jusqu’au tableau."
+      ]
+    }
+  ],
+  "related": [
+    "disjoncteur",
+    "surcharge-court-circuit"
+  ],
+  "updated": "2026-12-09"
+}

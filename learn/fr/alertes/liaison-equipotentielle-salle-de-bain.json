@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-BONDING-SUPP",
+  "title": "Liaison équipotentielle de la salle de bain",
+  "description": "Alerte « liaison équipotentielle supplémentaire » de la salle de bain : ce qu’elle relie, pourquoi l’eau la rend obligatoire et comment la faire.",
+  "plain": "Dans une salle de bain ou une douche, toutes les parties métalliques qu’on peut toucher en même temps (tuyaux, baignoire métallique, radiateur, carcasses des appareils) doivent être reliées entre elles et à la terre, sur place. Cette liaison est absente, incomplète ou pas encore vérifiée.",
+  "why": [
+    "Mouillé, le corps conduit beaucoup mieux le courant : une petite différence de tension entre deux objets métalliques peut suffire à blesser. La liaison locale supprime cette différence.",
+    "Le RGIE l’exige dans tout local contenant une baignoire ou une douche (RGIE, 7.1.4.4)."
+  ],
+  "solutions": [
+    {
+      "title": "Réaliser la liaison",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Relier chaque élément métallique accessible (arrivées et évacuations métalliques, baignoire ou receveur métallique, radiateur, masses des appareils) avec un conducteur vert-jaune.",
+        "Raccorder cette liaison au conducteur de protection du circuit de la salle de bain.",
+        "Mesurer la continuité entre les éléments."
+      ]
+    },
+    {
+      "title": "Vérifier sur place et noter le résultat",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Cherchez des fils vert-jaune fixés par des colliers sur les tuyaux (souvent sous la baignoire ou derrière une trappe).",
+        "Notez le résultat dans les mesures du projet : l’alerte passe de « à vérifier » à conforme ou non conforme."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

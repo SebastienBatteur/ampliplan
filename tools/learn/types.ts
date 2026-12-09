@@ -98,3 +98,31 @@ export interface LexEntry {
   /** Articles où le mot est expliqué (slugs). */
   see?: string[];
 }
+
+/** Une solution d'une fiche d'alerte : concrète, réalisable, compréhensible. */
+export interface AlertSolution {
+  title: string;
+  /** Qui peut le faire (ex. « Vous, dans Ampliplan », « Un électricien »). */
+  who: string;
+  /** Étapes, dans l'ordre (HTML simple). */
+  steps: string[];
+}
+
+/** Fiche d'une alerte du contrôle (learn/fr/alertes/<slug>.json → site/apprendre/alerte-<slug>.html). */
+export interface AlertMeta {
+  /** Identifiant de la règle (R-…), le même que dans l'application. */
+  ruleId: string;
+  /** Titre de la page (≤ 58 caractères : l'onglet ajoute « — Ampliplan »). */
+  title: string;
+  /** 70 à 160 caractères. */
+  description: string;
+  /** Le message reformulé simplement (HTML simple). */
+  plain: string;
+  /** Pourquoi la règle existe : le danger ou la raison (paragraphes, HTML simple). */
+  why: string[];
+  /** Une ou plusieurs solutions. */
+  solutions: AlertSolution[];
+  /** Articles « Apprendre » liés (slugs). */
+  related?: string[];
+  updated: string;
+}

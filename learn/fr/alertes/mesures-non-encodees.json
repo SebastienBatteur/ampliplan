@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-MEAS-MISSING",
+  "title": "Mesures non encodées (terre, isolement)",
+  "description": "Alerte « mesures non encodées » : quelles mesures noter dans le dossier, pourquoi elles sont exigées et comment les obtenir et les saisir.",
+  "plain": "Le projet ne contient pas encore les deux mesures de base : la résistance de la prise de terre et la résistance d’isolement. Le contrôle ne peut donc pas les vérifier.",
+  "why": [
+    "La terre et l’isolement sont mesurés et consignés lors du contrôle d’une installation (RGIE, 6.4.5.1 et 6.4.5.2). Les avoir dans le dossier permet de repérer un problème avant la visite de l’organisme agréé."
+  ],
+  "solutions": [
+    {
+      "title": "Faire mesurer",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Mesure de la résistance de dispersion de la terre (en ohms).",
+        "Mesure de l’isolement de chaque circuit, sous 500 V, appareils débranchés (en mégohms)."
+      ]
+    },
+    {
+      "title": "Encoder les valeurs",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Ouvrez l’onglet <strong>Projet</strong>, rubrique « Mesures » et saisissez la résistance de terre, l’isolement (de préférence circuit par circuit) et la date des mesures.",
+        "Elles apparaîtront sur la page « Mesures » du dossier imprimé."
+      ]
+    }
+  ],
+  "related": [
+    "resistance-de-terre",
+    "resistance-isolement",
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

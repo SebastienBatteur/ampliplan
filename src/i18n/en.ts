@@ -1048,6 +1048,7 @@ export const en: Partial<Dict> = {
   'check.officialText': "Official text (French; no official English version): {title}, version {version} of {date} (PDF, FPS Economy).",
   'check.officialOlder': "Older translation than the reference version.",
   'check.advice': 'Advice',
+  'check.learnMore': "Learn more: explanation and solutions (in French)",
   'severity.error': 'Non-compliant',
   'severity.warning': 'To fix',
   'severity.info': 'Info',

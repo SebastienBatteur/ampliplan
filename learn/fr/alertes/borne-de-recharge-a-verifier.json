@@ -1,0 +1,33 @@
+{
+  "ruleId": "R-EV-MANUAL",
+  "title": "Borne de recharge : points à vérifier",
+  "description": "Alerte « borne de recharge » : les règles propres à la recharge des voitures électriques à vérifier, et comment bien installer la borne.",
+  "plain": "Le projet contient une borne de recharge pour véhicule électrique. Ses règles propres (circuit dédié, différentiel, détection du courant continu) ne sont pas vérifiées automatiquement : il faut les contrôler soi-même.",
+  "why": [
+    "Une voiture électrique tire beaucoup de courant pendant des heures, et son chargeur peut produire des fuites en courant continu qui « aveuglent » un différentiel ordinaire.",
+    "Le RGIE prévoit des règles propres aux bornes (RGIE, 7.22.4.1) pour une installation ou un remplacement à partir du 1/11/2022."
+  ],
+  "solutions": [
+    {
+      "title": "Vérifier l’installation de la borne",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "La borne a son propre circuit, dimensionné pour sa puissance.",
+        "Ce circuit est protégé par son propre différentiel de 30 mA au plus.",
+        "Le point de connexion est protégé contre les fuites en courant continu : différentiel de type B, ou différentiel de type A avec détection du courant continu (souvent intégrée dans la borne : vérifier sa fiche technique)."
+      ]
+    },
+    {
+      "title": "Compléter le schéma",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Dessinez la borne sur son circuit dédié avec son différentiel, et notez dans le projet le dispositif de détection du courant continu."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "organiser-tableau"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,50 @@
+{
+  "ruleId": "R-SOCKET-EARTH",
+  "title": "Prise sans contact de terre",
+  "description": "Alerte « Prise sans contact de terre » : pourquoi chaque prise doit avoir sa broche de terre reliée, et comment remplacer la prise pour être en règle.",
+  "plain": "Cette prise n’a pas de broche de terre (la petite tige métallique qui sort de la prise), ou elle n’est pas reliée au fil de terre vert-jaune. En Belgique, toute prise d’une habitation doit en avoir une, reliée à la terre.",
+  "why": [
+    "Les appareils à carcasse métallique (lave-linge, four, frigo, outils…) sont raccordés à la terre par la prise. Si un fil se dénude à l’intérieur et touche la carcasse, le courant part par la terre et le <a href=\"differentiel.html\">différentiel</a> coupe aussitôt. Sans terre, la carcasse reste sous tension : la personne qui la touche devient le chemin du courant vers le sol.",
+    "C’est pour cela que le RGIE exige un contact de terre sur les socles de prise des installations domestiques (RGIE, 5.3.5.2 b). C’est un défaut grave, relevé à chaque contrôle."
+  ],
+  "solutions": [
+    {
+      "title": "Remplacer la prise par une prise avec terre",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Vérifier qu’un fil vert-jaune arrive dans la boîte de la prise. S’il est là, il suffit de changer la prise.",
+        "Couper le circuit au tableau et vérifier l’absence de tension.",
+        "Poser une prise avec broche de terre (et avec obturateurs, obligatoires depuis le 1/3/2025) et y raccorder le fil vert-jaune.",
+        "Contrôler la continuité de la terre jusqu’à la barrette de terre du tableau (voir <a href=\"continuite.html\">la mesure de continuité</a>)."
+      ]
+    },
+    {
+      "title": "Tirer un nouveau câble avec conducteur de terre",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Si aucun fil vert-jaune n’arrive dans la boîte (vieux câble à 2 fils), il faut remplacer le câble du circuit par un câble à 3 conducteurs (par ex. XVB 3G2,5 ou VOB 3G2,5 sous tube).",
+        "Le plus simple est souvent de reprendre tout le circuit depuis le tableau : profitez-en pour vérifier qu’il est derrière un différentiel 30 mA."
+      ]
+    },
+    {
+      "title": "Supprimer la prise",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Si la prise ne sert plus, on peut la retirer : déconnecter les fils, les isoler dans une boîte fermée par un couvercle, ou retirer le câble."
+      ]
+    },
+    {
+      "title": "Corriger le projet si la prise a bien une terre",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si la prise réelle a une broche de terre raccordée, c’est le dessin qui est faux : cliquez sur le bouton « Prise avec terre » sous l’alerte, ou sélectionnez la prise et cochez « Avec terre » dans ses propriétés."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "mise-a-la-terre",
+    "couleurs-des-fils"
+  ],
+  "updated": "2026-12-09"
+}

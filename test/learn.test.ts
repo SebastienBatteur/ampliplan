@@ -2,8 +2,10 @@
 // et simulateur de câblage (site/apprendre/cablage-sim.js) sur des montages justes et faux.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { build, readArticles, readLexique, stripTags } from '../tools/learn/build';
-import { checkArticle, checkExercise, loadSim, readPlan } from '../tools/learn/validate';
+import { alertMessage, build, readAlerts, readArticles, readLexique, stripTags } from '../tools/learn/build';
+import { checkAlert, checkArticle, checkExercise, loadSim, readPlan } from '../tools/learn/validate';
+import { ALERT_PAGES, alertPageUrl } from '../src/rules/alertPages';
+import { BE_RULES } from '../src/rules/be/catalog';
 import type { Exercise, ExoWire } from '../tools/learn/types';
 
 const ROOT = join(__dirname, '..');
@@ -48,6 +50,28 @@ describe('Apprendre : sources', () => {
     for (const [f, html] of pages) expect(readFileSync(join(dir, f), 'utf8'), f).toBe(html);
     const onDisk = readdirSync(dir).filter((f) => f.endsWith('.html'));
     expect(onDisk.sort()).toEqual([...pages.keys()].sort());
+  });
+});
+
+describe('Apprendre : fiches des alertes', () => {
+  const alerts = readAlerts(ROOT);
+  /** Alertes ajoutées par l'assistant (src/assist/unconfirmed.ts), hors catalogue du référentiel. */
+  const ASSIST = ['R-UNCONFIRMED', 'R-HISTORIC', 'R-CONTRADICTION'];
+
+  it('chaque alerte du contrôle a sa fiche, et chaque fiche une alerte', () => {
+    expect(Object.keys(ALERT_PAGES).sort()).toEqual([...Object.keys(BE_RULES), ...ASSIST].sort());
+    expect(alerts.map((a) => a.slug).sort()).toEqual(Object.values(ALERT_PAGES).sort());
+    expect(new Set(alerts.map((a) => a.ruleId)).size).toBe(alerts.length);
+  });
+
+  it.each(alerts.map((a) => [a.slug, a] as const))('%s : contenu complet, liens, références RGIE', (_slug, a) => {
+    expect(checkAlert(a, plan)).toEqual([]);
+    expect(alertMessage(a.ruleId), 'message affiché dans l’application').not.toBe('');
+  });
+
+  it('adresse de la fiche depuis l’application', () => {
+    expect(alertPageUrl('R-SOCKET-EARTH')).toBe('https://ampliplan.org/apprendre/alerte-prise-sans-terre.html');
+    expect(alertPageUrl('R-INCONNUE')).toBeUndefined();
   });
 });
 

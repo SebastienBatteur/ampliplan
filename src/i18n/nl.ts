@@ -1048,6 +1048,7 @@ export const nl: Partial<Dict> = {
   'check.officialText': "Officiële tekst: {title}, versie {version} van {date} (pdf, FOD Economie).",
   'check.officialOlder': "Oudere vertaling dan de referentieversie.",
   'check.advice': 'Advies',
+  'check.learnMore': "Meer uitleg en oplossingen (in het Frans)",
   'severity.error': 'Niet conform',
   'severity.warning': 'Te verbeteren',
   'severity.info': 'Info',

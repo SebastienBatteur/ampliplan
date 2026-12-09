@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-DEDICATED-CIRCUIT",
+  "title": "Appareil sans circuit dédié",
+  "description": "Alerte « appareil sans circuit dédié » : quels appareils doivent avoir leur propre circuit en Belgique, pourquoi, et comment corriger.",
+  "plain": "Cet appareil partage son circuit avec d’autres points. Or les gros appareils doivent avoir leur propre circuit : lave-linge, lave-vaisselle, sèche-linge, cuisinière, taque, four, chauffage électrique fixe, borne de recharge, et tout appareil fixe de 2 600 W ou plus.",
+  "why": [
+    "Ces appareils tirent beaucoup de courant pendant longtemps. Partagés avec d’autres prises, ils surchargent le circuit : le disjoncteur saute ou le câble chauffe.",
+    "Exigence du RGIE (RGIE, 5.2.1.2)."
+  ],
+  "solutions": [
+    {
+      "title": "Tirer un circuit pour cet appareil",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Tirer un câble depuis le tableau jusqu’à l’appareil (2,5 mm² pour un lave-linge, plus pour une taque ou un four selon sa puissance).",
+        "Ajouter un disjoncteur dédié et, pour le lavage, le placer derrière un différentiel 30 mA.",
+        "Dans Ampliplan, déplacer l’appareil sur son nouveau circuit."
+      ]
+    },
+    {
+      "title": "Indiquer la puissance réelle",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si l’appareil n’est pas dans la liste et consomme moins de 2 600 W, indiquez sa puissance dans ses propriétés : l’alerte disparaît."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant",
+    "organiser-tableau",
+    "puissance-energie"
+  ],
+  "updated": "2026-12-09"
+}

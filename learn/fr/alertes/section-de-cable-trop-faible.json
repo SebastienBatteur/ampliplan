@@ -1,0 +1,39 @@
+{
+  "ruleId": "R-CABLE-MIN",
+  "title": "Section de câble inférieure à 1,5 mm²",
+  "description": "Alerte « section trop faible » : pourquoi un câble de moins de 1,5 mm² est interdit pour un circuit, les exceptions, et comment corriger.",
+  "plain": "Ce câble est plus fin que 1,5 mm², le minimum pour un circuit d’éclairage ou d’appareils. Les prises demandent même 2,5 mm².",
+  "why": [
+    "Un fil trop fin chauffe vite. Il faut alors une protection de très petit calibre, et le moindre appareil fait sauter le circuit — ou, si la protection est mal choisie, le câble surchauffe.",
+    "Le RGIE fixe les sections minimales (RGIE, 5.2.1.2) ; quelques exceptions existent (0,5 mm² pour la commande et la signalisation, 0,75 mm² pour un socle unique intégré au tableau)."
+  ],
+  "solutions": [
+    {
+      "title": "Remplacer le câble",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Tirer un câble de 1,5 mm² au moins (2,5 mm² s’il y a des prises) et adapter la protection au besoin.",
+        "Dans Ampliplan : bouton « Câble de 1,5 mm² » sous l’alerte, ou propriété « Section »."
+      ]
+    },
+    {
+      "title": "Si c’est un câble de commande",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Un câble qui ne sert qu’à commander, contrôler ou signaler (bouton-poussoir de télérupteur, sonnette, capteur) peut être en 0,5 mm². Indiquez-le correctement dans le projet."
+      ]
+    },
+    {
+      "title": "Partie d’avant 1981",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Pour une partie d’installation d’avant 1981, ces sections restent admises, mais une affichette doit le signaler sur la porte du tableau. Vérifiez sa présence."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

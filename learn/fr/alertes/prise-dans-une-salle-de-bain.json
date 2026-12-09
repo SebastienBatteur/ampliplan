@@ -1,0 +1,47 @@
+{
+  "ruleId": "R-BATH-SOCKET",
+  "title": "Prise dans une salle de bain : volume à vérifier",
+  "description": "Alerte « prise dans un local avec baignoire ou douche » : les volumes 0, 1 et 2 expliqués, où une prise est permise et comment corriger.",
+  "plain": "Il y a une prise dans une pièce avec baignoire ou douche. Selon sa distance à la baignoire ou à la douche (son « volume »), elle peut être interdite ou soumise à des conditions. Ampliplan ne connaît pas la hauteur : il faut vérifier sur place.",
+  "why": [
+    "Autour d’une baignoire ou d’une douche, le RGIE définit des zones : volume 0 (l’intérieur de la baignoire ou du receveur), volume 1 (au-dessus, jusqu’à 2,25 m), volume 2 (une bande de 0,60 m autour du volume 1). Plus on est proche de l’eau, plus les règles sont strictes.",
+    "Une prise est interdite en volume 0 ; en volume 1, seulement en très basse tension de sécurité (TBTS) ; en volume 2, seulement derrière un différentiel à très haute sensibilité ou avec un transformateur de séparation de 100 W au plus, comme une prise pour rasoir (RGIE, 7.1.5.2 b)."
+  ],
+  "solutions": [
+    {
+      "title": "Mesurer sa position",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Mesurez la distance horizontale entre la prise et le bord de la baignoire ou de la douche, et sa hauteur.",
+        "À plus de 0,60 m du bord (et hors de la projection au-dessus), elle est hors des volumes : un différentiel 30 mA suffit."
+      ]
+    },
+    {
+      "title": "Déplacer la prise",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Si elle est trop proche, la déplacer hors des volumes, par exemple de l’autre côté du lavabo."
+      ]
+    },
+    {
+      "title": "Adapter son alimentation",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "En volume 2 : prise pour rasoir avec transformateur de séparation, ou protection par un différentiel à très haute sensibilité."
+      ]
+    },
+    {
+      "title": "Placer la robinetterie sur le plan",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Sélectionnez la douche ou la baignoire sur le plan et glissez le point bleu sur la robinetterie : les volumes se recalculent et l’alerte se met à jour."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel",
+    "prise-de-courant",
+    "liaisons-equipotentielles"
+  ],
+  "updated": "2026-12-09"
+}

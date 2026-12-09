@@ -1,0 +1,38 @@
+{
+  "ruleId": "R-SOCKET-IPXXD",
+  "title": "Prise sans obturateurs IPXX-D (depuis 2025)",
+  "description": "Alerte « prise sans protection IPXX-D » : la règle des obturateurs en vigueur depuis le 1/3/2025, ce qu’elle change et comment s’y conformer.",
+  "plain": "Depuis le 1/3/2025, les prises de 16 A au plus doivent avoir des obturateurs (protection dite « IPXX-D ») : on ne peut pas y enfoncer un fil de 1 mm. Cette prise n’en a pas, ou on ne le sait pas.",
+  "why": [
+    "C’est la protection des enfants : sans obturateurs, un objet fin glissé dans un trou touche directement une partie sous tension.",
+    "Exigence du RGIE pour les socles de prise jusqu’à 16 A (RGIE, 5.3.5.2 a), sauf une prise réservée à un appareil précis."
+  ],
+  "solutions": [
+    {
+      "title": "Poser une prise avec obturateurs",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Remplacer la prise par un modèle avec obturateurs, conforme à la norme belge des prises (NBN C 61-112-1).",
+        "Dans Ampliplan : bouton « Prise avec obturateurs » sous l’alerte."
+      ]
+    },
+    {
+      "title": "Prise réservée à un appareil",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Si la prise ne sert qu’à un appareil fixe (frigo encastré, hotte…), dessinez cet appareil sous la prise dans l’unifilaire : l’exception s’applique alors."
+      ]
+    },
+    {
+      "title": "Relevé : vérifier",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Regardez dans les trous de la prise : des volets en plastique ferment-ils l’accès ? Indiquez-le dans ses propriétés."
+      ]
+    }
+  ],
+  "related": [
+    "prise-de-courant"
+  ],
+  "updated": "2026-12-09"
+}

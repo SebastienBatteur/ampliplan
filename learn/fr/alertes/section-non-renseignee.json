@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-CABLE-SECTION-MISSING",
+  "title": "Section du câble non renseignée",
+  "description": "Alerte « section non renseignée » : comment trouver la section d’un câble électrique, pourquoi le schéma doit l’indiquer et où la saisir.",
+  "plain": "On ne connaît pas la section (l’épaisseur du cuivre, en mm²) de ce câble. Elle est exigée sur le schéma unifilaire.",
+  "why": [
+    "La section décide du courant que le câble supporte. Sans elle, ni Ampliplan ni l’organisme agréé ne peuvent vérifier que le câble est bien protégé (RGIE, 3.1.2.2 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Lire la section et la saisir",
+      "who": "Vous (au besoin avec un électricien)",
+      "steps": [
+        "La section est souvent imprimée sur la gaine du câble, par exemple « 3G2,5 » (3 conducteurs de 2,5 mm²) ou « 3G1,5 ».",
+        "Pour un fil isolé sous tube, comparez avec un fil connu : 1,5 mm² pour l’éclairage, 2,5 mm² pour les prises dans la plupart des maisons.",
+        "Dans Ampliplan, sélectionnez la canalisation et indiquez la « Section »."
+      ]
+    }
+  ],
+  "related": [
+    "section-des-cables",
+    "types-de-cables"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,29 @@
+{
+  "ruleId": "R-RULESET-UNKNOWN",
+  "title": "Référentiel inconnu : aucun contrôle fait",
+  "description": "Alerte « référentiel inconnu » : pourquoi Ampliplan n’a fait aucune vérification réglementaire et comment choisir le bon référentiel.",
+  "plain": "Le projet indique un référentiel (l’ensemble de règles d’un pays) qu’Ampliplan ne connaît pas. Aucune règle n’a donc été vérifiée : l’absence d’autres alertes ne veut rien dire.",
+  "why": [
+    "Cela arrive avec un fichier créé par une version plus récente d’Ampliplan ou modifié à la main. Plutôt que de contrôler avec de mauvaises règles, Ampliplan ne contrôle rien et le signale."
+  ],
+  "solutions": [
+    {
+      "title": "Choisir un référentiel connu",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Ouvrez l’onglet <strong>Projet</strong> et choisissez le référentiel (par exemple Belgique, RGIE)."
+      ]
+    },
+    {
+      "title": "Mettre Ampliplan à jour",
+      "who": "Vous",
+      "steps": [
+        "Si le fichier vient d’une version plus récente, mettez Ampliplan à jour puis rouvrez le projet."
+      ]
+    }
+  ],
+  "related": [
+    "controle-organisme-agree"
+  ],
+  "updated": "2026-12-09"
+}

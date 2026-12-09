@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-EARTHING-UNKNOWN",
+  "title": "Schéma de liaison à la terre inconnu",
+  "description": "Alerte « schéma de liaison à la terre inconnu » : ce que veulent dire TT, TN et IT, comment savoir lequel vous avez et où l’indiquer.",
+  "plain": "Le projet ne dit pas comment le réseau est relié à la terre (TT, TN ou IT). Ampliplan ne le suppose pas : il faut le vérifier et l’indiquer.",
+  "why": [
+    "Le schéma de liaison à la terre est imprimé dans le cartouche du dossier et compte pour la sécurité : il dit comment un défaut est éliminé. En Belgique, la plupart des habitations sont en TT (la maison a sa propre prise de terre)."
+  ],
+  "solutions": [
+    {
+      "title": "Vérifier et l’indiquer",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Une habitation avec sa propre prise de terre et un réseau 230/400 V est le plus souvent en TT ; certains réseaux 3 × 230 V sont en IT.",
+        "En cas de doute, demandez à votre gestionnaire de réseau ou à votre électricien.",
+        "Ouvrez l’onglet <strong>Projet</strong> et choisissez le « Schéma de liaison à la terre »."
+      ]
+    }
+  ],
+  "related": [
+    "mise-a-la-terre",
+    "alternatif-mono-tri"
+  ],
+  "updated": "2026-12-09"
+}

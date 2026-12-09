@@ -1,0 +1,25 @@
+{
+  "ruleId": "R-RCD-TYPE-A",
+  "title": "Différentiel de type AC (type A exigé)",
+  "description": "Alerte « différentiel de type AC » : pourquoi le RGIE exige le type A dans une habitation, comment reconnaître le type et le remplacer.",
+  "plain": "Ce différentiel est de type AC. Dans une habitation, le RGIE exige au moins le type A.",
+  "why": [
+    "Les appareils modernes (lave-linge, plaques à induction, chargeurs, éclairage LED, pompes à chaleur) peuvent produire des fuites de courant « hachées » qu’un différentiel AC ne voit pas bien. Le type A les détecte.",
+    "Le RGIE impose des différentiels au moins de type A dans une installation domestique (RGIE, 5.3.5.3 a)."
+  ],
+  "solutions": [
+    {
+      "title": "Remplacer le différentiel par un type A",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Le type est indiqué sur l’appareil par la lettre et un petit symbole (une sinusoïde seule = AC ; une sinusoïde et des demi-ondes = A).",
+        "Remplacer par un modèle de type A, de même calibre et de même sensibilité. C’est un échange simple dans le tableau.",
+        "Dans Ampliplan : bouton « Différentiel type A » sous l’alerte, ou propriété « Type de différentiel »."
+      ]
+    }
+  ],
+  "related": [
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-RCD-TEST",
+  "title": "Essai du différentiel non conforme",
+  "description": "Alerte « essai du différentiel » : ce que vérifie l’essai, pourquoi un différentiel qui ne coupe pas est dangereux et que faire ensuite.",
+  "plain": "L’essai du différentiel a échoué (il ne coupe pas, ou pas comme il faut), ou il n’a pas encore été fait ni noté.",
+  "why": [
+    "Le différentiel est la protection qui sauve des vies en cas de contact avec un fil sous tension. Un différentiel bloqué ou trop lent ne protège plus rien, sans que rien ne le montre en usage normal.",
+    "Le fonctionnement des différentiels est vérifié par un essai lors du contrôle."
+  ],
+  "solutions": [
+    {
+      "title": "Refaire l’essai correctement",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Appuyer sur le bouton « T » : le différentiel doit couper immédiatement.",
+        "Mesurer avec un testeur de différentiel le courant et le temps de déclenchement.",
+        "Noter le résultat dans les mesures du projet (onglet Projet)."
+      ]
+    },
+    {
+      "title": "Remplacer le différentiel",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Si le bouton test ne fait rien ou si la mesure est mauvaise : remplacer l’appareil par un modèle de même calibre et de même sensibilité, au moins de type A.",
+        "Vérifier aussi le câblage : un neutre partagé entre deux différentiels ou un neutre raccordé avant le différentiel empêche un essai correct."
+      ]
+    }
+  ],
+  "related": [
+    "test-differentiel",
+    "differentiel"
+  ],
+  "updated": "2026-12-09"
+}

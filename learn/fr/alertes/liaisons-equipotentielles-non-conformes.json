@@ -1,0 +1,34 @@
+{
+  "ruleId": "R-BONDING",
+  "title": "Liaisons équipotentielles non conformes",
+  "description": "Alerte « liaisons équipotentielles » : à quoi servent ces fils vert-jaune vers l’eau et le gaz, pourquoi ils sont exigés et comment les réaliser.",
+  "plain": "Les canalisations métalliques qui entrent dans la maison (eau, gaz, chauffage) et les structures métalliques doivent être reliées à la terre par des fils vert-jaune : ce sont les liaisons équipotentielles. Elles sont notées absentes ou non conformes.",
+  "why": [
+    "Un tuyau métallique peut amener une tension de l’extérieur, ou en prendre une lors d’un défaut. Le relier à la terre met tout au même potentiel : on ne peut pas recevoir de choc en touchant à la fois un tuyau et un appareil.",
+    "Le RGIE exige la liaison équipotentielle principale (RGIE, 4.2.3.4 a). Elle est vérifiée au contrôle."
+  ],
+  "solutions": [
+    {
+      "title": "Réaliser les liaisons manquantes",
+      "who": "Un électricien (travail dans le tableau ou sur les circuits)",
+      "steps": [
+        "Repérer l’entrée de chaque canalisation métallique (eau, gaz, chauffage) et les éléments métalliques de la construction.",
+        "Les raccorder à la barrette de terre avec un conducteur vert-jaune de section suffisante, fixé par un collier de liaison prévu à cet effet.",
+        "Vérifier la continuité de chaque liaison avec un appareil de mesure."
+      ]
+    },
+    {
+      "title": "Noter le résultat",
+      "who": "Vous, dans Ampliplan",
+      "steps": [
+        "Dans l’onglet <strong>Projet</strong>, rubrique « Mesures », mettez « Liaisons équipotentielles » à conforme une fois vérifiées."
+      ]
+    }
+  ],
+  "related": [
+    "liaisons-equipotentielles",
+    "continuite",
+    "mise-a-la-terre"
+  ],
+  "updated": "2026-12-09"
+}

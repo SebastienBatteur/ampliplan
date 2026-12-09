@@ -1,0 +1,23 @@
+{
+  "ruleId": "R-UNCONFIRMED",
+  "title": "Valeurs reprises d’une photo, non confirmées",
+  "description": "Alerte « valeurs non confirmées » : pourquoi Ampliplan rend indicatif le contrôle d’un élément lu sur une photo, et comment le confirmer.",
+  "plain": "Certaines valeurs de cet élément ont été lues sur une photo ou un document, ou déduites, et personne ne les a encore confirmées. Le résultat du contrôle pour cet élément est donc indicatif.",
+  "why": [
+    "Une photo floue ou un document ancien peuvent tromper. Ampliplan ne veut pas affirmer qu’une installation est conforme (ou non) sur la base d’une lecture incertaine."
+  ],
+  "solutions": [
+    {
+      "title": "Vérifier et confirmer",
+      "who": "Vous, sur place (en regardant, sans ouvrir le tableau)",
+      "steps": [
+        "Regardez l’élément sur place et comparez avec les valeurs proposées.",
+        "Confirmez-les dans l’Assistant, ou corrigez-les dans les propriétés de l’élément."
+      ]
+    }
+  ],
+  "related": [
+    "dossier-installation"
+  ],
+  "updated": "2026-12-09"
+}
