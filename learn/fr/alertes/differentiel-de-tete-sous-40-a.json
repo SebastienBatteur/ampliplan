@@ -12,7 +12,7 @@
       "title": "Remplacer le différentiel de tête",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Le remplacer par un interrupteur différentiel d’au moins 40 A (40 ou 63 A selon le branchement), même sensibilité, type A au moins.",
+        "Le remplacer par un interrupteur différentiel d’au moins 40 A, de même sensibilité, au moins de type A. L’électricien choisit le calibre exact selon le branchement.",
         "Mettre à jour le calibre dans les propriétés du différentiel dans Ampliplan."
       ]
     },

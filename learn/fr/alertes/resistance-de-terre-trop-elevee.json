@@ -12,8 +12,8 @@
       "title": "Améliorer la prise de terre",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Ajouter un ou plusieurs piquets de terre, espacés d’au moins leur longueur, reliés au conducteur de terre existant.",
-        "Dans un sol sec ou rocheux, préférer des piquets plus longs ou un conducteur enterré en tranchée.",
+        "Ajouter des prises de terre complémentaires reliées à la prise de terre existante. Enfoncer des piquets ou barres de terre d’au moins 1,50 m, dont 1,50 m au moins sous 0,60 m de profondeur ; ou enterrer un conducteur en cuivre nu de 35 mm² au moins, sur 15 m au moins, à 0,80 m de profondeur au moins.",
+        "Dans un sol sec ou rocheux, le conducteur enterré en tranchée ou des piquets plus longs donnent souvent un meilleur résultat.",
         "Vérifier les connexions : un raccord oxydé au piquet ou au sectionneur de terre suffit à fausser la valeur.",
         "Refaire la mesure et la noter dans l’onglet <strong>Projet</strong>, rubrique « Mesures »."
       ]

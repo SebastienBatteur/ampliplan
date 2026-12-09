@@ -29,18 +29,18 @@
       "title": "Créer une prise de terre (maison existante)",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Enfoncer un ou plusieurs piquets de terre en cuivre dans le sol, à l’extérieur, ou poser un conducteur de terre dans une tranchée autour de la maison.",
+        "Enfoncer des piquets ou barres de terre d’au moins 1,50 m, dont 1,50 m au moins sous 0,60 m de profondeur ; ou enterrer un conducteur en cuivre nu de 35 mm² au moins, sur 15 m au moins, à 0,80 m de profondeur au moins.",
         "Les relier au sectionneur de terre puis à la barrette de terre du tableau.",
-        "Mesurer la résistance de dispersion : moins de 100 Ω exigés, et moins de 30 Ω pour éviter des mesures complémentaires."
+        "Mesurer la résistance de dispersion : moins de 100 Ω exigés, et plus de 30 Ω demande des différentiels supplémentaires."
       ]
     },
     {
       "title": "Construction neuve : boucle à fond de fouille",
-      "who": "L’entrepreneur, avant de couler les fondations, avec l’électricien",
+      "who": "L’entrepreneur, avant les fondations, avec l’électricien",
       "steps": [
-        "Poser un conducteur de cuivre nu en boucle au fond des fouilles, sous les fondations, avant le bétonnage.",
-        "Laisser sortir les deux extrémités près de l’emplacement du tableau.",
-        "Après raccordement, faire mesurer la résistance de terre."
+        "Obligatoire pour un nouveau bâtiment dont les fondations descendent à 60 cm au moins : une boucle en cuivre de 35 mm² au moins, à fond de fouille, à la verticale des murs extérieurs.",
+        "La poser contre la terre nue et la recouvrir de bonne terre : elle ne doit jamais toucher le béton, le mortier ni les armatures.",
+        "Laisser ses extrémités accessibles, près de l’emplacement du tableau, puis faire mesurer la résistance de terre."
       ]
     }
   ],

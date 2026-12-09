@@ -5,7 +5,7 @@
   "plain": "Il y a une prise dans une pièce avec baignoire ou douche. Selon sa distance à la baignoire ou à la douche (son « volume »), elle peut être interdite ou soumise à des conditions. Ampliplan ne connaît pas la hauteur : il faut vérifier sur place.",
   "why": [
     "Autour d’une baignoire ou d’une douche, le RGIE définit des zones, différentes pour l’une et l’autre. <strong>Baignoire</strong> : volume 0 (l’intérieur), volume 1 (au-dessus, jusqu’à 2,25 m), volume 2 (une bande de 0,60 m autour du volume 1). <strong>Douche</strong> : volumes 0 et 1 jusqu’à 1,20 m autour de l’arrivée d’eau fixe (la robinetterie ou la pomme de douche fixe), et pas de volume 2. Plus on est proche de l’eau, plus les règles sont strictes.",
-    "Une prise est interdite en volume 0 ; en volume 1, seulement en très basse tension de sécurité (TBTS) ; en volume 2, seulement derrière un différentiel à très haute sensibilité ou avec un transformateur de séparation de 100 W au plus, comme une prise pour rasoir (RGIE, 7.1.5.2 b)."
+    "Une prise est interdite en volume 0 ; en volume 1, seulement en très basse tension de sécurité (TBTS) ; en volume 2, seulement derrière un différentiel à très haute sensibilité (10 mA au plus) ou avec un transformateur de séparation de 100 W au plus, comme une prise pour rasoir (RGIE, 7.1.5.2 b)."
   ],
   "solutions": [
     {
@@ -29,7 +29,7 @@
       "title": "Adapter son alimentation",
       "who": "Un électricien (travail dans le tableau ou sur les circuits)",
       "steps": [
-        "Près d’une baignoire, en volume 2 : prise pour rasoir avec transformateur de séparation, ou protection par un différentiel à très haute sensibilité. Une douche n’a pas de volume 2 : il faut alors déplacer la prise ou l’alimenter en TBTS."
+        "Près d’une baignoire, en volume 2 : prise pour rasoir avec transformateur de séparation, ou protection par un différentiel à très haute sensibilité (10 mA au plus). Une douche n’a pas de volume 2 : il faut alors déplacer la prise ou l’alimenter en TBTS."
       ]
     },
     {
