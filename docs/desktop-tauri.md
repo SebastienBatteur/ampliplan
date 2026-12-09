@@ -557,5 +557,14 @@ protections complémentaires.
   (src/App.tsx).
 - **Sécurité** : seul un fichier de projet existant, avec une des deux extensions, est accepté ; il devient lisible et
   enregistrable comme un fichier choisi dans la boîte « Ouvrir ».
-- **Limite** : sous Windows et Linux, un double-clic alors que l'application est déjà ouverte lance une seconde
-  fenêtre (pas d'instance unique). [à vérifier sur une installation réelle]
+- **Une fenêtre par projet** (décision du 9/12/2026) : un seul programme (plugin `tauri-plugin-single-instance`),
+  qui reçoit les double-clics suivants et choisit la fenêtre (src-tauri/src/launch_file.rs, `open_project`) :
+  projet déjà ouvert → sa fenêtre revient au premier plan ; fenêtre qui n'a encore rien chargé ni modifié → elle
+  l'ouvre ; sinon nouvelle fenêtre (`projet-1`, `projet-2`…, mêmes droits que la principale). Chaque page signale
+  son fichier (`set_window_file`) ; la boîte « Ouvrir » ramène aussi la fenêtre qui a déjà le projet choisi
+  (`focus_project_window`). L'avertissement de fermeture est propre à chaque fenêtre (src/close_guard.rs).
+- **Même projet dans deux fenêtres** : évité par ce qui précède ; s'il arrive quand même (projet enregistré sous le
+  nom d'un fichier ouvert ailleurs), l'enregistrement détecte le fichier modifié sur le disque et garde une copie.
+- **Icône des fichiers (Windows)** : les noms internes des associations sont sans espace (`Ampliplan.Projet`,
+  `Ampliplan.Voltaplan`, src-tauri/tauri.windows.conf.json) ; avec un espace (« Projet Ampliplan »), l'Explorateur
+  n'appliquait pas l'icône.

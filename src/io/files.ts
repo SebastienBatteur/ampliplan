@@ -14,7 +14,7 @@ import type { ArchiveReport } from '../format/archive';
 import type { Project } from '../model/types';
 import type { MigrationWarning } from '../model/migrate';
 import { ConflictError, isQuotaError, StorageFullError } from './conflict';
-import { DesktopSaveError, desktopFileState, desktopOpenFile, desktopPickPath, desktopWritable, desktopWriteBlob } from './desktopSave';
+import { DesktopSaveError, desktopFileState, desktopOpenFile, desktopPickPath, desktopWritable, desktopWriteBlob, focusProjectWindow } from './desktopSave';
 import { openProjectData, projectToV1, serializeProject } from './projectData';
 
 export { decodeText } from './projectData';
@@ -126,8 +126,14 @@ export interface OpenResult {
  */
 export async function openDesktopProject(): Promise<(OpenResult & { name: string }) | null> {
   const picked = await desktopOpenFile('Projet ' + APP_NAME);
-  return picked ? openDesktopPicked(picked) : null;
+  if (!picked) return null;
+  // Déjà ouvert dans une autre fenêtre : elle revient au premier plan, rien n'est ouvert ici
+  if (await focusProjectWindow(picked.path).catch(() => false)) return null;
+  return openDesktopPicked(picked);
 }
+
+/** Bureau : fichier ouvert dans cette fenêtre (cible de « Enregistrer »), `null` s'il n'y en a pas. */
+export const currentDesktopPath = () => currentPath;
 
 /** Bureau : lecture d'un fichier dont le chemin est connu (boîte « Ouvrir », ou double-clic dans le système). */
 export async function openDesktopPicked(picked: { path: string; file: File }): Promise<OpenResult & { name: string }> {
@@ -249,6 +255,17 @@ export async function download(blob: Blob, name: string): Promise<string | null>
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   return name;
+}
+
+/**
+ * Bureau : `path` désigne-t-il le fichier ouvert (cible de « Enregistrer ») ? Chemins Windows comparés sans tenir
+ * compte de la casse ni du sens des barres obliques.
+ */
+export function isCurrentFile(path: string, current: string | null = currentPath): boolean {
+  if (!current) return false;
+  const windows = /^[a-z]:[\\/]|^\\\\/i.test(path);
+  const norm = (p: string) => (windows ? p.replace(/\//g, '\\').toLowerCase() : p);
+  return norm(path) === norm(current);
 }
 
 export function resetHandle() {

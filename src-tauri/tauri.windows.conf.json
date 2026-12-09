@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "bundle": {
+    "fileAssociations": [
+      {
+        "ext": ["ampliplan"],
+        "name": "Ampliplan.Projet",
+        "description": "Projet Ampliplan (schéma unifilaire, plan de position, tableau)",
+        "mimeType": "application/x-ampliplan",
+        "role": "Editor"
+      },
+      {
+        "ext": ["voltaplan"],
+        "name": "Ampliplan.Voltaplan",
+        "description": "Projet Voltaplan (ancien nom d'Ampliplan)",
+        "mimeType": "application/x-voltaplan",
+        "role": "Editor"
+      }
+    ]
+  }
+}

@@ -64,8 +64,8 @@ import { ProjectPanel } from './ui/ProjectPanel';
 import { CheckPanel } from './ui/CheckPanel';
 import { useDerived } from './ui/derived';
 import { errorText } from './ui/errors';
-import { isDesktop, openDesktopPicked, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject, type OpenResult } from './io/files';
-import { desktopLaunchFile, onDesktopLaunchFile } from './io/desktopSave';
+import { currentDesktopPath, isCurrentFile, isDesktop, openDesktopPicked, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject, type OpenResult } from './io/files';
+import { desktopLaunchFile, onDesktopLaunchFile, reportWindowFile } from './io/desktopSave';
 import { emptyProject, walk } from './model/tree';
 import { assetSession, IMPORT_ACCEPT } from './io/projectData';
 import { makeDisplayImage } from './io/background';
@@ -135,10 +135,14 @@ export function App() {
     exclusive(async () => {
       try {
         const picked = await desktopLaunchFile();
-        if (!picked || !(await confirmDiscard())) return;
+        // Projet déjà ouvert dans cette fenêtre : Rust l'a ramenée au premier plan, rien à rouvrir
+        if (!picked || isCurrentFile(picked.path) || !(await confirmDiscard())) return;
         showOpened(await openDesktopPicked(picked));
       } catch (e) {
         setToast({ text: errorText(e, t) });
+      } finally {
+        // Rust a noté ce projet pour cette fenêtre : lui redonner l'état réel (ouverture refusée ou en échec)
+        reportWindow();
       }
     });
 
@@ -418,6 +422,17 @@ export function App() {
     if (!isDesktop) return;
     syncCloseWarning(closeWarningArgs(dirtyNow, useStore.getState().t)).catch(() => undefined);
   }, [dirtyNow, langNow]);
+
+  // Bureau, une fenêtre par projet (src-tauri/src/launch_file.rs) : Rust connaît le fichier de chaque fenêtre (un
+  // double-clic sur ce fichier la ramène) et sait si elle n'a encore rien chargé ni modifié (elle peut alors
+  // accueillir le prochain projet double-cliqué)
+  const reportWindow = () => {
+    if (!isDesktop) return;
+    const st = useStore.getState();
+    reportWindowFile(currentDesktopPath(), st.loadSeq === firstSeq.current && !st.dirty).catch(() => undefined);
+  };
+  const fileNameNow = useStore((st) => st.fileName);
+  useEffect(reportWindow, [loadSeq, dirtyNow, fileNameNow]);
 
   // Bureau : projet double-cliqué dans le système (extensions .ampliplan et .voltaplan associées à l'installation) ;
   // au lancement, et sur macOS aussi quand l'application est déjà ouverte (évènement envoyé par Rust)

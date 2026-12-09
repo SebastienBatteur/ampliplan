@@ -31,3 +31,15 @@ describe('bureau : projet double-cliqué', () => {
     expect(invoke).toHaveBeenCalledWith('take_launch_file', undefined, undefined);
   });
 });
+
+describe('une fenêtre par projet', () => {
+  it('la page signale son fichier ; la boîte « Ouvrir » ramène la fenêtre qui a déjà ce projet', async () => {
+    const { reportWindowFile, focusProjectWindow } = await import('../src/io/desktopSave');
+    invoke.mockReset();
+    invoke.mockResolvedValueOnce(undefined).mockResolvedValueOnce(true);
+    await reportWindowFile('/projets/a.ampliplan', false);
+    expect(invoke).toHaveBeenCalledWith('set_window_file', { path: '/projets/a.ampliplan', blank: false }, undefined);
+    expect(await focusProjectWindow('/projets/a.ampliplan')).toBe(true);
+    expect(invoke).toHaveBeenLastCalledWith('focus_project_window', { path: '/projets/a.ampliplan' }, undefined);
+  });
+});

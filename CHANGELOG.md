@@ -16,6 +16,8 @@
   l'annonce. Les appareils s'affichaient les uns sur les autres.
 - Application de bureau : les fichiers `.ampliplan` et `.voltaplan` sont associés à Ampliplan à l'installation ;
   un double-clic ouvre le projet (Windows, macOS, Linux en .deb et .rpm).
+- Application de bureau : une fenêtre par projet ; un double-clic sur un projet déjà ouvert ramène sa fenêtre au
+  premier plan au lieu de le rouvrir, un autre projet s'ouvre dans une nouvelle fenêtre. Icône d'Ampliplan sur les fichiers `.ampliplan` et `.voltaplan` sous Windows.
 
 ### Nom et logo (2026-12-08)
 

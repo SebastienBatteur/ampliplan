@@ -92,7 +92,20 @@ export async function desktopLaunchFile(): Promise<{ path: string; file: File } 
   return { path, file: new File([bytes], name) };
 }
 
-/** macOS : un projet est double-cliqué pendant que l'application est ouverte (évènement envoyé par Rust). */
+/**
+ * Une fenêtre par projet (src-tauri/src/launch_file.rs) : la page signale son fichier (`null` : aucun) et si elle
+ * n'a encore rien chargé ni modifié (une telle fenêtre peut accueillir le prochain projet double-cliqué).
+ */
+export async function reportWindowFile(path: string | null, blank: boolean): Promise<void> {
+  await call<void>('set_window_file', { path, blank });
+}
+
+/** Le projet `path` est-il ouvert dans une autre fenêtre ? Si oui, elle revient au premier plan (`true`). */
+export function focusProjectWindow(path: string): Promise<boolean> {
+  return call<boolean>('focus_project_window', { path });
+}
+
+/** Un projet double-cliqué est destiné à cette fenêtre (évènement envoyé par Rust, application déjà ouverte). */
 export async function onDesktopLaunchFile(listener: () => void): Promise<() => void> {
   const { listen } = await import('@tauri-apps/api/event');
   return listen('launch-file', listener);
