@@ -409,12 +409,16 @@ export function App() {
   // au lancement, et sur macOS aussi quand l'application est déjà ouverte (évènement envoyé par Rust)
   useEffect(() => {
     if (!isDesktop) return;
-    void openLaunched();
     let stop: (() => void) | undefined;
     let gone = false;
+    // Écoute d'abord, puis lecture du fichier en attente : un fichier envoyé par macOS pendant l'initialisation
+    // n'est jamais perdu (il est soit déjà en attente, soit annoncé par l'évènement)
     onDesktopLaunchFile(() => void openLaunched())
       .then((un) => (gone ? un() : (stop = un)))
-      .catch(() => undefined);
+      .catch(() => undefined)
+      .finally(() => {
+        if (!gone) void openLaunched();
+      });
     return () => {
       gone = true;
       stop?.();
