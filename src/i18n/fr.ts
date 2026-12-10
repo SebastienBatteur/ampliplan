@@ -458,6 +458,7 @@ export const fr = {
   'board.perRow': "Modules / rangée",
   'board.auto': "Disposition automatique",
   'board.photo': "Photo du tableau…",
+  'board.photoCamera': "Prendre une photo…",
   'board.photoMenu': "Photo",
   'board.calibCancel': "Annuler",
   'board.photoFit': "Caler la photo (rangées)",

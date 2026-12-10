@@ -18,6 +18,8 @@
   un double-clic ouvre le projet (Windows, macOS, Linux en .deb et .rpm).
 - Application de bureau : une fenêtre par projet ; un double-clic sur un projet déjà ouvert ramène sa fenêtre au
   premier plan au lieu de le rouvrir, un autre projet s'ouvre dans une nouvelle fenêtre. Icône d'Ampliplan sur les fichiers `.ampliplan` et `.voltaplan` sous Windows.
+- Photo du tableau sur téléphone et tablette : bouton « Prendre une photo… », qui ouvre directement l'appareil
+  photo. Sur Android, « Photo du tableau… » ne proposait que la galerie (essai réel du 10 décembre).
 
 ### Nom et logo (2026-12-08)
 

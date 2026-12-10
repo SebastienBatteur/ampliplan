@@ -24,6 +24,7 @@ export const de: Partial<Dict> = {
   'view.check': "A.O.E.A.-Prüfung",
   'plan.bgMenu': "Hintergrund",
   'board.photoMenu': "Foto",
+  'board.photoCamera': "Foto aufnehmen…",
   'board.calibCancel': "Abbrechen",
   'view.checkShort': "A.O.E.A.",
   'view.checkCount': "{name}: {n} Hinweis(e)",

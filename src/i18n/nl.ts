@@ -459,6 +459,7 @@ export const nl: Partial<Dict> = {
   'board.perRow': "Modules / rij",
   'board.auto': "Automatische indeling",
   'board.photo': "Foto van het bord…",
+  'board.photoCamera': "Foto nemen…",
   'board.photoMenu': "Foto",
   'board.calibCancel': "Annuleren",
   'board.photoFit': "Foto uitlijnen (rijen)",

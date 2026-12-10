@@ -102,11 +102,16 @@ export function pickerAccept(accept: string, appleMobile = isAppleMobile()): str
   return unknown ? '' : accept;
 }
 
-export function pickFile(accept: string): Promise<File | null> {
+/**
+ * Sélecteur de fichier. `camera` : ouvre directement l'appareil photo arrière sur téléphone (attribut capture).
+ * Sans lui, Chrome sur Android ne propose que la galerie pour des images ; sur ordinateur, l'attribut est ignoré.
+ */
+export function pickFile(accept: string, opts: { camera?: boolean } = {}): Promise<File | null> {
   return new Promise((resolve) => {
     const input = document.createElement('input');
     input.type = 'file';
     input.accept = pickerAccept(accept);
+    if (opts.camera) input.setAttribute('capture', 'environment');
     input.onchange = () => resolve(input.files?.[0] ?? null);
     input.oncancel = () => resolve(null);
     input.click();

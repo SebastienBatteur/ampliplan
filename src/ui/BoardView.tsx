@@ -6,6 +6,7 @@ import { ancestors, createNode, insertChild, insertInSeries, isCircuit, mapTree,
 import { isSurveyPart } from '../rules';
 import { useChain, useDerived } from './derived';
 import { usePanZoom } from './usePanZoom';
+import { useCoarsePointer } from './touch';
 import type { BoardLayout, ElNode, Pt } from '../model/types';
 import {
   conventionalLayout,
@@ -219,6 +220,7 @@ export function BoardView() {
   /** Calage d'avant un recalage, rendu si l'utilisateur annule. */
   const prevCalibration = useRef<{ rows?: NonNullable<typeof layout.photo>['rows']; firstRow?: number } | null>(null);
   const [photoOpen, setPhotoOpen] = useState(false);
+  const coarse = useCoarsePointer();
 
   if (!enc)
     return (
@@ -320,8 +322,8 @@ export function BoardView() {
     return null;
   };
 
-  const importPhoto = async () => {
-    const f = await pickFile('image/*');
+  const importPhoto = async (camera = false) => {
+    const f = await pickFile('image/*', { camera });
     if (!f) return;
     setBusy(true);
     try {
@@ -748,9 +750,16 @@ export function BoardView() {
         </button>
         <span className="sep" />
         {!layout.photo && (
-          <button onClick={importPhoto} disabled={busy}>
-            {t('board.photo')}
-          </button>
+          <>
+            <button onClick={() => void importPhoto()} disabled={busy}>
+              {t('board.photo')}
+            </button>
+            {coarse && (
+              <button onClick={() => void importPhoto(true)} disabled={busy}>
+                {t('board.photoCamera')}
+              </button>
+            )}
+          </>
         )}
         {layout.photo && (
           <>
@@ -759,9 +768,14 @@ export function BoardView() {
               {t('board.photoMenu')} {photoOpen ? <ChevronUp /> : <ChevronDown />}
             </button>
             <span className={'photo-actions' + (photoOpen ? ' open' : '')}>
-            <button onClick={importPhoto} disabled={busy}>
+            <button onClick={() => void importPhoto()} disabled={busy}>
               {t('board.photo')}
             </button>
+            {coarse && (
+              <button onClick={() => void importPhoto(true)} disabled={busy}>
+                {t('board.photoCamera')}
+              </button>
+            )}
             <button
               className={corners ? 'active' : ''}
               onClick={() => {
