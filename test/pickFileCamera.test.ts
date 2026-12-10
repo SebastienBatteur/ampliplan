@@ -3,14 +3,13 @@ import { pickFile } from '../src/io/files';
 /** Android : sans l'attribut capture, Chrome ne propose que la galerie (essai réel du 10/12/2026). */
 describe('sélecteur de photo', () => {
   const picked = (camera?: boolean) => {
-    let input: HTMLInputElement | null = null;
     const click = vi.spyOn(HTMLInputElement.prototype, 'click').mockImplementation(function (this: HTMLInputElement) {
-      input = this;
       this.dispatchEvent(new Event('cancel'));
     });
     const done = pickFile('image/*', camera === undefined ? undefined : { camera });
+    const input = (click.mock.contexts[0] as HTMLInputElement | undefined) ?? null;
     click.mockRestore();
-    return { input: input as HTMLInputElement | null, done };
+    return { input, done };
   };
 
   it("« Prendre une photo » demande l'appareil photo arrière", async () => {
