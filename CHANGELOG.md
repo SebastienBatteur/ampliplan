@@ -23,6 +23,8 @@
 - Nouvelle version : l'application la cherche aussi à chaque retour dans l'application (au plus une fois par
   minute), plus seulement toutes les heures. Sur iPhone, l'application installée restait ouverte sans annoncer la
   nouvelle version (essai réel du 10 décembre).
+- iPhone : « Ouvrir un fichier » et les projets récents ne faisaient plus rien après un menu d'ouverture refermé
+  sans choix (essai réel du 10 décembre). La file d'attente des ouvertures ne sert plus qu'à l'application de bureau.
 
 ### Nom et logo (2026-12-08)
 

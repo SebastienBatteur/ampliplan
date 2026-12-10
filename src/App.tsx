@@ -64,6 +64,7 @@ import { ProjectPanel } from './ui/ProjectPanel';
 import { CheckPanel } from './ui/CheckPanel';
 import { useDerived } from './ui/derived';
 import { errorText } from './ui/errors';
+import { createOpenQueue } from './io/openQueue';
 import { currentDesktopPath, isCurrentFile, isDesktop, onOpenedPathChange, openDesktopPicked, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject, type OpenResult } from './io/files';
 import { desktopLaunchFile, onDesktopLaunchFile, reportWindowFile } from './io/desktopSave';
 import { emptyProject, walk } from './model/tree';
@@ -104,17 +105,8 @@ export function App() {
   /** Projet modifié non enregistré : on demande avant de le quitter (fenêtre de l'appli). */
   const confirmDiscard = async () => !useStore.getState().dirty || (await askConfirm(t('file.unsaved')));
 
-  /**
-   * Une ouverture à la fois, de la lecture à l'affichage : la lecture fixe le fichier cible de « Enregistrer »
-   * (src/io/files.ts) ; deux ouvertures mêlées (double-clics rapprochés sur macOS) pourraient laisser le projet B
-   * affiché avec le fichier A pour cible.
-   */
-  const openQueue = useRef<Promise<void>>(Promise.resolve());
-  const exclusive = (task: () => Promise<void>) => {
-    const next = openQueue.current.then(task, task);
-    openQueue.current = next.catch(() => undefined);
-    return next;
-  };
+  /** Bureau : une ouverture à la fois ; navigateur : sans file d'attente (src/io/openQueue.ts). */
+  const exclusive = useRef(createOpenQueue(isDesktop)).current;
 
   const open = (accept: string) =>
     exclusive(async () => {
