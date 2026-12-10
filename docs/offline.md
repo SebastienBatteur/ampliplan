@@ -42,7 +42,8 @@ Google Drive, OneDrive, Dropbox.
 ## Mises à jour
 
 Une nouvelle version publiée s'installe en arrière-plan (le navigateur vérifie `sw.js` à chaque ouverture,
-et l'application le redemande toutes les heures si elle reste ouverte), puis **attend** : la page ouverte
+et l'application le redemande toutes les heures si elle reste ouverte, ainsi qu'à chaque retour dans
+l'application, au plus une fois par minute), puis **attend** : la page ouverte
 continue avec ses propres fichiers, elle ne peut pas charger un morceau d'une autre version.
 
 Le bandeau « Nouvelle version d'Ampliplan disponible — Recharger » s'affiche alors

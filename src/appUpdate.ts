@@ -86,7 +86,7 @@ export function watchRegistration(reg: ServiceWorkerRegistration, container: Ser
  */
 export async function registerServiceWorker(
   container: ServiceWorkerContainer | undefined = typeof navigator !== 'undefined' ? navigator.serviceWorker : undefined,
-  opts: { url?: string; reload?: () => void; checkEveryMs?: number } = {},
+  opts: { url?: string; reload?: () => void; checkEveryMs?: number; recheckOnShowMs?: number; doc?: Document } = {},
 ): Promise<ServiceWorkerRegistration | undefined> {
   if (!container) return undefined;
   if (opts.reload) reloadFn = opts.reload;
@@ -98,12 +98,23 @@ export async function registerServiceWorker(
   try {
     const reg = await container.register(opts.url ?? './sw.js');
     watchRegistration(reg, container);
+    let last = Date.now();
+    const check = () => {
+      if (navigator.onLine === false) return;
+      last = Date.now();
+      reg.update().catch(() => undefined);
+    };
     // Application laissée ouverte longtemps : chercher de temps en temps une nouvelle version
     const every = opts.checkEveryMs ?? 60 * 60 * 1000;
-    if (every > 0)
-      setInterval(() => {
-        if (navigator.onLine !== false) reg.update().catch(() => undefined);
-      }, every);
+    if (every > 0) setInterval(check, every);
+    // Retour dans l'application (autre application, écran verrouillé) : chercher aussi, au plus une fois par
+    // minute. Sur iPhone, l'application installée reste ouverte des jours sans être rechargée, et le
+    // navigateur ne vérifie sw.js qu'à l'ouverture (essai réel du 10/12/2026 : aucun bandeau).
+    const gap = opts.recheckOnShowMs ?? 60 * 1000;
+    const doc = opts.doc ?? (typeof document !== 'undefined' ? document : undefined);
+    doc?.addEventListener('visibilitychange', () => {
+      if (doc.visibilityState === 'visible' && Date.now() - last >= gap) check();
+    });
     return reg;
   } catch {
     return undefined;

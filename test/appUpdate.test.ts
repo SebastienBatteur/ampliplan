@@ -133,6 +133,33 @@ describe('mise à jour du service worker', () => {
     }
   });
 
+  it('retour dans l’application : nouvelle version cherchée, au plus une fois par minute', async () => {
+    vi.useFakeTimers();
+    try {
+      const doc = new EventTarget() as EventTarget & { visibilityState: string };
+      doc.visibilityState = 'hidden';
+      const { c, reg } = container({});
+      await registerServiceWorker(c, { reload, checkEveryMs: 0, doc: doc as unknown as Document });
+      const show = () => {
+        doc.visibilityState = 'visible';
+        doc.dispatchEvent(new Event('visibilitychange'));
+      };
+      vi.advanceTimersByTime(30 * 1000);
+      show();
+      expect(reg.update).not.toHaveBeenCalled(); // inscription toute récente
+      vi.advanceTimersByTime(31 * 1000);
+      doc.visibilityState = 'hidden';
+      doc.dispatchEvent(new Event('visibilitychange'));
+      expect(reg.update).not.toHaveBeenCalled(); // l'application passe en arrière-plan
+      show();
+      expect(reg.update).toHaveBeenCalledTimes(1);
+      show();
+      expect(reg.update).toHaveBeenCalledTimes(1); // pas deux fois dans la minute
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('navigateur sans service worker ou inscription refusée : aucune erreur', async () => {
     expect(await registerServiceWorker(undefined)).toBeUndefined();
     const { c, raw } = container(null);
