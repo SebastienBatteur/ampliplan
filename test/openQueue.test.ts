@@ -1,4 +1,4 @@
-import { createOpenQueue } from '../src/io/openQueue';
+import { createLatestOpen, createOpenQueue } from '../src/io/openQueue';
 
 describe('file des ouvertures de projet', () => {
   it('navigateur : un sélecteur refermé sans réponse ne bloque pas les ouvertures suivantes', async () => {
@@ -33,5 +33,16 @@ describe('file des ouvertures de projet', () => {
     await expect(b).rejects.toThrow('lecture impossible');
     await c;
     expect(order).toEqual(['A', 'B', 'C']);
+  });
+
+  it('navigateur : un projet lent ouvert d’abord ne remplace pas celui ouvert après lui', () => {
+    const begin = createLatestOpen();
+    const slowA = begin();
+    const fastB = begin();
+    expect(fastB()).toBe(true); // B s'affiche
+    expect(slowA()).toBe(false); // A, lu ensuite, est ignoré
+    const c = begin();
+    expect(fastB()).toBe(false);
+    expect(c()).toBe(true);
   });
 });

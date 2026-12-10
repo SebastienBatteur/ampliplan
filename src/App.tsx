@@ -64,7 +64,7 @@ import { ProjectPanel } from './ui/ProjectPanel';
 import { CheckPanel } from './ui/CheckPanel';
 import { useDerived } from './ui/derived';
 import { errorText } from './ui/errors';
-import { createOpenQueue } from './io/openQueue';
+import { createLatestOpen, createOpenQueue } from './io/openQueue';
 import { currentDesktopPath, isCurrentFile, isDesktop, onOpenedPathChange, openDesktopPicked, openDesktopProject, pickFile, readProjectFile, resetHandle, saveProject, type OpenResult } from './io/files';
 import { desktopLaunchFile, onDesktopLaunchFile, reportWindowFile } from './io/desktopSave';
 import { emptyProject, walk } from './model/tree';
@@ -107,6 +107,8 @@ export function App() {
 
   /** Bureau : une ouverture à la fois ; navigateur : sans file d'attente (src/io/openQueue.ts). */
   const exclusive = useRef(createOpenQueue(isDesktop)).current;
+  /** Navigateur : une ouverture plus ancienne, encore en lecture, ne remplace pas le projet ouvert après elle. */
+  const beginOpen = useRef(createLatestOpen()).current;
 
   const open = (accept: string) =>
     exclusive(async () => {
@@ -116,7 +118,10 @@ export function App() {
         const opened = isDesktop ? await openDesktopProject() : null;
         const file = isDesktop ? null : await pickFile(accept);
         if (!opened && !file) return;
-        showOpened(opened ?? (await readProjectFile(file!)));
+        const latest = beginOpen();
+        const r = opened ?? (await readProjectFile(file!));
+        if (!latest()) return;
+        showOpened(r);
       } catch (e) {
         setToast({ text: errorText(e, t) });
       }
@@ -555,7 +560,9 @@ export function App() {
     if (!(await confirmDiscard())) return;
     if (e.loc.kind === 'browser') {
       try {
+        const latest = beginOpen();
         const entry = await browserLoad(e.loc.id);
+        if (!latest()) return;
         if (!entry) {
           forgetRecent(e.key);
           setToast({ text: t('home.notFound', { name: e.title }) });
