@@ -244,7 +244,7 @@ export function checkArticleTranslation(fr: Article, tr: Article, lang: Lang): s
   const got = regNumbers(all);
   if (JSON.stringify(got) !== JSON.stringify(want)) e.push(`numéros du règlement différents du français : ${got.join(', ')} au lieu de ${want.join(', ')}`);
   const reg = STR[lang].reg;
-  for (const other of ['RGIE', 'AREI', 'A.O.E.A.'].filter((r) => r !== reg)) if (new RegExp(`\\b${other.replace(/\./g, '\\.')}[ ,]`).test(stripTags(all))) e.push(`règlement nommé « ${other} » au lieu de « ${reg} »`);
+  for (const other of ['RGIE', 'AREI', 'A.O.E.A.'].filter((r) => r !== reg)) if (new RegExp(`\\b${other.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}[ ,]`).test(stripTags(all))) e.push(`règlement nommé « ${other} » au lieu de « ${reg} »`);
   return e.map((x) => `article ${lang}/${tr.slug} : ${x}`);
 }
 
