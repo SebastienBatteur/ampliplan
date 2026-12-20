@@ -103,7 +103,7 @@ le dossier de réception »).
 - slogan `app.tagline` (« Schémas électriques conformes RGIE ») : à corriger (hors de ce lot) ;
 - mention de dossier `print.draft` : fait, selon la situation (`draftLevel`) : « PROJET — NON-CONFORMITÉS À
   TRAITER » (non-conformité physique bloquante), « PROJET — VÉRIFICATIONS À FAIRE » (inconnu, déduit,
-  contradictoire, mesure), « PROJET — DOSSIER INCOMPLET » (exigences documentaires seules) ; jamais « non conforme »
+  contradictoire, à vérifier ; pas les mesures non notées, ADR-0007), « PROJET — DOSSIER INCOMPLET » (exigences documentaires seules) ; jamais « non conforme »
   pour une lacune documentaire ou une inconnue ;
 - phrase de responsabilité ajoutée au panneau Contrôle et aux pages de constats (`check.liability`) ;
 - traductions nl et en équivalentes, à faire relire par des locuteurs du métier.

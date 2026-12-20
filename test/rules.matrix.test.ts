@@ -570,6 +570,20 @@ describe('matrice RGIE — exigences documentaires / physiques et mention du dos
     expect(draftLevel(checkProject(p), 'reception')).toBe('nonCompliant');
   });
 
+  it('mention : mesures et essais non notés → aucune (faits lors du contrôle), mais constats gardés', () => {
+    const { p } = clean();
+    p.measurements = {};
+    const f = checkProject(p);
+    expect(f.map((x) => x.ruleId)).toEqual(expect.arrayContaining(['R-BONDING', 'R-RCD-TEST', 'R-MEAS-MISSING']));
+    expect(draftLevel(f, 'reception')).toBe('none');
+    expect(draftLevel(f, 'complete')).toBe('none');
+    // Constat reclassé (valeur déduite) : à vérifier, la mention revient
+    expect(draftLevel(f.map((x) => (x.ruleId === 'R-BONDING' ? { ...x, knowledge: 'deduced' as const, status: 'potential' as const } : x)), 'reception')).toBe('pending');
+    // Mesure notée non conforme : jamais masquée
+    p.measurements = { bondingOk: false };
+    expect(draftLevel(checkProject(p), 'reception')).toBe('nonCompliant');
+  });
+
   it('libellés des niveaux (DECISIONS § 3) et phrase de responsabilité', () => {
     expect(translate('fr', 'status.nonCompliant')).toBe('Non-conformité détectée');
     expect(translate('fr', 'status.potential')).toBe('Anomalie potentielle');

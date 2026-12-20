@@ -391,7 +391,7 @@ const POWER_LOADS = new Set(['socket', 'light', 'appliance', 'motor', 'solarPane
 
 /** Constat brut, avant classement (le 2e paramètre des appels `add` est l'ancienne sévérité, ignorée). */
 type Raw = Omit<Finding, 'severity'>;
-type Extra = { status?: FindingStatus; inferred?: boolean; knowledge?: Knowledge; fact?: SurveyFact; derogation?: Finding['derogation'] };
+type Extra = { status?: FindingStatus; inferred?: boolean; knowledge?: Knowledge; atInspection?: boolean; fact?: SurveyFact; derogation?: Finding['derogation'] };
 
 function checkRgie(project: Project): Finding[] {
   const nc: Severity = 'error'; // non-conformité (statut final décidé par classify selon la partie)
@@ -529,7 +529,7 @@ function checkRgie(project: Project): Finding[] {
   }
   // Liaisons équipotentielles : « non » saisi = violation constatée ; non saisi = vérification sur place nécessaire.
   if (project.measurements.bondingOk === false) add('R-BONDING', nc, undefined, undefined, derogationExtra('R-BONDING', regimeOf(project, []), undefined));
-  else if (project.measurements.bondingOk === undefined) add('R-BONDING', nc, undefined, undefined, { knowledge: 'measureNeeded' });
+  else if (project.measurements.bondingOk === undefined) add('R-BONDING', nc, undefined, undefined, { knowledge: 'measureNeeded', atInspection: true });
   // Liaison supplémentaire de la salle de bain (7.1.4.4). Exécution entamée avant le 1/3/2025 (6.5.8.1, 3 ; repris par
   // 8.2.1, 15.1) : incomplète admise (3.4) ; partie d'avant le 1/10/1981 : absente admise si le volume 2 est porté à
   // 1 m (8.2.1, 15.2). Ces dérogations valent si les modifications sont non importantes : à vérifier, jamais acquises.
@@ -555,7 +555,7 @@ function checkRgie(project: Project): Finding[] {
       (project.plan?.pages ?? []).some((pg) => (pg.furniture ?? []).some(isWetFixture) || (pg.rooms ?? []).some((r) => r.wetRoom === 'yes' || (r.wetRoom === undefined && r.type === 'bathroom'))))
   ) {
     // Local avec baignoire ou douche, liaison supplémentaire non renseignée : vérification sur place (relecture RGIE, E3).
-    add('R-BONDING-SUPP', nc, undefined, undefined, { knowledge: 'measureNeeded' });
+    add('R-BONDING-SUPP', nc, undefined, undefined, { knowledge: 'measureNeeded', atInspection: true });
   }
   // Essais des différentiels : déclenchement au courant nominal différentiel en 300 ms maximum
   // (500 ms pour un différentiel sélectif « S »), ou résultat « non conforme » noté par l'installateur.
@@ -570,7 +570,7 @@ function checkRgie(project: Project): Finding[] {
   }
   // Différentiel dessiné sans essai noté : l'essai reste à faire (vérification, jamais bloquant).
   const tests = project.measurements.rcdTests ?? {};
-  for (const { node } of infos) if (isRcd(node) && !tests[node.id]) add('R-RCD-TEST', nc, node.id, undefined, { knowledge: 'measureNeeded' });
+  for (const { node } of infos) if (isRcd(node) && !tests[node.id]) add('R-RCD-TEST', nc, node.id, undefined, { knowledge: 'measureNeeded', atInspection: true });
   // Lieu contenant une baignoire ou une douche (7.1.5). Prise : interdite dans les volumes 0 et 1 (hors TBTS), en
   // volume 2 sous différentiel à très haute sensibilité ou transformateur de séparation (7.1.5.2 b à d). Autre matériel
   // non indiqué étanche : au moins IPX4 dans les volumes 1 et 2 (AD4, tableau 7.3 ; tableau 5.4).
@@ -629,7 +629,7 @@ function checkRgie(project: Project): Finding[] {
   }
   // Éléments non raccordés à un circuit : ni numérotés ni contrôlés, le schéma est incomplet (3.1.2.1).
   for (const n of project.loose ?? []) add('R-DOC-LOOSE', 'info', n.id, { n: countNodes(n) });
-  if (re === undefined || (iso === undefined && !allCircuitsMeasured)) add('R-MEAS-MISSING', 'info', undefined, undefined, { knowledge: 'measureNeeded' });
+  if (re === undefined || (iso === undefined && !allCircuitsMeasured)) add('R-MEAS-MISSING', 'info', undefined, undefined, { knowledge: 'measureNeeded', atInspection: true });
 
   for (const { node, ancestors } of infos) {
     // --- Protections ---

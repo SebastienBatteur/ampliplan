@@ -153,3 +153,26 @@ describe('Mesures non confirmées dans le dossier imprimé (essai dans l’appli
     expect(html.match(/>Conforme</g)).toHaveLength(1);
   });
 });
+
+describe('Page « Mesures » du dossier', () => {
+  const measures = (docKind: 'reception' | 'working', set?: (p: Project) => void) => {
+    const { p } = project({ kind: 'new', old: false });
+    p.measurements = {};
+    set?.(p);
+    const numbering = computeNumbering(p.roots);
+    const ctx = { project: p, t, labelFn: makeLabelFn(p, numbering, 'fr', t), numbering, findings: checkProject(p), draft: 'none' as const, lang: 'fr' as const, docKind };
+    const pages = buildPages(ctx, 'A4', { ...SECTIONS, unifilar: false, circuits: false, checks: false, measures: true });
+    return renderToStaticMarkup(<>{pages.map((pg) => pg.body)}</>);
+  };
+  const LEFT = 'À mesurer lors du contrôle';
+
+  it('mesures non notées : « à mesurer lors du contrôle » sur le dossier de réception seulement', () => {
+    expect(measures('reception')).toContain(LEFT);
+    expect(measures('working')).not.toContain(LEFT);
+  });
+
+  it('mesure notée non conforme : affichée telle quelle', () => {
+    const html = measures('reception', (p) => { p.measurements = { bondingOk: false, earthResistanceOhm: 500 }; });
+    expect(html.match(/Non conforme/g)?.length).toBe(2);
+  });
+});

@@ -44,7 +44,7 @@ INCOMPLET »).
 
 Le document de travail reste toujours exportable. Mention du dossier de réception ou complet : « PROJET —
 NON-CONFORMITÉS À TRAITER » (non-conformité physique bloquante), sinon « PROJET — VÉRIFICATIONS À FAIRE »
-(inconnu, déduit, contradictoire, mesure), sinon « PROJET — DOSSIER INCOMPLET » (documentaire bloquant).
+(inconnu, déduit, contradictoire, à vérifier ; pas les mesures non notées, faites lors du contrôle), sinon « PROJET — DOSSIER INCOMPLET » (documentaire bloquant).
 
 ## Règles automatisées
 

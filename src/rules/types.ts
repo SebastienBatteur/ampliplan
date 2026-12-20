@@ -76,6 +76,11 @@ export interface Finding {
   requirement?: Requirement;
   /** État de connaissance du fait contrôlé (voir Knowledge) ; absent = données connues. */
   knowledge?: Knowledge;
+  /**
+   * Mesure ou essai non noté, que l'organisme agréé fait lors du contrôle de conformité (RGIE 6.4.5) : reste à vérifier,
+   * mais ne met pas le dossier en « PROJET » (ADR-0007, modification du 20/12/2026).
+   */
+  atInspection?: boolean;
   /** Fait du relevé que l'utilisateur peut confirmer présent / absent (boutons du contrôle, question de l'assistant). */
   fact?: SurveyFact;
 }

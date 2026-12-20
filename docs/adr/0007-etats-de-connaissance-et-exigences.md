@@ -96,9 +96,16 @@ Mention en filigrane du dossier de réception ou complet (`draftLevel`, src/rule
 | Situation | Mention |
 |---|---|
 | au moins une non-conformité **physique** bloquante (données connues ou absence confirmée) | « PROJET — NON-CONFORMITÉS À TRAITER » |
-| sinon, information physique inconnue, déduite, contradictoire, mesure à faire, ou donnée physique manquante bloquante | « PROJET — VÉRIFICATIONS À FAIRE » |
+| sinon, information physique inconnue, déduite, contradictoire, à vérifier sur place, ou donnée physique manquante bloquante | « PROJET — VÉRIFICATIONS À FAIRE » |
 | sinon, exigence documentaire bloquante | « PROJET — DOSSIER INCOMPLET » |
 | rien | aucune |
+
+**Modification du 20/12/2026** : une mesure ou un essai simplement **non noté** (résistance de terre, isolement, liaisons
+équipotentielles, essai des différentiels ; `Finding.atInspection`) ne met plus le dossier en « PROJET ». L'organisme
+agréé fait les mesures lors du contrôle (RGIE 6.4.5.1 et 6.4.5.2) : le dossier qui lui est remis ne peut pas les
+contenir d'avance. Le constat reste dans le contrôle, et la page « Mesures » indique « À mesurer lors du contrôle ».
+Une mesure notée non conforme garde son classement, et une vérification qui n'est pas une mesure (R-TNC, volumes de
+la salle de bain) garde la mention.
 
 Le document de travail garde « Document de travail » et le rapport d'anomalies n'a pas de mention. Les pages
 « Contrôle » séparent « Exigences de l'installation » et « Exigences documentaires », indiquent l'état de

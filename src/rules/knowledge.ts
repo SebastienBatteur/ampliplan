@@ -74,10 +74,19 @@ export function needsVerification(f: Finding): boolean {
 }
 
 /**
+ * Mesure ou essai simplement non noté, fait par l'organisme agréé lors du contrôle (RGIE 6.4.5). Un constat reclassé
+ * (valeur déduite ou contradictoire) n'en fait plus partie.
+ */
+export function leftToInspection(f: Finding): boolean {
+  return f.atInspection === true && f.knowledge === 'measureNeeded' && !f.blocking;
+}
+
+/**
  * Mention portée par le dossier imprimé (réception ou complet) :
  *  - `nonCompliant` : au moins une non-conformité physique bloquante → « PROJET — NON-CONFORMITÉS À TRAITER » ;
- *  - `pending`      : sinon, au moins une information physique inconnue, déduite, contradictoire ou à mesurer
- *                     (ou une information manquante bloquante) → « PROJET — VÉRIFICATIONS À FAIRE » ;
+ *  - `pending`      : sinon, au moins une information physique inconnue, déduite, contradictoire ou à vérifier
+ *                     (ou une information manquante bloquante) → « PROJET — VÉRIFICATIONS À FAIRE » ; les mesures et
+ *                     essais non notés, faits par l'organisme agréé lors du contrôle, ne comptent pas ;
  *  - `incomplete`   : sinon, au moins une exigence documentaire bloquante → « PROJET — DOSSIER INCOMPLET » ;
  *  - `none`         : aucune mention.
  * Le document de travail et le rapport d'anomalies ne portent jamais ces mentions (« Document de travail »).
@@ -95,7 +104,7 @@ export const DRAFT_KEYS: Record<Exclude<DraftLevel, 'none'>, string> = {
 export function draftLevel(findings: Finding[], docKind: string): DraftLevel {
   if (docKind !== 'reception' && docKind !== 'complete') return 'none';
   if (findings.some((f) => f.blocking && isPhysicalNonCompliance(f))) return 'nonCompliant';
-  if (findings.some((f) => (!isDocumentary(f) && f.blocking) || needsVerification(f))) return 'pending';
+  if (findings.some((f) => (!isDocumentary(f) && f.blocking) || (needsVerification(f) && !leftToInspection(f)))) return 'pending';
   if (findings.some((f) => f.blocking && isDocumentary(f))) return 'incomplete';
   return 'none';
 }

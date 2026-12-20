@@ -2,6 +2,12 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Dossier de réception (2026-12-20)
+
+- Les mesures et essais non notés (terre, isolement, liaisons équipotentielles, différentiels) ne mettent plus le
+  dossier en « PROJET — VÉRIFICATIONS À FAIRE » : l'organisme agréé les fait lors du contrôle. La page « Mesures »
+  indique « À mesurer lors du contrôle ». Une mesure notée non conforme est toujours signalée.
+
 ### Téléphone et tablette (2026-12-09)
 
 - Colonne de gauche sur téléphone : une seule partie dépliée à la fois (Installation, Propriétés ou Éléments), qui
