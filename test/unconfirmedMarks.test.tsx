@@ -14,7 +14,7 @@ import { layoutUnifilar } from '../src/unifilar/layout';
 import { buildPages, type PrintSections } from '../src/print/PrintDocument';
 import { checkProject } from '../src/rules';
 import { fixesFor } from '../src/rules/fixes';
-import { computeNumbering, createNode, emptyProject, isCircuit, walk } from '../src/model/tree';
+import { computeNumbering, createNode, emptyProject, isCircuit, isRcd, walk } from '../src/model/tree';
 import { parseProjectText } from '../src/model/migrate';
 import { translate } from '../src/i18n';
 import type { ElNode, Project } from '../src/model/types';
@@ -178,6 +178,18 @@ describe('Page « Mesures » du dossier', () => {
     expect(row(html, 'isolement (MΩ)')).not.toContain(LEFT);
     expect(row(html, t('project.earthResistance'))).toContain(LEFT);
     expect(row(measures('reception'), 'isolement (MΩ)')).toContain(LEFT);
+  });
+
+  it('différentiel sans sensibilité notée : son essai est aussi à mesurer', () => {
+    const rcds = (p: Project) => [...walk(p.roots)].map((w) => w.node).filter(isRcd);
+    let count = 0;
+    const html = measures('reception', (p) => { count = rcds(p).length; for (const r of rcds(p)) if (r.props.device === 'rcd') delete r.props.residualCurrent; });
+    const rows = html.split('<tr>').filter((r) => r.includes(t('meas.rcd')));
+    expect(count).toBeGreaterThan(0);
+    expect(rows).toHaveLength(count);
+    expect(rows.some((r) => r.includes('? mA'))).toBe(true);
+    for (const r of rows) expect(r).toContain(LEFT);
+    expect(html).not.toContain('undefined');
   });
 
   it('mesure notée non conforme : affichée telle quelle', () => {

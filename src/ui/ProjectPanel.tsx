@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useDerived } from './derived';
-import { isCircuit, walk } from '../model/tree';
+import { isCircuit, walk, isRcd } from '../model/tree';
 import type { ElNode } from '../model/types';
 import type { Revision, TnVariant } from '../model/types';
 import { RULE_PACKS, findRulePack, getRulePack, packLabel, projectContext } from '../rules';
@@ -41,7 +41,7 @@ export function ProjectPanel() {
     if (!letters.length) return '';
     return letters.length > 3 ? `${letters[0]}–${letters[letters.length - 1]}` : letters.join(', ');
   };
-  const rcds = [...walk(project.roots)].map((w) => w.node).filter((n) => n.kind === 'protection' && Number(n.props.residualCurrent) > 0);
+  const rcds = [...walk(project.roots)].map((w) => w.node).filter(isRcd);
   // Circuits (protection qui alimente un câble) : isolement par circuit (RGIE 6.4.5.1)
   const circuits = [...walk(project.roots)].map((w) => w.node).filter((n) => isCircuit(n));
   const setRev = (i: number, patch: Partial<Revision>) => setMeta({ revisions: revisions.map((r, j) => (j === i ? { ...r, ...patch } : r)) });
@@ -258,7 +258,7 @@ export function ProjectPanel() {
                     <td>
                       {numbering.get(r.id) ? numbering.get(r.id) + ' · ' : ''}
                       {r.props.ratedCurrent ? r.props.ratedCurrent + ' A · ' : ''}
-                      {String(r.props.residualCurrent)} mA{r.props.rcdType ? ' ' + String(r.props.rcdType) : ''}
+                      {String(r.props.residualCurrent || '?')} mA{r.props.rcdType ? ' ' + String(r.props.rcdType) : ''}
                       {coveredCircuits(r) && <span className="muted"> ({coveredCircuits(r)})</span>}
                     </td>
                     <td>

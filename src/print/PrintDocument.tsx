@@ -12,7 +12,7 @@ import type { ElNode, Project } from '../model/types';
 import type { LabelFn } from '../unifilar/layout';
 import { layoutUnifilar, type Prim } from '../unifilar/layout';
 import { abbr, isOffTable, Symbol, symbolSize } from '../unifilar/symbols';
-import { walk } from '../model/tree';
+import { isRcd, walk } from '../model/tree';
 import { Walls, PlanSymbol, S, planBounds } from '../ui/PlanView';
 import { DeviceFace, DEV_H, LABEL_H, MARGIN, MOD, ROW_PITCH, rowTop } from '../ui/BoardView';
 import { boardSize, enclosures, placed } from '../board/model';
@@ -584,11 +584,11 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       return l.length ? ` (${l.length > 3 ? `${l[0]}–${l[l.length - 1]}` : l.join(', ')})` : '';
     };
     for (const { node } of walk(project.roots)) {
-      if (node.kind !== 'protection' || !(Number(node.props.residualCurrent) > 0)) continue;
+      if (!isRcd(node)) continue; // même sans sensibilité notée : son essai reste à faire
       const test = m.rcdTests?.[node.id];
       const max = String(node.props.rcdType ?? '').toUpperCase().includes('S') ? RCD_TRIP_MAX.value.selective : RCD_TRIP_MAX.value.general;
       rows.push([
-        `${t('meas.rcd')} ${node.props.ratedCurrent ? node.props.ratedCurrent + ' A ' : ''}${node.props.residualCurrent} mA${node.props.rcdType ? ' ' + node.props.rcdType : ''}${covered(node)}`,
+        `${t('meas.rcd')} ${node.props.ratedCurrent ? node.props.ratedCurrent + ' A ' : ''}${node.props.residualCurrent || '?'} mA${node.props.rcdType ? ' ' + node.props.rcdType : ''}${covered(node)}`,
         test?.tripMs !== undefined ? `${test.tripMs} ms` : '—',
         `≤ ${max} ms`,
         okKo(test?.ok ?? (test?.tripMs !== undefined ? test.tripMs <= max : undefined), 'rcdTests'),
