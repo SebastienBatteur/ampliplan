@@ -393,6 +393,13 @@ const POWER_LOADS = new Set(['socket', 'light', 'appliance', 'motor', 'solarPane
 type Raw = Omit<Finding, 'severity'>;
 type Extra = { status?: FindingStatus; inferred?: boolean; knowledge?: Knowledge; atInspection?: boolean; fact?: SurveyFact; derogation?: Finding['derogation'] };
 
+/** Chaque circuit a sa propre résistance d'isolement notée (6.4.5.1 : « pour chaque circuit »). */
+export function allCircuitsInsulationMeasured(project: Project): boolean {
+  const byCircuit = project.measurements.insulationByCircuit ?? {};
+  const circuits = collect(project.roots).filter((i) => isCircuit(i.node));
+  return circuits.length > 0 && circuits.every((c) => n(byCircuit[c.node.id]) !== undefined);
+}
+
 function checkRgie(project: Project): Finding[] {
   const nc: Severity = 'error'; // non-conformité (statut final décidé par classify selon la partie)
   const raws: Raw[] = [];
@@ -517,7 +524,7 @@ function checkRgie(project: Project): Finding[] {
     const v = n(byCircuit[c.node.id]);
     if (v !== undefined && v < INSULATION_MIN.value) add('R-INSULATION', nc, c.node.id, { value: v });
   }
-  const allCircuitsMeasured = circuits.length > 0 && circuits.every((c) => n(byCircuit[c.node.id]) !== undefined);
+  const allCircuitsMeasured = allCircuitsInsulationMeasured(project);
   const iso = project.measurements.insulationMOhm;
   if (iso !== undefined && iso < INSULATION_MIN.value) {
     // Valeur saisie = plus faible valeur par circuit : déjà signalée si ce circuit a sa propre valeur (pas de double constat)

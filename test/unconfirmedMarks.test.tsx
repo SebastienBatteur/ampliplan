@@ -14,7 +14,7 @@ import { layoutUnifilar } from '../src/unifilar/layout';
 import { buildPages, type PrintSections } from '../src/print/PrintDocument';
 import { checkProject } from '../src/rules';
 import { fixesFor } from '../src/rules/fixes';
-import { computeNumbering, createNode, emptyProject } from '../src/model/tree';
+import { computeNumbering, createNode, emptyProject, isCircuit, walk } from '../src/model/tree';
 import { parseProjectText } from '../src/model/migrate';
 import { translate } from '../src/i18n';
 import type { ElNode, Project } from '../src/model/types';
@@ -169,6 +169,15 @@ describe('Page « Mesures » du dossier', () => {
   it('mesures non notées : « à mesurer lors du contrôle » sur le dossier de réception seulement', () => {
     expect(measures('reception')).toContain(LEFT);
     expect(measures('working')).not.toContain(LEFT);
+  });
+
+  it('isolement noté pour chaque circuit, terre non notée : seule la terre reste à mesurer', () => {
+    const row = (html: string, label: string) => html.split('<tr>').find((r) => r.includes(label))!;
+    const all = (p: Project) => { p.measurements = { insulationByCircuit: Object.fromEntries([...walk(p.roots)].filter(({ node }) => isCircuit(node)).map(({ node }) => [node.id, 100])) }; };
+    const html = measures('reception', all);
+    expect(row(html, 'isolement (MΩ)')).not.toContain(LEFT);
+    expect(row(html, t('project.earthResistance'))).toContain(LEFT);
+    expect(row(measures('reception'), 'isolement (MΩ)')).toContain(LEFT);
   });
 
   it('mesure notée non conforme : affichée telle quelle', () => {

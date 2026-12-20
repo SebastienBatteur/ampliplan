@@ -24,6 +24,7 @@ import { APP_NAME } from '../brand';
 import type { Lang } from '../i18n';
 import { billOfMaterials } from '../bom/bom';
 import { getRulePack } from '../rules';
+import { allCircuitsInsulationMeasured } from '../rules/be/rgie';
 import { BomTable } from '../ui/BomPanel';
 import { QrCode } from '../ui/QrCode';
 import { fmtNum } from '../ui/labels';
@@ -575,7 +576,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       ok === undefined ? toMeasure : field && unsure.has('measurements.' + field) ? t('meas.unconfirmed') : ok ? t('meas.ok') : t('meas.ko');
     const rows: [string, string, string, string][] = [
       [t('project.earthResistance'), m.earthResistanceOhm !== undefined ? `${m.earthResistanceOhm} Ω` : '—', t('meas.earthRequirement', { max: EARTH_MAX.value, extra: EARTH_EXTRA_MEASURES_ABOVE.value }), m.earthResistanceOhm === undefined ? toMeasure : okKo(m.earthResistanceOhm < EARTH_MAX.value, 'earthResistanceOhm')],
-      [t('project.insulation'), m.insulationMOhm !== undefined ? `${m.insulationMOhm} MΩ` : '—', `≥ ${String(INSULATION_MIN.value).replace('.', t('num.decimal'))} MΩ`, m.insulationMOhm === undefined ? (missing('R-MEAS-MISSING') ? toMeasure : '—') : okKo(m.insulationMOhm >= INSULATION_MIN.value, 'insulationMOhm')],
+      [t('project.insulation'), m.insulationMOhm !== undefined ? `${m.insulationMOhm} MΩ` : '—', `≥ ${String(INSULATION_MIN.value).replace('.', t('num.decimal'))} MΩ`, m.insulationMOhm === undefined ? (allCircuitsInsulationMeasured(project) ? '—' : toMeasure) : okKo(m.insulationMOhm >= INSULATION_MIN.value, 'insulationMOhm')],
       [t('project.bonding'), '', '', okKo(m.bondingOk, 'bondingOk')],
     ];
     if (missing('R-BONDING-SUPP')) rows.push([t('project.suppBonding'), '', '', toMeasure]);
