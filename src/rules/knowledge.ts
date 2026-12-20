@@ -75,10 +75,10 @@ export function needsVerification(f: Finding): boolean {
 
 /**
  * Mesure ou essai simplement non noté, fait par l'organisme agréé lors du contrôle (RGIE 6.4.5). Un constat reclassé
- * (valeur déduite ou contradictoire) n'en fait plus partie.
+ * ou marqué `inferred` (il dépend d'une valeur importée ou déduite, non confirmée) n'en fait pas partie.
  */
 export function leftToInspection(f: Finding): boolean {
-  return f.atInspection === true && f.knowledge === 'measureNeeded' && !f.blocking;
+  return f.atInspection === true && f.knowledge === 'measureNeeded' && !f.inferred && !f.blocking;
 }
 
 /**

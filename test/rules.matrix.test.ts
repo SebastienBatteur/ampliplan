@@ -13,7 +13,7 @@ import { BE_RULES } from '../src/rules/be/catalog';
 import { checkProject, draftLevel, DRAFT_KEYS, isBlocking } from '../src/rules';
 import { createNode as baseNode, emptyProject, findNode, walk } from '../src/model/tree';
 import type { ElNode, NodeKind, Project } from '../src/model/types';
-import { emptyEvidence } from '../src/assist/evidence';
+import { emptyEvidence, markProjectFields } from '../src/assist/evidence';
 import { surveyQuestions } from '../src/assist/unconfirmed';
 import { translate } from '../src/i18n';
 import { fixesFor } from '../src/rules/fixes';
@@ -582,6 +582,14 @@ describe('matrice RGIE — exigences documentaires / physiques et mention du dos
     // Mesure notée non conforme : jamais masquée
     p.measurements = { bondingOk: false };
     expect(draftLevel(checkProject(p), 'reception')).toBe('nonCompliant');
+  });
+
+  it('mention : terre importée non confirmée et isolement non noté → « VÉRIFICATIONS À FAIRE »', () => {
+    const { p } = clean();
+    p.measurements = { earthResistanceOhm: 10 };
+    expect(draftLevel(checkProject(p), 'reception')).toBe('none');
+    markProjectFields(p, ['measurements.earthResistanceOhm'], 'pdf');
+    expect(draftLevel(checkProject(p), 'reception')).toBe('pending');
   });
 
   it('libellés des niveaux (DECISIONS § 3) et phrase de responsabilité', () => {

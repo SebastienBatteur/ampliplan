@@ -16,7 +16,7 @@ import { walk } from '../model/tree';
 import { Walls, PlanSymbol, S, planBounds } from '../ui/PlanView';
 import { DeviceFace, DEV_H, LABEL_H, MARGIN, MOD, ROW_PITCH, rowTop } from '../ui/BoardView';
 import { boardSize, enclosures, placed } from '../board/model';
-import { DRAFT_KEYS, FINDING_GROUPS, findingGroup, isDocumentary, isPhysicalNonCompliance, leftToInspection, needsVerification, type DraftLevel, type Finding, type FindingGroup } from '../rules';
+import { DRAFT_KEYS, FINDING_GROUPS, findingGroup, isDocumentary, isPhysicalNonCompliance, needsVerification, type DraftLevel, type Finding, type FindingGroup } from '../rules';
 import { evaluateProject, summarize } from '../regulations';
 import { correctionState, proposedCorrections } from '../assist/corrections';
 import { blockingText, derogationText, findingRank, knowledgeText, ruleText } from '../ui/CheckPanel';
@@ -571,7 +571,6 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
     const unsure = uncertainInputs(project).fields;
     // Mesure non notée : faite par l'organisme agréé lors du contrôle (RGIE 6.4.5), indiquée sur le dossier qui lui est remis
     const toMeasure = ctx.docKind === 'reception' || ctx.docKind === 'complete' ? t('print.meas.atInspection') : '—';
-    const missing = (ruleId: string) => ctx.findings.some((f) => f.ruleId === ruleId && leftToInspection(f));
     const okKo = (ok: boolean | undefined, field?: string) =>
       ok === undefined ? toMeasure : field && unsure.has('measurements.' + field) ? t('meas.unconfirmed') : ok ? t('meas.ok') : t('meas.ko');
     const rows: [string, string, string, string][] = [
@@ -579,7 +578,7 @@ export function buildPages(ctx: Ctx, format: PaperFormat, sec: PrintSections): P
       [t('project.insulation'), m.insulationMOhm !== undefined ? `${m.insulationMOhm} MΩ` : '—', `≥ ${String(INSULATION_MIN.value).replace('.', t('num.decimal'))} MΩ`, m.insulationMOhm === undefined ? (allCircuitsInsulationMeasured(project) ? '—' : toMeasure) : okKo(m.insulationMOhm >= INSULATION_MIN.value, 'insulationMOhm')],
       [t('project.bonding'), '', '', okKo(m.bondingOk, 'bondingOk')],
     ];
-    if (missing('R-BONDING-SUPP')) rows.push([t('project.suppBonding'), '', '', toMeasure]);
+    if (ctx.findings.some((f) => f.ruleId === 'R-BONDING-SUPP' && f.atInspection)) rows.push([t('project.suppBonding'), '', '', toMeasure]);
     const covered = (r: ElNode) => {
       const l = [...walk(r.children)].filter((w) => w.node.kind === 'protection' && numbering.get(w.node.id)).map((w) => numbering.get(w.node.id)!);
       return l.length ? ` (${l.length > 3 ? `${l[0]}–${l[l.length - 1]}` : l.join(', ')})` : '';

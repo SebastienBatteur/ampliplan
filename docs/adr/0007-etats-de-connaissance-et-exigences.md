@@ -104,7 +104,7 @@ Mention en filigrane du dossier de réception ou complet (`draftLevel`, src/rule
 équipotentielles, essai des différentiels ; `Finding.atInspection`) ne met plus le dossier en « PROJET ». L'organisme
 agréé fait les mesures lors du contrôle (RGIE 6.4.5.1 et 6.4.5.2) : le dossier qui lui est remis ne peut pas les
 contenir d'avance. Le constat reste dans le contrôle, et la page « Mesures » indique « À mesurer lors du contrôle ».
-Une mesure notée non conforme garde son classement, et une vérification qui n'est pas une mesure (R-TNC, volumes de
+Une mesure notée non conforme garde son classement, un constat qui dépend d'une valeur importée non confirmée aussi, et une vérification qui n'est pas une mesure (R-TNC, volumes de
 la salle de bain) garde la mention.
 
 Le document de travail garde « Document de travail » et le rapport d'anomalies n'a pas de mention. Les pages
