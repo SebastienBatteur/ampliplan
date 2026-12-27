@@ -172,6 +172,19 @@ export class AssetSession {
     return failed;
   }
 
+  /**
+   * Documents du projet absents du stockage de travail, vérifiés un par un : `blob` rend aussi un document dont la
+   * copie a échoué (stockage plein). `readable` : encore lisible depuis l'archive ouverte, donc perdu en rechargeant.
+   */
+  async notStored(project: Project): Promise<{ ref: AssetRef; readable: boolean }[]> {
+    const out: { ref: AssetRef; readable: boolean }[] = [];
+    for (const ref of projectAssetRefs(project)) {
+      if (await this.store.has(ref.sha256).catch(() => false)) continue;
+      out.push({ ref, readable: this.sources.has(ref.sha256) });
+    }
+    return out;
+  }
+
   /** Image d'affichage : dérivée en cache, dérivée de l'archive, régénérée, ou l'original s'il s'affiche tel quel. */
   async displayBlob(sha: string): Promise<Blob> {
     const cached = await this.store.getDerived(sha, DISPLAY_ROLE).catch(() => undefined);

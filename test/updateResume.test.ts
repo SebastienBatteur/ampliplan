@@ -95,4 +95,16 @@ describe('reprise après une mise à jour', () => {
     expect(resume.takeUpdateResume()).toBeNull();
     expect(await resume.loadUpdateResume({ id: 'autosave:absent', rev: 1, fileName: 'x', dirty: true, view: 'plan', loc: { kind: 'device' } })).toBeNull();
   });
+
+  it('photo encore dans l’archive seulement, copie refusée (stockage plein) : ni rechargement, ni projet incomplet', async () => {
+    const { resume } = await boot();
+    const { assetSession } = await import('../src/io/projectData');
+    const ref = { sha256: 'b'.repeat(64), kind: 'original', label: 'photo' };
+    vi.spyOn(assetSession, 'ensureStored').mockResolvedValue([]); // la copie échoue sans le dire
+    vi.spyOn(assetSession, 'notStored').mockResolvedValue([{ ref: ref as never, readable: true }]);
+    await expect(resume.keepForUpdate(state(project('P')), { kind: 'device' })).rejects.toThrow();
+    await resume.keepForUpdate(state(project('P'), { dirty: false }), { kind: 'device' });
+    expect(resume.takeUpdateResume()).toBeNull();
+    vi.restoreAllMocks();
+  });
 });

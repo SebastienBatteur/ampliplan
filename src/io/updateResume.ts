@@ -36,9 +36,17 @@ interface OpenState {
 export async function keepForUpdate(st: OpenState, loc: Location): Promise<void> {
   if (!st.dirty && !st.fileName) return;
   // Photos et plans : dans l'archive ouverte seulement, ils disparaîtraient au rechargement
-  const missing = await import('./projectData').then((m) => m.assetSession.ensureStored(st.project)).catch(() => null);
+  const missing = await import('./projectData')
+    .then(async (m) => {
+      await m.assetSession.ensureStored(st.project);
+      return m.assetSession.notStored(st.project);
+    })
+    .catch(() => null);
+  const lost = missing?.some((d) => d.readable) ?? false;
   // Projet déjà enregistré, documents non copiés : ne pas le rouvrir incomplet, son fichier est intact
-  if (!st.dirty && (!missing || missing.length)) return;
+  if (!st.dirty && (!missing || lost || missing.some((d) => d.ref.kind !== 'source'))) return;
+  // Projet modifié : recharger perdrait ces documents, il faut d'abord l'enregistrer
+  if (lost) throw new Error('documents non copiés');
   try {
     const rev = await browserSave(draftId(), st.fileName || st.project.meta.title, st.project, 'any');
     const note: UpdateResume = { id: draftId(), rev, fileName: st.fileName, dirty: st.dirty, view: st.view, loc };
@@ -50,6 +58,18 @@ export async function keepForUpdate(st: OpenState, loc: Location): Promise<void>
   } catch (e) {
     // Sans modification, rien ne peut être perdu : la mise à jour continue
     if (st.dirty) throw e;
+  }
+}
+
+/**
+ * Oublie la note : un autre projet a été ouvert avant le rechargement. Le brouillon de l'onglet peut alors contenir
+ * cet autre projet, qui ne doit pas reprendre le nom et l'emplacement d'enregistrement du premier.
+ */
+export function dropUpdateResume(): void {
+  try {
+    sessionStorage.removeItem(KEY);
+  } catch {
+    /* stockage indisponible : aucune note */
   }
 }
 

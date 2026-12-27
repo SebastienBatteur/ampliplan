@@ -2,7 +2,7 @@ import { RefreshCw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { applyUpdate, onUpdate } from '../appUpdate';
 import type { Location } from '../io/storage';
-import { keepForUpdate } from '../io/updateResume';
+import { dropUpdateResume, keepForUpdate } from '../io/updateResume';
 import { requestPersistence } from '../io/persist';
 import { useStore } from '../store';
 import { Notice } from './Notice';
@@ -10,7 +10,20 @@ import { Notice } from './Notice';
 /** Garde le projet ouvert (modifié ou non) : il est rouvert tel quel après le rechargement (src/io/updateResume.ts). */
 async function keepProject(loc: Location) {
   const st = useStore.getState();
-  await keepForUpdate(st, loc);
+  const changed = () => useStore.getState().loadSeq !== st.loadSeq;
+  // Autre projet ouvert avant le rechargement (jusqu'à 5 s) : il n'hérite pas du nom ni de l'emplacement de celui-ci
+  const stop = useStore.subscribe(() => {
+    if (!changed()) return;
+    stop();
+    dropUpdateResume();
+  });
+  try {
+    await keepForUpdate(st, loc);
+  } catch (e) {
+    stop();
+    throw e;
+  }
+  if (changed()) dropUpdateResume();
   if (st.dirty) void requestPersistence();
 }
 
