@@ -2,6 +2,11 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Mise à jour (2026-12-27)
+
+- Après « Recharger » pour une nouvelle version, le projet ouvert se rouvre tout seul, avec ses modifications non
+  enregistrées et la même vue. Il fallait le récupérer ou rouvrir le fichier (essai réel sur iPhone).
+
 ### Dossier de réception (2026-12-20)
 
 - Les mesures et essais non notés (terre, isolement, liaisons équipotentielles, différentiels) ne mettent plus le

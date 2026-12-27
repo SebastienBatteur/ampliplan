@@ -1,28 +1,25 @@
 import { RefreshCw, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { applyUpdate, onUpdate } from '../appUpdate';
-import { browserSave, draftId } from '../io/storage';
+import type { Location } from '../io/storage';
+import { keepForUpdate } from '../io/updateResume';
 import { requestPersistence } from '../io/persist';
 import { useStore } from '../store';
 import { Notice } from './Notice';
 
-/**
- * Projet non enregistré : le garder comme brouillon (le même que l'enregistrement automatique de App.tsx),
- * proposé à la récupération au redémarrage. Rien à faire sans modification.
- */
-async function keepDraft() {
+/** Garde le projet ouvert (modifié ou non) : il est rouvert tel quel après le rechargement (src/io/updateResume.ts). */
+async function keepProject(loc: Location) {
   const st = useStore.getState();
-  if (!st.dirty) return;
-  await browserSave(draftId(), st.fileName || st.project.meta.title, st.project, 'any');
-  void requestPersistence();
+  await keepForUpdate(st, loc);
+  if (st.dirty) void requestPersistence();
 }
 
 /**
  * Bandeau discret « Nouvelle version disponible — Recharger » (src/appUpdate.ts) : nouvelle version du
  * service worker en attente, ou fichier de l'ancienne version introuvable. Le rechargement garde d'abord
- * le brouillon ; s'il ne peut pas être gardé, on ne recharge pas.
+ * le projet ; si des modifications ne peuvent pas être gardées, on ne recharge pas.
  */
-export function UpdateBanner() {
+export function UpdateBanner({ getLocation }: { getLocation: () => Location }) {
   const t = useStore((s) => s.t);
   const dirty = useStore((s) => s.dirty);
   const [ready, setReady] = useState(false);
@@ -44,7 +41,7 @@ export function UpdateBanner() {
         onClick={async () => {
           setBusy(true);
           setFailed(false);
-          const ok = await applyUpdate(keepDraft);
+          const ok = await applyUpdate(() => keepProject(getLocation()));
           if (!ok) {
             setFailed(true);
             setBusy(false);

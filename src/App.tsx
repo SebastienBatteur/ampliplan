@@ -31,6 +31,7 @@ import {
   type Location,
   type PendingSave,
 } from './io/storage';
+import { loadUpdateResume, settleUpdateResume, takeUpdateResume } from './io/updateResume';
 import { locationKey, saveAt, type SaveDeps, type SaveOutcome } from './io/saveFlow';
 import { startRetries } from './io/retry';
 import { closeWarningArgs, syncCloseWarning } from './io/closeGuard';
@@ -472,6 +473,8 @@ export function App() {
   const [syncOpen, setSyncOpen] = useState(false);
   const [aboutOpen, setAboutOpen] = useState(false);
   const [storage, setStorage] = useState<'open' | 'save' | null>(null);
+  /** Projet à rouvrir après une mise à jour (src/io/updateResume.ts), noté avant le rechargement. */
+  const [resumeAfterUpdate] = useState(takeUpdateResume);
   const [recover, setRecover] = useState<{ id: string; name: string; updated: string; data: string; others: number } | null>(null);
 
   // Google Drive → Ampliplan : demande lue une fois au démarrage, retirée de l'adresse, traitée après un clic
@@ -500,7 +503,24 @@ export function App() {
   // (plantage, batterie, mise à jour) sont proposés à la récupération ; ceux d'onglets encore ouverts ne le sont pas.
   useEffect(() => {
     const stopBeat = startTabHeartbeat();
-    orphanDrafts()
+    // Mise à jour demandée depuis le bandeau : le projet est rouvert tel quel, sans rien demander
+    const reopen = async () => {
+      if (!resumeAfterUpdate) return;
+      const r = await loadUpdateResume(resumeAfterUpdate);
+      const st = useStore.getState();
+      // Un autre projet ouvert entre-temps : ne pas le remplacer, le brouillon est proposé à la récupération
+      if (!r || st.dirty || st.loadSeq !== firstSeq.current) return;
+      resetHandle();
+      st.loadProject(r.project, resumeAfterUpdate.fileName);
+      st.setView(resumeAfterUpdate.view);
+      useStore.setState({ dirty: r.dirty });
+      location.current = resumeAfterUpdate.loc;
+      setToast({ text: st.t(r.dirty ? 'app.updatedDirty' : 'app.updated') });
+      await settleUpdateResume(resumeAfterUpdate, useStore.getState().project, r.dirty);
+    };
+    reopen()
+      .catch(() => undefined)
+      .then(orphanDrafts)
       .then((list) => {
         const e = list[0];
         if (e) setRecover({ id: e.id, name: e.name, updated: e.updated, data: e.data, others: list.length - 1 });
@@ -534,7 +554,7 @@ export function App() {
       window.removeEventListener('pagehide', keepDraft);
       stopBeat();
     };
-  }, []);
+  }, [resumeAfterUpdate]);
   const showSide = s.view === 'unifilar' || s.view === 'plan' || s.view === 'board';
   useEffect(() => {
     if (!s.dirty && s.fileName) rememberRecent(useStore.getState().project, s.fileName, location.current);
@@ -779,7 +799,7 @@ export function App() {
           </button>
         </Notice>
       )}
-      <UpdateBanner />
+      <UpdateBanner getLocation={() => location.current} />
       {resume && (
         <Notice>
           {t('save.resumePending', { name: resume.name, where: whereLabel(resume.loc), date: new Date(resume.at).toLocaleString() })}{' '}

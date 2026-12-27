@@ -49,12 +49,18 @@ continue avec ses propres fichiers, elle ne peut pas charger un morceau d'une au
 Le bandeau « Nouvelle version d'Ampliplan disponible — Recharger » s'affiche alors
 (`src/ui/UpdateBanner.tsx`, `src/appUpdate.ts`). En cliquant sur Recharger :
 
-1. si le projet a des modifications non enregistrées, il est d'abord gardé comme **brouillon** dans le
-   navigateur (le même que l'enregistrement automatique toutes les 20 s), et le bandeau le dit ; si le
-   brouillon ne peut pas être gardé, on ne recharge pas et on demande d'enregistrer le projet ;
+1. le projet ouvert est d'abord gardé comme **brouillon** dans le navigateur (le même que l'enregistrement
+   automatique toutes les 20 s), et une note dans `sessionStorage` demande de le rouvrir
+   (`src/io/updateResume.ts`) ; si des modifications ne peuvent pas être gardées, on ne recharge pas et on
+   demande d'enregistrer le projet ;
 2. la page demande au nouveau service worker de prendre la main (message `SKIP_WAITING`) ;
 3. la page se recharge quand il l'a prise (`controllerchange`), ou après 5 s au plus ;
-4. au démarrage, le brouillon est proposé à la récupération comme d'habitude.
+4. au démarrage, le projet noté est rouvert tel quel (modifications non enregistrées, vue, emplacement
+   d'enregistrement), sans rien demander ; sinon le brouillon est proposé à la récupération comme d'habitude.
+   Fichier de l'appareil : l'accès au fichier est perdu, « Enregistrer » redemande où l'écrire.
+
+Hébergement : `sw.js` ne doit pas être gardé par un cache intermédiaire, sinon l'annonce attend son expiration
+(27/12/2026 : 4 h chez Cloudflare). Une règle de cache Cloudflare « Contourner le cache » vise `/app/sw.js`.
 
 Autres onglets ouverts : quand la nouvelle version prend la main, ils affichent le même bandeau.
 Fichier de l'ancienne version introuvable (sans service worker, par exemple) : même bandeau, rechargement
