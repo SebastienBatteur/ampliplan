@@ -3702,6 +3702,10 @@ body.resizing-h * {
   .toolbar .offline-badge {
     padding: 2px 6px;
   }
+  /* Modifié depuis : la coche seule, sans l'heure, ferait croire que tout est enregistré (essai réel du 2026-12-29) */
+  .toolbar .save-state.outdated {
+    display: none;
+  }
   .toolbar .offline-text,
   .toolbar .save-state.saved .save-text {
     position: absolute;
@@ -3710,7 +3714,7 @@ body.resizing-h * {
     overflow: hidden;
     clip-path: inset(50%);
   }
-  .toolbar .file-name:has(+ .save-state.conflict, + .save-state.pending, + .save-state.error, + .save-state + .offline-badge) {
+  .toolbar .file-name:has(+ .save-state.conflict, + .save-state.pending, + .save-state.error, + .save-state:not(.outdated) + .offline-badge) {
     display: none;
   }
 }

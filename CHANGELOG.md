@@ -15,7 +15,8 @@ Première version publiée. Résumé : [docs/versions/0.1.0.md](docs/versions/0.
   sur une ligne ; « Ajuster » était coupé dans l'unifilaire (essai Android).
 - Calage de la photo du tableau : « Ajuster » recadre la photo au lieu de montrer tout le tableau.
 - Calage de la photo du tableau : sur téléphone, la colonne se masque pendant le calage ; la photo est plus grande.
-- Barre du haut : « ⋯ » reste sur la première ligne quand « Enregistré » ou « Hors ligne » s'affiche.
+- Barre du haut : « ⋯ » reste sur la première ligne quand « Enregistré » ou « Hors ligne » s'affiche. Sur téléphone, la
+  coche « Enregistré » disparaît dès qu'une modification n'est pas enregistrée.
 - Avis d'ouverture d'une copie et « Ampliplan est à jour » : plus courts, et fermés seuls après 10 secondes.
 - Android, application installée : la page ne devrait plus dépasser sous la barre de navigation après une mise à jour
   (vu une fois sur un vrai téléphone, non reproduit).

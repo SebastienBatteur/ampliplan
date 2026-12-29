@@ -687,7 +687,7 @@ export function App() {
         </span>
         {saveState && (
           <span
-            className={'save-state ' + saveState.kind}
+            className={'save-state ' + saveState.kind + (saveState.kind === 'saved' && s.dirty ? ' outdated' : '')}
             role="status"
             title={saveState.kind === 'error' ? saveState.message : saveState.kind === 'conflict' && saveState.copy ? saveState.copy : undefined}
           >
