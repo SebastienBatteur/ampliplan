@@ -155,8 +155,10 @@ appareils ; le reste de la procédure (section 2) n'a pas été déroulé.
 |---|---|---|---|
 | iPhone 13 Pro, iOS 26.7.3 (version au 2026-12-29), application installée | 2026-12-09 au 2026-12-29 | ouverture, utilisation hors ligne, ouverture d'un fichier et des projets récents, mise à jour avec réouverture automatique du projet et de la modification non enregistrée | services en ligne hors connexion, reprise d'un envoi en attente, éviction après 8 jours |
 | Samsung Galaxy A34 5G, Android 17, One UI 9.0, application installée | 2026-12-10 au 2026-12-29 | photo du tableau prise depuis l'application, calage de 3 rangées de 18 modules, enregistrement « Navigateur » et « Cet appareil », réouverture en un toucher, utilisation hors ligne, mise à jour | services en ligne hors connexion, reprise d'un envoi en attente |
-| Ordinateur Windows : Chrome, Firefox, application de bureau | 2026-12-09 | enregistrer, rouvrir ; Google Drive avec un vrai compte ; bureau : installation, double-clic, une fenêtre par projet | installateurs macOS et Linux |
+| Ordinateur Windows : Chrome, Firefox, application de bureau | 2026-12-09 | enregistrer, rouvrir ; Google Drive ; bureau : installation, double-clic, une fenêtre par projet | installateurs macOS et Linux |
 
-Finitions de la PR 140 vues sur le Galaxy A34 le 2026-12-29 : photo en pleine largeur pendant le calage, colonne qui
-revient après « Annuler », « ⋯ » sur la première ligne. Reste à confirmer : la page qui dépassait sous la barre de
-navigation juste après une mise à jour (vu une fois, non reproduit).
+Finitions des PR 140 et 142 vues sur le Galaxy A34 le 2026-12-29 : photo en pleine largeur pendant le calage, colonne qui
+revient après « Annuler », « ⋯ » sur la première ligne, coche « Enregistré » masquée quand le projet est modifié, bas de
+l'écran entier juste après une mise à jour.
+
+Stockage en ligne (Google Drive, OneDrive, Dropbox) avec de vrais comptes : [tests-cloud-reels.md](tests-cloud-reels.md).

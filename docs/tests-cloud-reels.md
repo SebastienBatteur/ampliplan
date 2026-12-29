@@ -117,7 +117,7 @@ Checklist pratique des 15 scénarios F1 à F9 et D1 à D6, avec ce que fait le p
 | Scénario | OneDrive | Dropbox | Google Drive | GitHub |
 |---|---|---|---|---|
 | C1 à C10, G1 et G2 | non testé | non testé | non testé | non testé |
-| F1 à F9 | F1 ✅ (F2, F7 à faire) | F1, F2, F7 ✅ ; F4 iOS ❌ (connexion, voir S1) | F1, F2, F3, F4, F5, F7, F9 ✅ (avec écarts S3 à S5) | sans objet |
+| F1 à F9 | F1, F2, F7 ✅ ; connexion iPhone ✅ (S1 corrigé) | F1, F2, F7, F8 ✅ ; connexion iPhone ✅ (S1 corrigé) | F1, F2, F3, F4, F5, F7, F9 ✅ (avec écarts S3 à S5) | sans objet |
 | F10 | — | ✅ rapide (accès retiré) | ✅ long (expiration naturelle) | sans objet |
 | D1 à D6 | sans objet | sans objet | D1 : autorisation accordée (depuis iOS), apparition non vérifiée ; D2 à D6 non testés | sans objet |
 

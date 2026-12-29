@@ -31,7 +31,7 @@ Application **gratuite et open source** de création de schémas électriques �
 - **Mesures** : résistance de terre, isolement, liaisons équipotentielles, essai de chaque différentiel (temps de déclenchement, circuits protégés), date et appareil de mesure ; contrôlées (≤ 300 ms, 500 ms pour un « S ») et imprimées sur la page « Mesures » du dossier.
 - **Trikker** : import et **export** (.trik, Windows-1252 comme Trikker) ; aller-retour vérifié sur des fichiers réels (schéma, numérotation, plan, pièces, adresses).
 - **Hors ligne** : la version web s'installe comme une application (PWA) et fonctionne sans connexion après la première visite (la lecture locale des photos, après une première lecture en ligne).
-- **Enregistrement** (comme draw.io) : cet appareil (fichier), navigateur (projets gardés localement + brouillon automatique récupérable), GitHub (dépôt, jeton chiffré localement). Google Drive, OneDrive et Dropbox (identifiant d'application à enregistrer une fois chez chaque service).
+- **Enregistrement** (comme draw.io) : cet appareil (fichier), navigateur (projets gardés localement + brouillon automatique récupérable), GitHub (dépôt, jeton chiffré localement). Google Drive, OneDrive et Dropbox.
 - **Sélection en chaîne** : un élément sélectionné allume toute sa chaîne (amont jusqu'au compteur, tout l'aval) dans l'arborescence, l'unifilaire, le plan et le tableau.
 - **⟳ Mettre à jour** (nouvelle installation, circuits ajoutés) : nouveaux appareils posés dans le tableau sans déplacer les autres, nouveaux points posés sur le plan près du nom de leur pièce, révision ajoutée au dossier.
 - **Liste du matériel** : par caractéristiques et normes européennes (les références fabricant varient d'un pays à l'autre), quantités, longueurs de câble, export CSV (aussi par pièce), liste des circuits en CSV, page du dossier.
@@ -40,7 +40,7 @@ Application **gratuite et open source** de création de schémas électriques �
 - **Lecture locale des photos (OCR, sans IA)** : plaque du compteur, noms de pièces d'un plan, étiquettes et appareils du tableau ; aucune image envoyée, fonctionne hors ligne. L'IA, si elle est configurée, ne vient qu'en complément.
 - **Équiper une pièce** : sur le plan, l'équipement habituel du type de pièce (à cocher) est posé à sa place, non raccordé, à relier ensuite aux circuits.
 - **Eendraadschema** : import et export `.eds` (export au format v4).
-- **Google Drive, OneDrive, Dropbox** : prêts, à activer avec un identifiant d'application par service (voir le guide).
+- **Google Drive, OneDrive, Dropbox** : utilisables sur ampliplan.org, essayés avec de vrais comptes ; pour votre propre copie du site, un identifiant d'application par service (voir le guide).
 - **Fichiers locaux** : format `.ampliplan`, une archive ZIP (modèle JSON lisible et documents originaux : photos, PDF ; voir [docs/file-format.md](docs/file-format.md)). Les anciens fichiers JSON et les fichiers `.openrgie` des premières versions, quand l'application s'appelait OpenRGIE, s'ouvrent toujours. Avec Chrome/Edge et dans l'application de bureau, « Enregistrer » réécrit le même fichier.
 
 ## Utilisation
@@ -147,8 +147,8 @@ Rien d'autre à modifier : l'unifilaire, le plan, le contrôle et (bientôt) l'e
 4. ✅ Export PDF / impression du dossier (A4, A3 : cartouche, légende, circuits, mesures, étiquettes 1:1)
 5. ⏳ Assistant de relevé : ✅ premier parcours (photo du tableau → brouillon, questions, relevé figé) ; ⏳ plusieurs photos et tableaux, documents existants, plans d'architecte, plan de position. IA facultative (votre clé, ou un modèle local)
 6. ✅ Export Trikker ; ✅ PWA hors ligne ; ✅ version de bureau Tauri et workflows de paquets ; ✅ Eendraadschema (import et export)
-7. ⏳ Stockage en ligne (Google Drive, OneDrive, Dropbox), avant la première bêta publique :
-   - séance de validation réelle : conflits concurrents, coupures réseau, expiration des sessions, iOS ;
+7. ✅ Stockage en ligne (Google Drive, OneDrive, Dropbox) :
+   - séance de validation réelle (faite le 2026-11-25, voir [docs/tests-cloud-reels.md](docs/tests-cloud-reels.md)) : conflits concurrents, coupures réseau, expiration des sessions, iOS ;
    - **R2** (développé et vérifié en réel le 2026-11-25) : repère discret proposant de se reconnecter en un clic avant l'expiration de la session ;
    - **R3** (à décider après les essais réels et l'analyse de sécurité) : renouvellement de session sans fenêtre pour OneDrive et Dropbox, jeton gardé en mémoire seulement.
    Détails : [docs/oauth-jetons.md](docs/oauth-jetons.md).
