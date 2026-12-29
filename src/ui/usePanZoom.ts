@@ -80,10 +80,13 @@ export function usePanZoom(content: { x?: number; y?: number; w: number; h: numb
   vbRef.current = vb;
   const [panning, setPanning] = useState(false);
 
+  /** Cadrage demandé alors que le dessin n'avait pas encore de taille. */
+  const pendingRect = useRef<{ box: { x: number; y: number; w: number; h: number }; margin: number } | null>(null);
   /** Dernière vue d'ensemble posée par `fit` (voir plus bas). */
   const lastFit = useRef<ViewBox | null>(null);
   const fit = useCallback(() => {
     const el = svgRef.current;
+    pendingRect.current = null;
     if (!el) return;
     const r = el.getBoundingClientRect();
     // Pas encore affiché (taille nulle) : on réessaiera au prochain dessin
@@ -115,7 +118,9 @@ export function usePanZoom(content: { x?: number; y?: number; w: number; h: numb
     const el = svgRef.current;
     if (!el) return;
     const r = el.getBoundingClientRect();
-    if (r.width < 1 || r.height < 1) return;
+    // Dessin pas encore affiché (retour de l'appareil photo) : cadré dès qu'il a une taille
+    pendingRect.current = r.width < 1 || r.height < 1 ? { box, margin } : null;
+    if (pendingRect.current) return;
     const ratio = r.width / r.height;
     let w = box.w + 2 * margin;
     let h = box.h + 2 * margin;
@@ -142,11 +147,12 @@ export function usePanZoom(content: { x?: number; y?: number; w: number; h: numb
     const el = svgRef.current;
     if (!el || typeof ResizeObserver === 'undefined') return;
     const ro = new ResizeObserver(() => {
-      if (showsFit()) fitRef.current?.();
+      if (pendingRect.current) fitRect(pendingRect.current.box, pendingRect.current.margin);
+      else if (showsFit()) fitRef.current?.();
     });
     ro.observe(el);
     return () => ro.disconnect();
-  }, []);
+  }, [fitRect]);
 
   // Ajuster à chaque nouveau projet / nouvelle page
   useEffect(() => {

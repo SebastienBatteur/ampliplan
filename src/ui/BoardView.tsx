@@ -209,10 +209,10 @@ export function BoardView() {
   // Calage : la vue cadre la photo (au téléphone, cadrée avec tout le tableau elle ne faisait que ~120 px de large) ;
   // la vue d'ensemble revient à la fin
   const calibrating = corners !== null;
+  const framePhoto = () => layout.photo && pz.fitRect({ x: layout.photo.x, y: layout.photo.y, w: layout.photo.w, h: layout.photo.h });
   const wasCalibrating = useRef(false);
   useEffect(() => {
-    const ph = layout.photo;
-    if (calibrating && ph) requestAnimationFrame(() => pz.fitRect({ x: ph.x, y: ph.y, w: ph.w, h: ph.h }));
+    if (calibrating && layout.photo) requestAnimationFrame(framePhoto);
     else if (!calibrating && wasCalibrating.current) pz.fit();
     wasCalibrating.current = calibrating;
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -903,7 +903,8 @@ export function BoardView() {
         )}
       </div>
       <div className="canvas-tools">
-        <button onClick={pz.fit}>{t('action.zoomFit')}</button>
+        {/* Calage : « Ajuster » recadre la photo, pas tout le tableau (elle devenait trop petite pour viser) */}
+        <button onClick={calibrating ? framePhoto : pz.fit}>{t('action.zoomFit')}</button>
       </div>
       {/* Résultat d'une action : bulle ; aide permanente de la réserve : ligne discrète, pas sur le dessin */}
       {msg ? <div className="hint">{msg}</div> : unplaced.length > 0 && <div className="view-note">{t('board.reserveHint', { n: unplaced.length })}</div>}

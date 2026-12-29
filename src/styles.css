@@ -570,7 +570,11 @@ main {
   position: absolute;
   top: 8px;
   right: 8px;
+  /* Écran étroit : plusieurs lignes, au lieu de boutons écrasés (« Ajuste » coupé, essai Android) */
+  max-width: calc(100% - 16px);
   display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 4px;
   z-index: 2;
 }
