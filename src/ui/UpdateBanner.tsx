@@ -1,4 +1,4 @@
-import { RefreshCw, X } from 'lucide-react';
+import { RefreshCw, WifiOff, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { applyUpdate, onUpdate } from '../appUpdate';
 import type { Location } from '../io/storage';
@@ -93,7 +93,7 @@ export function OfflineBadge() {
   if (online) return null;
   return (
     <span className="offline-badge" title={t('app.offlineHelp')} role="status">
-      {t('app.offline')}
+      <WifiOff /> <span className="offline-text">{t('app.offline')}</span>
     </span>
   );
 }

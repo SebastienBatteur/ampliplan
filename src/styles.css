@@ -126,6 +126,20 @@ body,
     height: 100dvh;
   }
 }
+/* Application installée sur Android (pas de barre d'adresse) : la page dépassait sous la barre de navigation juste
+   après une mise à jour (essai réel du 2026-12-29, Galaxy A34) ; jamais plus haute que la fenêtre. iOS garde 100dvh :
+   100 % y laisse une bande vide en bas. */
+@media (display-mode: standalone) {
+  @supports (height: 100dvh) and (not (-webkit-touch-callout: none)) {
+    html {
+      height: min(100%, 100dvh);
+    }
+    body,
+    #root {
+      height: 100%;
+    }
+  }
+}
 html {
   /* Pas de zoom de la page au double-tap (iPhone : la page restait zoomée et sortait de l'écran) ; le
      pincement à deux doigts reste possible */
@@ -2460,6 +2474,11 @@ body.resizing-h * {
   .toolbar .save-state {
     max-width: 90px;
   }
+  /* « ⋯ » reste sur la première ligne : l'état prend la place libre, sans faire passer la barre à la ligne */
+  .toolbar .save-state:not(.saved) {
+    flex: 1 1 0;
+    min-width: 0;
+  }
   /* Onglets : une seule ligne sous les actions, qui défile horizontalement */
   .toolbar .tabs {
     order: 10;
@@ -3669,4 +3688,36 @@ body.resizing-h * {
 }
 .canvas-hint .drop-note {
   color: var(--error);
+}
+
+/* Téléphone à la verticale : « Enregistré » et « Hors ligne » réduits à leur icône (texte lu par un lecteur d'écran) ; un état à
+   traiter (conflit, attente, erreur) prend la place du nom du fichier */
+@media (max-width: 480px) {
+  .toolbar .save-state.saved {
+    flex: 0 0 auto;
+  }
+  .toolbar .toolbar-more {
+    margin-left: auto;
+  }
+  .toolbar .offline-badge {
+    padding: 2px 6px;
+  }
+  .toolbar .offline-text,
+  .toolbar .save-state.saved .save-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .toolbar .file-name:has(+ .save-state.conflict, + .save-state.pending, + .save-state.error, + .save-state + .offline-badge) {
+    display: none;
+  }
+}
+/* Téléphone, calage de la photo du tableau : la colonne laisse sa place à la photo, plus grande donc plus facile à
+   viser ; elle revient à la fin du calage */
+@media (max-width: 800px), (max-height: 500px) and (max-width: 1100px) {
+  main:has(.canvas-wrap.calibrating) > :not(.content) {
+    display: none;
+  }
 }
