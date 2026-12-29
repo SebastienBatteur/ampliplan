@@ -157,5 +157,6 @@ appareils ; le reste de la procédure (section 2) n'a pas été déroulé.
 | Samsung Galaxy A34 5G, Android 17, One UI 9.0, application installée | 2026-12-10 au 2026-12-29 | photo du tableau prise depuis l'application, calage de 3 rangées de 18 modules, enregistrement « Navigateur » et « Cet appareil », réouverture en un toucher, utilisation hors ligne, mise à jour | services en ligne hors connexion, reprise d'un envoi en attente |
 | Ordinateur Windows : Chrome, Firefox, application de bureau | 2026-12-09 | enregistrer, rouvrir ; Google Drive avec un vrai compte ; bureau : installation, double-clic, une fenêtre par projet | installateurs macOS et Linux |
 
-À revoir sur Android après la PR 140 : la page qui dépassait sous la barre de navigation juste après une mise à jour
-(vu une fois, non reproduit).
+Finitions de la PR 140 vues sur le Galaxy A34 le 2026-12-29 : photo en pleine largeur pendant le calage, colonne qui
+revient après « Annuler », « ⋯ » sur la première ligne. Reste à confirmer : la page qui dépassait sous la barre de
+navigation juste après une mise à jour (vu une fois, non reproduit).
