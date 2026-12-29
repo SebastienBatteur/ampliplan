@@ -905,7 +905,7 @@ export function BoardView() {
       </div>
       <div className="canvas-tools">
         {/* Calage : « Ajuster » recadre la photo, pas tout le tableau (elle devenait trop petite pour viser) */}
-        <button onClick={calibrating ? framePhoto : pz.fit} aria-label={t('action.zoomFit')} title={t('action.zoomFit')}>
+        <button onClick={calibrating && layout.photo ? framePhoto : pz.fit} aria-label={t('action.zoomFit')} title={t('action.zoomFit')}>
           <ToolLabel icon={<Maximize />} long={t('action.zoomFit')} />
         </button>
       </div>

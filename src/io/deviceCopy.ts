@@ -8,7 +8,7 @@
 import type { MigrationWarning } from '../model/migrate';
 import type { Project } from '../model/types';
 import { locationKey } from './saveFlow';
-import { addVersion, listVersions, loadVersion, parseProjectChecked } from './storage';
+import { addVersion, isStaleCopy, listVersions, loadVersion, parseProjectChecked } from './storage';
 
 export interface DeviceCopy {
   project: Project;
@@ -21,6 +21,7 @@ const keyOf = (name: string) => locationKey({ kind: 'device' }, name);
 
 /** Dernière version enregistrée ou ouverte ; ni un envoi en attente, ni la version écartée d'un conflit. */
 async function latestCopy(name: string) {
+  if (isStaleCopy(keyOf(name))) return undefined;
   const v = (await listVersions()).find((x) => x.key === keyOf(name) && x.reason === 'save');
   return v ? loadVersion(v.vid) : undefined;
 }
@@ -39,7 +40,9 @@ export async function loadDeviceCopy(name: string): Promise<DeviceCopy | null> {
     if (!v) return null;
     const { project, warnings } = parseProjectChecked(v.data, name);
     const { assetSession } = await import('./projectData');
-    if ((await assetSession.missing(project)).length) return null;
+    // Photos dans le stockage du navigateur, et pas seulement dans un fichier encore ouvert
+    await assetSession.ensureStored(project);
+    if ((await assetSession.notStored(project)).some((d) => d.ref.kind !== 'source')) return null;
     return { project, warnings, at: v.at };
   } catch {
     return null;

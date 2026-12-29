@@ -1,6 +1,6 @@
 /** Copie des fichiers de l'appareil rouverte depuis « Projets récents » au téléphone (src/io/deviceCopy.ts). */
 import 'fake-indexeddb/auto';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { loadDeviceCopy, rememberDeviceCopy } from '../src/io/deviceCopy';
 import { saveAt, type SaveDeps } from '../src/io/saveFlow';
 import { addVersion, deleteVersion, listVersions } from '../src/io/storage';
@@ -30,6 +30,30 @@ describe('copie d’un fichier de l’appareil', () => {
     await tick();
     await rememberDeviceCopy(project('Récent'), NAME);
     expect((await loadDeviceCopy(NAME))?.project.meta.title).toBe('Récent');
+  });
+
+  it('copie impossible (stockage plein) : l’ancienne n’est pas rouverte ; elle revient à l’écriture suivante', async () => {
+    await rememberDeviceCopy(project('Ancien'), NAME);
+    const deps = { addVersion, clearPending: () => undefined, deviceSave: async () => NAME } as unknown as SaveDeps;
+    const put = vi.spyOn(IDBObjectStore.prototype, 'put').mockImplementation(() => {
+      throw new DOMException('plein', 'QuotaExceededError');
+    });
+    expect(await saveAt({ kind: 'device' }, project('Nouveau'), NAME, deps)).toMatchObject({ status: 'saved' });
+    put.mockRestore();
+    expect(await loadDeviceCopy(NAME)).toBeNull();
+    await tick();
+    await rememberDeviceCopy(project('Nouveau'), NAME);
+    expect((await loadDeviceCopy(NAME))?.project.meta.title).toBe('Nouveau');
+  });
+
+  it('photo lisible seulement depuis le fichier ouvert, copie impossible : le fichier est redemandé', async () => {
+    const { assetSession } = await import('../src/io/projectData');
+    const sha = 'b'.repeat(64);
+    assetSession.attach(new Map([[sha, { open: async () => Promise.reject(new Error('illisible')) }]]));
+    const p = project('Photo');
+    p.plan.pages[0].images = [{ id: 'i', href: 'asset:' + sha, x: 0, y: 0, w: 10, h: 10 }] as never;
+    await rememberDeviceCopy(p, NAME);
+    expect(await loadDeviceCopy(NAME)).toBeNull();
   });
 
   it('même contenu rouvert : pas de copie en plus', async () => {

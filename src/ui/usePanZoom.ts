@@ -174,6 +174,7 @@ export function usePanZoom(content: { x?: number; y?: number; w: number; h: numb
     if (!el) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
+      pendingRect.current = null; // geste de l'utilisateur : il garde sa vue
       const p = toSvg(e.clientX, e.clientY);
       const f = Math.exp(e.deltaY * 0.0015);
       setVb((v) => {
@@ -207,6 +208,7 @@ export function usePanZoom(content: { x?: number; y?: number; w: number; h: numb
       return { m: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }, d: Math.hypot(a.x - b.x, a.y - b.y) };
     };
     const down = (e: PointerEvent) => {
+      pendingRect.current = null;
       if (e.pointerType === 'mouse') return;
       // Premier doigt d'un nouveau geste : on oublie tout doigt resté inscrit (relâché hors du dessin)
       if (e.isPrimary) {

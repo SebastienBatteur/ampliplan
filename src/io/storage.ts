@@ -229,6 +229,32 @@ async function currentRetention(): Promise<{ perKey: number; total: number }> {
   }
 }
 
+const STALE = STORAGE_PREFIX + 'staleCopies';
+
+/**
+ * Fichiers de l'appareil dont la dernière version locale n'a pas pu être écrite (stockage plein, interruption) :
+ * une version antérieure ne doit pas être rouverte à leur place (src/io/deviceCopy.ts).
+ */
+function staleCopies(): string[] {
+  try {
+    const v = JSON.parse(localStorage.getItem(STALE) ?? '[]');
+    return Array.isArray(v) ? v : [];
+  } catch {
+    return [];
+  }
+}
+export const isStaleCopy = (key: string) => staleCopies().includes(key);
+function markStale(key: string, stale: boolean) {
+  const others = staleCopies().filter((k) => k !== key);
+  try {
+    if (stale) localStorage.setItem(STALE, JSON.stringify([...others, key]));
+    else if (others.length) localStorage.setItem(STALE, JSON.stringify(others));
+    else localStorage.removeItem(STALE);
+  } catch {
+    /* stockage indisponible */
+  }
+}
+
 /**
  * Garde une version locale. Stockage plein : les plus anciennes versions des autres projets sont supprimées (on
  * n'en garde qu'une par projet), puis on réessaie une fois. Les projets enregistrés dans le navigateur et les
@@ -239,6 +265,9 @@ export async function addVersion(key: string, name: string, project: Project, re
   const at = new Date().toISOString();
   const vid = `${at}-${Math.random().toString(36).slice(2, 8)}`;
   const put = () => tx('readwrite', (s) => s.put({ vid, key, name, at, reason, size: data.length, data } satisfies LocalVersion), VERSIONS);
+  // Marquée avant l'écriture, démarquée après : un échec ou une fermeture au milieu laisse la marque
+  const copy = reason === 'save' && key.startsWith('device:');
+  if (copy) markStale(key, true);
   try {
     await put();
   } catch (e) {
@@ -247,6 +276,7 @@ export async function addVersion(key: string, name: string, project: Project, re
     for (const v of versionsToDelete(others, 1, Number.MAX_SAFE_INTEGER)) await tx('readwrite', (s) => s.delete(v), VERSIONS);
     await put();
   }
+  if (copy) markStale(key, false);
   const { perKey, total } = await currentRetention();
   for (const v of versionsToDelete(await listVersions(), perKey, total)) await tx('readwrite', (s) => s.delete(v), VERSIONS);
   // Puis, selon l'espace : images dérivées, et documents qu'aucun modèle gardé ne référence (jamais un document
