@@ -7,7 +7,8 @@ Mise à jour : 2026-12-29.
 - dépôt **public** ; site et application sur **https://ampliplan.org** en HTTPS ; `voltaplan.org` y redirige ;
 - CI, CI multi-OS, CodeQL, Secrets et Pages verts sur `main` (commit `1b7a870`) ;
 - [notes de version 0.1.0](../versions/0.1.0.md) prêtes ;
-- **aucune release publiée, aucun tag**.
+- **0.1.0 publiée le 2026-12-29** (tag `v0.1.0`, commit `5622a17`) : installateur Windows de cette version essayé par le
+  propriétaire avant la publication ; macOS et Linux non essayés.
 
 Rapport de la phase de stabilisation : [RAPPORT-STABILISATION.md](RAPPORT-STABILISATION.md). Audit de publication
 (GO, sans point bloquant) : [PUBLICATION-AUDIT.md](PUBLICATION-AUDIT.md).
@@ -30,7 +31,7 @@ données distantes, DNS.
 | A9 | Bouton « Sponsor » : inscription à GitHub Sponsors faite, sinon retirer ou remplacer la ligne de `FUNDING.yml` | **fait** (page GitHub Sponsors active, vérifiée le 2026-12-07) | — |
 | A10 | Activer *Private vulnerability reporting*, *Secret scanning* et *Push protection* dans les réglages du dépôt | **fait** le 2026-12-07 : *Private vulnerability reporting* (contact privé de PRIVACY.md et SECURITY.md), *Secret scanning* et *Push protection* activés | — |
 
-## Publication de la 0.1.0 : étapes du jour
+## Publication de la 0.1.0 : étapes du jour (faites le 2026-12-29)
 
 Dans cet ordre ; les étapes 4 et 6 demandent chacune l'**accord explicite** du propriétaire.
 
