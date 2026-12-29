@@ -70,7 +70,7 @@ export const fr = {
   'home.back': "Revenir au projet ouvert",
   'home.notFound': "« {name} » n'est plus dans ce navigateur (données effacées ?) : retiré de la liste.",
   'home.reopenDevice': "Choisissez « {name} » dans la fenêtre d'ouverture.",
-  'home.deviceCopy': "Copie du {date} de « {name} », gardée dans Ampliplan. Si le fichier a été modifié ailleurs, utilisez « Ouvrir un fichier ».",
+  'home.deviceCopy': "Copie du {date} ouverte. Fichier modifié ailleurs ? « Ouvrir un fichier ».",
   'home.reopenCloud': "Choisissez « {name} » dans {where}.",
   'status.draft': "En cours",
   'status.ready': "Prêt pour le contrôle",

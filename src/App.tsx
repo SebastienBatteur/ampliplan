@@ -97,7 +97,7 @@ export function App() {
   const group = useNodeGroup((g) => g.ids);
   const { t } = s;
   const { findings } = useDerived();
-  const [toast, setToast] = useState<{ text: string; warnings?: string[] } | null>(null);
+  const [toast, setToast] = useState<{ text: string; warnings?: string[]; brief?: boolean } | null>(null);
   // Bande des avis (src/ui/Notice.tsx) : les avis s'y affichent par un portail
   const [noticeEl, setNoticeEl] = useState<HTMLElement | null>(null);
   const errors = findings.filter((f) => f.severity === 'error').length;
@@ -519,7 +519,7 @@ export function App() {
       st.setView(resumeAfterUpdate.view);
       useStore.setState({ dirty: r.dirty });
       location.current = resumeAfterUpdate.loc;
-      setToast({ text: st.t(r.dirty ? 'app.updatedDirty' : 'app.updated') });
+      setToast({ text: st.t(r.dirty ? 'app.updatedDirty' : 'app.updated'), brief: !r.dirty });
       await settleUpdateResume(resumeAfterUpdate, useStore.getState().project, r.dirty);
     };
     reopen()
@@ -615,7 +615,7 @@ export function App() {
           s.loadProject(copy.project, e.name);
           location.current = { kind: 'device' };
           setSaveState(null);
-          setToast({ text: t('home.deviceCopy', { name: e.name, date: new Date(copy.at).toLocaleString() }), warnings: copy.warnings.map((w) => t(w.key, w.params)) });
+          setToast({ text: t('home.deviceCopy', { date: new Date(copy.at).toLocaleString([], { dateStyle: 'short', timeStyle: 'short' }) }), warnings: copy.warnings.map((w) => t(w.key, w.params)), brief: true });
           return;
         }
       }
@@ -693,7 +693,9 @@ export function App() {
           >
             {saveState.kind === 'saving' && t('save.state.saving')}
             {saveState.kind === 'saved' && <Check />}
-            {saveState.kind === 'saved' && ' ' + t('save.state.saved', { where: saveState.where, time: saveState.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })}
+            {saveState.kind === 'saved' && (
+              <span className="save-text"> {t('save.state.saved', { where: saveState.where, time: saveState.at.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) })}</span>
+            )}
             {saveState.kind === 'conflict' && <><TriangleExclamationPoint /> {t('save.state.conflict')}</>}
             {saveState.kind === 'pending' && <><Pause /> {t('save.state.pending', { where: saveState.where })}</>}
             {saveState.kind === 'error' && <><X /> {t('save.state.error')}</>}
@@ -927,7 +929,7 @@ export function App() {
       <TouchHelp />
       <LegalFooter onAbout={() => setAboutOpen(true)} />
 
-      {toast && <ResultNotice text={toast.text} warnings={toast.warnings} onClose={() => setToast(null)} />}
+      {toast && <ResultNotice text={toast.text} warnings={toast.warnings} brief={toast.brief} onClose={() => setToast(null)} />}
     </div>
     </NoticeHost.Provider>
   );

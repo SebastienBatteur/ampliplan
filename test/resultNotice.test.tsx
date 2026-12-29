@@ -5,7 +5,7 @@
 import { act } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { OPEN_UP_TO, ResultNotice } from '../src/ui/ResultNotice';
+import { BRIEF_MS, OPEN_UP_TO, ResultNotice } from '../src/ui/ResultNotice';
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 
@@ -18,16 +18,41 @@ afterEach(() => {
   root = null;
 });
 
-function mount(warnings: string[]) {
+function mount(warnings: string[], brief = false) {
   const onClose = vi.fn();
   host = document.createElement('div');
   document.body.append(host);
   root = createRoot(host);
-  act(() => root!.render(<ResultNotice text="Projet ouvert" warnings={warnings} onClose={onClose} />));
+  act(() => root!.render(<ResultNotice text="Projet ouvert" warnings={warnings} brief={brief} onClose={onClose} />));
   return { h: host, onClose };
 }
 
 describe('avis de fin d’ouverture', () => {
+  it('un avis passager se ferme seul, sauf s’il a des remarques', () => {
+    vi.useFakeTimers();
+    try {
+      const passing = mount([], true);
+      act(() => void vi.advanceTimersByTime(BRIEF_MS - 1));
+      expect(passing.onClose).not.toHaveBeenCalled();
+      act(() => void vi.advanceTimersByTime(1));
+      expect(passing.onClose).toHaveBeenCalledTimes(1);
+      act(() => root!.unmount());
+      passing.h.remove();
+
+      const toRead = mount(['Photo manquante'], true);
+      act(() => void vi.advanceTimersByTime(BRIEF_MS * 2));
+      expect(toRead.onClose).not.toHaveBeenCalled();
+      act(() => root!.unmount());
+      toRead.h.remove();
+
+      const normal = mount([]);
+      act(() => void vi.advanceTimersByTime(BRIEF_MS * 2));
+      expect(normal.onClose).not.toHaveBeenCalled();
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
   it('peu de remarques : dépliées', () => {
     const { h } = mount(['Projet au format 1 : il sera enregistré au nouveau format.']);
     expect(h.querySelector('details')!.open).toBe(true);

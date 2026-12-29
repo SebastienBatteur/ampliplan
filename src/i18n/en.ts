@@ -71,7 +71,7 @@ export const en: Partial<Dict> = {
   'home.back': "Back to the open project",
   'home.notFound': "« {name} » is no longer in this browser (data cleared?): removed from the list.",
   'home.reopenDevice': "Choose « {name} » in the open dialog.",
-  'home.deviceCopy': "Copy of « {name} » from {date}, kept in Ampliplan. If the file was changed elsewhere, use « Open a file ».",
+  'home.deviceCopy': "Copy from {date} opened. File changed elsewhere? « Open a file ».",
   'home.reopenCloud': "Choose « {name} » in {where}.",
   'status.draft': "In progress",
   'status.ready': "Ready for inspection",

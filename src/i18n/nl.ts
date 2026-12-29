@@ -71,7 +71,7 @@ export const nl: Partial<Dict> = {
   'home.back': "Terug naar het geopende project",
   'home.notFound': "« {name} » staat niet meer in deze browser (gegevens gewist?): uit de lijst gehaald.",
   'home.reopenDevice': "Kies « {name} » in het openvenster.",
-  'home.deviceCopy': "Kopie van « {name} » van {date}, bewaard in Ampliplan. Is het bestand elders gewijzigd, gebruik dan « Een bestand openen ».",
+  'home.deviceCopy': "Kopie van {date} geopend. Bestand elders gewijzigd? « Een bestand openen ».",
   'home.reopenCloud': "Kies « {name} » in {where}.",
   'status.draft': "Bezig",
   'status.ready': "Klaar voor keuring",
