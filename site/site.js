@@ -71,7 +71,7 @@
   document.querySelectorAll('.repo-link').forEach(function (a) {
     a.href = repo;
   });
-  // Aucune version de bureau publiée pour l'instant : les liens « release » mènent à la page des versions du dépôt
+  // Les liens « release » mènent à la page des versions du dépôt (installateurs de bureau)
   document.querySelectorAll('.release-link').forEach(function (a) {
     a.href = repo + '/releases';
   });
