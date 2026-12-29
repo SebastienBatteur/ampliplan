@@ -1,6 +1,6 @@
 # Validation par plateforme : hors ligne, stockage, application installée
 
-Date : 2026-11-24. **Seul l'état « testé » prouve quelque chose** ; tout le reste est marqué « non testé ».
+Date : 2026-11-24, essais réels ajoutés le 2026-12-29 (section 6). **Seul l'état « testé » prouve quelque chose** ; tout le reste est marqué « non testé ».
 Complète [offline.md](offline.md) (fonctionnement) et [desktop-tauri.md](desktop-tauri.md) (application de bureau).
 
 ## 1. Trois catégories de fonctions
@@ -47,11 +47,11 @@ Complète [offline.md](offline.md) (fonctionnement) et [desktop-tauri.md](deskto
 | Firefox (Windows, macOS, Linux) | sans objet (pas d'installation PWA sur ordinateur) | non testé | non testé | non testé | non testé | non testé (Firefox peut demander l'autorisation) | non testé | sans objet | pas de File System Access : « Enregistrer » télécharge un fichier |
 | Safari macOS | non testé (« Ajouter au Dock », macOS 14 et plus **[à vérifier]**) | non testé | non testé | non testé | non testé | non testé | non testé | non testé | pas de File System Access |
 | Safari iOS (onglet) | sans objet | non testé | non testé | non testé | non testé | non testé | non testé | **risque** : éviction après 7 jours sans visite **[à vérifier]** | conseiller l'installation |
-| PWA iPhone / iPad (écran d'accueil) | non testé | non testé | non testé | non testé | non testé | non testé | non testé | non testé | stockage séparé de Safari : un projet du navigateur Safari n'est **pas** visible dans la PWA **[à vérifier]** |
+| PWA iPhone / iPad (écran d'accueil) | **testé (réel)** | **testé (réel)** | partiel | non testé | non testé | non testé | **testé (réel)** | non testé | [section 6](#6-essais-réels-du-propriétaire) ; stockage séparé de Safari : un projet du navigateur Safari n'est **pas** visible dans la PWA **[à vérifier]** |
 | Chrome Android (onglet) | sans objet | non testé | non testé | non testé | non testé | non testé | non testé | sans objet | |
-| PWA installée Android | non testé | non testé | non testé | non testé | non testé | non testé | non testé | sans objet | |
+| PWA installée Android | **testé (réel)** | **testé (réel)** | partiel | non testé | non testé | non testé | **testé (réel)** | sans objet | [section 6](#6-essais-réels-du-propriétaire) |
 
-« Testé » signifie : vérifié pendant le développement, dans un Chrome sans interface ou dans le panneau de
+« Testé (réel) » : essayé par le propriétaire sur un vrai téléphone (section 6). « Testé » seul signifie : vérifié pendant le développement, dans un Chrome sans interface ou dans le panneau de
 navigateur de l'outil, souvent par simulation (événement hors ligne, révision IndexedDB modifiée). Ce n'est **pas**
 une validation sur un appareil réel.
 
@@ -145,3 +145,17 @@ Autres constats en émulation :
 - Ordinateur à écran tactile : le pointeur principal est la souris, donc présentation d'ordinateur ; le pincement
   marche quand même au doigt.
 - Lisibilité au soleil, gants, une main ; rotation de l'écran pendant un geste.
+
+## 6. Essais réels du propriétaire
+
+Résultats rapportés par le propriétaire, avec ses photos d'écran. Ils ne couvrent que ce qui est écrit ici, sur ces
+appareils ; le reste de la procédure (section 2) n'a pas été déroulé.
+
+| Appareil | Dates | Essayé, bon après corrections | Non essayé |
+|---|---|---|---|
+| iPhone 13 Pro, iOS 26.7.3 (version au 2026-12-29), application installée | 2026-12-09 au 2026-12-29 | ouverture, utilisation hors ligne, ouverture d'un fichier et des projets récents, mise à jour avec réouverture automatique du projet et de la modification non enregistrée | services en ligne hors connexion, reprise d'un envoi en attente, éviction après 8 jours |
+| Samsung Galaxy A34 5G, Android 17, One UI 9.0, application installée | 2026-12-10 au 2026-12-29 | photo du tableau prise depuis l'application, calage de 3 rangées de 18 modules, enregistrement « Navigateur » et « Cet appareil », réouverture en un toucher, utilisation hors ligne, mise à jour | services en ligne hors connexion, reprise d'un envoi en attente |
+| Ordinateur Windows : Chrome, Firefox, application de bureau | 2026-12-09 | enregistrer, rouvrir ; Google Drive avec un vrai compte ; bureau : installation, double-clic, une fenêtre par projet | installateurs macOS et Linux |
+
+À revoir sur Android après la PR 140 : la page qui dépassait sous la barre de navigation juste après une mise à jour
+(vu une fois, non reproduit).

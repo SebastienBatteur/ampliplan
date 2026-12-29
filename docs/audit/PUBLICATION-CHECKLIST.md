@@ -1,14 +1,13 @@
 # Bêta publique et version stable : liste de contrôle
 
-Mise à jour : 2026-12-07.
+Mise à jour : 2026-12-29.
 
 **État actuel** :
 
-- dépôt **public** ;
-- site sur **https://voltaplan.org** : certificat Let's Encrypt validé pour `voltaplan.org` et `www.voltaplan.org`,
-  HTTPS forcé ; l'ancienne adresse `sebastienbatteur.github.io/voltaplan/` redirige vers le domaine ;
-- CI, CI multi-OS, CodeQL, Secrets, Desktop build et Pages verts sur `main` ;
-- aucune release publiée.
+- dépôt **public** ; site et application sur **https://ampliplan.org** en HTTPS ; `voltaplan.org` y redirige ;
+- CI, CI multi-OS, CodeQL, Secrets et Pages verts sur `main` (commit `1b7a870`) ;
+- notes de version en projet : [0.1.0](../versions/0.1.0.md) ;
+- **aucune release publiée, aucun tag**.
 
 Rapport de la phase de stabilisation : [RAPPORT-STABILISATION.md](RAPPORT-STABILISATION.md). Audit de publication
 (GO, sans point bloquant) : [PUBLICATION-AUDIT.md](PUBLICATION-AUDIT.md).
@@ -20,16 +19,29 @@ données distantes, DNS.
 
 | # | Point | État | Qui |
 |---|---|---|---|
-| A1 | Le site s'ouvre en HTTPS depuis un réseau **sans** filtrage (le filtre FortiClient de ce poste bloque `voltaplan.org`), application sur `/app/`, guide, installation en PWA | à vérifier | propriétaire |
-| A2 | **Enregistrer, rouvrir et réenregistrer** un projet v2 dans un vrai Chrome (Windows), puis un vrai Firefox et un vrai Safari ; ouvrir un ancien fichier v1 et vérifier la conversion (l'original n'est pas écrasé) | à faire (simulé et testé automatiquement seulement) | propriétaire |
-| A3 | **Un téléphone Android et un iPhone** : ouverture, installation en PWA, prise de photo du tableau, hors ligne, mise à jour de la PWA sans perte (procédure [validation-plateformes.md](../validation-plateformes.md)) | à faire (émulation seulement) | propriétaire |
+| A1 | Le site s'ouvre en HTTPS depuis un réseau **sans** filtrage, application sur `/app/`, guide, installation en PWA | **fait** (essais réels, 2026-12-09, puis téléphones) | — |
+| A2 | **Enregistrer, rouvrir et réenregistrer** un projet v2 dans un vrai Chrome (Windows), puis un vrai Firefox et un vrai Safari ; ouvrir un ancien fichier v1 et vérifier la conversion | **fait pour Chrome et Firefox** (essais réels, 2026-12-09) ; **Safari sur Mac non essayé** | propriétaire : accepter cette limite ou l'essayer |
+| A3 | **Un téléphone Android et un iPhone** : ouverture, installation en PWA, prise de photo du tableau, hors ligne, mise à jour de la PWA sans perte | **fait** (essais réels, 2026-12-10 au 2026-12-29 ; détail et limites : [validation-plateformes.md](../validation-plateformes.md#6-essais-réels-du-propriétaire)) ; les finitions de la PR 140 restent à revoir sur Android | propriétaire |
 | A4 | Mentions de la bêta : « aide au dessin et à la vérification, pas de certification » visible (README, site, application, dossier) | **fait** | — |
 | A5 | Assistant IA affiché comme **expérimental** tant que l’évaluation réelle n’est pas faite (A6) | **fait** (titre et menu, FR, NL, EN) | — |
-| A6 | **Évaluation réelle minimale** de la lecture des photos : au moins 10 tableaux anonymisés, 1 ou 2 modèles, taux d'informations inventées mesuré ([assistant-evaluation.md](../assistant-evaluation.md)) | à faire (aucun appel payant sans accord) | propriétaire |
-| A7 | **Installateurs de bureau** : les 30 artefacts de test non signés ont été **supprimés** (2026-11-24, à la demande du propriétaire). Pour tester l'écriture atomique, relancer `release.yml` à la main sur la branche `tauri-ecriture-atomique-v2` (artefacts seulement, aucune release) ; présenter le bureau comme « aperçu non signé » dans l'annonce | **fait** (suppression) ; annonce à décider | propriétaire |
-| A8 | **Stockage cloud** : présenté comme expérimental, ou au moins un fournisseur (OneDrive) validé avec de vrais comptes (scénarios C1 à C10 de [tests-cloud-reels.md](../tests-cloud-reels.md)) après création des applications OAuth ([oauth-configuration.md](../oauth-configuration.md)) | en cours : Google Drive configuré (`VITE_GOOGLE_CLIENT_ID` injecté et publié le 2026-11-24) ; OneDrive et Dropbox à créer ; essais réels à faire | propriétaire |
+| A6 | **Évaluation réelle minimale** de la lecture des photos : au moins 10 tableaux anonymisés, 1 ou 2 modèles, taux d'informations inventées mesuré ([assistant-evaluation.md](../assistant-evaluation.md)) | **reporté** par le propriétaire (2026-12-09) : l'IA est livrée « expérimentale » | propriétaire |
+| A7 | **Installateurs de bureau** : présentés comme « aperçu non signé » (décision du 2026-12-09) ; installation, double-clic et une fenêtre par projet essayés sous Windows | **fait pour Windows** ; macOS et Linux construits, non essayés | — |
+| A8 | **Stockage cloud** : présenté comme expérimental, ou au moins un fournisseur validé avec un vrai compte | **fait** pour Google Drive (essai réel, 2026-12-09) ; OneDrive et Dropbox non validés, présentés comme expérimentaux dans les notes de version | — |
 | A9 | Bouton « Sponsor » : inscription à GitHub Sponsors faite, sinon retirer ou remplacer la ligne de `FUNDING.yml` | **fait** (page GitHub Sponsors active, vérifiée le 2026-12-07) | — |
 | A10 | Activer *Private vulnerability reporting*, *Secret scanning* et *Push protection* dans les réglages du dépôt | **fait** le 2026-12-07 : *Private vulnerability reporting* (contact privé de PRIVACY.md et SECURITY.md), *Secret scanning* et *Push protection* activés | — |
+
+## Publication de la 0.1.0 : étapes du jour
+
+Dans cet ordre ; les étapes 4 et 6 demandent chacune l'**accord explicite** du propriétaire.
+
+1. Fusionner les PR retenues ; vérifier que tous les contrôles de `main` sont verts sur le commit choisi.
+2. Dans `CHANGELOG.md`, remplacer « en préparation, non publiée » par la date.
+3. Relire les [notes de version](../versions/0.1.0.md) et retirer leur encadré « projet ».
+4. Créer le tag `v0.1.0`. `release.yml` construit alors les installateurs et crée une release **brouillon**.
+5. Dans le brouillon : remplacer le texte par les notes de version, cocher *pre-release* si voulu, vérifier que chaque
+   installateur est joint séparément, puis installer celui de Windows une fois.
+6. Publier la release.
+7. Mettre à jour le README (« aucun installateur n'est encore publié ») et la page du site qui parle des installateurs.
 
 ## B. Bloquant pour la version stable
 

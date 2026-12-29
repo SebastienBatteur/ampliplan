@@ -66,7 +66,7 @@ L'application de bureau utilise [Tauri](https://tauri.app) : petit installateur,
 
 - **Pour l'utilisateur** : **aucun installateur n'est encore publié**. En attendant, la version web s'installe comme une application depuis le navigateur et fonctionne hors ligne. Les installateurs (`.msi` / `.exe` pour Windows, `.dmg` pour macOS, `.AppImage` / `.deb` / `.rpm` pour Linux) seront publiés sur la page *Releases* du dépôt quand ils auront été testés.
 - **Pour le développeur** : installer [Rust](https://rustup.rs), puis `npm run desktop` (développement) ou `npm run desktop:build` (installateur dans `src-tauri/target/release/bundle`).
-- Paquets compilés en CI mais **pas encore testés à l'usage ni signés** : voir [docs/desktop-tauri.md](docs/desktop-tauri.md).
+- Paquets **non signés** ; essayés à l'usage sous Windows seulement (macOS et Linux : construits en CI, sans essai réel) : voir [docs/desktop-tauri.md](docs/desktop-tauri.md).
 
 ### Intégration continue (GitHub Actions)
 

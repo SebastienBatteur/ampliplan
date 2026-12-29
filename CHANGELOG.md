@@ -1,6 +1,8 @@
 # Journal des modifications
 
-## Non publié (audit de fiabilisation, novembre 2026)
+## 0.1.0 (en préparation, non publiée)
+
+Première version publiée. Résumé : [docs/versions/0.1.0.md](docs/versions/0.1.0.md).
 
 ### Téléphone (2026-12-29)
 
@@ -1122,5 +1124,5 @@ Détail : [docs/audit/FINAL-REPORT.md](docs/audit/FINAL-REPORT.md).
 ### Sécurité
 - CSP, tailles maximales à l'import, fichiers XML avec DTD refusés, images limitées aux images intégrées, ESLint, audit des dépendances, CodeQL, Dependabot, recherche de secrets.
 
-## 0.1.0
+### Base de départ
 - Première version : unifilaire, plan de position, tableau, contrôle RGIE, import/export Trikker, export Eendraadschema, dossier PDF.
