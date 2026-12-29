@@ -9,7 +9,8 @@
   iPhone et Android). Sur ordinateur, le fichier est toujours demandé.
 - Enregistrer et ouvrir : « Navigateur » est proposé tout de suite sur téléphone, et le texte ne parle plus
   d'ordinateur ni de clé USB.
-- Unifilaire : les boutons au-dessus du dessin passent sur plusieurs lignes ; « Ajuster » était coupé (essai Android).
+- Unifilaire, plan et tableau : sur téléphone, les boutons posés sur le dessin ont une icône ou un mot court et tiennent
+  sur une ligne ; « Ajuster » était coupé dans l'unifilaire (essai Android).
 - Calage de la photo du tableau : « Ajuster » recadre la photo au lieu de montrer tout le tableau.
 
 ### Mise à jour (2026-12-27)

@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronRight, ChevronUp, RotateCcw, RotateCw, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, ChevronUp, Maximize, RotateCcw, RotateCw, X } from 'lucide-react';
 import { NumberField } from './NumberField';
 import { askChoice, askConfirm, askText, showMessage } from './appDialog';
 import { AddMenu } from './AddMenu';
@@ -6,6 +6,7 @@ import { useEffect, useRef, useState, useMemo } from 'react';
 import { usePlanGroup } from './nodeGroup';
 import { useStore } from '../store';
 import { useChain, useDerived } from './derived';
+import { ToolLabel } from './ToolLabel';
 import { usePanZoom } from './usePanZoom';
 import { useCoarsePointer } from './touch';
 import { isWallMounted, Symbol, symbolSize } from '../unifilar/symbols';
@@ -1199,7 +1200,9 @@ export function PlanView() {
         >
           ＋
         </button>
-        <button onClick={pz.fit}>{t('action.zoomFit')}</button>
+        <button onClick={pz.fit} aria-label={t('action.zoomFit')} title={t('action.zoomFit')}>
+          <ToolLabel icon={<Maximize />} long={t('action.zoomFit')} />
+        </button>
         <CircuitColorsToggle />
       </div>
       {cmap && <CircuitLegend map={cmap} />}

@@ -1,10 +1,11 @@
-import { ChevronDown, ChevronRight, ChevronUp, Lock, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, ChevronUp, Lock, Maximize, X } from 'lucide-react';
 import { NumberField } from './NumberField';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useStore } from '../store';
 import { ancestors, createNode, insertChild, insertInSeries, isCircuit, mapTree, uid } from '../model/tree';
 import { isSurveyPart } from '../rules';
 import { useChain, useDerived } from './derived';
+import { ToolLabel } from './ToolLabel';
 import { usePanZoom } from './usePanZoom';
 import { useCoarsePointer } from './touch';
 import type { BoardLayout, ElNode, Pt } from '../model/types';
@@ -904,7 +905,9 @@ export function BoardView() {
       </div>
       <div className="canvas-tools">
         {/* Calage : « Ajuster » recadre la photo, pas tout le tableau (elle devenait trop petite pour viser) */}
-        <button onClick={calibrating ? framePhoto : pz.fit}>{t('action.zoomFit')}</button>
+        <button onClick={calibrating ? framePhoto : pz.fit} aria-label={t('action.zoomFit')} title={t('action.zoomFit')}>
+          <ToolLabel icon={<Maximize />} long={t('action.zoomFit')} />
+        </button>
       </div>
       {/* Résultat d'une action : bulle ; aide permanente de la réserve : ligne discrète, pas sur le dessin */}
       {msg ? <div className="hint">{msg}</div> : unplaced.length > 0 && <div className="view-note">{t('board.reserveHint', { n: unplaced.length })}</div>}

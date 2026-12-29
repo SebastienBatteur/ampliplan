@@ -15,6 +15,7 @@ import { boardOnPlan, reorganize, type ReorgNote, type ReorgResult, type ReorgSu
 addMessages({
   fr: {
     'reorg.button': 'Réorganiser les circuits…',
+    'reorg.short': 'Réorganiser',
     'reorg.title': 'Réorganiser les circuits d’après le plan',
     'reorg.intro':
       'Proposition de découpage des circuits d’éclairage et de prises posés sur le plan : trajet le plus court depuis le tableau, au plus 8 points par circuit de prises (RGIE 5.3.5.2 b), chute de tension sous la limite du contrôle, 30 mA (RGIE 4.2.4.3 b) et, en triphasé, phases équilibrées. À relire : le contrôle RGIE repasse ensuite.',
@@ -56,6 +57,7 @@ addMessages({
   },
   nl: {
     'reorg.button': 'Stroombanen herschikken…',
+    'reorg.short': 'Herschikken',
     'reorg.title': 'Stroombanen herschikken volgens het plan',
     'reorg.intro':
       'Voorstel voor de indeling van de verlichtings- en stopcontactstroombanen die op het plan staan: kortste traject vanaf het bord, ten hoogste 8 punten per stopcontactstroombaan (AREI 5.3.5.2 b), spanningsval onder de grens van de controle, 30 mA (AREI 4.2.4.3 b) en, bij driefasig, evenwichtige fasen. Na te lezen: de AREI-controle loopt daarna opnieuw.',
@@ -97,6 +99,7 @@ addMessages({
   },
   en: {
     'reorg.button': 'Reorganise circuits…',
+    'reorg.short': 'Reorganise',
     'reorg.title': 'Reorganise circuits from the plan',
     'reorg.intro':
       'Proposed split of the lighting and socket circuits placed on the plan: shortest route from the board, at most 8 points per socket circuit (RGIE 5.3.5.2 b), voltage drop under the check’s limit, 30 mA (RGIE 4.2.4.3 b) and, on three-phase, balanced phases. To review: the RGIE check runs again afterwards.',
@@ -138,6 +141,7 @@ addMessages({
   },
   de: {
     'reorg.button': 'Stromkreise neu ordnen…',
+    'reorg.short': 'Neu ordnen',
     'reorg.title': 'Stromkreise nach dem Plan neu ordnen',
     'reorg.intro':
       'Vorschlag zur Aufteilung der auf dem Plan platzierten Beleuchtungs- und Steckdosenstromkreise: kürzester Weg vom Verteiler, höchstens 8 Punkte je Steckdosenstromkreis (A.O.E.A. 5.3.5.2 b), Spannungsfall unter der Grenze der Prüfung, 30 mA (A.O.E.A. 4.2.4.3 b) und bei Drehstrom ausgeglichene Phasen. Zu prüfen: die A.O.E.A.-Prüfung läuft danach erneut.',

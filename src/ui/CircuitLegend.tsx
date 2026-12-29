@@ -1,6 +1,7 @@
 import { useStore } from '../store';
 import { useDerived } from './derived';
 import { findNode } from '../model/tree';
+import { ToolLabel } from './ToolLabel';
 import { circuitLegend, setCircuitColors, useCircuitColorsOn, type CircuitColor } from './circuitColors';
 
 /** Bouton « Couleurs des circuits » (même réglage pour le plan et l'unifilaire). */
@@ -8,8 +9,8 @@ export function CircuitColorsToggle() {
   const t = useStore((s) => s.t);
   const on = useCircuitColorsOn();
   return (
-    <button aria-pressed={on} className={on ? 'active' : ''} onClick={() => setCircuitColors(!on)} title={t('circuits.colorsHelp')}>
-      {t('circuits.colors')}
+    <button aria-pressed={on} className={on ? 'active' : ''} onClick={() => setCircuitColors(!on)} aria-label={t('circuits.colors')} title={t('circuits.colorsHelp')}>
+      <ToolLabel long={t('circuits.colors')} short={t('circuits.colorsShort')} />
     </button>
   );
 }

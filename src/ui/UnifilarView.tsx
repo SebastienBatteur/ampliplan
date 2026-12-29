@@ -1,3 +1,4 @@
+import { ArrowDown, ArrowUp, Maximize } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { AddMenu } from './AddMenu';
 import { groupActions, nodeActions } from './nodeActions';
@@ -10,6 +11,7 @@ import { usePanZoom } from './usePanZoom';
 import { useCoarsePointer } from './touch';
 import { circuitColorMap, useCircuitColorsOn } from './circuitColors';
 import { CircuitColorsToggle, CircuitLegend } from './CircuitLegend';
+import { ToolLabel } from './ToolLabel';
 import { emptyCircuits, removeEmptyCircuits } from '../model/cleanup';
 import { ReorganizeDialog } from './ReorganizeDialog';
 import { realBoards } from '../plan/roomWiring';
@@ -184,9 +186,15 @@ export function UnifilarView() {
         )}
       </div>
       <div className="canvas-tools">
-        <button onClick={pz.fit}>{t('action.zoomFit')}</button>
-        <button onClick={() => setMeta({ unifilarDirection: up ? 'down' : 'up' })} title={t(up ? 'unifilar.dirDown' : 'unifilar.dirUp')}>
-          {t(up ? 'unifilar.dirUp' : 'unifilar.dirDown')}
+        <button onClick={pz.fit} aria-label={t('action.zoomFit')} title={t('action.zoomFit')}>
+          <ToolLabel icon={<Maximize />} long={t('action.zoomFit')} />
+        </button>
+        <button
+          onClick={() => setMeta({ unifilarDirection: up ? 'down' : 'up' })}
+          aria-label={t(up ? 'unifilar.dirUp' : 'unifilar.dirDown')}
+          title={t(up ? 'unifilar.dirDown' : 'unifilar.dirUp')}
+        >
+          <ToolLabel icon={up ? <ArrowUp /> : <ArrowDown />} long={t(up ? 'unifilar.dirUp' : 'unifilar.dirDown')} short={t('unifilar.dirShort')} />
         </button>
         <CircuitColorsToggle />
         {/* Circuits restés sans rien d'alimenté (prises supprimées…) : les retirer en une étape d'annulation */}
@@ -196,7 +204,11 @@ export function UnifilarView() {
           </button>
         )}
         {/* Découpage des circuits d'après le plan : aperçu avant / après, puis une étape d'annulation */}
-        {hasBoard && <button onClick={() => setReorg(true)}>{t('reorg.button')}</button>}
+        {hasBoard && (
+          <button onClick={() => setReorg(true)} aria-label={t('reorg.button')} title={t('reorg.button')}>
+            <ToolLabel long={t('reorg.button')} short={t('reorg.short')} />
+          </button>
+        )}
       </div>
       {cmap && <CircuitLegend map={cmap} />}
       {reorg && <ReorganizeDialog onClose={() => setReorg(false)} />}

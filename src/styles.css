@@ -570,13 +570,17 @@ main {
   position: absolute;
   top: 8px;
   right: 8px;
-  /* Écran étroit : plusieurs lignes, au lieu de boutons écrasés (« Ajuste » coupé, essai Android) */
+  /* Jamais de bouton écrasé : une deuxième ligne si la place manque (« Ajuste » coupé, essai Android) */
   max-width: calc(100% - 16px);
   display: flex;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 4px;
   z-index: 2;
+}
+/* Grand écran : texte complet ; barre compacte : mot court ou icône (src/ui/ToolLabel.tsx) */
+.tool-short {
+  display: none;
 }
 .hint,
 .empty-hint {
@@ -2555,6 +2559,16 @@ body.resizing-h * {
     flex: 1 1 auto;
     min-height: 0;
     height: auto;
+  }
+  .tool-long {
+    display: none;
+  }
+  .tool-short {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    white-space: nowrap;
   }
   .canvas-wrap.stacked > .canvas-tools {
     top: auto;
