@@ -6,7 +6,7 @@ Mise à jour : 2026-12-29.
 
 - dépôt **public** ; site et application sur **https://ampliplan.org** en HTTPS ; `voltaplan.org` y redirige ;
 - CI, CI multi-OS, CodeQL, Secrets et Pages verts sur `main` (commit `1b7a870`) ;
-- notes de version en projet : [0.1.0](../versions/0.1.0.md) ;
+- [notes de version 0.1.0](../versions/0.1.0.md) prêtes ;
 - **aucune release publiée, aucun tag**.
 
 Rapport de la phase de stabilisation : [RAPPORT-STABILISATION.md](RAPPORT-STABILISATION.md). Audit de publication
@@ -35,8 +35,9 @@ données distantes, DNS.
 Dans cet ordre ; les étapes 4 et 6 demandent chacune l'**accord explicite** du propriétaire.
 
 1. Fusionner les PR retenues ; vérifier que tous les contrôles de `main` sont verts sur le commit choisi.
-2. Dans `CHANGELOG.md`, remplacer « en préparation, non publiée » par la date.
-3. Relire les [notes de version](../versions/0.1.0.md) et retirer leur encadré « projet ».
+2. Vérifier la date de la 0.1.0 dans `CHANGELOG.md` (2026-12-29) : la corriger si la publication a lieu un autre jour.
+3. Répétition : lancer `release.yml` à la main (installateurs seulement, aucune release) ; le dernier passage datait du
+   2026-11-24.
 4. Créer le tag `v0.1.0`. `release.yml` construit alors les installateurs et crée une release **brouillon**.
 5. Dans le brouillon : remplacer le texte par les notes de version, cocher *pre-release* si voulu, vérifier que chaque
    installateur est joint séparément, puis installer celui de Windows une fois.

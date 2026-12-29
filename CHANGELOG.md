@@ -1,6 +1,6 @@
 # Journal des modifications
 
-## 0.1.0 (en préparation, non publiée)
+## 0.1.0 (2026-12-29)
 
 Première version publiée. Résumé : [docs/versions/0.1.0.md](docs/versions/0.1.0.md).
 
@@ -18,8 +18,10 @@ Première version publiée. Résumé : [docs/versions/0.1.0.md](docs/versions/0.
 - Barre du haut : « ⋯ » reste sur la première ligne quand « Enregistré » ou « Hors ligne » s'affiche. Sur téléphone, la
   coche « Enregistré » disparaît dès qu'une modification n'est pas enregistrée.
 - Avis d'ouverture d'une copie et « Ampliplan est à jour » : plus courts, et fermés seuls après 10 secondes.
-- Android, application installée : la page ne devrait plus dépasser sous la barre de navigation après une mise à jour
-  (vu une fois sur un vrai téléphone, non reproduit).
+- Android, application installée : la page ne dépasse plus sous la barre de navigation après une mise à jour (vu une
+  fois sur un vrai téléphone ; bas de l'écran entier après la correction).
+- Chrome ne propose plus de traduire la page : cette traduction modifie l'affichage de l'application, qui a ses propres
+  langues (menu « ⋯ » sur téléphone).
 
 ### Mise à jour (2026-12-27)
 
