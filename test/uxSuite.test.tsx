@@ -75,6 +75,21 @@ describe('fenêtre d’enregistrement', () => {
     act(() => more.click());
     expect(pressed(h).map((p) => p[0])).toEqual(['Cet appareil', 'Drive, OneDrive, Dropbox', 'Navigateur', 'GitHub']);
   });
+
+  it('téléphone : « Navigateur » proposé tout de suite', () => {
+    act(() => useStore.getState().setLang('fr'));
+    vi.stubGlobal('matchMedia', (q: string) => ({ matches: q === '(pointer: coarse)', addEventListener: noop, removeEventListener: noop }));
+    try {
+      const h = open();
+      expect(pressed(h).map((p) => p[0])).toEqual(['Cet appareil', 'Navigateur', 'Drive, OneDrive, Dropbox']);
+      expect(h.textContent).not.toContain('clé USB');
+      const more = [...h.querySelectorAll('button')].find((b) => b.textContent?.startsWith('Autres emplacements'))!;
+      act(() => more.click());
+      expect(pressed(h).map((p) => p[0])).toEqual(['Cet appareil', 'Navigateur', 'Drive, OneDrive, Dropbox', 'GitHub']);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
 
 describe('exports (O8)', () => {

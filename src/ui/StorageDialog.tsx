@@ -26,7 +26,7 @@ import { uid } from '../model/tree';
 import type { MigrationWarning } from '../model/migrate';
 import { FILE_EXT } from '../brand';
 import type { Project } from '../model/types';
-import { download } from '../io/files';
+import { download, isDesktop } from '../io/files';
 import { isAuthError, isConflict } from '../io/conflict';
 import { useOnline } from './UpdateBanner';
 import { formatBytes, needsInstallAdvice, requestPersistence, storageInfo, type StorageInfo } from '../io/persist';
@@ -52,6 +52,7 @@ import { MIMETYPE } from '../format/manifest';
 import type { ProjectFolder } from '../io/cloudFolder';
 import type { DriveIntent } from '../io/driveOpenWith';
 import { useModalDialog } from './a11y';
+import { useCoarsePointer } from './touch';
 import { askConfirm, showMessage } from './appDialog';
 
 type Tab = 'device' | 'browser' | 'github' | 'cloud';
@@ -77,6 +78,7 @@ export function StorageDialog({
   const dialogRef = useModalDialog(onClose);
   const t = useStore((s) => s.t);
   const online = useOnline();
+  const phone = useCoarsePointer() && !isDesktop;
   const project = useStore((s) => s.project);
   const fileName = useStore((s) => s.fileName);
   const lang = useStore((s) => s.lang);
@@ -124,8 +126,10 @@ export function StorageDialog({
 
   const ghPath = (n: string) => [gh.folder.replace(/^\/|\/$/g, ''), safeName(n) + FILE_EXT].filter(Boolean).join('/');
 
-  const showMore = moreTabs || tab === 'browser' || tab === 'github';
-  const tabs: Tab[] = showMore ? ['device', 'cloud', 'browser', 'github'] : ['device', 'cloud'];
+  const showMore = moreTabs || (tab === 'browser' && !phone) || tab === 'github';
+  // Téléphone : « Navigateur » visible tout de suite, c'est là qu'un projet se rouvre et se réenregistre en un toucher
+  const tabs: Tab[] = phone ? ['device', 'browser', 'cloud'] : ['device', 'cloud'];
+  if (showMore) tabs.push(...(['browser', 'github'] as const).filter((k) => !tabs.includes(k)));
   return (
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className="modal" role="dialog" aria-modal="true" ref={dialogRef} aria-label={t(mode === 'open' ? 'storage.openTitle' : 'storage.saveTitle')}>
@@ -152,7 +156,7 @@ export function StorageDialog({
 
         {tab === 'device' && (
           <div>
-            <p className="muted small">{t('storage.deviceHelp')}</p>
+            <p className="muted small">{t(phone ? 'storage.deviceHelpPhone' : 'storage.deviceHelp')}</p>
             <div className="row">
               <button
                 className="primary"
@@ -230,7 +234,7 @@ export function StorageDialog({
 
         {tab === 'browser' && (
           <div>
-            <p className="muted small">{t('storage.browserHelp')}</p>
+            <p className="muted small">{t(phone ? 'storage.browserHelpPhone' : 'storage.browserHelp')}</p>
             <BrowserSpace />
             {mode === 'save' && (
               <button

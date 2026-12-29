@@ -10,6 +10,8 @@ import { DriveOpenPrompt, StorageDialog } from './ui/StorageDialog';
 import { HomeScreen } from './ui/HomeScreen';
 import { NewProjectWizard } from './ui/NewProjectWizard';
 import { forgetRecent, rememberRecent, type RecentEntry } from './io/recent';
+import { loadDeviceCopy, rememberDeviceCopy } from './io/deviceCopy';
+import { isCoarsePointer } from './ui/touch';
 import type { DriveIntent } from './io/driveOpenWith';
 import {
   addVersion,
@@ -149,6 +151,8 @@ export function App() {
     // Import (Trikker, Volter) ou ancien format converti : aucun fichier Ampliplan n'existe encore sous ce nom.
     // Non enregistré tant que l'utilisateur ne l'a pas fait (sinon « Projets récents » renverrait à un fichier absent)
     if (r.needsNewFile) useStore.setState({ dirty: true });
+    // Téléphone : copie gardée pour rouvrir le projet sans rechercher le fichier (src/io/deviceCopy.ts)
+    else if (!isDesktop && isCoarsePointer()) void rememberDeviceCopy(r.project, r.fileName).catch(() => undefined);
     location.current = { kind: 'device' };
     setSaveState(null);
     const nodes = [...walk(r.project.roots)].length;
@@ -601,6 +605,20 @@ export function App() {
       return;
     }
     if (e.loc.kind === 'device') {
+      // Téléphone : la copie gardée s'ouvre directement ; sans copie complète, le fichier est redemandé
+      if (!isDesktop && isCoarsePointer()) {
+        const latest = beginOpen();
+        const copy = await loadDeviceCopy(e.name);
+        if (!latest()) return;
+        if (copy) {
+          resetHandle();
+          s.loadProject(copy.project, e.name);
+          location.current = { kind: 'device' };
+          setSaveState(null);
+          setToast({ text: t('home.deviceCopy', { name: e.name, date: new Date(copy.at).toLocaleString() }), warnings: copy.warnings.map((w) => t(w.key, w.params)) });
+          return;
+        }
+      }
       setToast({ text: t('home.reopenDevice', { name: e.name }) });
       void open([FILE_EXT, ...LEGACY_EXTS, '.json', '.trik', '.vschema', '.eds', '.draadwijs', '.zip'].join(','));
       return;

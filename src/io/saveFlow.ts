@@ -80,7 +80,7 @@ const newFileName = (project: Project, fileName: string) => safeName((fileName |
 export async function saveAt(loc: Location, project: Project, fileName: string, deps: SaveDeps): Promise<SaveOutcome> {
   const name = loc.kind === 'cloud' ? loc.file.name || newFileName(project, fileName) : loc.kind === 'github' ? baseOf(loc.path) : loc.kind === 'folder' ? loc.folder : fileName || project.meta.title || 'projet';
   const key = locationKey(loc, fileName);
-  const keep = (reason: LocalVersion['reason']) => deps.addVersion(key, name, project, reason).catch(() => undefined);
+  const keep = (reason: LocalVersion['reason'], at = key, as = name) => deps.addVersion(at, as, project, reason).catch(() => undefined);
   /** Attente : version gardée et envoi mémorisé (survit à la fermeture). */
   const wait = async (reason: PendingSave['reason'], login = false): Promise<SaveOutcome> => {
     await keep('pending');
@@ -91,7 +91,9 @@ export async function saveAt(loc: Location, project: Project, fileName: string, 
     const saved = await write(loc, project, fileName, deps);
     if (!saved) return { status: 'cancelled' };
     if ('auth' in saved) return wait('auth');
-    await keep('save');
+    // Fichier de l'appareil : le nom peut venir d'être choisi (premier enregistrement) ; la version le suit
+    if (saved.loc.kind === 'device') await keep('save', locationKey(saved.loc, saved.name), saved.name);
+    else await keep('save');
     deps.clearPending(key);
     return { status: 'saved', loc: saved.loc, name: saved.name, concurrentCopy: saved.concurrentCopy };
   } catch (e) {

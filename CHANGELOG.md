@@ -2,6 +2,16 @@
 
 ## Non publié (audit de fiabilisation, novembre 2026)
 
+### Téléphone (2026-12-29)
+
+- Projets récents : un projet enregistré sur « Cet appareil » se rouvre en un toucher, depuis la copie gardée dans
+  Ampliplan ; un avis donne la date de cette copie. Il fallait rechercher le fichier à chaque fois (essais réels sur
+  iPhone et Android). Sur ordinateur, le fichier est toujours demandé.
+- Enregistrer et ouvrir : « Navigateur » est proposé tout de suite sur téléphone, et le texte ne parle plus
+  d'ordinateur ni de clé USB.
+- Unifilaire : les boutons au-dessus du dessin passent sur plusieurs lignes ; « Ajuster » était coupé (essai Android).
+- Calage de la photo du tableau : « Ajuster » recadre la photo au lieu de montrer tout le tableau.
+
 ### Mise à jour (2026-12-27)
 
 - Après « Recharger » pour une nouvelle version, le projet ouvert se rouvre tout seul, avec ses modifications non
